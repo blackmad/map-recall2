@@ -8,16 +8,21 @@
 //        point drifts north/south against the ground by mercatorDriftM(lat) (0.5 m in the Pijp, 1.3 m at the Zuidas,
 //        ~4.5 m in Zuidoost).
 // Points the game would drop anyway are not modelled here; the counts are what the data hands the layers.
-//   npx tsx scripts/audit/wet-points.ts [--box=w,s,e,n] [--out=artifacts/systemic-browse/wet-points.json]
+//   npx tsx scripts/audit/wet-points.ts [--box=w,s,e,n] [--out=artifacts/systemic-browse/wet-points.json] [--before]
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { buildingFrameMercatorOf, frameMercatorOf, metresBetween } from '../../src/canalRecall/rendererShared/worldFrame.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const flag = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const [W, S, E, N] = (flag('box') ?? '4.75,52.28,5.08,52.43').split(',').map(Number);
 const OUT = flag('out') ?? 'artifacts/systemic-browse/wet-points.json';
+// Since lane point-frame-20261201 the layers draw through rendererShared/worldFrame.ts (no drift): "drawn" is that.
+// --before models the exact-Mercator layers this audit found (mercatorDriftM).
+const BEFORE = process.argv.includes('--before');
+const drawnDriftM = (lng: number, lat: number) => BEFORE ? mercatorDriftM(lat) : metresBetween(buildingFrameMercatorOf(lng, lat), frameMercatorOf(lng, lat), lat).north;
 
 /** North offset (m) of a point drawn by true Web Mercator against the linear local frame anchored at 4.9, 52.37
  *  (110,540 m per degree north, compensated to the equatorial sphere at the origin). Positive: drawn north. */
@@ -46,10 +51,10 @@ if (process.argv[1]?.endsWith('wet-points.ts')) {
       const a = store.wetAt(x, y);
       if (a === undefined) { unknown++; continue; }
       n++;
-      const b = store.wetAt(x, y + mercatorDriftM(p.lat));
+      const b = store.wetAt(x, y + drawnDriftM(p.lng, p.lat));
       const k = p.kind ?? p.type ?? 'tree', c = byKind.get(k) ?? [0, 0];
       if (a) { wetAt++; c[0]++; }
-      if (b) { wetDrawn++; c[1]++; if (!a && sample.length < 30) sample.push({ id: p.id, kind: k, lng: p.lng, lat: p.lat, driftM: +mercatorDriftM(p.lat).toFixed(2) }); }
+      if (b) { wetDrawn++; c[1]++; if (!a && sample.length < 30) sample.push({ id: p.id, kind: k, lng: p.lng, lat: p.lat, driftM: +drawnDriftM(p.lng, p.lat).toFixed(2) }); }
       byKind.set(k, c);
       if (a && sample.length < 30) sample.push({ id: p.id, kind: k, lng: p.lng, lat: p.lat, wetInData: true });
     }

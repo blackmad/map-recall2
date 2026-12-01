@@ -11,6 +11,7 @@ const index={version:1,zoom:15,sourceUrl:'https://maps.amsterdam.nl/bomen/',tile
 let tileRequests=[];
 globalThis.fetch=async(url,{signal}={})=>{
  if(String(url).endsWith('index.json'))return {ok:true,json:async()=>index};
+ if(String(url).endsWith('wet-trees.json'))return {ok:false}; // trees/wetTrees.ts: no list, nothing dropped
  return await new Promise((resolve,reject)=>{
   const record={resolve,signal};tileRequests.push(record);
   signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')));

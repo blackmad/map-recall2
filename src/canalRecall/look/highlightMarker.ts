@@ -22,6 +22,7 @@ import {
   type HighlightFocus, type HighlightStyle, type LngLat,
 } from './highlight.ts';
 import { hexToRgb } from './palette.ts';
+import { frameMercatorOf } from '../rendererShared/worldFrame.ts';
 
 const EARTH_CIRCUMFERENCE = 2 * Math.PI * 6378137;
 const M_PER_DEG_LAT = 110_540;
@@ -73,9 +74,9 @@ export function footprintRadiusPx(mvp: ArrayLike<number>, centre: readonly [numb
   return best;
 }
 
-/** Mercator [x, y] (0..1) of a point, as maplibregl.MercatorCoordinate.fromLngLat. */
+/** Drawn Mercator [x, y] (0..1) of a point: the building frame's (rendererShared/worldFrame.ts), so the ring sits on the footprint. */
 export function mercatorOf(lng: number, lat: number): [number, number] {
-  return [(180 + lng) / 360, (180 - (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))) / 360];
+  return frameMercatorOf(lng, lat);
 }
 
 /** Column-major local (east/north/up metres about `anchor`) → Mercator. */

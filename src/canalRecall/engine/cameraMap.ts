@@ -17,6 +17,7 @@
 
 import { cameraFrame, project as projectFrame, unproject as unprojectFrame, visibleBounds, DEFAULT_FOV_DEG, MAX_PITCH_DEG, type CameraFrame, type CameraState, type Viewport } from '../ownMap/mapCamera';
 import type { FrameHost, FrameListener } from './frameHost';
+import { frameMercatorX, frameMercatorY, lngOfFrameMercatorX, latOfFrameMercatorY } from '../rendererShared/worldFrame';
 import type { LngLat, LngLatLike, ScreenPoint, ViewBounds, WorldCamera } from './worldViewApi';
 
 /** MapLibre's earth (6371008.8 m), the one its zoom and `mainMatrix` use. */
@@ -26,10 +27,13 @@ const EARTH_CIRCUMFERENCE = 2 * Math.PI * 6371008.8;
 export interface CameraTolerance { deg: number; zoom: number; angle: number; metres: number }
 export const JUMP_TOLERANCE: CameraTolerance = { deg: 1e-8, zoom: 1e-7, angle: 1e-6, metres: 1e-3 };
 
-export function mercatorX(lng: number): number { return (180 + lng) / 360; }
-export function mercatorY(lat: number): number { return (180 - (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))) / 360; }
-export function lngOfMercatorX(x: number): number { return x * 360 - 180; }
-export function latOfMercatorY(y: number): number { return (360 / Math.PI) * Math.atan(Math.exp(((180 - y * 360) * Math.PI) / 180)) - 90; }
+// lng/lat ↔ drawn Mercator: the building frame (rendererShared/worldFrame.ts), not exact Web Mercator. The buildings and
+// the ground are drawn in it, so the camera, `project`/`unproject` and the `MercatorCoordinate` shim every point layer
+// calls must be too (exact Mercator put trees, lamps, landmarks and the rider up to 4 m north of them in Zuidoost).
+export const mercatorX = frameMercatorX;
+export const mercatorY = frameMercatorY;
+export const lngOfMercatorX = lngOfFrameMercatorX;
+export const latOfMercatorY = latOfFrameMercatorY;
 /** MapLibre's `meterInMercatorCoordinateUnits` at a latitude. */
 export function unitsPerMetre(lat: number): number { return 1 / (EARTH_CIRCUMFERENCE * Math.cos((lat * Math.PI) / 180)); }
 
@@ -145,7 +149,7 @@ export class EngineCamera {
     return frame;
   }
 
-  /** lng/lat (+ metres above z = 0) → metres about the centre. Exact in Mercator: the scale is the centre's. */
+  /** lng/lat (+ metres above z = 0) → metres about the centre, in the drawn (building) frame: the scale is the centre's. */
   enuOf(lng: number, lat: number, altitudeM = 0): [number, number, number] {
     const u = unitsPerMetre(this.lat);
     return [(mercatorX(lng) - mercatorX(this.lng)) / u, -(mercatorY(lat) - mercatorY(this.lat)) / u, altitudeM];

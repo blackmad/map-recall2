@@ -57,7 +57,9 @@ test('MapLibre zoom: metres per pixel at the centre', () => {
   const east = cam.enuOf(4.9 + 0.001, 52.37);
   const a = cam.project([4.9, 52.37]), b = cam.project([4.9 + 0.001, 52.37]);
   const expectPx = 0.001 / 360 * 512 * 2 ** 16;
-  assert.ok(Math.abs((b.x - a.x) - expectPx) < 1e-6, `${b.x - a.x} vs ${expectPx} (${east[0]} m)`);
+  // The drawn frame's longitude scale (rendererShared/worldFrame.ts: the buildings' 111,320 m per degree on the
+  // 6,378,137 m sphere) is Mercator's to 4.6e-6, so the pixel spacing matches to that ratio, not to 1e-6 px.
+  assert.ok(Math.abs((b.x - a.x) / expectPx - 1) < 1e-5, `${b.x - a.x} vs ${expectPx} (${east[0]} m)`);
 });
 
 test('StepClock: fixed steps, leftover alpha, stalls capped', () => {
