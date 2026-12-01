@@ -22,7 +22,23 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **2026-11-30 evening: the Fable planner is closed (David: "stop eating through my fable credits").** The executor reports to David directly. It no longer spawns Fable for plan checkpoints, decides the face-tier cell format and rankings itself, and asks David before adding a description schema, a renderer or a perf metric the plan does not name. It also checks main's CI after each push.
 - **Lanes running, 2026-12-01 morning** (the overnight pose ranking, grey world and road pop-in are merged; see HISTORY):
   - **Ring buurt survey and intake** (`lane/ring-survey-20261130`). It paused for the ranking, with 2 buurten done (Nes e.o. and AD05, 64 faces intaken). It resumed at 07:45 with buurt 3 of 160. Each buurt takes about 13 min and 0.8 GB of panoramas, and the lane stops at 35 GB free.
-  - **Felix Meritis** (`lane/felix-meritis-20261201`, approved "after ranking"): measure the real hall, rebuild the drum with articulation, and sweep the other round-drum builders.
+  - **Felix Meritis** (`lane/felix-meritis-20261201`, 9165b2fb7e): accepted on the in-game frames. It waits for the landmark round with the famous houses.
+    - **Measured rebuild:**
+      - the drum to eaves at 20.8 m, with round-headed windows and a white cornice;
+      - a concave slate roof with two tiers of dormers, to 28 m;
+      - the hidden BAG block at Prinsengracht 471–473, which the old model drew as a garden: that was the gap where David saw the bare tube;
+      - the front at its true 18.6 m width, with five bays.
+    - **Integration:**
+      - `build:landmark-lods -- --only=felix-meritis` (lod2 bound 0.25 m);
+      - covers, because the model now covers 471–473;
+      - the toolchain hash changed, so the next full build rebuilds every landmark.
+    - **Sweep:** no other `CylinderGeometry` drum reads as a bare tube. Lathe drums were not checked.
+    - **Gaps:**
+      - chimneys;
+      - the carved tympanum;
+      - glazing bars, dropped for lod2;
+      - the curved corner of 471;
+      - 473 drawn lighter than its brick.
   - **Famous canal houses** (`lane/famous-houses-20261201`, 4b59646d50): accepted, waiting to integrate with Felix in one landmark round. The round covers the bundle, LODs, covers and What's New.
     - **Herengracht 475 (+473):** v4 has flat-plate relief.
     - **Herengracht 476:** accepted as built.
