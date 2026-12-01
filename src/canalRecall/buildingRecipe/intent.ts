@@ -890,6 +890,8 @@ export interface FrontIntent {
    * apron of `apron` (0..1.2) in the dormer front, whatever the body material; `tall` (0.3..2, optional) is the window's own height, a brick head wall closing the rest of the dormer body above it (Djambistraat: a 0.85 m window under 1.1 m cheeks); absent, the window runs to the top of the body. Absent = the body's own front (timber: the
    * TIMBER_DORMER apron and posts; brick/stone/trim: the opening is the whole front), byte-identical.
    */
+  /* With `dormerBody: "stone"` and `dormerStyle: "pediment"` the front is a stone aedicule (lennepkade-1-17, 2026-12-01):
+   * pilasters on its corners and an entablature ledge under the pediment (canalhouseRecipes.ts DORMER_AEDICULE). */
   dormerWindow?: {light: number; apron: number; tall?: number};
   /**
    * Lights in every dormer window (1..8, 1 = a single undivided light: Den Texstraat; Vogelbuurt-Noord 1918 box dormers 5-6 narrow lights, the 1921 rows 4): the window's
@@ -1020,9 +1022,24 @@ export interface GroundFrontIntent {
   transom?: number;
   /** Vertical lights in each window bay (2..6; Rapenburg 99's shop window: four mullioned lights). Absent = the stock bar. */
   lights?: number;
+  /**
+   * Paint of the ground front: on `arcade`/`pui` its piers, posts and beam; on `wall` (lennepkade-1-17, 2026-12-01: the
+   * cream stucco ground storey of Jacob van Lennepkade 1, 7, 9 under brick upper storeys) the ground storey's wall itself,
+   * laid as the painted-storey facing (`groundPaint`). A `wall` front without `colour` keeps the brick, byte-identical.
+   */
   colour?: string;
   shutterColour?: string;
   evidence?: string;
+}
+
+/**
+ * The painted storeys a front draws: its own `paintedStoreys`, else a `wall` ground front's `colour` as a painted ground
+ * storey (the field was read but not drawn before 2026-12-01; the colour resolved through `swatch`). Undefined = none.
+ */
+export function groundPaint(f: Pick<FrontIntent, 'paintedStoreys' | 'groundFront'>): {storeys: number[]; colour: string; from?: number; panels?: PaintedPanel[]; axes?: [number, number]} | undefined {
+  if (f.paintedStoreys) return f.paintedStoreys;
+  const g = f.groundFront;
+  return g?.kind === 'wall' && g.colour ? {storeys: [0], colour: swatch(g.colour)} : undefined;
 }
 
 /**

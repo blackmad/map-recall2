@@ -1,0 +1,72 @@
+/**
+ * Face-kit lane (lennepkade-1-17, 2026-12-01): the painted ground storey of a `wall` ground front, stone stripes clipped
+ * into a gable, the author's low roof under proud dormers, and the author's revision pass prompt.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {groundPaint} from '../../buildingRecipe/intent.ts';
+import {brickStripeBlocks, crownSpansAt, GABLE_STRIPE} from '../../buildingRecipe/brickStripes.ts';
+import {LOW_DORMER_ROOF, measuredFixes, type ReadPlot} from './reconcile.ts';
+import {patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
+import type {AuthorAnswer} from './author.ts';
+
+test('a wall ground front with a colour paints the ground storey; other ground fronts and paintedStoreys are unchanged', () => {
+  assert.deepEqual(groundPaint({groundFront: {kind: 'wall', bays: ['window', 'door'], colour: 'cream-painted'}}), {storeys: [0], colour: '#d9ccaa'});
+  assert.deepEqual(groundPaint({groundFront: {kind: 'wall', bays: ['door'], colour: '#e3d6b8'}}), {storeys: [0], colour: '#e3d6b8'});
+  assert.equal(groundPaint({groundFront: {kind: 'wall', bays: ['door']}}), undefined, 'no colour: the brick stays');
+  assert.equal(groundPaint({groundFront: {kind: 'pui', bays: ['door'], colour: '#2a2a2a'}}), undefined, 'a pui colour paints its posts, not the wall');
+  const ps = {storeys: [1], colour: '#ffffff'};
+  assert.equal(groundPaint({paintedStoreys: ps, groundFront: {kind: 'wall', bays: ['door'], colour: 'cream-painted'}}), ps, 'paintedStoreys wins');
+  assert.equal(groundPaint({}), undefined);
+});
+
+test('stripes under the eaves are byte-identical; stripes in a point gable are clipped to its outline', () => {
+  const id = (x: number) => x;
+  const zone = [{rise: [1, 4] as [number, number], pitch: 1, stripe: 0.3}];
+  // No gable passed, or a zone under the eaves with one: the same blocks.
+  const plain = brickStripeBlocks(zone, 6, id), withGable = brickStripeBlocks(zone, 6, id, {eavesM: 10, profile: [[0, 10], [3, 13], [6, 10]]});
+  assert.deepEqual(withGable, plain);
+  assert.equal(plain.length, 3); assert.ok(plain.every(b => b.widthM === 6 && b.leftM === 0));
+  // A point gable 6 m wide rising 3 m over 10 m eaves (45 degree rakes): stripes at 10.2, 11.0, 11.8, 12.6 m.
+  const g = brickStripeBlocks([{rise: [10.2, 13] as [number, number], pitch: 0.8, stripe: 0.3}], 6, id, {eavesM: 10, profile: [[0, 10], [3, 13], [6, 10]]});
+  const h = (x: number) => 13 - Math.abs(x - 3);
+  for (const b of g) {
+    const top = b.bottomM + b.heightM;
+    // Inside the outline with the inset at both ends, and narrower as they climb.
+    assert.ok(h(b.leftM) >= top + GABLE_STRIPE.insetM - 1e-6 && h(b.leftM + b.widthM) >= top + GABLE_STRIPE.insetM - 1e-6, JSON.stringify(b));
+    assert.equal(b.surface, 'accent');
+  }
+  assert.deepEqual(g.map(b => b.bottomM), [10.2, 11, 11.8]);
+  for (let i = 1; i < g.length; i++) assert.ok(g[i].widthM < g[i - 1].widthM);
+  // The topmost stripe (12.6-12.9 m) leaves under 0.3 m inside the apex: dropped, not squeezed.
+  assert.ok(!g.some(b => b.bottomM === 12.6));
+  // Two peaks (a crown on two parts of the front): one stripe per peak.
+  assert.equal(crownSpansAt([[0, 10], [2, 12], [3, 10], [4, 10], [5, 12], [7, 10]], 7, 10.6).length, 2);
+});
+
+const dormered = (roof: Record<string, unknown>) => ({id: 'd', design: {fronts: [{gable: 'cornice', cornice: 'bracketed', storeys: 3, storeyHeights: [3.8, 3.4, 3.3], dormers: 1, dormerStyle: 'pediment', dormerBody: 'stone', dormerSize: {sill: 0.4, rise: 2, setback: 0.6}}],
+  roof: {material: 'slate', source: 'front', ...roof}, palette: {}}, plots: [{n: 3}]} as unknown as AuthorAnswer);
+// lennepkade-1-17 plot 3: strip eaves 13.68 m, 3DBAG max 16.5 m; the strip shows sky beside the dormer.
+const lennep: ReadPlot[] = [{n: 3, use: 'residential', eavesM: 13.68, roofMaxM: 16.5}];
+
+test('an author-stated low roof under proud dormers is kept; an unstated one still rises to the dormers', () => {
+  const low = measuredFixes('d', dormered({pitchDeg: 30, rise: 0.3}), lennep, () => []);
+  assert.equal(low.receipts.length, 0);
+  assert.deepEqual(low.answer.design.roof, {material: 'slate', source: 'front', pitchDeg: 30, rise: 0.3});
+  const steep = measuredFixes('d', dormered({pitchDeg: LOW_DORMER_ROOF.maxPitchDeg + 10, rise: 0.3}), lennep, () => []);
+  assert.equal((steep.answer.design.roof as any).dormerFloor, true, 'a steep stated roof is no low roof');
+  const unstated = measuredFixes('d', dormered({rise: 0.3}), lennep, () => []);
+  assert.equal((unstated.answer.design.roof as any).dormerFloor, true, 'hals-69-79 rule unchanged without a stated pitch');
+});
+
+test('the revision pass prompt names the pass and the feel; the compare prompt is unchanged without it', () => {
+  const base = {street: 'Jacob van Lennepkade', plots: 9, images: ['overview'], designs: '{}', digest: 'D', round: 2};
+  const plain = patchPrompt(base);
+  assert.match(plain, /Compare round 2\./);
+  assert.doesNotMatch(plain, /revision pass/i);
+  const rev = patchPrompt({...base, revise: {pass: 2, of: REVISE.passes}});
+  assert.match(rev, /Revision pass 2\./);
+  assert.ok(rev.includes(reviseFocus(2, 3)));
+  assert.match(rev, /entablature/); assert.match(rev, /pitchDeg 25-35/);
+  assert.equal(REVISE.passes, 3);
+});

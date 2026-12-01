@@ -7,6 +7,12 @@
  * the street, metres between stripe feet, metres of stripe; `span` = shares of the front from the viewer's left, default
  * the whole front; intents carry no left/top/width keys). Each stripe is a 2 cm facing in the palette's band brick (`surface: accent`) that the library cuts
  * around the openings, like the lintel stripes of `bands: lintel`. Needs `palette.band`. Absent = byte-identical.
+ *
+ * Into a gable (lennepkade-1-17, Jacob van Lennepkade 11, 2026-12-01: a point gable laid in brick with white stone
+ * stripes over a cornice row): a zone whose stripes rise over the body eaves is clipped to the crown outline, each stripe
+ * one facing as wide as the crown stands over its top, `GABLE_STRIPE.insetM` inside the raking edges (stair-stepped on
+ * the rake, the stripe height at a time). Without a crown such a stripe escapes its wall (the library throws), so no
+ * front drew one before: a zone under the eaves is byte-identical.
  */
 import type {CanalhouseFacadeBlock} from '../canalhouseRecipes.ts';
 
@@ -51,12 +57,47 @@ export const mirrorStripeZone = (z: BrickStripeZone): BrickStripeZone => ({...z,
  * The stripes as facade blocks (facade x: `flipX(viewerLeftM, widthM)` maps a viewer-left span onto the facade).
  * A stripe whose top would pass `top` is dropped.
  */
-export function brickStripeBlocks(zones: readonly BrickStripeZone[], width: number, flipX: (x: number, w: number) => number): CanalhouseFacadeBlock[] {
+export const GABLE_STRIPE = {insetM: 0.12, minWidthM: 0.3, stepM: 0.02} as const;
+
+/** Height of a crown outline at facade x (the upper value on a vertical step); -Infinity outside it. */
+export function crownHeightAt(profile: readonly (readonly [number, number])[], x: number): number {
+  let h = -Infinity;
+  for (let i = 1; i < profile.length; i++) {
+    const [x0, y0] = profile[i - 1], [x1, y1] = profile[i];
+    if (x < Math.min(x0, x1) - 1e-6 || x > Math.max(x0, x1) + 1e-6) continue;
+    h = Math.max(h, Math.abs(x1 - x0) < 1e-9 ? Math.max(y0, y1) : y0 + (y1 - y0) * (x - x0) / (x1 - x0));
+  }
+  return h;
+}
+
+/** Facade-x spans [left, right] where the crown stands at least `top` + inset (the raking edges' inset), each >= minWidthM. */
+export function crownSpansAt(profile: readonly (readonly [number, number])[], width: number, top: number, from = 0, to = width): [number, number][] {
+  const g = GABLE_STRIPE, spans: [number, number][] = [];
+  let start: number | null = null;
+  const n = Math.ceil((to - from) / g.stepM);
+  for (let k = 0; k <= n; k++) {
+    const x = Math.min(to, from + k * g.stepM);
+    // Inset measured square to a rake of any pitch: the outline must stand clear `insetM` left and right of x too.
+    const ok = [x - g.insetM, x, x + g.insetM].every(v => crownHeightAt(profile, v) >= top + g.insetM);
+    if (ok && start === null) start = x;
+    if ((!ok || k === n) && start !== null) { const end = ok ? x : x - g.stepM; if (end - start >= g.minWidthM) spans.push([start, end]); start = null; }
+  }
+  return spans;
+}
+
+export function brickStripeBlocks(zones: readonly BrickStripeZone[], width: number, flipX: (x: number, w: number) => number, gable?: {eavesM: number; profile: readonly (readonly [number, number])[]}): CanalhouseFacadeBlock[] {
   const round = (v: number) => Math.round(v * 1000) / 1000, full = Math.floor(width * 1000) / 1000, out: CanalhouseFacadeBlock[] = [];
   zones.forEach((z, i) => {
     const l = Math.max(0, (z.span?.[0] ?? 0) * width), r = Math.min(full, (z.span?.[1] ?? 1) * width), w = Math.floor((r - l) * 1000) / 1000;
-    for (let k = 0, y = z.rise[0]; y + z.stripe <= z.rise[1] + 1e-9; k++, y = z.rise[0] + k * z.pitch)
+    for (let k = 0, y = z.rise[0]; y + z.stripe <= z.rise[1] + 1e-9; k++, y = z.rise[0] + k * z.pitch) {
+      if (gable && y + z.stripe > gable.eavesM + 1e-9) {
+        // In the crown: the profile is in facade x; the zone's viewer-left span mapped onto it.
+        const fl = flipX(l, w), spans = crownSpansAt(gable.profile, width, y + z.stripe, fl, fl + w);
+        spans.forEach(([a, b], j) => out.push({id: `stripe-z${i}-${k}${spans.length > 1 ? `-${j}` : ''}`, leftM: round(a), bottomM: round(y), widthM: Math.floor((b - a) * 1000) / 1000, heightM: round(z.stripe), depthM: BRICK_STRIPE_DEPTH_M, surface: 'accent'}));
+        continue;
+      }
       out.push({id: `stripe-z${i}-${k}`, leftM: round(flipX(l, w)), bottomM: round(y), widthM: w, heightM: round(z.stripe), depthM: BRICK_STRIPE_DEPTH_M, surface: 'accent'});
+    }
   });
   return out;
 }

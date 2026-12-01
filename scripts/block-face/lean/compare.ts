@@ -47,14 +47,14 @@ export async function compareImages(a: {strip: string; modelOrtho: string; overl
 export interface CompareResult { fd: FaceDesigns; answer?: PatchAnswer; outcomes: PatchOutcome[]; error?: string; usage: Usage; cached: boolean; images: string[] }
 
 /** One compare round: images, one call, the patches applied (validator-checked, one at a time). */
-export async function compareRound(fd: FaceDesigns, a: {street: string; strip: string; modelOrtho: string; overlay: string; spans: [number, number][]; outDir: string; round: number; judge?: string},
+export async function compareRound(fd: FaceDesigns, a: {street: string; strip: string; modelOrtho: string; overlay: string; spans: [number, number][]; outDir: string; round: number; judge?: string; revise?: {pass: number; of: number}},
   o: {backend?: Backend; model?: string; ledgerFace: string; faceCapTokens?: number}): Promise<CompareResult> {
   const images = await compareImages(a);
   const r = await modelCall<PatchAnswer>({backend: o.backend ?? 'claude', model: o.model ?? 'claude-sonnet-5-5', system: PATCH_SYSTEM, schema: PATCH_SCHEMA as object,
-    prompt: patchPrompt({street: a.street, plots: a.spans.length, images: images.map(i => i.what), designs: describeForPatch(fd), digest: DIGEST(), judge: a.judge, round: a.round}),
-    images: images.map(i => i.path), stage: `compare-r${a.round}`, face: o.ledgerFace, faceCapTokens: o.faceCapTokens, timeoutMs: 900_000});
+    prompt: patchPrompt({street: a.street, plots: a.spans.length, images: images.map(i => i.what), designs: describeForPatch(fd), digest: DIGEST(), judge: a.judge, round: a.round, ...(a.revise ? {revise: a.revise} : {})}),
+    images: images.map(i => i.path), stage: a.revise ? `revise-p${a.revise.pass}` : `compare-r${a.round}`, face: o.ledgerFace, faceCapTokens: o.faceCapTokens, timeoutMs: 900_000});
   if (!r.ok || !Array.isArray(r.value?.patches)) return {fd, outcomes: [], error: r.error ?? 'no answer', usage: r.usage, cached: r.cached, images: images.map(i => i.path)};
   const {fd: next, outcomes} = applyPatches(fd, r.value!.patches);
-  fs.writeFileSync(path.join(a.outDir, `compare-r${a.round}.json`), JSON.stringify({answer: r.value, outcomes}, null, 1) + '\n');
+  fs.writeFileSync(path.join(a.outDir, a.revise ? `revise-p${a.revise.pass}.json` : `compare-r${a.round}.json`), JSON.stringify({answer: r.value, outcomes}, null, 1) + '\n');
   return {fd: next, answer: r.value, outcomes, usage: r.usage, cached: r.cached, images: images.map(i => i.path)};
 }

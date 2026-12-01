@@ -70,10 +70,27 @@ Rules:
 - Every patch says in why what in the photo shows it. If nothing structural is wrong, return an empty patch list.
 Answer only with JSON matching the schema.`;
 
-export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number}): string {
-  return `${a.street}: ${a.plots} plots, numbered left to right. Compare round ${a.round}.
+/**
+ * The author's revision pass (face-kit lane, lennepkade-1-17 2026-12-01; David on the first batch: "not really capturing the
+ * feel"): the author renders its description, sees it beside the photo and corrects it, up to `REVISE.passes` - 1 times
+ * after the first pass, on every face (the compare loop runs only on a held face). Beyond structure it asks for the parts
+ * that carry the feel at the review sheet's scale, each with its existing field (kitDigest.ts LIKENESS).
+ */
+export const REVISE = {passes: 3} as const;
+export function reviseFocus(pass: number, of: number): string {
+  return `This is the author's own revision pass ${pass} of ${of}: the description was rendered and is shown beside the photo. Fix structure first, then the FEEL a passer-by sees at this scale, most visible first:
+- the share of cream/white against brick on each front: deep cream cornices (entablature with its rise), cream stone stripes across the piers (bands painted + bandLines + bandHeights, pierBlocks), painted ground storeys (groundFront colour or paintedStoreys);
+- the roofline: dormers standing proud against the sky where the photo shows sky beside them (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null); a grey slate face only where the photo shows one;
+- dormers: their body material and window size (dormerBody, dormerWindow, dormerSize);
+- gable finish (renderedGable; brickStripes reaching into the gable);
+- window widths and lights per bay as the photo shows them (one wide multi-light window is not two narrow ones).
+If the render already reads like the photo, return an empty patch list.`;
+}
+
+export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number; revise?: {pass: number; of: number}}): string {
+  return `${a.street}: ${a.plots} plots, numbered left to right. ${a.revise ? `Revision pass ${a.revise.pass}.` : `Compare round ${a.round}.`}
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
+${a.revise ? reviseFocus(a.revise.pass, a.revise.of) + '\n' : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
 CURRENT DESCRIPTION (designs, and per plot its design, crown/ground variant and placement):
 ${a.designs}
 

@@ -69,6 +69,8 @@ export function archPoints(x:number,w:number,ys:number,rise:number,inset:number,
   for(let i=0;i<=segments;i++){const u=half-2*half*i/segments;out.push([x+w/2+u,cy+Math.sqrt(Math.max(0,r*r-u*u))]);}
   return out;
 }
+/** A stone aedicule dormer's parts (`CanalhouseDormer.aedicule`, m): the ledge under the pediment (`lipM` past each side, `ledgeOutM` in front of the cap's front), pilasters on the front corners. */
+export const DORMER_AEDICULE={ledgeM:.2,lipM:.14,ledgeDepthM:.32,ledgeOutM:.08,pilasterM:.16,pilasterOutM:.03,pilasterDepthM:.1} as const;
 /** Strips of an arched dormer roof (`CanalhouseDormer.roofProfile: 'arch'`). */
 export const ARCH_SEGMENTS = 8;
 export interface CanalhouseDormer {
@@ -86,6 +88,13 @@ export interface CanalhouseDormer {
    * rest. Absent = the whole front glazed, byte-identical.
    */
   frontWall?:{apronM:number;sideM:number;headM?:number};
+  /**
+   * A stone aedicule dormer (Jacob van Lennepkade 1-17, 1880s: a cream dormer standing proud on the cornice, its small window
+   * between two pilasters under an entablature ledge that carries the pediment): `DORMER_AEDICULE` pilasters on the front
+   * corners and a ledge under the pitched cap, wider than the body, in the wall surface. Only with a pitched cap and a
+   * `frontWall`. Absent = byte-identical.
+   */
+  aedicule?:boolean;
   /** Smooth painted colours (#rrggbb, drawn as measured, no texture) for the cheeks, back and front wall (`bodyColour`) and the flat roof (`capColour`): the zinc dormers of the Landlust slot blocks. Absent = the surface slots, byte-identical. */
   bodyColour?:string;capColour?:string;
   /** A half dormer against a party wall (Treslong: one dormer straddles two pands): the cheek on that side is left out, the frame member there is thickened to the wall so two halves read as one frame with one mullion, and the cap runs to the wall. Absent = a free-standing dormer, byte-identical. */
@@ -845,6 +854,13 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
           const gable=new T.Shape([new T.Vector2(x0,top-capClearance),new T.Vector2(x1,top-capClearance),new T.Vector2(mid,top+d.roofRiseM-capClearance)]);
           const g=new T.ExtrudeGeometry(gable,{depth:wall,bevelEnabled:false});g.translate(0,0,overhang-wall);add(g,wallSurface,`${label}/front-gable`,facade);
           const back=g.clone();back.translate(0,0,-d.depthM+wall-overhang);add(back,wallSurface,`${label}/back-gable`,facade);
+        }
+        // `aedicule`: pilasters on the front corners and the entablature ledge under the pediment (DORMER_AEDICULE).
+        if(d.aedicule){
+          if(!(d.roofRiseM>0)||d.roofProfile!==undefined||!d.frontWall)throw Error('Dormer aedicule needs a pitched cap and a front wall');
+          const a=DORMER_AEDICULE,lh=Math.min(a.ledgeM,d.heightM*.2);
+          box(x0-a.lipM,top-lh,d.widthM+2*a.lipM,lh-.005,a.ledgeDepthM,overhang+a.ledgeOutM-a.ledgeDepthM/2,wallSurface,`${label}/aedicule-ledge`);
+          for(const [x,side] of [[x0-a.pilasterOutM,'left'],[x1-a.pilasterM+a.pilasterOutM,'right']] as const)box(x,d.bottomM,a.pilasterM,d.heightM-lh,a.pilasterDepthM,a.pilasterDepthM/2-.02,wallSurface,`${label}/aedicule-pilaster-${side}`);
         }
         // A flat dormer roof sits on a 5.5 cm slab 3 cm proud at the front (the fascia board), its sheet 6 cm over the wall
         // tops: a sheet at the wall tops lay in their plane, 0.26 m2 of coplanar overlap per dormer (Gorontalostraat 25-45,
