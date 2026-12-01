@@ -1,0 +1,96 @@
+{
+ "face": "bickersgracht-256-284",
+ "image": "staging/block-face/bickersgracht-256-284/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 876,
+ "height": 638,
+ "groundNAP": 1.542,
+ "heightM": 15.96,
+ "frame": {
+  "midRD": [
+   121082.08983333333,
+   488853.46374999994
+  ],
+  "uRD": [
+   -0.07475571517893131,
+   -0.9972018767772585
+  ],
+  "nRD": [
+   -0.9972018767772585,
+   0.07475571517893131
+  ]
+ },
+ "x0M": -9.27,
+ "x1M": 12.65,
+ "date": "2024-11-21",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012175539",
+   "x0M": -9.27,
+   "x1M": -3.02,
+   "px": [
+    0,
+    250
+   ],
+   "date": "2024-11-21",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175538",
+   "x0M": -3.02,
+   "x1M": 1.33,
+   "px": [
+    250,
+    424
+   ],
+   "date": "2024-11-21",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012165290",
+   "x0M": 1.34,
+   "x1M": 12.65,
+   "px": [
+    424,
+    876
+   ],
+   "date": "2024-11-21",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2019-05-14": 0,
+  "2021-03-19": 0,
+  "2022-04-22": 0,
+  "2024-11-21": 0,
+  "2018-05-02": 0,
+  "2020-08-31": 0,
+  "2025-06-17": 0,
+  "2016-06-09": 0,
+  "2017-03-27": 0,
+  "2019-01-18": 0,
+  "2020-01-10": 0,
+  "2021-01-21": 0,
+  "2017-03-07": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012175539",
+   "0363100012175538",
+   "0363100012165290"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 175539, 175538, 165290"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

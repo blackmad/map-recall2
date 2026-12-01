@@ -1,0 +1,41 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176917",
+   "addresses": [
+    "Prinseneiland 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 4",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783448"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176918",
+   "addresses": [
+    "Prinseneiland 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 2",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000783446"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

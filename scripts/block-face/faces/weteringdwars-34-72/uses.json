@@ -1,0 +1,272 @@
+{
+ "street": "Tweede Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168489",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 62",
+    "Tweede Weteringdwarsstraat 62A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000554810"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 62A-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000554814"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012576833"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175072",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000554803"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167512",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 58",
+    "Tweede Weteringdwarsstraat 58A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000554792"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 58-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000554793"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 58A-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000554796"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168281",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 56-H",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000554784"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4194048115,
+     "lngLat": [
+      4.8899633,
+      52.3612971
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56",
+      "addr:postcode": "1017SX",
+      "addr:street": "Tweede Weteringdwarsstraat",
+      "name": "Tempel Kroonluchterreparatie",
+      "office": "yes",
+      "phone": "+31 6 55385994",
+      "website": "https://www.tempelkroonluchters.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168280",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000554778"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168282",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000943422"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168278",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 46",
+    "Tweede Weteringdwarsstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 46-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000554766"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 48-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000554774"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165004",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 44-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000554758"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171987",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 42-H",
+     "use": "industriefunctie",
+     "areaM2": 272,
+     "bagId": "0363010000554742"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172039",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 40-H",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010000554734"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171988",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000554726"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175899",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 36-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000554722"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175902",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000983401"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

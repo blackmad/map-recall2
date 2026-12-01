@@ -1,0 +1,104 @@
+{
+ "street": "Weteringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175101",
+   "addresses": [
+    "Weteringstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 29-O",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000810102"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175901",
+   "addresses": [
+    "Weteringstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000867682"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171985",
+   "addresses": [
+    "Weteringstraat 33",
+    "Weteringstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001020838"
+    },
+    {
+     "address": "Weteringstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001020837"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171986",
+   "addresses": [
+    "Weteringstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 37-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000867688"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737959947,
+     "lngLat": [
+      4.8888125,
+      52.3612182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37-H",
+      "addr:postcode": "1017SM",
+      "addr:street": "Weteringstraat",
+      "amenity": "cafe",
+      "name": "Café de Wetering",
+      "payment:cash": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

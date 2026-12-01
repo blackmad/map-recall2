@@ -1,0 +1,558 @@
+{
+ "street": "Nieuwe Teertuinen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173207",
+   "addresses": [
+    "Nieuwe Teertuinen 17",
+    "Nieuwe Teertuinen 17C",
+    "Nieuwe Teertuinen 17B",
+    "Nieuwe Teertuinen 17A",
+    "Nieuwe Teertuinen 17N",
+    "Nieuwe Teertuinen 17M",
+    "Nieuwe Teertuinen 17P",
+    "Nieuwe Teertuinen 17S",
+    "Nieuwe Teertuinen 17R",
+    "Nieuwe Teertuinen 17L",
+    "Nieuwe Teertuinen 17E",
+    "Nieuwe Teertuinen 17D",
+    "Nieuwe Teertuinen 17F",
+    "Nieuwe Teertuinen 17K",
+    "Nieuwe Teertuinen 17G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 17",
+     "use": "industriefunctie",
+     "areaM2": 851,
+     "bagId": "0363010000757967"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17C",
+     "use": "industriefunctie",
+     "areaM2": 79,
+     "bagId": "0363010012064046"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012064047"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012064048"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17N",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010012064049"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17M",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010012064050"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17P",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012064051"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17S",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010012064052"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17R",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010012064053"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17L",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010012064054"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17E",
+     "use": "industriefunctie",
+     "areaM2": 14,
+     "bagId": "0363010012064055"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17D",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010012064056"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17F",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010012064057"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17K",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010012064058"
+    },
+    {
+     "address": "Nieuwe Teertuinen 17G",
+     "use": "industriefunctie",
+     "areaM2": 59,
+     "bagId": "0363010012064059"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173409",
+   "addresses": [
+    "Nieuwe Teertuinen 15A",
+    "Nieuwe Teertuinen 15B",
+    "Nieuwe Teertuinen 15C",
+    "Nieuwe Teertuinen 15D",
+    "Nieuwe Teertuinen 15E",
+    "Nieuwe Teertuinen 15F",
+    "Nieuwe Teertuinen 15G",
+    "Nieuwe Teertuinen 15H",
+    "Nieuwe Teertuinen 15K",
+    "Nieuwe Teertuinen 15L",
+    "Nieuwe Teertuinen 15M",
+    "Nieuwe Teertuinen 15N",
+    "Nieuwe Teertuinen 15P",
+    "Nieuwe Teertuinen 15R",
+    "Nieuwe Teertuinen 15S",
+    "Nieuwe Teertuinen 16A",
+    "Nieuwe Teertuinen 16B",
+    "Nieuwe Teertuinen 16C",
+    "Nieuwe Teertuinen 16D",
+    "Nieuwe Teertuinen 16E",
+    "Nieuwe Teertuinen 16F",
+    "Nieuwe Teertuinen 16G",
+    "Nieuwe Teertuinen 16H",
+    "Nieuwe Teertuinen 16K",
+    "Nieuwe Teertuinen 16L",
+    "Nieuwe Teertuinen 16M",
+    "Nieuwe Teertuinen 16N",
+    "Nieuwe Teertuinen 16P",
+    "Nieuwe Teertuinen 16R",
+    "Nieuwe Teertuinen 16T",
+    "Nieuwe Teertuinen 16U"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 16A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001021806"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001021807"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001021808"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021809"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021816"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001021817"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021818"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15G",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021819"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001021820"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021821"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15L",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021822"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15M",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001021823"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15N",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021824"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15P",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001021825"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15R",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001021826"
+    },
+    {
+     "address": "Nieuwe Teertuinen 15S",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001021827"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001021828"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001021829"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001021830"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021831"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001021832"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001021833"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021834"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16K",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001021835"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16L",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001021836"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16M",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021837"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16N",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001021838"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16P",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001021839"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16R",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021840"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16T",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021841"
+    },
+    {
+     "address": "Nieuwe Teertuinen 16U",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001021842"
+    }
+   ],
+   "units": 31,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417760060,
+     "lngLat": [
+      4.885438,
+      52.3859808
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10926",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173212",
+   "addresses": [
+    "Nieuwe Teertuinen 11A",
+    "Nieuwe Teertuinen 11B",
+    "Nieuwe Teertuinen 11C",
+    "Nieuwe Teertuinen 11D",
+    "Nieuwe Teertuinen 11E",
+    "Nieuwe Teertuinen 11F",
+    "Nieuwe Teertuinen 12A",
+    "Nieuwe Teertuinen 12B",
+    "Nieuwe Teertuinen 12C",
+    "Nieuwe Teertuinen 12D",
+    "Nieuwe Teertuinen 12E",
+    "Nieuwe Teertuinen 12F",
+    "Nieuwe Teertuinen 13E",
+    "Nieuwe Teertuinen 13A",
+    "Nieuwe Teertuinen 13B",
+    "Nieuwe Teertuinen 13C",
+    "Nieuwe Teertuinen 13D",
+    "Nieuwe Teertuinen 14A",
+    "Nieuwe Teertuinen 14B",
+    "Nieuwe Teertuinen 14C",
+    "Nieuwe Teertuinen 14D",
+    "Nieuwe Teertuinen 14E",
+    "Nieuwe Teertuinen 14F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 11A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000674184"
+    },
+    {
+     "address": "Nieuwe Teertuinen 11B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000674185"
+    },
+    {
+     "address": "Nieuwe Teertuinen 11C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000696671"
+    },
+    {
+     "address": "Nieuwe Teertuinen 11D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000696672"
+    },
+    {
+     "address": "Nieuwe Teertuinen 11E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000755303"
+    },
+    {
+     "address": "Nieuwe Teertuinen 12A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000755334"
+    },
+    {
+     "address": "Nieuwe Teertuinen 12B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000756013"
+    },
+    {
+     "address": "Nieuwe Teertuinen 12C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000756014"
+    },
+    {
+     "address": "Nieuwe Teertuinen 12D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000756015"
+    },
+    {
+     "address": "Nieuwe Teertuinen 12E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000766702"
+    },
+    {
+     "address": "Nieuwe Teertuinen 13E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000767817"
+    },
+    {
+     "address": "Nieuwe Teertuinen 13A",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000770915"
+    },
+    {
+     "address": "Nieuwe Teertuinen 13B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000770916"
+    },
+    {
+     "address": "Nieuwe Teertuinen 13C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000795829"
+    },
+    {
+     "address": "Nieuwe Teertuinen 13D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000804555"
+    },
+    {
+     "address": "Nieuwe Teertuinen 14A",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000804556"
+    },
+    {
+     "address": "Nieuwe Teertuinen 14B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000804557"
+    },
+    {
+     "address": "Nieuwe Teertuinen 14C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000944213"
+    },
+    {
+     "address": "Nieuwe Teertuinen 14D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000944214"
+    },
+    {
+     "address": "Nieuwe Teertuinen 14E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000944215"
+    },
+    {
+     "address": "Nieuwe Teertuinen 11F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000984838"
+    },
+    {
+     "address": "Nieuwe Teertuinen 12F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000984839"
+    },
+    {
+     "address": "Nieuwe Teertuinen 14F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000984840"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2745487681,
+     "lngLat": [
+      4.8853775,
+      52.3861908
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12A",
+      "addr:postcode": "1013LV",
+      "addr:street": "Nieuwe Teertuinen",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "apartment",
+      "website": "https://eatbu.nl/central-amp-quiet-canal-apartment-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "street": "Galgenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167865",
+   "addresses": [
+    "Galgenstraat 12",
+    "Galgenstraat 14",
+    "Galgenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Galgenstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000996066"
+    },
+    {
+     "address": "Galgenstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000996067"
+    },
+    {
+     "address": "Galgenstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000996068"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176907",
+   "addresses": [
+    "Galgenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Galgenstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000641624"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176906",
+   "addresses": [
+    "Galgenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Galgenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000641623"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176908",
+   "addresses": [
+    "Galgenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Galgenstraat 6-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000641620"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176901",
+   "addresses": [
+    "Galgenstraat 4B",
+    "Galgenstraat 4C",
+    "Galgenstraat 4E",
+    "Galgenstraat 4H",
+    "Galgenstraat 4F",
+    "Galgenstraat 4A",
+    "Galgenstraat 4D",
+    "Galgenstraat 4G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Galgenstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000641614"
+    },
+    {
+     "address": "Galgenstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000641615"
+    },
+    {
+     "address": "Galgenstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000641617"
+    },
+    {
+     "address": "Galgenstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000641619"
+    },
+    {
+     "address": "Galgenstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000988541"
+    },
+    {
+     "address": "Prinseneiland 3",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000783447"
+    },
+    {
+     "address": "Galgenstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000641613"
+    },
+    {
+     "address": "Galgenstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000641616"
+    },
+    {
+     "address": "Galgenstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000641618"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

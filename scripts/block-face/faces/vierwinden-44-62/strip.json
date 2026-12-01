@@ -1,0 +1,92 @@
+{
+ "face": "vierwinden-44-62",
+ "image": "staging/block-face/vierwinden-44-62/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 903,
+ "height": 602,
+ "groundNAP": 1.435,
+ "heightM": 15.06,
+ "frame": {
+  "midRD": [
+   121017.66331250001,
+   488995.32075
+  ],
+  "uRD": [
+   0.9965295340314777,
+   0.08323994115210419
+  ],
+  "nRD": [
+   0.08323994115210419,
+   -0.9965295340314777
+  ]
+ },
+ "x0M": -10.12,
+ "x1M": 12.45,
+ "date": "2019-05-14",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012176998",
+   "x0M": -10.12,
+   "x1M": -1.25,
+   "px": [
+    0,
+    355
+   ],
+   "date": "2019-05-14",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001182_pano_0000_001561",
+     "timestamp": "2019-05-14T09:18:30.932790Z",
+     "distanceM": 8.5,
+     "obliquityDeg": 33.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176989",
+   "x0M": -1.09,
+   "x1M": 12.45,
+   "px": [
+    361,
+    903
+   ],
+   "date": "2019-05-14",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001182_pano_0000_001561",
+     "timestamp": "2019-05-14T09:18:30.932790Z",
+     "distanceM": 9.9,
+     "obliquityDeg": 43.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-01-18": 0,
+  "2018-05-02": 0,
+  "2017-03-27": 0,
+  "2024-11-21": 0,
+  "2020-08-31": 0,
+  "2025-06-17": 0,
+  "2019-05-14": 1,
+  "2021-03-19": 0,
+  "2016-06-09": 0,
+  "2022-04-22": 0,
+  "2022-06-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

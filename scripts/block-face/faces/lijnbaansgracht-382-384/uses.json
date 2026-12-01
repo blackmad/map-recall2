@@ -1,0 +1,53 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179979",
+   "addresses": [
+    "Lijnbaansgracht 382"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 382-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000724471"
+    },
+    {
+     "address": "Lijnbaansgracht 382-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000724472"
+    },
+    {
+     "address": "Lijnbaansgracht 382-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012145445"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180060",
+   "addresses": [
+    "Lijnbaansgracht 384"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 384",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000724479"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

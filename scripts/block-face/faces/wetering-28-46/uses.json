@@ -1,0 +1,144 @@
+{
+ "street": "Weteringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176834",
+   "addresses": [
+    "Weteringstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 21,
+     "bagId": "0363010001005057"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176830",
+   "addresses": [
+    "Weteringstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001019105"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176831",
+   "addresses": [
+    "Weteringstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000867697"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171972",
+   "addresses": [
+    "Weteringstraat 36",
+    "Weteringstraat 38",
+    "Weteringstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000949532"
+    },
+    {
+     "address": "Weteringstraat 36",
+     "use": "kantoorfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001001994"
+    },
+    {
+     "address": "Weteringstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001001995"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171978",
+   "addresses": [
+    "Weteringstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 34-H",
+     "use": "industriefunctie",
+     "areaM2": 88,
+     "bagId": "0363010000867685"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177373",
+   "addresses": [
+    "Weteringstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000867683"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177374",
+   "addresses": [
+    "Weteringstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000867681"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177616",
+   "addresses": [
+    "Weteringstraat 28"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

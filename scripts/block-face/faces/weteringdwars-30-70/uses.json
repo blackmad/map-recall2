@@ -1,0 +1,374 @@
+{
+ "street": "Eerste Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176042",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 60-H",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000549501"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167547",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 56",
+    "Eerste Weteringdwarsstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 56-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000784517"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000784518"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167546",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 54A",
+    "Eerste Weteringdwarsstraat 54B",
+    "Eerste Weteringdwarsstraat 54C",
+    "Eerste Weteringdwarsstraat 54E",
+    "Eerste Weteringdwarsstraat 54D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001020073"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001020074"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001020075"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 54E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001020077"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001020076"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175104",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 50",
+    "Eerste Weteringdwarsstraat 50A",
+    "Eerste Weteringdwarsstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 50A",
+     "use": "kantoorfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000549481"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4571940319,
+     "lngLat": [
+      4.8900889,
+      52.3616473
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50-52",
+      "addr:postcode": "1017TP",
+      "addr:street": "Eerste Weteringdwarsstraat",
+      "amenity": "school",
+      "name": "Instituto Latino",
+      "office": "educational_institution",
+      "opening_hours": "09:00-22:00",
+      "phone": "+31 20 337 0631",
+      "website": "https://www.ilatino.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175914",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 48A",
+    "Eerste Weteringdwarsstraat 48B",
+    "Eerste Weteringdwarsstraat 48C",
+    "Eerste Weteringdwarsstraat 48D",
+    "Eerste Weteringdwarsstraat 48E",
+    "Eerste Weteringdwarsstraat 48F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000549473"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000549474"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000549475"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000549476"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 48E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000549477"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 48F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000549478"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175913",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 44C",
+    "Eerste Weteringdwarsstraat 44A",
+    "Eerste Weteringdwarsstraat 44E",
+    "Eerste Weteringdwarsstraat 44G",
+    "Eerste Weteringdwarsstraat 44B",
+    "Eerste Weteringdwarsstraat 44K",
+    "Eerste Weteringdwarsstraat 44D",
+    "Eerste Weteringdwarsstraat 44F",
+    "Eerste Weteringdwarsstraat 44H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000549462"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549463"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000549464"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000549465"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549466"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44K",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549467"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549468"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44F",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549469"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 44H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001022110"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4194035076,
+     "lngLat": [
+      4.8899003,
+      52.3617
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44K",
+      "addr:postcode": "1017TP",
+      "addr:street": "Eerste Weteringdwarsstraat",
+      "name": "Fundadore Travels",
+      "opening_hours": "Mo-Sa 10:00-17:00; Sa 12:00-16:00",
+      "phone": "+31 20 624 5558",
+      "shop": "travel_agency",
+      "website": "https://www.fundadore.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175915",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 38",
+    "Eerste Weteringdwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 38-H",
+     "use": "industriefunctie",
+     "areaM2": 142,
+     "bagId": "0363010000549447"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 42-H",
+     "use": "industriefunctie",
+     "areaM2": 142,
+     "bagId": "0363010012083863"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175916",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 36"
+   ],
+   "groundUnits": [],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175896",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001171589"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175105",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000979711"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175106",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 30C",
+    "Eerste Weteringdwarsstraat 30B",
+    "Eerste Weteringdwarsstraat 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 30C",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010001024617"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000549427"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001024616"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

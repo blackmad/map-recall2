@@ -1,0 +1,129 @@
+{
+ "street": "Nieuwe Looiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180326",
+   "addresses": [
+    "Nieuwe Looiersstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 53",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1288,
+     "bagId": "0363010000757135"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180329",
+   "addresses": [
+    "Nieuwe Looiersstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 69-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757153"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180330",
+   "addresses": [
+    "Nieuwe Looiersstraat 71A",
+    "Nieuwe Looiersstraat 71B",
+    "Nieuwe Looiersstraat 71C",
+    "Nieuwe Looiersstraat 71D",
+    "Nieuwe Looiersstraat 71E",
+    "Nieuwe Looiersstraat 71F",
+    "Nieuwe Looiersstraat 71G",
+    "Nieuwe Looiersstraat 71H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001165473"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001165474"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001165475"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001165476"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001165477"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001165478"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71G",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001165479"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 71H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001165480"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171720",
+   "addresses": [
+    "Nieuwe Looiersstraat 73",
+    "Nieuwe Looiersstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001030088"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010001030089"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

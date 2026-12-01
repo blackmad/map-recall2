@@ -1,0 +1,309 @@
+{
+ "street": "Weteringschans",
+ "seed": "0363100012172129",
+ "members": [
+  "0363100012172130",
+  "0363100012172129"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012172643 40.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012173420 38.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012160688",
+   "reason": "frontage 126.9 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012161425",
+   "reason": "frontage 136.0 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012164343",
+   "reason": "frontage 98.2 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012166899",
+   "reason": "frontage 105.4 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012169478",
+   "reason": "frontage 69.9 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012169480",
+   "reason": "frontage 66.7 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012169497",
+   "reason": "sightline to Weteringschans crosses 0363100012172185"
+  },
+  {
+   "pandId": "0363100012169498",
+   "reason": "sightline to Weteringschans crosses 0363100012172184"
+  },
+  {
+   "pandId": "0363100012169541",
+   "reason": "frontage 71.7 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012169563",
+   "reason": "sightline to Weteringschans crosses 0363100012169553"
+  },
+  {
+   "pandId": "0363100012169570",
+   "reason": "sightline to Weteringschans crosses 0363100012169474"
+  },
+  {
+   "pandId": "0363100012169571",
+   "reason": "frontage 70.5 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012170883",
+   "reason": "no frontage on Weteringschans: No footprint edge faces Weteringschans"
+  },
+  {
+   "pandId": "0363100012172040",
+   "reason": "frontage 78.1 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172137",
+   "reason": "sightline to Weteringschans crosses 0363100012172139"
+  },
+  {
+   "pandId": "0363100012172188",
+   "reason": "sightline to Weteringschans crosses 0363100012172186"
+  },
+  {
+   "pandId": "0363100012172189",
+   "reason": "sightline to Weteringschans crosses 0363100012172187"
+  },
+  {
+   "pandId": "0363100012172190",
+   "reason": "sightline to Weteringschans crosses 0363100012172192"
+  },
+  {
+   "pandId": "0363100012172191",
+   "reason": "sightline to Weteringschans crosses 0363100012172134"
+  },
+  {
+   "pandId": "0363100012172193",
+   "reason": "sightline to Weteringschans crosses 0363100012172135"
+  },
+  {
+   "pandId": "0363100012172194",
+   "reason": "sightline to Weteringschans crosses 0363100012172136"
+  },
+  {
+   "pandId": "0363100012172714",
+   "reason": "sightline to Weteringschans crosses 0363100012172723"
+  },
+  {
+   "pandId": "0363100012172719",
+   "reason": "sightline to Weteringschans crosses 0363100012172716"
+  },
+  {
+   "pandId": "0363100012172720",
+   "reason": "sightline to Weteringschans crosses 0363100012172727"
+  },
+  {
+   "pandId": "0363100012172721",
+   "reason": "sightline to Weteringschans crosses 0363100012172726"
+  },
+  {
+   "pandId": "0363100012172722",
+   "reason": "sightline to Weteringschans crosses 0363100012172725"
+  },
+  {
+   "pandId": "0363100012172728",
+   "reason": "frontage 70.9 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172729",
+   "reason": "frontage 66.7 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172730",
+   "reason": "frontage 75.5 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172731",
+   "reason": "frontage 69.1 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172732",
+   "reason": "frontage 58.5 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172809",
+   "reason": "frontage 58.7 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172810",
+   "reason": "frontage 53.6 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172811",
+   "reason": "frontage 62.7 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172812",
+   "reason": "frontage 50.6 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012172813",
+   "reason": "sightline to Weteringschans crosses 0363100012169476"
+  },
+  {
+   "pandId": "0363100012187967",
+   "reason": "frontage 98.6 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012236473",
+   "reason": "frontage 112.3 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012236673",
+   "reason": "frontage 81.6 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012237298",
+   "reason": "frontage 88.6 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012570123",
+   "reason": "frontage 72.8 m from Weteringschans"
+  },
+  {
+   "pandId": "0363100012169474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169476",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169553",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169564",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172134",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172135",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172136",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172184",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172185",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172186",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172187",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172192",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172715",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172716",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172717",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172723",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172726",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172727",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172130",
+   "alongM": -7.49,
+   "widthM": 7.33,
+   "eavesM": 18.4,
+   "roofMaxM": 22.11,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172129",
+   "alongM": 0,
+   "widthM": 7.7,
+   "eavesM": 15.66,
+   "roofMaxM": 21.06,
+   "storeys3dbag": 0,
+   "builtYear": 1884,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

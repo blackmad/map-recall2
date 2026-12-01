@@ -1,0 +1,94 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180103",
+   "addresses": [
+    "Lijnbaansgracht 336",
+    "Lijnbaansgracht 337"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 336",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000724416"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180172",
+   "addresses": [
+    "Lijnbaansgracht 338",
+    "Lijnbaansgracht 339"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 338-H",
+     "use": "industriefunctie",
+     "areaM2": 135,
+     "bagId": "0363010000724420"
+    },
+    {
+     "address": "Lijnbaansgracht 339-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000970131"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168097",
+   "addresses": [
+    "Lijnbaansgracht 340",
+    "Lijnbaansgracht 341A",
+    "Lijnbaansgracht 341B",
+    "Lijnbaansgracht 341C",
+    "Lijnbaansgracht 341D",
+    "Lijnbaansgracht 341E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 340",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000724425"
+    },
+    {
+     "address": "Lijnbaansgracht 341A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000724426"
+    },
+    {
+     "address": "Lijnbaansgracht 341C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000724428"
+    },
+    {
+     "address": "Lijnbaansgracht 341D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000724429"
+    },
+    {
+     "address": "Lijnbaansgracht 341E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000724430"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

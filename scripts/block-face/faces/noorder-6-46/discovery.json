@@ -1,0 +1,558 @@
+{
+ "street": "Noorderstraat",
+ "seed": "0363100012165041",
+ "members": [
+  "0363100012179121",
+  "0363100012179120",
+  "0363100012165041"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012178250 22.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012165041 (face continues: 252762)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165037",
+   "reason": "frontage 30.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012165038",
+   "reason": "frontage 34.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168098",
+   "reason": "frontage 40.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168099",
+   "reason": "sightline to Noorderstraat crosses 0363100012168100"
+  },
+  {
+   "pandId": "0363100012168249",
+   "reason": "frontage 33.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168252",
+   "reason": "sightline to Noorderstraat crosses 0363100012179119"
+  },
+  {
+   "pandId": "0363100012168253",
+   "reason": "sightline to Noorderstraat crosses 0363100012168252"
+  },
+  {
+   "pandId": "0363100012168255",
+   "reason": "sightline to Noorderstraat crosses 0363100012168248"
+  },
+  {
+   "pandId": "0363100012168386",
+   "reason": "frontage 72.5 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168453",
+   "reason": "frontage 94.9 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168459",
+   "reason": "frontage 94.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168490",
+   "reason": "frontage 59.9 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168491",
+   "reason": "frontage 76.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168493",
+   "reason": "frontage 95.3 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168500",
+   "reason": "sightline to Noorderstraat crosses 0363100012252762"
+  },
+  {
+   "pandId": "0363100012168501",
+   "reason": "frontage 35.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175478",
+   "reason": "frontage 90.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175479",
+   "reason": "frontage 76.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175480",
+   "reason": "frontage 86.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175481",
+   "reason": "frontage 60.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175482",
+   "reason": "frontage 52.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175483",
+   "reason": "frontage 103.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175541",
+   "reason": "frontage 99.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175542",
+   "reason": "frontage 44.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175720",
+   "reason": "frontage 81.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175724",
+   "reason": "frontage 76.3 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175794",
+   "reason": "frontage 76.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012175796",
+   "reason": "frontage 94.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012176050",
+   "reason": "frontage 37.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012178254",
+   "reason": "sightline to Noorderstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012178257",
+   "reason": "frontage 71.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012178258",
+   "reason": "frontage 71.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179117",
+   "reason": "sightline to Noorderstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012179118",
+   "reason": "frontage 70.6 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179158",
+   "reason": "frontage 32.5 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179159",
+   "reason": "frontage 33.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179160",
+   "reason": "frontage 36.3 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179162",
+   "reason": "frontage 33.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179163",
+   "reason": "sightline to Noorderstraat crosses 0363100012168254"
+  },
+  {
+   "pandId": "0363100012179195",
+   "reason": "sightline to Noorderstraat crosses 0363100012168252"
+  },
+  {
+   "pandId": "0363100012179196",
+   "reason": "frontage 39.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179197",
+   "reason": "frontage 30.5 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179198",
+   "reason": "frontage 34.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179199",
+   "reason": "frontage 34.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179200",
+   "reason": "sightline to Noorderstraat crosses 0363100012168248"
+  },
+  {
+   "pandId": "0363100012179201",
+   "reason": "frontage 37.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179202",
+   "reason": "sightline to Noorderstraat crosses 0363100012179205"
+  },
+  {
+   "pandId": "0363100012179203",
+   "reason": "sightline to Noorderstraat crosses 0363100012179205"
+  },
+  {
+   "pandId": "0363100012179204",
+   "reason": "sightline to Noorderstraat crosses 0363100012168100"
+  },
+  {
+   "pandId": "0363100012179206",
+   "reason": "sightline to Noorderstraat crosses 0363100012168248"
+  },
+  {
+   "pandId": "0363100012179207",
+   "reason": "sightline to Noorderstraat crosses 0363100012168248"
+  },
+  {
+   "pandId": "0363100012179822",
+   "reason": "frontage 75.6 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179823",
+   "reason": "frontage 74.6 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179824",
+   "reason": "frontage 74.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179825",
+   "reason": "frontage 74.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179826",
+   "reason": "frontage 74.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179827",
+   "reason": "frontage 88.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179828",
+   "reason": "frontage 81.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179829",
+   "reason": "frontage 75.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179830",
+   "reason": "frontage 89.6 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179831",
+   "reason": "frontage 90.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179895",
+   "reason": "frontage 90.3 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179896",
+   "reason": "frontage 90.9 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179897",
+   "reason": "frontage 75.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179898",
+   "reason": "frontage 91.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179899",
+   "reason": "frontage 95.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179900",
+   "reason": "frontage 84.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179901",
+   "reason": "frontage 73.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179902",
+   "reason": "frontage 56.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179903",
+   "reason": "frontage 53.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179904",
+   "reason": "frontage 76.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179905",
+   "reason": "frontage 74.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179907",
+   "reason": "frontage 35.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179908",
+   "reason": "frontage 35.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179909",
+   "reason": "frontage 37.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179910",
+   "reason": "frontage 85.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179911",
+   "reason": "frontage 98.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179912",
+   "reason": "frontage 73.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179913",
+   "reason": "frontage 73.6 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179914",
+   "reason": "frontage 45.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179916",
+   "reason": "frontage 44.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179982",
+   "reason": "frontage 35.3 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179983",
+   "reason": "frontage 33.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179984",
+   "reason": "sightline to Noorderstraat crosses 0363100012179994"
+  },
+  {
+   "pandId": "0363100012179985",
+   "reason": "frontage 36.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179986",
+   "reason": "frontage 33.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179987",
+   "reason": "frontage 34.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179988",
+   "reason": "sightline to Noorderstraat crosses 0363100012180081"
+  },
+  {
+   "pandId": "0363100012179989",
+   "reason": "frontage 33.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179990",
+   "reason": "frontage 37.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179991",
+   "reason": "frontage 30.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179992",
+   "reason": "frontage 33.9 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012179998",
+   "reason": "sightline to Noorderstraat crosses 0363100012168502"
+  },
+  {
+   "pandId": "0363100012179999",
+   "reason": "frontage 31.5 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180000",
+   "reason": "frontage 37.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180001",
+   "reason": "frontage 40.2 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180003",
+   "reason": "sightline to Noorderstraat crosses 0363100012179996"
+  },
+  {
+   "pandId": "0363100012180078",
+   "reason": "sightline to Noorderstraat crosses 0363100012168502"
+  },
+  {
+   "pandId": "0363100012180079",
+   "reason": "sightline to Noorderstraat crosses 0363100012168502"
+  },
+  {
+   "pandId": "0363100012180084",
+   "reason": "sightline to Noorderstraat crosses 0363100012179915"
+  },
+  {
+   "pandId": "0363100012180085",
+   "reason": "frontage 37.1 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180415",
+   "reason": "frontage 70.9 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180416",
+   "reason": "frontage 70.7 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180417",
+   "reason": "frontage 85.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180418",
+   "reason": "frontage 71.8 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180419",
+   "reason": "frontage 71.4 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012180420",
+   "reason": "frontage 72.0 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012185846",
+   "reason": "sightline to Noorderstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100100091869",
+   "reason": "frontage 37.5 m from Noorderstraat"
+  },
+  {
+   "pandId": "0363100012168100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168248",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168254",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168503",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179205",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180004",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180081",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180082",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179121",
+   "alongM": -110.66,
+   "widthM": 6.87,
+   "eavesM": 7.3,
+   "roofMaxM": 14.58,
+   "storeys3dbag": 3,
+   "builtYear": 1969,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179120",
+   "alongM": -97.52,
+   "widthM": 12.65,
+   "eavesM": 8.8,
+   "roofMaxM": 12.68,
+   "storeys3dbag": 0,
+   "builtYear": 1767,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165041",
+   "alongM": 0,
+   "widthM": 12.81,
+   "eavesM": 8.94,
+   "roofMaxM": 15.27,
+   "storeys3dbag": 4,
+   "builtYear": 1670,
+   "uncertainty": []
+  }
+ ]
+}

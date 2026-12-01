@@ -1,0 +1,414 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171776",
+   "addresses": [
+    "Utrechtsestraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 122-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000956781"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012164500"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012164499"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000949720"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854842,
+     "lngLat": [
+      4.8990442,
+      52.3615406
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "122-H",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "cafe",
+      "check_date": "2024-07-26",
+      "contact:instagram": "https://www.instagram.com/flos_appetizing_ams",
+      "cuisine": "bagels",
+      "description": "Bagel deli & restoraunt",
+      "name": "Flo's Appetizing",
+      "opening_hours": "Tu-Su 09:00-16:00",
+      "source": "survey",
+      "source:date": "2014-02-11",
+      "website": "https://flosappetizing.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2737863279,
+     "lngLat": [
+      4.8989426,
+      52.3615224
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69",
+      "addr:postcode": "1017WC",
+      "addr:street": "Utrechtsedwarsstraat",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "apartment"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171774",
+   "addresses": [
+    "Utrechtsestraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 120-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000834634"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854795,
+     "lngLat": [
+      4.8990643,
+      52.3615917
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "120-H",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "disused:shop": "yes",
+      "name": "Artflor",
+      "opening_hours": "Mo-Tu 09:00-19:00; We 10:00-19:00; Th-Sa 09:00-19:00; Su 10:00-18:00",
+      "shop": "florist",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://flowersandpowers.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171775",
+   "addresses": [
+    "Utrechtsestraat 118A",
+    "Utrechtsestraat 118B",
+    "Utrechtsestraat 118C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 118A",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000989207"
+    },
+    {
+     "address": "Utrechtsestraat 118B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989209"
+    },
+    {
+     "address": "Utrechtsestraat 118C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000989210"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5493993720,
+     "lngLat": [
+      4.8990306,
+      52.3616242
+     ],
+     "tags": {
+      "check_date": "2023-04-17",
+      "name": "MaisonNL",
+      "shop": "interior_decoration",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178600",
+   "addresses": [
+    "Utrechtsestraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 116-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001001999"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854562,
+     "lngLat": [
+      4.8990138,
+      52.3616664
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "116-H",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-17",
+      "name": "Supermarket",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178604",
+   "addresses": [
+    "Utrechtsestraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 114",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001021273"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854524,
+     "lngLat": [
+      4.8989995,
+      52.3616934
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "114",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-26",
+      "name": "Ku Kitchen & Bar",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.kukitchen.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178526",
+   "addresses": [
+    "Utrechtsestraat 110A",
+    "Utrechtsestraat 110B",
+    "Utrechtsestraat 110C",
+    "Utrechtsestraat 110D",
+    "Utrechtsestraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 110A",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000834619"
+    },
+    {
+     "address": "Utrechtsestraat 110B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000834620"
+    },
+    {
+     "address": "Utrechtsestraat 110C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000834621"
+    },
+    {
+     "address": "Utrechtsestraat 110D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000834622"
+    },
+    {
+     "address": "Utrechtsestraat 112",
+     "use": "winkelfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000834624"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3414542006,
+     "lngLat": [
+      4.8989904,
+      52.3617737
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-07-26",
+      "name": "Elements Of Freedom",
+      "shop": "clothes",
+      "website": "https://elementsoffreedom.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12075696326,
+     "lngLat": [
+      4.8989992,
+      52.3617369
+     ],
+     "tags": {
+      "check_date": "2024-07-26",
+      "name": "Men's Room",
+      "shop": "hairdresser_supply"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178597",
+   "addresses": [
+    "Utrechtsestraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 108-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001172313"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3414542011,
+     "lngLat": [
+      4.8989722,
+      52.3618108
+     ],
+     "tags": {
+      "check_date": "2024-07-26",
+      "name": "Marije Buffing edelsmid",
+      "shop": "jewelry",
+      "toilets:wheelchair": "no",
+      "website": "https://www.marijebuffing.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178596",
+   "addresses": [
+    "Utrechtsestraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001172311"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3414542013,
+     "lngLat": [
+      4.8989585,
+      52.3618432
+     ],
+     "tags": {
+      "check_date": "2024-07-26",
+      "name": "TEYM",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

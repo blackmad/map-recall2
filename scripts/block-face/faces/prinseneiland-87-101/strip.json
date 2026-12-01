@@ -1,0 +1,194 @@
+{
+ "face": "prinseneiland-87-101",
+ "image": "staging/block-face/prinseneiland-87-101/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2304,
+ "height": 821,
+ "groundNAP": 1.599,
+ "heightM": 20.52,
+ "frame": {
+  "midRD": [
+   120919.515375,
+   488726.04006250005
+  ],
+  "uRD": [
+   -0.0720795234073647,
+   -0.9973988882615458
+  ],
+  "nRD": [
+   -0.9973988882615458,
+   0.0720795234073647
+  ]
+ },
+ "x0M": -31.43,
+ "x1M": 26.17,
+ "date": "2024-12-16",
+ "coverage": 0.13,
+ "spans": [
+  {
+   "pandId": "0363100012167857",
+   "x0M": -31.43,
+   "x1M": -19.32,
+   "px": [
+    0,
+    484
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241216_0911_Track50_Sphere_00008",
+     "timestamp": "2024-12-16T12:35:54Z",
+     "distanceM": 26.2,
+     "obliquityDeg": 20.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241216_0911_Track50_Sphere_00007",
+     "timestamp": "2024-12-16T12:35:54Z",
+     "distanceM": 21.7,
+     "obliquityDeg": 26.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241216_0911_Track50_Sphere_00006",
+     "timestamp": "2024-12-16T12:35:53Z",
+     "distanceM": 17.6,
+     "obliquityDeg": 34.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167851",
+   "x0M": -19.32,
+   "x1M": -10.44,
+   "px": [
+    485,
+    840
+   ],
+   "date": "2022-04-22",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002538_pano_0000_004618",
+     "timestamp": "2022-04-22T11:18:49.224660Z",
+     "distanceM": 28.8,
+     "obliquityDeg": 42,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167850",
+   "x0M": -10.44,
+   "x1M": -4.58,
+   "px": [
+    840,
+    1074
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167848",
+   "x0M": -4.59,
+   "x1M": 1.17,
+   "px": [
+    1074,
+    1304
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167847",
+   "x0M": 1.17,
+   "x1M": 6.85,
+   "px": [
+    1304,
+    1531
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167849",
+   "x0M": 6.85,
+   "x1M": 11.84,
+   "px": [
+    1532,
+    1731
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167846",
+   "x0M": 11.84,
+   "x1M": 17.11,
+   "px": [
+    1731,
+    1942
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012165108",
+   "x0M": 17.11,
+   "x1M": 26.17,
+   "px": [
+    1942,
+    2305
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-02": 1,
+  "2022-12-14": 0,
+  "2022-04-22": 1,
+  "2021-03-19": 1,
+  "2020-08-31": 1,
+  "2024-12-16": 1,
+  "2016-06-09": 1,
+  "2021-12-30": 0,
+  "2025-06-17": 1,
+  "2019-01-18": 1,
+  "2017-03-27": 1,
+  "2019-05-14": 1,
+  "2017-03-07": 0,
+  "2021-01-21": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012167850",
+   "0363100012167848",
+   "0363100012167847",
+   "0363100012167849",
+   "0363100012167846",
+   "0363100012165108"
+  ],
+  "seen": 0.25
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "6 plot(s) have no panorama with a clear sight line: 167850, 167848, 167847, 167849, 167846, 165108"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

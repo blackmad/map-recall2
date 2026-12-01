@@ -1,0 +1,101 @@
+{
+ "street": "Fokke Simonszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180058",
+   "addresses": [
+    "Fokke Simonszstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 98-H",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000638050"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180054",
+   "addresses": [
+    "Fokke Simonszstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 96-H",
+     "use": "industriefunctie",
+     "areaM2": 27,
+     "bagId": "0363010000638046"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180055",
+   "addresses": [
+    "Fokke Simonszstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 94-H",
+     "use": "industriefunctie",
+     "areaM2": 25,
+     "bagId": "0363010000638041"
+    },
+    {
+     "address": "Fokke Simonszstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012572649"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180056",
+   "addresses": [
+    "Fokke Simonszstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012572932"
+    },
+    {
+     "address": "Fokke Simonszstraat 92-H",
+     "use": "industriefunctie",
+     "areaM2": 26,
+     "bagId": "0363010000638038"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012251345",
+   "addresses": [
+    "Fokke Simonszstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 90-H",
+     "use": "industriefunctie",
+     "areaM2": 26,
+     "bagId": "0363010000638034"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

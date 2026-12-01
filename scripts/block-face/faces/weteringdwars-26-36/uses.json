@@ -1,0 +1,111 @@
+{
+ "street": "Derde Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168492",
+   "addresses": [
+    "Derde Weteringdwarsstraat 30",
+    "Derde Weteringdwarsstraat 34A",
+    "Derde Weteringdwarsstraat 34B",
+    "Derde Weteringdwarsstraat 34C",
+    "Derde Weteringdwarsstraat 34D",
+    "Derde Weteringdwarsstraat 36E",
+    "Derde Weteringdwarsstraat 36B",
+    "Derde Weteringdwarsstraat 36D",
+    "Derde Weteringdwarsstraat 36A",
+    "Derde Weteringdwarsstraat 36C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 30",
+     "use": "kantoorfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000556713"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000556716"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000556717"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000556718"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000556719"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000556737"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000556734"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000556736"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000556723"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000556735"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175080",
+   "addresses": [
+    "Derde Weteringdwarsstraat 26B",
+    "Derde Weteringdwarsstraat 26A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000556710"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000556709"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

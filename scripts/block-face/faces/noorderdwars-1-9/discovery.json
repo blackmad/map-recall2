@@ -1,0 +1,585 @@
+{
+ "street": "Noorderdwarsstraat",
+ "seed": "0363100012179151",
+ "members": [
+  "0363100012179151",
+  "0363100012179195",
+  "0363100012168253",
+  "0363100012168252"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179151 (face continues: 179152)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012168252 (face continues: 179119)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165037",
+   "reason": "frontage 53.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165038",
+   "reason": "frontage 47.3 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165041",
+   "reason": "frontage 33.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167478",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167479",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167480",
+   "reason": "frontage 80.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167481",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167487",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167904",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168098",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168099",
+   "reason": "frontage 47.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168100",
+   "reason": "frontage 41.3 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168109",
+   "reason": "frontage 51.8 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168240",
+   "reason": "frontage 54.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168241",
+   "reason": "frontage 45.5 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168246",
+   "reason": "frontage 89.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168247",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168252"
+  },
+  {
+   "pandId": "0363100012168249",
+   "reason": "frontage 54.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168251",
+   "reason": "frontage 45.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168254",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168248"
+  },
+  {
+   "pandId": "0363100012168318",
+   "reason": "frontage 62.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168387",
+   "reason": "frontage 81.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168392",
+   "reason": "frontage 90.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168452",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168453",
+   "reason": "frontage 46.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168454",
+   "reason": "frontage 43.5 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168455",
+   "reason": "frontage 43.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168456",
+   "reason": "frontage 42.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168457",
+   "reason": "frontage 54.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168458",
+   "reason": "frontage 44.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168459",
+   "reason": "frontage 49.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168460",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168461",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169076",
+   "reason": "frontage 81.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178190",
+   "reason": "frontage 46.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178251",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012178252",
+   "reason": "frontage 38.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178254",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012178255",
+   "reason": "frontage 45.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179110",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179111",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168247"
+  },
+  {
+   "pandId": "0363100012179112",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179113"
+  },
+  {
+   "pandId": "0363100012179113",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179119"
+  },
+  {
+   "pandId": "0363100012179114",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012179115",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168247"
+  },
+  {
+   "pandId": "0363100012179116",
+   "reason": "frontage 33.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179117",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012179120",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179121"
+  },
+  {
+   "pandId": "0363100012179150",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179152"
+  },
+  {
+   "pandId": "0363100012179153",
+   "reason": "frontage 53.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179154",
+   "reason": "frontage 47.8 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179155",
+   "reason": "frontage 50.5 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179157",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168253"
+  },
+  {
+   "pandId": "0363100012179158",
+   "reason": "frontage 43.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179159",
+   "reason": "frontage 38.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179160",
+   "reason": "frontage 34.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179161",
+   "reason": "frontage 45.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179162",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179163"
+  },
+  {
+   "pandId": "0363100012179163",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179198"
+  },
+  {
+   "pandId": "0363100012179164",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179150"
+  },
+  {
+   "pandId": "0363100012179165",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179150"
+  },
+  {
+   "pandId": "0363100012179166",
+   "reason": "frontage 33.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179167",
+   "reason": "frontage 37.5 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179168",
+   "reason": "frontage 41.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179169",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179150"
+  },
+  {
+   "pandId": "0363100012179170",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179150"
+  },
+  {
+   "pandId": "0363100012179171",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168253"
+  },
+  {
+   "pandId": "0363100012179172",
+   "reason": "frontage 31.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179198",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179196"
+  },
+  {
+   "pandId": "0363100012179201",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012179196"
+  },
+  {
+   "pandId": "0363100012179202",
+   "reason": "frontage 34.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179203",
+   "reason": "frontage 39.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179204",
+   "reason": "frontage 43.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179205",
+   "reason": "frontage 35.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179242",
+   "reason": "frontage 76.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179692",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179693",
+   "reason": "frontage 73.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179694",
+   "reason": "frontage 77.3 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179695",
+   "reason": "frontage 68.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179696",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179697",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179698",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179699",
+   "reason": "frontage 58.5 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179903",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179909",
+   "reason": "frontage 82.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179982",
+   "reason": "frontage 66.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179983",
+   "reason": "frontage 60.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179984",
+   "reason": "frontage 78.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179985",
+   "reason": "frontage 72.5 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179990",
+   "reason": "frontage 85.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179993",
+   "reason": "frontage 52.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179994",
+   "reason": "frontage 79.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179995",
+   "reason": "frontage 72.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179996",
+   "reason": "frontage 66.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180003",
+   "reason": "frontage 66.3 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180042",
+   "reason": "frontage 100.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180043",
+   "reason": "frontage 98.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180107",
+   "reason": "frontage 87.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180114",
+   "reason": "frontage 78.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180118",
+   "reason": "frontage 52.2 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180119",
+   "reason": "frontage 64.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180126",
+   "reason": "frontage 99.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180180",
+   "reason": "frontage 110.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180182",
+   "reason": "frontage 103.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180183",
+   "reason": "frontage 93.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180184",
+   "reason": "frontage 99.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180189",
+   "reason": "frontage 107.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180193",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180194",
+   "reason": "no frontage on Noorderdwarsstraat: No footprint edge faces Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180251",
+   "reason": "frontage 95.3 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180252",
+   "reason": "frontage 103.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180253",
+   "reason": "frontage 77.0 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180254",
+   "reason": "frontage 70.7 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180255",
+   "reason": "frontage 68.6 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180319",
+   "reason": "frontage 58.1 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180320",
+   "reason": "frontage 64.4 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180322",
+   "reason": "frontage 70.3 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180327",
+   "reason": "frontage 95.9 m from Noorderdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185845",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012185846",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012178250"
+  },
+  {
+   "pandId": "0363100012571892",
+   "reason": "sightline to Noorderdwarsstraat crosses 0363100012168253"
+  },
+  {
+   "pandId": "0363100012168248",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179197",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179199",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179200",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179206",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179207",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179151",
+   "alongM": 0,
+   "widthM": 9.4,
+   "eavesM": 11.29,
+   "roofMaxM": 14.95,
+   "storeys3dbag": 4,
+   "builtYear": 1721,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179195",
+   "alongM": 7.28,
+   "widthM": 5.15,
+   "eavesM": 11.26,
+   "roofMaxM": 13.5,
+   "storeys3dbag": 4,
+   "builtYear": 1708,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168253",
+   "alongM": 13.09,
+   "widthM": 6.47,
+   "eavesM": 14.22,
+   "roofMaxM": 16.36,
+   "storeys3dbag": 5,
+   "builtYear": 1739,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168252",
+   "alongM": 19.35,
+   "widthM": 6.04,
+   "eavesM": 13.1,
+   "roofMaxM": 17.17,
+   "storeys3dbag": 5,
+   "builtYear": 1802,
+   "uncertainty": []
+  }
+ ]
+}

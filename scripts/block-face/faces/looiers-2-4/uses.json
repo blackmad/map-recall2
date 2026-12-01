@@ -1,0 +1,41 @@
+{
+ "street": "Nieuwe Looiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175724",
+   "addresses": [
+    "Nieuwe Looiersstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000952809"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175479",
+   "addresses": [
+    "Nieuwe Looiersstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000936501"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

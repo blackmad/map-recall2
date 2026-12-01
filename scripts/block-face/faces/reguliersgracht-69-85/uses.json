@@ -1,0 +1,159 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171005",
+   "addresses": [
+    "Reguliersgracht 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 69",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000789339"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178484",
+   "addresses": [
+    "Reguliersgracht 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 71",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000789340"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178483",
+   "addresses": [
+    "Reguliersgracht 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 73-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000946400"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178482",
+   "addresses": [
+    "Reguliersgracht 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 75-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000789347"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177854",
+   "addresses": [
+    "Reguliersgracht 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 77-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000789357"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177810",
+   "addresses": [
+    "Reguliersgracht 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 79",
+     "use": "woonfunctie",
+     "areaM2": 259,
+     "bagId": "0363010001020740"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177811",
+   "addresses": [
+    "Reguliersgracht 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 83",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000789370"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177812",
+   "addresses": [
+    "Reguliersgracht 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 85-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000789374"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737864725,
+     "lngLat": [
+      4.8964232,
+      52.3610178
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85-H",
+      "addr:postcode": "1017LN",
+      "addr:street": "Reguliersgracht",
+      "name": "Mélanie Pigeaud",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "street": "Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182491",
+   "addresses": [
+    "Achtergracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 29",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000996279"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182487",
+   "addresses": [
+    "Achtergracht 31A",
+    "Achtergracht 31E",
+    "Achtergracht 31F",
+    "Achtergracht 31B",
+    "Achtergracht 31C",
+    "Achtergracht 31D",
+    "Achtergracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 31A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000558561"
+    },
+    {
+     "address": "Achtergracht 31E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000978871"
+    },
+    {
+     "address": "Achtergracht 31F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000970272"
+    },
+    {
+     "address": "Achtergracht 31B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989835"
+    },
+    {
+     "address": "Achtergracht 31C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989836"
+    },
+    {
+     "address": "Achtergracht 31D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989837"
+    },
+    {
+     "address": "Achtergracht 31",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012111915"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182488",
+   "addresses": [
+    "Achtergracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 33-H",
+     "use": "kantoorfunctie",
+     "areaM2": 18,
+     "bagId": "0363010000996282"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171535",
+   "addresses": [
+    "Achtergracht 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 35",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010001025357"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183023",
+   "addresses": [
+    "Achtergracht 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 39",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000558569"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183021",
+   "addresses": [
+    "Achtergracht 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 41",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000558570"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183022",
+   "addresses": [
+    "Achtergracht 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 43",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000558571"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183018",
+   "addresses": [
+    "Achtergracht 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 45-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001170217"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183020",
+   "addresses": [
+    "Achtergracht 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 314",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000567099"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

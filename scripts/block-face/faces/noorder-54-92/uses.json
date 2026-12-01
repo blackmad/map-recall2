@@ -1,0 +1,368 @@
+{
+ "street": "Noorderstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180109",
+   "addresses": [
+    "Noorderstraat 82A",
+    "Noorderstraat 82B",
+    "Noorderstraat 84A",
+    "Noorderstraat 84B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 82A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000753993"
+    },
+    {
+     "address": "Noorderstraat 82B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000753994"
+    },
+    {
+     "address": "Noorderstraat 84A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000753997"
+    },
+    {
+     "address": "Noorderstraat 84B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000753998"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180252",
+   "addresses": [
+    "Noorderstraat 80",
+    "Noorderstraat 80A",
+    "Noorderstraat 80D",
+    "Noorderstraat 80E",
+    "Noorderstraat 80B",
+    "Noorderstraat 80C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 80-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753987"
+    },
+    {
+     "address": "Noorderstraat 80A-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000947773"
+    },
+    {
+     "address": "Noorderstraat 80D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012065346"
+    },
+    {
+     "address": "Noorderstraat 80E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012065347"
+    },
+    {
+     "address": "Noorderstraat 80B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012065348"
+    },
+    {
+     "address": "Noorderstraat 80C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012065349"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180251",
+   "addresses": [
+    "Noorderstraat 78",
+    "Noorderstraat 78A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000996992"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180107",
+   "addresses": [
+    "Noorderstraat 76",
+    "Noorderstraat 76A",
+    "Noorderstraat 76C",
+    "Noorderstraat 76D",
+    "Noorderstraat 76B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000753973"
+    },
+    {
+     "address": "Noorderstraat 76C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012066842"
+    },
+    {
+     "address": "Noorderstraat 76D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012066843"
+    },
+    {
+     "address": "Noorderstraat 76B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012066845"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180114",
+   "addresses": [
+    "Noorderstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000753970"
+    },
+    {
+     "address": "Noorderstraat 74-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753971"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11030852107,
+     "lngLat": [
+      4.8950015,
+      52.3609941
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74",
+      "addr:postcode": "1017TW",
+      "addr:street": "Noorderstraat",
+      "email": "info@communesuites.com",
+      "name": "Commune Suites",
+      "phone": "+31 20 771 3008",
+      "tourism": "hotel",
+      "website": "https://communesuites.com",
+      "wikidata": "Q111875738"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180322",
+   "addresses": [
+    "Noorderstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000753964"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168318",
+   "addresses": [
+    "Noorderstraat 68",
+    "Noorderstraat 68A",
+    "Noorderstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000753954"
+    },
+    {
+     "address": "Noorderstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000753959"
+    },
+    {
+     "address": "Noorderstraat 68A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966301"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168240",
+   "addresses": [
+    "Noorderstraat 64",
+    "Noorderstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000753943"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178190",
+   "addresses": [
+    "Noorderstraat 62"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178252",
+   "addresses": [
+    "Noorderstraat 60A",
+    "Noorderstraat 60B",
+    "Noorderstraat 60C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 60A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000753929"
+    },
+    {
+     "address": "Noorderstraat 60B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000753930"
+    },
+    {
+     "address": "Noorderstraat 60C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000753931"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178251",
+   "addresses": [
+    "Noorderstraat 58A",
+    "Noorderstraat 58B",
+    "Noorderstraat 58C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000753923"
+    },
+    {
+     "address": "Noorderstraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000753924"
+    },
+    {
+     "address": "Noorderstraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000753925"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179114",
+   "addresses": [
+    "Noorderstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000753919"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185845",
+   "addresses": [
+    "Noorderstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 54-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000955241"
+    },
+    {
+     "address": "Noorderstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000955242"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

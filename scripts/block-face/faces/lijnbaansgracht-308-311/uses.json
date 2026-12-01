@@ -1,0 +1,167 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175476",
+   "addresses": [
+    "Lijnbaansgracht 308A",
+    "Lijnbaansgracht 308B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001014492"
+    },
+    {
+     "address": "Lijnbaansgracht 308A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001014493"
+    },
+    {
+     "address": "Lijnbaansgracht 308B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000854712"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737968037,
+     "lngLat": [
+      4.8912646,
+      52.3602052
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "amenity": "pub",
+      "name": "Le Patron",
+      "opening_hours": "Su-Th 12:00-01:00, Fr,Sa 12:00-03:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866275611,
+     "lngLat": [
+      4.8912863,
+      52.360242
+     ],
+     "tags": {
+      "addr:housenumber": "61-H",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2026-02-07",
+      "email": "info@washqueen.nl",
+      "laundry_service": "no",
+      "mobile": "+31 6 27843312",
+      "name": "Wash Queen Laundry",
+      "opening_hours": "24/7",
+      "phone": "+31 6 24120790",
+      "self_service": "yes",
+      "shop": "laundry",
+      "website": "https://washqueen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175474",
+   "addresses": [
+    "Lijnbaansgracht 310B",
+    "Lijnbaansgracht 310C",
+    "Lijnbaansgracht 310E",
+    "Lijnbaansgracht 310G",
+    "Lijnbaansgracht 310K",
+    "Lijnbaansgracht 310H",
+    "Lijnbaansgracht 310D",
+    "Lijnbaansgracht 310F",
+    "Lijnbaansgracht 310A",
+    "Lijnbaansgracht 311"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 311",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000694069"
+    },
+    {
+     "address": "Lijnbaansgracht 310B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000943857"
+    },
+    {
+     "address": "Lijnbaansgracht 310C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000943858"
+    },
+    {
+     "address": "Lijnbaansgracht 310E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000943860"
+    },
+    {
+     "address": "Lijnbaansgracht 310G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000943862"
+    },
+    {
+     "address": "Lijnbaansgracht 310K",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943863"
+    },
+    {
+     "address": "Lijnbaansgracht 310H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988694"
+    },
+    {
+     "address": "Lijnbaansgracht 310D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000943859"
+    },
+    {
+     "address": "Lijnbaansgracht 310F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000943861"
+    },
+    {
+     "address": "Lijnbaansgracht 310A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000943856"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

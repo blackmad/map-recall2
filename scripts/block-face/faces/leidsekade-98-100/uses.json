@@ -1,0 +1,148 @@
+{
+ "street": "Leidsekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012249036",
+   "addresses": [
+    "Leidsekade 98",
+    "Leidsekade 98C",
+    "Leidsekade 98D",
+    "Leidsekade 98A",
+    "Leidsekade 98B",
+    "Leidsekade 99",
+    "Leidsekade 99A",
+    "Leidsekade 99B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 35",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000721676"
+    },
+    {
+     "address": "Leidsekade 98",
+     "use": "kantoorfunctie",
+     "areaM2": 520,
+     "bagId": "0363010000721536"
+    },
+    {
+     "address": "Leidsekade 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000996990"
+    },
+    {
+     "address": "Leidsekade 99A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012155772"
+    },
+    {
+     "address": "Leidsekade 99B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012155773"
+    },
+    {
+     "address": "Leidsekade 98D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012171811"
+    },
+    {
+     "address": "Leidsekade 98A",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012154963"
+    },
+    {
+     "address": "Leidsekade 98B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012154964"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036495,
+     "lngLat": [
+      4.8818049,
+      52.363275
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "name": "Ivy",
+      "shop": "florist",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173450",
+   "addresses": [
+    "Leidsekade 100",
+    "Leidsekade 100A",
+    "Leidsekade 100C",
+    "Leidsekade 100D",
+    "Leidsekade 100E",
+    "Leidsekade 100F",
+    "Leidsekade 100B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekade 100A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012166736"
+    },
+    {
+     "address": "Leidsekade 100C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012166740"
+    },
+    {
+     "address": "Leidsekade 100D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012166742"
+    },
+    {
+     "address": "Leidsekade 100E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012166744"
+    },
+    {
+     "address": "Leidsekade 100F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012166746"
+    },
+    {
+     "address": "Leidsekade 100B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012166738"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

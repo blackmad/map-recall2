@@ -1,0 +1,421 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177050",
+   "addresses": [
+    "Prinseneiland 103",
+    "Prinseneiland 103A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 103-H",
+     "use": "industriefunctie",
+     "areaM2": 125,
+     "bagId": "0363010000783569"
+    },
+    {
+     "address": "Prinseneiland 103A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010011048100"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177051",
+   "addresses": [
+    "Prinseneiland 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 105-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000783571"
+    },
+    {
+     "address": "Prinseneiland 105-O",
+     "use": "industriefunctie",
+     "areaM2": 77,
+     "bagId": "0363010000783572"
+    },
+    {
+     "address": "Prinseneiland 105-H",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012108124"
+    },
+    {
+     "address": "Prinseneiland 105-H",
+     "use": "woonfunctie",
+     "areaM2": 226,
+     "bagId": "0363010012608174"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167829",
+   "addresses": [
+    "Prinseneiland 107A",
+    "Prinseneiland 107B",
+    "Prinseneiland 107C",
+    "Prinseneiland 107D",
+    "Prinseneiland 109A",
+    "Prinseneiland 109B",
+    "Prinseneiland 109C",
+    "Prinseneiland 109D",
+    "Prinseneiland 109E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 107A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000783575"
+    },
+    {
+     "address": "Prinseneiland 107B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000783576"
+    },
+    {
+     "address": "Prinseneiland 107C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000783577"
+    },
+    {
+     "address": "Prinseneiland 109A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000783580"
+    },
+    {
+     "address": "Prinseneiland 109B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000783581"
+    },
+    {
+     "address": "Prinseneiland 109C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000783582"
+    },
+    {
+     "address": "Prinseneiland 109D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000783583"
+    },
+    {
+     "address": "Prinseneiland 109E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000783584"
+    },
+    {
+     "address": "Prinseneiland 107D",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010001171404"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167830",
+   "addresses": [
+    "Prinseneiland 269",
+    "Prinseneiland 271",
+    "Prinseneiland 273",
+    "Prinseneiland 275",
+    "Prinseneiland 277",
+    "Prinseneiland 279",
+    "Prinseneiland 281",
+    "Prinseneiland 283",
+    "Prinseneiland 285"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 285",
+     "use": "kantoorfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000548059"
+    },
+    {
+     "address": "Prinseneiland 269",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000548060"
+    },
+    {
+     "address": "Prinseneiland 271",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000548075"
+    },
+    {
+     "address": "Prinseneiland 273",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000548076"
+    },
+    {
+     "address": "Prinseneiland 275",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000548077"
+    },
+    {
+     "address": "Prinseneiland 277",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000548078"
+    },
+    {
+     "address": "Prinseneiland 279",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000548079"
+    },
+    {
+     "address": "Prinseneiland 281",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000548080"
+    },
+    {
+     "address": "Prinseneiland 283",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000548081"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167839",
+   "addresses": [
+    "Prinseneiland 287",
+    "Prinseneiland 289",
+    "Prinseneiland 291",
+    "Prinseneiland 293",
+    "Prinseneiland 295",
+    "Prinseneiland 297",
+    "Prinseneiland 299",
+    "Prinseneiland 301",
+    "Prinseneiland 303"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 303",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000588705"
+    },
+    {
+     "address": "Prinseneiland 289",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000937656"
+    },
+    {
+     "address": "Prinseneiland 291",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000937657"
+    },
+    {
+     "address": "Prinseneiland 295",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000937659"
+    },
+    {
+     "address": "Prinseneiland 297",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000937660"
+    },
+    {
+     "address": "Prinseneiland 299",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000937661"
+    },
+    {
+     "address": "Prinseneiland 301",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000937662"
+    },
+    {
+     "address": "Prinseneiland 287",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000937655"
+    },
+    {
+     "address": "Prinseneiland 293",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000937658"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176820",
+   "addresses": [
+    "Prinseneiland 305",
+    "Prinseneiland 307",
+    "Prinseneiland 309",
+    "Prinseneiland 311",
+    "Prinseneiland 313",
+    "Prinseneiland 315",
+    "Prinseneiland 317",
+    "Prinseneiland 319",
+    "Prinseneiland 321"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 305",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010000841832"
+    },
+    {
+     "address": "Prinseneiland 313",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000937650"
+    },
+    {
+     "address": "Prinseneiland 315",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000937651"
+    },
+    {
+     "address": "Prinseneiland 317",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000937652"
+    },
+    {
+     "address": "Prinseneiland 307",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000841833"
+    },
+    {
+     "address": "Prinseneiland 309",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000841834"
+    },
+    {
+     "address": "Prinseneiland 311",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000937649"
+    },
+    {
+     "address": "Prinseneiland 321",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000937654"
+    },
+    {
+     "address": "Prinseneiland 319",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000937653"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176819",
+   "addresses": [
+    "Prinseneiland 323",
+    "Prinseneiland 325",
+    "Prinseneiland 327"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 323",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000783591"
+    },
+    {
+     "address": "Prinseneiland 325",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000783592"
+    },
+    {
+     "address": "Prinseneiland 327",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000783593"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167837",
+   "addresses": [
+    "Prinseneiland 329",
+    "Prinseneiland 331",
+    "Prinseneiland 333",
+    "Prinseneiland 335"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 329",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783594"
+    },
+    {
+     "address": "Prinseneiland 331",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783595"
+    },
+    {
+     "address": "Prinseneiland 333",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783596"
+    },
+    {
+     "address": "Prinseneiland 335",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783597"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

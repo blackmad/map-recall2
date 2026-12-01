@@ -1,0 +1,132 @@
+{
+ "street": "Nieuwe Teertuinen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173412",
+   "addresses": [
+    "Nieuwe Teertuinen 4C",
+    "Nieuwe Teertuinen 4B",
+    "Nieuwe Teertuinen 4A",
+    "Nieuwe Teertuinen 5A",
+    "Nieuwe Teertuinen 5B",
+    "Nieuwe Teertuinen 5C",
+    "Nieuwe Teertuinen 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 4C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000757959"
+    },
+    {
+     "address": "Nieuwe Teertuinen 5A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000757960"
+    },
+    {
+     "address": "Nieuwe Teertuinen 5B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000757961"
+    },
+    {
+     "address": "Nieuwe Teertuinen 5C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000757962"
+    },
+    {
+     "address": "Nieuwe Teertuinen 5D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000757963"
+    },
+    {
+     "address": "Nieuwe Teertuinen 4B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000757958"
+    },
+    {
+     "address": "Nieuwe Teertuinen 4A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000757957"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173411",
+   "addresses": [
+    "Nieuwe Teertuinen 2A",
+    "Nieuwe Teertuinen 2D",
+    "Nieuwe Teertuinen 2C",
+    "Nieuwe Teertuinen 2B",
+    "Nieuwe Teertuinen 3A",
+    "Nieuwe Teertuinen 3B",
+    "Nieuwe Teertuinen 3C",
+    "Nieuwe Teertuinen 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 2A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000757949"
+    },
+    {
+     "address": "Nieuwe Teertuinen 3A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000757953"
+    },
+    {
+     "address": "Nieuwe Teertuinen 3B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000757954"
+    },
+    {
+     "address": "Nieuwe Teertuinen 3C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000757955"
+    },
+    {
+     "address": "Nieuwe Teertuinen 3D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000757956"
+    },
+    {
+     "address": "Nieuwe Teertuinen 2D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000757952"
+    },
+    {
+     "address": "Nieuwe Teertuinen 2C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000757951"
+    },
+    {
+     "address": "Nieuwe Teertuinen 2B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000757950"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "street": "Leidsekade",
+ "seed": "0363100012249036",
+ "members": [
+  "0363100012249036",
+  "0363100012173450"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173450 (face continues: 168686 168685 173449)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012243136",
+   "reason": "frontage 37.3 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012249471",
+   "reason": "frontage 43.4 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012249472",
+   "reason": "frontage 38.7 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012249519",
+   "reason": "frontage 48.4 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012253734",
+   "reason": "sightline to Leidsekade crosses 0363100012249036"
+  },
+  {
+   "pandId": "0363100012254560",
+   "reason": "frontage 36.8 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012165488",
+   "reason": "sightline to Leidsekade crosses 0363100012168685"
+  },
+  {
+   "pandId": "0363100012168684",
+   "reason": "frontage 45.2 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012168688",
+   "reason": "frontage 61.3 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012168738",
+   "reason": "frontage 67.2 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012255075",
+   "reason": "frontage 122.3 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012168734",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169852",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169857",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173447",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012249036",
+   "alongM": 0,
+   "widthM": 15.52,
+   "eavesM": 17.03,
+   "roofMaxM": 20.83,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173450",
+   "alongM": 11.28,
+   "widthM": 7.11,
+   "eavesM": 17.8,
+   "roofMaxM": 20.28,
+   "storeys3dbag": 0,
+   "builtYear": 1885,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

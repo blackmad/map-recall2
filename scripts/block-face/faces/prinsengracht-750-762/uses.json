@@ -1,0 +1,249 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171008",
+   "addresses": [
+    "Prinsengracht 762",
+    "Prinsengracht 762A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 762A-HA",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001001671"
+    },
+    {
+     "address": "Prinsengracht 762A-HV",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001001672"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737863919,
+     "lngLat": [
+      4.897049,
+      52.3615143
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "762A-HA",
+      "addr:postcode": "1017LD",
+      "addr:street": "Prinsengracht",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Huisartsenpraktijk M.F. Huijgen",
+      "opening_hours": "Mo-Fr 08:00-20:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178560",
+   "addresses": [
+    "Prinsengracht 760A",
+    "Prinsengracht 760B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 760A",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001030330"
+    },
+    {
+     "address": "Prinsengracht 760B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001030331"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178566",
+   "addresses": [
+    "Prinsengracht 758"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 758",
+     "use": "woonfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000785368"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171729",
+   "addresses": [
+    "Prinsengracht 756"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 756",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1285,
+     "bagId": "0363010000785366"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 268453064,
+     "lngLat": [
+      4.8967827,
+      52.3612868
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "ecumenical",
+      "email": "zalen@stadsherstel.nl",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "De Duif",
+      "official_name": "Sint Willibrordus binnen de Veste",
+      "ref:bag": "0363100012171729",
+      "ref:rce": "4658",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1890",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.stadsherstel.nl/74/de-duif/",
+      "wheelchair": "yes",
+      "wikidata": "Q2050495",
+      "wikimedia_commons": "Category:De Duif, Amsterdam",
+      "wikipedia": "nl:De Duif (kerk)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 268453064,
+     "lngLat": [
+      4.8967827,
+      52.3612868
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "ecumenical",
+      "email": "zalen@stadsherstel.nl",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "De Duif",
+      "official_name": "Sint Willibrordus binnen de Veste",
+      "ref:bag": "0363100012171729",
+      "ref:rce": "4658",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1890",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.stadsherstel.nl/74/de-duif/",
+      "wheelchair": "yes",
+      "wikidata": "Q2050495",
+      "wikimedia_commons": "Category:De Duif, Amsterdam",
+      "wikipedia": "nl:De Duif (kerk)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171003",
+   "addresses": [
+    "Prinsengracht 754"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 754",
+     "use": "woonfunctie",
+     "areaM2": 441,
+     "bagId": "0363010000785361"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171004",
+   "addresses": [
+    "Prinsengracht 752"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 752-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001036952"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178562",
+   "addresses": [
+    "Prinsengracht 750"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 750-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000785352"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737863771,
+     "lngLat": [
+      4.8963894,
+      52.3614125
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "750-H",
+      "addr:postcode": "1017LD",
+      "addr:street": "Prinsengracht",
+      "check_date": "2023-04-24",
+      "name": "Amstelland",
+      "office": "estate_agent",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

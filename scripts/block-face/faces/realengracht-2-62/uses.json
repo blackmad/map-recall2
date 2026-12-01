@@ -1,0 +1,191 @@
+{
+ "street": "Realengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167597",
+   "addresses": [
+    "Realengracht 40",
+    "Realengracht 42",
+    "Realengracht 44",
+    "Realengracht 46",
+    "Realengracht 48",
+    "Realengracht 50",
+    "Realengracht 52",
+    "Realengracht 54",
+    "Realengracht 56",
+    "Realengracht 58",
+    "Realengracht 60",
+    "Realengracht 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Realengracht 40",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000788462"
+    },
+    {
+     "address": "Realengracht 42",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000788463"
+    },
+    {
+     "address": "Realengracht 44",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000788464"
+    },
+    {
+     "address": "Realengracht 46",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000788465"
+    },
+    {
+     "address": "Realengracht 52",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000788468"
+    },
+    {
+     "address": "Realengracht 48",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000788466"
+    },
+    {
+     "address": "Realengracht 50",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000788467"
+    },
+    {
+     "address": "Realengracht 54",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000788469"
+    },
+    {
+     "address": "Realengracht 56",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000788470"
+    },
+    {
+     "address": "Realengracht 58",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000788471"
+    },
+    {
+     "address": "Realengracht 62",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000788473"
+    },
+    {
+     "address": "Realengracht 60",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000788472"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168033",
+   "addresses": [
+    "Realengracht 22",
+    "Realengracht 24",
+    "Realengracht 26",
+    "Realengracht 28",
+    "Realengracht 30",
+    "Realengracht 32",
+    "Realengracht 34",
+    "Realengracht 36",
+    "Realengracht 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Realengracht 22",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000788449"
+    },
+    {
+     "address": "Realengracht 24",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000788451"
+    },
+    {
+     "address": "Realengracht 26",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000788452"
+    },
+    {
+     "address": "Realengracht 28",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000788456"
+    },
+    {
+     "address": "Realengracht 30",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000788457"
+    },
+    {
+     "address": "Realengracht 32",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000788458"
+    },
+    {
+     "address": "Realengracht 34",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000788459"
+    },
+    {
+     "address": "Realengracht 36",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000788460"
+    },
+    {
+     "address": "Realengracht 38",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000788461"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168035",
+   "addresses": [
+    "Realengracht 2",
+    "Realengracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Realengracht 3-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001025244"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

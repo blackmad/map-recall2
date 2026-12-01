@@ -1,0 +1,404 @@
+{
+ "street": "Grote Bickersstraat",
+ "seed": "0363100012176110",
+ "members": [
+  "0363100012176110",
+  "0363100012176107",
+  "0363100012176106",
+  "0363100012176112",
+  "0363100012176040"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012176110 (face continues: 167842 240942 176108 175941 175942 176115 176114 175943 176109)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176040 (face continues: 176039 176041 176037)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165006",
+   "reason": "frontage 53.6 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167581",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012167582",
+   "reason": "frontage 48.7 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167583",
+   "reason": "frontage 46.0 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167584",
+   "reason": "frontage 39.5 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167585",
+   "reason": "frontage 35.5 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167586",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012175937"
+  },
+  {
+   "pandId": "0363100012167590",
+   "reason": "frontage 34.7 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012175530",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175531",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175532",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175533",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175534",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175535",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175705",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175707",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175708",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175709",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175710",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175711",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175767",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175768",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175870",
+   "reason": "frontage 53.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012175871",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175872",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175873",
+   "reason": "frontage 53.3 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012175874",
+   "reason": "frontage 53.1 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012175934",
+   "reason": "frontage 30.2 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012175936",
+   "reason": "frontage 53.3 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167840",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012167842"
+  },
+  {
+   "pandId": "0363100012167841",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012167840"
+  },
+  {
+   "pandId": "0363100012167844",
+   "reason": "frontage 31.3 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167845",
+   "reason": "frontage 31.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012167859",
+   "reason": "frontage 104.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012175706",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012175713"
+  },
+  {
+   "pandId": "0363100012175939",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012175942"
+  },
+  {
+   "pandId": "0363100012175940",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012175943"
+  },
+  {
+   "pandId": "0363100012175944",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012175945",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012176036",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012165289"
+  },
+  {
+   "pandId": "0363100012185843",
+   "reason": "frontage 40.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176031",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012176040"
+  },
+  {
+   "pandId": "0363100012176032",
+   "reason": "frontage 32.1 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176033",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012176041"
+  },
+  {
+   "pandId": "0363100012176034",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012175941"
+  },
+  {
+   "pandId": "0363100012176038",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012176037"
+  },
+  {
+   "pandId": "0363100012176111",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012240942"
+  },
+  {
+   "pandId": "0363100012176193",
+   "reason": "frontage 32.2 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176258",
+   "reason": "frontage 39.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176259",
+   "reason": "frontage 32.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176260",
+   "reason": "frontage 39.5 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176263",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012176267"
+  },
+  {
+   "pandId": "0363100012176264",
+   "reason": "sightline to Grote Bickersstraat crosses 0363100012176269"
+  },
+  {
+   "pandId": "0363100012176807",
+   "reason": "frontage 84.9 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176817",
+   "reason": "frontage 79.3 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176822",
+   "reason": "frontage 78.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176893",
+   "reason": "frontage 104.9 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176900",
+   "reason": "frontage 78.8 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176901",
+   "reason": "frontage 104.8 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176903",
+   "reason": "frontage 105.0 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176905",
+   "reason": "frontage 105.2 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176917",
+   "reason": "frontage 90.3 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012176918",
+   "reason": "frontage 81.9 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012185774",
+   "reason": "frontage 77.1 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012185775",
+   "reason": "frontage 77.1 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012185776",
+   "reason": "frontage 77.2 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012185777",
+   "reason": "frontage 77.1 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012185921",
+   "reason": "frontage 77.0 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012185922",
+   "reason": "frontage 77.1 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012241975",
+   "reason": "frontage 37.4 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012241976",
+   "reason": "frontage 37.5 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100100091998",
+   "reason": "frontage 82.6 m from Grote Bickersstraat"
+  },
+  {
+   "pandId": "0363100012165007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175528",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175937",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176189",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176262",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176110",
+   "alongM": 0,
+   "widthM": 4.36,
+   "eavesM": 8.56,
+   "roofMaxM": 12.35,
+   "storeys3dbag": 4,
+   "builtYear": 1983,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176107",
+   "alongM": 5.82,
+   "widthM": 7.28,
+   "eavesM": 8.43,
+   "roofMaxM": 12.72,
+   "storeys3dbag": 3,
+   "builtYear": 1981,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176106",
+   "alongM": 11.39,
+   "widthM": 3.82,
+   "eavesM": 14.43,
+   "roofMaxM": 14.54,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176112",
+   "alongM": 17.7,
+   "widthM": 8.81,
+   "eavesM": 14.4,
+   "roofMaxM": 14.45,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176040",
+   "alongM": 25.24,
+   "widthM": 6.27,
+   "eavesM": 13.16,
+   "roofMaxM": 16.19,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": []
+  }
+ ]
+}

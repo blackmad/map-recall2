@@ -1,0 +1,159 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167860",
+   "addresses": [
+    "Prinseneiland 29",
+    "Prinseneiland 31",
+    "Prinseneiland 31A",
+    "Prinseneiland 31B",
+    "Prinseneiland 31C",
+    "Prinseneiland 31D",
+    "Prinseneiland 31E",
+    "Prinseneiland 31F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 31",
+     "use": "industriefunctie",
+     "areaM2": 181,
+     "bagId": "0363010000963096"
+    },
+    {
+     "address": "Prinseneiland 29",
+     "use": "industriefunctie",
+     "areaM2": 185,
+     "bagId": "0363010000976579"
+    },
+    {
+     "address": "Prinseneiland 31A",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010012101321"
+    },
+    {
+     "address": "Prinseneiland 31B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012101322"
+    },
+    {
+     "address": "Prinseneiland 31C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012101323"
+    },
+    {
+     "address": "Prinseneiland 31D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012101324"
+    },
+    {
+     "address": "Prinseneiland 31E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012101325"
+    },
+    {
+     "address": "Prinseneiland 31F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012101326"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167866",
+   "addresses": [
+    "Prinseneiland 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 33-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000783489"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167862",
+   "addresses": [
+    "Prinseneiland 35",
+    "Prinseneiland 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 35",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000980772"
+    },
+    {
+     "address": "Prinseneiland 37-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000980773"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167861",
+   "addresses": [
+    "Prinseneiland 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 39",
+     "use": "woonfunctie",
+     "areaM2": 246,
+     "bagId": "0363010000783500"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167864",
+   "addresses": [
+    "Prinseneiland 41A",
+    "Prinseneiland 41B",
+    "Prinseneiland 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 41A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001014250"
+    },
+    {
+     "address": "Prinseneiland 41B",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010001014251"
+    },
+    {
+     "address": "Prinseneiland 43",
+     "use": "kantoorfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001014252"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

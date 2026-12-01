@@ -1,0 +1,106 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167863",
+   "addresses": [
+    "Prinseneiland 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 49",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 540,
+     "bagId": "0363010010914390"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167854",
+   "addresses": [
+    "Prinseneiland 55A",
+    "Prinseneiland 55B",
+    "Prinseneiland 55C",
+    "Prinseneiland 55D",
+    "Prinseneiland 55E",
+    "Prinseneiland 55F",
+    "Prinseneiland 55G",
+    "Prinseneiland 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 55A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001017763"
+    },
+    {
+     "address": "Prinseneiland 55B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001017764"
+    },
+    {
+     "address": "Prinseneiland 55C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001017765"
+    },
+    {
+     "address": "Prinseneiland 55D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001017766"
+    },
+    {
+     "address": "Prinseneiland 55E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001017767"
+    },
+    {
+     "address": "Prinseneiland 55F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001017768"
+    },
+    {
+     "address": "Prinseneiland 55G",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001017770"
+    },
+    {
+     "address": "Prinseneiland 57",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001017771"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177318",
+   "addresses": [
+    "Prinseneiland 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 59",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000943866"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

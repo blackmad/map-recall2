@@ -1,0 +1,154 @@
+{
+ "street": "Leidseplein",
+ "seed": "0363100012165488",
+ "members": [
+  "0363100012165488",
+  "0363100012253734"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012255075 77.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012253734 (face continues: 249036)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168685",
+   "reason": "frontage 44.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168686",
+   "reason": "frontage 37.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169858",
+   "reason": "frontage 52.1 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173449",
+   "reason": "frontage 51.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173450",
+   "reason": "frontage 30.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012249471",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012249472",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012249519",
+   "reason": "frontage 65.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168684",
+   "reason": "frontage 65.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168688",
+   "reason": "frontage 82.0 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169640",
+   "reason": "frontage 39.1 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169648",
+   "reason": "sightline to Leidseplein crosses 0363100012174476"
+  },
+  {
+   "pandId": "0363100012173447",
+   "reason": "frontage 52.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174383",
+   "reason": "frontage 132.2 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174384",
+   "reason": "frontage 116.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174385",
+   "reason": "sightline to Leidseplein crosses 0363100012168742"
+  },
+  {
+   "pandId": "0363100012174390",
+   "reason": "frontage 63.1 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174391",
+   "reason": "frontage 55.0 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174392",
+   "reason": "frontage 42.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174393",
+   "reason": "frontage 33.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174394",
+   "reason": "frontage 32.9 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174476",
+   "reason": "sightline to Leidseplein crosses 0363100012174477"
+  },
+  {
+   "pandId": "0363100012174477",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012168734",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168738",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174479",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165488",
+   "alongM": 0,
+   "widthM": 52.04,
+   "eavesM": 21.32,
+   "roofMaxM": 38.57,
+   "storeys3dbag": 0,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012253734",
+   "alongM": 29.61,
+   "widthM": 7.23,
+   "eavesM": 17.33,
+   "roofMaxM": 21.26,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  }
+ ]
+}

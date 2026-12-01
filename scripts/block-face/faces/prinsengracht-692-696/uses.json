@@ -1,0 +1,57 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179196",
+   "addresses": [
+    "Prinsengracht 696"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 696-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000785222"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179198",
+   "addresses": [
+    "Prinsengracht 694"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 694",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000785221"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179201",
+   "addresses": [
+    "Prinsengracht 692"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 692",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000785220"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

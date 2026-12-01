@@ -1,0 +1,257 @@
+{
+ "street": "Bickersgracht",
+ "seed": "0363100012176265",
+ "members": [
+  "0363100012176268",
+  "0363100012176186",
+  "0363100012176265"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012176268 (face continues: 175539 175538 165290 176116)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176265 (face continues: 176269 176264 176263)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165006",
+   "reason": "frontage 81.1 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167587",
+   "reason": "frontage 49.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167588",
+   "reason": "frontage 31.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167590",
+   "reason": "frontage 62.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175938",
+   "reason": "frontage 31.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176113",
+   "reason": "frontage 30.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176184",
+   "reason": "sightline to Bickersgracht crosses 0363100012176116"
+  },
+  {
+   "pandId": "0363100012176185",
+   "reason": "sightline to Bickersgracht crosses 0363100012176116"
+  },
+  {
+   "pandId": "0363100012176189",
+   "reason": "frontage 30.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176190",
+   "reason": "frontage 30.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176261",
+   "reason": "frontage 31.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176262",
+   "reason": "frontage 31.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167860",
+   "reason": "frontage 77.3 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176037",
+   "reason": "sightline to Bickersgracht crosses 0363100012176038"
+  },
+  {
+   "pandId": "0363100012176040",
+   "reason": "sightline to Bickersgracht crosses 0363100012176031"
+  },
+  {
+   "pandId": "0363100012176041",
+   "reason": "sightline to Bickersgracht crosses 0363100012176033"
+  },
+  {
+   "pandId": "0363100012176187",
+   "reason": "sightline to Bickersgracht crosses 0363100012176268"
+  },
+  {
+   "pandId": "0363100012176188",
+   "reason": "sightline to Bickersgracht crosses 0363100012176268"
+  },
+  {
+   "pandId": "0363100012176258",
+   "reason": "sightline to Bickersgracht crosses 0363100012176193"
+  },
+  {
+   "pandId": "0363100012176260",
+   "reason": "sightline to Bickersgracht crosses 0363100012176259"
+  },
+  {
+   "pandId": "0363100012176266",
+   "reason": "sightline to Bickersgracht crosses 0363100012176116"
+  },
+  {
+   "pandId": "0363100012176267",
+   "reason": "sightline to Bickersgracht crosses 0363100012176263"
+  },
+  {
+   "pandId": "0363100012176822",
+   "reason": "frontage 50.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176894",
+   "reason": "frontage 53.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176895",
+   "reason": "frontage 50.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176896",
+   "reason": "frontage 54.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176897",
+   "reason": "frontage 54.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012185843",
+   "reason": "frontage 68.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176898",
+   "reason": "frontage 54.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176899",
+   "reason": "frontage 53.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176900",
+   "reason": "frontage 50.3 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176902",
+   "reason": "frontage 76.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176904",
+   "reason": "frontage 76.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176905",
+   "reason": "frontage 76.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176909",
+   "reason": "frontage 76.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176910",
+   "reason": "frontage 77.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176912",
+   "reason": "frontage 77.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176913",
+   "reason": "frontage 77.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176917",
+   "reason": "frontage 61.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176918",
+   "reason": "frontage 53.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176985",
+   "reason": "frontage 82.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012238730",
+   "reason": "frontage 50.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012238904",
+   "reason": "frontage 76.1 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012238905",
+   "reason": "frontage 61.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012238906",
+   "reason": "frontage 51.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176192",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176193",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176259",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176268",
+   "alongM": -14.83,
+   "widthM": 12.47,
+   "eavesM": 7.8,
+   "roofMaxM": 11.75,
+   "storeys3dbag": 4,
+   "builtYear": 1977,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012176186",
+   "alongM": -5.71,
+   "widthM": 5.77,
+   "eavesM": 9.41,
+   "roofMaxM": 13.47,
+   "storeys3dbag": 4,
+   "builtYear": 1975,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176265",
+   "alongM": 0,
+   "widthM": 5.64,
+   "eavesM": 5.25,
+   "roofMaxM": 9.43,
+   "storeys3dbag": 3,
+   "builtYear": 1750,
+   "uncertainty": []
+  }
+ ]
+}

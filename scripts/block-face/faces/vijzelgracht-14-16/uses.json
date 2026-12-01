@@ -1,0 +1,41 @@
+{
+ "street": "Vijzelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175545",
+   "addresses": [
+    "Vijzelgracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 16-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000854660"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175547",
+   "addresses": [
+    "Vijzelgracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 14-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000854655"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

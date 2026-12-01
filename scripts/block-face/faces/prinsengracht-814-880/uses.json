@@ -1,0 +1,624 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170925",
+   "addresses": [
+    "Prinsengracht 852E",
+    "Prinsengracht 852F",
+    "Prinsengracht 852A",
+    "Prinsengracht 852B",
+    "Prinsengracht 852C",
+    "Prinsengracht 852D",
+    "Prinsengracht 854A",
+    "Prinsengracht 854B",
+    "Prinsengracht 854C",
+    "Prinsengracht 854D",
+    "Prinsengracht 854E",
+    "Prinsengracht 856A",
+    "Prinsengracht 856B",
+    "Prinsengracht 856C",
+    "Prinsengracht 856E",
+    "Prinsengracht 856D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 852E",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000665073"
+    },
+    {
+     "address": "Prinsengracht 854A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000698904"
+    },
+    {
+     "address": "Prinsengracht 854B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000702802"
+    },
+    {
+     "address": "Prinsengracht 854C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000717640"
+    },
+    {
+     "address": "Prinsengracht 854D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000838767"
+    },
+    {
+     "address": "Prinsengracht 854E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000850205"
+    },
+    {
+     "address": "Prinsengracht 856A",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000850206"
+    },
+    {
+     "address": "Prinsengracht 856B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000850268"
+    },
+    {
+     "address": "Prinsengracht 856C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000857856"
+    },
+    {
+     "address": "Prinsengracht 852A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000946629"
+    },
+    {
+     "address": "Prinsengracht 852B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000946630"
+    },
+    {
+     "address": "Prinsengracht 852C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000946631"
+    },
+    {
+     "address": "Prinsengracht 852D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000946632"
+    },
+    {
+     "address": "Prinsengracht 856E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000952555"
+    },
+    {
+     "address": "Prinsengracht 856D",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000872979"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170926",
+   "addresses": [
+    "Prinsengracht 850"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 850",
+     "use": "woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010000785551"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182562",
+   "addresses": [
+    "Prinsengracht 848"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 848",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000785548"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182560",
+   "addresses": [
+    "Prinsengracht 846"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 846-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010002005721"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182561",
+   "addresses": [
+    "Prinsengracht 844"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 844-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000785540"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170927",
+   "addresses": [
+    "Prinsengracht 842"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 842-H",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000785536"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171343",
+   "addresses": [
+    "Prinsengracht 840"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 840-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000785532"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182861",
+   "addresses": [
+    "Prinsengracht 838",
+    "Prinsengracht 838A",
+    "Prinsengracht 838B",
+    "Prinsengracht 838C",
+    "Prinsengracht 838D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 838-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000785528"
+    },
+    {
+     "address": "Prinsengracht 838A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111679"
+    },
+    {
+     "address": "Prinsengracht 838B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012111680"
+    },
+    {
+     "address": "Prinsengracht 838C",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012111681"
+    },
+    {
+     "address": "Prinsengracht 838D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012111682"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182862",
+   "addresses": [
+    "Prinsengracht 836"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 836",
+     "use": "woonfunctie",
+     "areaM2": 225,
+     "bagId": "0363010000785526"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182865",
+   "addresses": [
+    "Prinsengracht 830A",
+    "Prinsengracht 830B",
+    "Prinsengracht 830C",
+    "Prinsengracht 830D",
+    "Prinsengracht 830F",
+    "Prinsengracht 830E",
+    "Prinsengracht 832A",
+    "Prinsengracht 832B",
+    "Prinsengracht 832D",
+    "Prinsengracht 832C",
+    "Prinsengracht 834B",
+    "Prinsengracht 834F",
+    "Prinsengracht 834D",
+    "Prinsengracht 834A",
+    "Prinsengracht 834C",
+    "Prinsengracht 834E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 830A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000785504"
+    },
+    {
+     "address": "Prinsengracht 830B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000785505"
+    },
+    {
+     "address": "Prinsengracht 830C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000785506"
+    },
+    {
+     "address": "Prinsengracht 830D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000785507"
+    },
+    {
+     "address": "Prinsengracht 832A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000785514"
+    },
+    {
+     "address": "Prinsengracht 832B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000785515"
+    },
+    {
+     "address": "Prinsengracht 832D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000785517"
+    },
+    {
+     "address": "Prinsengracht 834B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000785520"
+    },
+    {
+     "address": "Prinsengracht 834F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000785524"
+    },
+    {
+     "address": "Prinsengracht 834D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000785522"
+    },
+    {
+     "address": "Prinsengracht 832C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000785516"
+    },
+    {
+     "address": "Prinsengracht 834A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000785519"
+    },
+    {
+     "address": "Prinsengracht 830F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000785512"
+    },
+    {
+     "address": "Prinsengracht 830E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000785508"
+    },
+    {
+     "address": "Prinsengracht 834C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000785521"
+    },
+    {
+     "address": "Prinsengracht 834E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000785523"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182336",
+   "addresses": [
+    "Prinsengracht 828"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 828",
+     "use": "woonfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000785502"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182592",
+   "addresses": [
+    "Prinsengracht 826"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 826-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000785498"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182415",
+   "addresses": [
+    "Prinsengracht 822",
+    "Prinsengracht 824"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 822-H",
+     "use": "woonfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000996966"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737864549,
+     "lngLat": [
+      4.8999206,
+      52.3620383
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "824-3",
+      "addr:postcode": "1017JM",
+      "addr:street": "Prinsengracht",
+      "name": "The Canalview Retreat",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182588",
+   "addresses": [
+    "Prinsengracht 820",
+    "Prinsengracht 820A",
+    "Prinsengracht 820B",
+    "Prinsengracht 820C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 820-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000996970"
+    },
+    {
+     "address": "Prinsengracht 820A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012083856"
+    },
+    {
+     "address": "Prinsengracht 820B",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010012083857"
+    },
+    {
+     "address": "Prinsengracht 820C",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012083858"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182591",
+   "addresses": [
+    "Prinsengracht 818"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 818",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000785484"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182590",
+   "addresses": [
+    "Prinsengracht 816"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 816",
+     "use": "logiesfunctie",
+     "areaM2": 182,
+     "bagId": "0363010001040874"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11030057036,
+     "lngLat": [
+      4.8996572,
+      52.3619978
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "816",
+      "addr:postcode": "1017JL",
+      "addr:street": "Prinsengracht",
+      "email": "info@townhousehotelamsterdam.com",
+      "name": "Townhouse Hotel",
+      "phone": "+31 20 623 0230",
+      "stars": "2",
+      "tourism": "hotel",
+      "website": "http://townhousehotelamsterdam.nl/",
+      "wikidata": "Q111114821"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182422",
+   "addresses": [
+    "Prinsengracht 814A",
+    "Prinsengracht 814B",
+    "Prinsengracht 814C",
+    "Prinsengracht 814D",
+    "Prinsengracht 814E",
+    "Prinsengracht 814F",
+    "Prinsengracht 814G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 814A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000785467"
+    },
+    {
+     "address": "Prinsengracht 814B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000785468"
+    },
+    {
+     "address": "Prinsengracht 814C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000785469"
+    },
+    {
+     "address": "Prinsengracht 814D",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000785470"
+    },
+    {
+     "address": "Prinsengracht 814E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000785471"
+    },
+    {
+     "address": "Prinsengracht 814F",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000785472"
+    },
+    {
+     "address": "Prinsengracht 814G",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000785473"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

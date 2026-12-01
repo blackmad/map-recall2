@@ -1,0 +1,530 @@
+{
+ "street": "Lijnbaansgracht",
+ "seed": "0363100012176832",
+ "members": [
+  "0363100012176832",
+  "0363100012176835",
+  "0363100012177026"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012176832 (face continues: 177108 177109 177110 177111 177112 177113 177613 177107 171975 171976 171977 171973 177025 176833)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165004",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168278",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171987",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175067",
+   "reason": "frontage 65.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175076",
+   "reason": "frontage 71.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175077",
+   "reason": "frontage 80.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175078",
+   "reason": "frontage 58.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175084",
+   "reason": "frontage 66.3 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012165001",
+   "reason": "frontage 72.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012167607",
+   "reason": "frontage 97.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012170887",
+   "reason": "frontage 94.3 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012170889",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012169479"
+  },
+  {
+   "pandId": "0363100012171824",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171825",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012171826"
+  },
+  {
+   "pandId": "0363100012171826",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171888",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012171826"
+  },
+  {
+   "pandId": "0363100012171889",
+   "reason": "frontage 33.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171971",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171972",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012171974",
+   "reason": "frontage 75.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171978",
+   "reason": "frontage 30.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171979",
+   "reason": "frontage 65.3 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171980",
+   "reason": "frontage 68.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171981",
+   "reason": "frontage 61.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171982",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171983",
+   "reason": "frontage 73.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171984",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012176837"
+  },
+  {
+   "pandId": "0363100012171985",
+   "reason": "frontage 36.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171986",
+   "reason": "frontage 30.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012171988",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012172039",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012172644",
+   "reason": "frontage 79.3 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175058",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175059",
+   "reason": "frontage 80.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175065",
+   "reason": "frontage 31.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175068",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175069",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175070",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012171826"
+  },
+  {
+   "pandId": "0363100012175071",
+   "reason": "frontage 43.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175079",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175081",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175082",
+   "reason": "frontage 54.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175083",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012171984"
+  },
+  {
+   "pandId": "0363100012175086",
+   "reason": "frontage 54.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175088",
+   "reason": "frontage 57.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175091",
+   "reason": "frontage 59.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175092",
+   "reason": "frontage 66.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175093",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175094",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175897",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175910",
+   "reason": "frontage 119.6 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175915",
+   "reason": "frontage 100.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175916",
+   "reason": "frontage 97.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175085",
+   "reason": "frontage 31.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175087",
+   "reason": "frontage 48.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175089",
+   "reason": "frontage 45.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175090",
+   "reason": "frontage 41.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175098",
+   "reason": "frontage 87.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175099",
+   "reason": "frontage 110.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175101",
+   "reason": "frontage 51.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175105",
+   "reason": "frontage 92.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175106",
+   "reason": "frontage 90.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175830",
+   "reason": "frontage 78.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175831",
+   "reason": "frontage 74.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175832",
+   "reason": "frontage 72.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175892",
+   "reason": "frontage 81.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175893",
+   "reason": "frontage 63.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175894",
+   "reason": "frontage 66.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175895",
+   "reason": "frontage 70.7 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175896",
+   "reason": "frontage 95.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175899",
+   "reason": "frontage 56.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175901",
+   "reason": "frontage 44.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175902",
+   "reason": "frontage 49.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175908",
+   "reason": "frontage 112.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175911",
+   "reason": "frontage 106.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012175912",
+   "reason": "frontage 111.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012176830",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012176835"
+  },
+  {
+   "pandId": "0363100012176831",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012176834",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177026"
+  },
+  {
+   "pandId": "0363100012176836",
+   "reason": "frontage 33.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012176837",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177021",
+   "reason": "frontage 32.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177022",
+   "reason": "frontage 33.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177023",
+   "reason": "frontage 34.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177024",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177116",
+   "reason": "frontage 75.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177117",
+   "reason": "frontage 69.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177122",
+   "reason": "frontage 90.6 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177291",
+   "reason": "frontage 92.5 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177369",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177108"
+  },
+  {
+   "pandId": "0363100012177370",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177108"
+  },
+  {
+   "pandId": "0363100012177371",
+   "reason": "frontage 30.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177372",
+   "reason": "frontage 48.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177373",
+   "reason": "frontage 36.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177374",
+   "reason": "frontage 39.6 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177375",
+   "reason": "frontage 38.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177376",
+   "reason": "frontage 55.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177377",
+   "reason": "frontage 30.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177378",
+   "reason": "frontage 30.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177379",
+   "reason": "frontage 30.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177546",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012171976"
+  },
+  {
+   "pandId": "0363100012177547",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012171976"
+  },
+  {
+   "pandId": "0363100012177611",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177107"
+  },
+  {
+   "pandId": "0363100012177612",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177613"
+  },
+  {
+   "pandId": "0363100012177614",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177113"
+  },
+  {
+   "pandId": "0363100012177615",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177113"
+  },
+  {
+   "pandId": "0363100012177616",
+   "reason": "frontage 41.8 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012177617",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012177109"
+  },
+  {
+   "pandId": "0363100012177618",
+   "reason": "frontage 39.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012186299",
+   "reason": "frontage 36.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012186300",
+   "reason": "frontage 35.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100100091617",
+   "reason": "frontage 35.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012169479",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171823",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176838",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177368",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176832",
+   "alongM": 0,
+   "widthM": 3.14,
+   "eavesM": 9.61,
+   "roofMaxM": 12.38,
+   "storeys3dbag": 4,
+   "builtYear": 1725,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176835",
+   "alongM": 4.65,
+   "widthM": 6.16,
+   "eavesM": 9.66,
+   "roofMaxM": 13.34,
+   "storeys3dbag": 4,
+   "builtYear": 1873,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177026",
+   "alongM": 13.38,
+   "widthM": 11.29,
+   "eavesM": 6.92,
+   "roofMaxM": 11.48,
+   "storeys3dbag": 4,
+   "builtYear": 1831,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "street": "Planciusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177386",
+   "addresses": [
+    "Planciusstraat 1",
+    "Planciusstraat 1A",
+    "Planciusstraat 1B",
+    "Planciusstraat 1C",
+    "Planciusstraat 1D",
+    "Planciusstraat 1E",
+    "Planciusstraat 1F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 1-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000776993"
+    },
+    {
+     "address": "Planciusstraat 1A-H",
+     "use": "industriefunctie",
+     "areaM2": 234,
+     "bagId": "0363010000776997"
+    },
+    {
+     "address": "Planciusstraat 1B-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000777001"
+    },
+    {
+     "address": "Planciusstraat 1C-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000777005"
+    },
+    {
+     "address": "Planciusstraat 1D-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000777009"
+    },
+    {
+     "address": "Planciusstraat 1E-H",
+     "use": "industriefunctie",
+     "areaM2": 59,
+     "bagId": "0363010000777013"
+    },
+    {
+     "address": "Planciusstraat 1F-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000777017"
+    }
+   ],
+   "units": 28,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171524",
+   "addresses": [
+    "Planciusstraat 5B",
+    "Planciusstraat 5C",
+    "Planciusstraat 5A",
+    "Planciusstraat 5D",
+    "Planciusstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 5B",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010000777024"
+    },
+    {
+     "address": "Planciusstraat 5C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000777025"
+    },
+    {
+     "address": "Planciusstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 261,
+     "bagId": "0363010001964997"
+    },
+    {
+     "address": "Planciusstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012169904"
+    },
+    {
+     "address": "Planciusstraat 5D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000777026"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171604",
+   "addresses": [
+    "Planciusstraat 5E",
+    "Planciusstraat 9A",
+    "Planciusstraat 9B",
+    "Planciusstraat 9D",
+    "Planciusstraat 9E",
+    "Planciusstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 9A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000777036"
+    },
+    {
+     "address": "Planciusstraat 9B",
+     "use": "industriefunctie",
+     "areaM2": 148,
+     "bagId": "0363010000777037"
+    },
+    {
+     "address": "Planciusstraat 9D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000777039"
+    },
+    {
+     "address": "Planciusstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012583576"
+    },
+    {
+     "address": "Planciusstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012583577"
+    },
+    {
+     "address": "Planciusstraat 9C",
+     "use": "industriefunctie",
+     "areaM2": 161,
+     "bagId": "0363010000777038"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171605",
+   "addresses": [
+    "Planciusstraat 11A",
+    "Planciusstraat 11B",
+    "Planciusstraat 11C",
+    "Planciusstraat 11D",
+    "Planciusstraat 11F",
+    "Planciusstraat 11E",
+    "Planciusstraat 13A",
+    "Planciusstraat 13B",
+    "Planciusstraat 15",
+    "Planciusstraat 17B",
+    "Planciusstraat 17C",
+    "Planciusstraat 17E",
+    "Planciusstraat 17F",
+    "Planciusstraat 17D",
+    "Planciusstraat 17A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001007854"
+    },
+    {
+     "address": "Planciusstraat 13B",
+     "use": "industriefunctie",
+     "areaM2": 169,
+     "bagId": "0363010001007855"
+    },
+    {
+     "address": "Planciusstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 440,
+     "bagId": "0363010001007856"
+    },
+    {
+     "address": "Planciusstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001013150"
+    },
+    {
+     "address": "Planciusstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001013151"
+    },
+    {
+     "address": "Planciusstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001013152"
+    },
+    {
+     "address": "Planciusstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001013153"
+    },
+    {
+     "address": "Planciusstraat 11F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001013155"
+    },
+    {
+     "address": "Planciusstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010001013157"
+    },
+    {
+     "address": "Planciusstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001013158"
+    },
+    {
+     "address": "Planciusstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001013160"
+    },
+    {
+     "address": "Planciusstraat 17F",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001013161"
+    },
+    {
+     "address": "Planciusstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001013154"
+    },
+    {
+     "address": "Planciusstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 310,
+     "bagId": "0363010001013159"
+    },
+    {
+     "address": "Planciusstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001013156"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171521",
+   "addresses": [
+    "Planciusstraat 17L",
+    "Planciusstraat 19",
+    "Planciusstraat 19B",
+    "Planciusstraat 19C",
+    "Planciusstraat 19D",
+    "Planciusstraat 19E",
+    "Planciusstraat 19F",
+    "Planciusstraat 19G",
+    "Planciusstraat 19H",
+    "Planciusstraat 19A",
+    "Planciusstraat 21R",
+    "Planciusstraat 21S",
+    "Planciusstraat 21T",
+    "Planciusstraat 21U",
+    "Planciusstraat 21V",
+    "Planciusstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 17L",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012092551"
+    },
+    {
+     "address": "Planciusstraat 19H",
+     "use": "woonfunctie",
+     "areaM2": 217,
+     "bagId": "0363010012092596"
+    },
+    {
+     "address": "Planciusstraat 21R",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012092597"
+    },
+    {
+     "address": "Planciusstraat 21S",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012092598"
+    },
+    {
+     "address": "Planciusstraat 21T",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012092599"
+    },
+    {
+     "address": "Planciusstraat 21U",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012092600"
+    },
+    {
+     "address": "Planciusstraat 21V",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012092601"
+    },
+    {
+     "address": "Planciusstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010012096381"
+    }
+   ],
+   "units": 55,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012186291",
+   "addresses": [
+    "Planciusstraat 23C",
+    "Planciusstraat 23E",
+    "Planciusstraat 23F",
+    "Planciusstraat 23D",
+    "Planciusstraat 23A",
+    "Planciusstraat 23B",
+    "Planciusstraat 25E",
+    "Planciusstraat 25A",
+    "Planciusstraat 25B",
+    "Planciusstraat 25C",
+    "Planciusstraat 25D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 25E",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000566704"
+    },
+    {
+     "address": "Planciusstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000719674"
+    },
+    {
+     "address": "Planciusstraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000723050"
+    },
+    {
+     "address": "Planciusstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000723051"
+    },
+    {
+     "address": "Planciusstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000767105"
+    },
+    {
+     "address": "Planciusstraat 23F",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000827490"
+    },
+    {
+     "address": "Planciusstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000948893"
+    },
+    {
+     "address": "Planciusstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000951678"
+    },
+    {
+     "address": "Planciusstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000951679"
+    },
+    {
+     "address": "Planciusstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000951680"
+    },
+    {
+     "address": "Planciusstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000951681"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092905674,
+     "lngLat": [
+      4.8850387,
+      52.3869336
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 12092916739,
+     "lngLat": [
+      4.8850167,
+      52.3869269
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10921",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

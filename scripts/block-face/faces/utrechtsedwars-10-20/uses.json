@@ -1,0 +1,57 @@
+{
+ "street": "Utrechtsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177843",
+   "addresses": [
+    "Utrechtsedwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010001028476"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177842",
+   "addresses": [
+    "Utrechtsedwarsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000724031"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177840",
+   "addresses": [
+    "Utrechtsedwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010002005584"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

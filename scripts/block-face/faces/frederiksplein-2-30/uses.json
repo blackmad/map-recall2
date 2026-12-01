@@ -1,0 +1,566 @@
+{
+ "street": "Frederiksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178440",
+   "addresses": [
+    "Frederiksplein 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 30",
+     "use": "woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000640087"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1275057665,
+     "lngLat": [
+      4.8978705,
+      52.3607296
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "way",
+     "id": 1275057665,
+     "lngLat": [
+      4.8978705,
+      52.3607296
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253805",
+   "addresses": [
+    "Frederiksplein 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 28",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000960337"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178441",
+   "addresses": [
+    "Frederiksplein 26A",
+    "Frederiksplein 26B",
+    "Frederiksplein 26C",
+    "Frederiksplein 26D",
+    "Frederiksplein 26E",
+    "Frederiksplein 26F",
+    "Frederiksplein 26G",
+    "Frederiksplein 26H",
+    "Frederiksplein 26K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 26A",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000960327"
+    },
+    {
+     "address": "Frederiksplein 26B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000960328"
+    },
+    {
+     "address": "Frederiksplein 26C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000960329"
+    },
+    {
+     "address": "Frederiksplein 26D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000960330"
+    },
+    {
+     "address": "Frederiksplein 26E",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000960331"
+    },
+    {
+     "address": "Frederiksplein 26F",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000960332"
+    },
+    {
+     "address": "Frederiksplein 26G",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000960334"
+    },
+    {
+     "address": "Frederiksplein 26H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000960335"
+    },
+    {
+     "address": "Frederiksplein 26K",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000960336"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1275057666,
+     "lngLat": [
+      4.8980989,
+      52.3607746
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "way",
+     "id": 1275057666,
+     "lngLat": [
+      4.8980989,
+      52.3607746
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178436",
+   "addresses": [
+    "Frederiksplein 24",
+    "Frederiksplein 24A",
+    "Frederiksplein 24B",
+    "Frederiksplein 24C",
+    "Frederiksplein 24D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 24",
+     "use": "woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000992176"
+    },
+    {
+     "address": "Frederiksplein 24A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012129844"
+    },
+    {
+     "address": "Frederiksplein 24B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012129845"
+    },
+    {
+     "address": "Frederiksplein 24C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012129846"
+    },
+    {
+     "address": "Frederiksplein 24D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012129847"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178438",
+   "addresses": [
+    "Frederiksplein 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 22",
+     "use": "logiesfunctie",
+     "areaM2": 340,
+     "bagId": "0363010000640071"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 268452971,
+     "lngLat": [
+      4.898257,
+      52.3609419
+     ],
+     "tags": {
+      "building": "yes",
+      "height": "16.9",
+      "name": "Frederik Park House",
+      "ref:bag": "0363100012178438",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1763",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 268452971,
+     "lngLat": [
+      4.898257,
+      52.3609419
+     ],
+     "tags": {
+      "building": "yes",
+      "height": "16.9",
+      "name": "Frederik Park House",
+      "ref:bag": "0363100012178438",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1763",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178430",
+   "addresses": [
+    "Frederiksplein 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 20",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000640069"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1275057667,
+     "lngLat": [
+      4.8983926,
+      52.3608325
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1275057667,
+     "lngLat": [
+      4.8983926,
+      52.3608325
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178431",
+   "addresses": [
+    "Frederiksplein 16",
+    "Frederiksplein 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 16-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 407,
+     "bagId": "0363010001994284"
+    },
+    {
+     "address": "Frederiksplein 16-H",
+     "use": "kantoorfunctie",
+     "areaM2": 291,
+     "bagId": "0363010012168945"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "way",
+     "id": 268452955,
+     "lngLat": [
+      4.8984508,
+      52.3609886
+     ],
+     "tags": {
+      "building": "apartments",
+      "check_date": "2023-04-19",
+      "height": "16.9",
+      "name": "Archive Store",
+      "ref:bag": "0363100012178431",
+      "shop": "baby_goods",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1792"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 268452955,
+     "lngLat": [
+      4.8984508,
+      52.3609886
+     ],
+     "tags": {
+      "building": "apartments",
+      "check_date": "2023-04-19",
+      "height": "16.9",
+      "name": "Archive Store",
+      "ref:bag": "0363100012178431",
+      "shop": "baby_goods",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1792"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178432",
+   "addresses": [
+    "Frederiksplein 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 14-H",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954161"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178433",
+   "addresses": [
+    "Frederiksplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 12",
+     "use": "woonfunctie",
+     "areaM2": 455,
+     "bagId": "0363010000640058"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1275057668,
+     "lngLat": [
+      4.8987226,
+      52.3608964
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "way",
+     "id": 1275057668,
+     "lngLat": [
+      4.8987226,
+      52.3608964
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178439",
+   "addresses": [
+    "Frederiksplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 10",
+     "use": "woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000996284"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178434",
+   "addresses": [
+    "Frederiksplein 6",
+    "Frederiksplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 6-H",
+     "use": "industriefunctie",
+     "areaM2": 304,
+     "bagId": "0363010001001989"
+    },
+    {
+     "address": "Frederiksplein 6-1",
+     "use": "kantoorfunctie",
+     "areaM2": 131,
+     "bagId": "0363010001001990"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171773",
+   "addresses": [
+    "Frederiksplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 4-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001707"
+    },
+    {
+     "address": "Frederiksplein 4-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001708"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737860983,
+     "lngLat": [
+      4.8990361,
+      52.361029
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1017XM",
+      "addr:street": "Frederiksplein",
+      "name": "Intervision",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171783",
+   "addresses": [
+    "Frederiksplein 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederiksplein 2",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000640050"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

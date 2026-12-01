@@ -1,0 +1,377 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182663",
+   "addresses": [
+    "Utrechtsestraat 121",
+    "Utrechtsestraat 123",
+    "Utrechtsestraat 125",
+    "Utrechtsestraat 125C",
+    "Utrechtsestraat 125B",
+    "Utrechtsestraat 125A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 125",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000834647"
+    },
+    {
+     "address": "Prinsengracht 810-H",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000959743"
+    },
+    {
+     "address": "Utrechtsestraat 121",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000997061"
+    },
+    {
+     "address": "Utrechtsestraat 123-H",
+     "use": "winkelfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000997069"
+    },
+    {
+     "address": "Utrechtsestraat 121",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012129858"
+    },
+    {
+     "address": "Utrechtsestraat 123-H",
+     "use": "winkelfunctie",
+     "areaM2": 280,
+     "bagId": "0363010012129859"
+    },
+    {
+     "address": "Prinsengracht 808B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012129861"
+    },
+    {
+     "address": "Prinsengracht 808C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012129862"
+    },
+    {
+     "address": "Prinsengracht 808D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012129863"
+    },
+    {
+     "address": "Utrechtsestraat 125C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012593453"
+    },
+    {
+     "address": "Utrechtsestraat 125B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012593452"
+    },
+    {
+     "address": "Utrechtsestraat 125A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012593451"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854860,
+     "lngLat": [
+      4.8991823,
+      52.361802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "123-H",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "branch": "Amsterdam Gelderlandplein",
+      "brand": "Zwartjes",
+      "brand:website": "https://www.zwartjes.nl/",
+      "email": "info@zwartjes.nl",
+      "name": "Zwartjes van 1883",
+      "opening_hours": "Mo 12:00-18:00; Tu,We,Fr,Sa 09:00-18:00; Th 09:00-21:00; Su off",
+      "phone": "+31 20 623 37 01",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.zwartjes.nl/over-ons/winkels/amsterdam-utrechtsestraat_9.html",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2737864449,
+     "lngLat": [
+      4.8994663,
+      52.3619557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "810-H",
+      "addr:postcode": "1017JL",
+      "addr:street": "Prinsengracht",
+      "name": "Hotel Prinsenhof",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10901550055,
+     "lngLat": [
+      4.8991727,
+      52.3618615
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-07-26",
+      "clothes": "women",
+      "name": "Dante6",
+      "opening_hours": "Mo 12:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-17:00; Su 12:00-17:00",
+      "phone": "+31 20 776 3382",
+      "shop": "clothes",
+      "website": "https://www.dante6.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182665",
+   "addresses": [
+    "Utrechtsestraat 127A",
+    "Utrechtsestraat 127B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 127A",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000585082"
+    },
+    {
+     "address": "Utrechtsestraat 127B",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000585237"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3414542007,
+     "lngLat": [
+      4.899224,
+      52.3617163
+     ],
+     "tags": {
+      "name": "Le Feu",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182666",
+   "addresses": [
+    "Utrechtsestraat 129",
+    "Utrechtsestraat 129A",
+    "Utrechtsestraat 129B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 129",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010000834651"
+    },
+    {
+     "address": "Utrechtsestraat 129A",
+     "use": "winkelfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012146317"
+    },
+    {
+     "address": "Utrechtsestraat 129B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012146318"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3414542010,
+     "lngLat": [
+      4.8992347,
+      52.3616751
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "branch": "Amsterdam - Utrechtsestraat",
+      "brand": "Kaldi",
+      "brand:website": "https://www.kaldi.nl",
+      "brand:wikidata": "Q136352595",
+      "check_date": "2024-07-26",
+      "drink:coffee": "yes",
+      "drink:espresso": "yes",
+      "drink:tea": "yes",
+      "email": "amsterdam.utrechtsestraat@kaldi.nl",
+      "name": "Kaldi",
+      "opening_hours": "Mo-Sa 08:30-17:00; Su 09:00-16:00",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 205 0923",
+      "shop": "coffee",
+      "website": "https://www.kaldi.nl/pages/kaldi-amsterdam-utrechtsestraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182667",
+   "addresses": [
+    "Utrechtsestraat 131",
+    "Utrechtsestraat 131A",
+    "Utrechtsestraat 131B",
+    "Utrechtsestraat 131C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 131",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000834655"
+    },
+    {
+     "address": "Utrechtsestraat 131A",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012156218"
+    },
+    {
+     "address": "Utrechtsestraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012156219"
+    },
+    {
+     "address": "Utrechtsestraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012156220"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855158,
+     "lngLat": [
+      4.8992348,
+      52.3616494
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-17",
+      "name": "Villa Ruimzicht",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182668",
+   "addresses": [
+    "Utrechtsestraat 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 133-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000834658"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855192,
+     "lngLat": [
+      4.8992797,
+      52.3616137
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133-H",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Il Boccalino",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

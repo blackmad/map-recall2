@@ -1,0 +1,178 @@
+{
+ "face": "prinseneiland-31-43",
+ "image": "staging/block-face/prinseneiland-31-43/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1661,
+ "height": 738,
+ "groundNAP": 1.068,
+ "heightM": 18.44,
+ "frame": {
+  "midRD": [
+   120981.70799999998,
+   488853.8556
+  ],
+  "uRD": [
+   -0.996707891114585,
+   -0.08107638244221443
+  ],
+  "nRD": [
+   -0.08107638244221443,
+   0.996707891114585
+  ]
+ },
+ "x0M": -20.07,
+ "x1M": 21.45,
+ "date": "2017-03-27",
+ "coverage": 0.8,
+ "spans": [
+  {
+   "pandId": "0363100012167860",
+   "x0M": -20.07,
+   "x1M": -9.72,
+   "px": [
+    0,
+    414
+   ],
+   "date": "2017-03-27",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000225_pano_0008_000069",
+     "timestamp": "2017-03-27T11:42:00.437940Z",
+     "distanceM": 5.2,
+     "obliquityDeg": 26.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167866",
+   "x0M": -9.72,
+   "x1M": -3.85,
+   "px": [
+    414,
+    649
+   ],
+   "date": "2017-03-27",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167862",
+   "x0M": -3.85,
+   "x1M": 4.19,
+   "px": [
+    649,
+    970
+   ],
+   "date": "2017-03-27",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000225_pano_0008_000067",
+     "timestamp": "2017-03-27T11:41:55.497970Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 37.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167861",
+   "x0M": 4.19,
+   "x1M": 8.69,
+   "px": [
+    970,
+    1150
+   ],
+   "date": "2017-03-27",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000225_pano_0008_000065",
+     "timestamp": "2017-03-27T11:41:33.098330Z",
+     "distanceM": 16.5,
+     "obliquityDeg": 26.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000225_pano_0008_000067",
+     "timestamp": "2017-03-27T11:41:55.497970Z",
+     "distanceM": 5.2,
+     "obliquityDeg": 34.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167864",
+   "x0M": 8.69,
+   "x1M": 21.45,
+   "px": [
+    1150,
+    1660
+   ],
+   "date": "2017-03-27",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000225_pano_0008_000065",
+     "timestamp": "2017-03-27T11:41:33.098330Z",
+     "distanceM": 14.9,
+     "obliquityDeg": 4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000225_pano_0008_000066",
+     "timestamp": "2017-03-27T11:41:49.053200Z",
+     "distanceM": 5.1,
+     "obliquityDeg": 4.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2016-06-09": 0,
+  "2021-03-19": 2,
+  "2022-04-22": 0,
+  "2022-12-14": 1,
+  "2024-12-16": 0,
+  "2021-12-30": 0,
+  "2025-06-17": 0,
+  "2019-01-18": 0,
+  "2018-05-02": 2,
+  "2020-08-31": 2,
+  "2019-05-14": 0,
+  "2017-03-27": 3,
+  "2021-01-21": 0,
+  "2017-03-07": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012167862": [
+    "TMX7316010203-000703_pano_0000_000198 2018-05-02 2/5",
+    "TMX7316010203-001899_pano_0000_000762 2020-08-31 2/5",
+    "TMX7316010203-002050_pano_0001_000702 2021-03-19 2/5",
+    "TMX7316010203-000225_pano_0008_000065 2017-03-27 3/5"
+   ]
+  },
+  "unseen": [
+   "0363100012167866"
+  ],
+  "seen": 0.8
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "1 plot(s) have no panorama with a clear sight line: 167866"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

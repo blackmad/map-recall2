@@ -1,0 +1,106 @@
+{
+ "street": "Vijzelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175546",
+   "addresses": [
+    "Vijzelgracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 26",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000854671"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175725",
+   "addresses": [
+    "Vijzelgracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 24",
+     "use": "woonfunctie",
+     "areaM2": 235,
+     "bagId": "0363010001037038"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175791",
+   "addresses": [
+    "Vijzelgracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 22",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010001009061"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175795",
+   "addresses": [
+    "Vijzelgracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 20",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000957082"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001025508"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737959904,
+     "lngLat": [
+      4.8909089,
+      52.3608693
+     ],
+     "tags": {
+      "addr:housenumber": "20",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "amenity": "restaurant",
+      "check_date": "2024-04-19",
+      "cuisine": "indonesian",
+      "diet:vegetarian": "yes",
+      "name": "Proper. Indofood",
+      "opening_hours": "Tu-Su 15:30-20:30",
+      "phone": "+31 6 45516274",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://properindofood.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

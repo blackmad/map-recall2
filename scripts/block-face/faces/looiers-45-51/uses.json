@@ -1,0 +1,76 @@
+{
+ "street": "Nieuwe Looiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179110",
+   "addresses": [
+    "Nieuwe Looiersstraat 45",
+    "Nieuwe Looiersstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 47",
+     "use": "industriefunctie",
+     "areaM2": 318,
+     "bagId": "0363010000757125"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 218,
+     "bagId": "0363010001040547"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 45-1",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 280,
+     "bagId": "0363010001040548"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 45-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 256,
+     "bagId": "0363010001040549"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168246",
+   "addresses": [
+    "Nieuwe Looiersstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 49",
+     "use": "onderwijsfunctie",
+     "areaM2": 836,
+     "bagId": "0363010000757131"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180327",
+   "addresses": [
+    "Nieuwe Looiersstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 51",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757134"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

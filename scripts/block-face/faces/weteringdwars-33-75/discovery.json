@@ -1,0 +1,2015 @@
+{
+ "street": "Tweede Weteringdwarsstraat",
+ "seed": "0363100012175893",
+ "members": [
+  "0363100012175893",
+  "0363100012175894",
+  "0363100012175895",
+  "0363100012175831",
+  "0363100012175830",
+  "0363100012175897",
+  "0363100012175094",
+  "0363100012175093",
+  "0363100012175096",
+  "0363100012175095",
+  "0363100012168283",
+  "0363100012168498"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012177376 16.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012168498 (face continues: 175975 175974 176047 175971 175972 168494 168495 168497 168496)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165035",
+   "reason": "frontage 76.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165036",
+   "reason": "frontage 146.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165039",
+   "reason": "frontage 69.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165040",
+   "reason": "frontage 46.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165042",
+   "reason": "frontage 170.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165685",
+   "reason": "frontage 134.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167511",
+   "reason": "frontage 38.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167546",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175095"
+  },
+  {
+   "pandId": "0363100012167547",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168498"
+  },
+  {
+   "pandId": "0363100012167548",
+   "reason": "frontage 78.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167549",
+   "reason": "frontage 75.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167550",
+   "reason": "frontage 138.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167551",
+   "reason": "frontage 181.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167552",
+   "reason": "frontage 186.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167553",
+   "reason": "frontage 181.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167554",
+   "reason": "frontage 181.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167555",
+   "reason": "frontage 186.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167556",
+   "reason": "frontage 185.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167557",
+   "reason": "frontage 184.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167558",
+   "reason": "frontage 182.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167560",
+   "reason": "frontage 185.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167561",
+   "reason": "frontage 80.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167562",
+   "reason": "frontage 64.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167563",
+   "reason": "frontage 143.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167564",
+   "reason": "frontage 186.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167565",
+   "reason": "frontage 186.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167566",
+   "reason": "frontage 186.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167891",
+   "reason": "frontage 186.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165001",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012171979"
+  },
+  {
+   "pandId": "0363100012167598",
+   "reason": "frontage 152.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167599",
+   "reason": "frontage 165.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167600",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167601",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167602",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167603",
+   "reason": "frontage 168.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167604",
+   "reason": "frontage 172.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167605",
+   "reason": "frontage 57.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167606",
+   "reason": "frontage 62.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167607",
+   "reason": "frontage 49.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167608",
+   "reason": "frontage 77.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167609",
+   "reason": "frontage 75.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167610",
+   "reason": "frontage 139.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167611",
+   "reason": "frontage 81.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167612",
+   "reason": "frontage 75.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167613",
+   "reason": "frontage 83.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167614",
+   "reason": "frontage 77.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167615",
+   "reason": "frontage 181.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167617",
+   "reason": "frontage 176.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167892",
+   "reason": "frontage 189.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167893",
+   "reason": "frontage 207.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167894",
+   "reason": "frontage 206.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168279",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168489"
+  },
+  {
+   "pandId": "0363100012168284",
+   "reason": "frontage 94.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168285",
+   "reason": "frontage 87.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168487",
+   "reason": "frontage 92.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168488",
+   "reason": "frontage 89.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168492",
+   "reason": "frontage 38.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168493",
+   "reason": "frontage 72.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168500",
+   "reason": "frontage 34.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168501",
+   "reason": "frontage 31.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169478",
+   "reason": "frontage 64.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169480",
+   "reason": "frontage 48.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169541",
+   "reason": "frontage 73.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169546",
+   "reason": "frontage 133.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169547",
+   "reason": "frontage 160.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169548",
+   "reason": "frontage 172.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169549",
+   "reason": "frontage 168.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169571",
+   "reason": "frontage 68.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169572",
+   "reason": "frontage 116.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169573",
+   "reason": "frontage 158.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169626",
+   "reason": "frontage 165.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170877",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170878",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170879",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170880",
+   "reason": "frontage 91.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170881",
+   "reason": "frontage 96.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170882",
+   "reason": "frontage 147.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170883",
+   "reason": "frontage 63.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170884",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170885",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170886",
+   "reason": "frontage 99.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170887",
+   "reason": "frontage 49.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170888",
+   "reason": "frontage 56.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170889",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177368"
+  },
+  {
+   "pandId": "0363100012170890",
+   "reason": "frontage 160.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170891",
+   "reason": "frontage 164.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170892",
+   "reason": "frontage 104.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170893",
+   "reason": "frontage 107.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170894",
+   "reason": "frontage 51.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170895",
+   "reason": "frontage 63.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170896",
+   "reason": "frontage 72.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171284",
+   "reason": "frontage 81.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171285",
+   "reason": "frontage 67.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171286",
+   "reason": "frontage 140.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171364",
+   "reason": "frontage 81.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171823",
+   "reason": "frontage 41.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171824",
+   "reason": "frontage 112.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171825",
+   "reason": "frontage 38.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171826",
+   "reason": "frontage 50.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171888",
+   "reason": "frontage 46.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171889",
+   "reason": "frontage 58.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171970",
+   "reason": "frontage 50.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171971",
+   "reason": "frontage 109.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171972",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177375"
+  },
+  {
+   "pandId": "0363100012171973",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177377"
+  },
+  {
+   "pandId": "0363100012171974",
+   "reason": "frontage 118.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171975",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177611"
+  },
+  {
+   "pandId": "0363100012171976",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177546"
+  },
+  {
+   "pandId": "0363100012171977",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177379"
+  },
+  {
+   "pandId": "0363100012171978",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177373"
+  },
+  {
+   "pandId": "0363100012171979",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012171981"
+  },
+  {
+   "pandId": "0363100012171980",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012171979"
+  },
+  {
+   "pandId": "0363100012171981",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177376"
+  },
+  {
+   "pandId": "0363100012171982",
+   "reason": "frontage 115.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171983",
+   "reason": "frontage 113.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171984",
+   "reason": "frontage 52.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171985",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175101"
+  },
+  {
+   "pandId": "0363100012171986",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012171985"
+  },
+  {
+   "pandId": "0363100012172040",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172644",
+   "reason": "frontage 96.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172714",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172715",
+   "reason": "frontage 35.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172717",
+   "reason": "frontage 40.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172718",
+   "reason": "frontage 44.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172719",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172723",
+   "reason": "frontage 51.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172724",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172728",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172729",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172730",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172731",
+   "reason": "frontage 61.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172732",
+   "reason": "frontage 41.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172809",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175007",
+   "reason": "frontage 136.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175008",
+   "reason": "frontage 136.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175009",
+   "reason": "frontage 136.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175010",
+   "reason": "frontage 175.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175011",
+   "reason": "frontage 176.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175012",
+   "reason": "frontage 137.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175013",
+   "reason": "frontage 170.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175014",
+   "reason": "frontage 137.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175015",
+   "reason": "frontage 169.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175016",
+   "reason": "frontage 135.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175017",
+   "reason": "frontage 136.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175018",
+   "reason": "frontage 179.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175057",
+   "reason": "frontage 148.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175062",
+   "reason": "frontage 141.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175064",
+   "reason": "frontage 146.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175066",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175072"
+  },
+  {
+   "pandId": "0363100012175067",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012165004"
+  },
+  {
+   "pandId": "0363100012172810",
+   "reason": "frontage 34.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172811",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172812",
+   "reason": "frontage 33.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172814",
+   "reason": "frontage 85.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172815",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172816",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172817",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172818",
+   "reason": "frontage 99.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172819",
+   "reason": "frontage 96.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172820",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172822",
+   "reason": "frontage 103.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172823",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172824",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172825",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172826",
+   "reason": "frontage 112.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172827",
+   "reason": "frontage 116.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172828",
+   "reason": "frontage 121.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172829",
+   "reason": "frontage 153.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172904",
+   "reason": "frontage 95.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172906",
+   "reason": "frontage 102.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172907",
+   "reason": "frontage 97.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172908",
+   "reason": "frontage 94.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172909",
+   "reason": "frontage 106.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172910",
+   "reason": "frontage 133.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172914",
+   "reason": "frontage 109.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172915",
+   "reason": "frontage 151.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172916",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175058",
+   "reason": "frontage 120.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175059",
+   "reason": "frontage 121.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175060",
+   "reason": "frontage 123.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175061",
+   "reason": "frontage 124.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175063",
+   "reason": "frontage 136.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175065",
+   "reason": "frontage 39.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175074",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012167512"
+  },
+  {
+   "pandId": "0363100012175075",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168281"
+  },
+  {
+   "pandId": "0363100012175076",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168278"
+  },
+  {
+   "pandId": "0363100012175077",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168282"
+  },
+  {
+   "pandId": "0363100012175078",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012165004"
+  },
+  {
+   "pandId": "0363100012175080",
+   "reason": "frontage 38.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175084",
+   "reason": "frontage 62.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175086",
+   "reason": "frontage 39.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175088",
+   "reason": "frontage 53.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175091",
+   "reason": "frontage 53.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175092",
+   "reason": "frontage 38.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175102",
+   "reason": "frontage 72.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175103",
+   "reason": "frontage 74.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175104",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175096"
+  },
+  {
+   "pandId": "0363100012175474",
+   "reason": "frontage 111.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175476",
+   "reason": "frontage 111.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175478",
+   "reason": "frontage 62.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175479",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175480",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175481",
+   "reason": "frontage 40.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175482",
+   "reason": "frontage 34.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175483",
+   "reason": "frontage 73.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175541",
+   "reason": "frontage 68.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175542",
+   "reason": "frontage 32.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175543",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175717"
+  },
+  {
+   "pandId": "0363100012175544",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175718"
+  },
+  {
+   "pandId": "0363100012175068",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012172039"
+  },
+  {
+   "pandId": "0363100012175069",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012171988"
+  },
+  {
+   "pandId": "0363100012175070",
+   "reason": "frontage 39.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175071",
+   "reason": "frontage 39.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175079",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175899"
+  },
+  {
+   "pandId": "0363100012175081",
+   "reason": "frontage 39.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175082",
+   "reason": "frontage 53.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175083",
+   "reason": "frontage 53.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175085",
+   "reason": "frontage 59.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175087",
+   "reason": "frontage 39.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175089",
+   "reason": "frontage 53.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175090",
+   "reason": "frontage 53.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175097",
+   "reason": "frontage 64.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175098",
+   "reason": "frontage 31.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175099",
+   "reason": "frontage 56.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175100",
+   "reason": "frontage 60.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175105",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175895"
+  },
+  {
+   "pandId": "0363100012175106",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175892"
+  },
+  {
+   "pandId": "0363100012175545",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175547"
+  },
+  {
+   "pandId": "0363100012175546",
+   "reason": "frontage 58.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175547",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175719"
+  },
+  {
+   "pandId": "0363100012175548",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175545"
+  },
+  {
+   "pandId": "0363100012175549",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175792"
+  },
+  {
+   "pandId": "0363100012175550",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175793"
+  },
+  {
+   "pandId": "0363100012175586",
+   "reason": "frontage 137.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175660",
+   "reason": "frontage 207.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175661",
+   "reason": "frontage 207.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175663",
+   "reason": "frontage 208.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175664",
+   "reason": "frontage 207.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175665",
+   "reason": "frontage 207.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175720",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175721",
+   "reason": "frontage 38.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175722",
+   "reason": "frontage 38.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175723",
+   "reason": "frontage 38.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175725",
+   "reason": "frontage 50.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175791",
+   "reason": "frontage 42.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175794",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175795",
+   "reason": "frontage 38.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175796",
+   "reason": "frontage 66.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175797",
+   "reason": "frontage 75.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175798",
+   "reason": "frontage 72.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175799",
+   "reason": "frontage 63.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175800",
+   "reason": "frontage 47.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175801",
+   "reason": "frontage 47.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175802",
+   "reason": "frontage 47.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175803",
+   "reason": "frontage 63.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175903",
+   "reason": "frontage 47.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175904",
+   "reason": "frontage 47.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175905",
+   "reason": "frontage 47.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175832",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175893"
+  },
+  {
+   "pandId": "0363100012175892",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175894"
+  },
+  {
+   "pandId": "0363100012175896",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175831"
+  },
+  {
+   "pandId": "0363100012175898",
+   "reason": "frontage 71.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175900",
+   "reason": "frontage 67.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175901",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175101"
+  },
+  {
+   "pandId": "0363100012175906",
+   "reason": "frontage 64.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175907",
+   "reason": "frontage 64.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175910",
+   "reason": "frontage 48.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175913",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175093"
+  },
+  {
+   "pandId": "0363100012175914",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175093"
+  },
+  {
+   "pandId": "0363100012175915",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175094"
+  },
+  {
+   "pandId": "0363100012175916",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175830"
+  },
+  {
+   "pandId": "0363100012175968",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168496"
+  },
+  {
+   "pandId": "0363100012175969",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168497"
+  },
+  {
+   "pandId": "0363100012175970",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168496"
+  },
+  {
+   "pandId": "0363100012175973",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168496"
+  },
+  {
+   "pandId": "0363100012175976",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012176047"
+  },
+  {
+   "pandId": "0363100012175977",
+   "reason": "frontage 47.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175978",
+   "reason": "frontage 139.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175979",
+   "reason": "frontage 139.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175982",
+   "reason": "frontage 139.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175986",
+   "reason": "frontage 177.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175987",
+   "reason": "frontage 138.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175992",
+   "reason": "frontage 181.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175993",
+   "reason": "frontage 138.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175994",
+   "reason": "frontage 177.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175996",
+   "reason": "frontage 139.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175997",
+   "reason": "frontage 139.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176042",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175974"
+  },
+  {
+   "pandId": "0363100012176043",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175971"
+  },
+  {
+   "pandId": "0363100012176044",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168494"
+  },
+  {
+   "pandId": "0363100012176045",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168495"
+  },
+  {
+   "pandId": "0363100012176046",
+   "reason": "frontage 76.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176048",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012168496"
+  },
+  {
+   "pandId": "0363100012176049",
+   "reason": "frontage 75.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176050",
+   "reason": "frontage 45.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176051",
+   "reason": "frontage 75.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175908",
+   "reason": "frontage 48.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175909",
+   "reason": "frontage 69.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175911",
+   "reason": "frontage 49.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175912",
+   "reason": "frontage 48.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175980",
+   "reason": "frontage 140.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175981",
+   "reason": "frontage 139.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175983",
+   "reason": "frontage 139.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175984",
+   "reason": "frontage 138.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175985",
+   "reason": "frontage 140.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175988",
+   "reason": "frontage 140.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175989",
+   "reason": "frontage 171.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175999",
+   "reason": "frontage 140.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176061",
+   "reason": "frontage 139.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176065",
+   "reason": "frontage 138.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176085",
+   "reason": "frontage 187.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176147",
+   "reason": "frontage 190.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176210",
+   "reason": "frontage 144.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176211",
+   "reason": "frontage 149.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176212",
+   "reason": "frontage 145.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176213",
+   "reason": "frontage 155.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176230",
+   "reason": "frontage 189.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176231",
+   "reason": "frontage 188.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176232",
+   "reason": "frontage 175.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176233",
+   "reason": "frontage 137.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176234",
+   "reason": "frontage 176.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176742",
+   "reason": "frontage 107.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176743",
+   "reason": "frontage 104.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176062",
+   "reason": "frontage 83.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176063",
+   "reason": "frontage 87.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176064",
+   "reason": "frontage 170.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176084",
+   "reason": "frontage 185.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176159",
+   "reason": "frontage 187.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176160",
+   "reason": "frontage 186.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176829",
+   "reason": "frontage 137.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176830",
+   "reason": "frontage 37.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176831",
+   "reason": "frontage 33.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176832",
+   "reason": "frontage 36.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176833",
+   "reason": "frontage 35.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176834",
+   "reason": "frontage 42.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176835",
+   "reason": "frontage 42.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176836",
+   "reason": "frontage 60.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176837",
+   "reason": "frontage 55.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176838",
+   "reason": "frontage 67.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177021",
+   "reason": "frontage 67.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177022",
+   "reason": "frontage 64.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177023",
+   "reason": "frontage 95.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177024",
+   "reason": "frontage 107.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177025",
+   "reason": "frontage 30.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177026",
+   "reason": "frontage 47.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177027",
+   "reason": "frontage 80.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177053",
+   "reason": "frontage 85.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177054",
+   "reason": "frontage 86.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177055",
+   "reason": "frontage 90.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177074",
+   "reason": "frontage 162.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177075",
+   "reason": "frontage 141.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177076",
+   "reason": "frontage 83.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177077",
+   "reason": "frontage 77.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177078",
+   "reason": "frontage 79.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177080",
+   "reason": "frontage 67.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177081",
+   "reason": "frontage 71.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177082",
+   "reason": "frontage 75.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177083",
+   "reason": "frontage 81.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177107",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177612"
+  },
+  {
+   "pandId": "0363100012177112",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177111"
+  },
+  {
+   "pandId": "0363100012177113",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177615"
+  },
+  {
+   "pandId": "0363100012177114",
+   "reason": "frontage 67.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177116",
+   "reason": "frontage 36.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177117",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177372"
+  },
+  {
+   "pandId": "0363100012177118",
+   "reason": "frontage 50.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177119",
+   "reason": "frontage 50.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177120",
+   "reason": "frontage 62.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177121",
+   "reason": "frontage 50.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177122",
+   "reason": "frontage 50.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177131",
+   "reason": "frontage 74.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177132",
+   "reason": "frontage 69.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177133",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177134",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177135",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177136",
+   "reason": "frontage 81.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177152",
+   "reason": "frontage 151.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177153",
+   "reason": "frontage 154.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177154",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177155",
+   "reason": "frontage 140.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177156",
+   "reason": "frontage 81.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177157",
+   "reason": "frontage 80.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177158",
+   "reason": "frontage 85.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177159",
+   "reason": "frontage 110.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177160",
+   "reason": "frontage 78.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177258",
+   "reason": "frontage 177.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177261",
+   "reason": "frontage 174.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177262",
+   "reason": "frontage 178.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177264",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177265",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177291",
+   "reason": "frontage 49.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177292",
+   "reason": "frontage 50.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177293",
+   "reason": "frontage 50.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177294",
+   "reason": "frontage 50.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177295",
+   "reason": "frontage 50.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177296",
+   "reason": "frontage 50.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177365",
+   "reason": "frontage 51.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177366",
+   "reason": "frontage 51.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177367",
+   "reason": "frontage 50.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177371",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012170889"
+  },
+  {
+   "pandId": "0363100012177373",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177374"
+  },
+  {
+   "pandId": "0363100012177374",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177616"
+  },
+  {
+   "pandId": "0363100012184747",
+   "reason": "frontage 75.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185780",
+   "reason": "frontage 136.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185781",
+   "reason": "frontage 137.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185838",
+   "reason": "frontage 207.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012252762",
+   "reason": "frontage 38.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253749",
+   "reason": "frontage 136.7 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177613",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177612"
+  },
+  {
+   "pandId": "0363100012177618",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012177369"
+  },
+  {
+   "pandId": "0363100012177619",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177620",
+   "reason": "frontage 141.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177621",
+   "reason": "frontage 112.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177622",
+   "reason": "frontage 68.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177623",
+   "reason": "frontage 88.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177624",
+   "reason": "frontage 149.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177625",
+   "reason": "frontage 141.2 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177627",
+   "reason": "frontage 159.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177628",
+   "reason": "frontage 141.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185778",
+   "reason": "frontage 139.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012186299",
+   "reason": "frontage 53.6 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012186300",
+   "reason": "frontage 52.5 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012193147",
+   "reason": "frontage 133.3 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239848",
+   "reason": "frontage 82.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012244096",
+   "reason": "frontage 78.9 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012244350",
+   "reason": "no frontage on Tweede Weteringdwarsstraat: No footprint edge faces Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012247679",
+   "reason": "frontage 162.4 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012249791",
+   "reason": "frontage 159.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012570123",
+   "reason": "frontage 79.8 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100100091617",
+   "reason": "sightline to Tweede Weteringdwarsstraat crosses 0363100012175902"
+  },
+  {
+   "pandId": "0363100100092466",
+   "reason": "frontage 179.0 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100100092472",
+   "reason": "frontage 175.1 m from Tweede Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165004",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167512",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168278",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168282",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168489",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172039",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175101",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175717",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175792",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175902",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177375",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177377",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177378",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177379",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177547",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177616",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012175893",
+   "alongM": 0,
+   "widthM": 6.83,
+   "eavesM": 8.33,
+   "roofMaxM": 12.58,
+   "storeys3dbag": 3,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175894",
+   "alongM": 7.56,
+   "widthM": 8.29,
+   "eavesM": 12.98,
+   "roofMaxM": 17.98,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175895",
+   "alongM": 15.9,
+   "widthM": 8.4,
+   "eavesM": 14.37,
+   "roofMaxM": 14.39,
+   "storeys3dbag": 5,
+   "builtYear": 1994,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175831",
+   "alongM": 24.2,
+   "widthM": 8.2,
+   "eavesM": 8.2,
+   "roofMaxM": 13.42,
+   "storeys3dbag": 4,
+   "builtYear": 1670,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175830",
+   "alongM": 32.39,
+   "widthM": 8.17,
+   "eavesM": 13.77,
+   "roofMaxM": 13.79,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175897",
+   "alongM": 40.49,
+   "widthM": 8.03,
+   "eavesM": 13.26,
+   "roofMaxM": 13.72,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175094",
+   "alongM": 48.61,
+   "widthM": 8.21,
+   "eavesM": 13.56,
+   "roofMaxM": 13.69,
+   "storeys3dbag": 5,
+   "builtYear": 1959,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175093",
+   "alongM": 60.92,
+   "widthM": 16.44,
+   "eavesM": 11.54,
+   "roofMaxM": 15.03,
+   "storeys3dbag": 5,
+   "builtYear": 2006,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175096",
+   "alongM": 73.21,
+   "widthM": 8.16,
+   "eavesM": 11.32,
+   "roofMaxM": 14.08,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175095",
+   "alongM": 81.33,
+   "widthM": 8.09,
+   "eavesM": 14.2,
+   "roofMaxM": 14.43,
+   "storeys3dbag": 5,
+   "builtYear": 2006,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168283",
+   "alongM": 87.44,
+   "widthM": 4.12,
+   "eavesM": 13.88,
+   "roofMaxM": 14.32,
+   "storeys3dbag": 5,
+   "builtYear": 1740,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168498",
+   "alongM": 91.55,
+   "widthM": 4.12,
+   "eavesM": 14.03,
+   "roofMaxM": 14.06,
+   "storeys3dbag": 5,
+   "builtYear": 1748,
+   "uncertainty": []
+  }
+ ]
+}

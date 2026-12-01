@@ -1,0 +1,206 @@
+{
+ "street": "Spiegelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177623",
+   "addresses": [
+    "Spiegelgracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 568",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000785041"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 279405755,
+     "lngLat": [
+      4.8879424,
+      52.3624641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "568",
+      "addr:postcode": "1017KR",
+      "addr:street": "Prinsengracht",
+      "amenity": "pub",
+      "check_date": "2025-03-15",
+      "contact:instagram": "https://www.instagram.com/cafeheuvelprinsengracht/",
+      "indoor_seating": "yes",
+      "name": "Café Heuvel",
+      "outdoor_seating": "yes",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafeheuvel.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177083",
+   "addresses": [
+    "Spiegelgracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010011943902"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177082",
+   "addresses": [
+    "Spiegelgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 5",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000816274"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177081",
+   "addresses": [
+    "Spiegelgracht 7",
+    "Spiegelgracht 7B",
+    "Spiegelgracht 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 7",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000816278"
+    },
+    {
+     "address": "Spiegelgracht 7B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012599559"
+    },
+    {
+     "address": "Spiegelgracht 7A",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012599558"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177080",
+   "addresses": [
+    "Spiegelgracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 9",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000816283"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170895",
+   "addresses": [
+    "Spiegelgracht 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 11",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000816288"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170888",
+   "addresses": [
+    "Spiegelgracht 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 13",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000816293"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1952213616,
+     "lngLat": [
+      4.8877044,
+      52.3621855
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1017JP",
+      "addr:street": "Spiegelgracht",
+      "designation": "Clothing Store / Consignment Store",
+      "name": "Tamago Amsterdam",
+      "opening_hours": "We,Sa 11:00-18:00; Th,Fr 11:00-17:00",
+      "shop": "clothes",
+      "source": "Owner;BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.tamagoamsterdam.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177365",
+   "addresses": [
+    "Spiegelgracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000816298"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

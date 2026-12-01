@@ -1,0 +1,1811 @@
+{
+ "street": "Derde Weteringdwarsstraat",
+ "seed": "0363100100091617",
+ "members": [
+  "0363100100091617",
+  "0363100012175079",
+  "0363100012175069",
+  "0363100012175068",
+  "0363100012175078",
+  "0363100012175067",
+  "0363100012175076",
+  "0363100012175077",
+  "0363100012175075",
+  "0363100012175074",
+  "0363100012175066",
+  "0363100012168279"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100100091617 (face continues: 171986)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012168279 (face continues: 175549 175550 175544 175543 175548)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165004",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175067"
+  },
+  {
+   "pandId": "0363100012165035",
+   "reason": "frontage 112.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165036",
+   "reason": "frontage 112.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165039",
+   "reason": "frontage 105.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165040",
+   "reason": "frontage 81.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165685",
+   "reason": "frontage 168.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167512",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175074"
+  },
+  {
+   "pandId": "0363100012167546",
+   "reason": "frontage 60.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167547",
+   "reason": "frontage 61.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167548",
+   "reason": "frontage 113.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167549",
+   "reason": "frontage 110.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167550",
+   "reason": "frontage 173.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167561",
+   "reason": "frontage 115.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167562",
+   "reason": "frontage 99.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167563",
+   "reason": "frontage 179.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168278",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175076"
+  },
+  {
+   "pandId": "0363100012168280",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175077"
+  },
+  {
+   "pandId": "0363100012168281",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175075"
+  },
+  {
+   "pandId": "0363100012168282",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175077"
+  },
+  {
+   "pandId": "0363100012168283",
+   "reason": "frontage 39.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168284",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168285",
+   "reason": "frontage 58.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168487",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168488",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168489",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012168279"
+  },
+  {
+   "pandId": "0363100012168493",
+   "reason": "frontage 48.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168494",
+   "reason": "frontage 37.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168495",
+   "reason": "frontage 37.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168496",
+   "reason": "frontage 38.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168497",
+   "reason": "frontage 38.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168498",
+   "reason": "frontage 39.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168500",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168501",
+   "reason": "frontage 46.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165001",
+   "reason": "frontage 58.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167605",
+   "reason": "frontage 93.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167606",
+   "reason": "frontage 98.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167607",
+   "reason": "frontage 85.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167608",
+   "reason": "frontage 112.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167609",
+   "reason": "frontage 111.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167610",
+   "reason": "frontage 177.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167611",
+   "reason": "frontage 117.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167612",
+   "reason": "frontage 111.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167613",
+   "reason": "frontage 118.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167614",
+   "reason": "frontage 113.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165002",
+   "reason": "frontage 151.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168275",
+   "reason": "frontage 129.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165003",
+   "reason": "frontage 143.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169478",
+   "reason": "frontage 183.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169479",
+   "reason": "frontage 111.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169480",
+   "reason": "frontage 167.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169541",
+   "reason": "frontage 189.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169546",
+   "reason": "frontage 235.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169571",
+   "reason": "frontage 187.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169572",
+   "reason": "frontage 227.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170877",
+   "reason": "frontage 204.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170878",
+   "reason": "frontage 199.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170879",
+   "reason": "frontage 193.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170880",
+   "reason": "frontage 172.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170881",
+   "reason": "frontage 176.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170883",
+   "reason": "frontage 169.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170884",
+   "reason": "frontage 158.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170885",
+   "reason": "frontage 159.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170886",
+   "reason": "frontage 178.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170887",
+   "reason": "frontage 86.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170888",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170889",
+   "reason": "frontage 107.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170892",
+   "reason": "frontage 180.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170893",
+   "reason": "frontage 182.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170894",
+   "reason": "frontage 113.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170895",
+   "reason": "frontage 125.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170896",
+   "reason": "frontage 112.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171284",
+   "reason": "frontage 119.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171285",
+   "reason": "frontage 114.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171286",
+   "reason": "frontage 179.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171364",
+   "reason": "frontage 116.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171823",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171824",
+   "reason": "frontage 77.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171826",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171825"
+  },
+  {
+   "pandId": "0363100012171888",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171825"
+  },
+  {
+   "pandId": "0363100012171889",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171970",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171971",
+   "reason": "frontage 74.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171972",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171973",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171972"
+  },
+  {
+   "pandId": "0363100012171974",
+   "reason": "frontage 101.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171975",
+   "reason": "frontage 47.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171976",
+   "reason": "frontage 39.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171977",
+   "reason": "frontage 33.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171978",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171972"
+  },
+  {
+   "pandId": "0363100012171979",
+   "reason": "frontage 50.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171980",
+   "reason": "frontage 54.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171981",
+   "reason": "frontage 44.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171982",
+   "reason": "frontage 80.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171983",
+   "reason": "frontage 78.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171984",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175081"
+  },
+  {
+   "pandId": "0363100012171985",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171986"
+  },
+  {
+   "pandId": "0363100012171987",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175078"
+  },
+  {
+   "pandId": "0363100012175007",
+   "reason": "frontage 170.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175008",
+   "reason": "frontage 171.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175009",
+   "reason": "frontage 170.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175012",
+   "reason": "frontage 172.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175013",
+   "reason": "frontage 205.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175014",
+   "reason": "frontage 171.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171988",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175069"
+  },
+  {
+   "pandId": "0363100012172039",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175068"
+  },
+  {
+   "pandId": "0363100012172040",
+   "reason": "frontage 158.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172644",
+   "reason": "frontage 119.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172714",
+   "reason": "frontage 159.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172715",
+   "reason": "frontage 143.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172717",
+   "reason": "frontage 155.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172718",
+   "reason": "frontage 150.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172719",
+   "reason": "frontage 166.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172723",
+   "reason": "frontage 162.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172724",
+   "reason": "frontage 169.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172728",
+   "reason": "frontage 156.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172729",
+   "reason": "frontage 155.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172730",
+   "reason": "frontage 157.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172731",
+   "reason": "frontage 179.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172732",
+   "reason": "frontage 161.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172809",
+   "reason": "frontage 153.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172810",
+   "reason": "frontage 152.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172811",
+   "reason": "frontage 153.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172812",
+   "reason": "frontage 153.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172814",
+   "reason": "frontage 203.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172815",
+   "reason": "frontage 213.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172816",
+   "reason": "frontage 209.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172817",
+   "reason": "frontage 183.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172818",
+   "reason": "frontage 198.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172819",
+   "reason": "frontage 194.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172820",
+   "reason": "frontage 188.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172822",
+   "reason": "frontage 203.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172823",
+   "reason": "frontage 190.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172824",
+   "reason": "frontage 217.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172825",
+   "reason": "frontage 223.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172826",
+   "reason": "frontage 213.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172827",
+   "reason": "frontage 218.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172828",
+   "reason": "frontage 222.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172904",
+   "reason": "frontage 212.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172906",
+   "reason": "frontage 212.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172907",
+   "reason": "frontage 207.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172908",
+   "reason": "frontage 202.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172909",
+   "reason": "frontage 207.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172910",
+   "reason": "frontage 228.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172914",
+   "reason": "frontage 219.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172916",
+   "reason": "frontage 167.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175015",
+   "reason": "frontage 204.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175016",
+   "reason": "frontage 169.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175017",
+   "reason": "frontage 172.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175018",
+   "reason": "frontage 214.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175056",
+   "reason": "frontage 122.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175057",
+   "reason": "frontage 113.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175062",
+   "reason": "frontage 106.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175064",
+   "reason": "frontage 111.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175072",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175066"
+  },
+  {
+   "pandId": "0363100012175084",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175092"
+  },
+  {
+   "pandId": "0363100012175088",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175086"
+  },
+  {
+   "pandId": "0363100012175091",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175086"
+  },
+  {
+   "pandId": "0363100012175093",
+   "reason": "frontage 39.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175094",
+   "reason": "frontage 39.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175095",
+   "reason": "frontage 39.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175096",
+   "reason": "frontage 39.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175058",
+   "reason": "frontage 85.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175059",
+   "reason": "frontage 86.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175060",
+   "reason": "frontage 88.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175061",
+   "reason": "frontage 89.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175063",
+   "reason": "frontage 100.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175082",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175086"
+  },
+  {
+   "pandId": "0363100012175083",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175070"
+  },
+  {
+   "pandId": "0363100012175085",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175087"
+  },
+  {
+   "pandId": "0363100012175089",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175087"
+  },
+  {
+   "pandId": "0363100012175090",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175071"
+  },
+  {
+   "pandId": "0363100012175097",
+   "reason": "frontage 100.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175098",
+   "reason": "frontage 66.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175099",
+   "reason": "frontage 91.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175100",
+   "reason": "frontage 95.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175101",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171985"
+  },
+  {
+   "pandId": "0363100012175055",
+   "reason": "frontage 147.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175102",
+   "reason": "frontage 108.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175103",
+   "reason": "frontage 109.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175104",
+   "reason": "frontage 56.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175474",
+   "reason": "frontage 83.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175476",
+   "reason": "frontage 80.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175478",
+   "reason": "frontage 36.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175479",
+   "reason": "frontage 42.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175480",
+   "reason": "frontage 34.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175481",
+   "reason": "frontage 31.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175482",
+   "reason": "frontage 34.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175483",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175541",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175542",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175545",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175548"
+  },
+  {
+   "pandId": "0363100012175546",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175725"
+  },
+  {
+   "pandId": "0363100012175547",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175545"
+  },
+  {
+   "pandId": "0363100012175586",
+   "reason": "frontage 172.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175717",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175543"
+  },
+  {
+   "pandId": "0363100012175718",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175544"
+  },
+  {
+   "pandId": "0363100012175719",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175545"
+  },
+  {
+   "pandId": "0363100012175720",
+   "reason": "frontage 32.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175725",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175791"
+  },
+  {
+   "pandId": "0363100012175791",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175795"
+  },
+  {
+   "pandId": "0363100012175792",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175549"
+  },
+  {
+   "pandId": "0363100012175793",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175550"
+  },
+  {
+   "pandId": "0363100012175794",
+   "reason": "frontage 31.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175796",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175797",
+   "reason": "frontage 110.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175798",
+   "reason": "frontage 107.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175799",
+   "reason": "frontage 98.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175800",
+   "reason": "frontage 82.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175801",
+   "reason": "frontage 82.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175802",
+   "reason": "frontage 82.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175803",
+   "reason": "frontage 99.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175105",
+   "reason": "frontage 64.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175106",
+   "reason": "frontage 64.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175830",
+   "reason": "frontage 39.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175831",
+   "reason": "frontage 39.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175832",
+   "reason": "frontage 49.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175475",
+   "reason": "frontage 116.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175477",
+   "reason": "frontage 129.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175897",
+   "reason": "frontage 39.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175903",
+   "reason": "frontage 82.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175904",
+   "reason": "frontage 82.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175905",
+   "reason": "frontage 82.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175906",
+   "reason": "frontage 99.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175907",
+   "reason": "frontage 99.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175910",
+   "reason": "frontage 83.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175913",
+   "reason": "frontage 60.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175914",
+   "reason": "frontage 62.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175915",
+   "reason": "frontage 57.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175916",
+   "reason": "frontage 61.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175968",
+   "reason": "frontage 54.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175969",
+   "reason": "frontage 58.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175970",
+   "reason": "frontage 62.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175971",
+   "reason": "frontage 38.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175972",
+   "reason": "frontage 38.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175973",
+   "reason": "frontage 46.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175974",
+   "reason": "frontage 39.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175975",
+   "reason": "frontage 39.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175976",
+   "reason": "frontage 60.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175977",
+   "reason": "frontage 82.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175978",
+   "reason": "frontage 174.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175979",
+   "reason": "frontage 174.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175982",
+   "reason": "frontage 174.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175987",
+   "reason": "frontage 173.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175993",
+   "reason": "frontage 174.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175996",
+   "reason": "frontage 175.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175997",
+   "reason": "frontage 175.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176042",
+   "reason": "frontage 60.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175892",
+   "reason": "frontage 52.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175893",
+   "reason": "frontage 39.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175894",
+   "reason": "frontage 39.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175895",
+   "reason": "frontage 39.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175896",
+   "reason": "frontage 62.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175898",
+   "reason": "frontage 107.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175899",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175079"
+  },
+  {
+   "pandId": "0363100012175900",
+   "reason": "frontage 102.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175901",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171985"
+  },
+  {
+   "pandId": "0363100012175902",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175079"
+  },
+  {
+   "pandId": "0363100012175908",
+   "reason": "frontage 84.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175909",
+   "reason": "frontage 104.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175911",
+   "reason": "frontage 84.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175912",
+   "reason": "frontage 84.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175980",
+   "reason": "frontage 177.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175981",
+   "reason": "frontage 175.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175983",
+   "reason": "frontage 174.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175984",
+   "reason": "frontage 174.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175985",
+   "reason": "frontage 177.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175988",
+   "reason": "frontage 176.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175999",
+   "reason": "frontage 175.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176043",
+   "reason": "frontage 59.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176044",
+   "reason": "frontage 59.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176045",
+   "reason": "frontage 59.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176046",
+   "reason": "frontage 111.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176047",
+   "reason": "frontage 38.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176048",
+   "reason": "frontage 62.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176049",
+   "reason": "frontage 110.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176050",
+   "reason": "frontage 79.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176051",
+   "reason": "frontage 110.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176065",
+   "reason": "frontage 174.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176210",
+   "reason": "frontage 108.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176211",
+   "reason": "frontage 114.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176212",
+   "reason": "frontage 110.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176213",
+   "reason": "frontage 120.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176233",
+   "reason": "frontage 172.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176742",
+   "reason": "frontage 76.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176743",
+   "reason": "frontage 73.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176061",
+   "reason": "frontage 175.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176062",
+   "reason": "frontage 119.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176063",
+   "reason": "frontage 123.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176829",
+   "reason": "frontage 103.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176830",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176832",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012176833",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012176834",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176835",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176836",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176837",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171825"
+  },
+  {
+   "pandId": "0363100012176838",
+   "reason": "frontage 58.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177021",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177022",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177023",
+   "reason": "frontage 59.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177024",
+   "reason": "frontage 72.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177025",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012177026",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012177027",
+   "reason": "frontage 51.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177053",
+   "reason": "frontage 170.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177054",
+   "reason": "frontage 194.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177055",
+   "reason": "frontage 198.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177075",
+   "reason": "frontage 182.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177076",
+   "reason": "frontage 121.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177077",
+   "reason": "frontage 122.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177078",
+   "reason": "frontage 121.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176214",
+   "reason": "frontage 128.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176217",
+   "reason": "frontage 146.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176741",
+   "reason": "frontage 125.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176744",
+   "reason": "frontage 121.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176215",
+   "reason": "frontage 144.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176216",
+   "reason": "frontage 145.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177080",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177081",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177082",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177083",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177107",
+   "reason": "frontage 50.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177108",
+   "reason": "frontage 90.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177109",
+   "reason": "frontage 83.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177110",
+   "reason": "frontage 77.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177111",
+   "reason": "frontage 69.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177112",
+   "reason": "frontage 65.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177113",
+   "reason": "frontage 58.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177114",
+   "reason": "frontage 106.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177116",
+   "reason": "frontage 77.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177117",
+   "reason": "frontage 65.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177118",
+   "reason": "frontage 92.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177119",
+   "reason": "frontage 91.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177120",
+   "reason": "frontage 102.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177121",
+   "reason": "frontage 89.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177122",
+   "reason": "frontage 88.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177131",
+   "reason": "frontage 182.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177132",
+   "reason": "frontage 174.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177133",
+   "reason": "frontage 171.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177134",
+   "reason": "frontage 164.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177135",
+   "reason": "frontage 165.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177136",
+   "reason": "frontage 196.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177155",
+   "reason": "frontage 181.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177156",
+   "reason": "frontage 122.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177157",
+   "reason": "frontage 128.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177158",
+   "reason": "frontage 125.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177159",
+   "reason": "frontage 186.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177160",
+   "reason": "frontage 128.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177291",
+   "reason": "frontage 87.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177292",
+   "reason": "frontage 102.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177293",
+   "reason": "frontage 100.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177294",
+   "reason": "frontage 98.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177295",
+   "reason": "frontage 96.2 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177296",
+   "reason": "frontage 94.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177365",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177366",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177367",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177368",
+   "reason": "frontage 104.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177369",
+   "reason": "frontage 101.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177370",
+   "reason": "frontage 98.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177371",
+   "reason": "frontage 108.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177372",
+   "reason": "frontage 47.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177373",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171972"
+  },
+  {
+   "pandId": "0363100012177374",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171978"
+  },
+  {
+   "pandId": "0363100012177375",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177376",
+   "reason": "frontage 40.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177377",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012184747",
+   "reason": "frontage 40.3 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185780",
+   "reason": "frontage 171.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185781",
+   "reason": "frontage 173.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012252762",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253749",
+   "reason": "frontage 171.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177378",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177379",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177546",
+   "reason": "frontage 41.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177547",
+   "reason": "frontage 45.6 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177611",
+   "reason": "frontage 49.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177612",
+   "reason": "frontage 53.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177613",
+   "reason": "frontage 55.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177614",
+   "reason": "frontage 59.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177615",
+   "reason": "frontage 63.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177616",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012171972"
+  },
+  {
+   "pandId": "0363100012177617",
+   "reason": "frontage 68.7 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177618",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177620",
+   "reason": "frontage 187.8 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177621",
+   "reason": "frontage 190.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177622",
+   "reason": "frontage 123.9 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177623",
+   "reason": "no frontage on Derde Weteringdwarsstraat: No footprint edge faces Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177625",
+   "reason": "frontage 186.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177628",
+   "reason": "frontage 184.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012185778",
+   "reason": "frontage 174.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012186299",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175065"
+  },
+  {
+   "pandId": "0363100012186300",
+   "reason": "sightline to Derde Weteringdwarsstraat crosses 0363100012175065"
+  },
+  {
+   "pandId": "0363100012193147",
+   "reason": "frontage 167.5 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239848",
+   "reason": "frontage 190.4 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012244096",
+   "reason": "frontage 186.1 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012244350",
+   "reason": "frontage 179.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012570123",
+   "reason": "frontage 198.0 m from Derde Weteringdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167511",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171825",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175080",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175086",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175092",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175065",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175071",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175081",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175721",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175722",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175723",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175795",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176831",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100100091617",
+   "alongM": 0,
+   "widthM": 5.31,
+   "eavesM": 7.82,
+   "roofMaxM": 13.19,
+   "storeys3dbag": 4,
+   "builtYear": 2024,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175079",
+   "alongM": 6.77,
+   "widthM": 8.23,
+   "eavesM": 10.81,
+   "roofMaxM": 14.38,
+   "storeys3dbag": 5,
+   "builtYear": 1874,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175069",
+   "alongM": 17.87,
+   "widthM": 2.3,
+   "eavesM": 1.4,
+   "roofMaxM": 12.36,
+   "storeys3dbag": 4,
+   "builtYear": 1670,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175068",
+   "alongM": 24.41,
+   "widthM": 5.67,
+   "eavesM": 11.57,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175078",
+   "alongM": 31.32,
+   "widthM": 8.15,
+   "eavesM": 8.33,
+   "roofMaxM": 12.46,
+   "storeys3dbag": 3,
+   "builtYear": 1670,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175067",
+   "alongM": 40.68,
+   "widthM": 5.87,
+   "eavesM": 8.37,
+   "roofMaxM": 12.52,
+   "storeys3dbag": 3,
+   "builtYear": 1670,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175076",
+   "alongM": 47.7,
+   "widthM": 8.17,
+   "eavesM": 12.25,
+   "roofMaxM": 12.77,
+   "storeys3dbag": 4,
+   "builtYear": 1879,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175077",
+   "alongM": 55.9,
+   "widthM": 8.23,
+   "eavesM": 12.08,
+   "roofMaxM": 14.83,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175075",
+   "alongM": 64.11,
+   "widthM": 8.19,
+   "eavesM": 11.33,
+   "roofMaxM": 13.86,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175074",
+   "alongM": 74.96,
+   "widthM": 2.99,
+   "eavesM": 13.61,
+   "roofMaxM": 14.44,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175066",
+   "alongM": 79.33,
+   "widthM": 5.75,
+   "eavesM": 8.39,
+   "roofMaxM": 12.52,
+   "storeys3dbag": 4,
+   "builtYear": 1670,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168279",
+   "alongM": 88.71,
+   "widthM": 8.23,
+   "eavesM": 7.47,
+   "roofMaxM": 12.17,
+   "storeys3dbag": 3,
+   "builtYear": 1898,
+   "uncertainty": []
+  }
+ ]
+}

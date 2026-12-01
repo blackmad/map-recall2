@@ -1,0 +1,93 @@
+{
+ "street": "Nieuwe Looiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178250",
+   "addresses": [
+    "Nieuwe Looiersdwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersdwarsstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000757039"
+    },
+    {
+     "address": "Noorderstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010011290793"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185846",
+   "addresses": [
+    "Nieuwe Looiersdwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersdwarsstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000757042"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179117",
+   "addresses": [
+    "Nieuwe Looiersdwarsstraat 5",
+    "Nieuwe Looiersdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersdwarsstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000757044"
+    },
+    {
+     "address": "Nieuwe Looiersdwarsstraat 7-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000757048"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178254",
+   "addresses": [
+    "Nieuwe Looiersdwarsstraat 9",
+    "Nieuwe Looiersdwarsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersdwarsstraat 9",
+     "use": "kantoorfunctie",
+     "areaM2": 1988,
+     "bagId": "0363010000757052"
+    },
+    {
+     "address": "Nieuwe Looiersdwarsstraat 17",
+     "use": "onderwijsfunctie",
+     "areaM2": 1499,
+     "bagId": "0363010001029371"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

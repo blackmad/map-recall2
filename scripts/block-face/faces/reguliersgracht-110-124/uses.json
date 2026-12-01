@@ -1,0 +1,144 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171718",
+   "addresses": [
+    "Reguliersgracht 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 124-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000789430"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180324",
+   "addresses": [
+    "Reguliersgracht 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 122",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000789429"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180325",
+   "addresses": [
+    "Reguliersgracht 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 120",
+     "use": "woonfunctie",
+     "areaM2": 288,
+     "bagId": "0363010000992430"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180328",
+   "addresses": [
+    "Reguliersgracht 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 116",
+     "use": "woonfunctie",
+     "areaM2": 316,
+     "bagId": "0363010000997047"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180318",
+   "addresses": [
+    "Reguliersgracht 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 114-H",
+     "use": "woonfunctie",
+     "areaM2": 254,
+     "bagId": "0363010011910287"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13032101663,
+     "lngLat": [
+      4.8959166,
+      52.3606514
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "panoramax": "3f77dd2d-a664-44b5-a620-a94a8dfb405c"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180323",
+   "addresses": [
+    "Reguliersgracht 112A",
+    "Reguliersgracht 112B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 112A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001038752"
+    },
+    {
+     "address": "Reguliersgracht 112B",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010001038753"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180331",
+   "addresses": [
+    "Reguliersgracht 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 110-H",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000922789"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

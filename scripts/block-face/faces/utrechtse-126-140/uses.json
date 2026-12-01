@@ -1,0 +1,311 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182335",
+   "addresses": [
+    "Utrechtsestraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 140-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000834670"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1083518275,
+     "lngLat": [
+      4.8992147,
+      52.3610702
+     ],
+     "tags": {
+      "amenity": "pub",
+      "indoor_seating": "yes",
+      "name": "Oosterling",
+      "opening_hours": "Mo,Tu 08:30-21:00, We-Sa 08:30-01:00, Su 08:30-20:00",
+      "outdoor_seating": "yes",
+      "shop": "alcohol",
+      "website": "https://www.cafeoosterling.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171781",
+   "addresses": [
+    "Utrechtsestraat 136A",
+    "Utrechtsestraat 136B",
+    "Utrechtsestraat 138A",
+    "Utrechtsestraat 138B",
+    "Utrechtsestraat 138C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 136A",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000834661"
+    },
+    {
+     "address": "Utrechtsestraat 136B",
+     "use": "winkelfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000834662"
+    },
+    {
+     "address": "Utrechtsestraat 138A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000834664"
+    },
+    {
+     "address": "Utrechtsestraat 138B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000834665"
+    },
+    {
+     "address": "Utrechtsestraat 138C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000834666"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171780",
+   "addresses": [
+    "Utrechtsestraat 134A",
+    "Utrechtsestraat 134B",
+    "Utrechtsestraat 134C",
+    "Utrechtsestraat 134D",
+    "Utrechtsestraat 134E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 134A",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001044666"
+    },
+    {
+     "address": "Utrechtsestraat 134B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001044667"
+    },
+    {
+     "address": "Utrechtsestraat 134C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001044668"
+    },
+    {
+     "address": "Utrechtsestraat 134D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001044669"
+    },
+    {
+     "address": "Utrechtsestraat 134E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001044670"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171769",
+   "addresses": [
+    "Utrechtsestraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 132-H",
+     "use": "winkelfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000834656"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5493993719,
+     "lngLat": [
+      4.899202,
+      52.361248
+     ],
+     "tags": {
+      "check_date": "2023-04-17",
+      "name": "Angel Basics",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171771",
+   "addresses": [
+    "Utrechtsestraat 130B",
+    "Utrechtsestraat 130C",
+    "Utrechtsestraat 130A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 130B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000834653"
+    },
+    {
+     "address": "Utrechtsestraat 130C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000834654"
+    },
+    {
+     "address": "Utrechtsestraat 130A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 186,
+     "bagId": "0363010003684218"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2086266380,
+     "lngLat": [
+      4.8991751,
+      52.3612868
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "130",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "De Koffie Salon",
+      "opening_hours": "Mo-Su 07:00-19:00",
+      "phone": "+31 20 226 8994",
+      "source": "Observation Dec 29 2012",
+      "website": "https://www.dekoffiesalon.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171772",
+   "addresses": [
+    "Utrechtsestraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 128-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010003702475"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5493994823,
+     "lngLat": [
+      4.8991594,
+      52.3613241
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "128",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "name": "Colima",
+      "opening_hours": "We-Th 18:00-00:00; Fr 18:00-01:00; Sa 12:00-01:00; Su 12:00-23:00",
+      "phone": "+31 20 777 5744",
+      "website": "https://www.colima.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171778",
+   "addresses": [
+    "Utrechtsestraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 126",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000834648"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854894,
+     "lngLat": [
+      4.8991354,
+      52.3613524
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "126",
+      "addr:postcode": "1017VT",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "only",
+      "name": "Golden Temple",
+      "opening_hours": "Mo-Su 17:00-21:30",
+      "phone": "+31 20 626 8560",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://restaurantgoldentemple.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

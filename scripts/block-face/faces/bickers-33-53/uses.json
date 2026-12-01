@@ -1,0 +1,203 @@
+{
+ "street": "Grote Bickersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167842",
+   "addresses": [
+    "Grote Bickersstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 33-H",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000652955"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240942",
+   "addresses": [
+    "Grote Bickersstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 35",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000962880"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 926571706,
+     "lngLat": [
+      4.8889563,
+      52.3846831
+     ],
+     "tags": {
+      "name": "Marcel Tweewielers",
+      "opening_hours": "Mo-Fr 08:30-18:00",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176108",
+   "addresses": [
+    "Grote Bickersstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 37",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000652958"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175941",
+   "addresses": [
+    "Grote Bickersstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000652959"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175942",
+   "addresses": [
+    "Grote Bickersstraat 41",
+    "Grote Bickersstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000652963"
+    },
+    {
+     "address": "Grote Bickersstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001994314"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176115",
+   "addresses": [
+    "Grote Bickersstraat 49D",
+    "Grote Bickersstraat 49A",
+    "Grote Bickersstraat 49B",
+    "Grote Bickersstraat 49C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000652993"
+    },
+    {
+     "address": "Grote Bickersstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000652990"
+    },
+    {
+     "address": "Grote Bickersstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000652991"
+    },
+    {
+     "address": "Grote Bickersstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000652992"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176114",
+   "addresses": [
+    "Grote Bickersstraat 51A",
+    "Grote Bickersstraat 51B",
+    "Grote Bickersstraat 51C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000652997"
+    },
+    {
+     "address": "Grote Bickersstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000652998"
+    },
+    {
+     "address": "Grote Bickersstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000652999"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175943",
+   "addresses": [
+    "Grote Bickersstraat 53A",
+    "Grote Bickersstraat 53B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000653000"
+    },
+    {
+     "address": "Grote Bickersstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000653001"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

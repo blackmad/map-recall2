@@ -1,0 +1,188 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179515",
+   "addresses": [
+    "Lijnbaansgracht 365",
+    "Lijnbaansgracht 366",
+    "Lijnbaansgracht 367",
+    "Lijnbaansgracht 368",
+    "Lijnbaansgracht 369A",
+    "Lijnbaansgracht 369B",
+    "Lijnbaansgracht 369C",
+    "Lijnbaansgracht 369D",
+    "Lijnbaansgracht 369E",
+    "Lijnbaansgracht 369F",
+    "Lijnbaansgracht 369G",
+    "Lijnbaansgracht 369H",
+    "Lijnbaansgracht 369K",
+    "Lijnbaansgracht 369L",
+    "Lijnbaansgracht 370A",
+    "Lijnbaansgracht 370B",
+    "Lijnbaansgracht 370C",
+    "Lijnbaansgracht 370D",
+    "Lijnbaansgracht 370E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 366",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001032890"
+    },
+    {
+     "address": "Lijnbaansgracht 367",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001032891"
+    },
+    {
+     "address": "Lijnbaansgracht 368",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032892"
+    },
+    {
+     "address": "Lijnbaansgracht 369A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001032896"
+    },
+    {
+     "address": "Lijnbaansgracht 369B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001032897"
+    },
+    {
+     "address": "Lijnbaansgracht 369C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001032898"
+    },
+    {
+     "address": "Lijnbaansgracht 369D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001032899"
+    },
+    {
+     "address": "Lijnbaansgracht 369E",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001032900"
+    },
+    {
+     "address": "Lijnbaansgracht 369F",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001032901"
+    },
+    {
+     "address": "Lijnbaansgracht 369G",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001032902"
+    },
+    {
+     "address": "Lijnbaansgracht 369H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001032903"
+    },
+    {
+     "address": "Lijnbaansgracht 369K",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001032904"
+    },
+    {
+     "address": "Lijnbaansgracht 369L",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001032905"
+    },
+    {
+     "address": "Lijnbaansgracht 370A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001032918"
+    },
+    {
+     "address": "Lijnbaansgracht 370B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032919"
+    },
+    {
+     "address": "Lijnbaansgracht 370C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001032920"
+    },
+    {
+     "address": "Lijnbaansgracht 370D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001032921"
+    },
+    {
+     "address": "Lijnbaansgracht 370E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001032922"
+    },
+    {
+     "address": "Lijnbaansgracht 365",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001032889"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168101",
+   "addresses": [
+    "Lijnbaansgracht 373A",
+    "Lijnbaansgracht 373B",
+    "Lijnbaansgracht 373C",
+    "Lijnbaansgracht 373D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 373A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000954757"
+    },
+    {
+     "address": "Lijnbaansgracht 373B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000954758"
+    },
+    {
+     "address": "Lijnbaansgracht 373C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000954759"
+    },
+    {
+     "address": "Lijnbaansgracht 373D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000954760"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

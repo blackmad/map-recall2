@@ -1,0 +1,277 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167857",
+   "addresses": [
+    "Prinseneiland 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 87",
+     "use": "industriefunctie",
+     "areaM2": 570,
+     "bagId": "0363010000783543"
+    },
+    {
+     "address": "Prinseneiland 87",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 342,
+     "bagId": "0363010012574933"
+    },
+    {
+     "address": "Galgenstraat 39",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 484,
+     "bagId": "0363010012574934"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167851",
+   "addresses": [
+    "Prinseneiland 89",
+    "Prinseneiland 89A",
+    "Prinseneiland 89B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 89-H",
+     "use": "industriefunctie",
+     "areaM2": 309,
+     "bagId": "0363010000783544"
+    },
+    {
+     "address": "Prinseneiland 89A",
+     "use": "woonfunctie",
+     "areaM2": 323,
+     "bagId": "0363010012145603"
+    },
+    {
+     "address": "Prinseneiland 89B",
+     "use": "woonfunctie",
+     "areaM2": 261,
+     "bagId": "0363010012145604"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167850",
+   "addresses": [
+    "Prinseneiland 91C",
+    "Prinseneiland 91D",
+    "Prinseneiland 91A",
+    "Prinseneiland 91B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 91C",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000543938"
+    },
+    {
+     "address": "Prinseneiland 91D",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000543939"
+    },
+    {
+     "address": "Prinseneiland 91A",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000947497"
+    },
+    {
+     "address": "Prinseneiland 91B",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000947498"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 293877602,
+     "lngLat": [
+      4.8867391,
+      52.3854142
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "Kunstkerk"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167848",
+   "addresses": [
+    "Prinseneiland 93",
+    "Prinseneiland 93A",
+    "Prinseneiland 93B",
+    "Prinseneiland 93C",
+    "Prinseneiland 93D",
+    "Prinseneiland 93E",
+    "Prinseneiland 93F",
+    "Prinseneiland 93G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 93-H",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000783549"
+    },
+    {
+     "address": "Prinseneiland 93A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012123982"
+    },
+    {
+     "address": "Prinseneiland 93B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012123983"
+    },
+    {
+     "address": "Prinseneiland 93C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012123984"
+    },
+    {
+     "address": "Prinseneiland 93D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012123985"
+    },
+    {
+     "address": "Prinseneiland 93E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012123986"
+    },
+    {
+     "address": "Prinseneiland 93F",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012123987"
+    },
+    {
+     "address": "Prinseneiland 93G",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012123988"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167847",
+   "addresses": [
+    "Prinseneiland 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 95-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010001005269"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167849",
+   "addresses": [
+    "Prinseneiland 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 97-H",
+     "use": "kantoorfunctie",
+     "areaM2": 352,
+     "bagId": "0363010000783560"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2745499776,
+     "lngLat": [
+      4.8866374,
+      52.3852435
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97-H",
+      "addr:postcode": "1013LN",
+      "addr:street": "Prinseneiland",
+      "check_date": "2025-09-26",
+      "name": "Bits of Freedom",
+      "office": "foundation",
+      "phone": "+31 20 261 8350",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.bof.nl",
+      "wikidata": "Q2350553",
+      "wikimedia_commons": "Category:Bits of Freedom",
+      "wikipedia": "nl:Bits of Freedom"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167846",
+   "addresses": [
+    "Prinseneiland 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 99-H",
+     "use": "industriefunctie",
+     "areaM2": 154,
+     "bagId": "0363010000783564"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165108",
+   "addresses": [
+    "Prinseneiland 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 101-H",
+     "use": "woonfunctie",
+     "areaM2": 244,
+     "bagId": "0363010000981423"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

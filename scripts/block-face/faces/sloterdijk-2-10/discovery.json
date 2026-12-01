@@ -1,0 +1,292 @@
+{
+ "street": "Sloterdijkstraat",
+ "seed": "0363100012173211",
+ "members": [
+  "0363100012173222",
+  "0363100012173223",
+  "0363100012173217",
+  "0363100012173218",
+  "0363100012173211"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173222 (face continues: 173219)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173211 (face continues: 173207)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171449",
+   "reason": "frontage 75.2 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171450",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171510",
+   "reason": "frontage 98.9 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171511",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173213"
+  },
+  {
+   "pandId": "0363100012171513",
+   "reason": "frontage 31.7 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171514",
+   "reason": "frontage 80.0 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171515",
+   "reason": "frontage 79.5 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171516",
+   "reason": "frontage 79.4 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012171518",
+   "reason": "frontage 79.3 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012172628",
+   "reason": "frontage 89.1 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012172629",
+   "reason": "frontage 96.1 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012172633",
+   "reason": "frontage 91.4 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173129",
+   "reason": "frontage 62.6 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173208",
+   "reason": "frontage 31.7 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173209",
+   "reason": "frontage 35.7 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173212",
+   "reason": "frontage 41.8 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173213",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173214"
+  },
+  {
+   "pandId": "0363100012173215",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173221"
+  },
+  {
+   "pandId": "0363100012173216",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173215"
+  },
+  {
+   "pandId": "0363100012173220",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173219"
+  },
+  {
+   "pandId": "0363100012173221",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173222"
+  },
+  {
+   "pandId": "0363100012173224",
+   "reason": "frontage 40.3 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173225",
+   "reason": "frontage 45.1 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173323",
+   "reason": "frontage 50.3 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173324",
+   "reason": "frontage 55.0 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173325",
+   "reason": "frontage 59.7 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173326",
+   "reason": "frontage 61.8 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173327",
+   "reason": "frontage 62.7 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173328",
+   "reason": "frontage 64.8 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173329",
+   "reason": "frontage 62.6 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173330",
+   "reason": "frontage 62.6 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173331",
+   "reason": "frontage 62.6 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173409",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012173207"
+  },
+  {
+   "pandId": "0363100012173411",
+   "reason": "frontage 102.0 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173412",
+   "reason": "frontage 89.3 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173417",
+   "reason": "frontage 87.4 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012176981",
+   "reason": "frontage 68.6 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177057",
+   "reason": "frontage 64.9 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177059",
+   "reason": "frontage 70.7 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177062",
+   "reason": "frontage 59.2 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177063",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177064",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177065",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177066",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177069",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012177067"
+  },
+  {
+   "pandId": "0363100012177070",
+   "reason": "sightline to Sloterdijkstraat crosses 0363100012177068"
+  },
+  {
+   "pandId": "0363100012177071",
+   "reason": "frontage 47.1 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177072",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012177073",
+   "reason": "no frontage on Sloterdijkstraat: No footprint edge faces Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012237434",
+   "reason": "frontage 64.2 m from Sloterdijkstraat"
+  },
+  {
+   "pandId": "0363100012173128",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173214",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177067",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177068",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173222",
+   "alongM": -17.85,
+   "widthM": 3.49,
+   "eavesM": 8.98,
+   "roofMaxM": 9.24,
+   "storeys3dbag": 3,
+   "builtYear": 1943,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173223",
+   "alongM": -13.75,
+   "widthM": 4.71,
+   "eavesM": 9.03,
+   "roofMaxM": 9.38,
+   "storeys3dbag": 3,
+   "builtYear": 1943,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173217",
+   "alongM": -9.36,
+   "widthM": 4.08,
+   "eavesM": 8.55,
+   "roofMaxM": 11.24,
+   "storeys3dbag": 3,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173218",
+   "alongM": -4.83,
+   "widthM": 4.98,
+   "eavesM": 9.37,
+   "roofMaxM": 12.59,
+   "storeys3dbag": 4,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173211",
+   "alongM": 0,
+   "widthM": 4.68,
+   "eavesM": 10.29,
+   "roofMaxM": 10.3,
+   "storeys3dbag": 3,
+   "builtYear": 1855,
+   "uncertainty": []
+  }
+ ]
+}

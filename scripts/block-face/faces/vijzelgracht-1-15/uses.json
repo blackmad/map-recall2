@@ -1,0 +1,293 @@
+{
+ "street": "Vijzelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179914",
+   "addresses": [
+    "Vijzelgracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 1",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000854632"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737942462,
+     "lngLat": [
+      4.8918915,
+      52.3619155
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "amenity": "restaurant",
+      "check_date": "2024-05-30",
+      "indoor_seating": "yes",
+      "name": "Myrabelle",
+      "opening_hours": "Mo 16:00-22:00; Tu-We 12:00-24:00; Th-Sa 12:00-01:00; Su 12:00-22:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://www.myrabelle.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180000",
+   "addresses": [
+    "Vijzelgracht 3",
+    "Vijzelgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000854633"
+    },
+    {
+     "address": "Vijzelgracht 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000962466"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12231691292,
+     "lngLat": [
+      4.8918541,
+      52.3618559
+     ],
+     "tags": {
+      "addr:housenumber": "5",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "amenity": "restaurant",
+      "check_date": "2024-10-07",
+      "email": "cafecenc@gmail.com",
+      "name": "Café CENC",
+      "opening_hours": "We-Su 16:00-24:00",
+      "phone": "+31 20 239 0758",
+      "website": "https://cafecenc.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179999",
+   "addresses": [
+    "Vijzelgracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 7",
+     "use": "winkelfunctie",
+     "areaM2": 272,
+     "bagId": "0363010000854643"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737970190,
+     "lngLat": [
+      4.8918193,
+      52.3618073
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-05-30",
+      "name": "Cool Electric",
+      "name:en": "Cool Electric",
+      "opening_hours": "Mo-Su 09:00-20:00",
+      "phone": "+31 20 716 3925",
+      "service:bicycle:pump": "no",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.coolelectric.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179998",
+   "addresses": [
+    "Vijzelgracht 9",
+    "Vijzelgracht 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 9",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000958595"
+    },
+    {
+     "address": "Vijzelgracht 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000958598"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11945638126,
+     "lngLat": [
+      4.8918256,
+      52.3617501
+     ],
+     "tags": {
+      "addr:housenumber": "9",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-10-07",
+      "name": "Techador 't Vijzeltje",
+      "opening_hours": "10:00-20:00",
+      "phone": "+31 6 45464189",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180079",
+   "addresses": [
+    "Vijzelgracht 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 13-H",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000854652"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11945638125,
+     "lngLat": [
+      4.8918142,
+      52.3617001
+     ],
+     "tags": {
+      "addr:housenumber": "13",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-10-07",
+      "email": "info@afurastore.com",
+      "name": "afura",
+      "opening_hours": "Mo,Su 13:00-18:00; Tu-Fr 11:00-19:00; Sa 11:00-18:00",
+      "phone": "+31 20 331 3091; +31 20 771 5405",
+      "shop": "clothes",
+      "website": "https://afurastore.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180078",
+   "addresses": [
+    "Vijzelgracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 328,
+     "bagId": "0363010000854658"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3913078948,
+     "lngLat": [
+      4.8918041,
+      52.3616566
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2026-06-07",
+      "check_date:opening_hours": "2026-06-07",
+      "email": "info@patisserieholtkamp.nl",
+      "name": "Patisserie Holtkamp",
+      "opening_hours": "Mo-Fr 08:30-18:00; Sa 08:30-17:00",
+      "phone": "+31 20 624 8757",
+      "shop": "pastry",
+      "website": "https://www.patisserieholtkamp.nl/",
+      "wheelchair": "limited",
+      "wikidata": "Q14052004",
+      "wikipedia": "nl:Patisserie Holtkamp"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11945638131,
+     "lngLat": [
+      4.8916818,
+      52.3616483
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash;cigarettes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  }
+ ]
+}

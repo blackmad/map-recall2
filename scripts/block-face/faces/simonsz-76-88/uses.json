@@ -1,0 +1,188 @@
+{
+ "street": "Fokke Simonszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179980",
+   "addresses": [
+    "Fokke Simonszstraat 88A",
+    "Fokke Simonszstraat 88B",
+    "Fokke Simonszstraat 88D",
+    "Fokke Simonszstraat 88E",
+    "Fokke Simonszstraat 88F",
+    "Fokke Simonszstraat 88G",
+    "Fokke Simonszstraat 88H",
+    "Fokke Simonszstraat 88K",
+    "Fokke Simonszstraat 88L",
+    "Fokke Simonszstraat 88C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 88A",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001035875"
+    },
+    {
+     "address": "Fokke Simonszstraat 88B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001035876"
+    },
+    {
+     "address": "Fokke Simonszstraat 88D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001035878"
+    },
+    {
+     "address": "Fokke Simonszstraat 88E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001035879"
+    },
+    {
+     "address": "Fokke Simonszstraat 88F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001035880"
+    },
+    {
+     "address": "Fokke Simonszstraat 88G",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001035881"
+    },
+    {
+     "address": "Fokke Simonszstraat 88H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001035882"
+    },
+    {
+     "address": "Fokke Simonszstraat 88K",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001035883"
+    },
+    {
+     "address": "Fokke Simonszstraat 88L",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001035884"
+    },
+    {
+     "address": "Fokke Simonszstraat 88C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001035877"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179981",
+   "addresses": [
+    "Fokke Simonszstraat 84",
+    "Fokke Simonszstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000638025"
+    },
+    {
+     "address": "Fokke Simonszstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000638029"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180051",
+   "addresses": [
+    "Fokke Simonszstraat 80",
+    "Fokke Simonszstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000638017"
+    },
+    {
+     "address": "Fokke Simonszstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000638021"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168316",
+   "addresses": [
+    "Fokke Simonszstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 78-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000638011"
+    },
+    {
+     "address": "Lijnbaansgracht 375",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000724464"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168102",
+   "addresses": [
+    "Fokke Simonszstraat 76A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 76A-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000638009"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179516",
+   "addresses": [
+    "Fokke Simonszstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000638005"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

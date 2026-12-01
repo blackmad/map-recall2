@@ -1,0 +1,60 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177039",
+   "addresses": [
+    "Prinseneiland 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 24B-1",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010011909608"
+    },
+    {
+     "address": "Prinseneiland 24B-2",
+     "use": "industriefunctie",
+     "areaM2": 114,
+     "bagId": "0363010011909609"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177040",
+   "addresses": [
+    "Prinseneiland 24",
+    "Prinseneiland 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 24",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000783481"
+    },
+    {
+     "address": "Prinseneiland 24A-1",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010001039146"
+    },
+    {
+     "address": "Prinseneiland 24A-2",
+     "use": "industriefunctie",
+     "areaM2": 103,
+     "bagId": "0363010001039147"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

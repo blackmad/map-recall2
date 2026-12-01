@@ -1,0 +1,214 @@
+{
+ "street": "Vierwindendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177003",
+   "addresses": [
+    "Vierwindendwarsstraat 14",
+    "Vierwindendwarsstraat 16",
+    "Vierwindendwarsstraat 18",
+    "Vierwindendwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010002001907"
+    },
+    {
+     "address": "Vierwindendwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010002001910"
+    },
+    {
+     "address": "Vierwindendwarsstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010002001909"
+    },
+    {
+     "address": "Vierwindendwarsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010002001908"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176993",
+   "addresses": [
+    "Vierwindendwarsstraat 12B",
+    "Vierwindendwarsstraat 12A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000854416"
+    },
+    {
+     "address": "Vierwindendwarsstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000854415"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176994",
+   "addresses": [
+    "Vierwindendwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000854413"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177000",
+   "addresses": [
+    "Vierwindendwarsstraat 8A",
+    "Vierwindendwarsstraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000831755"
+    },
+    {
+     "address": "Vierwindendwarsstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000879142"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177001",
+   "addresses": [
+    "Vierwindendwarsstraat 6",
+    "Vierwindendwarsstraat 6A",
+    "Vierwindendwarsstraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012585241"
+    },
+    {
+     "address": "Vierwindendwarsstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012585242"
+    },
+    {
+     "address": "Vierwindendwarsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000854407"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171271",
+   "addresses": [
+    "Vierwindendwarsstraat 4",
+    "Vierwindendwarsstraat 4A",
+    "Vierwindendwarsstraat 4B",
+    "Vierwindendwarsstraat 4C",
+    "Vierwindendwarsstraat 4D",
+    "Vierwindendwarsstraat 4E",
+    "Vierwindendwarsstraat 4F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 4-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000854405"
+    },
+    {
+     "address": "Vierwindendwarsstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010010602559"
+    },
+    {
+     "address": "Vierwindendwarsstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 12,
+     "bagId": "0363010010602560"
+    },
+    {
+     "address": "Vierwindendwarsstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010010602561"
+    },
+    {
+     "address": "Vierwindendwarsstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010010602562"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176982",
+   "addresses": [
+    "Vierwindendwarsstraat 2B",
+    "Vierwindendwarsstraat 2C",
+    "Vierwindendwarsstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindendwarsstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000854403"
+    },
+    {
+     "address": "Vierwindendwarsstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000854404"
+    },
+    {
+     "address": "Vierwindendwarsstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000854402"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

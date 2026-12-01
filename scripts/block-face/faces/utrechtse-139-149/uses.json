@@ -1,0 +1,197 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182675",
+   "addresses": [
+    "Utrechtsestraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 139-H",
+     "use": "winkelfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000834667"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855307,
+     "lngLat": [
+      4.8993703,
+      52.3613804
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139-H",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-07-26",
+      "name": "Vanilia",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171861",
+   "addresses": [
+    "Utrechtsestraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 141-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000834676"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855506,
+     "lngLat": [
+      4.8994,
+      52.3613355
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141-H",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-26",
+      "name": "Zoldering",
+      "opening_hours": "Mo-Sa 17:30-00:00",
+      "phone": "+31 20 765 1212",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "1",
+      "website": "https://www.zoldering.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171782",
+   "addresses": [
+    "Utrechtsestraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 143-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000834678"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182334",
+   "addresses": [
+    "Utrechtsestraat 145",
+    "Utrechtsestraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 145",
+     "use": "winkelfunctie",
+     "areaM2": 428,
+     "bagId": "0363010000834681"
+    },
+    {
+     "address": "Utrechtsestraat 147",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001025675"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855542,
+     "lngLat": [
+      4.8994301,
+      52.3612458
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "145",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "name": "Moooi",
+      "shop": "furniture",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178161",
+   "addresses": [
+    "Utrechtsestraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 149",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000834682"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855576,
+     "lngLat": [
+      4.8994603,
+      52.361174
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "149",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-08-01",
+      "email": "service@zwartopwitboekhandel.nl",
+      "name": "Zwart op Wit",
+      "opening_hours": "Su-Mo 12:00-18:00; Tu-Sa 09:00-18:00; Jan 01 off; Dec 25-26 off",
+      "phone": "+31 20 622 8174",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://zwartopwitboekhandel.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

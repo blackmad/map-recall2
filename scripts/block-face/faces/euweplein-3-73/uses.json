@@ -1,0 +1,413 @@
+{
+ "street": "Max Euweplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174382",
+   "addresses": [
+    "Max Euweplein 3",
+    "Max Euweplein 5",
+    "Max Euweplein 7",
+    "Max Euweplein 9",
+    "Max Euweplein 11",
+    "Max Euweplein 13",
+    "Max Euweplein 15",
+    "Max Euweplein 17",
+    "Max Euweplein 19",
+    "Max Euweplein 23",
+    "Max Euweplein 25",
+    "Max Euweplein 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Max Euweplein 3",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000609933"
+    },
+    {
+     "address": "Max Euweplein 5",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000654378"
+    },
+    {
+     "address": "Max Euweplein 7",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000683784"
+    },
+    {
+     "address": "Max Euweplein 9",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000751515"
+    },
+    {
+     "address": "Max Euweplein 11",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000756944"
+    },
+    {
+     "address": "Max Euweplein 13",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758999"
+    },
+    {
+     "address": "Max Euweplein 15",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000759000"
+    },
+    {
+     "address": "Max Euweplein 17",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000785447"
+    },
+    {
+     "address": "Max Euweplein 19",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000803379"
+    },
+    {
+     "address": "Max Euweplein 23",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000837546"
+    },
+    {
+     "address": "Max Euweplein 25",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000837547"
+    },
+    {
+     "address": "Weteringschans 2",
+     "use": "winkelfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000937936"
+    },
+    {
+     "address": "Weteringschans 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000937938"
+    },
+    {
+     "address": "Max Euweplein 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000937939"
+    },
+    {
+     "address": "Weteringschans 4A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 16,
+     "bagId": "0363010000995622"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497180854,
+     "lngLat": [
+      4.8834726,
+      52.3622945
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "email": "info@maximussteakhouse.com",
+      "name": "Maximus Steak House",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "phone": "+31 20 626 5300",
+      "toilets:wheelchair": "no",
+      "website": "https://maximussteakhouse.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11185144775,
+     "lngLat": [
+      4.8835477,
+      52.3624141
+     ],
+     "tags": {
+      "check_date": "2025-03-16",
+      "contact:email": "contact@rembrandtsamsterdam.com",
+      "contact:facebook": "https://www.facebook.com/rembrandtsamsterdam",
+      "contact:phone": "+31 20 226 9094",
+      "name": "Rembrandts Amsterdam Experience",
+      "tourism": "museum",
+      "website": "https://rembrandtsamsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168689",
+   "addresses": [
+    "Max Euweplein 29",
+    "Max Euweplein 31",
+    "Max Euweplein 33",
+    "Max Euweplein 35",
+    "Max Euweplein 37",
+    "Max Euweplein 39",
+    "Max Euweplein 41",
+    "Max Euweplein 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Max Euweplein 31",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000837548"
+    },
+    {
+     "address": "Max Euweplein 33",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837549"
+    },
+    {
+     "address": "Max Euweplein 35",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000837550"
+    },
+    {
+     "address": "Max Euweplein 37",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837551"
+    },
+    {
+     "address": "Max Euweplein 39",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000837552"
+    },
+    {
+     "address": "Max Euweplein 41",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837553"
+    },
+    {
+     "address": "Max Euweplein 29",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000937940"
+    },
+    {
+     "address": "Max Euweplein 43",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000937941"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497179291,
+     "lngLat": [
+      4.8833077,
+      52.3621869
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57",
+      "addr:postcode": "1017MA",
+      "addr:street": "Max Euweplein",
+      "amenity": "restaurant",
+      "brand": "Hard Rock Cafe",
+      "brand:wikidata": "Q918151",
+      "brand:wikipedia": "en:Hard Rock Cafe",
+      "cuisine": "american",
+      "diet:vegetarian": "yes",
+      "name": "Hard Rock Cafe",
+      "opening_hours": "Mo-Th 09:00-24:00, Fr,Sa 09:00-01:00",
+      "phone": "+31 20 888 1358",
+      "toilets:wheelchair": "no",
+      "website": "https://www.hardrockcafe.com/location/amsterdam/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168687",
+   "addresses": [
+    "Max Euweplein 45A",
+    "Max Euweplein 45",
+    "Max Euweplein 47",
+    "Max Euweplein 49",
+    "Max Euweplein 51",
+    "Max Euweplein 53",
+    "Max Euweplein 55",
+    "Max Euweplein 57",
+    "Max Euweplein 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Max Euweplein 47",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000837554"
+    },
+    {
+     "address": "Max Euweplein 49",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000837555"
+    },
+    {
+     "address": "Max Euweplein 51",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000837556"
+    },
+    {
+     "address": "Max Euweplein 53",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000837557"
+    },
+    {
+     "address": "Max Euweplein 45A",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000937942"
+    },
+    {
+     "address": "Max Euweplein 57",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 272,
+     "bagId": "0363010000937943"
+    },
+    {
+     "address": "Max Euweplein 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 405,
+     "bagId": "0363010000937944"
+    },
+    {
+     "address": "Max Euweplein 55",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001034729"
+    },
+    {
+     "address": "Max Euweplein 45",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003692226"
+    },
+    {
+     "address": "Max Euweplein 57",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 779,
+     "bagId": "0363010012085926"
+    },
+    {
+     "address": "Max Euweplein 57",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 779,
+     "bagId": "0363010012086137"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168683",
+   "addresses": [
+    "Max Euweplein 65",
+    "Max Euweplein 67",
+    "Max Euweplein 69",
+    "Max Euweplein 71",
+    "Max Euweplein 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Max Euweplein 65",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837580"
+    },
+    {
+     "address": "Max Euweplein 67",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837581"
+    },
+    {
+     "address": "Max Euweplein 69",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000837582"
+    },
+    {
+     "address": "Max Euweplein 71",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837583"
+    },
+    {
+     "address": "Max Euweplein 73",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000937945"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497180852,
+     "lngLat": [
+      4.8826848,
+      52.3621549
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1017MA",
+      "addr:street": "Max Euweplein",
+      "amenity": "pub",
+      "food": "yes",
+      "name": "Aran",
+      "opening_hours": "Mo-Su 09:00-20:00",
+      "phone": "+31 20 622 0416",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "theme": "irish",
+      "website": "http://aranpub.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

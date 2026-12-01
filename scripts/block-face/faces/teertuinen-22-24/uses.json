@@ -1,0 +1,42 @@
+{
+ "street": "Nieuwe Teertuinen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171511",
+   "addresses": [
+    "Nieuwe Teertuinen 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 24-H",
+     "use": "woonfunctie",
+     "areaM2": 207,
+     "bagId": "0363010010914391"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173213",
+   "addresses": [
+    "Nieuwe Teertuinen 22",
+    "Nieuwe Teertuinen 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Teertuinen 22-H",
+     "use": "industriefunctie",
+     "areaM2": 193,
+     "bagId": "0363010000757968"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

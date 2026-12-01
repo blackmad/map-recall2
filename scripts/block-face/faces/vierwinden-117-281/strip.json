@@ -1,0 +1,94 @@
+{
+ "face": "vierwinden-117-281",
+ "image": "staging/block-face/vierwinden-117-281/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1714,
+ "height": 783,
+ "groundNAP": 0.68,
+ "heightM": 19.57,
+ "frame": {
+  "midRD": [
+   120907.28749999999,
+   488976.85425000003
+  ],
+  "uRD": [
+   -0.996739825341871,
+   -0.08068283942361199
+  ],
+  "nRD": [
+   -0.08068283942361199,
+   0.996739825341871
+  ]
+ },
+ "x0M": -20.3,
+ "x1M": 22.55,
+ "date": "2024-11-21",
+ "coverage": 0.5,
+ "spans": [
+  {
+   "pandId": "0363100012186091",
+   "x0M": -20.3,
+   "x1M": -1.12,
+   "px": [
+    0,
+    767
+   ],
+   "date": "2024-11-21",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241121_0951_Track18_Sphere_00030",
+     "timestamp": "2024-11-21T09:46:22Z",
+     "distanceM": 5.1,
+     "obliquityDeg": 33.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012186089",
+   "x0M": -1.12,
+   "x1M": 22.55,
+   "px": [
+    767,
+    1714
+   ],
+   "date": "2021-01-21",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001973_pano_0000_000157",
+     "timestamp": "2021-01-21T13:16:54.661430Z",
+     "distanceM": 29.3,
+     "obliquityDeg": 30.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-05-14": 0,
+  "2021-03-19": 0,
+  "2020-08-31": 1,
+  "2022-04-22": 0,
+  "2019-01-18": 0,
+  "2018-05-02": 0,
+  "2025-06-17": 0,
+  "2016-06-09": 0,
+  "2024-11-21": 1,
+  "2017-03-27": 0,
+  "2021-01-21": 1,
+  "2017-03-07": 1,
+  "2022-06-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

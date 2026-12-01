@@ -1,0 +1,347 @@
+{
+ "street": "Fokke Simonszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179821",
+   "addresses": [
+    "Fokke Simonszstraat 24",
+    "Fokke Simonszstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 24-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000637874"
+    },
+    {
+     "address": "Fokke Simonszstraat 26-H",
+     "use": "industriefunctie",
+     "areaM2": 109,
+     "bagId": "0363010000977548"
+    },
+    {
+     "address": "Lijnbaansgracht 322-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000961272"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179818",
+   "addresses": [
+    "Fokke Simonszstraat 22D",
+    "Fokke Simonszstraat 22B",
+    "Fokke Simonszstraat 22A",
+    "Fokke Simonszstraat 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011073781"
+    },
+    {
+     "address": "Fokke Simonszstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010011073778"
+    },
+    {
+     "address": "Fokke Simonszstraat 22A",
+     "use": "industriefunctie",
+     "areaM2": 24,
+     "bagId": "0363010011073779"
+    },
+    {
+     "address": "Fokke Simonszstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011073780"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179819",
+   "addresses": [
+    "Fokke Simonszstraat 20A",
+    "Fokke Simonszstraat 20B",
+    "Fokke Simonszstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012583871"
+    },
+    {
+     "address": "Fokke Simonszstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012583872"
+    },
+    {
+     "address": "Fokke Simonszstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000944589"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179811",
+   "addresses": [
+    "Fokke Simonszstraat 16",
+    "Fokke Simonszstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000637849"
+    },
+    {
+     "address": "Fokke Simonszstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012064085"
+    },
+    {
+     "address": "Fokke Simonszstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012064084"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168499",
+   "addresses": [
+    "Fokke Simonszstraat 8",
+    "Fokke Simonszstraat 10",
+    "Fokke Simonszstraat 12",
+    "Fokke Simonszstraat 12A",
+    "Fokke Simonszstraat 14",
+    "Fokke Simonszstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 8-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000637824"
+    },
+    {
+     "address": "Lijnbaansgracht 318-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000975695"
+    },
+    {
+     "address": "Lijnbaansgracht 316-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000975696"
+    },
+    {
+     "address": "Fokke Simonszstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000965065"
+    },
+    {
+     "address": "Fokke Simonszstraat 12A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965066"
+    },
+    {
+     "address": "Fokke Simonszstraat 14-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965067"
+    },
+    {
+     "address": "Fokke Simonszstraat 14A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965068"
+    },
+    {
+     "address": "Lijnbaansgracht 314",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000961270"
+    },
+    {
+     "address": "Lijnbaansgracht 317-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000961271"
+    },
+    {
+     "address": "Fokke Simonszstraat 12-H",
+     "use": "industriefunctie",
+     "areaM2": 15,
+     "bagId": "0363010000977549"
+    }
+   ],
+   "units": 46,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7178942858,
+     "lngLat": [
+      4.8917905,
+      52.3601669
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "314",
+      "addr:postcode": "1017WZ",
+      "addr:street": "Lijnbaansgracht",
+      "name": "Lumen Travo",
+      "opening_hours": "We-Sa 13:00-18:00",
+      "phone": "+31 20 627 0883",
+      "tourism": "gallery",
+      "website": "https://www.lumentravo.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 7178942859,
+     "lngLat": [
+      4.8921034,
+      52.3601561
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "318",
+      "addr:postcode": "1017WZ",
+      "addr:street": "Lijnbaansgracht",
+      "name": "Albada Jelgersma Gallery",
+      "opening_hours": "We-Sa 11:00-18:00",
+      "phone": "+31 20 261 9366",
+      "tourism": "gallery",
+      "website": "https://www.albada-jelgersma.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 7178942860,
+     "lngLat": [
+      4.8920137,
+      52.3601634
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "317",
+      "addr:postcode": "1017WZ",
+      "addr:street": "Lijnbaansgracht",
+      "name": "AKINCI",
+      "opening_hours": "Tu-Sa 13:00-18:00",
+      "phone": "+31 20 638 0480",
+      "tourism": "gallery",
+      "website": "https://akinci.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10862374674,
+     "lngLat": [
+      4.8918715,
+      52.3603851
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1017TG",
+      "addr:street": "Fokke Simonszstraat",
+      "name": "Atelier Hop",
+      "shop": "art",
+      "website": "https://www.atelierhop.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168284",
+   "addresses": [
+    "Fokke Simonszstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000965064"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168487",
+   "addresses": [
+    "Fokke Simonszstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000637817"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168488",
+   "addresses": [
+    "Fokke Simonszstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000637813"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

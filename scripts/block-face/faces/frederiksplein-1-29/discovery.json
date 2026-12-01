@@ -1,0 +1,600 @@
+{
+ "street": "Frederiksplein",
+ "seed": "0363100012171779",
+ "members": [
+  "0363100012171779",
+  "0363100012171784",
+  "0363100012171785",
+  "0363100012171786",
+  "0363100012171787",
+  "0363100012171862",
+  "0363100012171863",
+  "0363100012171864",
+  "0363100012171928"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012182335 41.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012171865 8.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165492",
+   "reason": "frontage 58.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012170927",
+   "reason": "frontage 83.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171343",
+   "reason": "frontage 86.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171344",
+   "reason": "frontage 59.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171769",
+   "reason": "sightline to Frederiksplein crosses 0363100012171780"
+  },
+  {
+   "pandId": "0363100012171770",
+   "reason": "frontage 35.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171771",
+   "reason": "frontage 33.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171772",
+   "reason": "frontage 37.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171774",
+   "reason": "frontage 68.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171775",
+   "reason": "frontage 71.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171776",
+   "reason": "frontage 61.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171777",
+   "reason": "frontage 46.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171778",
+   "reason": "frontage 41.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171780",
+   "reason": "sightline to Frederiksplein crosses 0363100012171781"
+  },
+  {
+   "pandId": "0363100012171781",
+   "reason": "sightline to Frederiksplein crosses 0363100012182335"
+  },
+  {
+   "pandId": "0363100012171782",
+   "reason": "sightline to Frederiksplein crosses 0363100012171779"
+  },
+  {
+   "pandId": "0363100012171861",
+   "reason": "frontage 32.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171927",
+   "reason": "frontage 38.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012171930",
+   "reason": "frontage 33.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178161",
+   "reason": "sightline to Frederiksplein crosses 0363100012171779"
+  },
+  {
+   "pandId": "0363100012178428",
+   "reason": "frontage 38.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178435",
+   "reason": "frontage 33.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178510",
+   "reason": "frontage 61.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178511",
+   "reason": "frontage 61.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178515",
+   "reason": "frontage 61.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178524",
+   "reason": "frontage 100.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178525",
+   "reason": "frontage 93.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178526",
+   "reason": "frontage 84.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178527",
+   "reason": "frontage 61.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178528",
+   "reason": "frontage 93.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178596",
+   "reason": "frontage 96.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178597",
+   "reason": "frontage 92.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178598",
+   "reason": "frontage 86.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178599",
+   "reason": "frontage 86.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178600",
+   "reason": "frontage 75.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178604",
+   "reason": "frontage 80.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178605",
+   "reason": "frontage 77.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012178606",
+   "reason": "frontage 61.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182274",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182277",
+   "reason": "frontage 30.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182278",
+   "reason": "frontage 36.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182279",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182280",
+   "reason": "frontage 70.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182281",
+   "reason": "frontage 88.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182282",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182283",
+   "reason": "sightline to Frederiksplein crosses 0363100012182282"
+  },
+  {
+   "pandId": "0363100012182284",
+   "reason": "frontage 66.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182285",
+   "reason": "frontage 36.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182286",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182287",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182288",
+   "reason": "frontage 38.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182289",
+   "reason": "frontage 40.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182291",
+   "reason": "frontage 32.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182292",
+   "reason": "frontage 37.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182334",
+   "reason": "sightline to Frederiksplein crosses 0363100012171779"
+  },
+  {
+   "pandId": "0363100012182336",
+   "reason": "frontage 83.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182338",
+   "reason": "frontage 39.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182339",
+   "reason": "frontage 39.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182340",
+   "reason": "frontage 32.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182341",
+   "reason": "frontage 40.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182342",
+   "reason": "frontage 38.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182343",
+   "reason": "frontage 38.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182384",
+   "reason": "frontage 38.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182385",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182386",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182411",
+   "reason": "frontage 39.7 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182412",
+   "reason": "frontage 60.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182413",
+   "reason": "frontage 60.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182414",
+   "reason": "frontage 59.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182415",
+   "reason": "frontage 73.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182416",
+   "reason": "frontage 60.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182417",
+   "reason": "frontage 60.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182418",
+   "reason": "frontage 60.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182419",
+   "reason": "frontage 60.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182420",
+   "reason": "frontage 72.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182422",
+   "reason": "frontage 89.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182452",
+   "reason": "frontage 42.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182453",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182455",
+   "reason": "frontage 61.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182489",
+   "reason": "frontage 63.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182490",
+   "reason": "frontage 33.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182560",
+   "reason": "frontage 73.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182561",
+   "reason": "frontage 85.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182562",
+   "reason": "frontage 90.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182588",
+   "reason": "frontage 85.9 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182590",
+   "reason": "frontage 90.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182591",
+   "reason": "frontage 92.6 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182592",
+   "reason": "frontage 89.0 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182594",
+   "reason": "frontage 116.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182663",
+   "reason": "frontage 75.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182664",
+   "reason": "frontage 97.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182665",
+   "reason": "frontage 76.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182666",
+   "reason": "frontage 72.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182667",
+   "reason": "frontage 68.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182668",
+   "reason": "frontage 65.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182670",
+   "reason": "frontage 60.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182671",
+   "reason": "frontage 60.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182672",
+   "reason": "frontage 44.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182673",
+   "reason": "frontage 44.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182674",
+   "reason": "frontage 41.1 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182675",
+   "reason": "frontage 36.2 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182676",
+   "reason": "frontage 44.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182677",
+   "reason": "frontage 44.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182861",
+   "reason": "frontage 79.8 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182862",
+   "reason": "frontage 83.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182863",
+   "reason": "frontage 60.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182864",
+   "reason": "frontage 45.3 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012182865",
+   "reason": "frontage 87.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012186292",
+   "reason": "frontage 60.4 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012249041",
+   "reason": "no frontage on Frederiksplein: No footprint edge faces Frederiksplein"
+  },
+  {
+   "pandId": "0363100012255105",
+   "reason": "frontage 32.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012255106",
+   "reason": "frontage 32.5 m from Frederiksplein"
+  },
+  {
+   "pandId": "0363100012165434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178160",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182483",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182486",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171779",
+   "alongM": 0,
+   "widthM": 50.49,
+   "eavesM": 15.83,
+   "roofMaxM": 21.49,
+   "storeys3dbag": 0,
+   "builtYear": 1971,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171784",
+   "alongM": 26.89,
+   "widthM": 3.28,
+   "eavesM": 10.2,
+   "roofMaxM": 10.27,
+   "storeys3dbag": 0,
+   "builtYear": 1796,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171785",
+   "alongM": 31.18,
+   "widthM": 5.32,
+   "eavesM": 11.6,
+   "roofMaxM": 14.47,
+   "storeys3dbag": 3,
+   "builtYear": 1805,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171786",
+   "alongM": 36.4,
+   "widthM": 5.11,
+   "eavesM": 13.72,
+   "roofMaxM": 13.81,
+   "storeys3dbag": 4,
+   "builtYear": 1752,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171787",
+   "alongM": 41.01,
+   "widthM": 4.12,
+   "eavesM": 13.77,
+   "roofMaxM": 14.54,
+   "storeys3dbag": 4,
+   "builtYear": 1756,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171862",
+   "alongM": 45.19,
+   "widthM": 4.23,
+   "eavesM": 11.09,
+   "roofMaxM": 12.8,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171863",
+   "alongM": 49.41,
+   "widthM": 4.23,
+   "eavesM": 10.35,
+   "roofMaxM": 11.89,
+   "storeys3dbag": 0,
+   "builtYear": 1832,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171864",
+   "alongM": 53.63,
+   "widthM": 4.21,
+   "eavesM": 10.87,
+   "roofMaxM": 12.59,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171928",
+   "alongM": 57.81,
+   "widthM": 4.15,
+   "eavesM": 10.75,
+   "roofMaxM": 13.56,
+   "storeys3dbag": 4,
+   "builtYear": 1830,
+   "uncertainty": []
+  }
+ ]
+}

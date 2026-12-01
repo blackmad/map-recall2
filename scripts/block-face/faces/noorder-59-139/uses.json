@@ -1,0 +1,638 @@
+{
+ "street": "Noorderstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179119",
+   "addresses": [
+    "Noorderstraat 59A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000753682"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179113",
+   "addresses": [
+    "Noorderstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000753932"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179112",
+   "addresses": [
+    "Noorderstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001001843"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168247",
+   "addresses": [
+    "Noorderstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000753947"
+    },
+    {
+     "address": "Noorderstraat 65-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753948"
+    },
+    {
+     "address": "Noorderstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010012119163"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13082718768,
+     "lngLat": [
+      4.8941975,
+      52.361259
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65",
+      "addr:postcode": "1017TS",
+      "addr:street": "Noorderstraat",
+      "brand": "B&B Hotels",
+      "brand:wikidata": "Q794939",
+      "name": "Blueprint B&B",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179111",
+   "addresses": [
+    "Noorderstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000753953"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179115",
+   "addresses": [
+    "Noorderstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000753955"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179116",
+   "addresses": [
+    "Noorderstraat 71A",
+    "Noorderstraat 71B",
+    "Noorderstraat 71C",
+    "Noorderstraat 71D",
+    "Noorderstraat 73A",
+    "Noorderstraat 73B",
+    "Noorderstraat 73C",
+    "Noorderstraat 73D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000753960"
+    },
+    {
+     "address": "Noorderstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000753961"
+    },
+    {
+     "address": "Noorderstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000753962"
+    },
+    {
+     "address": "Noorderstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000753963"
+    },
+    {
+     "address": "Noorderstraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000753966"
+    },
+    {
+     "address": "Noorderstraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000753967"
+    },
+    {
+     "address": "Noorderstraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000753968"
+    },
+    {
+     "address": "Noorderstraat 73D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000753969"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168241",
+   "addresses": [
+    "Noorderstraat 77A",
+    "Noorderstraat 77C",
+    "Noorderstraat 77D",
+    "Noorderstraat 77E",
+    "Noorderstraat 77B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001034746"
+    },
+    {
+     "address": "Noorderstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001034748"
+    },
+    {
+     "address": "Noorderstraat 77D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001034749"
+    },
+    {
+     "address": "Noorderstraat 77E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001034750"
+    },
+    {
+     "address": "Noorderstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001034747"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168109",
+   "addresses": [
+    "Noorderstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000753992"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180319",
+   "addresses": [
+    "Noorderstraat 83A",
+    "Noorderstraat 83B",
+    "Noorderstraat 83C",
+    "Noorderstraat 83D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001977443"
+    },
+    {
+     "address": "Noorderstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001977444"
+    },
+    {
+     "address": "Noorderstraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001977445"
+    },
+    {
+     "address": "Noorderstraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001977446"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180320",
+   "addresses": [
+    "Noorderstraat 87A",
+    "Noorderstraat 87B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000754002"
+    },
+    {
+     "address": "Noorderstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000754003"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180254",
+   "addresses": [
+    "Noorderstraat 89A",
+    "Noorderstraat 89B",
+    "Noorderstraat 89C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000754004"
+    },
+    {
+     "address": "Noorderstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000754005"
+    },
+    {
+     "address": "Noorderstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000754006"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180253",
+   "addresses": [
+    "Noorderstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000754013"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169076",
+   "addresses": [
+    "Noorderstraat 101",
+    "Noorderstraat 103",
+    "Noorderstraat 105",
+    "Noorderstraat 107",
+    "Noorderstraat 111",
+    "Noorderstraat 113",
+    "Noorderstraat 115",
+    "Noorderstraat 117",
+    "Noorderstraat 119",
+    "Noorderstraat 121",
+    "Noorderstraat 123",
+    "Noorderstraat 125",
+    "Noorderstraat 127",
+    "Noorderstraat 129",
+    "Noorderstraat 131",
+    "Noorderstraat 133",
+    "Noorderstraat 135",
+    "Noorderstraat 137",
+    "Noorderstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000754014"
+    },
+    {
+     "address": "Noorderstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000754015"
+    },
+    {
+     "address": "Noorderstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000754017"
+    },
+    {
+     "address": "Noorderstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000754019"
+    },
+    {
+     "address": "Noorderstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000754020"
+    },
+    {
+     "address": "Noorderstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000754021"
+    },
+    {
+     "address": "Noorderstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000754022"
+    },
+    {
+     "address": "Noorderstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000754024"
+    },
+    {
+     "address": "Noorderstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000754025"
+    },
+    {
+     "address": "Noorderstraat 125",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 12,
+     "bagId": "0363010000754026"
+    },
+    {
+     "address": "Noorderstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000754027"
+    },
+    {
+     "address": "Noorderstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000754028"
+    },
+    {
+     "address": "Noorderstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000754029"
+    },
+    {
+     "address": "Noorderstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000754030"
+    },
+    {
+     "address": "Noorderstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000754031"
+    },
+    {
+     "address": "Noorderstraat 137",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000754032"
+    },
+    {
+     "address": "Noorderstraat 139",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000754033"
+    },
+    {
+     "address": "Prinsengracht 730A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000785291"
+    },
+    {
+     "address": "Prinsengracht 730B",
+     "use": "woonfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000785292"
+    },
+    {
+     "address": "Prinsengracht 732A",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000785297"
+    },
+    {
+     "address": "Prinsengracht 732B",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000785298"
+    },
+    {
+     "address": "Prinsengracht 732C",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000785299"
+    },
+    {
+     "address": "Prinsengracht 732E",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000785301"
+    },
+    {
+     "address": "Prinsengracht 734A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000785303"
+    },
+    {
+     "address": "Prinsengracht 734B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000785304"
+    },
+    {
+     "address": "Prinsengracht 734C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000785305"
+    },
+    {
+     "address": "Prinsengracht 734D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000785306"
+    },
+    {
+     "address": "Prinsengracht 734E",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000785307"
+    },
+    {
+     "address": "Prinsengracht 736A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000785308"
+    },
+    {
+     "address": "Prinsengracht 736B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000785309"
+    },
+    {
+     "address": "Prinsengracht 736C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000785310"
+    },
+    {
+     "address": "Prinsengracht 736E",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000785312"
+    },
+    {
+     "address": "Reguliersgracht 104A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000789405"
+    },
+    {
+     "address": "Reguliersgracht 104B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000789406"
+    },
+    {
+     "address": "Reguliersgracht 104C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000789407"
+    },
+    {
+     "address": "Reguliersgracht 104D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000789408"
+    },
+    {
+     "address": "Reguliersgracht 104E",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000789409"
+    },
+    {
+     "address": "Reguliersgracht 104F",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000789410"
+    },
+    {
+     "address": "Noorderstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010001041726"
+    },
+    {
+     "address": "Noorderstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000754023"
+    }
+   ],
+   "units": 42,
+   "osm": []
+  }
+ ]
+}

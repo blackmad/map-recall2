@@ -1,0 +1,609 @@
+{
+ "street": "Nieuwe Looiersstraat",
+ "seed": "0363100012168491",
+ "members": [
+  "0363100012179826",
+  "0363100012179825",
+  "0363100012179824",
+  "0363100012179823",
+  "0363100012179905",
+  "0363100012179829",
+  "0363100012179897",
+  "0363100012179822",
+  "0363100012179904",
+  "0363100012168491"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179826 (face continues: 168386 179901 179912 179913)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012168493 2.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165036",
+   "reason": "frontage 116.9 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012165041",
+   "reason": "frontage 55.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012167511",
+   "reason": "frontage 57.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168284",
+   "reason": "frontage 45.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168285",
+   "reason": "frontage 46.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168487",
+   "reason": "frontage 45.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168488",
+   "reason": "frontage 45.8 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168492",
+   "reason": "frontage 55.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168494",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168495",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168496",
+   "reason": "frontage 51.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168497",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168499",
+   "reason": "frontage 44.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168500",
+   "reason": "frontage 36.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168501",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012168490"
+  },
+  {
+   "pandId": "0363100012168502",
+   "reason": "frontage 77.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168503",
+   "reason": "frontage 77.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175474",
+   "reason": "frontage 65.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175476",
+   "reason": "frontage 72.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175478",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175480"
+  },
+  {
+   "pandId": "0363100012175480",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175720"
+  },
+  {
+   "pandId": "0363100012175482",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175481"
+  },
+  {
+   "pandId": "0363100012175483",
+   "reason": "frontage 30.9 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175541",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175478"
+  },
+  {
+   "pandId": "0363100012175542",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175481"
+  },
+  {
+   "pandId": "0363100012175543",
+   "reason": "frontage 37.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175544",
+   "reason": "frontage 46.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175546",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175547",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175549",
+   "reason": "frontage 62.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175550",
+   "reason": "frontage 53.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175717",
+   "reason": "frontage 44.9 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175718",
+   "reason": "frontage 50.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175719",
+   "reason": "frontage 40.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175720",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175794"
+  },
+  {
+   "pandId": "0363100012175721",
+   "reason": "frontage 36.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175722",
+   "reason": "frontage 42.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175723",
+   "reason": "frontage 47.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175725",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175792",
+   "reason": "frontage 65.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175793",
+   "reason": "frontage 59.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175796",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012175478"
+  },
+  {
+   "pandId": "0363100012175968",
+   "reason": "frontage 61.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175969",
+   "reason": "frontage 70.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175970",
+   "reason": "frontage 70.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175971",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175972",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175973",
+   "reason": "frontage 53.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175974",
+   "reason": "frontage 81.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012175976",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176042",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176043",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176044",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176045",
+   "reason": "no frontage on Nieuwe Looiersstraat: No footprint edge faces Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176047",
+   "reason": "frontage 74.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176048",
+   "reason": "frontage 67.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176742",
+   "reason": "frontage 68.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012176743",
+   "reason": "frontage 64.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179739",
+   "reason": "frontage 59.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179740",
+   "reason": "frontage 55.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179741",
+   "reason": "frontage 42.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179742",
+   "reason": "frontage 59.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179743",
+   "reason": "frontage 41.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179744",
+   "reason": "frontage 41.8 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179745",
+   "reason": "frontage 42.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179746",
+   "reason": "frontage 53.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179747",
+   "reason": "frontage 60.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179810",
+   "reason": "frontage 53.8 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179811",
+   "reason": "frontage 43.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179818",
+   "reason": "frontage 42.9 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179819",
+   "reason": "frontage 43.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179820",
+   "reason": "frontage 55.9 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179821",
+   "reason": "frontage 42.7 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179827",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179822"
+  },
+  {
+   "pandId": "0363100012179828",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179897"
+  },
+  {
+   "pandId": "0363100012179830",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179826"
+  },
+  {
+   "pandId": "0363100012179831",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179825"
+  },
+  {
+   "pandId": "0363100012179895",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179824"
+  },
+  {
+   "pandId": "0363100012179896",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179823"
+  },
+  {
+   "pandId": "0363100012179898",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179905"
+  },
+  {
+   "pandId": "0363100012179899",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179829"
+  },
+  {
+   "pandId": "0363100012179900",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179912"
+  },
+  {
+   "pandId": "0363100012179910",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179822"
+  },
+  {
+   "pandId": "0363100012179911",
+   "reason": "sightline to Nieuwe Looiersstraat crosses 0363100012179822"
+  },
+  {
+   "pandId": "0363100012179915",
+   "reason": "frontage 76.6 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179983",
+   "reason": "frontage 103.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179993",
+   "reason": "frontage 74.8 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179994",
+   "reason": "frontage 75.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179995",
+   "reason": "frontage 75.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179996",
+   "reason": "frontage 75.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012179997",
+   "reason": "frontage 75.7 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180003",
+   "reason": "frontage 92.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180004",
+   "reason": "frontage 76.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180005",
+   "reason": "frontage 76.3 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180081",
+   "reason": "frontage 76.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180082",
+   "reason": "frontage 76.7 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180102",
+   "reason": "frontage 41.4 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180103",
+   "reason": "frontage 51.7 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180171",
+   "reason": "frontage 41.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180172",
+   "reason": "frontage 54.2 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180173",
+   "reason": "frontage 40.9 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180174",
+   "reason": "frontage 58.7 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180175",
+   "reason": "frontage 59.1 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012180176",
+   "reason": "frontage 54.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012184747",
+   "reason": "frontage 80.0 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012252762",
+   "reason": "frontage 44.5 m from Nieuwe Looiersstraat"
+  },
+  {
+   "pandId": "0363100012168098",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168490",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175548",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175795",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179902",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179903",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179907",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100100091869",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179826",
+   "alongM": -60.68,
+   "widthM": 4.57,
+   "eavesM": 10.36,
+   "roofMaxM": 13.55,
+   "storeys3dbag": 4,
+   "builtYear": 1873,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179825",
+   "alongM": -56.11,
+   "widthM": 4.56,
+   "eavesM": 11.32,
+   "roofMaxM": 13.7,
+   "storeys3dbag": 4,
+   "builtYear": 1835,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179824",
+   "alongM": -51.54,
+   "widthM": 4.59,
+   "eavesM": 11.07,
+   "roofMaxM": 13.9,
+   "storeys3dbag": 4,
+   "builtYear": 1867,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179823",
+   "alongM": -47,
+   "widthM": 4.49,
+   "eavesM": 15.11,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 5,
+   "builtYear": 1865,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179905",
+   "alongM": -42.6,
+   "widthM": 4.31,
+   "eavesM": 13.03,
+   "roofMaxM": 14.13,
+   "storeys3dbag": 4,
+   "builtYear": 1869,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179829",
+   "alongM": -37.16,
+   "widthM": 6.56,
+   "eavesM": 7.76,
+   "roofMaxM": 13.22,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179897",
+   "alongM": -31.96,
+   "widthM": 3.85,
+   "eavesM": 11.21,
+   "roofMaxM": 12.9,
+   "storeys3dbag": 4,
+   "builtYear": 1866,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179822",
+   "alongM": -17.97,
+   "widthM": 24.14,
+   "eavesM": 7.42,
+   "roofMaxM": 11.97,
+   "storeys3dbag": 4,
+   "builtYear": 1800,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179904",
+   "alongM": -3.91,
+   "widthM": 3.96,
+   "eavesM": 8.4,
+   "roofMaxM": 10.93,
+   "storeys3dbag": 4,
+   "builtYear": 1809,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168491",
+   "alongM": 0,
+   "widthM": 3.87,
+   "eavesM": 11.15,
+   "roofMaxM": 12.76,
+   "storeys3dbag": 4,
+   "builtYear": 1822,
+   "uncertainty": []
+  }
+ ]
+}

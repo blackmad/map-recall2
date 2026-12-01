@@ -1,0 +1,118 @@
+{
+ "face": "bickersgracht-30-34",
+ "image": "staging/block-face/bickersgracht-30-34/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1067,
+ "height": 647,
+ "groundNAP": 1.584,
+ "heightM": 16.17,
+ "frame": {
+  "midRD": [
+   121065.646875,
+   488661.978625
+  ],
+  "uRD": [
+   -0.09494117021528725,
+   -0.9954828849348198
+  ],
+  "nRD": [
+   -0.9954828849348198,
+   0.09494117021528725
+  ]
+ },
+ "x0M": -11.97,
+ "x1M": 14.71,
+ "date": "2024-12-17",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012175939",
+   "x0M": -11.97,
+   "x1M": -8.05,
+   "px": [
+    0,
+    157
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012176034",
+   "x0M": -8.05,
+   "x1M": -2.37,
+   "px": [
+    157,
+    384
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012176111",
+   "x0M": -2.37,
+   "x1M": 9.05,
+   "px": [
+    384,
+    841
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167841",
+   "x0M": 9.05,
+   "x1M": 14.71,
+   "px": [
+    841,
+    1067
+   ],
+   "date": "2022-06-27",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002633_pano_0005_000026",
+     "timestamp": "2022-06-27T08:39:29.795760Z",
+     "distanceM": 5.3,
+     "obliquityDeg": 39.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2022-06-27": 0,
+  "2018-05-02": 0,
+  "2019-05-14": 0,
+  "2017-03-27": 0,
+  "2016-06-09": 0,
+  "2022-04-22": 0,
+  "2025-06-17": 0,
+  "2020-08-31": 0,
+  "2024-12-17": 0,
+  "2021-03-19": 0,
+  "2020-01-10": 0,
+  "2024-12-16": 0,
+  "2021-01-21": 0,
+  "2017-03-07": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012175939",
+   "0363100012176034",
+   "0363100012176111"
+  ],
+  "seen": 0.25
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 175939, 176034, 176111"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

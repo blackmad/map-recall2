@@ -1,0 +1,381 @@
+{
+ "street": "Prinseneiland",
+ "seed": "0363100012185774",
+ "members": [
+  "0363100012185776",
+  "0363100012185777",
+  "0363100012185922",
+  "0363100012185921",
+  "0363100012185775",
+  "0363100012185774"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012176817 23.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012176807 8.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165288",
+   "reason": "frontage 114.8 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012165289",
+   "reason": "frontage 103.9 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175528",
+   "reason": "frontage 105.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167826",
+   "reason": "frontage 97.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167840",
+   "reason": "frontage 83.5 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167841",
+   "reason": "frontage 76.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167842",
+   "reason": "frontage 87.8 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167843",
+   "reason": "frontage 103.7 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167844",
+   "reason": "frontage 57.5 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167845",
+   "reason": "frontage 57.5 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175529",
+   "reason": "frontage 76.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175536",
+   "reason": "frontage 82.9 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175706",
+   "reason": "frontage 76.2 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175712",
+   "reason": "frontage 78.2 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175713",
+   "reason": "frontage 88.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175766",
+   "reason": "frontage 86.8 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175769",
+   "reason": "no frontage on Prinseneiland: No footprint edge faces Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175770",
+   "reason": "frontage 88.4 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175771",
+   "reason": "frontage 100.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175772",
+   "reason": "frontage 97.0 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175935",
+   "reason": "frontage 80.8 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175939",
+   "reason": "frontage 76.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175940",
+   "reason": "frontage 76.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175941",
+   "reason": "frontage 86.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175942",
+   "reason": "frontage 88.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012175943",
+   "reason": "frontage 88.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176031",
+   "reason": "frontage 61.5 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176032",
+   "reason": "frontage 42.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176034",
+   "reason": "frontage 76.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176039",
+   "reason": "frontage 57.2 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176040",
+   "reason": "frontage 65.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176106",
+   "reason": "frontage 75.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176107",
+   "reason": "no frontage on Prinseneiland: No footprint edge faces Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176108",
+   "reason": "frontage 82.5 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176109",
+   "reason": "frontage 76.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176110",
+   "reason": "no frontage on Prinseneiland: No footprint edge faces Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176111",
+   "reason": "frontage 76.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176112",
+   "reason": "frontage 65.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176114",
+   "reason": "frontage 76.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176115",
+   "reason": "frontage 76.3 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176647",
+   "reason": "frontage 99.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176716",
+   "reason": "frontage 97.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012176813",
+   "reason": "no frontage on Prinseneiland: No footprint edge faces Prinseneiland"
+  },
+  {
+   "pandId": "0363100012240942",
+   "reason": "frontage 89.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012241972",
+   "reason": "no frontage on Prinseneiland: No footprint edge faces Prinseneiland"
+  },
+  {
+   "pandId": "0363100012241973",
+   "reason": "no frontage on Prinseneiland: No footprint edge faces Prinseneiland"
+  },
+  {
+   "pandId": "0363100012241974",
+   "reason": "frontage 60.1 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012241975",
+   "reason": "frontage 54.0 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012241976",
+   "reason": "frontage 50.6 m from Prinseneiland"
+  },
+  {
+   "pandId": "0363100012167828",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167829",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167838",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167839",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176808",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176814",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176820",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176821",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176823",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176824",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176892",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177039",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177040",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177042",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177045",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241530",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012185776",
+   "alongM": -23.88,
+   "widthM": 3.08,
+   "eavesM": 8.06,
+   "roofMaxM": 8.8,
+   "storeys3dbag": 3,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185777",
+   "alongM": -20.81,
+   "widthM": 3.06,
+   "eavesM": 7.99,
+   "roofMaxM": 8.71,
+   "storeys3dbag": 3,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185922",
+   "alongM": -13.47,
+   "widthM": 3.07,
+   "eavesM": 8.1,
+   "roofMaxM": 8.83,
+   "storeys3dbag": 3,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185921",
+   "alongM": -9.34,
+   "widthM": 5.21,
+   "eavesM": 7.46,
+   "roofMaxM": 8.73,
+   "storeys3dbag": 3,
+   "builtYear": 2002,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012185775",
+   "alongM": -3.06,
+   "widthM": 3.07,
+   "eavesM": 8.09,
+   "roofMaxM": 8.82,
+   "storeys3dbag": 3,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185774",
+   "alongM": 0,
+   "widthM": 3.06,
+   "eavesM": 8.05,
+   "roofMaxM": 8.78,
+   "storeys3dbag": 3,
+   "builtYear": 2002,
+   "uncertainty": []
+  }
+ ]
+}

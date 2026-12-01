@@ -1,0 +1,513 @@
+{
+ "street": "Falckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178551",
+   "addresses": [
+    "Falckstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000992198"
+    },
+    {
+     "address": "Reguliersgracht 105A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000992199"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177849",
+   "addresses": [
+    "Falckstraat 3",
+    "Falckstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000634745"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737858464,
+     "lngLat": [
+      4.8965314,
+      52.3605238
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1017VV",
+      "addr:street": "Falckstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-08-19",
+      "cuisine": "french",
+      "name": "Tire Bouchon",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "phone": "+31 6 3889 0789",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://tire-bouchon.lovable.app/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177844",
+   "addresses": [
+    "Falckstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000634750"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177848",
+   "addresses": [
+    "Falckstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000634755"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177852",
+   "addresses": [
+    "Falckstraat 11",
+    "Falckstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 11-H",
+     "use": "sportfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000634760"
+    },
+    {
+     "address": "Falckstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000634764"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854270,
+     "lngLat": [
+      4.8967581,
+      52.3605887
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1017VV",
+      "addr:street": "Falckstraat",
+      "description": "Córdoba Concept is een fysiotherapiepraktijk gevestigd in Soda Bodyfit.",
+      "email": "info@cordobaconcept.nl",
+      "healthcare": "physiotherapist",
+      "healthcare:speciality": "physiotherapy",
+      "image": "https://media-01.imu.nl/storage/cordobaconcept.nl/24922/fysiotherapie-performance-training-coaching-1-1-1-1-1-1.png",
+      "name": "Córdoba Concept",
+      "office": "therapist",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "phone": "+31 6 31361584",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://cordobaconcept.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177853",
+   "addresses": [
+    "Falckstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 15",
+     "use": "kantoorfunctie",
+     "areaM2": 1050,
+     "bagId": "0363010000634766"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177838",
+   "addresses": [
+    "Falckstraat 31",
+    "Falckstraat 31E",
+    "Falckstraat 31D",
+    "Falckstraat 31C",
+    "Falckstraat 31B",
+    "Falckstraat 33",
+    "Falckstraat 35",
+    "Falckstraat 37",
+    "Falckstraat 39",
+    "Falckstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 39-1",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000634775"
+    },
+    {
+     "address": "Falckstraat 41",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000634777"
+    },
+    {
+     "address": "Falckstraat 37-H",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000971569"
+    },
+    {
+     "address": "Falckstraat 33",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 520,
+     "bagId": "0363010000968237"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012155177"
+    },
+    {
+     "address": "Falckstraat 31-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 244,
+     "bagId": "0363010012569099"
+    },
+    {
+     "address": "Falckstraat 33",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 279,
+     "bagId": "0363010012569100"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010012569101"
+    },
+    {
+     "address": "Falckstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000634767"
+    },
+    {
+     "address": "Falckstraat 31E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012587543"
+    },
+    {
+     "address": "Falckstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012587542"
+    },
+    {
+     "address": "Falckstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012587541"
+    },
+    {
+     "address": "Falckstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012587540"
+    },
+    {
+     "address": "Falckstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000634771"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177839",
+   "addresses": [
+    "Falckstraat 43",
+    "Falckstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000634778"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171730",
+   "addresses": [
+    "Falckstraat 47",
+    "Falckstraat 47N",
+    "Falckstraat 47B",
+    "Falckstraat 47F",
+    "Falckstraat 47A",
+    "Falckstraat 47C",
+    "Falckstraat 47D",
+    "Falckstraat 47L",
+    "Falckstraat 47M",
+    "Falckstraat 47H",
+    "Falckstraat 47E",
+    "Falckstraat 47K",
+    "Falckstraat 47G",
+    "Falckstraat 49",
+    "Falckstraat 49B",
+    "Falckstraat 49C",
+    "Falckstraat 49A",
+    "Falckstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 47",
+     "use": "industriefunctie",
+     "areaM2": 787,
+     "bagId": "0363010000634780"
+    },
+    {
+     "address": "Falckstraat 51",
+     "use": "industriefunctie",
+     "areaM2": 475,
+     "bagId": "0363010000634781"
+    },
+    {
+     "address": "Falckstraat 49",
+     "use": "kantoorfunctie",
+     "areaM2": 586,
+     "bagId": "0363010000776471"
+    },
+    {
+     "address": "Falckstraat 47N",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963585"
+    },
+    {
+     "address": "Falckstraat 47B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963592"
+    },
+    {
+     "address": "Falckstraat 47F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963636"
+    },
+    {
+     "address": "Falckstraat 47A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963668"
+    },
+    {
+     "address": "Falckstraat 47C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963676"
+    },
+    {
+     "address": "Falckstraat 47D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963706"
+    },
+    {
+     "address": "Falckstraat 47L",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963727"
+    },
+    {
+     "address": "Falckstraat 47M",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963731"
+    },
+    {
+     "address": "Falckstraat 47H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963733"
+    },
+    {
+     "address": "Falckstraat 47E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963741"
+    },
+    {
+     "address": "Falckstraat 47K",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963772"
+    },
+    {
+     "address": "Falckstraat 47G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963541"
+    },
+    {
+     "address": "Falckstraat 51-H",
+     "use": "winkelfunctie",
+     "areaM2": 190,
+     "bagId": "0363010012075392"
+    },
+    {
+     "address": "Falckstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012097710"
+    },
+    {
+     "address": "Falckstraat 49",
+     "use": "kantoorfunctie",
+     "areaM2": 288,
+     "bagId": "0363010012097711"
+    },
+    {
+     "address": "Falckstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012150547"
+    },
+    {
+     "address": "Falckstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012080399"
+    }
+   ],
+   "units": 26,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737862393,
+     "lngLat": [
+      4.8976101,
+      52.3607603
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51-H",
+      "addr:postcode": "1017VV",
+      "addr:street": "Falckstraat",
+      "name": "Doctors Inc.",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1275057664,
+     "lngLat": [
+      4.897625,
+      52.3606817
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "way",
+     "id": 1275057664,
+     "lngLat": [
+      4.897625,
+      52.3606817
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171011",
+   "addresses": [
+    "Falckstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Falckstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000634782"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

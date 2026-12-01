@@ -1,0 +1,48 @@
+{
+ "street": "Zandhoek",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168034",
+   "addresses": [
+    "Zandhoek 8",
+    "Zandhoek 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zandhoek 9-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000877961"
+    },
+    {
+     "address": "Zandhoek 8-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000877958"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167594",
+   "addresses": [
+    "Zandhoek 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zandhoek 10-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000877964"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

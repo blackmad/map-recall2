@@ -1,0 +1,275 @@
+{
+ "street": "Eerste Breeuwersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171514",
+   "addresses": [
+    "Eerste Breeuwersstraat 42",
+    "Eerste Breeuwersstraat 44",
+    "Eerste Breeuwersstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 49",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000777120"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000767682"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000544120"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000544121"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2574757257,
+     "lngLat": [
+      4.88492,
+      52.386492
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:street": "Planciusstraat",
+      "amenity": "restaurant",
+      "name": "Rondo",
+      "opening_hours": "We-Sa 17:00-24:00; Su-Tu off"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13417735720,
+     "lngLat": [
+      4.8849692,
+      52.3864001
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity:motorcar": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010034"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171515",
+   "addresses": [
+    "Eerste Breeuwersstraat 30",
+    "Eerste Breeuwersstraat 32",
+    "Eerste Breeuwersstraat 34",
+    "Eerste Breeuwersstraat 36",
+    "Eerste Breeuwersstraat 38",
+    "Eerste Breeuwersstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000544114"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000544115"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000544119"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000544116"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000544117"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000544118"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417735720,
+     "lngLat": [
+      4.8849692,
+      52.3864001
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity:motorcar": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010034"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171516",
+   "addresses": [
+    "Eerste Breeuwersstraat 20",
+    "Eerste Breeuwersstraat 22",
+    "Eerste Breeuwersstraat 24",
+    "Eerste Breeuwersstraat 26",
+    "Eerste Breeuwersstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000544109"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000544110"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000544113"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000544111"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000544112"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171518",
+   "addresses": [
+    "Eerste Breeuwersstraat 2",
+    "Eerste Breeuwersstraat 4",
+    "Eerste Breeuwersstraat 6",
+    "Eerste Breeuwersstraat 8",
+    "Eerste Breeuwersstraat 10",
+    "Eerste Breeuwersstraat 12",
+    "Eerste Breeuwersstraat 14",
+    "Eerste Breeuwersstraat 16",
+    "Eerste Breeuwersstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000544091"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989661"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989662"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989663"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989664"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989665"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989666"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989667"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989668"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

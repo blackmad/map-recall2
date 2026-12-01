@@ -1,0 +1,268 @@
+{
+ "street": "Planciusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173328",
+   "addresses": [
+    "Planciusstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 51-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000777121"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092914304,
+     "lngLat": [
+      4.884633,
+      52.3863265
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "15",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173325",
+   "addresses": [
+    "Planciusstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000777127"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092914304,
+     "lngLat": [
+      4.884633,
+      52.3863265
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "15",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173324",
+   "addresses": [
+    "Planciusstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 55-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000777131"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173323",
+   "addresses": [
+    "Planciusstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 57-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000777134"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173225",
+   "addresses": [
+    "Planciusstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000777138"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173224",
+   "addresses": [
+    "Planciusstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010002005695"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173209",
+   "addresses": [
+    "Planciusstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000777146"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173208",
+   "addresses": [
+    "Planciusstraat 65C",
+    "Planciusstraat 65A",
+    "Planciusstraat 65B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000665007"
+    },
+    {
+     "address": "Planciusstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000777150"
+    },
+    {
+     "address": "Planciusstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000777151"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173216",
+   "addresses": [
+    "Planciusstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000777152"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173215",
+   "addresses": [
+    "Planciusstraat 69",
+    "Planciusstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 69",
+     "use": "kantoorfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000777155"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173221",
+   "addresses": [
+    "Planciusstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000777159"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173220",
+   "addresses": [
+    "Planciusstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000777161"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173219",
+   "addresses": [
+    "Planciusstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000777162"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

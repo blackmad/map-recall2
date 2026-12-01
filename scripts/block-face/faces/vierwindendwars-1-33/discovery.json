@@ -1,0 +1,262 @@
+{
+ "street": "Vierwindendwarsstraat",
+ "seed": "0363100012171272",
+ "members": [
+  "0363100012171272",
+  "0363100012171273",
+  "0363100012167867"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167854",
+   "reason": "frontage 70.1 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167858",
+   "reason": "frontage 44.9 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167860",
+   "reason": "frontage 70.1 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167861",
+   "reason": "frontage 64.3 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167862",
+   "reason": "frontage 65.2 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167863",
+   "reason": "frontage 65.9 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167864",
+   "reason": "frontage 64.2 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012167866",
+   "reason": "frontage 66.7 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176984",
+   "reason": "frontage 44.3 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176985",
+   "reason": "frontage 49.0 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177318",
+   "reason": "frontage 74.5 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177385",
+   "reason": "frontage 55.2 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171268",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171269",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012176983"
+  },
+  {
+   "pandId": "0363100012171270",
+   "reason": "frontage 40.8 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171274",
+   "reason": "frontage 64.8 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171275",
+   "reason": "frontage 82.9 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171276",
+   "reason": "frontage 85.5 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171524",
+   "reason": "frontage 87.5 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171604",
+   "reason": "frontage 92.4 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171605",
+   "reason": "frontage 92.7 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176986",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012177003"
+  },
+  {
+   "pandId": "0363100012176987",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176988",
+   "reason": "frontage 79.5 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176989",
+   "reason": "frontage 61.9 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176990",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012177001"
+  },
+  {
+   "pandId": "0363100012176991",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176992",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012176991"
+  },
+  {
+   "pandId": "0363100012176995",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012176994"
+  },
+  {
+   "pandId": "0363100012176996",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012176986"
+  },
+  {
+   "pandId": "0363100012176997",
+   "reason": "frontage 43.3 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012176998",
+   "reason": "frontage 54.9 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177002",
+   "reason": "frontage 69.0 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177386",
+   "reason": "frontage 86.6 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177387",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012186089",
+   "reason": "frontage 49.0 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012186090",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012171272"
+  },
+  {
+   "pandId": "0363100012186091",
+   "reason": "sightline to Vierwindendwarsstraat crosses 0363100012167867"
+  },
+  {
+   "pandId": "0363100012238730",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012238904",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012238905",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012238906",
+   "reason": "no frontage on Vierwindendwarsstraat: No footprint edge faces Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012186095",
+   "reason": "frontage 98.0 m from Vierwindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171271",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176982",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176983",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176999",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177001",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177003",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171272",
+   "alongM": 0,
+   "widthM": 11.83,
+   "eavesM": 9.42,
+   "roofMaxM": 12.91,
+   "storeys3dbag": 4,
+   "builtYear": 1781,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171273",
+   "alongM": 14.71,
+   "widthM": 17.58,
+   "eavesM": 10.56,
+   "roofMaxM": 14.13,
+   "storeys3dbag": 4,
+   "builtYear": 1914,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167867",
+   "alongM": 32.07,
+   "widthM": 17.06,
+   "eavesM": 6.21,
+   "roofMaxM": 14.81,
+   "storeys3dbag": 4,
+   "builtYear": 1981,
+   "uncertainty": []
+  }
+ ]
+}

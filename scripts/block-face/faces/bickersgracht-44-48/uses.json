@@ -1,0 +1,62 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176109",
+   "addresses": [
+    "Bickersgracht 46A",
+    "Bickersgracht 46B",
+    "Bickersgracht 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 46A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000583998"
+    },
+    {
+     "address": "Bickersgracht 46B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000583999"
+    },
+    {
+     "address": "Bickersgracht 48",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000584000"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175940",
+   "addresses": [
+    "Bickersgracht 44A",
+    "Bickersgracht 44B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 44A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000583996"
+    },
+    {
+     "address": "Bickersgracht 44B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000583997"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

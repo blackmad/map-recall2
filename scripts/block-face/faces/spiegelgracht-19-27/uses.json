@@ -1,0 +1,213 @@
+{
+ "street": "Spiegelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177618",
+   "addresses": [
+    "Spiegelgracht 19",
+    "Spiegelgracht 19C",
+    "Spiegelgracht 19D",
+    "Spiegelgracht 19E",
+    "Spiegelgracht 19B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 2A",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001007402"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 2B",
+     "use": "kantoorfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001007403"
+    },
+    {
+     "address": "Spiegelgracht 19C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012126860"
+    },
+    {
+     "address": "Spiegelgracht 19D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012126861"
+    },
+    {
+     "address": "Spiegelgracht 19E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012126862"
+    },
+    {
+     "address": "Spiegelgracht 19B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012598305"
+    },
+    {
+     "address": "Spiegelgracht 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000950811"
+    },
+    {
+     "address": "Spiegelgracht 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 277,
+     "bagId": "0363010012598304"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 2",
+     "use": "kantoorfunctie",
+     "areaM2": 188,
+     "bagId": "0363010001007400"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177371",
+   "addresses": [
+    "Spiegelgracht 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 21-H",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000816313"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737951274,
+     "lngLat": [
+      4.887433,
+      52.3619062
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1017JP",
+      "addr:street": "Spiegelgracht",
+      "name": "Comfort Couture",
+      "opening_hours": "Tu-Sa 11:00-18:00; Su,Mo 12:00-18:00",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170889",
+   "addresses": [
+    "Spiegelgracht 23",
+    "Spiegelgracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 23",
+     "use": "winkelfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001166505"
+    },
+    {
+     "address": "Spiegelgracht 25",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001166512"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737951798,
+     "lngLat": [
+      4.8873766,
+      52.3618449
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1017JP",
+      "addr:street": "Spiegelgracht",
+      "check_date": "2025-03-15",
+      "name": "Delaive",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://delaive.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169479",
+   "addresses": [
+    "Spiegelgracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000816324"
+    },
+    {
+     "address": "Spiegelgracht 27-O",
+     "use": "winkelfunctie",
+     "areaM2": 16,
+     "bagId": "0363010000816325"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737953725,
+     "lngLat": [
+      4.8872903,
+      52.3617305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1017JP",
+      "addr:street": "Spiegelgracht",
+      "amenity": "pub",
+      "check_date": "2024-05-11",
+      "food": "yes",
+      "indoor_seating": "yes",
+      "name": "Hans en Grietje",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "street": "Weteringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167607",
+   "addresses": [
+    "Weteringstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 12-O",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977162"
+    },
+    {
+     "address": "Weteringstraat 12-1",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012062332"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 49",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012062333"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167605",
+   "addresses": [
+    "Weteringstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 95,
+     "bagId": "0363010000867634"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167606",
+   "addresses": [
+    "Weteringstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000867627"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175900",
+   "addresses": [
+    "Weteringstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 6-H",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000867624"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175898",
+   "addresses": [
+    "Weteringstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000867623"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167612",
+   "addresses": [
+    "Weteringstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000867613"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

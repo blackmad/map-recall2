@@ -1,0 +1,264 @@
+{
+ "street": "Derde Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175086",
+   "addresses": [
+    "Derde Weteringdwarsstraat 14A",
+    "Derde Weteringdwarsstraat 14B",
+    "Derde Weteringdwarsstraat 14C",
+    "Derde Weteringdwarsstraat 14D",
+    "Derde Weteringdwarsstraat 14E",
+    "Derde Weteringdwarsstraat 14F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001044365"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001044366"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001044367"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001044368"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001044369"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 14F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001044370"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175087",
+   "addresses": [
+    "Derde Weteringdwarsstraat 10B",
+    "Derde Weteringdwarsstraat 12B",
+    "Derde Weteringdwarsstraat 12C",
+    "Derde Weteringdwarsstraat 12A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001004732"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001029800"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001029801"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 12A",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010012146357"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175071",
+   "addresses": [
+    "Derde Weteringdwarsstraat 10A",
+    "Derde Weteringdwarsstraat 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 10A",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001004741"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005597"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175065",
+   "addresses": [
+    "Derde Weteringdwarsstraat 8C",
+    "Derde Weteringdwarsstraat 8B",
+    "Derde Weteringdwarsstraat 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 8C",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010001004735"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001004737"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001004738"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737972802,
+     "lngLat": [
+      4.889171,
+      52.3610143
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8C",
+      "addr:postcode": "1017TC",
+      "addr:street": "Derde Weteringdwarsstraat",
+      "name": "Beq Edelsmeden",
+      "opening_hours": "Tu-Sa 11:00-17:00",
+      "operator": "Inez Nieman",
+      "phone": "+31 20 423 3155",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://beqamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175070",
+   "addresses": [
+    "Derde Weteringdwarsstraat 6",
+    "Derde Weteringdwarsstraat 6A",
+    "Derde Weteringdwarsstraat 6B",
+    "Derde Weteringdwarsstraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 6",
+     "use": "kantoorfunctie",
+     "areaM2": 165,
+     "bagId": "0363010001004733"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 6A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007972"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001007973"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001007975"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737966617,
+     "lngLat": [
+      4.8890088,
+      52.3610765
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1017TC",
+      "addr:street": "Derde Weteringdwarsstraat",
+      "amenity": "doctors",
+      "fixme": "Website werkt niet meer. Bestaat huisarts nog?",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Huisartsenpraktijk de Wetering",
+      "opening_hours": "08:00+",
+      "phone": "+31 20 344 6393",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://wetering.praktijkinfo.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175081",
+   "addresses": [
+    "Derde Weteringdwarsstraat 2",
+    "Derde Weteringdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000958750"
+    },
+    {
+     "address": "Derde Weteringdwarsstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000958751"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

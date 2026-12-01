@@ -1,0 +1,103 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176832",
+   "addresses": [
+    "Lijnbaansgracht 302"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 302",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000952811"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176835",
+   "addresses": [
+    "Lijnbaansgracht 302A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 302A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000947065"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177026",
+   "addresses": [
+    "Lijnbaansgracht 302B",
+    "Lijnbaansgracht 302C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 48",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094484"
+    },
+    {
+     "address": "Lijnbaansgracht 302B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094485"
+    },
+    {
+     "address": "Lijnbaansgracht 302C",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012094486"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737963725,
+     "lngLat": [
+      4.8885851,
+      52.3610395
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48",
+      "addr:postcode": "1017SP",
+      "addr:street": "Weteringstraat",
+      "amenity": "cafe",
+      "check_date": "2025-06-19",
+      "check_date:opening_hours": "2024-10-16",
+      "contact:facebook": "backtoblackcoffee",
+      "contact:instagram": "backtoblackcoffee",
+      "cuisine": "cake;coffee_shop",
+      "description": "Sells art and design products",
+      "email": "info@backtoblackcoffee.nl",
+      "internet_access": "yes",
+      "name": "Back to Black",
+      "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
+      "source": "BAG",
+      "source:date": "2026-05-22",
+      "website": "https://www.backtoblackcoffee.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

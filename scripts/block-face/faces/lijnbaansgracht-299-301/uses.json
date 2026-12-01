@@ -1,0 +1,41 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177025",
+   "addresses": [
+    "Lijnbaansgracht 299"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 299-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000724326"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176833",
+   "addresses": [
+    "Lijnbaansgracht 301"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 301",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000980427"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

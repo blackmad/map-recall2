@@ -1,0 +1,84 @@
+{
+ "face": "bickersgracht-44-48",
+ "image": "staging/block-face/bickersgracht-44-48/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 396,
+ "height": 592,
+ "groundNAP": 1.566,
+ "heightM": 14.81,
+ "frame": {
+  "midRD": [
+   121067.88675,
+   488687.51824999996
+  ],
+  "uRD": [
+   -0.08571732435344097,
+   -0.9963194971020527
+  ],
+  "nRD": [
+   -0.9963194971020527,
+   0.08571732435344097
+  ]
+ },
+ "x0M": -5.14,
+ "x1M": 4.75,
+ "date": "2024-12-17",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012176109",
+   "x0M": -5.14,
+   "x1M": 0.2,
+   "px": [
+    0,
+    214
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175940",
+   "x0M": 0.2,
+   "x1M": 4.75,
+   "px": [
+    214,
+    396
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2022-06-27": 0,
+  "2019-05-14": 0,
+  "2018-05-02": 0,
+  "2017-03-27": 0,
+  "2016-06-09": 0,
+  "2020-01-10": 0,
+  "2021-03-19": 0,
+  "2020-08-31": 0,
+  "2025-06-17": 0,
+  "2024-12-16": 0,
+  "2022-04-22": 0,
+  "2017-03-07": 0,
+  "2021-01-21": 0,
+  "2024-12-17": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012176109",
+   "0363100012175940"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 176109, 175940"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

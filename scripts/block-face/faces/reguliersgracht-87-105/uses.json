@@ -1,0 +1,250 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177813",
+   "addresses": [
+    "Reguliersgracht 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 87",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000789377"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177833",
+   "addresses": [
+    "Reguliersgracht 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 89",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000789379"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178556",
+   "addresses": [
+    "Reguliersgracht 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 91-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000996697"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178555",
+   "addresses": [
+    "Reguliersgracht 93A",
+    "Reguliersgracht 93B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 93A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000990496"
+    },
+    {
+     "address": "Reguliersgracht 93B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000990497"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177837",
+   "addresses": [
+    "Reguliersgracht 95A",
+    "Reguliersgracht 95B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 95A",
+     "use": "kantoorfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001164286"
+    },
+    {
+     "address": "Reguliersgracht 95B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001164287"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12075696327,
+     "lngLat": [
+      4.8964224,
+      52.3607496
+     ],
+     "tags": {
+      "check_date": "2024-07-26",
+      "name": "Lisandro Cicilia",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177836",
+   "addresses": [
+    "Reguliersgracht 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 97",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000789398"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177835",
+   "addresses": [
+    "Reguliersgracht 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 99",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000789400"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177834",
+   "addresses": [
+    "Reguliersgracht 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 101",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000789402"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177851",
+   "addresses": [
+    "Reguliersgracht 103A",
+    "Reguliersgracht 103B",
+    "Reguliersgracht 103C",
+    "Reguliersgracht 103D",
+    "Reguliersgracht 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 103A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001169972"
+    },
+    {
+     "address": "Reguliersgracht 103B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001169973"
+    },
+    {
+     "address": "Reguliersgracht 103C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001169974"
+    },
+    {
+     "address": "Reguliersgracht 103D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001169975"
+    },
+    {
+     "address": "Reguliersgracht 103",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012072554"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13082713627,
+     "lngLat": [
+      4.896451,
+      52.3606182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1017LP",
+      "addr:street": "Reguliersgracht",
+      "brand": "B&B Hotels",
+      "brand:wikidata": "Q794939",
+      "name": "The Black Beauty",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177850",
+   "addresses": [
+    "Reguliersgracht 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 105",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001038632"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "street": "Realengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171278",
+   "addresses": [
+    "Realengracht 104A",
+    "Realengracht 104B",
+    "Realengracht 104C",
+    "Realengracht 104D",
+    "Realengracht 104E",
+    "Realengracht 104F",
+    "Realengracht 104G",
+    "Realengracht 104H",
+    "Realengracht 104K",
+    "Realengracht 104L",
+    "Realengracht 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Realengracht 114",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000995967"
+    },
+    {
+     "address": "Realengracht 104A",
+     "use": "industriefunctie",
+     "areaM2": 138,
+     "bagId": "0363010001014229"
+    },
+    {
+     "address": "Realengracht 104B",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010001014230"
+    },
+    {
+     "address": "Realengracht 104C",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010001014231"
+    },
+    {
+     "address": "Realengracht 104D",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010001014232"
+    },
+    {
+     "address": "Realengracht 104E",
+     "use": "industriefunctie",
+     "areaM2": 94,
+     "bagId": "0363010001014233"
+    },
+    {
+     "address": "Realengracht 104F",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014234"
+    },
+    {
+     "address": "Realengracht 104G",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014235"
+    },
+    {
+     "address": "Realengracht 104H",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010001014236"
+    },
+    {
+     "address": "Realengracht 104K",
+     "use": "industriefunctie",
+     "areaM2": 13,
+     "bagId": "0363010001014237"
+    },
+    {
+     "address": "Realengracht 104L",
+     "use": "industriefunctie",
+     "areaM2": 102,
+     "bagId": "0363010001014238"
+    },
+    {
+     "address": "Taandwarsstraat 2",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010001014239"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171277",
+   "addresses": [
+    "Realengracht 84",
+    "Realengracht 86",
+    "Realengracht 88",
+    "Realengracht 90",
+    "Realengracht 92",
+    "Realengracht 94",
+    "Realengracht 96",
+    "Realengracht 98",
+    "Realengracht 100",
+    "Realengracht 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Realengracht 86",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000788485"
+    },
+    {
+     "address": "Realengracht 94",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000788489"
+    },
+    {
+     "address": "Realengracht 88",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000788486"
+    },
+    {
+     "address": "Realengracht 90",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000788487"
+    },
+    {
+     "address": "Realengracht 92",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788488"
+    },
+    {
+     "address": "Realengracht 96",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788490"
+    },
+    {
+     "address": "Realengracht 100",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788492"
+    },
+    {
+     "address": "Realengracht 102",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788493"
+    },
+    {
+     "address": "Realengracht 98",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000788491"
+    },
+    {
+     "address": "Realengracht 84",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000788484"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165005",
+   "addresses": [
+    "Realengracht 64",
+    "Realengracht 66",
+    "Realengracht 68",
+    "Realengracht 70",
+    "Realengracht 72",
+    "Realengracht 74",
+    "Realengracht 76",
+    "Realengracht 78",
+    "Realengracht 80",
+    "Realengracht 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Realengracht 76",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000788480"
+    },
+    {
+     "address": "Realengracht 78",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000788481"
+    },
+    {
+     "address": "Realengracht 64",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000788474"
+    },
+    {
+     "address": "Realengracht 72",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788478"
+    },
+    {
+     "address": "Realengracht 80",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000788482"
+    },
+    {
+     "address": "Realengracht 82",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788483"
+    },
+    {
+     "address": "Realengracht 66",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000788475"
+    },
+    {
+     "address": "Realengracht 68",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000788476"
+    },
+    {
+     "address": "Realengracht 70",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000788477"
+    },
+    {
+     "address": "Realengracht 74",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000788479"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

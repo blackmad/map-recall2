@@ -1,0 +1,83 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012183027",
+   "addresses": [
+    "Amstel 312",
+    "Amstel 312A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 312-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000567089"
+    },
+    {
+     "address": "Amstel 312-O",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000567090"
+    },
+    {
+     "address": "Amstel 312A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000567094"
+    },
+    {
+     "address": "Amstel 312A-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000567095"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183019",
+   "addresses": [
+    "Amstel 310A",
+    "Amstel 310B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 310A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000936764"
+    },
+    {
+     "address": "Amstel 310B",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000936765"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183024",
+   "addresses": [
+    "Amstel 308"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 308-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000567085"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

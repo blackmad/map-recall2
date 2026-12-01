@@ -1,0 +1,263 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176062",
+   "addresses": [
+    "Prinsengracht 596",
+    "Prinsengracht 598"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 598",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000785080"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4193544390,
+     "lngLat": [
+      4.8889892,
+      52.3622855
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "598",
+      "addr:postcode": "1017KS",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "cuisine": "home_made_food",
+      "delivery": "no",
+      "name": "Buffet van Odette",
+      "opening_hours": "10:00-24:00",
+      "phone": "+31 20 423 6034",
+      "website": "https://buffet-amsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167609",
+   "addresses": [
+    "Prinsengracht 592",
+    "Prinsengracht 594"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 592",
+     "use": "woonfunctie",
+     "areaM2": 371,
+     "bagId": "0363010001024136"
+    },
+    {
+     "address": "Prinsengracht 594",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001024202"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171284",
+   "addresses": [
+    "Prinsengracht 590"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 590",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000785071"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177076",
+   "addresses": [
+    "Prinsengracht 588"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 588",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000785070"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170896",
+   "addresses": [
+    "Prinsengracht 586"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 586-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000996967"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177158",
+   "addresses": [
+    "Prinsengracht 584"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 584",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000785066"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177156",
+   "addresses": [
+    "Prinsengracht 582"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 582",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000785065"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177078",
+   "addresses": [
+    "Prinsengracht 580"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 580",
+     "use": "woonfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000785063"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177077",
+   "addresses": [
+    "Prinsengracht 578"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 578",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 324,
+     "bagId": "0363010000785059"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177157",
+   "addresses": [
+    "Prinsengracht 576"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 576",
+     "use": "woonfunctie",
+     "areaM2": 344,
+     "bagId": "0363010000785057"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177160",
+   "addresses": [
+    "Prinsengracht 574"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 574-H",
+     "use": "winkelfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000785054"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177622",
+   "addresses": [
+    "Prinsengracht 572A",
+    "Prinsengracht 572B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 572A",
+     "use": "woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010003702377"
+    },
+    {
+     "address": "Prinsengracht 572B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010003702378"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170894",
+   "addresses": [
+    "Prinsengracht 570"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 7",
+     "use": "sportfunctie",
+     "areaM2": 644,
+     "bagId": "0363010001994373"
+    },
+    {
+     "address": "Prinsengracht 570-H",
+     "use": "winkelfunctie",
+     "areaM2": 156,
+     "bagId": "0363010003702376"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

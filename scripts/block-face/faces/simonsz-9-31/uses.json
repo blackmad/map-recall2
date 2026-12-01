@@ -1,0 +1,263 @@
+{
+ "street": "Fokke Simonszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179828",
+   "addresses": [
+    "Fokke Simonszstraat 9A",
+    "Fokke Simonszstraat 9B",
+    "Fokke Simonszstraat 11A",
+    "Fokke Simonszstraat 11B",
+    "Fokke Simonszstraat 13A",
+    "Fokke Simonszstraat 13B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001036333"
+    },
+    {
+     "address": "Fokke Simonszstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001036334"
+    },
+    {
+     "address": "Fokke Simonszstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001036335"
+    },
+    {
+     "address": "Fokke Simonszstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010001036336"
+    },
+    {
+     "address": "Fokke Simonszstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001036337"
+    },
+    {
+     "address": "Fokke Simonszstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001036338"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179899",
+   "addresses": [
+    "Fokke Simonszstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 15-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000637847"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179898",
+   "addresses": [
+    "Fokke Simonszstraat 17B",
+    "Fokke Simonszstraat 17A",
+    "Fokke Simonszstraat 17C",
+    "Fokke Simonszstraat 17D",
+    "Fokke Simonszstraat 17E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000637854"
+    },
+    {
+     "address": "Fokke Simonszstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000979394"
+    },
+    {
+     "address": "Fokke Simonszstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001021152"
+    },
+    {
+     "address": "Fokke Simonszstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001021153"
+    },
+    {
+     "address": "Fokke Simonszstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001021155"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179896",
+   "addresses": [
+    "Fokke Simonszstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000637861"
+    },
+    {
+     "address": "Fokke Simonszstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012590487"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737949415,
+     "lngLat": [
+      4.8923624,
+      52.3604974
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-1",
+      "addr:postcode": "1017TD",
+      "addr:street": "Fokke Simonszstraat",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "apartment",
+      "website": "https://eatbu.nl/cozy-apartment-in-the-centre-of-amsterdam-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179895",
+   "addresses": [
+    "Fokke Simonszstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000637865"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179831",
+   "addresses": [
+    "Fokke Simonszstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000637870"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179830",
+   "addresses": [
+    "Fokke Simonszstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000637878"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179913",
+   "addresses": [
+    "Fokke Simonszstraat 27",
+    "Fokke Simonszstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 27-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000637889"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 70-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000968487"
+    },
+    {
+     "address": "Fokke Simonszstraat 29-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000996698"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 68-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010001025611"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179900",
+   "addresses": [
+    "Fokke Simonszstraat 31A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000637917"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

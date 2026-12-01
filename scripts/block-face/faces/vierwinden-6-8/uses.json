@@ -1,0 +1,41 @@
+{
+ "street": "Vierwindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176999",
+   "addresses": [
+    "Vierwindenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindenstraat 8",
+     "use": "industriefunctie",
+     "areaM2": 161,
+     "bagId": "0363010000977039"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176991",
+   "addresses": [
+    "Vierwindenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000854445"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

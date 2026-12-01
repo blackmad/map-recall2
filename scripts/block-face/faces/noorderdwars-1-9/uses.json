@@ -1,0 +1,107 @@
+{
+ "street": "Noorderdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179151",
+   "addresses": [
+    "Noorderdwarsstraat 1",
+    "Noorderdwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000944739"
+    },
+    {
+     "address": "Noorderdwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001025077"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179195",
+   "addresses": [
+    "Noorderdwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 5-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000753666"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168253",
+   "addresses": [
+    "Noorderdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 7-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000753670"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737970481,
+     "lngLat": [
+      4.8939717,
+      52.361391
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1017TX",
+      "addr:street": "Noorderdwarsstraat",
+      "email": "info@rogerbrunings.com",
+      "name": "Roger Brunings",
+      "office": "consulting",
+      "opening_hours": "Mo-Fr 09:30-17:30; Sa-Su off",
+      "phone": "+31 20 221 8743",
+      "ref:vatin": "NL201261911B01",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://rogerbrunings.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168252",
+   "addresses": [
+    "Noorderdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000753675"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "face": "teertuinen-2-5",
+ "image": "staging/block-face/teertuinen-2-5/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1008,
+ "height": 663,
+ "groundNAP": 1.332,
+ "heightM": 16.59,
+ "frame": {
+  "midRD": [
+   120847.5765,
+   488868.33575
+  ],
+  "uRD": [
+   0.0777609634532545,
+   0.9969720319862647
+  ],
+  "nRD": [
+   0.9969720319862647,
+   -0.0777609634532545
+  ]
+ },
+ "x0M": -12.64,
+ "x1M": 12.57,
+ "date": "2017-03-07",
+ "coverage": 0.5,
+ "spans": [
+  {
+   "pandId": "0363100012173412",
+   "x0M": -12.64,
+   "x1M": 0.03,
+   "px": [
+    0,
+    507
+   ],
+   "date": "2025-06-17",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "recording_2025-06-17_11-17-15_00780",
+     "timestamp": "2025-06-17T11:54:24Z",
+     "distanceM": 5.1,
+     "obliquityDeg": 39.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173411",
+   "x0M": 0.03,
+   "x1M": 12.57,
+   "px": [
+    507,
+    1009
+   ],
+   "date": "2017-03-07",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000198_pano_0000_000147",
+     "timestamp": "2017-03-07T11:39:20.678730Z",
+     "distanceM": 29.3,
+     "obliquityDeg": 4.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000198_pano_0000_000146",
+     "timestamp": "2017-03-07T11:39:15.228800Z",
+     "distanceM": 28.4,
+     "obliquityDeg": 15.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-08-31": 0,
+  "2018-05-02": 0,
+  "2022-06-22": 0,
+  "2024-11-21": 0,
+  "2016-06-09": 0,
+  "2021-03-19": 0,
+  "2025-06-17": 0,
+  "2019-05-14": 0,
+  "2017-03-27": 0,
+  "2017-03-07": 1,
+  "2022-04-22": 0,
+  "2019-01-18": 0,
+  "2022-12-14": 0,
+  "2021-01-21": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

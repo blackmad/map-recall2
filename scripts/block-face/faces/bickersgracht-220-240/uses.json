@@ -1,0 +1,106 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176268",
+   "addresses": [
+    "Bickersgracht 230",
+    "Bickersgracht 232",
+    "Bickersgracht 234",
+    "Bickersgracht 236",
+    "Bickersgracht 238",
+    "Bickersgracht 240"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 236",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000584032"
+    },
+    {
+     "address": "Bickersgracht 240",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000584034"
+    },
+    {
+     "address": "Bickersgracht 230",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000584024"
+    },
+    {
+     "address": "Bickersgracht 232",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000584030"
+    },
+    {
+     "address": "Bickersgracht 234",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000584031"
+    },
+    {
+     "address": "Bickersgracht 238",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000584033"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176186",
+   "addresses": [
+    "Bickersgracht 224",
+    "Bickersgracht 226",
+    "Bickersgracht 228"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 224",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000584021"
+    },
+    {
+     "address": "Bickersgracht 226",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000584022"
+    },
+    {
+     "address": "Bickersgracht 228",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000584023"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176265",
+   "addresses": [
+    "Bickersgracht 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 220",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000584020"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

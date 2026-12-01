@@ -1,0 +1,119 @@
+{
+ "street": "Weteringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171825",
+   "addresses": [
+    "Weteringstraat 39A",
+    "Weteringstraat 39B",
+    "Weteringstraat 39C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 39A",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001166291"
+    },
+    {
+     "address": "Weteringstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001166292"
+    },
+    {
+     "address": "Weteringstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001166293"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171888",
+   "addresses": [
+    "Weteringstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001002004"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737962130,
+     "lngLat": [
+      4.8887415,
+      52.3610493
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41-H",
+      "addr:postcode": "1017SM",
+      "addr:street": "Weteringstraat",
+      "amenity": "restaurant",
+      "cuisine": "spanish",
+      "name": "La Cacerola",
+      "opening_hours": "Mo-Sa 18:00-00:00; Su off",
+      "phone": "+31 20 627 9397",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantlacacerola.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171826",
+   "addresses": [
+    "Weteringstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 43-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 13,
+     "bagId": "0363010000867698"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737963274,
+     "lngLat": [
+      4.8887049,
+      52.3609727
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45-H",
+      "addr:postcode": "1017SM",
+      "addr:street": "Weteringstraat",
+      "name": "Tribal Art",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.2
+    }
+   ]
+  }
+ ]
+}

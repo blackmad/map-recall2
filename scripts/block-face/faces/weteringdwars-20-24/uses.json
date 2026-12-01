@@ -1,0 +1,42 @@
+{
+ "street": "Eerste Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177117",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 22",
+    "Eerste Weteringdwarsstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 125,
+     "bagId": "0363010000549410"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177116",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003696391"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

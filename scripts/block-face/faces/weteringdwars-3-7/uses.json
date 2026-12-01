@@ -1,0 +1,64 @@
+{
+ "street": "Tweede Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177368",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000554656"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 3-O",
+     "use": "industriefunctie",
+     "areaM2": 41,
+     "bagId": "0363010000554657"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177369",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 5",
+    "Tweede Weteringdwarsstraat 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012572524"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177370",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000554682"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

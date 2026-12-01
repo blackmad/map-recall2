@@ -1,0 +1,210 @@
+{
+ "street": "Utrechtsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178552",
+   "addresses": [
+    "Utrechtsedwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 13-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 298,
+     "bagId": "0363010000962299"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 13-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 346,
+     "bagId": "0363010000975484"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 13-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 368,
+     "bagId": "0363010001041772"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855119,
+     "lngLat": [
+      4.8971259,
+      52.3611739
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-H",
+      "addr:postcode": "1017WB",
+      "addr:street": "Utrechtsedwarsstraat",
+      "amenity": "cultural_centre",
+      "check_date": "2024-07-26",
+      "name": "Molinos de Viente",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171007",
+   "addresses": [
+    "Utrechtsedwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 764-H",
+     "use": "kantoorfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000785374"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 15-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000967458"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737864038,
+     "lngLat": [
+      4.8971516,
+      52.3615415
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "764-H",
+      "addr:postcode": "1017LE",
+      "addr:street": "Prinsengracht",
+      "check_date": "2023-04-24",
+      "name": "The City Street Spa",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.thecitystreetspa.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171728",
+   "addresses": [
+    "Utrechtsedwarsstraat 17",
+    "Utrechtsedwarsstraat 17A",
+    "Utrechtsedwarsstraat 17B",
+    "Utrechtsedwarsstraat 17C",
+    "Utrechtsedwarsstraat 17D",
+    "Utrechtsedwarsstraat 17E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001169186"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012136266"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012136267"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012136268"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012136269"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012136270"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178558",
+   "addresses": [
+    "Utrechtsedwarsstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010000834164"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171019",
+   "addresses": [
+    "Utrechtsedwarsstraat 23B",
+    "Utrechtsedwarsstraat 23C",
+    "Utrechtsedwarsstraat 23D",
+    "Utrechtsedwarsstraat 23A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001166536"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001166537"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001166538"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010001166535"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

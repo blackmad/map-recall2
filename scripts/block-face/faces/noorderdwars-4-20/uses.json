@@ -1,0 +1,129 @@
+{
+ "street": "Noorderdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168248",
+   "addresses": [
+    "Noorderdwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000996072"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168255",
+   "addresses": [
+    "Noorderdwarsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 18",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001001840"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179207",
+   "addresses": [
+    "Noorderdwarsstraat 14",
+    "Noorderdwarsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001162811"
+    },
+    {
+     "address": "Noorderdwarsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010011073660"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179200",
+   "addresses": [
+    "Noorderdwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 690",
+     "use": "woonfunctie",
+     "areaM2": 351,
+     "bagId": "0363010000996974"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179206",
+   "addresses": [
+    "Noorderdwarsstraat 8",
+    "Noorderdwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000753674"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179197",
+   "addresses": [
+    "Noorderdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000753669"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179199",
+   "addresses": [
+    "Noorderdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderdwarsstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000753665"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

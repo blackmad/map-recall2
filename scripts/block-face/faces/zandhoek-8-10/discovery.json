@@ -1,0 +1,133 @@
+{
+ "street": "Zandhoek",
+ "seed": "0363100012168034",
+ "members": [
+  "0363100012168034",
+  "0363100012167594"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012167596 16.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012167594 (face continues: 167595 167592 167593 167591)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064852",
+   "reason": "no frontage on Zandhoek: No footprint edge faces Zandhoek"
+  },
+  {
+   "pandId": "0363100012066600",
+   "reason": "frontage 57.1 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012108590",
+   "reason": "frontage 39.5 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012108939",
+   "reason": "frontage 72.7 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012137625",
+   "reason": "no frontage on Zandhoek: No footprint edge faces Zandhoek"
+  },
+  {
+   "pandId": "0363100012145686",
+   "reason": "frontage 88.2 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012155701",
+   "reason": "frontage 104.9 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012165005",
+   "reason": "frontage 48.2 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012167597",
+   "reason": "frontage 35.7 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012168033",
+   "reason": "sightline to Zandhoek crosses 0363100012175614"
+  },
+  {
+   "pandId": "0363100012171274",
+   "reason": "frontage 96.1 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012171277",
+   "reason": "frontage 60.9 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012171278",
+   "reason": "frontage 74.1 m from Zandhoek"
+  },
+  {
+   "pandId": "0363100012175540",
+   "reason": "sightline to Zandhoek crosses 0363100012175608"
+  },
+  {
+   "pandId": "0363100012175607",
+   "reason": "sightline to Zandhoek crosses 0363100012167591"
+  },
+  {
+   "pandId": "0363100012175610",
+   "reason": "sightline to Zandhoek crosses 0363100012168034"
+  },
+  {
+   "pandId": "0363100012175615",
+   "reason": "sightline to Zandhoek crosses 0363100012167591"
+  },
+  {
+   "pandId": "0363100012168036",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180353",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180354",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180355",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249458",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168034",
+   "alongM": 0,
+   "widthM": 11.07,
+   "eavesM": 10.28,
+   "roofMaxM": 14.32,
+   "storeys3dbag": 4,
+   "builtYear": 1954,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012167594",
+   "alongM": 8.23,
+   "widthM": 5.41,
+   "eavesM": 9.86,
+   "roofMaxM": 14.26,
+   "storeys3dbag": 4,
+   "builtYear": 1647,
+   "uncertainty": []
+  }
+ ]
+}

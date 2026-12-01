@@ -1,0 +1,89 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180110",
+   "addresses": [
+    "Reguliersgracht 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 102",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000789403"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180111",
+   "addresses": [
+    "Reguliersgracht 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 100",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000789401"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180112",
+   "addresses": [
+    "Reguliersgracht 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 98",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000789399"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180113",
+   "addresses": [
+    "Reguliersgracht 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 96-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000789396"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171719",
+   "addresses": [
+    "Reguliersgracht 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 94",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000789392"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

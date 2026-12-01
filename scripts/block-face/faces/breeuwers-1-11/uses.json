@@ -1,0 +1,127 @@
+{
+ "street": "Eerste Breeuwersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173329",
+   "addresses": [
+    "Eerste Breeuwersstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000544087"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173330",
+   "addresses": [
+    "Eerste Breeuwersstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000544092"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173331",
+   "addresses": [
+    "Eerste Breeuwersstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000544096"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173129",
+   "addresses": [
+    "Eerste Breeuwersstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000544100"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173327",
+   "addresses": [
+    "Eerste Breeuwersstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001170218"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173326",
+   "addresses": [
+    "Eerste Breeuwersstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544107"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417735720,
+     "lngLat": [
+      4.8849692,
+      52.3864001
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity:motorcar": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010034"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "street": "Grote Bickersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176110",
+   "addresses": [
+    "Grote Bickersstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000653002"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176107",
+   "addresses": [
+    "Grote Bickersstraat 57A",
+    "Grote Bickersstraat 57B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000653003"
+    },
+    {
+     "address": "Grote Bickersstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000653004"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176106",
+   "addresses": [
+    "Grote Bickersstraat 59A",
+    "Grote Bickersstraat 59D",
+    "Grote Bickersstraat 59E",
+    "Grote Bickersstraat 59B",
+    "Grote Bickersstraat 59C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000653005"
+    },
+    {
+     "address": "Grote Bickersstraat 59D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000653008"
+    },
+    {
+     "address": "Grote Bickersstraat 59E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000653009"
+    },
+    {
+     "address": "Grote Bickersstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000653006"
+    },
+    {
+     "address": "Grote Bickersstraat 59C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000653007"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176112",
+   "addresses": [
+    "Grote Bickersstraat 61D",
+    "Grote Bickersstraat 61E",
+    "Grote Bickersstraat 61A",
+    "Grote Bickersstraat 61C",
+    "Grote Bickersstraat 61B",
+    "Grote Bickersstraat 63A",
+    "Grote Bickersstraat 63D",
+    "Grote Bickersstraat 63B",
+    "Grote Bickersstraat 63C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000653018"
+    },
+    {
+     "address": "Grote Bickersstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000653019"
+    },
+    {
+     "address": "Grote Bickersstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000653020"
+    },
+    {
+     "address": "Grote Bickersstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000653015"
+    },
+    {
+     "address": "Grote Bickersstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000653017"
+    },
+    {
+     "address": "Grote Bickersstraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000653023"
+    },
+    {
+     "address": "Grote Bickersstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000653016"
+    },
+    {
+     "address": "Grote Bickersstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000653021"
+    },
+    {
+     "address": "Grote Bickersstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000653022"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176040",
+   "addresses": [
+    "Grote Bickersstraat 65B",
+    "Grote Bickersstraat 65C",
+    "Grote Bickersstraat 65D",
+    "Grote Bickersstraat 65A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000653025"
+    },
+    {
+     "address": "Grote Bickersstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000653026"
+    },
+    {
+     "address": "Grote Bickersstraat 65D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000653027"
+    },
+    {
+     "address": "Grote Bickersstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000653024"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

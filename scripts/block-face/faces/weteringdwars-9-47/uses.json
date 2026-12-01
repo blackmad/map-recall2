@@ -1,0 +1,277 @@
+{
+ "street": "Eerste Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177367",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000549389"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177292",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549390"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 11-O",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000549391"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177293",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000549395"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 13-O",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000549396"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177294",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000549398"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 15-O",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000549399"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177295",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000549401"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 17-O",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000549402"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177296",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 19",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001038721"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177118",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000549445"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 37-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000549446"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177119",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000549449"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 39-O",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000549450"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177121",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 41",
+    "Eerste Weteringdwarsstraat 41A",
+    "Eerste Weteringdwarsstraat 41B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 41-O",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010000549457"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012603071"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012603072"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000549456"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177122",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 43",
+    "Eerste Weteringdwarsstraat 43A",
+    "Eerste Weteringdwarsstraat 43B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 43-O",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000549460"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012603073"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012603074"
+    },
+    {
+     "address": "Eerste Weteringdwarsstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000549459"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177291",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 45-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000549470"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170887",
+   "addresses": [
+    "Eerste Weteringdwarsstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Weteringdwarsstraat 47-H",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010001005354"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

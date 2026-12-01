@@ -1,0 +1,105 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185776",
+   "addresses": [
+    "Prinseneiland 36F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 36F",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001007224"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185777",
+   "addresses": [
+    "Prinseneiland 36E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 36E",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001007223"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185922",
+   "addresses": [
+    "Prinseneiland 36D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 36D",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001007222"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185921",
+   "addresses": [
+    "Prinseneiland 36C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 36C",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001007221"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185775",
+   "addresses": [
+    "Prinseneiland 36B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 36B",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001007220"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185774",
+   "addresses": [
+    "Prinseneiland 36A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 36A",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001007218"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "street": "Realengracht",
+ "seed": "0363100012165005",
+ "members": [
+  "0363100012171278",
+  "0363100012171277",
+  "0363100012165005"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171274 28.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012167597 14.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167589",
+   "reason": "frontage 49.5 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175537",
+   "reason": "frontage 78.0 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175539",
+   "reason": "frontage 78.0 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012238905",
+   "reason": "frontage 68.6 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012238906",
+   "reason": "frontage 69.0 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012167591",
+   "reason": "frontage 86.8 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012167592",
+   "reason": "frontage 76.0 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012167593",
+   "reason": "frontage 81.3 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012167594",
+   "reason": "frontage 64.9 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012167595",
+   "reason": "frontage 70.4 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012167596",
+   "reason": "frontage 40.9 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012168034",
+   "reason": "frontage 53.8 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012168036",
+   "reason": "no frontage on Realengracht: No footprint edge faces Realengracht"
+  },
+  {
+   "pandId": "0363100012171275",
+   "reason": "frontage 59.8 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012171276",
+   "reason": "frontage 79.9 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175540",
+   "reason": "frontage 34.3 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175607",
+   "reason": "frontage 85.6 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175608",
+   "reason": "frontage 36.4 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175609",
+   "reason": "frontage 32.1 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175610",
+   "reason": "frontage 51.8 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012175611",
+   "reason": "sightline to Realengracht crosses 0363100012168035"
+  },
+  {
+   "pandId": "0363100012175612",
+   "reason": "sightline to Realengracht crosses 0363100012168035"
+  },
+  {
+   "pandId": "0363100012175613",
+   "reason": "sightline to Realengracht crosses 0363100012168035"
+  },
+  {
+   "pandId": "0363100012175614",
+   "reason": "sightline to Realengracht crosses 0363100012168035"
+  },
+  {
+   "pandId": "0363100012175615",
+   "reason": "frontage 77.8 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012176988",
+   "reason": "frontage 64.1 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012176989",
+   "reason": "frontage 59.9 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012176996",
+   "reason": "frontage 39.8 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012176998",
+   "reason": "frontage 59.9 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012177002",
+   "reason": "frontage 84.6 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012180354",
+   "reason": "frontage 69.7 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012180355",
+   "reason": "frontage 53.2 m from Realengracht"
+  },
+  {
+   "pandId": "0363100012249458",
+   "reason": "no frontage on Realengracht: No footprint edge faces Realengracht"
+  },
+  {
+   "pandId": "0363100012180353",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171278",
+   "alongM": -26.62,
+   "widthM": 14.21,
+   "eavesM": 9.45,
+   "roofMaxM": 14.4,
+   "storeys3dbag": 4,
+   "builtYear": 1980,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171277",
+   "alongM": -14.17,
+   "widthM": 10.71,
+   "eavesM": 11.08,
+   "roofMaxM": 18.65,
+   "storeys3dbag": 0,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012165005",
+   "alongM": 0,
+   "widthM": 13.05,
+   "eavesM": 11.14,
+   "roofMaxM": 16.88,
+   "storeys3dbag": 0,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

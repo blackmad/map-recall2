@@ -1,0 +1,79 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176984",
+   "addresses": [
+    "Prinseneiland 14D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 14D",
+     "use": "industriefunctie",
+     "areaM2": 185,
+     "bagId": "0363010000809725"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176985",
+   "addresses": [
+    "Prinseneiland 14A",
+    "Prinseneiland 14B",
+    "Prinseneiland 14C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 14C",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000783461"
+    },
+    {
+     "address": "Prinseneiland 14C",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 262,
+     "bagId": "0363010012143094"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012238904",
+   "addresses": [
+    "Prinseneiland 12",
+    "Prinseneiland 12A",
+    "Prinseneiland 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 12",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001976384"
+    },
+    {
+     "address": "Prinseneiland 12A",
+     "use": "kantoorfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001976386"
+    },
+    {
+     "address": "Prinseneiland 12B",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010001976387"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "street": "Bickersgracht",
+ "seed": "0363100012241972",
+ "members": [
+  "0363100012241972",
+  "0363100012241973",
+  "0363100012241974",
+  "0363100012241975",
+  "0363100012241976"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012167844 49.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165288",
+   "reason": "frontage 35.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012165289",
+   "reason": "frontage 30.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167581",
+   "reason": "frontage 46.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167585",
+   "reason": "frontage 62.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167586",
+   "reason": "frontage 54.1 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175054",
+   "reason": "no frontage on Bickersgracht: No footprint edge faces Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175526",
+   "reason": "frontage 43.1 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175528",
+   "reason": "frontage 33.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175530",
+   "reason": "frontage 53.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175531",
+   "reason": "frontage 53.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175532",
+   "reason": "frontage 53.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175533",
+   "reason": "frontage 53.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175534",
+   "reason": "frontage 54.3 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175535",
+   "reason": "frontage 46.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175705",
+   "reason": "frontage 46.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175707",
+   "reason": "frontage 48.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175708",
+   "reason": "frontage 48.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175709",
+   "reason": "frontage 48.1 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175710",
+   "reason": "frontage 47.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175711",
+   "reason": "frontage 47.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175767",
+   "reason": "frontage 46.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175768",
+   "reason": "frontage 46.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175773",
+   "reason": "frontage 57.3 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175774",
+   "reason": "frontage 61.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175775",
+   "reason": "frontage 68.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175776",
+   "reason": "frontage 70.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175777",
+   "reason": "frontage 51.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012165103",
+   "reason": "frontage 131.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012165104",
+   "reason": "frontage 114.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167813",
+   "reason": "frontage 91.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167824",
+   "reason": "frontage 104.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167828",
+   "reason": "no frontage on Bickersgracht: No footprint edge faces Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167832",
+   "reason": "frontage 99.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167837",
+   "reason": "frontage 89.3 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167838",
+   "reason": "frontage 73.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012167840",
+   "reason": "sightline to Bickersgracht crosses 0363100012167841"
+  },
+  {
+   "pandId": "0363100012167842",
+   "reason": "sightline to Bickersgracht crosses 0363100012167840"
+  },
+  {
+   "pandId": "0363100012167843",
+   "reason": "sightline to Bickersgracht crosses 0363100012175769"
+  },
+  {
+   "pandId": "0363100012175536",
+   "reason": "sightline to Bickersgracht crosses 0363100012175706"
+  },
+  {
+   "pandId": "0363100012175713",
+   "reason": "sightline to Bickersgracht crosses 0363100012175706"
+  },
+  {
+   "pandId": "0363100012175766",
+   "reason": "sightline to Bickersgracht crosses 0363100012175706"
+  },
+  {
+   "pandId": "0363100012175771",
+   "reason": "sightline to Bickersgracht crosses 0363100012175770"
+  },
+  {
+   "pandId": "0363100012175772",
+   "reason": "sightline to Bickersgracht crosses 0363100012175770"
+  },
+  {
+   "pandId": "0363100012175778",
+   "reason": "frontage 51.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175780",
+   "reason": "frontage 57.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175781",
+   "reason": "frontage 59.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175863",
+   "reason": "frontage 68.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175867",
+   "reason": "frontage 65.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175868",
+   "reason": "frontage 51.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175869",
+   "reason": "frontage 51.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175871",
+   "reason": "frontage 53.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175872",
+   "reason": "frontage 53.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175934",
+   "reason": "frontage 58.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012175944",
+   "reason": "frontage 46.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176036",
+   "reason": "frontage 46.6 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176108",
+   "reason": "sightline to Bickersgracht crosses 0363100012176111"
+  },
+  {
+   "pandId": "0363100012176294",
+   "reason": "frontage 95.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176295",
+   "reason": "frontage 92.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176296",
+   "reason": "frontage 117.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176297",
+   "reason": "frontage 116.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176299",
+   "reason": "frontage 112.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176300",
+   "reason": "frontage 93.8 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176648",
+   "reason": "frontage 110.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176649",
+   "reason": "frontage 117.0 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176807",
+   "reason": "frontage 56.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176808",
+   "reason": "no frontage on Bickersgracht: No footprint edge faces Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176813",
+   "reason": "frontage 71.7 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176814",
+   "reason": "no frontage on Bickersgracht: No footprint edge faces Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176819",
+   "reason": "frontage 93.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012176820",
+   "reason": "frontage 96.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012185774",
+   "reason": "frontage 48.5 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012185775",
+   "reason": "frontage 48.3 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012185777",
+   "reason": "frontage 50.2 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012185921",
+   "reason": "frontage 48.4 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012185922",
+   "reason": "frontage 48.9 m from Bickersgracht"
+  },
+  {
+   "pandId": "0363100012240942",
+   "reason": "sightline to Bickersgracht crosses 0363100012176111"
+  },
+  {
+   "pandId": "0363100012167841",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175529",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175706",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175712",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175770",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175935",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176111",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012241972",
+   "alongM": 0,
+   "widthM": 10.82,
+   "eavesM": 8.73,
+   "roofMaxM": 9.26,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012241973",
+   "alongM": 10.88,
+   "widthM": 11.1,
+   "eavesM": 8.74,
+   "roofMaxM": 9.29,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012241974",
+   "alongM": 21.89,
+   "widthM": 11.1,
+   "eavesM": 8.75,
+   "roofMaxM": 9.29,
+   "storeys3dbag": 4,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012241975",
+   "alongM": 32.9,
+   "widthM": 11.1,
+   "eavesM": 8.73,
+   "roofMaxM": 9.28,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012241976",
+   "alongM": 41.35,
+   "widthM": 5.88,
+   "eavesM": 8.74,
+   "roofMaxM": 9.33,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "street": "Weteringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175098",
+   "addresses": [
+    "Weteringstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000867653"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13100765497,
+     "lngLat": [
+      4.8890072,
+      52.361799
+     ],
+     "tags": {
+      "addr:street": "Weteringstraat",
+      "description": "Japanese knives & tools",
+      "name": "karasu",
+      "opening_hours": "Tu-Fr 10:00-17:00",
+      "shop": "knives"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175892",
+   "addresses": [
+    "Weteringstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 21-H",
+     "use": "kantoorfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000867658"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737951287,
+     "lngLat": [
+      4.8890004,
+      52.3617095
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1017SL",
+      "addr:street": "Weteringstraat",
+      "healthcare": "physiotherapist",
+      "name": "Weteringstraat",
+      "name:prefix": "Groepspraktijk",
+      "opening_hours": "Mo-Fr 08:00-18:00",
+      "phone": "+31 20 627 6802",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.fysiotherapie-weteringstraat.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175832",
+   "addresses": [
+    "Weteringstraat 23",
+    "Weteringstraat 25A",
+    "Weteringstraat 25B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 23",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840591"
+    },
+    {
+     "address": "Weteringstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000939165"
+    },
+    {
+     "address": "Weteringstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000941695"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

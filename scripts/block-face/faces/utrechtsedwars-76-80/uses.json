@@ -1,0 +1,96 @@
+{
+ "street": "Utrechtsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182677",
+   "addresses": [
+    "Utrechtsedwarsstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 80-O",
+     "use": "industriefunctie",
+     "areaM2": 20,
+     "bagId": "0363010001001997"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010003684360"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182676",
+   "addresses": [
+    "Utrechtsedwarsstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001001700"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182864",
+   "addresses": [
+    "Utrechtsedwarsstraat 76A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 76A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000834260"
+    },
+    {
+     "address": "Utrechtsestraat 137",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000834663"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855236,
+     "lngLat": [
+      4.8993257,
+      52.3614607
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "pub",
+      "check_date": "2024-07-26",
+      "name": "Cafe de Huyschkamer",
+      "opening_hours": "Su-Th 10:00-24:00; Fr,Sa 09:00-24:00",
+      "phone": "+31 20 627 0575",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://huyschkaemer.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

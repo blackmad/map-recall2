@@ -1,0 +1,115 @@
+{
+ "street": "Weteringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177376",
+   "addresses": [
+    "Weteringstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867667"
+    },
+    {
+     "address": "Weteringstraat 26",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012062182"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171981",
+   "addresses": [
+    "Weteringstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000867665"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171979",
+   "addresses": [
+    "Weteringstraat 22A",
+    "Weteringstraat 22B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001005263"
+    },
+    {
+     "address": "Weteringstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001005264"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171980",
+   "addresses": [
+    "Weteringstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001044272"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165001",
+   "addresses": [
+    "Weteringstraat 16",
+    "Weteringstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000867649"
+    },
+    {
+     "address": "Weteringstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000867651"
+    },
+    {
+     "address": "Weteringstraat 18-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000867652"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

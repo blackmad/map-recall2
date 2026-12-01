@@ -1,0 +1,96 @@
+{
+ "face": "prinseneiland-24-28",
+ "image": "staging/block-face/prinseneiland-24-28/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 693,
+ "height": 327,
+ "groundNAP": 0.182,
+ "heightM": 8.17,
+ "frame": {
+  "midRD": [
+   120941.27283333334,
+   488665.0431666667
+  ],
+  "uRD": [
+   -0.7466881725738935,
+   0.6651742425396967
+  ],
+  "nRD": [
+   0.6651742425396967,
+   0.7466881725738935
+  ]
+ },
+ "x0M": -8.91,
+ "x1M": 8.41,
+ "date": "2024-12-16",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012167828",
+   "x0M": -8.91,
+   "x1M": -2.61,
+   "px": [
+    0,
+    252
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012240943",
+   "x0M": -2.61,
+   "x1M": 2.85,
+   "px": [
+    252,
+    470
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012241530",
+   "x0M": 2.85,
+   "x1M": 8.41,
+   "px": [
+    470,
+    692
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2021-12-30": 0,
+  "2021-03-19": 0,
+  "2024-12-16": 0,
+  "2018-05-02": 0,
+  "2022-04-22": 0,
+  "2020-08-31": 0,
+  "2025-06-17": 0,
+  "2019-01-18": 0,
+  "2016-06-09": 0,
+  "2017-03-27": 0,
+  "2017-03-07": 0,
+  "2021-01-21": 0,
+  "2022-12-14": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012167828",
+   "0363100012240943",
+   "0363100012241530"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 167828, 240943, 241530"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

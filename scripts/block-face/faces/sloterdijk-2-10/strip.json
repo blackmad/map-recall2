@@ -1,0 +1,122 @@
+{
+ "face": "sloterdijk-2-10",
+ "image": "staging/block-face/sloterdijk-2-10/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 877,
+ "height": 584,
+ "groundNAP": 1.325,
+ "heightM": 14.59,
+ "frame": {
+  "midRD": [
+   120783.8332,
+   488773.2983999999
+  ],
+  "uRD": [
+   0.9974684966439299,
+   -0.07110976165688072
+  ],
+  "nRD": [
+   -0.07110976165688072,
+   -0.9974684966439299
+  ]
+ },
+ "x0M": -10.44,
+ "x1M": 11.5,
+ "date": "2024-12-17",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012173222",
+   "x0M": -10.44,
+   "x1M": -6.95,
+   "px": [
+    0,
+    140
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173223",
+   "x0M": -6.95,
+   "x1M": -2.24,
+   "px": [
+    140,
+    328
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173217",
+   "x0M": -2.24,
+   "x1M": 1.84,
+   "px": [
+    328,
+    491
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173218",
+   "x0M": 1.84,
+   "x1M": 6.82,
+   "px": [
+    491,
+    690
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173211",
+   "x0M": 6.82,
+   "x1M": 11.5,
+   "px": [
+    690,
+    877
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-08-31": 0,
+  "2019-01-18": 0,
+  "2019-05-14": 0,
+  "2022-04-22": 0,
+  "2025-06-17": 0,
+  "2018-05-02": 0,
+  "2017-03-27": 0,
+  "2021-03-19": 0,
+  "2016-06-09": 0,
+  "2024-11-21": 0,
+  "2024-12-17": 0,
+  "2020-05-14": 0,
+  "2021-12-30": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012173222",
+   "0363100012173223",
+   "0363100012173217",
+   "0363100012173218",
+   "0363100012173211"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "5 plot(s) have no panorama with a clear sight line: 173222, 173223, 173217, 173218, 173211"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

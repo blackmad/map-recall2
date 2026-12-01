@@ -1,0 +1,184 @@
+{
+ "street": "Vierwindenstraat",
+ "seed": "0363100012176996",
+ "members": [
+  "0363100012176996",
+  "0363100012176986"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012176996 (face continues: 171274)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176986 (face continues: 177003)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012143002",
+   "reason": "frontage 85.9 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012156334",
+   "reason": "frontage 86.1 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012165005",
+   "reason": "no frontage on Vierwindenstraat: No footprint edge faces Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171269",
+   "reason": "frontage 38.8 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171270",
+   "reason": "frontage 38.8 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171271",
+   "reason": "frontage 34.2 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171272",
+   "reason": "frontage 42.8 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171273",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012167867"
+  },
+  {
+   "pandId": "0363100012171276",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012171275"
+  },
+  {
+   "pandId": "0363100012171277",
+   "reason": "frontage 42.5 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171278",
+   "reason": "frontage 30.7 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012175615",
+   "reason": "frontage 33.3 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012176982",
+   "reason": "frontage 38.6 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012176983",
+   "reason": "frontage 43.3 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012176987",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176992"
+  },
+  {
+   "pandId": "0363100012176990",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176986"
+  },
+  {
+   "pandId": "0363100012176993",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012177003"
+  },
+  {
+   "pandId": "0363100012176994",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176993"
+  },
+  {
+   "pandId": "0363100012176995",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176986"
+  },
+  {
+   "pandId": "0363100012177000",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176993"
+  },
+  {
+   "pandId": "0363100012177001",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176986"
+  },
+  {
+   "pandId": "0363100012177002",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012176989"
+  },
+  {
+   "pandId": "0363100012177387",
+   "reason": "sightline to Vierwindenstraat crosses 0363100012171268"
+  },
+  {
+   "pandId": "0363100012186090",
+   "reason": "frontage 33.0 m from Vierwindenstraat"
+  },
+  {
+   "pandId": "0363100012171268",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171275",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176991",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176998",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176999",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176996",
+   "alongM": 0,
+   "widthM": 35,
+   "eavesM": 8.43,
+   "roofMaxM": 11.43,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012176986",
+   "alongM": 30.45,
+   "widthM": 14.96,
+   "eavesM": 5.61,
+   "roofMaxM": 11.52,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

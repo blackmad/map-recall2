@@ -1,0 +1,288 @@
+{
+ "street": "Nieuwe Looiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168245",
+   "addresses": [
+    "Nieuwe Looiersstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000757203"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012254539",
+   "addresses": [
+    "Nieuwe Looiersstraat 98A",
+    "Nieuwe Looiersstraat 98B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 98A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012164681"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012164682"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178253",
+   "addresses": [
+    "Nieuwe Looiersstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 98-H",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012061232"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179118",
+   "addresses": [
+    "Nieuwe Looiersstraat 96",
+    "Nieuwe Looiersstraat 96A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000954961"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 96A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012131481"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012566772"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180416",
+   "addresses": [
+    "Nieuwe Looiersstraat 94",
+    "Nieuwe Looiersstraat 94A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 94A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012131480"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012566771"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180415",
+   "addresses": [
+    "Nieuwe Looiersstraat 90",
+    "Nieuwe Looiersstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 90-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000757195"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 92-H",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000975208"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178258",
+   "addresses": [
+    "Nieuwe Looiersstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 88-H",
+     "use": "industriefunctie",
+     "areaM2": 41,
+     "bagId": "0363010000757189"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178257",
+   "addresses": [
+    "Nieuwe Looiersstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001020844"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180419",
+   "addresses": [
+    "Nieuwe Looiersstraat 84A",
+    "Nieuwe Looiersstraat 84B",
+    "Nieuwe Looiersstraat 84C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 84A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000757183"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 84B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000757184"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 84C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000757185"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180418",
+   "addresses": [
+    "Nieuwe Looiersstraat 80",
+    "Nieuwe Looiersstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 80-H",
+     "use": "industriefunctie",
+     "areaM2": 153,
+     "bagId": "0363010000757177"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 82-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757180"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180420",
+   "addresses": [
+    "Nieuwe Looiersstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000946396"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168386",
+   "addresses": [
+    "Nieuwe Looiersstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 533,
+     "bagId": "0363010001004746"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179901",
+   "addresses": [
+    "Nieuwe Looiersstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010000952808"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179912",
+   "addresses": [
+    "Nieuwe Looiersstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 72-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757167"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

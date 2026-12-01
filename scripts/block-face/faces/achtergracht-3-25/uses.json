@@ -1,0 +1,276 @@
+{
+ "street": "Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182286",
+   "addresses": [
+    "Achtergracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 3",
+     "use": "logiesfunctie",
+     "areaM2": 402,
+     "bagId": "0363010000558516"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182287",
+   "addresses": [
+    "Achtergracht 5",
+    "Achtergracht 5B",
+    "Achtergracht 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 5-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000558517"
+    },
+    {
+     "address": "Achtergracht 5-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000558518"
+    },
+    {
+     "address": "Achtergracht 5B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012158226"
+    },
+    {
+     "address": "Achtergracht 5C",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012158229"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182282",
+   "addresses": [
+    "Achtergracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 7-H",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000558521"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182283",
+   "addresses": [
+    "Achtergracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 9-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000558523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182277",
+   "addresses": [
+    "Achtergracht 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 11-H",
+     "use": "industriefunctie",
+     "areaM2": 133,
+     "bagId": "0363010000558527"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854262,
+     "lngLat": [
+      4.9011286,
+      52.3614298
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1017WL",
+      "addr:street": "Achtergracht",
+      "name": "Horeca Centrum Amsterdam",
+      "shop": "wholesale",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://horecacentrumamsterdam.nl",
+      "wholesale": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182278",
+   "addresses": [
+    "Achtergracht 13",
+    "Achtergracht 13A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 13-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000558531"
+    },
+    {
+     "address": "Achtergracht 13A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012130767"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182452",
+   "addresses": [
+    "Achtergracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 15-H",
+     "use": "kantoorfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001983118"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182454",
+   "addresses": [
+    "Achtergracht 17",
+    "Achtergracht 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 17",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000558538"
+    },
+    {
+     "address": "Achtergracht 19",
+     "use": "kantoorfunctie",
+     "areaM2": 725,
+     "bagId": "0363010012083725"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10820211071,
+     "lngLat": [
+      4.9014351,
+      52.3614945
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-19",
+      "addr:postcode": "1017WL",
+      "addr:street": "Achtergracht",
+      "name": "The Wheelhouse",
+      "office": "coworking",
+      "website": "https://www.wheelhouse.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182555",
+   "addresses": [
+    "Achtergracht 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 21-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000996750"
+    },
+    {
+     "address": "Achtergracht 21-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000996751"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182556",
+   "addresses": [
+    "Achtergracht 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 23-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000558540"
+    },
+    {
+     "address": "Achtergracht 23-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000944322"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182557",
+   "addresses": [
+    "Achtergracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Achtergracht 25",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000996278"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176894",
+   "addresses": [
+    "Prinseneiland 4L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 4L",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010011214856"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2745493523,
+     "lngLat": [
+      4.8879294,
+      52.3858999
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4L",
+      "addr:postcode": "1013LR",
+      "addr:street": "Prinseneiland",
+      "amenity": "boat_rental",
+      "name": "Amsterdam Boat Events",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.amsterdamboatevents.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176900",
+   "addresses": [
+    "Prinseneiland 4C",
+    "Prinseneiland 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 4C",
+     "use": "woonfunctie",
+     "areaM2": 439,
+     "bagId": "0363010012585828"
+    },
+    {
+     "address": "Prinseneiland 4B",
+     "use": "kantoorfunctie",
+     "areaM2": 287,
+     "bagId": "0363010012585827"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

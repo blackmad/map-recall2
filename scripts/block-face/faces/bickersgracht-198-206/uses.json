@@ -1,0 +1,74 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176264",
+   "addresses": [
+    "Bickersgracht 204",
+    "Bickersgracht 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 204",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000584012"
+    },
+    {
+     "address": "Bickersgracht 206",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000584013"
+    },
+    {
+     "address": "Kleine Bickersstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000706448"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176263",
+   "addresses": [
+    "Bickersgracht 198",
+    "Bickersgracht 200",
+    "Bickersgracht 202"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 200",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000584010"
+    },
+    {
+     "address": "Bickersgracht 202",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000584011"
+    },
+    {
+     "address": "Bickersgracht 198",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000584009"
+    },
+    {
+     "address": "Kleine Bickersstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000706449"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

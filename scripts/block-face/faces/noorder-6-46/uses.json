@@ -1,0 +1,244 @@
+{
+ "street": "Noorderstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179121",
+   "addresses": [
+    "Noorderstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753905"
+    },
+    {
+     "address": "Nieuwe Looiersdwarsstraat 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 3508,
+     "bagId": "0363010000757041"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4486127164,
+     "lngLat": [
+      4.893574,
+      52.3611396
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "46",
+      "addr:postcode": "1017TV",
+      "addr:street": "Noorderstraat",
+      "brand": "Citadines",
+      "check_date": "2024-06-18",
+      "email": "canal@citadines.com",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "Citadines Canal Amsterdam",
+      "opening_hours": "24/7",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 215 6240",
+      "stars": "3",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179120",
+   "addresses": [
+    "Noorderstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 44",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966300"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165041",
+   "addresses": [
+    "Noorderstraat 4",
+    "Noorderstraat 6",
+    "Noorderstraat 8",
+    "Noorderstraat 34B",
+    "Noorderstraat 34A",
+    "Noorderstraat 34C",
+    "Noorderstraat 36",
+    "Noorderstraat 38C",
+    "Noorderstraat 38A",
+    "Noorderstraat 38B",
+    "Noorderstraat 40B",
+    "Noorderstraat 40A",
+    "Noorderstraat 40C",
+    "Noorderstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001025622"
+    },
+    {
+     "address": "Noorderstraat 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001025623"
+    },
+    {
+     "address": "Noorderstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012061413"
+    },
+    {
+     "address": "Noorderstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 245,
+     "bagId": "0363010012061414"
+    },
+    {
+     "address": "Noorderstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012061421"
+    },
+    {
+     "address": "Noorderstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012061422"
+    },
+    {
+     "address": "Noorderstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012061426"
+    },
+    {
+     "address": "Noorderstraat 6",
+     "use": "onderwijsfunctie",
+     "areaM2": 1695,
+     "bagId": "0363010012061432"
+    },
+    {
+     "address": "Noorderstraat 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 265,
+     "bagId": "0363010012078743"
+    },
+    {
+     "address": "Noorderstraat 8",
+     "use": "onderwijsfunctie",
+     "areaM2": 1430,
+     "bagId": "0363010012078744"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2604362326,
+     "lngLat": [
+      4.8919706,
+      52.3613628
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1017TV",
+      "addr:street": "Noorderstraat",
+      "check_date": "2023-05-01",
+      "name": "Westhoff Advocaten",
+      "office": "lawyer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1491570252,
+     "lngLat": [
+      4.8923589,
+      52.3612012
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1017TV",
+      "addr:street": "Noorderstraat",
+      "amenity": "school",
+      "education": "school",
+      "email": "info@dekleinereus.org",
+      "isced:level": "0;1",
+      "landuse": "education",
+      "name": "De Kleine Reus",
+      "official_name": "Integraal Kindcentrum De Kleine Reus",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 3207735",
+      "school": "primary",
+      "website": "https://www.dekleinereus.org"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 26.8
+    },
+    {
+     "type": "way",
+     "id": 1491570252,
+     "lngLat": [
+      4.8923589,
+      52.3612012
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1017TV",
+      "addr:street": "Noorderstraat",
+      "amenity": "school",
+      "education": "school",
+      "email": "info@dekleinereus.org",
+      "isced:level": "0;1",
+      "landuse": "education",
+      "name": "De Kleine Reus",
+      "official_name": "Integraal Kindcentrum De Kleine Reus",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 3207735",
+      "school": "primary",
+      "website": "https://www.dekleinereus.org"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 26.8
+    }
+   ]
+  }
+ ]
+}

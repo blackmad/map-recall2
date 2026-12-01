@@ -1,0 +1,57 @@
+{
+ "street": "Derde Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175721",
+   "addresses": [
+    "Derde Weteringdwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000556738"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175722",
+   "addresses": [
+    "Derde Weteringdwarsstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000838177"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175723",
+   "addresses": [
+    "Derde Weteringdwarsstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Weteringdwarsstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000923222"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

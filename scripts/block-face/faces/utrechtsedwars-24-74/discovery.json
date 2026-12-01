@@ -1,0 +1,1782 @@
+{
+ "street": "Utrechtsedwarsstraat",
+ "seed": "0363100012177841",
+ "members": [
+  "0363100012178444",
+  "0363100012178508",
+  "0363100012178437",
+  "0363100012178509",
+  "0363100012178443",
+  "0363100012171012",
+  "0363100012171002",
+  "0363100012178559",
+  "0363100012178557",
+  "0363100012178554",
+  "0363100012177841"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012178444 (face continues: 171777 171770 178428 178429 178506)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177841 (face continues: 177843 177842 177840 177838 253760 177845 177813)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167474",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012167480",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012167487",
+   "reason": "frontage 164.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168101",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168102",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168109",
+   "reason": "frontage 114.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168240",
+   "reason": "frontage 112.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168241",
+   "reason": "frontage 120.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168242",
+   "reason": "frontage 139.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168243",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168244",
+   "reason": "frontage 144.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168246",
+   "reason": "frontage 105.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168251",
+   "reason": "frontage 125.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168315",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168316",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168318",
+   "reason": "frontage 103.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169076",
+   "reason": "frontage 31.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169077",
+   "reason": "frontage 67.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171003",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171729"
+  },
+  {
+   "pandId": "0363100012171004",
+   "reason": "frontage 37.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171005",
+   "reason": "frontage 38.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012165684",
+   "reason": "frontage 237.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169152",
+   "reason": "frontage 104.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168041",
+   "reason": "frontage 180.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168042",
+   "reason": "frontage 163.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168043",
+   "reason": "frontage 165.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168093",
+   "reason": "frontage 177.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168094",
+   "reason": "frontage 171.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168095",
+   "reason": "frontage 169.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168096",
+   "reason": "frontage 164.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168128",
+   "reason": "frontage 210.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168175",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168176",
+   "reason": "frontage 187.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168177",
+   "reason": "frontage 182.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169016",
+   "reason": "frontage 162.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169078",
+   "reason": "frontage 127.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169151",
+   "reason": "frontage 121.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169153",
+   "reason": "frontage 93.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171006",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171010"
+  },
+  {
+   "pandId": "0363100012171008",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178552"
+  },
+  {
+   "pandId": "0363100012171009",
+   "reason": "frontage 90.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171011",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171002"
+  },
+  {
+   "pandId": "0363100012171017",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171010"
+  },
+  {
+   "pandId": "0363100012171021",
+   "reason": "frontage 152.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171022",
+   "reason": "frontage 147.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171043",
+   "reason": "frontage 123.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171718",
+   "reason": "frontage 62.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171719",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171720",
+   "reason": "frontage 59.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171721",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171722",
+   "reason": "frontage 66.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171723",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171724",
+   "reason": "frontage 71.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171221",
+   "reason": "frontage 170.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171230",
+   "reason": "frontage 137.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171231",
+   "reason": "frontage 161.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171232",
+   "reason": "frontage 139.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171716",
+   "reason": "frontage 168.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171192",
+   "reason": "frontage 152.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171195",
+   "reason": "frontage 155.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171198",
+   "reason": "frontage 160.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171217",
+   "reason": "frontage 155.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171218",
+   "reason": "frontage 160.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171222",
+   "reason": "frontage 162.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171226",
+   "reason": "frontage 156.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171233",
+   "reason": "frontage 118.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171234",
+   "reason": "frontage 149.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171018",
+   "reason": "frontage 33.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171229",
+   "reason": "frontage 132.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171725",
+   "reason": "frontage 89.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171726",
+   "reason": "frontage 115.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171730",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178559"
+  },
+  {
+   "pandId": "0363100012171769",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171770"
+  },
+  {
+   "pandId": "0363100012171771",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171772"
+  },
+  {
+   "pandId": "0363100012171772",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171777"
+  },
+  {
+   "pandId": "0363100012171773",
+   "reason": "frontage 41.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171774",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171776"
+  },
+  {
+   "pandId": "0363100012171775",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171774"
+  },
+  {
+   "pandId": "0363100012171778",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171777"
+  },
+  {
+   "pandId": "0363100012171780",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171769"
+  },
+  {
+   "pandId": "0363100012171781",
+   "reason": "frontage 30.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171782",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171861"
+  },
+  {
+   "pandId": "0363100012171783",
+   "reason": "frontage 41.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171861",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182675"
+  },
+  {
+   "pandId": "0363100012171931",
+   "reason": "frontage 115.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171932",
+   "reason": "frontage 93.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177802",
+   "reason": "frontage 89.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177808",
+   "reason": "frontage 105.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177810",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177811"
+  },
+  {
+   "pandId": "0363100012177811",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177812"
+  },
+  {
+   "pandId": "0363100012177833",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177813"
+  },
+  {
+   "pandId": "0363100012177834",
+   "reason": "frontage 31.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177835",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177833"
+  },
+  {
+   "pandId": "0363100012177836",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177813"
+  },
+  {
+   "pandId": "0363100012177837",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177813"
+  },
+  {
+   "pandId": "0363100012177844",
+   "reason": "frontage 34.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177848",
+   "reason": "frontage 35.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177849",
+   "reason": "frontage 43.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177850",
+   "reason": "frontage 39.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177851",
+   "reason": "frontage 35.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177852",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178556"
+  },
+  {
+   "pandId": "0363100012177854",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177810"
+  },
+  {
+   "pandId": "0363100012177803",
+   "reason": "frontage 151.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177804",
+   "reason": "frontage 142.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177805",
+   "reason": "frontage 132.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171933",
+   "reason": "frontage 93.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171934",
+   "reason": "frontage 121.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171938",
+   "reason": "frontage 113.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171939",
+   "reason": "frontage 108.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171940",
+   "reason": "frontage 104.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171941",
+   "reason": "frontage 97.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171942",
+   "reason": "frontage 92.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012171943",
+   "reason": "frontage 101.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177796",
+   "reason": "frontage 89.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177797",
+   "reason": "frontage 89.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177798",
+   "reason": "frontage 94.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177799",
+   "reason": "frontage 104.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177800",
+   "reason": "frontage 109.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177801",
+   "reason": "frontage 89.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177806",
+   "reason": "frontage 123.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177807",
+   "reason": "frontage 113.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177809",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178552"
+  },
+  {
+   "pandId": "0363100012177839",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178559"
+  },
+  {
+   "pandId": "0363100012177853",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177838"
+  },
+  {
+   "pandId": "0363100012178079",
+   "reason": "frontage 104.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178082",
+   "reason": "frontage 92.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178178",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178190",
+   "reason": "frontage 120.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178252",
+   "reason": "frontage 128.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178482",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177810"
+  },
+  {
+   "pandId": "0363100012178483",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177810"
+  },
+  {
+   "pandId": "0363100012178484",
+   "reason": "frontage 34.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178350",
+   "reason": "frontage 168.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178351",
+   "reason": "frontage 169.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178352",
+   "reason": "frontage 159.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178427",
+   "reason": "frontage 168.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178084",
+   "reason": "frontage 92.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178085",
+   "reason": "frontage 92.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178086",
+   "reason": "frontage 92.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178160",
+   "reason": "frontage 63.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178161",
+   "reason": "frontage 35.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178347",
+   "reason": "frontage 98.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178348",
+   "reason": "frontage 123.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178349",
+   "reason": "frontage 130.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178424",
+   "reason": "frontage 113.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178425",
+   "reason": "frontage 89.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178426",
+   "reason": "frontage 123.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178430",
+   "reason": "frontage 34.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178431",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178506"
+  },
+  {
+   "pandId": "0363100012178432",
+   "reason": "frontage 33.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178433",
+   "reason": "frontage 33.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178434",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171770"
+  },
+  {
+   "pandId": "0363100012178435",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171770"
+  },
+  {
+   "pandId": "0363100012178436",
+   "reason": "frontage 31.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178438",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178509"
+  },
+  {
+   "pandId": "0363100012178439",
+   "reason": "frontage 37.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178440",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171012"
+  },
+  {
+   "pandId": "0363100012178441",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178509"
+  },
+  {
+   "pandId": "0363100012178442",
+   "reason": "frontage 32.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178505",
+   "reason": "frontage 149.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178517",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178512"
+  },
+  {
+   "pandId": "0363100012178551",
+   "reason": "frontage 42.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178555",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177813"
+  },
+  {
+   "pandId": "0363100012178556",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012177813"
+  },
+  {
+   "pandId": "0363100012178561",
+   "reason": "frontage 125.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178562",
+   "reason": "frontage 43.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178563",
+   "reason": "frontage 130.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178568",
+   "reason": "frontage 165.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178572",
+   "reason": "frontage 165.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178576",
+   "reason": "frontage 165.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178577",
+   "reason": "frontage 165.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178578",
+   "reason": "frontage 165.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178591",
+   "reason": "frontage 136.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178592",
+   "reason": "frontage 164.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178593",
+   "reason": "frontage 165.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178594",
+   "reason": "frontage 144.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178595",
+   "reason": "frontage 149.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178518",
+   "reason": "frontage 35.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178519",
+   "reason": "frontage 32.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178520",
+   "reason": "frontage 37.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178521",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171010"
+  },
+  {
+   "pandId": "0363100012178522",
+   "reason": "frontage 31.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178523",
+   "reason": "frontage 35.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178524",
+   "reason": "frontage 44.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178525",
+   "reason": "frontage 37.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178526",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171774"
+  },
+  {
+   "pandId": "0363100012178528",
+   "reason": "frontage 37.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178553",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178552"
+  },
+  {
+   "pandId": "0363100012178560",
+   "reason": "frontage 34.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178564",
+   "reason": "frontage 34.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178565",
+   "reason": "frontage 30.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178566",
+   "reason": "frontage 31.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178570",
+   "reason": "frontage 125.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178596",
+   "reason": "frontage 40.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178597",
+   "reason": "frontage 36.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178598",
+   "reason": "frontage 30.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178599",
+   "reason": "frontage 30.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178600",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171774"
+  },
+  {
+   "pandId": "0363100012178601",
+   "reason": "frontage 35.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178602",
+   "reason": "frontage 36.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178603",
+   "reason": "frontage 32.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178604",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171774"
+  },
+  {
+   "pandId": "0363100012178605",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178511"
+  },
+  {
+   "pandId": "0363100012178608",
+   "reason": "frontage 99.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179110",
+   "reason": "frontage 130.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179115",
+   "reason": "frontage 139.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179116",
+   "reason": "frontage 126.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179153",
+   "reason": "frontage 168.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179154",
+   "reason": "frontage 178.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179155",
+   "reason": "frontage 174.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179157",
+   "reason": "frontage 140.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179161",
+   "reason": "frontage 185.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179164",
+   "reason": "frontage 148.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179165",
+   "reason": "frontage 143.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179166",
+   "reason": "frontage 139.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179167",
+   "reason": "frontage 136.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179168",
+   "reason": "frontage 131.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179172",
+   "reason": "frontage 139.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179214",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179215",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179216",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179217",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179242",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179253",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179254",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179255",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179257",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179515",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179516",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179523",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179524",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179692",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179693",
+   "reason": "frontage 102.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179694",
+   "reason": "frontage 98.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179449",
+   "reason": "frontage 213.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179450",
+   "reason": "frontage 216.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179504",
+   "reason": "frontage 220.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179521",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178609",
+   "reason": "frontage 93.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178617",
+   "reason": "frontage 134.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178618",
+   "reason": "frontage 129.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178687",
+   "reason": "frontage 123.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178688",
+   "reason": "frontage 127.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178689",
+   "reason": "frontage 118.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178690",
+   "reason": "frontage 122.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178698",
+   "reason": "frontage 110.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178708",
+   "reason": "frontage 117.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178709",
+   "reason": "frontage 105.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178710",
+   "reason": "frontage 101.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178777",
+   "reason": "frontage 93.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178778",
+   "reason": "frontage 93.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178779",
+   "reason": "frontage 97.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178780",
+   "reason": "frontage 111.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012178781",
+   "reason": "frontage 105.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179695",
+   "reason": "frontage 105.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179696",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179697",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179698",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179699",
+   "reason": "frontage 111.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179700",
+   "reason": "frontage 127.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179766",
+   "reason": "frontage 133.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179767",
+   "reason": "frontage 113.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179768",
+   "reason": "frontage 119.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179769",
+   "reason": "frontage 122.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179770",
+   "reason": "frontage 105.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179771",
+   "reason": "frontage 178.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179801",
+   "reason": "frontage 79.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179802",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179803",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179866",
+   "reason": "frontage 189.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179867",
+   "reason": "frontage 186.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179871",
+   "reason": "frontage 184.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179872",
+   "reason": "frontage 182.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179873",
+   "reason": "frontage 184.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179940",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179941",
+   "reason": "frontage 195.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179942",
+   "reason": "frontage 192.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179943",
+   "reason": "frontage 151.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179944",
+   "reason": "frontage 155.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179945",
+   "reason": "frontage 157.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179946",
+   "reason": "frontage 160.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179948",
+   "reason": "frontage 157.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179949",
+   "reason": "frontage 161.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179950",
+   "reason": "frontage 175.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179978",
+   "reason": "frontage 109.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179979",
+   "reason": "frontage 123.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179980",
+   "reason": "frontage 117.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012179981",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180041",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180042",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180043",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180051",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180052",
+   "reason": "frontage 110.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180053",
+   "reason": "frontage 114.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180054",
+   "reason": "frontage 103.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180055",
+   "reason": "frontage 104.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180056",
+   "reason": "frontage 105.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180057",
+   "reason": "frontage 111.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180058",
+   "reason": "frontage 102.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180059",
+   "reason": "frontage 118.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180060",
+   "reason": "frontage 120.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180061",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180062",
+   "reason": "frontage 87.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180063",
+   "reason": "frontage 84.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180064",
+   "reason": "frontage 136.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180065",
+   "reason": "frontage 91.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180066",
+   "reason": "frontage 94.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180067",
+   "reason": "frontage 97.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180068",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180069",
+   "reason": "frontage 75.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180070",
+   "reason": "frontage 82.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180107",
+   "reason": "frontage 81.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180108",
+   "reason": "frontage 48.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180109",
+   "reason": "frontage 56.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180110",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180111",
+   "reason": "frontage 51.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180112",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180113",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180114",
+   "reason": "frontage 87.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180115",
+   "reason": "frontage 109.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180116",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180117",
+   "reason": "frontage 109.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180118",
+   "reason": "frontage 119.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180119",
+   "reason": "frontage 109.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180120",
+   "reason": "frontage 138.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180121",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180122",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180123",
+   "reason": "frontage 124.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180125",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180126",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180193",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180194",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180250",
+   "reason": "frontage 101.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180251",
+   "reason": "frontage 73.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180252",
+   "reason": "frontage 64.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180253",
+   "reason": "frontage 91.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180254",
+   "reason": "frontage 95.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180255",
+   "reason": "frontage 100.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180318",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180319",
+   "reason": "frontage 107.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180320",
+   "reason": "frontage 101.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180322",
+   "reason": "frontage 95.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180323",
+   "reason": "frontage 34.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180324",
+   "reason": "frontage 57.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180325",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180326",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180327",
+   "reason": "frontage 80.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180328",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180329",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180330",
+   "reason": "frontage 61.1 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180331",
+   "reason": "frontage 31.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012180332",
+   "reason": "frontage 40.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182334",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012171782"
+  },
+  {
+   "pandId": "0363100012247902",
+   "reason": "no frontage on Utrechtsedwarsstraat: No footprint edge faces Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012251345",
+   "reason": "frontage 107.4 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012239613",
+   "reason": "frontage 157.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012239614",
+   "reason": "frontage 143.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012185507",
+   "reason": "frontage 157.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012185997",
+   "reason": "frontage 156.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012253071",
+   "reason": "frontage 133.7 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182335",
+   "reason": "frontage 41.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182422",
+   "reason": "frontage 34.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182590",
+   "reason": "frontage 35.3 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182593",
+   "reason": "frontage 76.0 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182594",
+   "reason": "frontage 61.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182663",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182416"
+  },
+  {
+   "pandId": "0363100012182664",
+   "reason": "frontage 41.9 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182665",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182666"
+  },
+  {
+   "pandId": "0363100012182666",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182667"
+  },
+  {
+   "pandId": "0363100012182667",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182668"
+  },
+  {
+   "pandId": "0363100012182668",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182670"
+  },
+  {
+   "pandId": "0363100012182675",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012182676"
+  },
+  {
+   "pandId": "0363100012182866",
+   "reason": "frontage 92.8 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182946",
+   "reason": "frontage 92.5 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012182947",
+   "reason": "frontage 92.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012238658",
+   "reason": "frontage 106.2 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012253805",
+   "reason": "frontage 30.6 m from Utrechtsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012255105",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178428"
+  },
+  {
+   "pandId": "0363100012255106",
+   "reason": "sightline to Utrechtsedwarsstraat crosses 0363100012178428"
+  },
+  {
+   "pandId": "0363100012171007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171013",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171014",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171015",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171016",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171729",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171019",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171728",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171776",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177847",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178511",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178512",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178513",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178515",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178516",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178527",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178552",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178558",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178606",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180333",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182416",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182417",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182670",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182671",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182863",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012178444",
+   "alongM": -96.63,
+   "widthM": 4.22,
+   "eavesM": 9.32,
+   "roofMaxM": 13.46,
+   "storeys3dbag": 4,
+   "builtYear": 2000,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178508",
+   "alongM": -91.43,
+   "widthM": 6.18,
+   "eavesM": 13.09,
+   "roofMaxM": 16.59,
+   "storeys3dbag": 5,
+   "builtYear": 1787,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178437",
+   "alongM": -86.13,
+   "widthM": 4.44,
+   "eavesM": 9.83,
+   "roofMaxM": 10.95,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178509",
+   "alongM": -74.6,
+   "widthM": 18.61,
+   "eavesM": 11.14,
+   "roofMaxM": 13.78,
+   "storeys3dbag": 5,
+   "builtYear": 2007,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178443",
+   "alongM": -61.09,
+   "widthM": 8.42,
+   "eavesM": 11.39,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 4,
+   "builtYear": 1807,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171012",
+   "alongM": -51.61,
+   "widthM": 10.53,
+   "eavesM": 13.77,
+   "roofMaxM": 14.95,
+   "storeys3dbag": 5,
+   "builtYear": 1996,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171002",
+   "alongM": -42.12,
+   "widthM": 8.45,
+   "eavesM": 14.03,
+   "roofMaxM": 17.63,
+   "storeys3dbag": 5,
+   "builtYear": 1963,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178559",
+   "alongM": -25.33,
+   "widthM": 25.12,
+   "eavesM": 11.61,
+   "roofMaxM": 16.58,
+   "storeys3dbag": 4,
+   "builtYear": 1829,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178557",
+   "alongM": -9.58,
+   "widthM": 6.4,
+   "eavesM": 10.68,
+   "roofMaxM": 13.35,
+   "storeys3dbag": 4,
+   "builtYear": 2008,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178554",
+   "alongM": -4.26,
+   "widthM": 4.26,
+   "eavesM": 10.76,
+   "roofMaxM": 10.98,
+   "storeys3dbag": 4,
+   "builtYear": 1788,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177841",
+   "alongM": 0,
+   "widthM": 4.26,
+   "eavesM": 10.77,
+   "roofMaxM": 10.96,
+   "storeys3dbag": 4,
+   "builtYear": 1820,
+   "uncertainty": []
+  }
+ ]
+}

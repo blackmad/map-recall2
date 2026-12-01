@@ -1,0 +1,462 @@
+{
+ "street": "Achtergracht",
+ "seed": "0363100012182491",
+ "members": [
+  "0363100012182491",
+  "0363100012182487",
+  "0363100012182488",
+  "0363100012171535",
+  "0363100012183023",
+  "0363100012183021",
+  "0363100012183022",
+  "0363100012183018",
+  "0363100012183020"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012182491 (face continues: 171865 182290 182286 182287 182282 182283 182277 182278 182452 182454 182555 182556 182557 185917)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165435",
+   "reason": "frontage 74.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012165436",
+   "reason": "frontage 71.1 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012165492",
+   "reason": "frontage 58.9 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012170924",
+   "reason": "frontage 79.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012170925",
+   "reason": "frontage 84.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012170926",
+   "reason": "frontage 86.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012170927",
+   "reason": "frontage 81.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171343",
+   "reason": "frontage 86.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171344",
+   "reason": "frontage 58.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171541",
+   "reason": "frontage 38.0 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171607",
+   "reason": "frontage 55.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171608",
+   "reason": "frontage 70.3 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171609",
+   "reason": "frontage 81.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171610",
+   "reason": "frontage 79.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171613",
+   "reason": "sightline to Achtergracht crosses 0363100012183019"
+  },
+  {
+   "pandId": "0363100012171862",
+   "reason": "no frontage on Achtergracht: No footprint edge faces Achtergracht"
+  },
+  {
+   "pandId": "0363100012171863",
+   "reason": "no frontage on Achtergracht: No footprint edge faces Achtergracht"
+  },
+  {
+   "pandId": "0363100012171864",
+   "reason": "no frontage on Achtergracht: No footprint edge faces Achtergracht"
+  },
+  {
+   "pandId": "0363100012171927",
+   "reason": "frontage 38.0 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012171930",
+   "reason": "frontage 33.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012181798",
+   "reason": "frontage 56.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012181799",
+   "reason": "frontage 38.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182271",
+   "reason": "frontage 35.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182272",
+   "reason": "frontage 37.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182273",
+   "reason": "frontage 35.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182274",
+   "reason": "frontage 57.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182275",
+   "reason": "frontage 57.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182276",
+   "reason": "frontage 57.0 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182279",
+   "reason": "frontage 35.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182280",
+   "reason": "frontage 57.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182281",
+   "reason": "frontage 71.9 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182284",
+   "reason": "frontage 58.1 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182285",
+   "reason": "frontage 31.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182288",
+   "reason": "frontage 34.3 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182289",
+   "reason": "frontage 38.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182291",
+   "reason": "frontage 31.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182292",
+   "reason": "frontage 37.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182338",
+   "reason": "frontage 39.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182339",
+   "reason": "frontage 39.3 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182384",
+   "reason": "frontage 37.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182385",
+   "reason": "sightline to Achtergracht crosses 0363100012182277"
+  },
+  {
+   "pandId": "0363100012182386",
+   "reason": "frontage 37.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182414",
+   "reason": "frontage 61.3 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182453",
+   "reason": "frontage 33.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182455",
+   "reason": "frontage 58.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182485",
+   "reason": "frontage 37.9 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182489",
+   "reason": "frontage 58.3 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182490",
+   "reason": "frontage 33.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182558",
+   "reason": "frontage 34.9 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182559",
+   "reason": "frontage 34.7 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182560",
+   "reason": "frontage 69.4 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182561",
+   "reason": "frontage 83.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182562",
+   "reason": "frontage 84.0 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182563",
+   "reason": "frontage 56.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182564",
+   "reason": "frontage 56.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182861",
+   "reason": "frontage 79.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182951",
+   "reason": "frontage 52.1 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182952",
+   "reason": "frontage 46.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182953",
+   "reason": "frontage 41.0 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012182955",
+   "reason": "frontage 37.8 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012183014",
+   "reason": "frontage 57.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012183017",
+   "reason": "frontage 55.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012183019",
+   "reason": "sightline to Achtergracht crosses 0363100012183020"
+  },
+  {
+   "pandId": "0363100012183024",
+   "reason": "sightline to Achtergracht crosses 0363100012183019"
+  },
+  {
+   "pandId": "0363100012183025",
+   "reason": "frontage 35.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012183027",
+   "reason": "sightline to Achtergracht crosses 0363100012183018"
+  },
+  {
+   "pandId": "0363100012183040",
+   "reason": "sightline to Achtergracht crosses 0363100012183039"
+  },
+  {
+   "pandId": "0363100012183041",
+   "reason": "sightline to Achtergracht crosses 0363100012183039"
+  },
+  {
+   "pandId": "0363100012183042",
+   "reason": "frontage 35.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012183043",
+   "reason": "sightline to Achtergracht crosses 0363100012183039"
+  },
+  {
+   "pandId": "0363100012183044",
+   "reason": "sightline to Achtergracht crosses 0363100012183039"
+  },
+  {
+   "pandId": "0363100012183045",
+   "reason": "sightline to Achtergracht crosses 0363100012183050"
+  },
+  {
+   "pandId": "0363100012183046",
+   "reason": "sightline to Achtergracht crosses 0363100012183045"
+  },
+  {
+   "pandId": "0363100012183109",
+   "reason": "frontage 59.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012186292",
+   "reason": "frontage 58.5 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012249041",
+   "reason": "frontage 31.6 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012253596",
+   "reason": "frontage 32.2 m from Achtergracht"
+  },
+  {
+   "pandId": "0363100012165433",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182486",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183039",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183050",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182491",
+   "alongM": 0,
+   "widthM": 4.74,
+   "eavesM": 12.96,
+   "roofMaxM": 16.12,
+   "storeys3dbag": 5,
+   "builtYear": 1755,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182487",
+   "alongM": 4.71,
+   "widthM": 4.68,
+   "eavesM": 10.21,
+   "roofMaxM": 13.24,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182488",
+   "alongM": 9.38,
+   "widthM": 4.68,
+   "eavesM": 12.09,
+   "roofMaxM": 15.62,
+   "storeys3dbag": 4,
+   "builtYear": 1916,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171535",
+   "alongM": 14.97,
+   "widthM": 6.49,
+   "eavesM": 10.44,
+   "roofMaxM": 12.33,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183023",
+   "alongM": 20.11,
+   "widthM": 3.79,
+   "eavesM": 8.78,
+   "roofMaxM": 11.87,
+   "storeys3dbag": 3,
+   "builtYear": 1840,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183021",
+   "alongM": 23.89,
+   "widthM": 3.78,
+   "eavesM": 8.85,
+   "roofMaxM": 11.79,
+   "storeys3dbag": 3,
+   "builtYear": 1826,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183022",
+   "alongM": 28.14,
+   "widthM": 4.72,
+   "eavesM": 9.02,
+   "roofMaxM": 12.01,
+   "storeys3dbag": 3,
+   "builtYear": 1831,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012183018",
+   "alongM": 33.95,
+   "widthM": 6.9,
+   "eavesM": 16.11,
+   "roofMaxM": 16.37,
+   "storeys3dbag": 5,
+   "builtYear": 1806,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183020",
+   "alongM": 42.59,
+   "widthM": 10.38,
+   "eavesM": 15.11,
+   "roofMaxM": 19.34,
+   "storeys3dbag": 5,
+   "builtYear": 1940,
+   "uncertainty": []
+  }
+ ]
+}

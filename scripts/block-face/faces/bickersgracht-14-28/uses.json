@@ -1,0 +1,107 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175529",
+   "addresses": [
+    "Bickersgracht 22",
+    "Bickersgracht 24",
+    "Bickersgracht 26",
+    "Bickersgracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 22",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000583982"
+    },
+    {
+     "address": "Bickersgracht 24",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000583983"
+    },
+    {
+     "address": "Bickersgracht 26",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000583984"
+    },
+    {
+     "address": "Bickersgracht 28",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000583985"
+    },
+    {
+     "address": "Grote Bickersstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000652935"
+    },
+    {
+     "address": "Grote Bickersstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000652936"
+    },
+    {
+     "address": "Grote Bickersstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000652953"
+    },
+    {
+     "address": "Grote Bickersstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000652954"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175706",
+   "addresses": [
+    "Bickersgracht 14",
+    "Bickersgracht 16",
+    "Bickersgracht 18",
+    "Bickersgracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 14",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000583978"
+    },
+    {
+     "address": "Bickersgracht 16",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000583979"
+    },
+    {
+     "address": "Bickersgracht 18",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000583980"
+    },
+    {
+     "address": "Bickersgracht 20",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000583981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

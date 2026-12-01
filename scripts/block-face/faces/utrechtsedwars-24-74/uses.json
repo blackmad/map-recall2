@@ -1,0 +1,547 @@
+{
+ "street": "Utrechtsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178444",
+   "addresses": [
+    "Utrechtsedwarsstraat 56A",
+    "Utrechtsedwarsstraat 56B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000996902"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000996903"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178508",
+   "addresses": [
+    "Utrechtsedwarsstraat 54A",
+    "Utrechtsedwarsstraat 54C",
+    "Utrechtsedwarsstraat 54B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010011117232"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010011117233"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010011117234"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178437",
+   "addresses": [
+    "Utrechtsedwarsstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 52-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000834231"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178509",
+   "addresses": [
+    "Utrechtsedwarsstraat 44",
+    "Utrechtsedwarsstraat 46",
+    "Utrechtsedwarsstraat 48A",
+    "Utrechtsedwarsstraat 48B",
+    "Utrechtsedwarsstraat 48C",
+    "Utrechtsedwarsstraat 48D",
+    "Utrechtsedwarsstraat 48E",
+    "Utrechtsedwarsstraat 48F",
+    "Utrechtsedwarsstraat 48G",
+    "Utrechtsedwarsstraat 48K",
+    "Utrechtsedwarsstraat 48L",
+    "Utrechtsedwarsstraat 48M",
+    "Utrechtsedwarsstraat 48N",
+    "Utrechtsedwarsstraat 48P",
+    "Utrechtsedwarsstraat 48R",
+    "Utrechtsedwarsstraat 48S"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 44",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010001169948"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 46",
+     "use": "industriefunctie",
+     "areaM2": 83,
+     "bagId": "0363010001169949"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001169951"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001169952"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169953"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001169954"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169955"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48F",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169956"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48G",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169957"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48K",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001169958"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48L",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169959"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48M",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169960"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48N",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001169961"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48P",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001169962"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48R",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001169963"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 48S",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001169964"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737861769,
+     "lngLat": [
+      4.8979921,
+      52.3611859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46",
+      "addr:postcode": "1017WG",
+      "addr:street": "Utrechtsedwarsstraat",
+      "check_date": "2023-05-10",
+      "name": "Woe & Van Os",
+      "office": "estate_agent",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178443",
+   "addresses": [
+    "Utrechtsedwarsstraat 40",
+    "Utrechtsedwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 42",
+     "use": "industriefunctie",
+     "areaM2": 106,
+     "bagId": "0363010001001666"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012166949"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171012",
+   "addresses": [
+    "Utrechtsedwarsstraat 34H",
+    "Utrechtsedwarsstraat 34A",
+    "Utrechtsedwarsstraat 34B",
+    "Utrechtsedwarsstraat 34C",
+    "Utrechtsedwarsstraat 34D",
+    "Utrechtsedwarsstraat 34E",
+    "Utrechtsedwarsstraat 34F",
+    "Utrechtsedwarsstraat 34G",
+    "Utrechtsedwarsstraat 36",
+    "Utrechtsedwarsstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 34H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000585919"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 36",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000586817"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 38",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000588429"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952913"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952914"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952915"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952916"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952917"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34F",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952918"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 34G",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000952919"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171002",
+   "addresses": [
+    "Utrechtsedwarsstraat 32A",
+    "Utrechtsedwarsstraat 32B",
+    "Utrechtsedwarsstraat 32C",
+    "Utrechtsedwarsstraat 32D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000860827"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000860828"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000860829"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000860830"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178559",
+   "addresses": [
+    "Utrechtsedwarsstraat 28B",
+    "Utrechtsedwarsstraat 28C",
+    "Utrechtsedwarsstraat 28D",
+    "Utrechtsedwarsstraat 28E",
+    "Utrechtsedwarsstraat 28A",
+    "Utrechtsedwarsstraat 28G",
+    "Utrechtsedwarsstraat 28H",
+    "Utrechtsedwarsstraat 28K",
+    "Utrechtsedwarsstraat 28F",
+    "Utrechtsedwarsstraat 30A",
+    "Utrechtsedwarsstraat 30B",
+    "Utrechtsedwarsstraat 30C",
+    "Utrechtsedwarsstraat 30D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 28B",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000759727"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28C",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759728"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28D",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010000759791"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28E",
+     "use": "industriefunctie",
+     "areaM2": 19,
+     "bagId": "0363010000759817"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28A",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000759481"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28G",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010000762703"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28H",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000762704"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28K",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000762705"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 30A",
+     "use": "industriefunctie",
+     "areaM2": 79,
+     "bagId": "0363010000762724"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 30B",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010000762725"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 30C",
+     "use": "industriefunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762726"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 30D",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000762728"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 28F",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001002003"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10883951680,
+     "lngLat": [
+      4.8972823,
+      52.3610954
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "public_bookcase:type": "wooden_cabinet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178557",
+   "addresses": [
+    "Utrechtsedwarsstraat 26B",
+    "Utrechtsedwarsstraat 26C",
+    "Utrechtsedwarsstraat 26D",
+    "Utrechtsedwarsstraat 26A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001166533"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001166532"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001166531"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001166534"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178554",
+   "addresses": [
+    "Utrechtsedwarsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000834174"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177841",
+   "addresses": [
+    "Utrechtsedwarsstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000834170"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

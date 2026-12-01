@@ -1,0 +1,223 @@
+{
+ "street": "Tweede Breeuwersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172634",
+   "addresses": [
+    "Tweede Breeuwersstraat 1",
+    "Tweede Breeuwersstraat 3",
+    "Tweede Breeuwersstraat 5",
+    "Tweede Breeuwersstraat 6",
+    "Tweede Breeuwersstraat 7",
+    "Tweede Breeuwersstraat 8",
+    "Tweede Breeuwersstraat 9",
+    "Tweede Breeuwersstraat 11",
+    "Tweede Breeuwersstraat 13",
+    "Tweede Breeuwersstraat 15",
+    "Tweede Breeuwersstraat 17",
+    "Tweede Breeuwersstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Breeuwersstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000550114"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000550115"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000550116"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550118"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550119"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000550120"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550121"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000952031"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000952032"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000550117"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000550122"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000550112"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5137356992,
+     "lngLat": [
+      4.8852659,
+      52.3868579
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1013MB",
+      "addr:street": "Tweede Breeuwersstraat",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173410",
+   "addresses": [
+    "Tweede Breeuwersstraat 21",
+    "Tweede Breeuwersstraat 23",
+    "Tweede Breeuwersstraat 25",
+    "Tweede Breeuwersstraat 27",
+    "Tweede Breeuwersstraat 29",
+    "Tweede Breeuwersstraat 31",
+    "Tweede Breeuwersstraat 33",
+    "Tweede Breeuwersstraat 35",
+    "Tweede Breeuwersstraat 37",
+    "Tweede Breeuwersstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Breeuwersstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550124"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550125"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550127"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550128"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550129"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550131"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000550132"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000550123"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000550126"
+    },
+    {
+     "address": "Tweede Breeuwersstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000550130"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092924253,
+     "lngLat": [
+      4.8850604,
+      52.3868521
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

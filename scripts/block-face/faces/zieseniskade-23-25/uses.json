@@ -1,0 +1,91 @@
+{
+ "street": "Zieseniskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172714",
+   "addresses": [
+    "Zieseniskade 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zieseniskade 25-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000879805"
+    },
+    {
+     "address": "Zieseniskade 25-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000953044"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036018,
+     "lngLat": [
+      4.8864197,
+      52.3615856
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1017RT",
+      "addr:street": "Zieseniskade",
+      "amenity": "bar",
+      "name": "Chupitos",
+      "outdoor_seating": "sidewalk",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172719",
+   "addresses": [
+    "Zieseniskade 23",
+    "Zieseniskade 24A",
+    "Zieseniskade 24B",
+    "Zieseniskade 24C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zieseniskade 23",
+     "use": "kantoorfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001042105"
+    },
+    {
+     "address": "Zieseniskade 24A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001042106"
+    },
+    {
+     "address": "Zieseniskade 24B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001042107"
+    },
+    {
+     "address": "Zieseniskade 24C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001042108"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

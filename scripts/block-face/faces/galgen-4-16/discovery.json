@@ -1,0 +1,420 @@
+{
+ "street": "Galgenstraat",
+ "seed": "0363100012176901",
+ "members": [
+  "0363100012167865",
+  "0363100012176907",
+  "0363100012176906",
+  "0363100012176908",
+  "0363100012176901"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012177052 18.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176901 (face continues: 176893)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165108",
+   "reason": "frontage 51.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167829",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167830",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167839",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167846",
+   "reason": "frontage 46.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167847",
+   "reason": "frontage 35.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167848",
+   "reason": "sightline to Galgenstraat crosses 0363100012167850"
+  },
+  {
+   "pandId": "0363100012167849",
+   "reason": "frontage 41.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167850",
+   "reason": "sightline to Galgenstraat crosses 0363100012167851"
+  },
+  {
+   "pandId": "0363100012167851",
+   "reason": "sightline to Galgenstraat crosses 0363100012167857"
+  },
+  {
+   "pandId": "0363100012167852",
+   "reason": "frontage 46.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167853",
+   "reason": "sightline to Galgenstraat crosses 0363100012177052"
+  },
+  {
+   "pandId": "0363100012167854",
+   "reason": "frontage 78.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167855",
+   "reason": "sightline to Galgenstraat crosses 0363100012167853"
+  },
+  {
+   "pandId": "0363100012167856",
+   "reason": "sightline to Galgenstraat crosses 0363100012167853"
+  },
+  {
+   "pandId": "0363100012167860",
+   "reason": "frontage 89.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167861",
+   "reason": "frontage 77.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167862",
+   "reason": "frontage 78.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167863",
+   "reason": "frontage 78.9 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167864",
+   "reason": "frontage 80.4 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167866",
+   "reason": "frontage 91.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012175939",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012175940",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176031",
+   "reason": "frontage 81.9 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176032",
+   "reason": "frontage 62.6 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176033",
+   "reason": "frontage 77.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176038",
+   "reason": "frontage 76.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176039",
+   "reason": "frontage 78.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176106",
+   "reason": "frontage 86.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176109",
+   "reason": "frontage 95.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176110",
+   "reason": "frontage 98.0 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176112",
+   "reason": "frontage 84.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176114",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176115",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176192",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176193",
+   "reason": "frontage 68.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176258",
+   "reason": "frontage 62.2 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176259",
+   "reason": "frontage 74.6 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176260",
+   "reason": "frontage 68.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176263",
+   "reason": "frontage 77.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176264",
+   "reason": "frontage 78.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176269",
+   "reason": "frontage 79.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176817",
+   "reason": "frontage 64.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176818",
+   "reason": "frontage 72.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176820",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176821",
+   "reason": "frontage 50.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176823",
+   "reason": "frontage 32.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176824",
+   "reason": "sightline to Galgenstraat crosses 0363100012167859"
+  },
+  {
+   "pandId": "0363100012176891",
+   "reason": "frontage 44.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176892",
+   "reason": "frontage 63.6 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176894",
+   "reason": "frontage 35.2 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176895",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176896",
+   "reason": "frontage 51.7 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176897",
+   "reason": "frontage 58.6 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176898",
+   "reason": "frontage 65.0 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176899",
+   "reason": "frontage 79.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176900",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176902",
+   "reason": "frontage 32.2 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176903",
+   "reason": "sightline to Galgenstraat crosses 0363100012176901"
+  },
+  {
+   "pandId": "0363100012176904",
+   "reason": "frontage 38.4 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176905",
+   "reason": "sightline to Galgenstraat crosses 0363100012176901"
+  },
+  {
+   "pandId": "0363100012176909",
+   "reason": "frontage 50.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176910",
+   "reason": "frontage 64.4 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176911",
+   "reason": "frontage 69.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176912",
+   "reason": "frontage 78.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176913",
+   "reason": "frontage 83.2 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176915",
+   "reason": "frontage 69.2 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176916",
+   "reason": "frontage 69.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176917",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012176918",
+   "reason": "sightline to Galgenstraat crosses 0363100012176917"
+  },
+  {
+   "pandId": "0363100012177039",
+   "reason": "frontage 77.0 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177040",
+   "reason": "frontage 70.4 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177042",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177043",
+   "reason": "frontage 32.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177044",
+   "reason": "frontage 37.0 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177045",
+   "reason": "frontage 42.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177050",
+   "reason": "frontage 60.3 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177051",
+   "reason": "frontage 60.1 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177317",
+   "reason": "frontage 77.8 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177318",
+   "reason": "frontage 81.4 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177319",
+   "reason": "frontage 31.5 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012177384",
+   "reason": "no frontage on Galgenstraat: No footprint edge faces Galgenstraat"
+  },
+  {
+   "pandId": "0363100100091998",
+   "reason": "frontage 61.9 m from Galgenstraat"
+  },
+  {
+   "pandId": "0363100012167857",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167859",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176822",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012167865",
+   "alongM": -25.13,
+   "widthM": 8.42,
+   "eavesM": 11,
+   "roofMaxM": 15.17,
+   "storeys3dbag": 4,
+   "builtYear": 1883,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176907",
+   "alongM": -18.83,
+   "widthM": 4.19,
+   "eavesM": 7.99,
+   "roofMaxM": 11.84,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176906",
+   "alongM": -14.65,
+   "widthM": 4.16,
+   "eavesM": 6.49,
+   "roofMaxM": 9.03,
+   "storeys3dbag": 3,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176908",
+   "alongM": -9.82,
+   "widthM": 5.52,
+   "eavesM": 9.33,
+   "roofMaxM": 13.45,
+   "storeys3dbag": 4,
+   "builtYear": 1930,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176901",
+   "alongM": 0,
+   "widthM": 14.11,
+   "eavesM": 8.61,
+   "roofMaxM": 15.17,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

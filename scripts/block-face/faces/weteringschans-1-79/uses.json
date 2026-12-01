@@ -1,0 +1,713 @@
+{
+ "street": "Weteringschans",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174383",
+   "addresses": [
+    "Weteringschans 1",
+    "Weteringschans 3A",
+    "Weteringschans 3B",
+    "Weteringschans 3C",
+    "Weteringschans 3D",
+    "Weteringschans 3E",
+    "Weteringschans 3F",
+    "Weteringschans 3G",
+    "Weteringschans 5A",
+    "Weteringschans 5B",
+    "Weteringschans 5C",
+    "Weteringschans 5D",
+    "Weteringschans 5E",
+    "Weteringschans 5F",
+    "Weteringschans 5G",
+    "Weteringschans 7A",
+    "Weteringschans 7B",
+    "Weteringschans 7C",
+    "Weteringschans 7D",
+    "Weteringschans 7E",
+    "Weteringschans 7F",
+    "Weteringschans 7G",
+    "Weteringschans 9A",
+    "Weteringschans 9B",
+    "Weteringschans 9C",
+    "Weteringschans 9D",
+    "Weteringschans 9E",
+    "Weteringschans 9F",
+    "Weteringschans 9G",
+    "Weteringschans 11A",
+    "Weteringschans 11B",
+    "Weteringschans 11C",
+    "Weteringschans 11D",
+    "Weteringschans 11E",
+    "Weteringschans 13A",
+    "Weteringschans 13B",
+    "Weteringschans 13C",
+    "Weteringschans 13D",
+    "Weteringschans 13E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine-Gartmanplantsoen 51",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000707461"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 53",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000707462"
+    },
+    {
+     "address": "Weteringschans 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000867152"
+    },
+    {
+     "address": "Weteringschans 3A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000867153"
+    },
+    {
+     "address": "Weteringschans 3B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000867154"
+    },
+    {
+     "address": "Weteringschans 3C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000867155"
+    },
+    {
+     "address": "Weteringschans 3D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867156"
+    },
+    {
+     "address": "Weteringschans 3E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000867157"
+    },
+    {
+     "address": "Weteringschans 3F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867158"
+    },
+    {
+     "address": "Weteringschans 3G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867159"
+    },
+    {
+     "address": "Weteringschans 5A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867160"
+    },
+    {
+     "address": "Weteringschans 5B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000867161"
+    },
+    {
+     "address": "Weteringschans 5C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000867162"
+    },
+    {
+     "address": "Weteringschans 5D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867163"
+    },
+    {
+     "address": "Weteringschans 5E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000867164"
+    },
+    {
+     "address": "Weteringschans 5F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867165"
+    },
+    {
+     "address": "Weteringschans 5G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867166"
+    },
+    {
+     "address": "Weteringschans 7A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867168"
+    },
+    {
+     "address": "Weteringschans 7B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000867169"
+    },
+    {
+     "address": "Weteringschans 7C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000867170"
+    },
+    {
+     "address": "Weteringschans 7D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867171"
+    },
+    {
+     "address": "Weteringschans 7E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000867172"
+    },
+    {
+     "address": "Weteringschans 7F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867173"
+    },
+    {
+     "address": "Weteringschans 7G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867174"
+    },
+    {
+     "address": "Weteringschans 9A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000867175"
+    },
+    {
+     "address": "Weteringschans 9B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000867176"
+    },
+    {
+     "address": "Weteringschans 9C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000867177"
+    },
+    {
+     "address": "Weteringschans 9D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000867178"
+    },
+    {
+     "address": "Weteringschans 9E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000867179"
+    },
+    {
+     "address": "Weteringschans 9F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867180"
+    },
+    {
+     "address": "Weteringschans 9G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867181"
+    },
+    {
+     "address": "Weteringschans 11A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867183"
+    },
+    {
+     "address": "Weteringschans 11B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000867184"
+    },
+    {
+     "address": "Weteringschans 11C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000867185"
+    },
+    {
+     "address": "Weteringschans 11D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867188"
+    },
+    {
+     "address": "Weteringschans 11E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000867189"
+    },
+    {
+     "address": "Weteringschans 13A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000867190"
+    },
+    {
+     "address": "Weteringschans 13B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000867191"
+    },
+    {
+     "address": "Weteringschans 13C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000867192"
+    },
+    {
+     "address": "Weteringschans 13D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000867193"
+    },
+    {
+     "address": "Weteringschans 13E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000867194"
+    },
+    {
+     "address": "Zieseniskade 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000879763"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 51",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 299,
+     "bagId": "0363010012604147"
+    }
+   ],
+   "units": 43,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1595594891,
+     "lngLat": [
+      4.8838029,
+      52.3627275
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "fast_food",
+      "capacity": "100",
+      "check_date": "2024-08-02",
+      "cuisine": "dutch",
+      "indoor_seating": "yes",
+      "name": "De Prins",
+      "opening_hours": "Mo-Su 12:00-21:30",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1595594894,
+     "lngLat": [
+      4.8838974,
+      52.3628007
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "restaurant",
+      "check_date": "2026-07-14",
+      "indoor_seating": "yes",
+      "name": "Pancake Corner",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 627 6303",
+      "website": "https://pancake-corner.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169565",
+   "addresses": [
+    "Weteringschans 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 29",
+     "use": "onderwijsfunctie",
+     "areaM2": 5663,
+     "bagId": "0363010000867202"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1015909065,
+     "lngLat": [
+      4.884595,
+      52.3623963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29-31",
+      "addr:postcode": "1017RV",
+      "addr:street": "Weteringschans",
+      "amenity": "school",
+      "capacity": "850",
+      "check_date": "2025-03-16",
+      "email": "info@barlaeus.nl",
+      "facebook": "barlaeusgymnasium",
+      "isced:level": "2;3",
+      "max_age": "18",
+      "min_age": "12",
+      "name": "Barlaeus Gymnasium",
+      "operator": "Onderwijsstichting Zelfstandige Gymnasia (OSZG)",
+      "phone": "+31 20 626 3396",
+      "website": "https://www.barlaeus.nl",
+      "wheelchair": "yes",
+      "wikidata": "Q808313",
+      "wikimedia_commons": "Category:Barlaeus Gymnasium",
+      "wikipedia": "nl:Barlaeus Gymnasium"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1015909065,
+     "lngLat": [
+      4.884595,
+      52.3623963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29-31",
+      "addr:postcode": "1017RV",
+      "addr:street": "Weteringschans",
+      "amenity": "school",
+      "capacity": "850",
+      "check_date": "2025-03-16",
+      "email": "info@barlaeus.nl",
+      "facebook": "barlaeusgymnasium",
+      "isced:level": "2;3",
+      "max_age": "18",
+      "min_age": "12",
+      "name": "Barlaeus Gymnasium",
+      "operator": "Onderwijsstichting Zelfstandige Gymnasia (OSZG)",
+      "phone": "+31 20 626 3396",
+      "website": "https://www.barlaeus.nl",
+      "wheelchair": "yes",
+      "wikidata": "Q808313",
+      "wikimedia_commons": "Category:Barlaeus Gymnasium",
+      "wikipedia": "nl:Barlaeus Gymnasium"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169564",
+   "addresses": [
+    "Weteringschans 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 31",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000867204"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169553",
+   "addresses": [
+    "Weteringschans 33A",
+    "Weteringschans 33D",
+    "Weteringschans 33C",
+    "Weteringschans 33B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 33A",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000867206"
+    },
+    {
+     "address": "Weteringschans 33D",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000867208"
+    },
+    {
+     "address": "Weteringschans 33C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000967888"
+    },
+    {
+     "address": "Weteringschans 33B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001015286"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036453,
+     "lngLat": [
+      4.884957,
+      52.3620821
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33D",
+      "addr:postcode": "1017RV",
+      "addr:street": "Weteringschans",
+      "contact:facebook": "https://www.facebook.com/RecordPalaceAmsterdam/",
+      "email": "info@record-palace.com",
+      "name": "Record Palace",
+      "opening_hours": "Mo-Fr 11:00-18:00; Sa 11:00-17:00; Su 12:00-17:00",
+      "phone": "+31 20 622 3904",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172184",
+   "addresses": [
+    "Weteringschans 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 35-H",
+     "use": "woonfunctie",
+     "areaM2": 241,
+     "bagId": "0363010000867220"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172185",
+   "addresses": [
+    "Weteringschans 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 37-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000867226"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172186",
+   "addresses": [
+    "Weteringschans 39C",
+    "Weteringschans 39A",
+    "Weteringschans 39B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 39C",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000952724"
+    },
+    {
+     "address": "Weteringschans 39A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000952725"
+    },
+    {
+     "address": "Weteringschans 39B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000952726"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172187",
+   "addresses": [
+    "Weteringschans 41",
+    "Weteringschans 41A",
+    "Weteringschans 41B",
+    "Weteringschans 41C",
+    "Weteringschans 41D",
+    "Weteringschans 41E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 41-H",
+     "use": "industriefunctie",
+     "areaM2": 275,
+     "bagId": "0363010000980368"
+    },
+    {
+     "address": "Weteringschans 41A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010003721243"
+    },
+    {
+     "address": "Weteringschans 41B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010003721244"
+    },
+    {
+     "address": "Weteringschans 41C",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010003721245"
+    },
+    {
+     "address": "Weteringschans 41D",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010003721246"
+    },
+    {
+     "address": "Weteringschans 41E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010003721247"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172192",
+   "addresses": [
+    "Weteringschans 43",
+    "Weteringschans 43A",
+    "Weteringschans 43E",
+    "Weteringschans 43C",
+    "Weteringschans 43B",
+    "Weteringschans 43D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 43A",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012571543"
+    },
+    {
+     "address": "Weteringschans 43-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000867240"
+    },
+    {
+     "address": "Weteringschans 43E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012571546"
+    },
+    {
+     "address": "Weteringschans 43C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012571547"
+    },
+    {
+     "address": "Weteringschans 43B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012571544"
+    },
+    {
+     "address": "Weteringschans 43D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012571545"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172134",
+   "addresses": [
+    "Weteringschans 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 45-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000867242"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

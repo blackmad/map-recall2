@@ -1,0 +1,65 @@
+{
+ "street": "Weteringschans",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172130",
+   "addresses": [
+    "Weteringschans 22D",
+    "Weteringschans 22A",
+    "Weteringschans 22B",
+    "Weteringschans 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 22D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000781040"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172129",
+   "addresses": [
+    "Weteringschans 20A",
+    "Weteringschans 20B",
+    "Weteringschans 20C",
+    "Weteringschans 20D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 20A",
+     "use": "kantoorfunctie",
+     "areaM2": 331,
+     "bagId": "0363010002005041"
+    },
+    {
+     "address": "Weteringschans 20C",
+     "use": "kantoorfunctie",
+     "areaM2": 78,
+     "bagId": "0363010002005044"
+    },
+    {
+     "address": "Weteringschans 20A",
+     "use": "kantoorfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012155073"
+    },
+    {
+     "address": "Weteringschans 20A",
+     "use": "kantoorfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012574911"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

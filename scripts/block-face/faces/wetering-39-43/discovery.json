@@ -1,0 +1,594 @@
+{
+ "street": "Weteringstraat",
+ "seed": "0363100012171825",
+ "members": [
+  "0363100012171825",
+  "0363100012171888",
+  "0363100012171826"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171986 14.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012177023 49.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165004",
+   "reason": "frontage 48.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012165040",
+   "reason": "frontage 71.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012167511",
+   "reason": "frontage 85.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012167512",
+   "reason": "frontage 84.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012168278",
+   "reason": "frontage 54.2 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012168280",
+   "reason": "frontage 71.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012168281",
+   "reason": "frontage 76.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012168282",
+   "reason": "frontage 67.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012168492",
+   "reason": "frontage 99.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171987",
+   "reason": "frontage 43.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175066",
+   "reason": "frontage 92.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175067",
+   "reason": "frontage 51.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175074",
+   "reason": "frontage 84.2 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175075",
+   "reason": "frontage 76.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175076",
+   "reason": "frontage 59.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012170889",
+   "reason": "frontage 96.5 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171824",
+   "reason": "frontage 42.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171889",
+   "reason": "frontage 69.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171970",
+   "reason": "frontage 75.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171971",
+   "reason": "frontage 36.3 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171973",
+   "reason": "sightline to Weteringstraat crosses 0363100012171972"
+  },
+  {
+   "pandId": "0363100012171975",
+   "reason": "frontage 45.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171976",
+   "reason": "frontage 39.3 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171977",
+   "reason": "frontage 33.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171982",
+   "reason": "frontage 49.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171983",
+   "reason": "frontage 63.5 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012171984",
+   "reason": "sightline to Weteringstraat crosses 0363100012176837"
+  },
+  {
+   "pandId": "0363100012171988",
+   "reason": "sightline to Weteringstraat crosses 0363100012175899"
+  },
+  {
+   "pandId": "0363100012172039",
+   "reason": "frontage 35.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175058",
+   "reason": "frontage 56.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175059",
+   "reason": "frontage 69.5 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175060",
+   "reason": "frontage 75.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175061",
+   "reason": "frontage 81.3 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175065",
+   "reason": "sightline to Weteringstraat crosses 0363100012171825"
+  },
+  {
+   "pandId": "0363100012175068",
+   "reason": "frontage 35.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175069",
+   "reason": "sightline to Weteringstraat crosses 0363100012171986"
+  },
+  {
+   "pandId": "0363100012175070",
+   "reason": "sightline to Weteringstraat crosses 0363100012171825"
+  },
+  {
+   "pandId": "0363100012175071",
+   "reason": "frontage 37.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175077",
+   "reason": "frontage 67.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175078",
+   "reason": "frontage 43.2 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175080",
+   "reason": "frontage 93.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175084",
+   "reason": "frontage 65.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175086",
+   "reason": "frontage 49.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175088",
+   "reason": "frontage 54.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175091",
+   "reason": "frontage 57.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175092",
+   "reason": "frontage 63.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175093",
+   "reason": "frontage 59.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175094",
+   "reason": "frontage 51.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175095",
+   "reason": "frontage 84.2 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175096",
+   "reason": "frontage 76.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175104",
+   "reason": "frontage 75.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175897",
+   "reason": "frontage 43.5 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175910",
+   "reason": "sightline to Weteringstraat crosses 0363100012175908"
+  },
+  {
+   "pandId": "0363100012175913",
+   "reason": "frontage 59.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175914",
+   "reason": "frontage 67.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175915",
+   "reason": "frontage 43.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175916",
+   "reason": "frontage 35.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175977",
+   "reason": "frontage 56.3 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175079",
+   "reason": "sightline to Weteringstraat crosses 0363100012171985"
+  },
+  {
+   "pandId": "0363100012175081",
+   "reason": "sightline to Weteringstraat crosses 0363100012171825"
+  },
+  {
+   "pandId": "0363100012175082",
+   "reason": "frontage 51.3 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175083",
+   "reason": "sightline to Weteringstraat crosses 0363100012171984"
+  },
+  {
+   "pandId": "0363100012175085",
+   "reason": "frontage 30.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175087",
+   "reason": "frontage 43.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175089",
+   "reason": "frontage 42.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175090",
+   "reason": "frontage 38.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175105",
+   "reason": "sightline to Weteringstraat crosses 0363100012175098"
+  },
+  {
+   "pandId": "0363100012175106",
+   "reason": "sightline to Weteringstraat crosses 0363100012175098"
+  },
+  {
+   "pandId": "0363100012175830",
+   "reason": "frontage 35.2 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012175831",
+   "reason": "sightline to Weteringstraat crosses 0363100012175893"
+  },
+  {
+   "pandId": "0363100012175894",
+   "reason": "sightline to Weteringstraat crosses 0363100012175893"
+  },
+  {
+   "pandId": "0363100012175895",
+   "reason": "sightline to Weteringstraat crosses 0363100012175893"
+  },
+  {
+   "pandId": "0363100012175896",
+   "reason": "sightline to Weteringstraat crosses 0363100012175098"
+  },
+  {
+   "pandId": "0363100012175899",
+   "reason": "sightline to Weteringstraat crosses 0363100012175101"
+  },
+  {
+   "pandId": "0363100012175902",
+   "reason": "sightline to Weteringstraat crosses 0363100012175101"
+  },
+  {
+   "pandId": "0363100012175908",
+   "reason": "sightline to Weteringstraat crosses 0363100012175912"
+  },
+  {
+   "pandId": "0363100012175912",
+   "reason": "sightline to Weteringstraat crosses 0363100012175911"
+  },
+  {
+   "pandId": "0363100012176829",
+   "reason": "no frontage on Weteringstraat: No footprint edge faces Weteringstraat"
+  },
+  {
+   "pandId": "0363100012176832",
+   "reason": "sightline to Weteringstraat crosses 0363100012176834"
+  },
+  {
+   "pandId": "0363100012184747",
+   "reason": "frontage 48.2 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012176833",
+   "reason": "sightline to Weteringstraat crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012176835",
+   "reason": "sightline to Weteringstraat crosses 0363100012176834"
+  },
+  {
+   "pandId": "0363100012176836",
+   "reason": "frontage 62.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012176837",
+   "reason": "no frontage on Weteringstraat: No footprint edge faces Weteringstraat"
+  },
+  {
+   "pandId": "0363100012176838",
+   "reason": "sightline to Weteringstraat crosses 0363100012177027"
+  },
+  {
+   "pandId": "0363100012177021",
+   "reason": "frontage 48.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177022",
+   "reason": "frontage 55.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177024",
+   "reason": "sightline to Weteringstraat crosses 0363100012177023"
+  },
+  {
+   "pandId": "0363100012177025",
+   "reason": "sightline to Weteringstraat crosses 0363100012176830"
+  },
+  {
+   "pandId": "0363100012177107",
+   "reason": "frontage 50.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177108",
+   "reason": "frontage 86.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177109",
+   "reason": "frontage 80.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177110",
+   "reason": "frontage 74.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177111",
+   "reason": "frontage 66.5 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177112",
+   "reason": "frontage 63.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177113",
+   "reason": "frontage 57.7 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177116",
+   "reason": "sightline to Weteringstraat crosses 0363100012177117"
+  },
+  {
+   "pandId": "0363100012177369",
+   "reason": "frontage 91.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177370",
+   "reason": "frontage 88.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177371",
+   "reason": "frontage 90.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177372",
+   "reason": "sightline to Weteringstraat crosses 0363100012171981"
+  },
+  {
+   "pandId": "0363100012177375",
+   "reason": "sightline to Weteringstraat crosses 0363100012177616"
+  },
+  {
+   "pandId": "0363100012177377",
+   "reason": "sightline to Weteringstraat crosses 0363100012177375"
+  },
+  {
+   "pandId": "0363100012177378",
+   "reason": "sightline to Weteringstraat crosses 0363100012177375"
+  },
+  {
+   "pandId": "0363100012177379",
+   "reason": "sightline to Weteringstraat crosses 0363100012177375"
+  },
+  {
+   "pandId": "0363100012177546",
+   "reason": "frontage 33.5 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177547",
+   "reason": "frontage 37.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177611",
+   "reason": "frontage 42.4 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177612",
+   "reason": "frontage 46.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177613",
+   "reason": "frontage 53.0 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177614",
+   "reason": "frontage 53.6 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177615",
+   "reason": "frontage 57.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177617",
+   "reason": "frontage 35.8 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012177618",
+   "reason": "frontage 84.9 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012186299",
+   "reason": "frontage 34.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100012186300",
+   "reason": "frontage 32.1 m from Weteringstraat"
+  },
+  {
+   "pandId": "0363100100091617",
+   "reason": "sightline to Weteringstraat crosses 0363100012171986"
+  },
+  {
+   "pandId": "0363100012165001",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171974",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171978",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171979",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171980",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176831",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176834",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177026",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177117",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177616",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171825",
+   "alongM": 0,
+   "widthM": 7.05,
+   "eavesM": 12.98,
+   "roofMaxM": 15.74,
+   "storeys3dbag": 5,
+   "builtYear": 1860,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171888",
+   "alongM": 5.9,
+   "widthM": 4.74,
+   "eavesM": 12.37,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 5,
+   "builtYear": 1750,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171826",
+   "alongM": 10.53,
+   "widthM": 4.53,
+   "eavesM": 15.1,
+   "roofMaxM": 18.46,
+   "storeys3dbag": 5,
+   "builtYear": 1846,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

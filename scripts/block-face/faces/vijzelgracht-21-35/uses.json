@@ -1,0 +1,368 @@
+{
+ "street": "Vijzelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012252762",
+   "addresses": [
+    "Vijzelgracht 21",
+    "Vijzelgracht 25",
+    "Vijzelgracht 25D",
+    "Vijzelgracht 25E",
+    "Vijzelgracht 25F",
+    "Vijzelgracht 25A",
+    "Vijzelgracht 25B",
+    "Vijzelgracht 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 25",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001025624"
+    },
+    {
+     "address": "Vijzelgracht 21",
+     "use": "kantoorfunctie",
+     "areaM2": 1355,
+     "bagId": "0363010012077363"
+    },
+    {
+     "address": "Vijzelgracht 25D",
+     "use": "kantoorfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012077364"
+    },
+    {
+     "address": "Vijzelgracht 25E",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012077365"
+    },
+    {
+     "address": "Vijzelgracht 25F",
+     "use": "kantoorfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012077366"
+    },
+    {
+     "address": "Vijzelgracht 25A",
+     "use": "kantoorfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012077367"
+    },
+    {
+     "address": "Vijzelgracht 25B",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012077368"
+    },
+    {
+     "address": "Vijzelgracht 25C",
+     "use": "kantoorfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012077369"
+    },
+    {
+     "address": "Noorderstraat 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012134203"
+    },
+    {
+     "address": "Noorderstraat 2B",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012134204"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2604310306,
+     "lngLat": [
+      4.8916801,
+      52.3613671
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-25",
+      "addr:postcode": "1017HN",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-06-19",
+      "name": "Juridisch Loket Amsterdam",
+      "office": "lawyer",
+      "opening_hours": "09:00-17:00",
+      "phone:NL": "0900 8020",
+      "website": "https://www.juridischloket.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168500",
+   "addresses": [
+    "Vijzelgracht 27A",
+    "Vijzelgracht 27B",
+    "Vijzelgracht 27C",
+    "Vijzelgracht 27D",
+    "Vijzelgracht 27E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 27A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001029557"
+    },
+    {
+     "address": "Vijzelgracht 27B",
+     "use": "winkelfunctie",
+     "areaM2": 227,
+     "bagId": "0363010001029558"
+    },
+    {
+     "address": "Vijzelgracht 27C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001029559"
+    },
+    {
+     "address": "Vijzelgracht 27E",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001029561"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3913078949,
+     "lngLat": [
+      4.8916459,
+      52.3612322
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:postcode": "1017HN",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2026-05-10",
+      "check_date:opening_hours": "2026-05-10",
+      "email": "amsterdam@hartswijn.nl",
+      "name": "Harts Wijnhandel",
+      "opening_hours": "Mo 12:00-18:30; Tu-Fr 10:00-18:30; Sa 10:00-17:00",
+      "operator": "Frank de Bie, Pepijn Kieft",
+      "phone": "+31 20 623 8350",
+      "shop": "wine",
+      "website": "https://www.henribloem.nl/harts-wijnhandel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168501",
+   "addresses": [
+    "Vijzelgracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 29-H",
+     "use": "winkelfunctie",
+     "areaM2": 233,
+     "bagId": "0363010001007158"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737954800,
+     "lngLat": [
+      4.8916191,
+      52.3611427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29-H",
+      "addr:postcode": "1017HN",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-06-19",
+      "name": "Printerette",
+      "opening_hours": "Mo-Fr 09:00-17:30; Sa 10:00-17:00",
+      "phone": "+31 20 625 4604",
+      "shop": "copyshop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.printerette.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175542",
+   "addresses": [
+    "Vijzelgracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 31-H",
+     "use": "winkelfunctie",
+     "areaM2": 666,
+     "bagId": "0363010001007160"
+    },
+    {
+     "address": "Vijzelgracht 31-1",
+     "use": "kantoorfunctie",
+     "areaM2": 184,
+     "bagId": "0363010001007161"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737956995,
+     "lngLat": [
+      4.8915616,
+      52.3610613
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31-H",
+      "addr:postcode": "1017HN",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-06-19",
+      "name": "Mogeen",
+      "opening_hours": "Mo,Su off; Tu-We,Fr 09:30-18:30; Th 09:30-21:00; Sa 09:15-17:00",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://mogeen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175482",
+   "addresses": [
+    "Vijzelgracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 33-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000854677"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737958388,
+     "lngLat": [
+      4.8915579,
+      52.3610007
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33-H",
+      "addr:postcode": "1017HN",
+      "addr:street": "Vijzelgracht",
+      "amenity": "restaurant",
+      "check_date": "2026-05-10",
+      "contact:facebook": "mangiapizzaamsterdam",
+      "cuisine": "italian;italian_pizza;pizza",
+      "diet:vegetarian": "yes",
+      "name": "Mangia Pizza Centrum",
+      "opening_hours": "12:00-23:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 845 8632",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://pizzamangia.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175481",
+   "addresses": [
+    "Vijzelgracht 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 35",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000854680"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000989234"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737959027,
+     "lngLat": [
+      4.8915062,
+      52.3609252
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1017HN",
+      "addr:street": "Vijzelgracht",
+      "amenity": "cafe",
+      "check_date": "2024-01-10",
+      "contact:facebook": "BarDoAmsterdam",
+      "diet:vegetarian": "yes",
+      "email": "info@bardoamsterdam.nl",
+      "name": "Bar Dó",
+      "opening_hours": "Mo-Fr 08:30-23:45+; Sa,Su 10:00-23:45+",
+      "phone": "+31 20 240 2239",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://bardoamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

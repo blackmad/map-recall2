@@ -1,0 +1,244 @@
+{
+ "street": "Nieuwe Looiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168490",
+   "addresses": [
+    "Nieuwe Looiersstraat 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 1A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757056"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 1A-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001034735"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179902",
+   "addresses": [
+    "Nieuwe Looiersstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 3-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000757057"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737956305,
+     "lngLat": [
+      4.8918298,
+      52.3608708
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3-H",
+      "addr:postcode": "1017VA",
+      "addr:street": "Nieuwe Looiersstraat",
+      "amenity": "pharmacy",
+      "check_date": "2025-12-15",
+      "healthcare": "pharmacy",
+      "level": "0",
+      "name": "Alphega Apotheek",
+      "opening_hours": "Mo-Fr 08:30-17:30; Sa 09:00-14:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179907",
+   "addresses": [
+    "Nieuwe Looiersstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 5-H",
+     "use": "industriefunctie",
+     "areaM2": 258,
+     "bagId": "0363010000757060"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11482734693,
+     "lngLat": [
+      4.8919475,
+      52.3608649
+     ],
+     "tags": {
+      "addr:housenumber": "5",
+      "addr:postcode": "1017VA",
+      "addr:street": "Nieuwe Looiersstraat",
+      "check_date": "2024-01-03",
+      "description": "Repairs and maintenance for Fiat, Lancia and Alfa Romeo cars",
+      "email": "garage@autowassenberg.nl",
+      "name": "Autobedrijf Wassenberg",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa-Su off",
+      "phone": "+31 20 623 3888",
+      "ref:vatin": "33031224",
+      "shop": "car_repair",
+      "website": "https://autowassenberg.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179908",
+   "addresses": [
+    "Nieuwe Looiersstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 9",
+     "use": "onderwijsfunctie",
+     "areaM2": 1768,
+     "bagId": "0363010000757071"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100100091869",
+   "addresses": [
+    "Nieuwe Looiersstraat 17",
+    "Nieuwe Looiersstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001001833"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012076255"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 19",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 456,
+     "bagId": "0363010012076256"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179909",
+   "addresses": [
+    "Nieuwe Looiersstraat 21",
+    "Nieuwe Looiersstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 21-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757079"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 23-H",
+     "use": "industriefunctie",
+     "areaM2": 206,
+     "bagId": "0363010000966349"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179903",
+   "addresses": [
+    "Nieuwe Looiersstraat 25A",
+    "Nieuwe Looiersstraat 25B",
+    "Nieuwe Looiersstraat 25C",
+    "Nieuwe Looiersstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000957363"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000957395"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 27",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000957397"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000957396"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168098",
+   "addresses": [
+    "Nieuwe Looiersstraat 29",
+    "Nieuwe Looiersstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Looiersstraat 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 268,
+     "bagId": "0363010001031534"
+    },
+    {
+     "address": "Nieuwe Looiersstraat 31",
+     "use": "kantoorfunctie",
+     "areaM2": 2068,
+     "bagId": "0363010001031535"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

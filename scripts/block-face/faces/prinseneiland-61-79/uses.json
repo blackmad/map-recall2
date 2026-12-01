@@ -1,0 +1,460 @@
+{
+ "street": "Prinseneiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177317",
+   "addresses": [
+    "Prinseneiland 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 61",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000976373"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167852",
+   "addresses": [
+    "Prinseneiland 63G",
+    "Prinseneiland 63A",
+    "Prinseneiland 63B",
+    "Prinseneiland 63C",
+    "Prinseneiland 63D",
+    "Prinseneiland 63E",
+    "Prinseneiland 63F",
+    "Prinseneiland 65A",
+    "Prinseneiland 65B",
+    "Prinseneiland 65D",
+    "Prinseneiland 65E",
+    "Prinseneiland 65C",
+    "Prinseneiland 67A",
+    "Prinseneiland 67B",
+    "Prinseneiland 67C",
+    "Prinseneiland 67D",
+    "Prinseneiland 67E",
+    "Prinseneiland 69A",
+    "Prinseneiland 69B",
+    "Prinseneiland 69C",
+    "Prinseneiland 69D",
+    "Prinseneiland 71A",
+    "Prinseneiland 71B",
+    "Prinseneiland 71D",
+    "Prinseneiland 71E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 63G",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010000598022"
+    },
+    {
+     "address": "Prinseneiland 63A",
+     "use": "woonfunctie",
+     "areaM2": 367,
+     "bagId": "0363010000783512"
+    },
+    {
+     "address": "Prinseneiland 63B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000783513"
+    },
+    {
+     "address": "Prinseneiland 63C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000783514"
+    },
+    {
+     "address": "Prinseneiland 63D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000783515"
+    },
+    {
+     "address": "Prinseneiland 63E",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000783516"
+    },
+    {
+     "address": "Prinseneiland 63F",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000783517"
+    },
+    {
+     "address": "Prinseneiland 65A",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000958393"
+    },
+    {
+     "address": "Prinseneiland 65B",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000958394"
+    },
+    {
+     "address": "Prinseneiland 65D",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000958396"
+    },
+    {
+     "address": "Prinseneiland 65E",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000958397"
+    },
+    {
+     "address": "Prinseneiland 67A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000958398"
+    },
+    {
+     "address": "Prinseneiland 67B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000958399"
+    },
+    {
+     "address": "Prinseneiland 67C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000958400"
+    },
+    {
+     "address": "Prinseneiland 67D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000958401"
+    },
+    {
+     "address": "Prinseneiland 67E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000958402"
+    },
+    {
+     "address": "Prinseneiland 69A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000958403"
+    },
+    {
+     "address": "Prinseneiland 69B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958404"
+    },
+    {
+     "address": "Prinseneiland 69C",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000958405"
+    },
+    {
+     "address": "Prinseneiland 69D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000958406"
+    },
+    {
+     "address": "Prinseneiland 71A",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000958407"
+    },
+    {
+     "address": "Prinseneiland 71B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000958408"
+    },
+    {
+     "address": "Prinseneiland 71D",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000958410"
+    },
+    {
+     "address": "Prinseneiland 71E",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000958411"
+    },
+    {
+     "address": "Prinseneiland 65C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000958395"
+    }
+   ],
+   "units": 25,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167856",
+   "addresses": [
+    "Prinseneiland 71C",
+    "Prinseneiland 73A",
+    "Prinseneiland 73B",
+    "Prinseneiland 73C",
+    "Prinseneiland 73D",
+    "Prinseneiland 73E",
+    "Prinseneiland 75A",
+    "Prinseneiland 75B",
+    "Prinseneiland 75C",
+    "Prinseneiland 75D",
+    "Prinseneiland 75E",
+    "Prinseneiland 75F",
+    "Prinseneiland 75G",
+    "Prinseneiland 75H",
+    "Prinseneiland 75K",
+    "Prinseneiland 75L",
+    "Prinseneiland 75M",
+    "Prinseneiland 75N",
+    "Prinseneiland 75P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 73A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000783522"
+    },
+    {
+     "address": "Prinseneiland 73B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000783523"
+    },
+    {
+     "address": "Prinseneiland 73C",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000783524"
+    },
+    {
+     "address": "Prinseneiland 73D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000783525"
+    },
+    {
+     "address": "Prinseneiland 73E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000783526"
+    },
+    {
+     "address": "Prinseneiland 75A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000783528"
+    },
+    {
+     "address": "Prinseneiland 75B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000783529"
+    },
+    {
+     "address": "Prinseneiland 75C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000783530"
+    },
+    {
+     "address": "Prinseneiland 75D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000783531"
+    },
+    {
+     "address": "Prinseneiland 75E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000783532"
+    },
+    {
+     "address": "Prinseneiland 75F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000783533"
+    },
+    {
+     "address": "Prinseneiland 75G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000783534"
+    },
+    {
+     "address": "Prinseneiland 75H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000783535"
+    },
+    {
+     "address": "Prinseneiland 75K",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000783536"
+    },
+    {
+     "address": "Prinseneiland 75L",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000783537"
+    },
+    {
+     "address": "Prinseneiland 75M",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000783538"
+    },
+    {
+     "address": "Prinseneiland 75N",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000783539"
+    },
+    {
+     "address": "Prinseneiland 75P",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000783540"
+    },
+    {
+     "address": "Prinseneiland 71C",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000958409"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167855",
+   "addresses": [
+    "Prinseneiland 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 77-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000976578"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167853",
+   "addresses": [
+    "Prinseneiland 79A",
+    "Prinseneiland 79B",
+    "Prinseneiland 79C",
+    "Prinseneiland 79D",
+    "Prinseneiland 79E",
+    "Prinseneiland 79F",
+    "Prinseneiland 79G",
+    "Prinseneiland 79H",
+    "Prinseneiland 79K",
+    "Prinseneiland 79L",
+    "Prinseneiland 79M",
+    "Prinseneiland 79N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinseneiland 79A",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000591579"
+    },
+    {
+     "address": "Prinseneiland 79B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000591580"
+    },
+    {
+     "address": "Prinseneiland 79C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000591581"
+    },
+    {
+     "address": "Prinseneiland 79D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000591582"
+    },
+    {
+     "address": "Prinseneiland 79E",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000591583"
+    },
+    {
+     "address": "Prinseneiland 79F",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000591585"
+    },
+    {
+     "address": "Prinseneiland 79G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000591586"
+    },
+    {
+     "address": "Prinseneiland 79H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000591587"
+    },
+    {
+     "address": "Prinseneiland 79K",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000591588"
+    },
+    {
+     "address": "Prinseneiland 79L",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000591589"
+    },
+    {
+     "address": "Prinseneiland 79M",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000591594"
+    },
+    {
+     "address": "Prinseneiland 79N",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000591595"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

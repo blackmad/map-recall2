@@ -1,0 +1,334 @@
+{
+ "street": "Vijzelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175794",
+   "addresses": [
+    "Vijzelgracht 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 37-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000854681"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737959940,
+     "lngLat": [
+      4.8914713,
+      52.3607988
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37-H",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "amenity": "cafe",
+      "check_date": "2026-05-10",
+      "name": "Wakuli Speciality Coffee Bar",
+      "opening_hours": "Mo-Fr 07:00-18:00; Sa-Su 08:00-18:00",
+      "payment:cash": "no",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 6 18594163",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://wakuli.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175720",
+   "addresses": [
+    "Vijzelgracht 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000854685"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737960882,
+     "lngLat": [
+      4.891454,
+      52.3607625
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39-H",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2026-05-10",
+      "name": "De Badjassenwinkel",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-17:00; Su,Mo off",
+      "phone": "+31 20 320 1617",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://debadjassenwinkel.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175480",
+   "addresses": [
+    "Vijzelgracht 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 41-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000984392"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737962124,
+     "lngLat": [
+      4.8914387,
+      52.3607168
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41-H",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "beauty": "nails",
+      "check_date": "2026-05-10",
+      "email": "smile@deninie.nl",
+      "name": "Deninie",
+      "opening_hours": "Mo-Sa 09:00-21:00; Su off",
+      "payment:cash": "no",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 6 45024568",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://deninie.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175478",
+   "addresses": [
+    "Vijzelgracht 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 43-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000854687"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175796",
+   "addresses": [
+    "Vijzelgracht 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 45-H",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000854689"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737963263,
+     "lngLat": [
+      4.891406,
+      52.3606462
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45-H",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-08-08",
+      "email": "info@kapsalonvandulst.nl",
+      "female": "yes",
+      "male": "yes",
+      "mobile": "+31 6 4659 0220",
+      "name": "Van Dulst Kappers",
+      "opening_hours": "Mo-Fr 09:00-17:30; Sa 09:00-16:00; Su off",
+      "phone": "+31 20 626 2619",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://vandulstkappers.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175541",
+   "addresses": [
+    "Vijzelgracht 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 47-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000854694"
+    },
+    {
+     "address": "Vijzelgracht 47-H",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001001752"
+    },
+    {
+     "address": "Vijzelgracht 47-H",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010003720297"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737963616,
+     "lngLat": [
+      4.891388,
+      52.3606099
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47-O",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-08-08",
+      "name": "Pinuku",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11500036006,
+     "lngLat": [
+      4.8913825,
+      52.3606008
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47-O",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "check_date": "2024-01-08",
+      "contact:facebook": "undergroundink.amsterdam",
+      "email": "info@undergroundink-amsterdam.com",
+      "name": "Underground Ink",
+      "opening_hours": "11:00-20:00",
+      "phone": "+31 20 737 2145",
+      "shop": "tattoo",
+      "website": "https://undergroundink-amsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175483",
+   "addresses": [
+    "Vijzelgracht 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 49",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000854696"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737964122,
+     "lngLat": [
+      4.8913927,
+      52.3605653
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1017HP",
+      "addr:street": "Vijzelgracht",
+      "amenity": "cafe",
+      "check_date": "2023-12-04",
+      "contact:instagram": "https://www.instagram.com/luuks.coffee/",
+      "cuisine": "coffee_shop",
+      "diet:vegetarian": "yes",
+      "level": "0",
+      "name": "Luuk's Coffee",
+      "opening_hours": "Mo-Fr 07:30-16:30; Sa 08:30-17:00; Su 09:00-17:00",
+      "outdoor_seating": "no",
+      "panoramax": "3a45ed23-08f7-4f40-9d99-1f86107c7dbd",
+      "payment:cash": "no",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://luukscoffee.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

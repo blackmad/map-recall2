@@ -1,0 +1,178 @@
+{
+ "street": "Grote Bickersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167843",
+   "addresses": [
+    "Grote Bickersstraat 3A",
+    "Grote Bickersstraat 3B",
+    "Grote Bickersstraat 3C",
+    "Grote Bickersstraat 5A",
+    "Grote Bickersstraat 5B",
+    "Grote Bickersstraat 5C",
+    "Grote Bickersstraat 7B",
+    "Grote Bickersstraat 7C",
+    "Grote Bickersstraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000652896"
+    },
+    {
+     "address": "Grote Bickersstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000652899"
+    },
+    {
+     "address": "Grote Bickersstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000652900"
+    },
+    {
+     "address": "Grote Bickersstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000652903"
+    },
+    {
+     "address": "Grote Bickersstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000652904"
+    },
+    {
+     "address": "Hendrik Jonkerplein 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000662775"
+    },
+    {
+     "address": "Grote Bickersstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000652897"
+    },
+    {
+     "address": "Grote Bickersstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000652898"
+    },
+    {
+     "address": "Grote Bickersstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000652901"
+    },
+    {
+     "address": "Grote Bickersstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000652902"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4430922272,
+     "lngLat": [
+      4.8888875,
+      52.3837534
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "1",
+      "addr:postcode": "1013KM",
+      "addr:street": "Hendrik Jonkerplein",
+      "alt_name": "Blauwhooft",
+      "amenity": "pub",
+      "name": "Café 't Blauwhooft",
+      "opening_hours": "Mo-Su 12:00-24:00",
+      "website": "https://blaauwhooft.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175771",
+   "addresses": [
+    "Grote Bickersstraat 9C",
+    "Grote Bickersstraat 9A",
+    "Grote Bickersstraat 9B",
+    "Grote Bickersstraat 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000652908"
+    },
+    {
+     "address": "Grote Bickersstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000652906"
+    },
+    {
+     "address": "Grote Bickersstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000652907"
+    },
+    {
+     "address": "Grote Bickersstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000652909"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175772",
+   "addresses": [
+    "Grote Bickersstraat 11A",
+    "Grote Bickersstraat 11B",
+    "Grote Bickersstraat 11C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000652911"
+    },
+    {
+     "address": "Grote Bickersstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000652912"
+    },
+    {
+     "address": "Grote Bickersstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000652913"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

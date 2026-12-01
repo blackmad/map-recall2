@@ -1,0 +1,553 @@
+{
+ "street": "Utrechtsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182863",
+   "addresses": [
+    "Utrechtsedwarsstraat 71A",
+    "Utrechtsedwarsstraat 71B",
+    "Utrechtsedwarsstraat 71C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 135",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000608133"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000608135"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000608136"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000608159"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737855192,
+     "lngLat": [
+      4.8992797,
+      52.3616137
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133-H",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Il Boccalino",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 3855512602,
+     "lngLat": [
+      4.8992924,
+      52.3615813
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "135",
+      "addr:postcode": "1017VM",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "bar",
+      "check_date": "2024-07-26",
+      "contact:instagram": "babaramsterdam",
+      "email": "info@fetenat.nl",
+      "name": "Bar Babar",
+      "old_name": "Cuban Cigars",
+      "opening_hours": "Tu-Fr 17:00-01:00; Sa 16:00-01:00; Su 16:00-22:00",
+      "website": "https://barbabar.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182670",
+   "addresses": [
+    "Utrechtsedwarsstraat 71",
+    "Utrechtsedwarsstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000996016"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 71",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000700759"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10820210245,
+     "lngLat": [
+      4.8994763,
+      52.3616049
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1017WD",
+      "addr:street": "Utrechtsedwarsstraat",
+      "name": "Cinderella's",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182671",
+   "addresses": [
+    "Utrechtsedwarsstraat 75C",
+    "Utrechtsedwarsstraat 75B",
+    "Utrechtsedwarsstraat 75A",
+    "Utrechtsedwarsstraat 75D",
+    "Utrechtsedwarsstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000843789"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 77",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000844099"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000843758"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 75D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012062310"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182416",
+   "addresses": [
+    "Utrechtsedwarsstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 79",
+     "use": "logiesfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000834262"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10820223017,
+     "lngLat": [
+      4.8996414,
+      52.3616377
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1017WD",
+      "addr:street": "Utrechtsedwarsstraat",
+      "check_date": "2024-07-26",
+      "name": "Dwars",
+      "tourism": "hotel",
+      "website": "https://www.hoteldwars.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182417",
+   "addresses": [
+    "Utrechtsedwarsstraat 81A",
+    "Utrechtsedwarsstraat 81B",
+    "Utrechtsedwarsstraat 81C",
+    "Utrechtsedwarsstraat 81D",
+    "Utrechtsedwarsstraat 81E",
+    "Utrechtsedwarsstraat 81F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 81A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000834265"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000834266"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 81C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000834267"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 81D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000834268"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 81E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000834269"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 81F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000834270"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182418",
+   "addresses": [
+    "Utrechtsedwarsstraat 85B",
+    "Utrechtsedwarsstraat 85A",
+    "Utrechtsedwarsstraat 85C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000834279"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 85A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003720367"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 85A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085032"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000834281"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5493994824,
+     "lngLat": [
+      4.8997982,
+      52.3616615
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85",
+      "addr:postcode": "1017WD",
+      "addr:street": "Utrechtsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Fiaschetteria",
+      "phone": "+31 20 370 5483",
+      "website": "https://www.fiaschetteriapistoia.com/#amsterdam-utrechtsebuurt"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182419",
+   "addresses": [
+    "Utrechtsedwarsstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 87-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012085033"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10820215750,
+     "lngLat": [
+      4.899877,
+      52.3616747
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1017WD",
+      "addr:street": "Utrechtsedwarsstraat",
+      "craft": "photographer",
+      "name": "Silver Portrait Store",
+      "website": "https://www.silverportraitstore.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182412",
+   "addresses": [
+    "Utrechtsedwarsstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000834287"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182413",
+   "addresses": [
+    "Utrechtsedwarsstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 91-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001042063"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182414",
+   "addresses": [
+    "Utrechtsedwarsstraat 93",
+    "Utrechtsedwarsstraat 95",
+    "Utrechtsedwarsstraat 97",
+    "Utrechtsedwarsstraat 99",
+    "Utrechtsedwarsstraat 101",
+    "Utrechtsedwarsstraat 103",
+    "Utrechtsedwarsstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 95",
+     "use": "kantoorfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001001987"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 105",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001001988"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010012597149"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 199,
+     "bagId": "0363010012597148"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010012597147"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012597146"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1453677389,
+     "lngLat": [
+      4.9003751,
+      52.3617874
+     ],
+     "tags": {
+      "name": "Fietsconsult",
+      "service:bicycle:pump": "no",
+      "shop": "bicycle",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165492",
+   "addresses": [
+    "Utrechtsedwarsstraat 107",
+    "Utrechtsedwarsstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 107-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000834321"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1453672123,
+     "lngLat": [
+      4.9004947,
+      52.3618245
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "107-109",
+      "addr:postcode": "1017WD",
+      "addr:street": "Utrechtsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-04-17",
+      "contact:facebook": "https://www.facebook.com/utrechtsedwarstafel",
+      "contact:instagram": "https://www.instagram.com/deutrechtsedwarstafel/",
+      "name": "Utrechtsedwarstafel",
+      "phone": "+31 6 2044 7559",
+      "reservation": "required",
+      "website": "https://www.utrechtsedwarstafel.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171344",
+   "addresses": [
+    "Utrechtsedwarsstraat 113A",
+    "Utrechtsedwarsstraat 113B",
+    "Utrechtsedwarsstraat 113C",
+    "Utrechtsedwarsstraat 113D",
+    "Utrechtsedwarsstraat 113E",
+    "Utrechtsedwarsstraat 113F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsedwarsstraat 113A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000992021"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 113C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000992023"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 113D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000992024"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 113E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000992025"
+    },
+    {
+     "address": "Utrechtsedwarsstraat 113F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000992026"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

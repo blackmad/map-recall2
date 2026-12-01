@@ -1,0 +1,110 @@
+{
+ "street": "Grote Bickersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175712",
+   "addresses": [
+    "Grote Bickersstraat 15",
+    "Grote Bickersstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 10",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000583977"
+    },
+    {
+     "address": "Grote Bickersstraat 15-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000980842"
+    },
+    {
+     "address": "Grote Bickersstraat 17-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000980843"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2745485742,
+     "lngLat": [
+      4.8887335,
+      52.3842727
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1013LE",
+      "addr:street": "Bickersgracht",
+      "amenity": "theatre",
+      "name": "Salon De IJzerstaven",
+      "phone": "+31 20 622 40 37",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ijzerstaven.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175713",
+   "addresses": [
+    "Grote Bickersstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000652925"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175766",
+   "addresses": [
+    "Grote Bickersstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001019713"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175536",
+   "addresses": [
+    "Grote Bickersstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Bickersstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000992669"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

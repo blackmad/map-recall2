@@ -1,0 +1,517 @@
+{
+ "street": "Vijzelgracht",
+ "seed": "0363100012252762",
+ "members": [
+  "0363100012252762",
+  "0363100012168500",
+  "0363100012168501",
+  "0363100012175542",
+  "0363100012175482",
+  "0363100012175481"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012168502 23.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012175794 17.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165037",
+   "reason": "frontage 101.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012165040",
+   "reason": "frontage 49.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012165041",
+   "reason": "frontage 32.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012167511",
+   "reason": "frontage 31.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012167904",
+   "reason": "frontage 97.2 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168098",
+   "reason": "frontage 105.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168386",
+   "reason": "frontage 116.2 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168392",
+   "reason": "frontage 93.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168490",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175481"
+  },
+  {
+   "pandId": "0363100012168491",
+   "reason": "frontage 30.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168492",
+   "reason": "frontage 35.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168494",
+   "reason": "sightline to Vijzelgracht crosses 0363100012168495"
+  },
+  {
+   "pandId": "0363100012168495",
+   "reason": "sightline to Vijzelgracht crosses 0363100012168496"
+  },
+  {
+   "pandId": "0363100012168497",
+   "reason": "sightline to Vijzelgracht crosses 0363100012168496"
+  },
+  {
+   "pandId": "0363100012175479",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175794"
+  },
+  {
+   "pandId": "0363100012175543",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175548"
+  },
+  {
+   "pandId": "0363100012175544",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175543"
+  },
+  {
+   "pandId": "0363100012175549",
+   "reason": "frontage 42.2 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175550",
+   "reason": "frontage 34.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175717",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175719"
+  },
+  {
+   "pandId": "0363100012175718",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175547"
+  },
+  {
+   "pandId": "0363100012175721",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175791"
+  },
+  {
+   "pandId": "0363100012175722",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175721"
+  },
+  {
+   "pandId": "0363100012175723",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175721"
+  },
+  {
+   "pandId": "0363100012175724",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175479"
+  },
+  {
+   "pandId": "0363100012175792",
+   "reason": "frontage 42.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175793",
+   "reason": "frontage 34.2 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175797",
+   "reason": "frontage 65.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175798",
+   "reason": "frontage 60.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175799",
+   "reason": "frontage 55.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175969",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175970"
+  },
+  {
+   "pandId": "0363100012175970",
+   "reason": "sightline to Vijzelgracht crosses 0363100012176048"
+  },
+  {
+   "pandId": "0363100012175971",
+   "reason": "frontage 38.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175972",
+   "reason": "frontage 33.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175974",
+   "reason": "frontage 50.3 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012175976",
+   "reason": "frontage 43.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012176042",
+   "reason": "frontage 50.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012176043",
+   "reason": "frontage 37.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012176044",
+   "reason": "frontage 31.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012176045",
+   "reason": "sightline to Vijzelgracht crosses 0363100012175969"
+  },
+  {
+   "pandId": "0363100012176047",
+   "reason": "frontage 42.2 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012176049",
+   "reason": "frontage 49.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012176051",
+   "reason": "frontage 55.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179822",
+   "reason": "frontage 38.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179823",
+   "reason": "frontage 77.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179824",
+   "reason": "frontage 82.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179825",
+   "reason": "frontage 86.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179826",
+   "reason": "frontage 91.3 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179827",
+   "reason": "frontage 51.3 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179828",
+   "reason": "frontage 56.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179829",
+   "reason": "frontage 66.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179897",
+   "reason": "frontage 62.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179901",
+   "reason": "frontage 111.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179902",
+   "reason": "frontage 31.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179903",
+   "reason": "frontage 96.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179904",
+   "reason": "frontage 34.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179905",
+   "reason": "frontage 73.3 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179907",
+   "reason": "frontage 36.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179908",
+   "reason": "frontage 47.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179909",
+   "reason": "frontage 88.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179910",
+   "reason": "frontage 39.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179912",
+   "reason": "frontage 106.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179913",
+   "reason": "frontage 96.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179915",
+   "reason": "frontage 44.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179916",
+   "reason": "sightline to Vijzelgracht crosses 0363100012179914"
+  },
+  {
+   "pandId": "0363100012179982",
+   "reason": "frontage 88.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179983",
+   "reason": "frontage 94.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179984",
+   "reason": "frontage 75.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179985",
+   "reason": "frontage 82.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179986",
+   "reason": "frontage 50.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179987",
+   "reason": "frontage 56.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179988",
+   "reason": "frontage 61.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179989",
+   "reason": "frontage 65.1 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179990",
+   "reason": "frontage 69.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179991",
+   "reason": "frontage 31.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179992",
+   "reason": "frontage 36.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179993",
+   "reason": "frontage 95.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179994",
+   "reason": "frontage 75.9 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179995",
+   "reason": "frontage 82.3 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179996",
+   "reason": "frontage 88.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012179997",
+   "reason": "frontage 69.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180001",
+   "reason": "sightline to Vijzelgracht crosses 0363100012179914"
+  },
+  {
+   "pandId": "0363100012180003",
+   "reason": "frontage 88.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180004",
+   "reason": "frontage 48.6 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180005",
+   "reason": "frontage 52.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180081",
+   "reason": "frontage 57.0 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180082",
+   "reason": "frontage 38.2 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180084",
+   "reason": "frontage 44.3 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180085",
+   "reason": "frontage 40.4 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180182",
+   "reason": "frontage 81.5 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180183",
+   "reason": "frontage 90.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180184",
+   "reason": "frontage 84.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012180189",
+   "reason": "frontage 75.7 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100100091869",
+   "reason": "frontage 80.8 m from Vijzelgracht"
+  },
+  {
+   "pandId": "0363100012168496",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175547",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175548",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175795",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175973",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176050",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012252762",
+   "alongM": 0,
+   "widthM": 23.49,
+   "eavesM": 17.11,
+   "roofMaxM": 19.79,
+   "storeys3dbag": 0,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168500",
+   "alongM": 12.84,
+   "widthM": 1.24,
+   "eavesM": 16.58,
+   "roofMaxM": 17.98,
+   "storeys3dbag": 5,
+   "builtYear": 1739,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168501",
+   "alongM": 22.02,
+   "widthM": 4.35,
+   "eavesM": 17.1,
+   "roofMaxM": 22.98,
+   "storeys3dbag": 4,
+   "builtYear": 1743,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175542",
+   "alongM": 32.24,
+   "widthM": 8.14,
+   "eavesM": 8.16,
+   "roofMaxM": 14.18,
+   "storeys3dbag": 4,
+   "builtYear": 1745,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175482",
+   "alongM": 38.05,
+   "widthM": 3.48,
+   "eavesM": 12.63,
+   "roofMaxM": 16.33,
+   "storeys3dbag": 5,
+   "builtYear": 1865,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175481",
+   "alongM": 45.99,
+   "widthM": 3,
+   "eavesM": 8.48,
+   "roofMaxM": 12.43,
+   "storeys3dbag": 4,
+   "builtYear": 1849,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

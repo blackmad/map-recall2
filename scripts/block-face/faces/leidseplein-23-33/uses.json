@@ -1,0 +1,261 @@
+{
+ "street": "Leidseplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165488",
+   "addresses": [
+    "Leidseplein 23",
+    "Leidseplein 25",
+    "Leidseplein 27",
+    "Leidseplein 29",
+    "Leidseplein 31",
+    "Leidseplein 31B",
+    "Leidseplein 31C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hirschpassage 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000707465"
+    },
+    {
+     "address": "Leidseplein 23",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 2965,
+     "bagId": "0363010000721668"
+    },
+    {
+     "address": "Leidseplein 25",
+     "use": "winkelfunctie",
+     "areaM2": 1267,
+     "bagId": "0363010000721669"
+    },
+    {
+     "address": "Leidseplein 27",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721670"
+    },
+    {
+     "address": "Leidseplein 31",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000721671"
+    },
+    {
+     "address": "Leidseplein 31B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721672"
+    },
+    {
+     "address": "Leidseplein 31C",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721673"
+    },
+    {
+     "address": "Leidseplein 29",
+     "use": "kantoorfunctie",
+     "areaM2": 9779,
+     "bagId": "0363010000944351"
+    },
+    {
+     "address": "Leidseplein 31",
+     "use": "winkelfunctie",
+     "areaM2": 455,
+     "bagId": "0363010012063795"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 2A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000707451"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 2",
+     "use": "kantoorfunctie",
+     "areaM2": 450,
+     "bagId": "0363010000978308"
+    },
+    {
+     "address": "Hirschpassage 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000961128"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1660329431,
+     "lngLat": [
+      4.8825438,
+      52.3635832
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housename": "Hirschgebouw",
+      "addr:housenumber": "25",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "air_conditioning": "yes",
+      "brand": "Apple Store",
+      "brand:wikidata": "Q421253",
+      "brand:wikipedia": "en:Apple Store",
+      "check_date": "2025-03-14",
+      "currency:EUR": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Apple Store",
+      "opening_hours": "Mo-We,Fr-Sa 10:00-20:00; Th 10:00-21:00; Su 11:00-19:00",
+      "payment:cash": "yes",
+      "payment:coins": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 530 2200",
+      "shop": "electronics",
+      "short_name": "Apple",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "2012-03-03",
+      "website": "https://www.apple.com/nl/retail/amsterdam/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730036232,
+     "lngLat": [
+      4.8822599,
+      52.3634679
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "amenity": "bank",
+      "bic": "ABNANL2A",
+      "brand": "ABN AMRO",
+      "brand:wikidata": "Q287471",
+      "brand:wikipedia": "nl:ABN AMRO Bank N.V.",
+      "name": "ABN AMRO",
+      "official_name": "ABN AMRO Bank N.V.",
+      "phone": "+31 10 241 1720",
+      "phone:NL": "0900 0024",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.abnamro.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730036379,
+     "lngLat": [
+      4.8820679,
+      52.3633839
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "check_date": "2026-07-14",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 08:00-22:00",
+      "phone": "+31 88 659 2217",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.ah.nl/winkel/2217",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13081350405,
+     "lngLat": [
+      4.8820528,
+      52.3634947
+     ],
+     "tags": {
+      "amenity": "toilets",
+      "payment:cash": "no",
+      "payment:debit_cards": "yes",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253734",
+   "addresses": [
+    "Leidseplein 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 33-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000721674"
+    },
+    {
+     "address": "Leidseplein 33-2",
+     "use": "kantoorfunctie",
+     "areaM2": 219,
+     "bagId": "0363010001007323"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036436,
+     "lngLat": [
+      4.8819075,
+      52.3633113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33-H",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "check_date": "2025-03-15",
+      "clothes": "children",
+      "name": "Tesselschade-Arbeid Adelt",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

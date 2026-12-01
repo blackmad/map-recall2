@@ -1,0 +1,483 @@
+{
+ "street": "Tweede Weteringdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175893",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 33B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 33B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000554712"
+    },
+    {
+     "address": "Weteringstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000867669"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737958527,
+     "lngLat": [
+      4.8889301,
+      52.3615436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33B",
+      "addr:postcode": "1017SR",
+      "addr:street": "Tweede Weteringdwarsstraat",
+      "name": "Bart Boogaard Piano Services",
+      "phone": "+31 20 620 1696",
+      "shop": "piano_services",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.pianoservices.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175894",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000554716"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175895",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 37A",
+    "Tweede Weteringdwarsstraat 37B",
+    "Tweede Weteringdwarsstraat 37C",
+    "Tweede Weteringdwarsstraat 37D",
+    "Tweede Weteringdwarsstraat 37E",
+    "Tweede Weteringdwarsstraat 37F",
+    "Tweede Weteringdwarsstraat 37G",
+    "Tweede Weteringdwarsstraat 37H",
+    "Tweede Weteringdwarsstraat 37K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943844"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943845"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943846"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943847"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943848"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943849"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37G",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943850"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943852"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 37K",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000943854"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175831",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 39A",
+    "Tweede Weteringdwarsstraat 39B",
+    "Tweede Weteringdwarsstraat 39C",
+    "Tweede Weteringdwarsstraat 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000554730"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000554731"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000554732"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000554733"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175830",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 41-H",
+     "use": "industriefunctie",
+     "areaM2": 137,
+     "bagId": "0363010000554738"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175897",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 43-H",
+     "use": "industriefunctie",
+     "areaM2": 127,
+     "bagId": "0363010000554754"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175094",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 45-H",
+     "use": "industriefunctie",
+     "areaM2": 127,
+     "bagId": "0363010000554762"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12212512854,
+     "lngLat": [
+      4.8896562,
+      52.3614647
+     ],
+     "tags": {
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175093",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 47",
+    "Tweede Weteringdwarsstraat 49A",
+    "Tweede Weteringdwarsstraat 49D",
+    "Tweede Weteringdwarsstraat 49C",
+    "Tweede Weteringdwarsstraat 49B",
+    "Tweede Weteringdwarsstraat 51A",
+    "Tweede Weteringdwarsstraat 51C",
+    "Tweede Weteringdwarsstraat 51B",
+    "Tweede Weteringdwarsstraat 51D",
+    "Tweede Weteringdwarsstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 47",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001032853"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001032854"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001032855"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001032856"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001032857"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001032858"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001032859"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001032860"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001032861"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001032862"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175096",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 55",
+    "Tweede Weteringdwarsstraat 57A",
+    "Tweede Weteringdwarsstraat 57B",
+    "Tweede Weteringdwarsstraat 57C",
+    "Tweede Weteringdwarsstraat 57D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 55",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000554783"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000554788"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000554789"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000554790"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 57D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000554791"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175095",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 59A",
+    "Tweede Weteringdwarsstraat 59B",
+    "Tweede Weteringdwarsstraat 59C",
+    "Tweede Weteringdwarsstraat 59D",
+    "Tweede Weteringdwarsstraat 59E",
+    "Tweede Weteringdwarsstraat 61A",
+    "Tweede Weteringdwarsstraat 61B",
+    "Tweede Weteringdwarsstraat 61C",
+    "Tweede Weteringdwarsstraat 61D",
+    "Tweede Weteringdwarsstraat 61E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001164273"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001164274"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 59C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001164275"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 59D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001164276"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 59E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001164277"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001164278"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001164279"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001164280"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001164281"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001164282"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168283",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000554817"
+    },
+    {
+     "address": "Tweede Weteringdwarsstraat 63-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000554818"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168498",
+   "addresses": [
+    "Tweede Weteringdwarsstraat 63A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Weteringdwarsstraat 63A-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000554821"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

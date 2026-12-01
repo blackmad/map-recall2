@@ -1,0 +1,143 @@
+{
+ "street": "Vijzelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168496",
+   "addresses": [
+    "Vijzelgracht 10C",
+    "Vijzelgracht 10A",
+    "Vijzelgracht 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 10C",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000854648"
+    },
+    {
+     "address": "Vijzelgracht 10A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000854649"
+    },
+    {
+     "address": "Vijzelgracht 10B",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000854650"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4194051856,
+     "lngLat": [
+      4.8910539,
+      52.361289
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1017HR",
+      "addr:street": "Vijzelgracht",
+      "name": "Soma Mission of Sacred Plants",
+      "phone": "+31 6 54745083",
+      "shop": "cannabis",
+      "website": "https://www.somaseeds.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175973",
+   "addresses": [
+    "Vijzelgracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 8-O",
+     "use": "industriefunctie",
+     "areaM2": 41,
+     "bagId": "0363010000854645"
+    },
+    {
+     "address": "Vijzelgracht 8-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000854644"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4194052482,
+     "lngLat": [
+      4.8910861,
+      52.361366
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1017HR",
+      "addr:street": "Vijzelgracht",
+      "name": "Poopy Cat",
+      "opening_hours": "Mo-Fr 09:00-18:00",
+      "phone": "+31 20 261 0936",
+      "shop": "pet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175968",
+   "addresses": [
+    "Vijzelgracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 6-O",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001166494"
+    },
+    {
+     "address": "Vijzelgracht 6-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001166498"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176048",
+   "addresses": [
+    "Vijzelgracht 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 4",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000854637"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

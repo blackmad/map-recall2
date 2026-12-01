@@ -1,0 +1,405 @@
+{
+ "street": "Fokke Simonszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168108",
+   "addresses": [
+    "Fokke Simonszstraat 35",
+    "Fokke Simonszstraat 35A",
+    "Fokke Simonszstraat 35C",
+    "Fokke Simonszstraat 35B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 35-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000637910"
+    },
+    {
+     "address": "Fokke Simonszstraat 35A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012067060"
+    },
+    {
+     "address": "Fokke Simonszstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012067061"
+    },
+    {
+     "address": "Fokke Simonszstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012067062"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168107",
+   "addresses": [
+    "Fokke Simonszstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000996988"
+    },
+    {
+     "address": "Fokke Simonszstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012082739"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168106",
+   "addresses": [
+    "Fokke Simonszstraat 39",
+    "Fokke Simonszstraat 39A",
+    "Fokke Simonszstraat 39B",
+    "Fokke Simonszstraat 39C",
+    "Fokke Simonszstraat 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 39-H",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000637929"
+    },
+    {
+     "address": "Fokke Simonszstraat 39A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 19,
+     "bagId": "0363010011909492"
+    },
+    {
+     "address": "Fokke Simonszstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010011909493"
+    },
+    {
+     "address": "Fokke Simonszstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909494"
+    },
+    {
+     "address": "Fokke Simonszstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909495"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168105",
+   "addresses": [
+    "Fokke Simonszstraat 41",
+    "Fokke Simonszstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 41-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000637936"
+    },
+    {
+     "address": "Fokke Simonszstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000637942"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168104",
+   "addresses": [
+    "Fokke Simonszstraat 45",
+    "Fokke Simonszstraat 47",
+    "Fokke Simonszstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000682524"
+    },
+    {
+     "address": "Fokke Simonszstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000682525"
+    },
+    {
+     "address": "Fokke Simonszstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000682526"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179525",
+   "addresses": [
+    "Fokke Simonszstraat 51",
+    "Fokke Simonszstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000637954"
+    },
+    {
+     "address": "Fokke Simonszstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000637960"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178178",
+   "addresses": [
+    "Fokke Simonszstraat 55A",
+    "Fokke Simonszstraat 55B",
+    "Fokke Simonszstraat 55C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000989151"
+    },
+    {
+     "address": "Fokke Simonszstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989152"
+    },
+    {
+     "address": "Fokke Simonszstraat 55C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000989153"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179523",
+   "addresses": [
+    "Fokke Simonszstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000637968"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179524",
+   "addresses": [
+    "Fokke Simonszstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000637972"
+    },
+    {
+     "address": "Fokke Simonszstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012080329"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012247902",
+   "addresses": [
+    "Fokke Simonszstraat 61",
+    "Fokke Simonszstraat 61A",
+    "Fokke Simonszstraat 61B",
+    "Fokke Simonszstraat 61V",
+    "Fokke Simonszstraat 61W",
+    "Fokke Simonszstraat 61C",
+    "Fokke Simonszstraat 61D",
+    "Fokke Simonszstraat 61E",
+    "Fokke Simonszstraat 61G",
+    "Fokke Simonszstraat 61H",
+    "Fokke Simonszstraat 61M",
+    "Fokke Simonszstraat 61N",
+    "Fokke Simonszstraat 61P",
+    "Fokke Simonszstraat 61R",
+    "Fokke Simonszstraat 61S",
+    "Fokke Simonszstraat 61T",
+    "Fokke Simonszstraat 61U",
+    "Fokke Simonszstraat 61L",
+    "Fokke Simonszstraat 61F",
+    "Fokke Simonszstraat 61K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fokke Simonszstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 445,
+     "bagId": "0363010000637979"
+    },
+    {
+     "address": "Fokke Simonszstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010012110062"
+    },
+    {
+     "address": "Fokke Simonszstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010012110063"
+    },
+    {
+     "address": "Fokke Simonszstraat 61V",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012110064"
+    },
+    {
+     "address": "Fokke Simonszstraat 61W",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012110065"
+    },
+    {
+     "address": "Fokke Simonszstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012110066"
+    },
+    {
+     "address": "Fokke Simonszstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012110067"
+    },
+    {
+     "address": "Fokke Simonszstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012110068"
+    },
+    {
+     "address": "Fokke Simonszstraat 61G",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012110070"
+    },
+    {
+     "address": "Fokke Simonszstraat 61H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012110071"
+    },
+    {
+     "address": "Fokke Simonszstraat 61M",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012110074"
+    },
+    {
+     "address": "Fokke Simonszstraat 61N",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012110075"
+    },
+    {
+     "address": "Fokke Simonszstraat 61P",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012110076"
+    },
+    {
+     "address": "Fokke Simonszstraat 61R",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012110077"
+    },
+    {
+     "address": "Fokke Simonszstraat 61S",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012110078"
+    },
+    {
+     "address": "Fokke Simonszstraat 61T",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012110079"
+    },
+    {
+     "address": "Fokke Simonszstraat 61U",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012110080"
+    },
+    {
+     "address": "Fokke Simonszstraat 61L",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012110073"
+    },
+    {
+     "address": "Fokke Simonszstraat 61F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012110069"
+    },
+    {
+     "address": "Fokke Simonszstraat 61K",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012110072"
+    }
+   ],
+   "units": 20,
+   "osm": []
+  }
+ ]
+}

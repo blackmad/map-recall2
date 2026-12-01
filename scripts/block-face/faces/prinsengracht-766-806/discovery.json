@@ -1,0 +1,1990 @@
+{
+ "street": "Prinsengracht",
+ "seed": "0363100012178565",
+ "members": [
+  "0363100012178605",
+  "0363100012178598",
+  "0363100012178603",
+  "0363100012178602",
+  "0363100012178601",
+  "0363100012178518",
+  "0363100012178517",
+  "0363100012178520",
+  "0363100012178519",
+  "0363100012178522",
+  "0363100012178523",
+  "0363100012171006",
+  "0363100012171018",
+  "0363100012178564",
+  "0363100012178565"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012178605 (face continues: 178524 178528 178525 178599)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012178565 (face continues: 171007 171008 178560 178566 171729 171003 171004 178562)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167474",
+   "reason": "frontage 49.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167475",
+   "reason": "frontage 76.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167480",
+   "reason": "frontage 37.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167488",
+   "reason": "frontage 118.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167489",
+   "reason": "frontage 124.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167490",
+   "reason": "frontage 121.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167491",
+   "reason": "frontage 120.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168101",
+   "reason": "frontage 165.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168102",
+   "reason": "frontage 154.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168109",
+   "reason": "frontage 30.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168240",
+   "reason": "frontage 56.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168241",
+   "reason": "frontage 30.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168246",
+   "reason": "frontage 94.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168315",
+   "reason": "frontage 122.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168316",
+   "reason": "frontage 153.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012168318",
+   "reason": "frontage 57.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012169155",
+   "reason": "frontage 122.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012169157",
+   "reason": "frontage 129.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171005",
+   "reason": "sightline to Prinsengracht crosses 0363100012178562"
+  },
+  {
+   "pandId": "0363100012171021",
+   "reason": "frontage 38.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012169152",
+   "reason": "frontage 160.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012169078",
+   "reason": "frontage 182.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012169151",
+   "reason": "frontage 177.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012169207",
+   "reason": "frontage 100.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012170915",
+   "reason": "frontage 77.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012170916",
+   "reason": "frontage 77.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012170917",
+   "reason": "frontage 48.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012170920",
+   "reason": "frontage 77.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012170921",
+   "reason": "frontage 77.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171002",
+   "reason": "frontage 58.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171009",
+   "reason": "frontage 144.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171010",
+   "reason": "frontage 34.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171011",
+   "reason": "frontage 80.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171012",
+   "reason": "frontage 57.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171013",
+   "reason": "frontage 31.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171014",
+   "reason": "frontage 35.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171015",
+   "reason": "frontage 31.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171016",
+   "reason": "frontage 35.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171017",
+   "reason": "sightline to Prinsengracht crosses 0363100012171006"
+  },
+  {
+   "pandId": "0363100012171019",
+   "reason": "frontage 36.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171022",
+   "reason": "frontage 46.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171023",
+   "reason": "frontage 122.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171043",
+   "reason": "frontage 32.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171044",
+   "reason": "frontage 120.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171045",
+   "reason": "frontage 120.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171046",
+   "reason": "frontage 118.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171051",
+   "reason": "frontage 134.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171052",
+   "reason": "frontage 121.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171718",
+   "reason": "frontage 110.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171719",
+   "reason": "sightline to Prinsengracht crosses 0363100012180121"
+  },
+  {
+   "pandId": "0363100012171720",
+   "reason": "frontage 104.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171230",
+   "reason": "frontage 193.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171233",
+   "reason": "frontage 175.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171048",
+   "reason": "frontage 75.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171049",
+   "reason": "frontage 99.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171053",
+   "reason": "frontage 120.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171054",
+   "reason": "frontage 121.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171055",
+   "reason": "frontage 121.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171056",
+   "reason": "frontage 121.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171059",
+   "reason": "frontage 75.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171229",
+   "reason": "frontage 187.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171725",
+   "reason": "frontage 144.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171726",
+   "reason": "frontage 171.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171728",
+   "reason": "frontage 32.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171730",
+   "reason": "frontage 72.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171769",
+   "reason": "frontage 72.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171770",
+   "reason": "frontage 56.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171771",
+   "reason": "frontage 70.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171772",
+   "reason": "frontage 65.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171773",
+   "reason": "frontage 93.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171774",
+   "reason": "frontage 35.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171775",
+   "reason": "frontage 31.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171776",
+   "reason": "frontage 39.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171777",
+   "reason": "frontage 56.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171778",
+   "reason": "frontage 61.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171779",
+   "reason": "frontage 70.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171780",
+   "reason": "frontage 79.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171781",
+   "reason": "frontage 82.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171782",
+   "reason": "frontage 74.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171783",
+   "reason": "frontage 93.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171861",
+   "reason": "frontage 68.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171931",
+   "reason": "sightline to Prinsengracht crosses 0363100012178082"
+  },
+  {
+   "pandId": "0363100012171934",
+   "reason": "frontage 34.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177802",
+   "reason": "frontage 146.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177808",
+   "reason": "frontage 162.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177810",
+   "reason": "frontage 37.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177811",
+   "reason": "frontage 43.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177812",
+   "reason": "frontage 46.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177813",
+   "reason": "frontage 59.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177833",
+   "reason": "frontage 64.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177834",
+   "reason": "frontage 89.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177835",
+   "reason": "frontage 85.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177836",
+   "reason": "frontage 81.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177837",
+   "reason": "frontage 77.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177840",
+   "reason": "frontage 58.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177844",
+   "reason": "frontage 90.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177845",
+   "reason": "frontage 59.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177846",
+   "reason": "frontage 43.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177847",
+   "reason": "frontage 44.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177848",
+   "reason": "frontage 91.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177849",
+   "reason": "frontage 100.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177850",
+   "reason": "frontage 96.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177851",
+   "reason": "frontage 92.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177852",
+   "reason": "frontage 82.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177854",
+   "reason": "frontage 32.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177805",
+   "reason": "frontage 188.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171935",
+   "reason": "frontage 44.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171936",
+   "reason": "frontage 59.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171937",
+   "reason": "frontage 77.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012171938",
+   "reason": "sightline to Prinsengracht crosses 0363100012171939"
+  },
+  {
+   "pandId": "0363100012171939",
+   "reason": "sightline to Prinsengracht crosses 0363100012171940"
+  },
+  {
+   "pandId": "0363100012171940",
+   "reason": "sightline to Prinsengracht crosses 0363100012171941"
+  },
+  {
+   "pandId": "0363100012171941",
+   "reason": "sightline to Prinsengracht crosses 0363100012171942"
+  },
+  {
+   "pandId": "0363100012171943",
+   "reason": "sightline to Prinsengracht crosses 0363100012171941"
+  },
+  {
+   "pandId": "0363100012171944",
+   "reason": "frontage 88.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012172020",
+   "reason": "frontage 77.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012172021",
+   "reason": "frontage 77.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177796",
+   "reason": "frontage 145.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177797",
+   "reason": "frontage 144.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177798",
+   "reason": "frontage 150.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177799",
+   "reason": "frontage 159.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177800",
+   "reason": "frontage 164.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177801",
+   "reason": "frontage 145.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177806",
+   "reason": "frontage 178.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177807",
+   "reason": "frontage 169.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177809",
+   "reason": "sightline to Prinsengracht crosses 0363100012178560"
+  },
+  {
+   "pandId": "0363100012177838",
+   "reason": "frontage 59.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177839",
+   "reason": "frontage 79.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177841",
+   "reason": "frontage 58.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177842",
+   "reason": "frontage 58.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177843",
+   "reason": "frontage 58.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012177853",
+   "reason": "frontage 77.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178482",
+   "reason": "sightline to Prinsengracht crosses 0363100012171005"
+  },
+  {
+   "pandId": "0363100012178483",
+   "reason": "sightline to Prinsengracht crosses 0363100012171005"
+  },
+  {
+   "pandId": "0363100012178484",
+   "reason": "sightline to Prinsengracht crosses 0363100012171005"
+  },
+  {
+   "pandId": "0363100012178073",
+   "reason": "frontage 52.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178074",
+   "reason": "frontage 54.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178075",
+   "reason": "frontage 47.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178076",
+   "reason": "frontage 54.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178079",
+   "reason": "sightline to Prinsengracht crosses 0363100012178086"
+  },
+  {
+   "pandId": "0363100012178080",
+   "reason": "frontage 37.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178081",
+   "reason": "frontage 48.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178160",
+   "reason": "frontage 115.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178161",
+   "reason": "frontage 87.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178347",
+   "reason": "frontage 152.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178348",
+   "reason": "frontage 177.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178349",
+   "reason": "frontage 184.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178424",
+   "reason": "frontage 167.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178425",
+   "reason": "frontage 144.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178426",
+   "reason": "frontage 178.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178428",
+   "reason": "frontage 57.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178429",
+   "reason": "frontage 57.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178430",
+   "reason": "frontage 87.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178431",
+   "reason": "frontage 79.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178432",
+   "reason": "frontage 86.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178433",
+   "reason": "frontage 85.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178434",
+   "reason": "frontage 72.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178435",
+   "reason": "frontage 72.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178436",
+   "reason": "frontage 85.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178437",
+   "reason": "frontage 57.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178438",
+   "reason": "frontage 82.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178439",
+   "reason": "frontage 90.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178440",
+   "reason": "frontage 83.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178441",
+   "reason": "frontage 81.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178442",
+   "reason": "frontage 87.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178443",
+   "reason": "frontage 57.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178444",
+   "reason": "frontage 57.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178505",
+   "reason": "frontage 59.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178506",
+   "reason": "frontage 57.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178508",
+   "reason": "frontage 57.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178509",
+   "reason": "frontage 57.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178510",
+   "reason": "sightline to Prinsengracht crosses 0363100012178599"
+  },
+  {
+   "pandId": "0363100012178511",
+   "reason": "frontage 34.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178512",
+   "reason": "frontage 31.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178513",
+   "reason": "frontage 34.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178514",
+   "reason": "frontage 30.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178515",
+   "reason": "frontage 38.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178516",
+   "reason": "frontage 31.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178551",
+   "reason": "frontage 100.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178555",
+   "reason": "frontage 73.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178556",
+   "reason": "frontage 69.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178561",
+   "reason": "frontage 34.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178563",
+   "reason": "frontage 39.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178568",
+   "reason": "frontage 75.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178569",
+   "reason": "frontage 92.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178572",
+   "reason": "frontage 75.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178576",
+   "reason": "frontage 75.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178577",
+   "reason": "frontage 75.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178578",
+   "reason": "frontage 74.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178579",
+   "reason": "frontage 81.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178580",
+   "reason": "frontage 87.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178581",
+   "reason": "frontage 90.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178582",
+   "reason": "frontage 97.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178583",
+   "reason": "frontage 103.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178584",
+   "reason": "frontage 110.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178585",
+   "reason": "frontage 115.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178586",
+   "reason": "frontage 121.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178587",
+   "reason": "frontage 125.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178588",
+   "reason": "frontage 126.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178589",
+   "reason": "frontage 135.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178521",
+   "reason": "sightline to Prinsengracht crosses 0363100012178523"
+  },
+  {
+   "pandId": "0363100012178526",
+   "reason": "sightline to Prinsengracht crosses 0363100012178524"
+  },
+  {
+   "pandId": "0363100012178527",
+   "reason": "frontage 32.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178552",
+   "reason": "frontage 32.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178553",
+   "reason": "sightline to Prinsengracht crosses 0363100012178566"
+  },
+  {
+   "pandId": "0363100012178554",
+   "reason": "frontage 58.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178557",
+   "reason": "frontage 58.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178558",
+   "reason": "frontage 40.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178559",
+   "reason": "frontage 58.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178567",
+   "reason": "frontage 75.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178570",
+   "reason": "frontage 35.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178573",
+   "reason": "frontage 75.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178574",
+   "reason": "frontage 76.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178575",
+   "reason": "frontage 75.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178591",
+   "reason": "frontage 44.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178592",
+   "reason": "frontage 73.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178593",
+   "reason": "frontage 74.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178594",
+   "reason": "frontage 52.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178595",
+   "reason": "frontage 58.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178590",
+   "reason": "frontage 92.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178596",
+   "reason": "sightline to Prinsengracht crosses 0363100012178524"
+  },
+  {
+   "pandId": "0363100012178597",
+   "reason": "sightline to Prinsengracht crosses 0363100012178524"
+  },
+  {
+   "pandId": "0363100012178600",
+   "reason": "sightline to Prinsengracht crosses 0363100012178524"
+  },
+  {
+   "pandId": "0363100012178604",
+   "reason": "sightline to Prinsengracht crosses 0363100012178524"
+  },
+  {
+   "pandId": "0363100012178606",
+   "reason": "frontage 35.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178607",
+   "reason": "frontage 58.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178608",
+   "reason": "sightline to Prinsengracht crosses 0363100012169153"
+  },
+  {
+   "pandId": "0363100012178610",
+   "reason": "frontage 51.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178611",
+   "reason": "frontage 55.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178612",
+   "reason": "frontage 60.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178613",
+   "reason": "frontage 77.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178614",
+   "reason": "frontage 80.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178615",
+   "reason": "frontage 77.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178616",
+   "reason": "frontage 84.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178617",
+   "reason": "frontage 46.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178618",
+   "reason": "frontage 40.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178664",
+   "reason": "frontage 76.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178687",
+   "reason": "frontage 34.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178688",
+   "reason": "frontage 39.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178689",
+   "reason": "frontage 30.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178690",
+   "reason": "frontage 34.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178691",
+   "reason": "frontage 76.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178692",
+   "reason": "frontage 76.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178693",
+   "reason": "frontage 76.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178694",
+   "reason": "frontage 96.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178695",
+   "reason": "frontage 96.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178696",
+   "reason": "frontage 52.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178697",
+   "reason": "frontage 52.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178698",
+   "reason": "sightline to Prinsengracht crosses 0363100012178709"
+  },
+  {
+   "pandId": "0363100012178699",
+   "reason": "frontage 75.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178700",
+   "reason": "frontage 76.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178701",
+   "reason": "frontage 76.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178702",
+   "reason": "frontage 76.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178703",
+   "reason": "frontage 77.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178704",
+   "reason": "frontage 83.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178705",
+   "reason": "frontage 88.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178706",
+   "reason": "frontage 97.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179243",
+   "reason": "frontage 76.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179516",
+   "reason": "frontage 154.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179692",
+   "reason": "sightline to Prinsengracht crosses 0363100012180194"
+  },
+  {
+   "pandId": "0363100012179700",
+   "reason": "sightline to Prinsengracht crosses 0363100012179767"
+  },
+  {
+   "pandId": "0363100012179766",
+   "reason": "frontage 31.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179767",
+   "reason": "sightline to Prinsengracht crosses 0363100012180116"
+  },
+  {
+   "pandId": "0363100012179768",
+   "reason": "sightline to Prinsengracht crosses 0363100012179767"
+  },
+  {
+   "pandId": "0363100012179769",
+   "reason": "sightline to Prinsengracht crosses 0363100012179767"
+  },
+  {
+   "pandId": "0363100012179771",
+   "reason": "frontage 76.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179773",
+   "reason": "frontage 98.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179774",
+   "reason": "frontage 101.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179775",
+   "reason": "frontage 104.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179777",
+   "reason": "frontage 118.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179778",
+   "reason": "frontage 111.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179801",
+   "reason": "frontage 122.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179802",
+   "reason": "frontage 129.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179803",
+   "reason": "frontage 122.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179864",
+   "reason": "frontage 124.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179865",
+   "reason": "frontage 108.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179866",
+   "reason": "frontage 76.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179867",
+   "reason": "frontage 76.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179868",
+   "reason": "frontage 86.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179869",
+   "reason": "frontage 89.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179870",
+   "reason": "frontage 94.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179871",
+   "reason": "frontage 76.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179872",
+   "reason": "frontage 76.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179873",
+   "reason": "frontage 81.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178707",
+   "reason": "frontage 96.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178708",
+   "reason": "sightline to Prinsengracht crosses 0363100012171932"
+  },
+  {
+   "pandId": "0363100012178709",
+   "reason": "sightline to Prinsengracht crosses 0363100012178710"
+  },
+  {
+   "pandId": "0363100012178710",
+   "reason": "sightline to Prinsengracht crosses 0363100012178778"
+  },
+  {
+   "pandId": "0363100012178779",
+   "reason": "sightline to Prinsengracht crosses 0363100012178778"
+  },
+  {
+   "pandId": "0363100012178780",
+   "reason": "sightline to Prinsengracht crosses 0363100012171932"
+  },
+  {
+   "pandId": "0363100012178781",
+   "reason": "sightline to Prinsengracht crosses 0363100012169153"
+  },
+  {
+   "pandId": "0363100012178782",
+   "reason": "frontage 77.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178783",
+   "reason": "frontage 61.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178784",
+   "reason": "frontage 77.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012178785",
+   "reason": "frontage 45.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179938",
+   "reason": "frontage 76.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179939",
+   "reason": "frontage 76.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179940",
+   "reason": "frontage 76.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179941",
+   "reason": "frontage 76.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179942",
+   "reason": "frontage 76.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179943",
+   "reason": "frontage 50.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179944",
+   "reason": "frontage 55.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179945",
+   "reason": "frontage 54.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179946",
+   "reason": "frontage 53.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179948",
+   "reason": "frontage 48.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179949",
+   "reason": "frontage 50.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179950",
+   "reason": "frontage 50.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179978",
+   "reason": "frontage 150.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179979",
+   "reason": "frontage 159.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179980",
+   "reason": "frontage 152.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012179981",
+   "reason": "frontage 153.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180041",
+   "reason": "frontage 52.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180042",
+   "reason": "frontage 46.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180043",
+   "reason": "frontage 46.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180044",
+   "reason": "frontage 130.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180045",
+   "reason": "frontage 135.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180051",
+   "reason": "frontage 153.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180052",
+   "reason": "frontage 158.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180053",
+   "reason": "frontage 159.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180054",
+   "reason": "frontage 151.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180055",
+   "reason": "frontage 151.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180056",
+   "reason": "frontage 151.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180057",
+   "reason": "frontage 161.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180058",
+   "reason": "frontage 152.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180059",
+   "reason": "frontage 158.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180060",
+   "reason": "frontage 158.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180061",
+   "reason": "frontage 122.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180062",
+   "reason": "frontage 122.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180063",
+   "reason": "frontage 122.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180064",
+   "reason": "frontage 166.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180065",
+   "reason": "frontage 129.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180066",
+   "reason": "frontage 130.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180067",
+   "reason": "frontage 131.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180068",
+   "reason": "frontage 131.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180069",
+   "reason": "frontage 123.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180070",
+   "reason": "frontage 131.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180107",
+   "reason": "frontage 57.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180108",
+   "reason": "frontage 58.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180109",
+   "reason": "frontage 58.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180110",
+   "reason": "frontage 33.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180111",
+   "reason": "sightline to Prinsengracht crosses 0363100012171719"
+  },
+  {
+   "pandId": "0363100012180112",
+   "reason": "sightline to Prinsengracht crosses 0363100012171719"
+  },
+  {
+   "pandId": "0363100012180113",
+   "reason": "sightline to Prinsengracht crosses 0363100012171719"
+  },
+  {
+   "pandId": "0363100012180114",
+   "reason": "frontage 57.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180117",
+   "reason": "sightline to Prinsengracht crosses 0363100012179770"
+  },
+  {
+   "pandId": "0363100012180120",
+   "reason": "frontage 37.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180250",
+   "reason": "frontage 152.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180251",
+   "reason": "frontage 57.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180252",
+   "reason": "frontage 58.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180253",
+   "reason": "frontage 32.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180254",
+   "reason": "frontage 38.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180255",
+   "reason": "frontage 34.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180318",
+   "reason": "frontage 80.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180319",
+   "reason": "frontage 35.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180320",
+   "reason": "frontage 38.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180322",
+   "reason": "frontage 57.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180323",
+   "reason": "frontage 71.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180324",
+   "reason": "frontage 104.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180325",
+   "reason": "frontage 96.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180326",
+   "reason": "frontage 90.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180327",
+   "reason": "frontage 91.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180328",
+   "reason": "frontage 88.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180329",
+   "reason": "frontage 101.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180330",
+   "reason": "frontage 99.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180331",
+   "reason": "frontage 63.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180332",
+   "reason": "frontage 58.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012180333",
+   "reason": "frontage 58.9 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182334",
+   "reason": "frontage 79.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182335",
+   "reason": "frontage 93.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182341",
+   "reason": "frontage 55.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182412",
+   "reason": "frontage 35.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182413",
+   "reason": "frontage 32.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182416",
+   "reason": "frontage 31.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182417",
+   "reason": "frontage 32.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182418",
+   "reason": "frontage 35.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182419",
+   "reason": "frontage 35.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182420",
+   "reason": "sightline to Prinsengracht crosses 0363100012182590"
+  },
+  {
+   "pandId": "0363100012247902",
+   "reason": "frontage 129.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012251345",
+   "reason": "frontage 151.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012253760",
+   "reason": "frontage 59.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182665",
+   "reason": "sightline to Prinsengracht crosses 0363100012182663"
+  },
+  {
+   "pandId": "0363100012182666",
+   "reason": "frontage 30.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182667",
+   "reason": "frontage 34.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182668",
+   "reason": "frontage 38.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182670",
+   "reason": "frontage 41.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182671",
+   "reason": "frontage 31.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182672",
+   "reason": "frontage 55.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182673",
+   "reason": "frontage 55.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182674",
+   "reason": "frontage 55.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182675",
+   "reason": "frontage 62.1 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182676",
+   "reason": "frontage 55.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182677",
+   "reason": "frontage 55.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182863",
+   "reason": "frontage 41.7 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182864",
+   "reason": "frontage 55.0 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182941",
+   "reason": "frontage 42.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182948",
+   "reason": "frontage 52.8 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182949",
+   "reason": "frontage 50.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012182950",
+   "reason": "frontage 53.2 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012238658",
+   "reason": "frontage 162.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012251285",
+   "reason": "frontage 77.4 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012253805",
+   "reason": "frontage 84.6 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012255105",
+   "reason": "frontage 73.3 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012255106",
+   "reason": "frontage 73.5 m from Prinsengracht"
+  },
+  {
+   "pandId": "0363100012167487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168251",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169077",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169153",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171721",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171722",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171723",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171932",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171933",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171942",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178082",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178085",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178086",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178609",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179153",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179168",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179693",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179694",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179695",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179696",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179698",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179699",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179770",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178777",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178778",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180115",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180116",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180118",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180123",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180126",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180193",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182594",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182866",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182939",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182940",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182942",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182947",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012178605",
+   "alongM": -94.53,
+   "widthM": 6.21,
+   "eavesM": 14.56,
+   "roofMaxM": 14.76,
+   "storeys3dbag": 5,
+   "builtYear": 1948,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178598",
+   "alongM": -85.11,
+   "widthM": 12.64,
+   "eavesM": 12.71,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 4,
+   "builtYear": 1860,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178603",
+   "alongM": -75.65,
+   "widthM": 6.28,
+   "eavesM": 16.42,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1860,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178602",
+   "alongM": -70.56,
+   "widthM": 3.9,
+   "eavesM": 13.21,
+   "roofMaxM": 15.53,
+   "storeys3dbag": 4,
+   "builtYear": 1870,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178601",
+   "alongM": -66.2,
+   "widthM": 4.84,
+   "eavesM": 12.4,
+   "roofMaxM": 15.35,
+   "storeys3dbag": 4,
+   "builtYear": 1690,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178518",
+   "alongM": -61.84,
+   "widthM": 3.87,
+   "eavesM": 16.08,
+   "roofMaxM": 19.09,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178517",
+   "alongM": -55.73,
+   "widthM": 8.35,
+   "eavesM": 16.87,
+   "roofMaxM": 19.06,
+   "storeys3dbag": 5,
+   "builtYear": 1955,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178520",
+   "alongM": -49.42,
+   "widthM": 4.27,
+   "eavesM": 15.27,
+   "roofMaxM": 15.3,
+   "storeys3dbag": 5,
+   "builtYear": 1975,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178519",
+   "alongM": -44.16,
+   "widthM": 6.27,
+   "eavesM": 11.76,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 3,
+   "builtYear": 1975,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178522",
+   "alongM": -37.87,
+   "widthM": 6.32,
+   "eavesM": 12.97,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 5,
+   "builtYear": 1870,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178523",
+   "alongM": -31.59,
+   "widthM": 6.26,
+   "eavesM": 12.88,
+   "roofMaxM": 15.64,
+   "storeys3dbag": 5,
+   "builtYear": 1870,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171006",
+   "alongM": -24.52,
+   "widthM": 7.88,
+   "eavesM": 18.65,
+   "roofMaxM": 18.71,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171018",
+   "alongM": -16.13,
+   "widthM": 8.92,
+   "eavesM": 20.02,
+   "roofMaxM": 25.06,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178564",
+   "alongM": -7.38,
+   "widthM": 8.57,
+   "eavesM": 12.99,
+   "roofMaxM": 16.76,
+   "storeys3dbag": 4,
+   "builtYear": 1740,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178565",
+   "alongM": 0,
+   "widthM": 6.19,
+   "eavesM": 14.18,
+   "roofMaxM": 14.53,
+   "storeys3dbag": 4,
+   "builtYear": 1810,
+   "uncertainty": []
+  }
+ ]
+}

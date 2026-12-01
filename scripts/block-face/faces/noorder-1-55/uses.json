@@ -1,0 +1,447 @@
+{
+ "street": "Noorderstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168502",
+   "addresses": [
+    "Noorderstraat 1",
+    "Noorderstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 19",
+     "use": "kantoorfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000854664"
+    },
+    {
+     "address": "Noorderstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001020743"
+    },
+    {
+     "address": "Noorderstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001020744"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737949403,
+     "lngLat": [
+      4.891734,
+      52.3615553
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1017HM",
+      "addr:street": "Vijzelgracht",
+      "amenity": "pharmacy",
+      "check_date": "2024-05-30",
+      "healthcare": "pharmacy",
+      "name": "Koek, Schaeffer & van Tijen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.alphega-apotheek.nl/apotheek/apotheek-koek-schaeffer-van-tijen",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168503",
+   "addresses": [
+    "Noorderstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelgracht 17",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000992073"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11945638127,
+     "lngLat": [
+      4.8917916,
+      52.3616141
+     ],
+     "tags": {
+      "addr:housenumber": "17",
+      "addr:street": "Vijzelgracht",
+      "amenity": "restaurant",
+      "check_date": "2024-05-30",
+      "contact:facebook": "https://www.facebook.com/Trattoria-thats-amore-1430487680568306",
+      "contact:instagram": "https://www.instagram.com/trattoriathatsamore",
+      "cuisine": "italian",
+      "name": "Trattoria That's Amore",
+      "opening_hours": "Mo-Sa 12:00-22:00; Su off",
+      "phone": "+31 20 421 0712; +31 6 28711115",
+      "website": "https://www.trattoriathatsamore.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180082",
+   "addresses": [
+    "Noorderstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000753856"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737943368,
+     "lngLat": [
+      4.8921422,
+      52.361512
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1017TR",
+      "addr:street": "Noorderstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-06-19",
+      "cuisine": "steak_house",
+      "name": "Piet de Leeuw",
+      "opening_hours": "Mo-Su 17:00-22:30",
+      "phone": "+31 20 623 7181",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.pietdeleeuw.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179915",
+   "addresses": [
+    "Noorderstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000753859"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180004",
+   "addresses": [
+    "Noorderstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000753860"
+    },
+    {
+     "address": "Noorderstraat 15-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753861"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180005",
+   "addresses": [
+    "Noorderstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000753862"
+    },
+    {
+     "address": "Noorderstraat 17-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753863"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180081",
+   "addresses": [
+    "Noorderstraat 19",
+    "Noorderstraat 21",
+    "Noorderstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 19-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000753864"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737949599,
+     "lngLat": [
+      4.8924177,
+      52.3614727
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-H",
+      "addr:postcode": "1017TR",
+      "addr:street": "Noorderstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-06-19",
+      "cuisine": "thai",
+      "name": "Sukhothai Thanee",
+      "opening_hours": "Th-Mo 17:30-22:00",
+      "phone": "+31 20 786 6419",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://sukhothaithanee.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179997",
+   "addresses": [
+    "Noorderstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 25-H",
+     "use": "industriefunctie",
+     "areaM2": 94,
+     "bagId": "0363010000753874"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179994",
+   "addresses": [
+    "Noorderstraat 27A",
+    "Noorderstraat 27B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001025384"
+    },
+    {
+     "address": "Noorderstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001025385"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179995",
+   "addresses": [
+    "Noorderstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 29-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000753882"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179996",
+   "addresses": [
+    "Noorderstraat 31A",
+    "Noorderstraat 31B",
+    "Noorderstraat 31C",
+    "Noorderstraat 31D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000951458"
+    },
+    {
+     "address": "Noorderstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000951459"
+    },
+    {
+     "address": "Noorderstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000951460"
+    },
+    {
+     "address": "Noorderstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000951461"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179993",
+   "addresses": [
+    "Noorderstraat 33",
+    "Noorderstraat 35",
+    "Noorderstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 33-H",
+     "use": "industriefunctie",
+     "areaM2": 203,
+     "bagId": "0363010000753889"
+    },
+    {
+     "address": "Noorderstraat 35-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005077"
+    },
+    {
+     "address": "Noorderstraat 37-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005092"
+    },
+    {
+     "address": "Noorderstraat 33-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 202,
+     "bagId": "0363010011211642"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168100",
+   "addresses": [
+    "Noorderstraat 39B",
+    "Noorderstraat 39D",
+    "Noorderstraat 39G",
+    "Noorderstraat 39H",
+    "Noorderstraat 39A",
+    "Noorderstraat 39E",
+    "Noorderstraat 39F",
+    "Noorderstraat 39C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000753895"
+    },
+    {
+     "address": "Noorderstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000753897"
+    },
+    {
+     "address": "Noorderstraat 39G",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000753900"
+    },
+    {
+     "address": "Noorderstraat 39H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000785169"
+    },
+    {
+     "address": "Noorderstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000753894"
+    },
+    {
+     "address": "Noorderstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000753898"
+    },
+    {
+     "address": "Noorderstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000753899"
+    },
+    {
+     "address": "Noorderstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000753896"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

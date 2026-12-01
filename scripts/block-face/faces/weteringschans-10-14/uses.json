@@ -1,0 +1,113 @@
+{
+ "street": "Weteringschans",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172138",
+   "addresses": [
+    "Weteringschans 14A",
+    "Weteringschans 14C",
+    "Weteringschans 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 14A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000867195"
+    },
+    {
+     "address": "Weteringschans 14C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000867197"
+    },
+    {
+     "address": "Weteringschans 14B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000867196"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172133",
+   "addresses": [
+    "Weteringschans 12A",
+    "Weteringschans 12B",
+    "Weteringschans 12C",
+    "Weteringschans 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 12A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000867210"
+    },
+    {
+     "address": "Weteringschans 12B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000941557"
+    },
+    {
+     "address": "Weteringschans 12C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000941558"
+    },
+    {
+     "address": "Weteringschans 12D",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000941559"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4118753540,
+     "lngLat": [
+      4.8849171,
+      52.3618999
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172132",
+   "addresses": [
+    "Weteringschans 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weteringschans 10",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000867182"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

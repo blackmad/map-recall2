@@ -1,0 +1,115 @@
+{
+ "face": "utrechtsedwars-10-20",
+ "image": "staging/block-face/utrechtsedwars-10-20/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 496,
+ "height": 701,
+ "groundNAP": 0.219,
+ "heightM": 17.53,
+ "frame": {
+  "midRD": [
+   121592.89125,
+   486013.2208333334
+  ],
+  "uRD": [
+   -0.9577246040042212,
+   -0.28768660532766877
+  ],
+  "nRD": [
+   -0.28768660532766877,
+   0.9577246040042212
+  ]
+ },
+ "x0M": -6.4,
+ "x1M": 6.01,
+ "date": "2024-12-03",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012177843",
+   "x0M": -6.4,
+   "x1M": -1.88,
+   "px": [
+    0,
+    181
+   ],
+   "date": "2022-12-15",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002865_pano_0008_000063",
+     "timestamp": "2022-12-15T11:48:50.939090Z",
+     "distanceM": 5.3,
+     "obliquityDeg": 39.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177842",
+   "x0M": -1.88,
+   "x1M": 2.07,
+   "px": [
+    181,
+    339
+   ],
+   "date": "2024-12-03",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177840",
+   "x0M": 2.07,
+   "x1M": 6.01,
+   "px": [
+    339,
+    496
+   ],
+   "date": "2024-12-03",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2016-08-15": 0,
+  "2024-12-03": 0,
+  "2020-04-29": 0,
+  "2025-07-14": 0,
+  "2022-10-07": 0,
+  "2021-12-29": 0,
+  "2019-01-11": 0,
+  "2021-03-15": 0,
+  "2018-11-21": 0,
+  "2022-12-15": 0,
+  "2020-01-08": 0,
+  "2020-01-27": 0,
+  "2023-03-20": 0,
+  "2019-05-10": 0,
+  "2023-02-20": 0,
+  "2023-03-06": 0,
+  "2023-02-27": 0,
+  "2022-04-22": 0,
+  "2023-01-30": 0,
+  "2023-03-13": 0,
+  "2023-03-27": 0,
+  "2023-01-11": 0,
+  "2023-02-13": 0,
+  "2021-01-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012177842",
+   "0363100012177840"
+  ],
+  "seen": 0.3333333333333333
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 177842, 177840"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

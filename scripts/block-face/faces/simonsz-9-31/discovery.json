@@ -1,0 +1,580 @@
+{
+ "street": "Fokke Simonszstraat",
+ "seed": "0363100012179828",
+ "members": [
+  "0363100012179828",
+  "0363100012179899",
+  "0363100012179898",
+  "0363100012179896",
+  "0363100012179895",
+  "0363100012179831",
+  "0363100012179830",
+  "0363100012179913",
+  "0363100012179900"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179828 (face continues: 175483 168493 179911)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179900 (face continues: 168386)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165041",
+   "reason": "frontage 92.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168097",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168103"
+  },
+  {
+   "pandId": "0363100012168098",
+   "reason": "frontage 42.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168100",
+   "reason": "frontage 110.4 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168249",
+   "reason": "frontage 39.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168254",
+   "reason": "frontage 108.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168490",
+   "reason": "frontage 44.1 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168491",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168493"
+  },
+  {
+   "pandId": "0363100012168495",
+   "reason": "frontage 91.0 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168496",
+   "reason": "frontage 84.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168497",
+   "reason": "frontage 88.9 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168500",
+   "reason": "frontage 76.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168501",
+   "reason": "frontage 68.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175474",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168284"
+  },
+  {
+   "pandId": "0363100012175476",
+   "reason": "frontage 31.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175478",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012175483"
+  },
+  {
+   "pandId": "0363100012175479",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168493"
+  },
+  {
+   "pandId": "0363100012175480",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012175478"
+  },
+  {
+   "pandId": "0363100012175481",
+   "reason": "frontage 44.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175482",
+   "reason": "frontage 52.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175541",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012175483"
+  },
+  {
+   "pandId": "0363100012175542",
+   "reason": "frontage 60.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175543",
+   "reason": "no frontage on Fokke Simonszstraat: No footprint edge faces Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175545",
+   "reason": "frontage 57.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175547",
+   "reason": "frontage 64.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175548",
+   "reason": "frontage 53.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175717",
+   "reason": "frontage 75.0 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175719",
+   "reason": "frontage 70.4 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175720",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012175478"
+  },
+  {
+   "pandId": "0363100012175721",
+   "reason": "no frontage on Fokke Simonszstraat: No footprint edge faces Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175724",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168493"
+  },
+  {
+   "pandId": "0363100012175725",
+   "reason": "no frontage on Fokke Simonszstraat: No footprint edge faces Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175791",
+   "reason": "no frontage on Fokke Simonszstraat: No footprint edge faces Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175794",
+   "reason": "frontage 31.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175795",
+   "reason": "no frontage on Fokke Simonszstraat: No footprint edge faces Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175796",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012175483"
+  },
+  {
+   "pandId": "0363100012168178",
+   "reason": "frontage 62.1 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168275",
+   "reason": "frontage 68.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175475",
+   "reason": "frontage 68.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175477",
+   "reason": "frontage 82.3 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012175973",
+   "reason": "frontage 91.1 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012176742",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168285"
+  },
+  {
+   "pandId": "0363100012176743",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168285"
+  },
+  {
+   "pandId": "0363100012178183",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168103"
+  },
+  {
+   "pandId": "0363100012179120",
+   "reason": "frontage 87.1 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179121",
+   "reason": "frontage 39.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179205",
+   "reason": "frontage 109.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179520",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168103"
+  },
+  {
+   "pandId": "0363100012179739",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179740"
+  },
+  {
+   "pandId": "0363100012179740",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179741"
+  },
+  {
+   "pandId": "0363100012179742",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179740"
+  },
+  {
+   "pandId": "0363100012179746",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179811"
+  },
+  {
+   "pandId": "0363100012179747",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179810"
+  },
+  {
+   "pandId": "0363100012179810",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179811"
+  },
+  {
+   "pandId": "0363100012179820",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179818"
+  },
+  {
+   "pandId": "0363100012179822",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179827"
+  },
+  {
+   "pandId": "0363100012179823",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179896"
+  },
+  {
+   "pandId": "0363100012179824",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179895"
+  },
+  {
+   "pandId": "0363100012179825",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179831"
+  },
+  {
+   "pandId": "0363100012179826",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179830"
+  },
+  {
+   "pandId": "0363100012179827",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179911"
+  },
+  {
+   "pandId": "0363100012179829",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179899"
+  },
+  {
+   "pandId": "0363100012179897",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179828"
+  },
+  {
+   "pandId": "0363100012179901",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179900"
+  },
+  {
+   "pandId": "0363100012179902",
+   "reason": "frontage 43.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179903",
+   "reason": "frontage 41.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179904",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168493"
+  },
+  {
+   "pandId": "0363100012176741",
+   "reason": "frontage 78.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012176744",
+   "reason": "frontage 74.0 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179812",
+   "reason": "frontage 64.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179814",
+   "reason": "frontage 68.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179815",
+   "reason": "frontage 64.9 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179816",
+   "reason": "frontage 65.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179817",
+   "reason": "frontage 65.6 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179905",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179898"
+  },
+  {
+   "pandId": "0363100012179907",
+   "reason": "frontage 43.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179908",
+   "reason": "frontage 45.7 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179909",
+   "reason": "frontage 41.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179910",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179911"
+  },
+  {
+   "pandId": "0363100012179912",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179900"
+  },
+  {
+   "pandId": "0363100012179993",
+   "reason": "frontage 111.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012179996",
+   "reason": "frontage 112.3 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012180103",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012180171"
+  },
+  {
+   "pandId": "0363100012180172",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012180173"
+  },
+  {
+   "pandId": "0363100012180174",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179743"
+  },
+  {
+   "pandId": "0363100012180175",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179744"
+  },
+  {
+   "pandId": "0363100012180176",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012179745"
+  },
+  {
+   "pandId": "0363100012180417",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168386"
+  },
+  {
+   "pandId": "0363100012180420",
+   "reason": "sightline to Fokke Simonszstraat crosses 0363100012168386"
+  },
+  {
+   "pandId": "0363100012184747",
+   "reason": "frontage 30.1 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012252762",
+   "reason": "frontage 84.8 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100100091869",
+   "reason": "frontage 41.9 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012180097",
+   "reason": "frontage 62.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012180098",
+   "reason": "frontage 62.9 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012180099",
+   "reason": "frontage 63.2 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012180100",
+   "reason": "frontage 63.5 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012180101",
+   "reason": "frontage 63.7 m from Fokke Simonszstraat"
+  },
+  {
+   "pandId": "0363100012168103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168284",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168285",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168488",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168499",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179741",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179743",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179745",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179811",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179821",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180102",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180173",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179828",
+   "alongM": 0,
+   "widthM": 11.03,
+   "eavesM": 13.35,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179899",
+   "alongM": 8.36,
+   "widthM": 5.69,
+   "eavesM": 11.34,
+   "roofMaxM": 14.28,
+   "storeys3dbag": 4,
+   "builtYear": 1846,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179898",
+   "alongM": 13.62,
+   "widthM": 4.82,
+   "eavesM": 14.48,
+   "roofMaxM": 15.52,
+   "storeys3dbag": 5,
+   "builtYear": 1856,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179896",
+   "alongM": 18.37,
+   "widthM": 4.67,
+   "eavesM": 14.5,
+   "roofMaxM": 15.6,
+   "storeys3dbag": 5,
+   "builtYear": 1850,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179895",
+   "alongM": 23.03,
+   "widthM": 4.65,
+   "eavesM": 14.4,
+   "roofMaxM": 15.44,
+   "storeys3dbag": 5,
+   "builtYear": 1851,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179831",
+   "alongM": 27.66,
+   "widthM": 4.6,
+   "eavesM": 14.42,
+   "roofMaxM": 15.51,
+   "storeys3dbag": 5,
+   "builtYear": 1854,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179830",
+   "alongM": 32.32,
+   "widthM": 4.73,
+   "eavesM": 14.39,
+   "roofMaxM": 15.44,
+   "storeys3dbag": 5,
+   "builtYear": 1861,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179913",
+   "alongM": 40.15,
+   "widthM": 10.92,
+   "eavesM": 12.64,
+   "roofMaxM": 16.99,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179900",
+   "alongM": 51.96,
+   "widthM": 12.33,
+   "eavesM": 5.53,
+   "roofMaxM": 5.58,
+   "storeys3dbag": 2,
+   "builtYear": 1989,
+   "uncertainty": []
+  }
+ ]
+}

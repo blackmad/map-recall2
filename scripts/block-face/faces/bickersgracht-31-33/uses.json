@@ -1,0 +1,41 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167844",
+   "addresses": [
+    "Bickersgracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 31",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000821174"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167845",
+   "addresses": [
+    "Bickersgracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 33",
+     "use": "industriefunctie",
+     "areaM2": 137,
+     "bagId": "0363010000821175"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

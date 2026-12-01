@@ -1,0 +1,233 @@
+{
+ "street": "Vierwindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176996",
+   "addresses": [
+    "Vierwindenstraat 21",
+    "Vierwindenstraat 23",
+    "Vierwindenstraat 25",
+    "Vierwindenstraat 27",
+    "Vierwindenstraat 29",
+    "Vierwindenstraat 31",
+    "Vierwindenstraat 33",
+    "Vierwindenstraat 35",
+    "Vierwindenstraat 37",
+    "Vierwindenstraat 39",
+    "Vierwindenstraat 41",
+    "Vierwindenstraat 43",
+    "Vierwindenstraat 45",
+    "Vierwindenstraat 47",
+    "Vierwindenstraat 49",
+    "Vierwindenstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000854461"
+    },
+    {
+     "address": "Vierwindenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000854463"
+    },
+    {
+     "address": "Vierwindenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000854467"
+    },
+    {
+     "address": "Vierwindenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000854469"
+    },
+    {
+     "address": "Vierwindenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000854471"
+    },
+    {
+     "address": "Vierwindenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000854473"
+    },
+    {
+     "address": "Vierwindenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000854475"
+    },
+    {
+     "address": "Vierwindenstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000854481"
+    },
+    {
+     "address": "Vierwindenstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000854485"
+    },
+    {
+     "address": "Vierwindenstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000854487"
+    },
+    {
+     "address": "Vierwindenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000854459"
+    },
+    {
+     "address": "Vierwindenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000854477"
+    },
+    {
+     "address": "Vierwindenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000854479"
+    },
+    {
+     "address": "Vierwindenstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000854483"
+    },
+    {
+     "address": "Vierwindenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000854457"
+    },
+    {
+     "address": "Vierwindenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000854465"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14019550265,
+     "lngLat": [
+      4.8875582,
+      52.3876664
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10928",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176986",
+   "addresses": [
+    "Vierwindenstraat 53",
+    "Vierwindenstraat 55",
+    "Vierwindenstraat 57",
+    "Vierwindenstraat 59",
+    "Vierwindenstraat 61",
+    "Vierwindenstraat 63",
+    "Vierwindenstraat 65",
+    "Vierwindenstraat 67",
+    "Vierwindenstraat 69",
+    "Vierwindenstraat 71",
+    "Vierwindenstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vierwindenstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000854489"
+    },
+    {
+     "address": "Vierwindenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000854491"
+    },
+    {
+     "address": "Vierwindenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000854493"
+    },
+    {
+     "address": "Vierwindenstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000854498"
+    },
+    {
+     "address": "Vierwindenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000854499"
+    },
+    {
+     "address": "Vierwindenstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000854500"
+    },
+    {
+     "address": "Vierwindenstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000854501"
+    },
+    {
+     "address": "Vierwindenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000854502"
+    },
+    {
+     "address": "Vierwindenstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000854496"
+    },
+    {
+     "address": "Vierwindenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000854497"
+    },
+    {
+     "address": "Vierwindenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000854495"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

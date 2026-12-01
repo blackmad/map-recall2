@@ -1,0 +1,103 @@
+{
+ "street": "Sloterdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173222",
+   "addresses": [
+    "Sloterdijkstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sloterdijkstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000811524"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173223",
+   "addresses": [
+    "Sloterdijkstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sloterdijkstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000993901"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173217",
+   "addresses": [
+    "Sloterdijkstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sloterdijkstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000811516"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173218",
+   "addresses": [
+    "Sloterdijkstraat 4",
+    "Sloterdijkstraat 4A",
+    "Sloterdijkstraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sloterdijkstraat 4-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000811511"
+    },
+    {
+     "address": "Sloterdijkstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012093083"
+    },
+    {
+     "address": "Sloterdijkstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012093084"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173211",
+   "addresses": [
+    "Sloterdijkstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sloterdijkstraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010000811507"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

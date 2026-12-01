@@ -1,0 +1,156 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175539",
+   "addresses": [
+    "Bickersgracht 282",
+    "Bickersgracht 284"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 282",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000584052"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175538",
+   "addresses": [
+    "Bickersgracht 258"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 258",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000584043"
+    },
+    {
+     "address": "Grote Bickersstraat 323",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000653068"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165290",
+   "addresses": [
+    "Bickersgracht 256",
+    "Bickersgracht 260",
+    "Bickersgracht 262",
+    "Bickersgracht 264",
+    "Bickersgracht 266",
+    "Bickersgracht 268",
+    "Bickersgracht 270",
+    "Bickersgracht 272",
+    "Bickersgracht 274"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 256",
+     "use": "industriefunctie",
+     "areaM2": 99,
+     "bagId": "0363010000584042"
+    },
+    {
+     "address": "Bickersgracht 260",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000584044"
+    },
+    {
+     "address": "Bickersgracht 274",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000584051"
+    },
+    {
+     "address": "Grote Bickersstraat 321",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010000653067"
+    },
+    {
+     "address": "Grote Bickersstraat 325",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000653069"
+    },
+    {
+     "address": "Grote Bickersstraat 329",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000653071"
+    },
+    {
+     "address": "Bickersgracht 266",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000584047"
+    },
+    {
+     "address": "Bickersgracht 272",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000584050"
+    },
+    {
+     "address": "Grote Bickersstraat 327",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000653070"
+    },
+    {
+     "address": "Grote Bickersstraat 331",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000653072"
+    },
+    {
+     "address": "Grote Bickersstraat 333",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000653073"
+    },
+    {
+     "address": "Bickersgracht 262",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000584045"
+    },
+    {
+     "address": "Bickersgracht 268",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000584048"
+    },
+    {
+     "address": "Bickersgracht 270",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000584049"
+    },
+    {
+     "address": "Bickersgracht 264",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000584046"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "street": "Bickersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012241972",
+   "addresses": [
+    "Bickersgracht 1C",
+    "Bickersgracht 1D",
+    "Bickersgracht 1A",
+    "Bickersgracht 1B",
+    "Bickersgracht 1F",
+    "Bickersgracht 1E",
+    "Bickersgracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 1C",
+     "use": "logiesfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012077022"
+    },
+    {
+     "address": "Bickersgracht 1D",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077023"
+    },
+    {
+     "address": "Bickersgracht 1A",
+     "use": "logiesfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012077024"
+    },
+    {
+     "address": "Bickersgracht 1B",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077025"
+    },
+    {
+     "address": "Bickersgracht 1F",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077030"
+    },
+    {
+     "address": "Bickersgracht 1E",
+     "use": "logiesfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012077031"
+    },
+    {
+     "address": "Bickersgracht 1",
+     "use": "logiesfunctie",
+     "areaM2": 400,
+     "bagId": "0363010012123864"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14095369782,
+     "lngLat": [
+      4.8883405,
+      52.3838485
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241973",
+   "addresses": [
+    "Bickersgracht 3C",
+    "Bickersgracht 3D",
+    "Bickersgracht 3B",
+    "Bickersgracht 3A",
+    "Bickersgracht 3F",
+    "Bickersgracht 3E",
+    "Bickersgracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 3C",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077026"
+    },
+    {
+     "address": "Bickersgracht 3D",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077027"
+    },
+    {
+     "address": "Bickersgracht 3B",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077028"
+    },
+    {
+     "address": "Bickersgracht 3A",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077029"
+    },
+    {
+     "address": "Bickersgracht 3F",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077032"
+    },
+    {
+     "address": "Bickersgracht 3E",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077033"
+    },
+    {
+     "address": "Bickersgracht 3",
+     "use": "logiesfunctie",
+     "areaM2": 410,
+     "bagId": "0363010012123865"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1238160075,
+     "lngLat": [
+      4.8885172,
+      52.3840427
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "9",
+      "fee": "yes",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "way",
+     "id": 1238160075,
+     "lngLat": [
+      4.8885172,
+      52.3840427
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "9",
+      "fee": "yes",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241974",
+   "addresses": [
+    "Bickersgracht 1",
+    "Bickersgracht 5C",
+    "Bickersgracht 5D",
+    "Bickersgracht 5A",
+    "Bickersgracht 5B",
+    "Bickersgracht 5F",
+    "Bickersgracht 5E",
+    "Bickersgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 1",
+     "use": "industriefunctie",
+     "areaM2": 686,
+     "bagId": "0363010000583967"
+    },
+    {
+     "address": "Bickersgracht 5C",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077016"
+    },
+    {
+     "address": "Bickersgracht 5D",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077017"
+    },
+    {
+     "address": "Bickersgracht 5A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012077018"
+    },
+    {
+     "address": "Bickersgracht 5B",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077019"
+    },
+    {
+     "address": "Bickersgracht 5F",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077020"
+    },
+    {
+     "address": "Bickersgracht 5E",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077021"
+    },
+    {
+     "address": "Bickersgracht 5",
+     "use": "logiesfunctie",
+     "areaM2": 395,
+     "bagId": "0363010012123866"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417770681,
+     "lngLat": [
+      4.8885416,
+      52.3841011
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10934",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241975",
+   "addresses": [
+    "Bickersgracht 7C",
+    "Bickersgracht 7D",
+    "Bickersgracht 7A",
+    "Bickersgracht 7B",
+    "Bickersgracht 7F",
+    "Bickersgracht 7E",
+    "Bickersgracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 7C",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077010"
+    },
+    {
+     "address": "Bickersgracht 7D",
+     "use": "logiesfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012077011"
+    },
+    {
+     "address": "Bickersgracht 7A",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077012"
+    },
+    {
+     "address": "Bickersgracht 7B",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077013"
+    },
+    {
+     "address": "Bickersgracht 7F",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077014"
+    },
+    {
+     "address": "Bickersgracht 7E",
+     "use": "logiesfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012077015"
+    },
+    {
+     "address": "Bickersgracht 7",
+     "use": "logiesfunctie",
+     "areaM2": 410,
+     "bagId": "0363010012123867"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012241976",
+   "addresses": [
+    "Bickersgracht 9B",
+    "Bickersgracht 9A",
+    "Bickersgracht 9C",
+    "Bickersgracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bickersgracht 9B",
+     "use": "logiesfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012077007"
+    },
+    {
+     "address": "Bickersgracht 9A",
+     "use": "logiesfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012077008"
+    },
+    {
+     "address": "Bickersgracht 9C",
+     "use": "logiesfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012077009"
+    },
+    {
+     "address": "Bickersgracht 9",
+     "use": "logiesfunctie",
+     "areaM2": 188,
+     "bagId": "0363010012123868"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417791959,
+     "lngLat": [
+      4.8883672,
+      52.3842961
+     ],
+     "tags": {
+      "name": "Yays",
+      "tourism": "apartment"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1238160074,
+     "lngLat": [
+      4.8885504,
+      52.3842735
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "9",
+      "fee": "yes",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1238160074,
+     "lngLat": [
+      4.8885504,
+      52.3842735
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "9",
+      "fee": "yes",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  }
+ ]
+}
