@@ -4,7 +4,7 @@
 // same sampler as free-ride-hitches.mjs, freeRideHitches.ts roadsSummary). Run it with and without the flag under test
 // (--qs 'roadsFirst=0'), interleaved, for comparable before/after frames at the same pose and time after load.
 //
-//   PORT=4487 node scripts/perf/roads-first-shots.mjs <outdir> <label> [--qs 'a=1'] [--aerial 0.12] [--teleport lat,lng,lat2,lng2] [--at 500,1000,2000,3000] [--dpr 2] [--w 1512] [--h 900]
+//   PORT=4487 node scripts/perf/roads-first-shots.mjs <outdir> <label> [--qs 'a=1'] [--aerial 0.12] [--teleport lat,lng,lat2,lng2] [--at 500,1000,2000,3000] [--dpr 2] [--w 1512] [--h 900] [--zoom 1.43] [--tilt 15]
 // Timing numbers: CANAL_PW_TIMING=1 /tmp/canal-pw.sh node scripts/perf/roads-first-shots.mjs ...
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -39,6 +39,10 @@ const qs = `?ride=free&travel=car&engine=own&noAnalytics=1${opt('qs', '') ? `&${
 await page.goto(`${origin}${process.env.GAME_PATH ?? '/canal-drive/'}${qs}`, { waitUntil: 'commit' });
 await page.waitForFunction(() => window.__roads?.reveal != null, null, { timeout: 240_000, polling: 50 });
 let reveal = await page.evaluate(() => window.__roads.reveal);
+// --zoom m / --tilt deg (lane load-stretch 2026-12-01): David's street pose (free-ride-hitches.mjs --real: zoom
+// multiplier 1.43, tilt +15), set at the reveal, before any shot.
+const ZOOM = opt('zoom', null), TILT = opt('tilt', null);
+if (ZOOM != null || TILT != null) await page.evaluate(([z, t]) => { const g = window.canalRecallGame; if (z != null) g.camera.zoom = z; if (t != null) g.vectorMap.setCameraTilt?.(t); }, [ZOOM == null ? null : Number(ZOOM), TILT == null ? null : Number(TILT)]);
 // --teleport lat,lng[,lat2,lng2]: after the start has settled (6 s), the rider jumps to a cold spot (heading at the
 // second point, as free-ride-hitches.mjs places it); shot times then count from the jump.
 const TP = opt('teleport', null)?.split(',').map(Number) ?? null;

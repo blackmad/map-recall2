@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GroundField, type LocalToRd } from './heightField';
 import { GroundSurface, type Vec2 } from './surface';
-import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, type Cut, type CutWay } from './tunnels';
+import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, type Cut, type CutWay, planCutsSteps } from './tunnels';
 import { buildCell } from './groundCell';
 
 const IDENTITY: LocalToRd = { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] };
@@ -343,4 +343,21 @@ test('feedback eaf0aa: a ramp carried on past a way split gets no mouth at the s
   assert.equal(rampContinues([short, on], on, 2, [1, 0]), false, 'the real mouth: nothing beyond');
   // A cut meeting this end but turning back (the other carriageway's end) does not count.
   assert.equal(rampContinues([short, cut('c', 0, -20)], short, 2, [1, 0]), false);
+});
+
+test('planCutsSteps fine (?loadSlice ground): more steps inside each way scan, the same plan', () => {
+  const ways = [
+    way(1, { highway: 'trunk', oneway: 'yes' }, [[0, -20], [0, 100]]),
+    way(2, { highway: 'trunk', oneway: 'yes', tunnel: 'yes', layer: '-1' }, [[0, 100], [0, 300]]),
+  ];
+  const surface = new GroundSurface(field(rampRelief), IDENTITY, 0);
+  const drain = (fine: boolean) => {
+    const g = planCutsSteps(ways, surface.relief, () => true, new Set(), undefined, { portalEnds: true, rampGaps: true, portalSanity: true, fine });
+    let n = 0;
+    for (;;) { const r = g.next(); if (r.done) return { steps: n, cuts: r.value }; n++; }
+  };
+  const coarse = drain(false), fine = drain(true);
+  assert.ok(fine.steps > coarse.steps + 5, `${fine.steps} against ${coarse.steps} steps`);
+  assert.deepEqual(fine.cuts, coarse.cuts);
+  assert.ok(coarse.cuts.length > 0);
 });
