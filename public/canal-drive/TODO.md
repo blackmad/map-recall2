@@ -43,10 +43,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - staging `__kit` over idle frames;
     - sub-marks in the game frame.
   - **First batch held (David 2026-12-01, "not really capturing the feel"):** the kit now draws console cornices, stone dormers, painted grounds (see HISTORY, Lennepkade). Restaged all 7 plus new ring faces (see HISTORY 2026-12-02); dark glass merged. Next: judge pass on the held faces; curved erkers and dormer aedicules need schema approval. Kit still can't say: cream stone gable stripes, smooth/rusticated stucco, dormer scroll consoles/acroteria, a dentil course within budget, arched door on a painted ground, erker balustrade aprons.
-  - **Face pipeline follow-ups (2026-12-02):** round 7 is running on these:
-    - **Oversized glazing:** brick rows draw big dark single panes, often with balconettes, where the photos show white-framed multi-light sashes. Seen on all 7 new faces.
-    - **No room for a revise pass:** the author plus repair costs ~100k tokens, so a revise never fits the 135k face cap. Also, `FACE_CAP_TOKENS` is checked before each call, so a single call can overshoot the cap.
-    - **Eaves on gabled rows:** the front read sets the row line to the dormer line (heije-40-56: 13.9 m against 3DBAG 13.27 m), which squashes the gables.
+  - **Face pipeline follow-ups (2026-12-02):** round 7 fixed the guard-rail balconies (`settleGuardRails`) and the budget (one revise now fits at 170–200k all-in), and added `partialGableEaves`. Round 8 is running on:
+    - white sash frames: panes draw dark where the photo shows white sashes;
+    - window widths where the strip and model column counts differ (honthorst 2.5 m against 0.8 m);
+    - slate-hooded dormer gables (baerle).
     - **Still open:** Haparandaweg glass tags go in the block-kit palette, not `apply-material-slot-tags`. The bilder 236474 storey-3 window read puts the sill below the floor. lennepkade 152612 reads 1 storey where it has 3.
     - **Kit gaps seen (no fields added):** a 4 m segmental carriage arch (`doorArch` is semicircular and ≤ 2.6 m); paired arched doors; stone balustrade balconies; tripartite stone-framed windows; stair-tower piers rising above a parapet; a perforated brick parapet.
   - **Seven new faces staged, not installed (2026-12-02):** baerle-136-146, honthorst-42-50, ruysdaelkade-75-85 (stages), heije-40-56, hooch-30-48, bellamy-127-141 and bellamy-113-121, likeness from fair–good down to poor. Their sheets are in `artifacts/face-r4/<face>/sheet-r7.png` of the face-r4 lane.
