@@ -1009,6 +1009,33 @@ export class ThreeBuildings {
     this.map.triggerRepaint();
   }
 
+  /**
+   * `?loadSlice=publish` (engine/publishStages.ts): fill the per-building caches setFeatures reads (grouping facts and
+   * footprint boxes) for `features` ahead of it, `budgetMs` at a time; true once every one is filled. A pure cache fill:
+   * setFeatures computes whatever is not warm, so the groups, the order and what is drawn are the same either way.
+   * Whole tiles (the streamer's segments) are skipped by identity once warm; each warm tile's baked-plan cell list too.
+   */
+  warmFeatures(features: readonly Feature[], budgetMs: number): boolean {
+    const deadline = performance.now() + budgetMs;
+    const segments = segmentsOf(features) ?? [features];
+    for (const s of segments) {
+      if (this.warmed.has(s)) continue;
+      let i = this.warmAt.list === s ? this.warmAt.i : 0;
+      for (; i < s.length; i++) {
+        const f = s[i];
+        this.groupOf(f);
+        this.boundsFor(f);
+        if ((i & 15) === 15 && performance.now() > deadline) { this.warmAt = { list: s, i: i + 1 }; return false; }
+      }
+      if (this.tilesPublish && s !== features) this.segmentGrouper().warm(s, KIT_HIDE_SET);
+      this.warmed.add(s);
+    }
+    this.warmAt = { list: null, i: 0 };
+    return true;
+  }
+  private readonly warmed = new WeakSet<readonly Feature[]>();
+  private warmAt: { list: readonly Feature[] | null; i: number } = { list: null, i: 0 };
+
   /** The resident building set from the tile streamer; rebuilds only chunks whose features changed. */
   setFeatures(features: readonly Feature[]): void {
     hitchBegin();
@@ -1029,8 +1056,7 @@ export class ThreeBuildings {
     if (segments) {
       this.bakedSources = new Map();
       const gate = this.bakedGate && this.look === 'photo' ? this.bakedGate : null;
-      const grouping = (this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_KEY, BOAT_PREFIX, NO_SOURCE))
-        .group(segments, { detailTiles: this.detailTiles, hidden: KIT_HIDE_SET, boatIds: this.boatIds, boatTiles: this.boatTiles, gate });
+      const grouping = this.segmentGrouper().group(segments, { detailTiles: this.detailTiles, hidden: KIT_HIDE_SET, boatIds: this.boatIds, boatTiles: this.boatTiles, gate });
       groups = grouping.groups;
       this.bakedSources = grouping.bakedSources;
     } else {
@@ -1083,6 +1109,7 @@ export class ThreeBuildings {
   /** `?tilesPublish=0` regroups the whole resident list on every call (segmentedGrouping.ts). */
   private readonly tilesPublish = tilesPublishEnabled();
   private grouper: SegmentedGrouper<Feature> | null = null;
+  private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_KEY, BOAT_PREFIX, NO_SOURCE); }
   private readonly groupInfo = new WeakMap<Feature, FeatureGroupInfo>();
   private groupOf(feature: Feature): FeatureGroupInfo {
     const held = this.groupInfo.get(feature);

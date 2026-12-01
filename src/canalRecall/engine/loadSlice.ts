@@ -9,17 +9,22 @@
  * - `trees`: a street sync places cells for at most TREE_PLACE_MS (treeCells.ts TreeCellSet.sync `deadline`); the rest
  *   go on the next frames, as the tree cap already does.
  * - `bases` (opt-in): the baked shell lift reads the clock every 4 buildings, not every 32 (bakedCoarse.ts liftRanges).
+ * - `publish` (lane publish-wave 2026-12-01): the building-tile publish wave staged across frames (publishStages.ts): the
+ *   facade layer's per-building cache warmed in slices, then the facade regroup, the pyramidal roofs and the overview
+ *   footprints one frame each, instead of `features-set` and `tiles-publish deliver` in one frame.
  *
- * Default: `ground` and `trees` (harness at David's pose, 4 interleaved pairs: the largest ground slice 23-42 ms off,
+ * Default: `ground`, `trees` and `publish` (publish since 2026-12-01: 3 quiet interleaved pairs at David's pose, the wave per
+ * frame p90 11-13 ms off, 4-6 ms on; long frames holding features-set and tiles-publish together 45-85 off, 10-13 on; frame
+ * counts inside the noise, settled frames unchanged). `ground` and `trees`: (harness at David's pose, 4 interleaved pairs: the largest ground slice 23-42 ms off,
  * 13-18 ms on; the largest tree rebuild 7-51 ms off, 4-6 ms on). `bases` is opt-in: its largest slice did not fall
  * (5-8 ms off, 5-11 ms on, inside the noise). `?loadSlice=0` (or `window.__canalRecallLoadSlice = false`) turns every
  * part off; `?loadSlice=all` every part on; `?loadSlice=ground,bases` exactly the listed parts. A worker has no query
  * string: the default there (its answers are the same either way).
  */
-export type LoadSlicePart = 'ground' | 'trees' | 'bases';
-const PARTS: readonly LoadSlicePart[] = ['ground', 'trees', 'bases'];
+export type LoadSlicePart = 'ground' | 'trees' | 'bases' | 'publish';
+const PARTS: readonly LoadSlicePart[] = ['ground', 'trees', 'bases', 'publish'];
 /** The parts on when nothing says otherwise. */
-export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees'];
+export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees', 'publish'];
 
 /** The parts on for `search` (and a page override `w`, false or a part list). */
 export function loadSliceParts(search: string, w?: unknown): Set<LoadSlicePart> {
@@ -34,7 +39,9 @@ export function loadSliceParts(search: string, w?: unknown): Set<LoadSlicePart> 
   return new Set(v.split(',').map(s => s.trim()).filter((s): s is LoadSlicePart => (PARTS as readonly string[]).includes(s)));
 }
 
-const KEY = '__canalRecallLoadSliceParts';
+// v2 since `publish` (2026-12-01): a bundle built before a part existed parses the URL without it, and the first bundle
+// to ask fills the shared set; a new key keeps an older bundle's parse from hiding a newer part from the bundles that know it.
+const KEY = '__canalRecallLoadSliceParts2';
 /** Whether `part` is on for this page (read once per page, shared by every bundle through globalThis). */
 export function loadSliceOn(part: LoadSlicePart): boolean {
   const g = globalThis as unknown as Record<string, unknown> & { location?: { search?: string }; __canalRecallLoadSlice?: unknown };

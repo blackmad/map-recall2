@@ -53,6 +53,8 @@ import { GovernorExcuse } from './governorExcuse';
 import { GpuBurn, gpuBurnFromQuery } from './gpuBurn';
 import { RenderGovernor, applyGovernorStep } from '../renderGovernor';
 import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
+import { StagedPublish } from './publishStages';
+import { loadSliceOn } from './loadSlice';
 import { AERIAL_EYE_MIN_M, eyeHeightM, isAerialView } from '../rendererShared/aerialView';
 import { AerialPower, aerialLeversFromQuery } from './aerialPower';
 import { fpsCap, fpsCapFromQuery } from './frameCap';
@@ -200,6 +202,8 @@ export class OwnWorldView implements WorldViewOracles {
   _bakedCoarse: BakedCoarse | null = null;
   /** The paced feature delivery (`?arrivalPace=features`), null when off. */
   _featureDelivery: { flush(): void; waiting: boolean; stats: { requests: number; runs: number } } | null = null;
+  /** `?loadSlice=publish`: the building-tile listeners staged one frame each (publishStages.ts); null when off. */
+  _publishStages: StagedPublish<any[]> | null = null;
   /** The own ground revision the baked tier last re-based against (a new one restarts its lift pass). */
   private bakedGroundRevision: number | undefined;
   private bakedCoarseOn = bakedCoarseEnabled(coarse());
@@ -789,11 +793,21 @@ export class OwnWorldView implements WorldViewOracles {
       this.decorateCity();
       void this.loadDecorationExtracts();
       if (!(await city.probe())) { this.fail('buildings', 'tiles not published'); return; }
-      const deliverFeatures = (features: any[]) => {
+      const facades = (features: any[]) => { try { this._threeBuildings.setFeatures(features); } catch (error) { console.warn('[engine] facade sync failed', error); } };
+      // `?loadSlice=publish` (publishStages.ts, lane publish-wave 2026-12-01): the listeners one frame each, the facade
+      // cache warmed in slices first, so `features-set` and `tiles-publish deliver` no longer share a frame.
+      const stages = loadSliceOn('publish') ? new StagedPublish<any[]>([
+        { name: 'warm', slice: true, run: (features, budgetMs) => { if (!this._threeBuildings.warmFeatures) return true; hitchBegin(); try { return this._threeBuildings.warmFeatures(features, budgetMs); } finally { hitchEnd('features-set', 0, 'warm'); } } },
+        { name: 'facades', run: facades },
+        { name: 'roofs', run: features => { hitchBegin(); try { this.extras.setBuildingFeatures(features); } finally { hitchEnd('tiles-publish', 0, 'deliver roofs'); } } },
+        { name: 'overview', run: features => { hitchBegin(); try { this._overview?.setFootprints(features); } finally { hitchEnd('tiles-publish', 0, 'deliver overview'); } } },
+      ], { frame: cb => requestAnimationFrame(cb), hurried: () => this.cameraMap.idleWaiting }) : null;
+      this._publishStages = stages;
+      const deliverFeatures = stages ? (features: any[]) => { this._tileFeatures = features; stages.push(features); } : (features: any[]) => {
         this._tileFeatures = features;
         hitchBegin();
         try { this._overview?.setFootprints(features); this.extras.setBuildingFeatures(features); } finally { hitchEnd('tiles-publish', 0, 'deliver'); }
-        try { this._threeBuildings.setFeatures(features); } catch (error) { console.warn('[engine] facade sync failed', error); }
+        facades(features);
       };
       // `?arrivalPace=features` (engine/arrivalPace.ts, lane R4-E #248): from the air, one delivery per gap, the latest set.
       const paced = arrivalPaceOption()?.features ? new PacedDelivery<any[]>(deliverFeatures, () => { const c = this.cameraMap.camera; return isAerialView(c.zoom, c.pitch, c.lat); }) : null;
@@ -1428,7 +1442,7 @@ export class OwnWorldView implements WorldViewOracles {
     const g: any = this._ownGround, c: any = this._completeCity?.status?.(), tb: any = this._threeBuildings;
     const fading = g ? [...(g.resident?.values?.() ?? [])].filter((r: any) => r.fade).length : 0;
     const ground = !g || (!!g.ready && (g.loadingCells ?? 0) === 0 && fading === 0);
-    const city = !c || (!c.inFlight && !c.queued && !c.styling);
+    const city = (!c || (!c.inFlight && !c.queued && !c.styling)) && !this._publishStages?.pending;
     const buildings = !tb || ((tb.pending?.length ?? 0) === 0 && !tb.cellRolloffPending);
     const fs = this._farShells?.stats?.(), bs = this._bakedCoarse?.stats?.();
     const far = !fs || fs.pending === 0;

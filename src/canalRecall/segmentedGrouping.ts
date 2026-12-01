@@ -205,6 +205,9 @@ export class SegmentedGrouper<T> {
     return list;
   }
 
+  /** Fill the per-segment cell list `group` reads for the baked plan (a pure cache: `?loadSlice=publish` warms it ahead). */
+  warm(s: readonly T[], hidden: ReadonlySet<string>): void { this.cellsOf(s, hidden); }
+
   private cellsOf(s: readonly T[], hidden: ReadonlySet<string>): string[] {
     let cells = this.planCells.get(s);
     if (!cells) {
