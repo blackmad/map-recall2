@@ -3,6 +3,11 @@ import type {BuildingTools} from './cultural-builders';
 import source from './palace-dam-footprints.json';
 type Colour=Parameters<BuildingTools['add']>[1];
 const sand='sandstone' as Colour,stone:Colour='stone';
+/** The pilasters of both orders: palette name only (`greyBrick`), so material-slot-tags.ts can draw them a step darker
+ * than the wall panels between them, as the soot-streaked pilasters read in every Dam crop (lane landmark-r6-20261202). Outer
+ * front only: the courtyard rings' pilasters stand coplanar with neighbouring part walls (same-material overlaps that a second
+ * colour would turn into visible z-fighting), so they stay `sandstone`. */
+const pilaster='greyBrick' as Colour;
 /** Original Royal Palace, surveyed eighteen parts and two open courtyards. */
 export function buildPalaceDam(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
@@ -56,7 +61,7 @@ export function buildPalaceDam(_w:number,_d:number,b:BuildingTools){
   const at=(t:number,o:number):[number,number]=>[p[0]+dx*t+nx*o,p[1]+dz*t+nz*o];
   const slab=(y:number,h:number,d:number,c:Colour)=>{const [x,z]=at(.5,d/2);box(x,y,z,len,h,d,c,a);};
   slab(0,5.0,.45,sand);slab(5.0,.5,.5,stone);slab(16.0,.8,.5,stone);if(ri===0)slab(24.6,.9,.55,stone);
-  for(let j=0;j<=count;j++){const [px,pz]=at(j/count,.12);box(px,5.5,pz,.62,10.5,.3,sand,a);box(px,17,pz,.62,ri===0?7.6:4.8,.3,sand,a);box(px,15.6,pz,.95,.4,.45,stone,a);if(ri===0)box(px,24.2,pz,.95,.4,.45,stone,a);}
+  for(let j=0;j<=count;j++){const [px,pz]=at(j/count,.12);const pc=ri===0?pilaster:sand;box(px,5.5,pz,.62,10.5,.3,pc,a);box(px,17,pz,.62,ri===0?7.6:4.8,.3,pc,a);box(px,15.6,pz,.95,.4,.45,stone,a);if(ri===0)box(px,24.2,pz,.95,.4,.45,stone,a);}
   for(let j=0;j<count;j++){
    const t=(j+.5)/count,[x,z]=at(t,.05),[wx,wz]=at(t,.16),[fx,fz]=at(t,.5),[gx2,gz2]=at(t,.56),w=Math.min(1.5,len/count*.4);
    const win=(y:number,h:number,ww:number)=>{if(y<5){box(fx,y-.15,fz,ww+.5,h+.4,.1,stone,a);box(gx2,y,gz2,ww,h,.08,'glass',a);return;}box(x,y-.15,z,ww+.5,h+.4,.14,stone,a);box(wx,y,wz,ww,h,.1,'glass',a);const [cx,cz]=at(t,.22);box(cx,y+h*.55,cz,ww,.08,.06,stone,a);box(cx,y,cz,.08,h,.06,stone,a);};
