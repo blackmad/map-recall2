@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Landmark stone measured from the photos (2026-12-01)
+
+- **David:** "these look a little ... overly white, no?" (the Herengracht 475/476 in-game frames).
+- **Cause:** stone without a measured colour goes through `cityStoneTint` (lightness floored at 0.62, then mixed 45 % with city sandstone), so it draws pale. The new models had no `measured` entry in `material-slot-tags.ts`.
+- **Fix (lane landmark-tone, 52a2a31be3):** white-referenced measurements from data.amsterdam.nl panoramas: surface over the white frame peak in the same crop, times the authored white, each with a receipt.
+  - 475: #cbc2a8 → #93897d. In game, stone over white is now .68/.63/.59, against .64/.61/.59 in the photo.
+  - 476: stone #aa9e90, brick #745d51 (was red).
+  - Also the Kleine Trippenhuis, Felix Meritis, the Royal Palace, Bungehuis, Trippenhuis dressings, Oude Turfmarkt 139, Blauwbrug and Vijzelbank.
+- **Limits:**
+  - Dark stone (L < 0.5) is kept as authored; a measured tag would draw it about 12 % lighter.
+  - Measured glass is floored at L 0.40 (2026-10-14 ruling), so windows can't go as dark as in the photos.
+  - The Palace's soot mottling can't be drawn with one flat colour.
+- **Next:** 15 landmarks still use the default stone #cfc2a6 (Tuschinski, Bijenkorf, Haarlemmerpoort and others). The same lane is measuring them.
+
 ## Landmark models load out to 1 km (2026-12-01)
 
 - **Change:** the desktop landmark reach dropped from 2000 m to 1000 m, the same as on touch (`landmarkReachM`, `src/canalRecall/landmarks/landmarkResidency.ts`). Beyond 1 km a landmark draws as its plain building block until you come nearer.
