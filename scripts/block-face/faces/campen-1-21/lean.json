@@ -1,0 +1,222 @@
+{
+ "face": "campen-1-21",
+ "startedAt": "2026-12-01T21:21:03.341Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012237018",
+     "address": "Eerste Jacob van Campenstraat 1",
+     "year": 1875,
+     "widthM": 18.6,
+     "eaves": {
+      "bagM": 12.92,
+      "skylineM": 14.57,
+      "useM": 14.57,
+      "why": "strip skyline 14.57 m (3DBAG 12.92)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 5,
+     "rows": 3,
+     "wall": "#e5ba8e",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012157140",
+     "address": "Eerste Jacob van Campenstraat 5",
+     "year": 1875,
+     "widthM": 9.3,
+     "eaves": {
+      "bagM": 13.2,
+      "skylineM": 14.07,
+      "useM": 14.07,
+      "why": "strip skyline 14.07 m (3DBAG 13.20)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#e3c099",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012154349",
+     "address": "Eerste Jacob van Campenstraat 7",
+     "year": 1875,
+     "widthM": 9.3,
+     "eaves": {
+      "bagM": 13.17,
+      "skylineM": 14.6,
+      "useM": 14.6,
+      "why": "strip skyline 14.6 m (3DBAG 13.17)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 5,
+     "rows": 2,
+     "wall": "#eec19d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157294",
+     "address": "Eerste Jacob van Campenstraat 9",
+     "year": 1875,
+     "widthM": 9.3,
+     "eaves": {
+      "bagM": 13.14,
+      "skylineM": 14.07,
+      "useM": 14.07,
+      "why": "strip skyline 14.07 m (3DBAG 13.14)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#f1cda7",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166055",
+     "address": "Eerste Jacob van Campenstraat 11",
+     "year": 1875,
+     "widthM": 11.9,
+     "eaves": {
+      "bagM": 13.13,
+      "skylineM": 14.72,
+      "useM": 14.72,
+      "why": "strip skyline 14.72 m (3DBAG 13.13)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 5,
+     "rows": 3,
+     "wall": "#a48873",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164339",
+     "address": "Eerste Jacob van Campenstraat 13",
+     "year": 1875,
+     "widthM": 9.3,
+     "eaves": {
+      "bagM": 13.09,
+      "skylineM": 14.78,
+      "useM": 14.78,
+      "why": "strip skyline 14.78 m (3DBAG 13.09)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#f0c594",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165478",
+     "address": "Eerste Jacob van Campenstraat 15",
+     "year": 1875,
+     "widthM": 9.3,
+     "eaves": {
+      "bagM": 13.1,
+      "skylineM": 14.95,
+      "useM": 14.95,
+      "why": "strip skyline 14.95 m (3DBAG 13.10)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#f7cca1",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159456",
+     "address": "Eerste Jacob van Campenstraat 17",
+     "year": 1875,
+     "widthM": 9.3,
+     "eaves": {
+      "bagM": 13.1,
+      "skylineM": 14.32,
+      "useM": 14.32,
+      "why": "strip skyline 14.32 m (3DBAG 13.10)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#f3cda6",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012235994",
+     "address": "Eerste Jacob van Campenstraat 19",
+     "year": 1875,
+     "widthM": 18.35,
+     "eaves": {
+      "bagM": 13.08,
+      "skylineM": 14.55,
+      "useM": 14.55,
+      "why": "strip skyline 14.55 m (3DBAG 13.08)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 5,
+     "rows": 2,
+     "wall": "#f6caa5",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#bbb8a2",
+   "#b9b19b",
+   "#c9c2a7",
+   "#c7bfa7",
+   "#cec0a8",
+   "#c3b78f",
+   "#ccc2a6",
+   "#c4bea7",
+   "#cdc6b2"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 237018",
+ "tokens": 0,
+ "seconds": 13
+}

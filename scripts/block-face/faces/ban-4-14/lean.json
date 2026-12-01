@@ -1,0 +1,156 @@
+{
+ "face": "ban-4-14",
+ "startedAt": "2026-12-01T21:25:26.668Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012236553",
+     "address": "Banstraat 14",
+     "year": 1905,
+     "widthM": 5.49,
+     "eaves": {
+      "bagM": 13.99,
+      "skylineM": null,
+      "useM": 13.99,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#565143",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012156302",
+     "address": "Banstraat 12",
+     "year": 1905,
+     "widthM": 4.9,
+     "eaves": {
+      "bagM": 13.75,
+      "skylineM": null,
+      "useM": 13.75,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#644932",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012152498",
+     "address": "Banstraat 10",
+     "year": 1905,
+     "widthM": 5.11,
+     "eaves": {
+      "bagM": 13.7,
+      "skylineM": null,
+      "useM": 13.7,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#654a33",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012154263",
+     "address": "Banstraat 8",
+     "year": 1905,
+     "widthM": 5.17,
+     "eaves": {
+      "bagM": 13.81,
+      "skylineM": null,
+      "useM": 13.81,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#533f2d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157998",
+     "address": "Banstraat 6",
+     "year": 1903,
+     "widthM": 5.02,
+     "eaves": {
+      "bagM": 13.84,
+      "skylineM": null,
+      "useM": 13.84,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#9b8861",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157732",
+     "address": "Banstraat 4",
+     "year": 1903,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 14.14,
+      "skylineM": null,
+      "useM": 14.14,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#614d34",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#a4c6c1",
+   "#aa9c7c",
+   "#b1a57c",
+   "#a69873",
+   "#baa986",
+   "#978e72"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 236553",
+ "tokens": 0,
+ "seconds": 3
+}

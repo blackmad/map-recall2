@@ -1,0 +1,156 @@
+{
+ "face": "beets-47-57",
+ "startedAt": "2026-12-01T21:25:30.298Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012159209",
+     "address": "Nicolaas Beetsstraat 47",
+     "year": 1904,
+     "widthM": 4.23,
+     "eaves": {
+      "bagM": 13.58,
+      "skylineM": 12.68,
+      "useM": 12.68,
+      "why": "strip skyline 12.68 m (3DBAG 13.58)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#716c5f",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012167454",
+     "address": "Nicolaas Beetsstraat 49",
+     "year": 1904,
+     "widthM": 5.32,
+     "eaves": {
+      "bagM": 11.78,
+      "skylineM": 13.2,
+      "useM": 13.2,
+      "why": "strip skyline 13.2 m (3DBAG 11.78)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#6c5e49",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012153206",
+     "address": "Nicolaas Beetsstraat 51",
+     "year": 1904,
+     "widthM": 5.38,
+     "eaves": {
+      "bagM": 13,
+      "skylineM": 12.93,
+      "useM": 12.93,
+      "why": "strip skyline 12.93 m (3DBAG 13.00)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#7f6550",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012153029",
+     "address": "Nicolaas Beetsstraat 53",
+     "year": 1904,
+     "widthM": 5.38,
+     "eaves": {
+      "bagM": 12.79,
+      "skylineM": 12.2,
+      "useM": 12.2,
+      "why": "strip skyline 12.2 m (3DBAG 12.79)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#998b7c",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012159236",
+     "address": "Nicolaas Beetsstraat 55B",
+     "year": 1896,
+     "widthM": 4.19,
+     "eaves": {
+      "bagM": 12.59,
+      "skylineM": 12.45,
+      "useM": 12.45,
+      "why": "strip skyline 12.45 m (3DBAG 12.59)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#858e82",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160986",
+     "address": "Nicolaas Beetsstraat 57A",
+     "year": 1896,
+     "widthM": 4.19,
+     "eaves": {
+      "bagM": 13.04,
+      "skylineM": 12.22,
+      "useM": 12.22,
+      "why": "strip skyline 12.22 m (3DBAG 13.04)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#616a5e",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#8c8584",
+   "#939288",
+   "#ae9388",
+   "#aeaca1",
+   "#9ca8ac",
+   "#a4afaf"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "4 plot(s) carry a retail-template shopfront the chunk would replace: 159209, 167454, 153206, 153029",
+ "tokens": 0,
+ "seconds": 3
+}
