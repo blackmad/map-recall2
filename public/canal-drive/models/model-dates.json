@@ -887,13 +887,13 @@
       "dateSource": "asset-update"
     },
     "blauwbrug": {
-      "updatedAt": "2026-11-01T20:56:18.057Z",
-      "version": "5d46d293ff21dc52",
+      "updatedAt": "2026-12-01T12:22:51.566Z",
+      "version": "db86ee3e63d875aa",
       "dateSource": "asset-update"
     },
     "blauwbrug.lod1": {
-      "updatedAt": "2026-11-01T20:56:19.427Z",
-      "version": "fa9c29077159076e",
+      "updatedAt": "2026-12-01T12:22:51.566Z",
+      "version": "3ccede3dd210c1fe",
       "dateSource": "asset-update"
     },
     "blauwbrug.lod2": {
@@ -1117,13 +1117,13 @@
       "dateSource": "asset-update"
     },
     "bungehuis": {
-      "updatedAt": "2026-11-01T20:55:51.081Z",
-      "version": "0e987c34023206c1",
+      "updatedAt": "2026-12-01T12:22:51.560Z",
+      "version": "1a1b02a0e4ca8a20",
       "dateSource": "asset-update"
     },
     "bungehuis.lod1": {
-      "updatedAt": "2026-11-01T21:31:01.002Z",
-      "version": "ccb85dabb0e05652",
+      "updatedAt": "2026-12-01T12:22:51.560Z",
+      "version": "89ca75ad350b82af",
       "dateSource": "asset-update"
     },
     "bungehuis.lod2": {
@@ -2057,13 +2057,13 @@
       "dateSource": "asset-update"
     },
     "de-uitkijk": {
-      "updatedAt": "2026-11-14T08:19:14.787Z",
-      "version": "02a5d4101f178921",
+      "updatedAt": "2026-12-01T12:22:51.567Z",
+      "version": "f3cadc37224599da",
       "dateSource": "asset-update"
     },
     "de-uitkijk.lod1": {
-      "updatedAt": "2026-11-14T10:46:20.466Z",
-      "version": "e3f6d9d04a098905",
+      "updatedAt": "2026-12-01T12:22:51.569Z",
+      "version": "06487cee3f859d99",
       "dateSource": "asset-update"
     },
     "de-uitkijk.lod2": {
@@ -2457,13 +2457,13 @@
       "dateSource": "asset-update"
     },
     "felix-meritis": {
-      "updatedAt": "2026-12-01T07:21:55.027Z",
-      "version": "0a5d571ffb1f304c",
+      "updatedAt": "2026-12-01T12:08:46.215Z",
+      "version": "c4038eb5a4e83b7b",
       "dateSource": "asset-update"
     },
     "felix-meritis.lod1": {
-      "updatedAt": "2026-12-01T08:23:38.495Z",
-      "version": "48fc4e3c8b4a0cbc",
+      "updatedAt": "2026-12-01T12:22:51.557Z",
+      "version": "b4bc50e0422b1c03",
       "dateSource": "asset-update"
     },
     "felix-meritis.lod2": {
@@ -2497,13 +2497,13 @@
       "dateSource": "asset-update"
     },
     "fire-station-dirk": {
-      "updatedAt": "2026-10-20T10:15:19.321Z",
-      "version": "93354fbb1b366df0",
+      "updatedAt": "2026-12-01T12:22:51.571Z",
+      "version": "504a454ddabe2477",
       "dateSource": "asset-update"
     },
     "fire-station-dirk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.352Z",
-      "version": "e825dedf117e823e",
+      "updatedAt": "2026-12-01T12:22:51.572Z",
+      "version": "bcc50a9608bf93e8",
       "dateSource": "asset-update"
     },
     "fire-station-dirk.lod2": {
@@ -3297,13 +3297,13 @@
       "dateSource": "asset-update"
     },
     "herengracht-475": {
-      "updatedAt": "2026-12-01T07:36:35.956Z",
-      "version": "d87447cc88d3af35",
+      "updatedAt": "2026-12-01T12:09:28.753Z",
+      "version": "cfd0d96164f7ec16",
       "dateSource": "asset-update"
     },
     "herengracht-475.lod1": {
-      "updatedAt": "2026-12-01T08:23:38.523Z",
-      "version": "fc74c9731668f254",
+      "updatedAt": "2026-12-01T12:22:51.555Z",
+      "version": "a7f74a0f9b9c180f",
       "dateSource": "asset-update"
     },
     "herengracht-475.lod2": {
@@ -3312,18 +3312,18 @@
       "dateSource": "asset-update"
     },
     "herengracht-476": {
-      "updatedAt": "2026-12-01T09:52:48.969Z",
-      "version": "3c76a3d3c80e18d0",
+      "updatedAt": "2026-12-01T12:08:46.282Z",
+      "version": "2cddbf1dcadd663e",
       "dateSource": "asset-update"
     },
     "herengracht-476.lod1": {
-      "updatedAt": "2026-12-01T08:23:38.538Z",
-      "version": "80503b0bd8265725",
+      "updatedAt": "2026-12-01T12:22:51.556Z",
+      "version": "db45a91c8780a492",
       "dateSource": "asset-update"
     },
     "herengracht-476.lod2": {
-      "updatedAt": "2026-12-01T08:23:39.910Z",
-      "version": "556bba5ccf0ad677",
+      "updatedAt": "2026-12-01T11:49:01.727Z",
+      "version": "9c3d7b6405a209a8",
       "dateSource": "asset-update"
     },
     "herepoort-bergpoort": {
@@ -3997,8 +3997,8 @@
       "dateSource": "asset-update"
     },
     "joods-verzetsmonument": {
-      "updatedAt": "2026-10-30T18:19:58.781Z",
-      "version": "68b174d90bf04162",
+      "updatedAt": "2026-12-01T12:22:51.587Z",
+      "version": "399d42d47a4ca78a",
       "dateSource": "asset-update"
     },
     "joods-verzetsmonument.lod2": {
@@ -4357,8 +4357,8 @@
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis": {
-      "updatedAt": "2026-12-01T07:38:27.389Z",
-      "version": "7043e5b0b0e7bf34",
+      "updatedAt": "2026-12-01T12:23:19.123Z",
+      "version": "cb3422c3de09e47c",
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis.lod2": {
@@ -6022,13 +6022,13 @@
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139": {
-      "updatedAt": "2026-11-06T23:16:29.140Z",
-      "version": "1074d49be4b71118",
+      "updatedAt": "2026-12-01T12:22:51.564Z",
+      "version": "19007b54b0636c4b",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139.lod1": {
-      "updatedAt": "2026-11-06T23:17:37.709Z",
-      "version": "739f676689784ad9",
+      "updatedAt": "2026-12-01T12:22:51.565Z",
+      "version": "931228222631438c",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139.lod2": {
@@ -6112,13 +6112,13 @@
       "dateSource": "asset-update"
     },
     "palace-on-the-dam": {
-      "updatedAt": "2026-11-23T01:26:59.334Z",
-      "version": "ca21ae5f18914a70",
+      "updatedAt": "2026-12-01T12:22:51.558Z",
+      "version": "2eaffc75de118384",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam.lod1": {
-      "updatedAt": "2026-11-23T01:27:06.439Z",
-      "version": "68d96e7a98c8c9f5",
+      "updatedAt": "2026-12-01T12:22:51.559Z",
+      "version": "824301793592726a",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam.lod2": {
@@ -7882,13 +7882,13 @@
       "dateSource": "asset-update"
     },
     "tolhuis-paviljoen": {
-      "updatedAt": "2026-11-02T02:52:06.714Z",
-      "version": "4d90cd344bc794b3",
+      "updatedAt": "2026-12-01T12:22:51.570Z",
+      "version": "9a1216968ae15585",
       "dateSource": "asset-update"
     },
     "tolhuis-paviljoen.lod1": {
-      "updatedAt": "2026-11-02T02:52:19.612Z",
-      "version": "c801bbdeab706e01",
+      "updatedAt": "2026-12-01T12:22:51.570Z",
+      "version": "9eefa64792a82864",
       "dateSource": "asset-update"
     },
     "tolhuis-paviljoen.lod2": {
@@ -7952,13 +7952,13 @@
       "dateSource": "asset-update"
     },
     "trippenhuis": {
-      "updatedAt": "2026-10-20T10:16:34.609Z",
-      "version": "a0157f2eb2f44000",
+      "updatedAt": "2026-12-01T12:22:51.562Z",
+      "version": "1cf4ebd175f80467",
       "dateSource": "asset-update"
     },
     "trippenhuis.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.731Z",
-      "version": "8ac990c55d60420b",
+      "updatedAt": "2026-12-01T12:22:51.562Z",
+      "version": "3c265cb5a743b9a4",
       "dateSource": "asset-update"
     },
     "trippenhuis.lod2": {
@@ -8182,13 +8182,13 @@
       "dateSource": "asset-update"
     },
     "vijzelbank": {
-      "updatedAt": "2026-11-20T08:32:11.281Z",
-      "version": "bed01e5fc3ba70d1",
+      "updatedAt": "2026-12-01T12:22:51.569Z",
+      "version": "22f907650903bb26",
       "dateSource": "asset-update"
     },
     "vijzelbank.lod1": {
-      "updatedAt": "2026-11-20T09:39:07.680Z",
-      "version": "521bdf3c8d7001a4",
+      "updatedAt": "2026-12-01T12:22:51.570Z",
+      "version": "d8eed59020d0f5bb",
       "dateSource": "asset-update"
     },
     "vijzelbank.lod2": {

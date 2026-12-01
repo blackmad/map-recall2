@@ -10,7 +10,7 @@
  "measuredOverrides": true,
  "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012171633 (3DBAG CC BY 4.0, BAG CC0: Kloveniersburgwal 26) in native east/south metres (scripts/landmarks/kleine-trippenhuis-footprints.json, bag-shell-prepare.ts); the front read from the Gemeente Amsterdam panoramas TMX7316010203-002973_pano_0000_000115 (2023-02-20, across the canal) and TMX7316010203-002987_pano_0001_000081 (2023-03-06, near), rectified onto the BAG front (CC BY 4.0), heights from the pavement. Rijksmonument 3026. Per wall in scripts/landmarks/kleine-trippenhuis-inventory.json.",
  "materialOverrides": {
-  "stone": "#e9e6dc",
+  "stone": "#c5c7c5",
   "white": "#e9e6dc",
   "brick": "#7a4a3c",
   "glass": "#2f3a44",

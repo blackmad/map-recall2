@@ -1171,15 +1171,15 @@
       "bytes": 448564,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ca21ae5f18914a70",
+        "sourceHash": "2eaffc75de118384",
         "buildVersion": 2,
-        "bytes": 105008,
+        "bytes": 105112,
         "triangles": 5331
       },
       "lod2": {
-        "sourceHash": "ca21ae5f18914a70",
+        "sourceHash": "2eaffc75de118384",
         "buildVersion": 6,
-        "bytes": 16260,
+        "bytes": 16364,
         "triangles": 685
       }
     },
@@ -3874,6 +3874,9 @@
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 90,
+      "materialOverrides": {
+        "stone": "#bfb8a9"
+      },
       "attribution": {
         "title": "Felix Meritis",
         "author": "Map Recall",
@@ -3921,18 +3924,18 @@
         "depthCoverage": 1.001103745078494
       },
       "triangles": 6086,
-      "bytes": 82436,
+      "bytes": 82488,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0a5d571ffb1f304c",
+        "sourceHash": "c4038eb5a4e83b7b",
         "buildVersion": 2,
-        "bytes": 26544,
+        "bytes": 26600,
         "triangles": 1188
       },
       "lod2": {
-        "sourceHash": "0a5d571ffb1f304c",
+        "sourceHash": "c4038eb5a4e83b7b",
         "buildVersion": 6,
-        "bytes": 27100,
+        "bytes": 27152,
         "triangles": 1545
       }
     },
@@ -35370,15 +35373,15 @@
       "bytes": 190112,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a0157f2eb2f44000",
+        "sourceHash": "024a2d2281fa087b",
         "buildVersion": 2,
-        "bytes": 52476,
+        "bytes": 52528,
         "triangles": 2338
       },
       "lod2": {
-        "sourceHash": "a0157f2eb2f44000",
+        "sourceHash": "024a2d2281fa087b",
         "buildVersion": 6,
-        "bytes": 9196,
+        "bytes": 9248,
         "triangles": 270
       }
     },
@@ -65523,15 +65526,15 @@
       "bytes": 414592,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0e987c34023206c1",
+        "sourceHash": "6c7ea911490ef5b0",
         "buildVersion": 2,
-        "bytes": 96024,
+        "bytes": 96076,
         "triangles": 4833
       },
       "lod2": {
-        "sourceHash": "0e987c34023206c1",
+        "sourceHash": "6c7ea911490ef5b0",
         "buildVersion": 6,
-        "bytes": 13572,
+        "bytes": 13624,
         "triangles": 573
       }
     },
@@ -67000,15 +67003,15 @@
       "bytes": 401448,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5d46d293ff21dc52",
+        "sourceHash": "db86ee3e63d875aa",
         "buildVersion": 2,
-        "bytes": 75900,
+        "bytes": 75952,
         "triangles": 3910
       },
       "lod2": {
-        "sourceHash": "5d46d293ff21dc52",
+        "sourceHash": "db86ee3e63d875aa",
         "buildVersion": 6,
-        "bytes": 12680,
+        "bytes": 12732,
         "triangles": 511
       }
     },
@@ -68029,15 +68032,15 @@
       "bytes": 377656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bed01e5fc3ba70d1",
+        "sourceHash": "22f907650903bb26",
         "buildVersion": 2,
-        "bytes": 78468,
+        "bytes": 78520,
         "triangles": 4147
       },
       "lod2": {
-        "sourceHash": "bed01e5fc3ba70d1",
+        "sourceHash": "22f907650903bb26",
         "buildVersion": 6,
-        "bytes": 22840,
+        "bytes": 22892,
         "triangles": 1316
       }
     },
@@ -89804,15 +89807,15 @@
       "bytes": 388660,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1074d49be4b71118",
+        "sourceHash": "19007b54b0636c4b",
         "buildVersion": 2,
-        "bytes": 122780,
+        "bytes": 122832,
         "triangles": 6973
       },
       "lod2": {
-        "sourceHash": "1074d49be4b71118",
+        "sourceHash": "19007b54b0636c4b",
         "buildVersion": 6,
-        "bytes": 33508,
+        "bytes": 33560,
         "triangles": 1481
       }
     },
@@ -144380,15 +144383,16 @@
       },
       "bagYear": 1670,
       "materialOverrides": {
-        "stone": "#cbc2a8",
-        "brick": "#8a5a45",
+        "stone": "#93897d",
+        "brick": "#826b62",
         "white": "#ece8dc",
-        "glass": "#2f3a44",
+        "glass": "#1e2022",
         "dark": "#2a2d30",
         "slate": "#55595b",
         "concrete": "#7d7975",
         "bronze": "#2c302e",
-        "ochre": "#e6e1d4"
+        "ochre": "#e6e1d4",
+        "sandstone": "#6b6761"
       },
       "attribution": {
         "title": "Herengracht 475, Amsterdam: sandstone double house with risalit, attic and sculpted crest (XVIII a/b; rijksmonument 1651), with Herengracht 473 (rijksmonument 1650) in the same pand",
@@ -144526,19 +144530,19 @@
         "depthMetres": 29.443570137023926,
         "depthCoverage": 0.884191295406124
       },
-      "triangles": 14470,
-      "bytes": 182280,
+      "triangles": 14482,
+      "bytes": 183824,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d87447cc88d3af35",
+        "sourceHash": "cfd0d96164f7ec16",
         "buildVersion": 2,
-        "bytes": 55504,
-        "triangles": 2412
+        "bytes": 56824,
+        "triangles": 2410
       },
       "lod2": {
-        "sourceHash": "d87447cc88d3af35",
+        "sourceHash": "cfd0d96164f7ec16",
         "buildVersion": 6,
-        "bytes": 9768,
+        "bytes": 10332,
         "triangles": 289
       }
     },
@@ -144576,14 +144580,15 @@
       },
       "bagYear": 1670,
       "materialOverrides": {
-        "stone": "#b9b5a6",
-        "brick": "#6e4238",
+        "stone": "#aa9e90",
+        "brick": "#745d51",
         "white": "#ece8dc",
-        "glass": "#2f3a44",
+        "glass": "#1e2022",
         "dark": "#2a2d30",
         "slate": "#55595b",
         "concrete": "#7d7975",
-        "bronze": "#2c302e"
+        "bronze": "#2c302e",
+        "sandstone": "#908882"
       },
       "attribution": {
         "title": "Herengracht 476, Amsterdam: double house with giant Corinthian pilasters (1670) and a sculpted attic (XVIIIb; rijksmonument 1866)",
@@ -144706,18 +144711,18 @@
         "depthCoverage": 1.004365131419192
       },
       "triangles": 8822,
-      "bytes": 97960,
+      "bytes": 99416,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3c76a3d3c80e18d0",
+        "sourceHash": "2cddbf1dcadd663e",
         "buildVersion": 2,
-        "bytes": 34176,
-        "triangles": 1441
+        "bytes": 35684,
+        "triangles": 1447
       },
       "lod2": {
-        "sourceHash": "3c76a3d3c80e18d0",
+        "sourceHash": "2cddbf1dcadd663e",
         "buildVersion": 6,
-        "bytes": 6536,
+        "bytes": 7104,
         "triangles": 173
       }
     },
@@ -144755,7 +144760,7 @@
       },
       "bagYear": 1696,
       "materialOverrides": {
-        "stone": "#e9e6dc",
+        "stone": "#c5c7c5",
         "white": "#e9e6dc",
         "brick": "#7a4a3c",
         "glass": "#2f3a44",
@@ -144852,12 +144857,12 @@
         "depthCoverage": 1.0266764249120441
       },
       "triangles": 2560,
-      "bytes": 41648,
+      "bytes": 41700,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "7043e5b0b0e7bf34",
+        "sourceHash": "cb3422c3de09e47c",
         "buildVersion": 6,
-        "bytes": 4500,
+        "bytes": 4552,
         "triangles": 51
       }
     }

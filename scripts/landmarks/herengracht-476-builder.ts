@@ -122,32 +122,33 @@ function front(b: BuildingTools) {
   cornice(b, F, 0.04, W - 0.04, Y.cornice, {h: Y.corniceTop - Y.cornice, proj: 0.7, col: 'stone'});
 }
 
-/** The late-18th-century attic: pedestals over the pilasters, relief panels, balustrade bays, urns, the eagle. */
+/** The late-18th-century attic: pedestals over the pilasters, relief panels, balustrade bays, urns, the eagle. Drawn in
+ * `sandstone`, the darker weathered attic stone of the photos (material-slot-tags.ts herengracht-476). */
 function attic(b: BuildingTools) {
   const S = (t: number, y: number, w: number, h: number, d: number, c: string, out = 0) => slab(b, F, t, y, w, h, d, c, out);
   const y0 = Y.corniceTop, y1 = Y.attic;
-  S(C, y0, W - 0.08, 0.2, 0.12, 'stone'); // plinth course
-  for (const t of PIL) S(t, y0, PW + 0.1, y1 - y0, 0.16, 'stone');
+  S(C, y0, W - 0.08, 0.2, 0.12, 'sandstone'); // plinth course
+  for (const t of PIL) S(t, y0, PW + 0.1, y1 - y0, 0.16, 'sandstone');
   for (let i = 0; i < 5; i++) {
     const t0 = PIL[i] + PW / 2 + 0.05, t1 = PIL[i + 1] - PW / 2 - 0.05, t = (t0 + t1) / 2;
     if (i === 1 || i === 3) {
-      balustradeRun(b, F, t0, t1, y0 + 0.2, {h: 1.25, col: 'stone', out: 0.0, depth: 0.2, pitch: 0.28});
+      balustradeRun(b, F, t0, t1, y0 + 0.2, {h: 1.25, col: 'sandstone', out: 0.0, depth: 0.2, pitch: 0.28});
       continue;
     }
     // carved relief panel: a sunk frame with reclining figures / trophies drawn as low masses
-    S(t, y0 + 0.35, t1 - t0 - 0.2, 1.3, 0.05, 'stone');
+    S(t, y0 + 0.35, t1 - t0 - 0.2, 1.3, 0.05, 'sandstone');
     const k = (t1 - t0) / 2 - 0.35;
-    lumps(b, F, t, y0 + 0.95, 0.05, [[-k * 0.55, 0, 0.32, 1.9, 0.8, 0.35], [k * 0.55, 0, 0.32, 1.9, 0.8, 0.35], [0, 0.12, 0.3, 1.1, 1.3, 0.4]], 'stone', 7);
+    lumps(b, F, t, y0 + 0.95, 0.05, [[-k * 0.55, 0, 0.32, 1.9, 0.8, 0.35], [k * 0.55, 0, 0.32, 1.9, 0.8, 0.35], [0, 0.12, 0.3, 1.1, 1.3, 0.4]], 'sandstone', 7);
   }
-  S(C, y1 - 0.18, W - 0.08, 0.18, 0.22, 'stone'); // coping
+  S(C, y1 - 0.18, W - 0.08, 0.18, 0.22, 'sandstone'); // coping
   // the middle pedestal and its eagle
-  S(C, y1, 1.2, 0.75, 0.6, 'stone', -0.2);
-  S(C, y1 + 0.75, 1.3, 0.1, 0.68, 'stone', -0.24);
+  S(C, y1, 1.2, 0.75, 0.6, 'sandstone', -0.2);
+  S(C, y1 + 0.75, 1.3, 0.1, 0.68, 'sandstone', -0.24);
   const ey = y1 + 0.85;
   lumps(b, F, C, ey, -0.05, [[0, 0.35, 0.2, 1, 1.6, 1], [0, 0.85, 0.12, 1, 1.1, 1.2]], 'dark', 7); // body and head
   for (const s of [-1, 1]) poly(b, F, C + s * 0.15, ey + 0.35, ([[0, 0], [0.55, 0.2], [0.65, 0.75], [0.45, 0.6], [0.3, 0.75], [0.12, 0.55]] as [number, number][]).map(([x, y]) => [s * x, y] as [number, number]), 0.06, 'dark', 0.1);
   // urns on the pedestals over the second and fifth pilasters
-  for (const t of [PIL[1], PIL[4]]) urn(b, F, t, y1, 0.9, 'stone', -0.05, true);
+  for (const t of [PIL[1], PIL[4]]) urn(b, F, t, y1, 0.9, 'sandstone', -0.05, true);
 }
 
 function chimneys(b: BuildingTools) {

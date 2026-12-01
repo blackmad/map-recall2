@@ -10,14 +10,15 @@
  "measuredOverrides": true,
  "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012167903 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/herengracht-476-footprints.json, bag-shell-prepare.ts); the Herengracht front read from the Gemeente Amsterdam panorama b_20241203_0939_Track01_Sphere_00152 (2024-12-03), rectified onto the BAG front from across the canal (CC BY 4.0), heights from the pavement; colours checked on TMX7316010203-002984_pano_0008_000017 (2023-02-27). Rijksmonument 1866. Per wall in scripts/landmarks/herengracht-476-inventory.json.",
  "materialOverrides": {
-  "stone": "#b9b5a6",
-  "brick": "#6e4238",
+  "stone": "#aa9e90",
+  "brick": "#745d51",
   "white": "#ece8dc",
-  "glass": "#2f3a44",
+  "glass": "#1e2022",
   "dark": "#2a2d30",
   "slate": "#55595b",
   "concrete": "#7d7975",
-  "bronze": "#2c302e"
+  "bronze": "#2c302e",
+  "sandstone": "#908882"
  },
  "attribution": {
   "title": "Herengracht 476, Amsterdam: double house with giant Corinthian pilasters (1670) and a sculpted attic (XVIIIb; rijksmonument 1866)",

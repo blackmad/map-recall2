@@ -25,6 +25,53 @@ export const MATERIAL_SLOT_TAG = 'builder';
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
+  // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
+  // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the default
+  // look draws the spec's materialOverrides, so the same colours are set there (the `measured` here is for ?cityLook=1).
+  // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
+  'herengracht-475': {
+    stone: {slot: 'stone', measured: '#93897d', why: 'the weathered grey-buff sandstone front of 475. White reference: the fresh white trim of 473 in the same crop (cornice and rosette frieze, 85th-percentile pixels: 2023-02-20 #a9a495, 2023-01-16 #9f9a8e, 2022-04-25 #adad9b), drawn #e6e1d4. Piers 0.67-0.73, rusticated corner strips 0.57-0.66, spandrels 0.47-0.59, frieze 0.57-0.71 over the three overcast crops (TMX…002976_pano_0006_000195, …002937_pano_0009_000051, …002542_pano_0000_002566); the area-weighted front is 0.64/0.61/0.59 times the anchor. Was #cbc2a8 (0.88 of the white), which read pale cream beside the photo'},
+    sandstone: {slot: 'stone', measured: '#6b6761', why: 'palette name only: the attic balustrade, pedestals, urns and the crest, dark weathered stone in every crop (attic 0.36-0.48, crest 0.34-0.40 of the 473 trim; entablature 0.42-0.56); drawn at 0.47 so the carving still reads'},
+    brick: {slot: 'brick', measured: '#826b62', why: 'the dull brown brick of 473 (0.55-0.57/0.47-0.49/0.46-0.47 of its own white trim in the three crops: #5d4d45, #5a4942, #625449). Was #8a5a45, redder than the photo'},
+    glass: {slot: 'glass', measured: '#1e2022', why: 'window glass: whole windows read 0.32-0.64 of the trim, panes alone 0.31-0.51 (dark interiors below, sky above); the renderer adds a constant sky tint to glass (landmarkShading.ts GLASS_SKY_TINT), so the base is near black to land the pane near 0.35 of the frames. Was #2f3a44, which read light blue'},
+  },
+  'herengracht-476': {
+    stone: {slot: 'stone', measured: '#aa9e90', why: 'the grey stone pilasters, entablature, plinth and stoop. White reference: the broad white window frames and surrounds of 476 itself (80th-percentile stile pixels: 2023-02-13 TMX…002966_pano_0004_000123 #747068, 2024-12-03 b_20241203_0939_Track01_Sphere_00152 #738070), drawn #ece8dc. Pilasters 0.70-0.77/0.66-0.72/0.62-0.73, entablature 0.66-0.70/0.63-0.65/0.59-0.61, ground storey 0.71/0.66/0.62. Was #b9b5a6, with the red brick beside it read near white'},
+    sandstone: {slot: 'stone', measured: '#908882', why: 'palette name only: the late-18th-century attic (relief panels, balustrades, pedestals, coping, urns), darker weathered stone: 0.59/0.56/0.57 (2023) and 0.63/0.61/0.61 (2024) of the frames'},
+    brick: {slot: 'brick', measured: '#745d51', why: 'the dull brown brick panels between the pilasters: 0.51/0.44/0.42 (2023 strips) and 0.47/0.34-0.37/0.30-0.31 (2024 strip and panel) of the frames, mean 0.49/0.40/0.37. Was #6e4238 (0.47/0.28/0.25), far redder than the photo'},
+    glass: {slot: 'glass', measured: '#1e2022', why: 'window glass: windows read 0.38-0.42 (upper) and 0.26-0.34 (bel-etage) of the frames; near-black base under the renderer sky tint (see herengracht-475 glass). Was #2f3a44, which read light blue-grey'},
+  },
+  'kleine-trippenhuis': {
+    stone: {slot: 'stone', measured: '#c5c7c5', why: 'the painted front: a light neutral grey. In both overcast crops (2023-02-20 TMX…002973_pano_0000_000115, 2023-01-13 TMX…002930_pano_0002_000000) the wall (#757776-#7d7a78, #686869-#6a6a6b) is as bright as the peak of the white window frames of Kloveniersburgwal 28 beside it (#736e6b, #686764) but neutral where they are warm (1.02/1.08/1.10); the thin frames lose ~10 % to blur, so drawn neutral at 0.92 of the authored white. A first pass at #d4d5d2 rendered in game at 1.0 of the neighbour frame peak and cool (#b1b8b9), so it was lowered to #c5c7c5. Was #e9e6dc, the frame white itself, so the frames vanished into a cream front'},
+  },
+  'felix-meritis': {
+    stone: {slot: 'stone', measured: '#bfb8a9', why: 'the light grey sandstone front (Keizersgracht 324). White reference: the white window frames (85th-percentile pixels, 2023-02-13 TMX…002971_pano_0001_000066 #adb0a6/#b2b5af, 2022-12-15 TMX…002865_pano_0023_000104 #a2b7b4/#9bb2b7), drawn #efe9db. Upper wall 0.78/0.74/0.74 (2023) and 0.76/0.76/0.78 (2022, in shade); ground storey 0.96/0.93/0.89 of the ground windows (2023, low sun) and 0.79/0.78/0.77 (2022); frieze 0.98/0.94/0.92. Drawn 0.80/0.79/0.77. Was the palette #cfc2a6, more yellow than the photo'},
+  },
+  // Sweep, same lane: models whose builder drew a dark stone from the panoramas, which the city look's unmeasured stone
+  // rule (palette.ts cityStoneTint: lightness floored at 0.62, then 45 % into the city sandstone) lifted to a pale cream;
+  // `measured` draws the builder's colour as is (cityMeasuredStoneTint). Drawn-before values from stone-scan.ts. Only stone
+  // at HSL L >= 0.5 is lifted: darker stone is kept as authored (cityLook.ts STONE_KEEP_BELOW_L), and a measured tag would
+  // draw it ~12 % lighter (hex / STONE_CELL_MEAN), so the dark stones (Trippenhuis #7c7870, De Uitkijk, Tolhuis, the
+  // fire station, the Verzetsmonument stele) stay untagged.
+  'palace-on-the-dam': {
+    sandstone: {slot: 'stone', measured: '#9e9079', why: 'the weathered grey-brown Bentheimer sandstone of the Royal Palace (84 % of the wall area). White reference: the white window sashes of the Dam front (rectified BAG 0363100012167579 front; 2022-06-27 TMX7316010203-002628_pano_0000_000356, 2022-12-15 TMX…002858_pano_0000_000185, 2025-01-20 b_20250120_0926_Track02_Sphere_00062, 2025-06-16 recording_2025-06-16_06-42-40_02314). Pilasters 0.65-0.82/0.60-0.78/0.50-0.73 of the window peaks, whole-front wall band 0.57-0.67/0.53-0.59/0.42-0.54; drawn 0.67/0.62/0.55 of #ece8dc. Was the kit palette #a09580, which the city stone rule drew #bcb3a2, pale cream'},
+    stone: {slot: 'stone', measured: '#a89b88', why: 'the window surrounds, bands and cornices: the same sandstone a step lighter where the ledges catch the sky (entablature and string bands 0.70-0.78 of the window peaks in the overcast 2022 crops). Was the palette #cfc2a6, drawn #cfc5ae'},
+  },
+  bungehuis: {
+    stone: {slot: 'stone', measured: '#9a8e7b', why: 'the grey natural-stone piers and fronts (80 % of the wall area), the builder colour from the rectified Gemeente Amsterdam panoramas (catalogue source); the city stone rule drew it #bbb3a3'},
+  },
+  trippenhuis: {
+    stone: {slot: 'stone', measured: '#a39c8f', why: 'the lighter stone dressings (builder colour); drawn #b9b3a5 before'},
+  },
+  'oude-turfmarkt-139': {
+    stone: {slot: 'stone', measured: '#a39886', why: 'the grey-beige stone of the Froger bank front (32 % of the wall area), builder colour; the city stone rule drew it #bbb3a2'},
+  },
+  blauwbrug: {
+    stone: {slot: 'stone', measured: '#8f9493', why: 'the blue-grey hardstone piers, arches and deck faces (71 %), builder colour read from the boat panoramas TMX7316010203-000355_pano_0001_001567 and -000354_pano_0001_001572 (catalogue source); the city stone rule drew it #b3b2aa'},
+  },
+  vijzelbank: {
+    stone: {slot: 'stone', measured: '#878985', why: 'the grey stone cladding of the former ABN bank (62 %), builder colour from the rectified panorama recording_2025-06-16_06-42-40_01588 (catalogue source); the city stone rule drew it #b4b2a9'},
+  },
   'eden-hotel': {
     brick: {slot: 'brick', measured: '#a17d67', why: 'the tan-orange brick of the hotel front: median brick pixel of the 2019-11-11 panorama cut at the hotel (house:frames likeness photo); 2018 rectified w05-6 #775e54 has the same hue'},
     red: {slot: 'brick', measured: '#957973', why: 'the dull purplish red-brown brick of the striped corner building: the 2021 north chord, where it reads #6c5853 beside the hotel at #755e5e, scaled by the same capture ratio to the hotel tone'},

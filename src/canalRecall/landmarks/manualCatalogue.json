@@ -997,6 +997,9 @@
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 90,
+  "materialOverrides": {
+   "stone": "#bfb8a9"
+  },
   "attribution": {
    "title": "Felix Meritis",
    "author": "Map Recall",
@@ -117112,15 +117115,16 @@
   },
   "bagYear": 1670,
   "materialOverrides": {
-   "stone": "#cbc2a8",
-   "brick": "#8a5a45",
+   "stone": "#93897d",
+   "brick": "#826b62",
    "white": "#ece8dc",
-   "glass": "#2f3a44",
+   "glass": "#1e2022",
    "dark": "#2a2d30",
    "slate": "#55595b",
    "concrete": "#7d7975",
    "bronze": "#2c302e",
-   "ochre": "#e6e1d4"
+   "ochre": "#e6e1d4",
+   "sandstone": "#6b6761"
   },
   "attribution": {
    "title": "Herengracht 475, Amsterdam: sandstone double house with risalit, attic and sculpted crest (XVIII a/b; rijksmonument 1651), with Herengracht 473 (rijksmonument 1650) in the same pand",
@@ -117264,14 +117268,15 @@
   },
   "bagYear": 1670,
   "materialOverrides": {
-   "stone": "#b9b5a6",
-   "brick": "#6e4238",
+   "stone": "#aa9e90",
+   "brick": "#745d51",
    "white": "#ece8dc",
-   "glass": "#2f3a44",
+   "glass": "#1e2022",
    "dark": "#2a2d30",
    "slate": "#55595b",
    "concrete": "#7d7975",
-   "bronze": "#2c302e"
+   "bronze": "#2c302e",
+   "sandstone": "#908882"
   },
   "attribution": {
    "title": "Herengracht 476, Amsterdam: double house with giant Corinthian pilasters (1670) and a sculpted attic (XVIIIb; rijksmonument 1866)",
@@ -117399,7 +117404,7 @@
   },
   "bagYear": 1696,
   "materialOverrides": {
-   "stone": "#e9e6dc",
+   "stone": "#c5c7c5",
    "white": "#e9e6dc",
    "brick": "#7a4a3c",
    "glass": "#2f3a44",

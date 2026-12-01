@@ -149,14 +149,16 @@ function front475(b: BuildingTools) {
   }
   cornice(b, F, L0 + 0.04, L1 - 0.04, Y.cornice, {h: Y.corniceTop - Y.cornice, proj: 0.62, col: 'stone'});
   // ---- the attic: a stone wall behind, balustrades between the end and middle pedestals, urns, and the crest ----
-  S(C, Y.cornice - 0.3, W - 0.08, Y.attic - Y.cornice + 0.3, 0.5, 'stone', -0.5);
+  // Drawn in `sandstone` (the weathered darker attic stone, material-slot-tags.ts herengracht-475), not the front `stone`.
+  S(C, Y.cornice - 0.3, W - 0.08, Y.corniceTop - Y.cornice + 0.3, 0.5, 'stone', -0.5); // behind the cornice: front stone
+  S(C, Y.corniceTop, W - 0.08, Y.attic - Y.corniceTop, 0.5, 'sandstone', -0.5);
   for (const [t0, t1] of [[L0 + 0.95, RIS[0] - 0.35], [RIS[1] + 0.35, L1 - 0.95]] as const) {
-    balustradeRun(b, F, t0, t1, Y.corniceTop, {h: Y.attic - Y.corniceTop, col: 'stone', out: -0.05, depth: 0.3, bays: 2, pitch: 0.28});
+    balustradeRun(b, F, t0, t1, Y.corniceTop, {h: Y.attic - Y.corniceTop, col: 'sandstone', out: -0.05, depth: 0.3, bays: 2, pitch: 0.28});
   }
   for (const t of [L0 + 0.47, L1 - 0.47]) {
-    S(t, Y.corniceTop, 0.92, Y.pedestal - Y.corniceTop, 0.42, 'stone', -0.1);
-    S(t, Y.pedestal, 1.0, 0.12, 0.5, 'stone', -0.14);
-    urn(b, F, t, Y.pedestal + 0.12, 0.95, 'stone', -0.05, true);
+    S(t, Y.corniceTop, 0.92, Y.pedestal - Y.corniceTop, 0.42, 'sandstone', -0.1);
+    S(t, Y.pedestal, 1.0, 0.12, 0.5, 'sandstone', -0.14);
+    urn(b, F, t, Y.pedestal + 0.12, 0.95, 'sandstone', -0.05, true);
   }
   crest(b);
   // wall lanterns beside the stoop
@@ -173,22 +175,22 @@ function front475(b: BuildingTools) {
 function crest(b: BuildingTools) {
   const S = (t: number, y: number, w: number, h: number, d: number, c: string, out = 0) => slab(b, F, t, y, w, h, d, c, out);
   const y0 = Y.corniceTop;
-  S(C, y0, 4.6, 0.9, 0.5, 'stone', -0.1);
+  S(C, y0, 4.6, 0.9, 0.5, 'sandstone', -0.1);
   // the crest's outline as one carved slab (photo: a broad pyramid of leafwork, side peaks at 19.8 m, top at 20.8 m)
-  poly(b, F, C, y0 + 0.9, [[-2.8, 0], [2.8, 0], [2.6, 0.55], [2.05, 0.75], [1.75, 2.0], [1.35, 2.15], [1.1, 2.75], [0.55, 3.05], [0.3, 3.95], [-0.3, 3.95], [-0.55, 3.05], [-1.1, 2.75], [-1.35, 2.15], [-1.75, 2.0], [-2.05, 0.75], [-2.6, 0.55]], 0.32, 'stone', -0.05);
+  poly(b, F, C, y0 + 0.9, [[-2.8, 0], [2.8, 0], [2.6, 0.55], [2.05, 0.75], [1.75, 2.0], [1.35, 2.15], [1.1, 2.75], [0.55, 3.05], [0.3, 3.95], [-0.3, 3.95], [-0.55, 3.05], [-1.1, 2.75], [-1.35, 2.15], [-1.75, 2.0], [-2.05, 0.75], [-2.6, 0.55]], 0.32, 'sandstone', -0.05);
   // relief layer: the arms cartouche and its frame
-  cartouche(b, F, C, y0 + 2.0, 1.7, 2.1, 'stone', 0.27);
+  cartouche(b, F, C, y0 + 2.0, 1.7, 2.1, 'sandstone', 0.27);
   for (const s of [-1, 1] as const) {
     // C-scrolls rolling out from the cartouche foot, as flat plates
-    scrollPlate(b, F, C + s * 0.85, y0 + 1.0, 0.95, 0.9, 0.3, s, 0.12, 'stone', 0.27);
-    poly(b, F, C + s * 1.9, y0 + 0.9, [[-0.7, 0], [0.7, 0], [0.45, 0.9], [0.1, 1.15], [-0.35, 0.8]].map(([x, y]) => [s * x, y]) as [number, number][], 0.22, 'stone', 0.27);
+    scrollPlate(b, F, C + s * 0.85, y0 + 1.0, 0.95, 0.9, 0.3, s, 0.12, 'sandstone', 0.27);
+    poly(b, F, C + s * 1.9, y0 + 0.9, [[-0.7, 0], [0.7, 0], [0.45, 0.9], [0.1, 1.15], [-0.35, 0.8]].map(([x, y]) => [s * x, y]) as [number, number][], 0.22, 'sandstone', 0.27);
     // side peaks: a trophy of flags and a shield as one shaped plate, and a small urn
-    poly(b, F, C + s * 1.45, y0 + 2.1, ([[-0.35, 0], [0.35, 0], [0.42, 0.35], [0.25, 0.55], [0.3, 0.85], [0.05, 0.95], [-0.15, 0.8], [-0.4, 0.6], [-0.3, 0.3]] as [number, number][]).map(([x, y]) => [s * x, y] as [number, number]), 0.12, 'stone', 0.27);
-    urn(b, F, C + s * 1.45, y0 + 3.0, 0.55, 'stone', 0.1);
+    poly(b, F, C + s * 1.45, y0 + 2.1, ([[-0.35, 0], [0.35, 0], [0.42, 0.35], [0.25, 0.55], [0.3, 0.85], [0.05, 0.95], [-0.15, 0.8], [-0.4, 0.6], [-0.3, 0.3]] as [number, number][]).map(([x, y]) => [s * x, y] as [number, number]), 0.12, 'sandstone', 0.27);
+    urn(b, F, C + s * 1.45, y0 + 3.0, 0.55, 'sandstone', 0.1);
   }
   // top: a leafwork crown plate and the flame finial
-  poly(b, F, C, y0 + 3.35, [[-0.5, 0], [0.5, 0], [0.42, 0.25], [0.22, 0.4], [0.28, 0.6], [0, 0.7], [-0.28, 0.6], [-0.22, 0.4], [-0.42, 0.25]], 0.14, 'stone', 0.27);
-  urn(b, F, C, y0 + 4.0, 0.9, 'stone', 0.0, true);
+  poly(b, F, C, y0 + 3.35, [[-0.5, 0], [0.5, 0], [0.42, 0.25], [0.22, 0.4], [0.28, 0.6], [0, 0.7], [-0.28, 0.6], [-0.22, 0.4], [-0.42, 0.25]], 0.14, 'sandstone', 0.27);
+  urn(b, F, C, y0 + 4.0, 0.9, 'sandstone', 0.0, true);
 }
 
 function front473(b: BuildingTools) {

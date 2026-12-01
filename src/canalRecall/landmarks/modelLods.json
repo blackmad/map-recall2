@@ -493,14 +493,14 @@
   }
  },
  "palace-on-the-dam": {
-  "sourceHash": "ca21ae5f18914a70",
+  "sourceHash": "2eaffc75de118384",
   "buildVersion": 2,
-  "bytes": 105008,
+  "bytes": 105112,
   "triangles": 5331,
   "lod2": {
-   "sourceHash": "ca21ae5f18914a70",
+   "sourceHash": "2eaffc75de118384",
    "buildVersion": 6,
-   "bytes": 16260,
+   "bytes": 16364,
    "triangles": 685
   }
  },
@@ -793,14 +793,14 @@
   }
  },
  "felix-meritis": {
-  "sourceHash": "0a5d571ffb1f304c",
+  "sourceHash": "c4038eb5a4e83b7b",
   "buildVersion": 2,
-  "bytes": 26544,
+  "bytes": 26600,
   "triangles": 1188,
   "lod2": {
-   "sourceHash": "0a5d571ffb1f304c",
+   "sourceHash": "c4038eb5a4e83b7b",
    "buildVersion": 6,
-   "bytes": 27100,
+   "bytes": 27152,
    "triangles": 1545
   }
  },
@@ -3511,14 +3511,14 @@
   }
  },
  "trippenhuis": {
-  "sourceHash": "a0157f2eb2f44000",
+  "sourceHash": "024a2d2281fa087b",
   "buildVersion": 2,
-  "bytes": 52476,
+  "bytes": 52528,
   "triangles": 2338,
   "lod2": {
-   "sourceHash": "a0157f2eb2f44000",
+   "sourceHash": "024a2d2281fa087b",
    "buildVersion": 6,
-   "bytes": 9196,
+   "bytes": 9248,
    "triangles": 270
   }
  },
@@ -4671,14 +4671,14 @@
   }
  },
  "bungehuis": {
-  "sourceHash": "0e987c34023206c1",
+  "sourceHash": "6c7ea911490ef5b0",
   "buildVersion": 2,
-  "bytes": 96024,
+  "bytes": 96076,
   "triangles": 4833,
   "lod2": {
-   "sourceHash": "0e987c34023206c1",
+   "sourceHash": "6c7ea911490ef5b0",
    "buildVersion": 6,
-   "bytes": 13572,
+   "bytes": 13624,
    "triangles": 573
   }
  },
@@ -4731,14 +4731,14 @@
   }
  },
  "blauwbrug": {
-  "sourceHash": "5d46d293ff21dc52",
+  "sourceHash": "db86ee3e63d875aa",
   "buildVersion": 2,
-  "bytes": 75900,
+  "bytes": 75952,
   "triangles": 3910,
   "lod2": {
-   "sourceHash": "5d46d293ff21dc52",
+   "sourceHash": "db86ee3e63d875aa",
    "buildVersion": 6,
-   "bytes": 12680,
+   "bytes": 12732,
    "triangles": 511
   }
  },
@@ -4811,14 +4811,14 @@
   }
  },
  "vijzelbank": {
-  "sourceHash": "bed01e5fc3ba70d1",
+  "sourceHash": "22f907650903bb26",
   "buildVersion": 2,
-  "bytes": 78468,
+  "bytes": 78520,
   "triangles": 4147,
   "lod2": {
-   "sourceHash": "bed01e5fc3ba70d1",
+   "sourceHash": "22f907650903bb26",
    "buildVersion": 6,
-   "bytes": 22840,
+   "bytes": 22892,
    "triangles": 1316
   }
  },
@@ -5543,14 +5543,14 @@
   }
  },
  "oude-turfmarkt-139": {
-  "sourceHash": "1074d49be4b71118",
+  "sourceHash": "19007b54b0636c4b",
   "buildVersion": 2,
-  "bytes": 122780,
+  "bytes": 122832,
   "triangles": 6973,
   "lod2": {
-   "sourceHash": "1074d49be4b71118",
+   "sourceHash": "19007b54b0636c4b",
    "buildVersion": 6,
-   "bytes": 33508,
+   "bytes": 33560,
    "triangles": 1481
   }
  },
@@ -7631,34 +7631,34 @@
   }
  },
  "herengracht-475": {
-  "sourceHash": "d87447cc88d3af35",
+  "sourceHash": "cfd0d96164f7ec16",
   "buildVersion": 2,
-  "bytes": 55504,
-  "triangles": 2412,
+  "bytes": 56824,
+  "triangles": 2410,
   "lod2": {
-   "sourceHash": "d87447cc88d3af35",
+   "sourceHash": "cfd0d96164f7ec16",
    "buildVersion": 6,
-   "bytes": 9768,
+   "bytes": 10332,
    "triangles": 289
   }
  },
  "herengracht-476": {
-  "sourceHash": "3c76a3d3c80e18d0",
+  "sourceHash": "2cddbf1dcadd663e",
   "buildVersion": 2,
-  "bytes": 34176,
-  "triangles": 1441,
+  "bytes": 35684,
+  "triangles": 1447,
   "lod2": {
-   "sourceHash": "3c76a3d3c80e18d0",
+   "sourceHash": "2cddbf1dcadd663e",
    "buildVersion": 6,
-   "bytes": 6536,
+   "bytes": 7104,
    "triangles": 173
   }
  },
  "kleine-trippenhuis": {
   "lod2": {
-   "sourceHash": "7043e5b0b0e7bf34",
+   "sourceHash": "cb3422c3de09e47c",
    "buildVersion": 6,
-   "bytes": 4500,
+   "bytes": 4552,
    "triangles": 51
   }
  }
