@@ -1,0 +1,41 @@
+{
+ "street": "Dijksgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170822",
+   "addresses": [
+    "Dijksgracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dijksgracht 3",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000623132"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170823",
+   "addresses": [
+    "Dijksgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dijksgracht 5",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000623133"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

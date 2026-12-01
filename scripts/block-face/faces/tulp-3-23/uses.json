@@ -1,0 +1,226 @@
+{
+ "street": "Prof. Tulpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181984",
+   "addresses": [
+    "Prof. Tulpstraat 3E",
+    "Prof. Tulpstraat 3F",
+    "Prof. Tulpstraat 3G",
+    "Prof. Tulpstraat 3C",
+    "Prof. Tulpstraat 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prof. Tulpplein 2",
+     "use": "kantoorfunctie",
+     "areaM2": 299,
+     "bagId": "0363010000943637"
+    },
+    {
+     "address": "Prof. Tulpstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000943642"
+    },
+    {
+     "address": "Prof. Tulpstraat 3F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000943643"
+    },
+    {
+     "address": "Prof. Tulpstraat 3G",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000943644"
+    },
+    {
+     "address": "Prof. Tulpstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001987890"
+    },
+    {
+     "address": "Prof. Tulpstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001988078"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742805969,
+     "lngLat": [
+      4.9057524,
+      52.3602478
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1018GX",
+      "addr:street": "Prof. Tulpplein",
+      "name": "Amstel Hair",
+      "operator": "Amstel Hotel",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012181983",
+   "addresses": [
+    "Prof. Tulpstraat 5A",
+    "Prof. Tulpstraat 5B",
+    "Prof. Tulpstraat 7",
+    "Prof. Tulpstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prof. Tulpstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001018144"
+    },
+    {
+     "address": "Prof. Tulpstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001018145"
+    },
+    {
+     "address": "Prof. Tulpstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001018146"
+    },
+    {
+     "address": "Prof. Tulpstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001018147"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181982",
+   "addresses": [
+    "Prof. Tulpstraat 11A",
+    "Prof. Tulpstraat 11B",
+    "Prof. Tulpstraat 13",
+    "Prof. Tulpstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prof. Tulpstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001018148"
+    },
+    {
+     "address": "Prof. Tulpstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001018149"
+    },
+    {
+     "address": "Prof. Tulpstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001018150"
+    },
+    {
+     "address": "Prof. Tulpstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001018151"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170757",
+   "addresses": [
+    "Prof. Tulpstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prof. Tulpstraat 17",
+     "use": "kantoorfunctie",
+     "areaM2": 500,
+     "bagId": "0363010011942633"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742805274,
+     "lngLat": [
+      4.9063404,
+      52.3602944
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1018GZ",
+      "addr:street": "Prof. Tulpstraat",
+      "amenity": "social_facility",
+      "name": "Ouder- en Kindteams Amsterdam",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182836",
+   "addresses": [
+    "Prof. Tulpstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prof. Tulpstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 500,
+     "bagId": "0363010011942634"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182837",
+   "addresses": [
+    "Prof. Tulpstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prof. Tulpstraat 23",
+     "use": "kantoorfunctie",
+     "areaM2": 500,
+     "bagId": "0363010011942635"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

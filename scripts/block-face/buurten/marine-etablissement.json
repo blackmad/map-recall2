@@ -1,0 +1,493 @@
+{
+ "buurt": "Marine-Etablissement",
+ "code": "AK01",
+ "identificatie": "03630980000080",
+ "slug": "marine-etablissement",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   123261.661,
+   487549.377
+  ],
+  [
+   123243.714,
+   487460.779
+  ],
+  [
+   123023.436,
+   487240.328
+  ],
+  [
+   122819.289,
+   487118.574
+  ],
+  [
+   122804,
+   487108.011
+  ],
+  [
+   122733.552,
+   487170.766
+  ],
+  [
+   122741.147,
+   487212.848
+  ],
+  [
+   122745.933,
+   487256.366
+  ],
+  [
+   122747.666,
+   487299.092
+  ],
+  [
+   122746.42,
+   487342.854
+  ],
+  [
+   122742.258,
+   487385.413
+  ],
+  [
+   122735.206,
+   487427.589
+  ],
+  [
+   122725.295,
+   487469.187
+  ],
+  [
+   122712.237,
+   487510.973
+  ],
+  [
+   122689.181,
+   487571.28
+  ],
+  [
+   122597.608,
+   487558.248
+  ],
+  [
+   122556.923,
+   487863.58
+  ],
+  [
+   122584.503,
+   487858.28
+  ],
+  [
+   122640.727,
+   487851.609
+  ],
+  [
+   122647.36,
+   487807.575
+  ],
+  [
+   122644.046,
+   487799.464
+  ],
+  [
+   122634.978,
+   487798.135
+  ],
+  [
+   122639.901,
+   487764.546
+  ],
+  [
+   122646.843,
+   487765.387
+  ],
+  [
+   122647.434,
+   487763.178
+  ],
+  [
+   122649.461,
+   487761.965
+  ],
+  [
+   122668.747,
+   487763.516
+  ],
+  [
+   122690.868,
+   487764.183
+  ],
+  [
+   122729.938,
+   487762.696
+  ],
+  [
+   122747.422,
+   487760.943
+  ],
+  [
+   122785.285,
+   487754.51
+  ],
+  [
+   122812.131,
+   487748.07
+  ],
+  [
+   123219.295,
+   487637.229
+  ],
+  [
+   123270.051,
+   487624.538
+  ],
+  [
+   123271.019,
+   487628.343
+  ],
+  [
+   123272.27,
+   487628.03
+  ],
+  [
+   123273.098,
+   487629.711
+  ],
+  [
+   123281.218,
+   487627.666
+  ],
+  [
+   123261.661,
+   487549.377
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "dijksgracht-2-2",
+   "street": "Dijksgracht",
+   "side": "even",
+   "seed": "0363100012170819",
+   "members": [
+    "0363100012170819"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 3
+  },
+  {
+   "id": "dijksgracht-4-4",
+   "street": "Dijksgracht",
+   "side": "even",
+   "seed": "0363100012238899",
+   "members": [
+    "0363100012238899"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 2.6
+  },
+  {
+   "id": "dijksgracht-6-6",
+   "street": "Dijksgracht",
+   "side": "even",
+   "seed": "0363100012180473",
+   "members": [
+    "0363100012180473"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 6.6
+  },
+  {
+   "id": "dijksgracht-3-5",
+   "street": "Dijksgracht",
+   "side": "odd",
+   "seed": "0363100012170822",
+   "members": [
+    "0363100012170822",
+    "0363100012170823"
+   ],
+   "numbers": [
+    3,
+    5
+   ],
+   "lengthM": 12.6
+  },
+  {
+   "id": "kattenburgerplein-1-1",
+   "street": "Kattenburgerplein",
+   "side": "odd",
+   "seed": "0363100012170236",
+   "members": [
+    "0363100012170236"
+   ],
+   "numbers": [
+    1,
+    1
+   ],
+   "lengthM": 15.5
+  },
+  {
+   "id": "kattenburger-5-7",
+   "street": "Kattenburgerstraat",
+   "side": "odd",
+   "seed": "0363100012165822",
+   "members": [
+    "0363100012165822"
+   ],
+   "numbers": [
+    5,
+    7
+   ],
+   "lengthM": 56
+  },
+  {
+   "id": "heinkade-2-2",
+   "street": "Piet Heinkade",
+   "side": "even",
+   "seed": "0363100012101157",
+   "members": [
+    "0363100012101157"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 12.4
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012170819",
+   "street": "Dijksgracht",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2005,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "sportfunctie"
+   ],
+   "frontWidthM": 3,
+   "eavesM": 5,
+   "ridgeM": 16,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.982,
+    0.19
+   ],
+   "frontMidRD": [
+    122626.08,
+    487749.7
+   ]
+  },
+  {
+   "pandId": "0363100012170822",
+   "street": "Dijksgracht",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1934,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 4.6,
+   "ridgeM": 9.8,
+   "roofMaxM": 9.8,
+   "normal": [
+    0.104,
+    -0.995
+   ],
+   "frontMidRD": [
+    122664.26,
+    487749.68
+   ]
+  },
+  {
+   "pandId": "0363100012238899",
+   "street": "Dijksgracht",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 2.6,
+   "eavesM": 3,
+   "ridgeM": 6,
+   "roofMaxM": 6,
+   "normal": [
+    0.984,
+    0.179
+   ],
+   "frontMidRD": [
+    122622.11,
+    487715.73
+   ]
+  },
+  {
+   "pandId": "0363100012170823",
+   "street": "Dijksgracht",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1934,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 4.4,
+   "ridgeM": 9.6,
+   "roofMaxM": 9.6,
+   "normal": [
+    0.117,
+    -0.993
+   ],
+   "frontMidRD": [
+    122670.55,
+    487750.38
+   ]
+  },
+  {
+   "pandId": "0363100012180473",
+   "street": "Dijksgracht",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1957,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 3.8,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.7,
+   "normal": [
+    -0.178,
+    0.984
+   ],
+   "frontMidRD": [
+    122734.48,
+    487745.83
+   ]
+  },
+  {
+   "pandId": "0363100012170236",
+   "street": "Kattenburgerplein",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1656,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 15.5,
+   "eavesM": 18.6,
+   "ridgeM": 22.9,
+   "roofMaxM": 23.8,
+   "normal": [
+    0.466,
+    -0.885
+   ],
+   "frontMidRD": [
+    122843.9,
+    487168.46
+   ]
+  },
+  {
+   "pandId": "0363100012165822",
+   "street": "Kattenburgerstraat",
+   "numbers": [
+    5,
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1657,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 56,
+   "eavesM": 7.1,
+   "ridgeM": 12.3,
+   "roofMaxM": 12.5,
+   "normal": [
+    0.454,
+    -0.891
+   ],
+   "frontMidRD": [
+    122959.74,
+    487222.02
+   ]
+  },
+  {
+   "pandId": "0363100012101157",
+   "street": "Piet Heinkade",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1973,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 12.4,
+   "eavesM": 18.2,
+   "ridgeM": 27.8,
+   "roofMaxM": 27.7,
+   "normal": [
+    -0.146,
+    0.989
+   ],
+   "frontMidRD": [
+    122613.26,
+    487824.21
+   ]
+  }
+ ]
+}

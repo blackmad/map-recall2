@@ -1,0 +1,175 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182841",
+   "addresses": [
+    "Sarphatistraat 42A",
+    "Sarphatistraat 42B",
+    "Sarphatistraat 42C",
+    "Sarphatistraat 42D",
+    "Sarphatistraat 42E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 42A",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000980531"
+    },
+    {
+     "address": "Sarphatistraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000980533"
+    },
+    {
+     "address": "Sarphatistraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000980534"
+    },
+    {
+     "address": "Sarphatistraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000980535"
+    },
+    {
+     "address": "Sarphatistraat 42E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000980536"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4961563768,
+     "lngLat": [
+      4.9071181,
+      52.3608232
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Brezel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182916",
+   "addresses": [
+    "Sarphatistraat 40A",
+    "Sarphatistraat 40B",
+    "Sarphatistraat 40C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000647527"
+    },
+    {
+     "address": "Sarphatistraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000647528"
+    },
+    {
+     "address": "Sarphatistraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000667955"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182915",
+   "addresses": [
+    "Sarphatistraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 38",
+     "use": "woonfunctie",
+     "areaM2": 317,
+     "bagId": "0363010000804538"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182914",
+   "addresses": [
+    "Sarphatistraat 36A",
+    "Sarphatistraat 36B",
+    "Sarphatistraat 36C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000647496"
+    },
+    {
+     "address": "Sarphatistraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000647497"
+    },
+    {
+     "address": "Sarphatistraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000647526"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182919",
+   "addresses": [
+    "Sarphatistraat 34A",
+    "Sarphatistraat 34B",
+    "Sarphatistraat 34C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000569803"
+    },
+    {
+     "address": "Sarphatistraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000647494"
+    },
+    {
+     "address": "Sarphatistraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000647495"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

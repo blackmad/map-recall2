@@ -1,0 +1,157 @@
+{
+ "street": "Huddestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165754",
+   "addresses": [
+    "Huddestraat 3",
+    "Huddestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huddestraat 3",
+     "use": "kantoorfunctie",
+     "areaM2": 896,
+     "bagId": "0363010012149192"
+    },
+    {
+     "address": "Huddestraat 3",
+     "use": "kantoorfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000674171"
+    },
+    {
+     "address": "Huddestraat 5",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013493"
+    },
+    {
+     "address": "Huddestraat 3",
+     "use": "kantoorfunctie",
+     "areaM2": 896,
+     "bagId": "0363010012149190"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 268999645,
+     "lngLat": [
+      4.9070394,
+      52.3605283
+     ],
+     "tags": {
+      "building": "commercial",
+      "height": "17.4",
+      "name": "e-Academy",
+      "office": "company",
+      "ref:bag": "0363100012165754",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1005"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 268999645,
+     "lngLat": [
+      4.9070394,
+      52.3605283
+     ],
+     "tags": {
+      "building": "commercial",
+      "height": "17.4",
+      "name": "e-Academy",
+      "office": "company",
+      "ref:bag": "0363100012165754",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1005"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165752",
+   "addresses": [
+    "Huddestraat 7E",
+    "Huddestraat 7",
+    "Huddestraat 7B",
+    "Huddestraat 7A",
+    "Huddestraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huddestraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012575966"
+    },
+    {
+     "address": "Huddestraat 7",
+     "use": "kantoorfunctie",
+     "areaM2": 558,
+     "bagId": "0363010000674172"
+    },
+    {
+     "address": "Huddestraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012575968"
+    },
+    {
+     "address": "Huddestraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012575967"
+    },
+    {
+     "address": "Huddestraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012575969"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742812366,
+     "lngLat": [
+      4.9069704,
+      52.3604048
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1018HB",
+      "addr:street": "Huddestraat",
+      "name": "Bierens Incasso Advocaten",
+      "office": "lawyer",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

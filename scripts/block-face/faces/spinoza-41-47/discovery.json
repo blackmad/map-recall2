@@ -1,0 +1,319 @@
+{
+ "street": "Spinozastraat",
+ "seed": "0363100012170413",
+ "members": [
+  "0363100012170413",
+  "0363100012170412",
+  "0363100012170752",
+  "0363100012170411"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012077446",
+   "reason": "frontage 105.2 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012081247",
+   "reason": "frontage 80.4 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012086519",
+   "reason": "frontage 90.6 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012093442",
+   "reason": "frontage 87.6 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012130452",
+   "reason": "frontage 72.9 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012147310",
+   "reason": "frontage 81.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012165757",
+   "reason": "frontage 41.7 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012165759",
+   "reason": "frontage 38.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170290",
+   "reason": "frontage 38.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170291",
+   "reason": "frontage 42.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170292",
+   "reason": "frontage 42.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170296",
+   "reason": "frontage 38.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170414",
+   "reason": "sightline to Spinozastraat crosses 0363100012243487"
+  },
+  {
+   "pandId": "0363100012170415",
+   "reason": "frontage 68.2 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170470",
+   "reason": "frontage 67.0 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170700",
+   "reason": "frontage 38.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012170751",
+   "reason": "frontage 32.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012180924",
+   "reason": "sightline to Spinozastraat crosses 0363100012181003"
+  },
+  {
+   "pandId": "0363100012180925",
+   "reason": "sightline to Spinozastraat crosses 0363100012180924"
+  },
+  {
+   "pandId": "0363100012180926",
+   "reason": "frontage 40.4 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012180927",
+   "reason": "frontage 41.3 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181008",
+   "reason": "sightline to Spinozastraat crosses 0363100012181001"
+  },
+  {
+   "pandId": "0363100012181009",
+   "reason": "frontage 39.1 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181010",
+   "reason": "frontage 36.3 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181011",
+   "reason": "frontage 42.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181012",
+   "reason": "frontage 42.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181014",
+   "reason": "frontage 71.2 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181015",
+   "reason": "frontage 76.5 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181016",
+   "reason": "frontage 73.6 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181017",
+   "reason": "frontage 69.4 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181018",
+   "reason": "frontage 79.7 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181019",
+   "reason": "frontage 86.2 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181020",
+   "reason": "frontage 86.3 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181021",
+   "reason": "frontage 86.3 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181022",
+   "reason": "frontage 86.4 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181076",
+   "reason": "frontage 86.4 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181078",
+   "reason": "frontage 86.3 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181079",
+   "reason": "frontage 86.2 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181083",
+   "reason": "frontage 107.8 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181084",
+   "reason": "frontage 110.7 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181085",
+   "reason": "frontage 83.4 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181086",
+   "reason": "frontage 112.0 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181089",
+   "reason": "frontage 112.0 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181646",
+   "reason": "frontage 66.1 m from Spinozastraat"
+  },
+  {
+   "pandId": "0363100012181648",
+   "reason": "sightline to Spinozastraat crosses 0363100012243487"
+  },
+  {
+   "pandId": "0363100012570489",
+   "reason": "sightline to Spinozastraat crosses 0363100012180996"
+  },
+  {
+   "pandId": "0363100012170699",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180998",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180999",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181001",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181002",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181003",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181004",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181006",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243487",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170413",
+   "alongM": 0,
+   "widthM": 5.7,
+   "eavesM": 13.47,
+   "roofMaxM": 16.14,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170412",
+   "alongM": 5.6,
+   "widthM": 5.5,
+   "eavesM": 13.41,
+   "roofMaxM": 13.47,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170752",
+   "alongM": 11.57,
+   "widthM": 6.45,
+   "eavesM": 12.18,
+   "roofMaxM": 15.51,
+   "storeys3dbag": 4,
+   "builtYear": 1803,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170411",
+   "alongM": 17.98,
+   "widthM": 6.38,
+   "eavesM": 13.37,
+   "roofMaxM": 15.42,
+   "storeys3dbag": 5,
+   "builtYear": 1793,
+   "uncertainty": []
+  }
+ ]
+}

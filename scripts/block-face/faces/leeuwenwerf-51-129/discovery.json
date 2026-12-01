@@ -1,0 +1,173 @@
+{
+ "street": "Leeuwenwerf",
+ "seed": "0363100012180592",
+ "members": [
+  "0363100012180592",
+  "0363100012164931"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180592 (face continues: 180591)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012164931 (face continues: 164930)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164932",
+   "reason": "sightline to Leeuwenwerf crosses 0363100012181435"
+  },
+  {
+   "pandId": "0363100012169288",
+   "reason": "no frontage on Leeuwenwerf: No footprint edge faces Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012169343",
+   "reason": "sightline to Leeuwenwerf crosses 0363100012170392"
+  },
+  {
+   "pandId": "0363100012170389",
+   "reason": "no frontage on Leeuwenwerf: No footprint edge faces Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012170390",
+   "reason": "no frontage on Leeuwenwerf: No footprint edge faces Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012170391",
+   "reason": "frontage 34.7 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012170394",
+   "reason": "frontage 110.1 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012170597",
+   "reason": "frontage 112.7 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180559",
+   "reason": "frontage 96.2 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180560",
+   "reason": "frontage 79.0 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180561",
+   "reason": "sightline to Leeuwenwerf crosses 0363100012170392"
+  },
+  {
+   "pandId": "0363100012180578",
+   "reason": "frontage 63.0 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180579",
+   "reason": "frontage 31.0 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180580",
+   "reason": "sightline to Leeuwenwerf crosses 0363100012170389"
+  },
+  {
+   "pandId": "0363100012180581",
+   "reason": "no frontage on Leeuwenwerf: No footprint edge faces Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180582",
+   "reason": "no frontage on Leeuwenwerf: No footprint edge faces Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180583",
+   "reason": "no frontage on Leeuwenwerf: No footprint edge faces Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180584",
+   "reason": "frontage 45.0 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180585",
+   "reason": "frontage 40.2 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180586",
+   "reason": "frontage 35.5 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180587",
+   "reason": "frontage 59.7 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180588",
+   "reason": "frontage 54.8 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180589",
+   "reason": "frontage 49.9 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180590",
+   "reason": "frontage 64.7 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012180593",
+   "reason": "frontage 107.0 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012181433",
+   "reason": "frontage 96.3 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012181434",
+   "reason": "frontage 79.4 m from Leeuwenwerf"
+  },
+  {
+   "pandId": "0363100012181436",
+   "reason": "sightline to Leeuwenwerf crosses 0363100012181435"
+  },
+  {
+   "pandId": "0363100012170392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181435",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181437",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181491",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180592",
+   "alongM": 0,
+   "widthM": 15.54,
+   "eavesM": 13.91,
+   "roofMaxM": 13.93,
+   "storeys3dbag": 5,
+   "builtYear": 1975,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164931",
+   "alongM": 63.69,
+   "widthM": 61.48,
+   "eavesM": 13.9,
+   "roofMaxM": 13.91,
+   "storeys3dbag": 5,
+   "builtYear": 1975,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

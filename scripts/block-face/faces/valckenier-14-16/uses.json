@@ -1,0 +1,41 @@
+{
+ "street": "Valckenierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181084",
+   "addresses": [
+    "Valckenierstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 16",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000849756"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181083",
+   "addresses": [
+    "Valckenierstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 14",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000849752"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

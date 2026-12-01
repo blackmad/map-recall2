@@ -1,0 +1,934 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170471",
+   "addresses": [
+    "Sarphatistraat 131A",
+    "Sarphatistraat 131B",
+    "Sarphatistraat 133A",
+    "Sarphatistraat 133B",
+    "Sarphatistraat 133C",
+    "Sarphatistraat 133D",
+    "Sarphatistraat 133E",
+    "Sarphatistraat 133F",
+    "Sarphatistraat 135A",
+    "Sarphatistraat 135B",
+    "Sarphatistraat 135C",
+    "Sarphatistraat 135D",
+    "Sarphatistraat 135E",
+    "Sarphatistraat 135F",
+    "Sarphatistraat 135G",
+    "Sarphatistraat 137A",
+    "Sarphatistraat 137B",
+    "Sarphatistraat 137C",
+    "Sarphatistraat 137D",
+    "Sarphatistraat 137E",
+    "Sarphatistraat 137F",
+    "Sarphatistraat 137G",
+    "Sarphatistraat 139A",
+    "Sarphatistraat 139B",
+    "Sarphatistraat 139C",
+    "Sarphatistraat 139D",
+    "Sarphatistraat 139E",
+    "Sarphatistraat 139F",
+    "Sarphatistraat 139G",
+    "Sarphatistraat 141A",
+    "Sarphatistraat 141B",
+    "Sarphatistraat 141C",
+    "Sarphatistraat 141D",
+    "Sarphatistraat 141E",
+    "Sarphatistraat 141F",
+    "Sarphatistraat 141G",
+    "Sarphatistraat 141H",
+    "Sarphatistraat 141K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 131A",
+     "use": "kantoorfunctie",
+     "areaM2": 185,
+     "bagId": "0363010001011792"
+    },
+    {
+     "address": "Sarphatistraat 131B",
+     "use": "kantoorfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001011793"
+    },
+    {
+     "address": "Sarphatistraat 133A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011794"
+    },
+    {
+     "address": "Sarphatistraat 133B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011795"
+    },
+    {
+     "address": "Sarphatistraat 133C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011796"
+    },
+    {
+     "address": "Sarphatistraat 133D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011797"
+    },
+    {
+     "address": "Sarphatistraat 133E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011798"
+    },
+    {
+     "address": "Sarphatistraat 133F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011799"
+    },
+    {
+     "address": "Sarphatistraat 135A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011800"
+    },
+    {
+     "address": "Sarphatistraat 135B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011801"
+    },
+    {
+     "address": "Sarphatistraat 135C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011802"
+    },
+    {
+     "address": "Sarphatistraat 135D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011803"
+    },
+    {
+     "address": "Sarphatistraat 135E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011804"
+    },
+    {
+     "address": "Sarphatistraat 135F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011805"
+    },
+    {
+     "address": "Sarphatistraat 135G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011806"
+    },
+    {
+     "address": "Sarphatistraat 137A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011807"
+    },
+    {
+     "address": "Sarphatistraat 137B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011808"
+    },
+    {
+     "address": "Sarphatistraat 137C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011809"
+    },
+    {
+     "address": "Sarphatistraat 137D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011810"
+    },
+    {
+     "address": "Sarphatistraat 137E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011811"
+    },
+    {
+     "address": "Sarphatistraat 137F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011812"
+    },
+    {
+     "address": "Sarphatistraat 137G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011813"
+    },
+    {
+     "address": "Sarphatistraat 139A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011814"
+    },
+    {
+     "address": "Sarphatistraat 139B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011815"
+    },
+    {
+     "address": "Sarphatistraat 139C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011816"
+    },
+    {
+     "address": "Sarphatistraat 139D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011817"
+    },
+    {
+     "address": "Sarphatistraat 139E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011818"
+    },
+    {
+     "address": "Sarphatistraat 139F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011819"
+    },
+    {
+     "address": "Sarphatistraat 139G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011820"
+    },
+    {
+     "address": "Sarphatistraat 141A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011821"
+    },
+    {
+     "address": "Sarphatistraat 141B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011822"
+    },
+    {
+     "address": "Sarphatistraat 141C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011823"
+    },
+    {
+     "address": "Sarphatistraat 141D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011824"
+    },
+    {
+     "address": "Sarphatistraat 141E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011825"
+    },
+    {
+     "address": "Sarphatistraat 141F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011826"
+    },
+    {
+     "address": "Sarphatistraat 141G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001011827"
+    },
+    {
+     "address": "Sarphatistraat 141H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001011828"
+    },
+    {
+     "address": "Sarphatistraat 141K",
+     "use": "winkelfunctie",
+     "areaM2": 1054,
+     "bagId": "0363010001011829"
+    },
+    {
+     "address": "Sarphatistraat 141K",
+     "use": "winkelfunctie",
+     "areaM2": 1279,
+     "bagId": "0363010012151493"
+    },
+    {
+     "address": "Sarphatistraat 141K",
+     "use": "winkelfunctie",
+     "areaM2": 1279,
+     "bagId": "0363010012151495"
+    }
+   ],
+   "units": 40,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1854316172,
+     "lngLat": [
+      4.9122853,
+      52.3622526
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141K",
+      "addr:postcode": "1018GD",
+      "addr:street": "Sarphatistraat",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "check_date:opening_hours": "2026-01-14",
+      "internet_access": "wlan",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Su,PH 08:00-22:00",
+      "phone": "+31 20 427 8080",
+      "shop": "supermarket",
+      "website": "https://www.ah.nl/winkel/1009",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4942000924,
+     "lngLat": [
+      4.9122283,
+      52.3623497
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "141",
+      "addr:postcode": "1018GD",
+      "addr:street": "Sarphatistraat",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "In Albert Heijn",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "ref": "1018003",
+      "source": "Geldmaat",
+      "source:date": "2025-06-08",
+      "speech_output": "yes",
+      "website": "https://www.locatiewijzer.geldmaat.nl/nl/location/1018003"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5484534429,
+     "lngLat": [
+      4.9120439,
+      52.3622124
+     ],
+     "tags": {
+      "check_date": "2026-04-25",
+      "name": "UvA JobService BV / HvA JobService BV",
+      "office": "recruitment_agency"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5484534431,
+     "lngLat": [
+      4.9118175,
+      52.3621569
+     ],
+     "tags": {
+      "check_date": "2026-04-25",
+      "name": "StudiJob",
+      "office": "recruitment_agency"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164968",
+   "addresses": [
+    "Sarphatistraat 143",
+    "Sarphatistraat 145A",
+    "Sarphatistraat 145B",
+    "Sarphatistraat 145C",
+    "Sarphatistraat 145D",
+    "Sarphatistraat 145E",
+    "Sarphatistraat 145F",
+    "Sarphatistraat 145G",
+    "Sarphatistraat 145H",
+    "Sarphatistraat 145K",
+    "Sarphatistraat 145L",
+    "Sarphatistraat 147A",
+    "Sarphatistraat 147B",
+    "Sarphatistraat 147C",
+    "Sarphatistraat 147D",
+    "Sarphatistraat 147E",
+    "Sarphatistraat 147F",
+    "Sarphatistraat 147G",
+    "Sarphatistraat 147H",
+    "Sarphatistraat 147K",
+    "Sarphatistraat 147L",
+    "Sarphatistraat 147M",
+    "Sarphatistraat 147N",
+    "Sarphatistraat 149A",
+    "Sarphatistraat 149B",
+    "Sarphatistraat 149C",
+    "Sarphatistraat 149D",
+    "Sarphatistraat 149E",
+    "Sarphatistraat 149F",
+    "Sarphatistraat 151",
+    "Sarphatistraat 153A",
+    "Sarphatistraat 153B",
+    "Sarphatistraat 153C",
+    "Sarphatistraat 153D",
+    "Sarphatistraat 153E",
+    "Sarphatistraat 153F",
+    "Sarphatistraat 153G",
+    "Sarphatistraat 153H",
+    "Sarphatistraat 153K",
+    "Sarphatistraat 153L",
+    "Sarphatistraat 153M",
+    "Sarphatistraat 153N",
+    "Sarphatistraat 155A",
+    "Sarphatistraat 155B",
+    "Sarphatistraat 155C",
+    "Sarphatistraat 155D",
+    "Sarphatistraat 155E",
+    "Sarphatistraat 155F",
+    "Sarphatistraat 155G",
+    "Sarphatistraat 155H",
+    "Sarphatistraat 155K",
+    "Sarphatistraat 155L",
+    "Sarphatistraat 155M",
+    "Sarphatistraat 155N",
+    "Sarphatistraat 155P",
+    "Sarphatistraat 155R",
+    "Sarphatistraat 157A",
+    "Sarphatistraat 157B",
+    "Sarphatistraat 157C",
+    "Sarphatistraat 157D",
+    "Sarphatistraat 157E",
+    "Sarphatistraat 157F",
+    "Sarphatistraat 157G",
+    "Sarphatistraat 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 145A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001009722"
+    },
+    {
+     "address": "Sarphatistraat 145B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001009723"
+    },
+    {
+     "address": "Sarphatistraat 145C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009724"
+    },
+    {
+     "address": "Sarphatistraat 145D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009725"
+    },
+    {
+     "address": "Sarphatistraat 145E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009726"
+    },
+    {
+     "address": "Sarphatistraat 145F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009727"
+    },
+    {
+     "address": "Sarphatistraat 145G",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009728"
+    },
+    {
+     "address": "Sarphatistraat 145H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009729"
+    },
+    {
+     "address": "Sarphatistraat 145K",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009730"
+    },
+    {
+     "address": "Sarphatistraat 145L",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009731"
+    },
+    {
+     "address": "Sarphatistraat 147A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009732"
+    },
+    {
+     "address": "Sarphatistraat 147B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009733"
+    },
+    {
+     "address": "Sarphatistraat 147C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009734"
+    },
+    {
+     "address": "Sarphatistraat 147D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009735"
+    },
+    {
+     "address": "Sarphatistraat 147E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009736"
+    },
+    {
+     "address": "Sarphatistraat 147F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009737"
+    },
+    {
+     "address": "Sarphatistraat 147G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009738"
+    },
+    {
+     "address": "Sarphatistraat 147H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009739"
+    },
+    {
+     "address": "Sarphatistraat 147K",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009740"
+    },
+    {
+     "address": "Sarphatistraat 147L",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009741"
+    },
+    {
+     "address": "Sarphatistraat 147M",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009742"
+    },
+    {
+     "address": "Sarphatistraat 147N",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009743"
+    },
+    {
+     "address": "Sarphatistraat 149A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009744"
+    },
+    {
+     "address": "Sarphatistraat 149B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009745"
+    },
+    {
+     "address": "Sarphatistraat 149C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009746"
+    },
+    {
+     "address": "Sarphatistraat 149D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009747"
+    },
+    {
+     "address": "Sarphatistraat 149E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009748"
+    },
+    {
+     "address": "Sarphatistraat 149F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009749"
+    },
+    {
+     "address": "Sarphatistraat 153A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009750"
+    },
+    {
+     "address": "Sarphatistraat 153B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009751"
+    },
+    {
+     "address": "Sarphatistraat 153C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009752"
+    },
+    {
+     "address": "Sarphatistraat 153D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009753"
+    },
+    {
+     "address": "Sarphatistraat 153E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001009754"
+    },
+    {
+     "address": "Sarphatistraat 153F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009755"
+    },
+    {
+     "address": "Sarphatistraat 153G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009756"
+    },
+    {
+     "address": "Sarphatistraat 153H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009757"
+    },
+    {
+     "address": "Sarphatistraat 153K",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009758"
+    },
+    {
+     "address": "Sarphatistraat 153L",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009759"
+    },
+    {
+     "address": "Sarphatistraat 153M",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009760"
+    },
+    {
+     "address": "Sarphatistraat 153N",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009761"
+    },
+    {
+     "address": "Sarphatistraat 155A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009762"
+    },
+    {
+     "address": "Sarphatistraat 155B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009763"
+    },
+    {
+     "address": "Sarphatistraat 155C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009764"
+    },
+    {
+     "address": "Sarphatistraat 155D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009765"
+    },
+    {
+     "address": "Sarphatistraat 155E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009766"
+    },
+    {
+     "address": "Sarphatistraat 155F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009768"
+    },
+    {
+     "address": "Sarphatistraat 155G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009769"
+    },
+    {
+     "address": "Sarphatistraat 155H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009770"
+    },
+    {
+     "address": "Sarphatistraat 155K",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009771"
+    },
+    {
+     "address": "Sarphatistraat 155L",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009772"
+    },
+    {
+     "address": "Sarphatistraat 155M",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009773"
+    },
+    {
+     "address": "Sarphatistraat 155N",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009774"
+    },
+    {
+     "address": "Sarphatistraat 155P",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009775"
+    },
+    {
+     "address": "Sarphatistraat 155R",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009776"
+    },
+    {
+     "address": "Sarphatistraat 157A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009777"
+    },
+    {
+     "address": "Sarphatistraat 157B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009778"
+    },
+    {
+     "address": "Sarphatistraat 157C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001009779"
+    },
+    {
+     "address": "Sarphatistraat 157D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001009780"
+    },
+    {
+     "address": "Sarphatistraat 157E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009781"
+    },
+    {
+     "address": "Sarphatistraat 157F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009782"
+    },
+    {
+     "address": "Sarphatistraat 157G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009783"
+    },
+    {
+     "address": "Sarphatistraat 143",
+     "use": "industriefunctie",
+     "areaM2": 103,
+     "bagId": "0363010001009784"
+    },
+    {
+     "address": "Sarphatistraat 151",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010001009785"
+    },
+    {
+     "address": "Sarphatistraat 159",
+     "use": "industriefunctie",
+     "areaM2": 96,
+     "bagId": "0363010001009786"
+    }
+   ],
+   "units": 64,
+   "osm": [
+    {
+     "type": "node",
+     "id": 483553438,
+     "lngLat": [
+      4.9125402,
+      52.362291
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1018GD",
+      "addr:street": "Sarphatistraat",
+      "brand": "Gall & Gall",
+      "brand:wikidata": "Q13639185",
+      "brand:wikipedia": "nl:Gall & Gall",
+      "name": "Gall & Gall",
+      "opening_hours": "Mo-Sa 11:00-22:00; Su 13:00-18:00",
+      "phone": "+31 20 330 0699",
+      "ref": "6795",
+      "shop": "alcohol",
+      "website": "https://www.gall.nl/winkels/details/?storeId=6795"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1704337929,
+     "lngLat": [
+      4.9124677,
+      52.3622813
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "comment": "Inside Albert Heijn",
+      "location": "Inside Albert Heijn",
+      "note": "Inside Albert Heijn",
+      "recycling:batteries": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2742862578,
+     "lngLat": [
+      4.9131295,
+      52.3623979
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "159",
+      "addr:postcode": "1018GD",
+      "addr:street": "Sarphatistraat",
+      "name": "BikePoint Sarphati",
+      "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-18:00",
+      "service:bicycle:pump": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5484552192,
+     "lngLat": [
+      4.9127341,
+      52.3623484
+     ],
+     "tags": {
+      "name": "Kledingreparatie & Stomerij",
+      "opening_hours": "Mo 12:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-17:00",
+      "shop": "dry_cleaning"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

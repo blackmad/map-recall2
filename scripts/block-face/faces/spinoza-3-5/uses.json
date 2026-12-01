@@ -1,0 +1,41 @@
+{
+ "street": "Spinozastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181700",
+   "addresses": [
+    "Spinozastraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinozastraat 3",
+     "use": "woonfunctie",
+     "areaM2": 332,
+     "bagId": "0363010000816451"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181691",
+   "addresses": [
+    "Spinozastraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinozastraat 5",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000944688"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

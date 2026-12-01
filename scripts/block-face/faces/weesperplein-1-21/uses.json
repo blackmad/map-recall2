@@ -1,0 +1,200 @@
+{
+ "street": "Weesperplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170299",
+   "addresses": [
+    "Weesperplein 1",
+    "Weesperplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperplein 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864009"
+    },
+    {
+     "address": "Weesperplein 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001025757"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742800562,
+     "lngLat": [
+      4.9079924,
+      52.3622874
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:street": "Weesperplein",
+      "amenity": "clinic",
+      "healthcare": "clinic",
+      "name": "GGD SOA Polikliniek",
+      "opening_hours": "Mo,We,Fr 08:30-12:30,13:00-17:30; Tu,Th 08:30-12:30,13:00-17:30,18:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180444",
+   "addresses": [
+    "Weesperplein 13",
+    "Weesperplein 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperplein 13-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000864012"
+    },
+    {
+     "address": "Weesperplein 15-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001018648"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 366362386,
+     "lngLat": [
+      4.9081599,
+      52.3619917
+     ],
+     "tags": {
+      "addr:housenumber": "13-15",
+      "addr:postcode": "1018WZ",
+      "addr:street": "Weesperplein",
+      "amenity": "fast_food",
+      "check_date": "2026-03-31",
+      "cuisine": "friture",
+      "name": "Cantarell",
+      "phone": "+31 20 330 7973",
+      "website": "https://www.cantarell.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180449",
+   "addresses": [
+    "Weesperplein 17A",
+    "Weesperplein 17B",
+    "Weesperplein 17C",
+    "Weesperplein 17D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperplein 17A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001021986"
+    },
+    {
+     "address": "Weesperplein 17B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021987"
+    },
+    {
+     "address": "Weesperplein 17C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001021988"
+    },
+    {
+     "address": "Weesperplein 17D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001022394"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180445",
+   "addresses": [
+    "Weesperplein 19A",
+    "Weesperplein 19B",
+    "Weesperplein 19C",
+    "Weesperplein 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperplein 19A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000864023"
+    },
+    {
+     "address": "Weesperplein 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001022565"
+    },
+    {
+     "address": "Weesperplein 19B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001023813"
+    },
+    {
+     "address": "Weesperplein 19C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001023814"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 366362478,
+     "lngLat": [
+      4.9082663,
+      52.3618135
+     ],
+     "tags": {
+      "addr:housenumber": "19-21",
+      "addr:postcode": "1018WZ",
+      "addr:street": "Weesperplein",
+      "amenity": "cafe",
+      "check_date": "2026-03-31",
+      "name": "Cafe Noir",
+      "opening_hours": "Mo-Th 09:00-01:00; Fr 09:00-03:00",
+      "phone": "+31 20 623 0901",
+      "website": "https://cafenoiramsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

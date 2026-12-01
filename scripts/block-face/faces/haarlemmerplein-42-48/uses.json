@@ -1,0 +1,103 @@
+{
+ "street": "Haarlemmerplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177058",
+   "addresses": [
+    "Haarlemmerplein 48",
+    "Haarlemmerplein 48A",
+    "Haarlemmerplein 48B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerplein 48",
+     "use": "woonfunctie",
+     "areaM2": 611,
+     "bagId": "0363010000656844"
+    },
+    {
+     "address": "Haarlemmerplein 48A",
+     "use": "woonfunctie",
+     "areaM2": 294,
+     "bagId": "0363010012081638"
+    },
+    {
+     "address": "Haarlemmerplein 48B",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 167,
+     "bagId": "0363010012081639"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417711358,
+     "lngLat": [
+      4.8831451,
+      52.3852912
+     ],
+     "tags": {
+      "name": "innocent",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177060",
+   "addresses": [
+    "Haarlemmerplein 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerplein 46-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000656840"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177059",
+   "addresses": [
+    "Haarlemmerplein 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerplein 44-H",
+     "use": "industriefunctie",
+     "areaM2": 116,
+     "bagId": "0363010000656836"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176981",
+   "addresses": [
+    "Haarlemmerplein 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerplein 42-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000656828"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

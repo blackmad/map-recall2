@@ -1,0 +1,57 @@
+{
+ "street": "Planciusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177057",
+   "addresses": [
+    "Planciusstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 28-H",
+     "use": "kantoorfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000777104"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177062",
+   "addresses": [
+    "Planciusstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 26-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000777097"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13417734728,
+     "lngLat": [
+      4.8835401,
+      52.3854074
+     ],
+     "tags": {
+      "name": "'t Huys",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

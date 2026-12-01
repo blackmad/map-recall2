@@ -1,0 +1,139 @@
+{
+ "street": "Valckenierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181080",
+   "addresses": [
+    "Valckenierstraat 27E",
+    "Valckenierstraat 27G",
+    "Valckenierstraat 27D",
+    "Valckenierstraat 27C",
+    "Valckenierstraat 27F",
+    "Valckenierstraat 27H",
+    "Valckenierstraat 27A",
+    "Valckenierstraat 27B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 27E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000849794"
+    },
+    {
+     "address": "Valckenierstraat 27G",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000849795"
+    },
+    {
+     "address": "Valckenierstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000849791"
+    },
+    {
+     "address": "Valckenierstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000849792"
+    },
+    {
+     "address": "Valckenierstraat 27F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000984059"
+    },
+    {
+     "address": "Valckenierstraat 27H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000984062"
+    },
+    {
+     "address": "Valckenierstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000849789"
+    },
+    {
+     "address": "Valckenierstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000849790"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181081",
+   "addresses": [
+    "Valckenierstraat 29C",
+    "Valckenierstraat 29B",
+    "Valckenierstraat 29D",
+    "Valckenierstraat 29E",
+    "Valckenierstraat 29F",
+    "Valckenierstraat 29G",
+    "Valckenierstraat 29A",
+    "Valckenierstraat 29H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000849797"
+    },
+    {
+     "address": "Valckenierstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000849798"
+    },
+    {
+     "address": "Valckenierstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000849800"
+    },
+    {
+     "address": "Valckenierstraat 29E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000849801"
+    },
+    {
+     "address": "Valckenierstraat 29F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000849802"
+    },
+    {
+     "address": "Valckenierstraat 29G",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000849803"
+    },
+    {
+     "address": "Valckenierstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000849796"
+    },
+    {
+     "address": "Valckenierstraat 29H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000849799"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

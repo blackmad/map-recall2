@@ -1,0 +1,162 @@
+{
+ "street": "Houtmanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173415",
+   "addresses": [
+    "Houtmanstraat 73",
+    "Houtmanstraat 75",
+    "Houtmanstraat 77",
+    "Houtmanstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmanstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001030981"
+    },
+    {
+     "address": "Houtmanstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001030982"
+    },
+    {
+     "address": "Houtmanstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001030984"
+    },
+    {
+     "address": "Houtmanstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001030983"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149473427,
+     "lngLat": [
+      4.884419,
+      52.3867513
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 12149484470,
+     "lngLat": [
+      4.8845081,
+      52.3867309
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172628",
+   "addresses": [
+    "Houtmanstraat 81",
+    "Houtmanstraat 83",
+    "Houtmanstraat 85",
+    "Houtmanstraat 87",
+    "Houtmanstraat 89",
+    "Houtmanstraat 91",
+    "Houtmanstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmanstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001030986"
+    },
+    {
+     "address": "Houtmanstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001030990"
+    },
+    {
+     "address": "Houtmanstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030989"
+    },
+    {
+     "address": "Houtmanstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030985"
+    },
+    {
+     "address": "Houtmanstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030987"
+    },
+    {
+     "address": "Houtmanstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030991"
+    },
+    {
+     "address": "Houtmanstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030988"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12944686040,
+     "lngLat": [
+      4.8844528,
+      52.3866868
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "12",
+      "covered": "no",
+      "fee": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "street": "Houtmanstraat",
+ "seed": "0363100012172101",
+ "members": [
+  "0363100012172101",
+  "0363100012173416",
+  "0363100012173418"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172101 (face continues: 171519 173413)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173418 (face continues: 173414 173415 172628)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171449",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171510",
+   "reason": "sightline to Houtmanstraat crosses 0363100012172629"
+  },
+  {
+   "pandId": "0363100012171513",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171514",
+   "reason": "frontage 33.6 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171515",
+   "reason": "frontage 44.0 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171516",
+   "reason": "frontage 56.6 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171518",
+   "reason": "frontage 68.9 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012172633",
+   "reason": "frontage 33.4 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012172634",
+   "reason": "frontage 47.5 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012120876",
+   "reason": "frontage 95.3 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012130217",
+   "reason": "frontage 95.8 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012146632",
+   "reason": "frontage 100.9 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012149556",
+   "reason": "frontage 95.3 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171521",
+   "reason": "frontage 30.5 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171522",
+   "reason": "sightline to Houtmanstraat crosses 0363100012171520"
+  },
+  {
+   "pandId": "0363100012172100",
+   "reason": "sightline to Houtmanstraat crosses 0363100012172101"
+  },
+  {
+   "pandId": "0363100012172623",
+   "reason": "sightline to Houtmanstraat crosses 0363100012172625"
+  },
+  {
+   "pandId": "0363100012172626",
+   "reason": "sightline to Houtmanstraat crosses 0363100012172627"
+  },
+  {
+   "pandId": "0363100012172636",
+   "reason": "sightline to Houtmanstraat crosses 0363100012173104"
+  },
+  {
+   "pandId": "0363100012172641",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012172642",
+   "reason": "sightline to Houtmanstraat crosses 0363100012173103"
+  },
+  {
+   "pandId": "0363100012173097",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173100",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173101",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173410",
+   "reason": "frontage 33.9 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173411",
+   "reason": "frontage 55.7 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173412",
+   "reason": "frontage 62.8 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173417",
+   "reason": "sightline to Houtmanstraat crosses 0363100012172628"
+  },
+  {
+   "pandId": "0363100012177063",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012173419",
+   "reason": "sightline to Houtmanstraat crosses 0363100012173418"
+  },
+  {
+   "pandId": "0363100012177386",
+   "reason": "no frontage on Houtmanstraat: No footprint edge faces Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012186089",
+   "reason": "frontage 49.9 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012186095",
+   "reason": "frontage 45.9 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012186291",
+   "reason": "frontage 33.5 m from Houtmanstraat"
+  },
+  {
+   "pandId": "0363100012171517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172630",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172632",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171520",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171523",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172102",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172624",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172627",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172631",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172635",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172638",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173099",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173102",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173104",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173105",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173107",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173109",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172101",
+   "alongM": 0,
+   "widthM": 19.48,
+   "eavesM": 13.07,
+   "roofMaxM": 17.66,
+   "storeys3dbag": 5,
+   "builtYear": 1889,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173416",
+   "alongM": 11.81,
+   "widthM": 4.39,
+   "eavesM": 13.04,
+   "roofMaxM": 17.98,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173418",
+   "alongM": 34.02,
+   "widthM": 19.48,
+   "eavesM": 12.96,
+   "roofMaxM": 17.47,
+   "storeys3dbag": 5,
+   "builtYear": 1889,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

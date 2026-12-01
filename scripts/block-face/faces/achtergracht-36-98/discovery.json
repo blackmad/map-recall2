@@ -1,0 +1,245 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "seed": "0363100012182002",
+ "members": [
+  "0363100012170849",
+  "0363100012182002"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012182007 27.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165489",
+   "reason": "frontage 43.3 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012165753",
+   "reason": "frontage 90.1 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012165755",
+   "reason": "frontage 38.5 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012165756",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170849"
+  },
+  {
+   "pandId": "0363100012170759",
+   "reason": "frontage 99.6 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012170764",
+   "reason": "frontage 32.1 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012170766",
+   "reason": "frontage 64.0 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012170846",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170844"
+  },
+  {
+   "pandId": "0363100012181822",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012181823",
+   "reason": "frontage 32.3 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012181824",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170844"
+  },
+  {
+   "pandId": "0363100012181825",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170845"
+  },
+  {
+   "pandId": "0363100012181826",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170846"
+  },
+  {
+   "pandId": "0363100012181827",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170844"
+  },
+  {
+   "pandId": "0363100012181828",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012181830"
+  },
+  {
+   "pandId": "0363100012181986",
+   "reason": "frontage 100.4 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012181993",
+   "reason": "frontage 96.6 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012181999",
+   "reason": "frontage 106.0 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182000",
+   "reason": "frontage 102.6 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182001",
+   "reason": "frontage 67.0 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182016",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012182017",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012182026",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012182027",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012182028",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012182029",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012170843"
+  },
+  {
+   "pandId": "0363100012182123",
+   "reason": "frontage 68.8 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182130",
+   "reason": "frontage 84.2 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182131",
+   "reason": "frontage 78.9 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182137",
+   "reason": "no frontage on Nieuwe Achtergracht: No footprint edge faces Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182138",
+   "reason": "no frontage on Nieuwe Achtergracht: No footprint edge faces Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182139",
+   "reason": "no frontage on Nieuwe Achtergracht: No footprint edge faces Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182843",
+   "reason": "frontage 100.0 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182917",
+   "reason": "frontage 96.1 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182920",
+   "reason": "frontage 78.6 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182921",
+   "reason": "frontage 35.5 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012182922",
+   "reason": "sightline to Nieuwe Achtergracht crosses 0363100012182923"
+  },
+  {
+   "pandId": "0363100012250989",
+   "reason": "frontage 64.0 m from Nieuwe Achtergracht"
+  },
+  {
+   "pandId": "0363100012170843",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181829",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182022",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182023",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182024",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182923",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182924",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170849",
+   "alongM": -47.38,
+   "widthM": 52.86,
+   "eavesM": 21.29,
+   "roofMaxM": 32.29,
+   "storeys3dbag": 0,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182002",
+   "alongM": 0,
+   "widthM": 41.89,
+   "eavesM": 10.01,
+   "roofMaxM": 18.83,
+   "storeys3dbag": 4,
+   "builtYear": 1909,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "street": "Kattenburgergracht",
+ "seed": "0363100012164986",
+ "members": [
+  "0363100012164986",
+  "0363100012170346",
+  "0363100012180987",
+  "0363100012180988",
+  "0363100012180990",
+  "0363100012181057",
+  "0363100012181058",
+  "0363100012181059",
+  "0363100012180992",
+  "0363100012180993"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012164986 (face continues: 181336)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170345 39.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164929",
+   "reason": "frontage 49.3 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012164930",
+   "reason": "frontage 117.1 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012165822",
+   "reason": "frontage 123.9 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012169725",
+   "reason": "frontage 89.2 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012170236",
+   "reason": "frontage 120.8 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012170348",
+   "reason": "frontage 63.1 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012170349",
+   "reason": "no frontage on Kattenburgergracht: No footprint edge faces Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012170403",
+   "reason": "frontage 96.7 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012180985",
+   "reason": "frontage 34.5 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012180986",
+   "reason": "frontage 35.7 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012180989",
+   "reason": "sightline to Kattenburgergracht crosses 0363100012180987"
+  },
+  {
+   "pandId": "0363100012180991",
+   "reason": "sightline to Kattenburgergracht crosses 0363100012180990"
+  },
+  {
+   "pandId": "0363100012181060",
+   "reason": "sightline to Kattenburgergracht crosses 0363100012181059"
+  },
+  {
+   "pandId": "0363100012181061",
+   "reason": "no frontage on Kattenburgergracht: No footprint edge faces Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181328",
+   "reason": "sightline to Kattenburgergracht crosses 0363100012181336"
+  },
+  {
+   "pandId": "0363100012181329",
+   "reason": "frontage 50.4 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181330",
+   "reason": "frontage 54.8 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181331",
+   "reason": "frontage 42.5 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181332",
+   "reason": "frontage 34.0 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181333",
+   "reason": "frontage 46.1 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181334",
+   "reason": "frontage 59.2 m from Kattenburgergracht"
+  },
+  {
+   "pandId": "0363100012181335",
+   "reason": "frontage 38.8 m from Kattenburgergracht"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012164986",
+   "alongM": 0,
+   "widthM": 6.15,
+   "eavesM": 13.99,
+   "roofMaxM": 14.02,
+   "storeys3dbag": 4,
+   "builtYear": 1940,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170346",
+   "alongM": 6.24,
+   "widthM": 6.34,
+   "eavesM": 9.93,
+   "roofMaxM": 13.74,
+   "storeys3dbag": 4,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180987",
+   "alongM": 12.53,
+   "widthM": 6.23,
+   "eavesM": 12.09,
+   "roofMaxM": 12.49,
+   "storeys3dbag": 4,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180988",
+   "alongM": 18.78,
+   "widthM": 6.29,
+   "eavesM": 11.43,
+   "roofMaxM": 16.37,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180990",
+   "alongM": 24.11,
+   "widthM": 4.36,
+   "eavesM": 11.91,
+   "roofMaxM": 16.29,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181057",
+   "alongM": 28.27,
+   "widthM": 3.96,
+   "eavesM": 12.89,
+   "roofMaxM": 16.14,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181058",
+   "alongM": 32.5,
+   "widthM": 4.52,
+   "eavesM": 12.46,
+   "roofMaxM": 16.83,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181059",
+   "alongM": 38.16,
+   "widthM": 6.79,
+   "eavesM": 15.23,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180992",
+   "alongM": 45.08,
+   "widthM": 7.02,
+   "eavesM": 11.97,
+   "roofMaxM": 17.53,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180993",
+   "alongM": 58.75,
+   "widthM": 20.32,
+   "eavesM": 12.76,
+   "roofMaxM": 19.04,
+   "storeys3dbag": 4,
+   "builtYear": 1886,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

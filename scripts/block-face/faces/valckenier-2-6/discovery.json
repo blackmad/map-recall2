@@ -1,0 +1,294 @@
+{
+ "street": "Valckenierstraat",
+ "seed": "0363100012181701",
+ "members": [
+  "0363100012181705",
+  "0363100012181701"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181705 (face continues: 180450)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012180447 45.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165753",
+   "reason": "frontage 67.6 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012165755",
+   "reason": "frontage 67.0 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170288",
+   "reason": "frontage 67.7 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170290",
+   "reason": "frontage 67.2 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170291",
+   "reason": "frontage 67.2 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170292",
+   "reason": "frontage 67.3 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170293",
+   "reason": "frontage 106.6 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170294",
+   "reason": "frontage 67.6 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170299",
+   "reason": "frontage 34.4 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170306",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181080"
+  },
+  {
+   "pandId": "0363100012170307",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181081"
+  },
+  {
+   "pandId": "0363100012170351",
+   "reason": "sightline to Valckenierstraat crosses 0363100012170306"
+  },
+  {
+   "pandId": "0363100012170357",
+   "reason": "frontage 38.7 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012180443",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012180444",
+   "reason": "sightline to Valckenierstraat crosses 0363100012180445"
+  },
+  {
+   "pandId": "0363100012180449",
+   "reason": "sightline to Valckenierstraat crosses 0363100012180445"
+  },
+  {
+   "pandId": "0363100012180926",
+   "reason": "frontage 67.5 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012180927",
+   "reason": "frontage 67.4 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012180928",
+   "reason": "frontage 106.6 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012180994",
+   "reason": "frontage 103.1 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012180995",
+   "reason": "frontage 104.7 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012180996",
+   "reason": "frontage 106.4 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181004",
+   "reason": "frontage 103.7 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181005",
+   "reason": "frontage 103.3 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181019",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181084"
+  },
+  {
+   "pandId": "0363100012181020",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181086"
+  },
+  {
+   "pandId": "0363100012181021",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181089"
+  },
+  {
+   "pandId": "0363100012181077",
+   "reason": "sightline to Valckenierstraat crosses 0363100012170301"
+  },
+  {
+   "pandId": "0363100012181078",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181091"
+  },
+  {
+   "pandId": "0363100012181079",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181083"
+  },
+  {
+   "pandId": "0363100012181102",
+   "reason": "frontage 44.8 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181173",
+   "reason": "sightline to Valckenierstraat crosses 0363100012170307"
+  },
+  {
+   "pandId": "0363100012181690",
+   "reason": "frontage 79.5 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181691",
+   "reason": "no frontage on Valckenierstraat: No footprint edge faces Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181692",
+   "reason": "frontage 68.1 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181693",
+   "reason": "frontage 68.1 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181694",
+   "reason": "frontage 68.0 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181695",
+   "reason": "frontage 67.9 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181698",
+   "reason": "frontage 68.2 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181699",
+   "reason": "frontage 81.8 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181700",
+   "reason": "frontage 95.6 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012181702",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181705"
+  },
+  {
+   "pandId": "0363100012181703",
+   "reason": "sightline to Valckenierstraat crosses 0363100012180450"
+  },
+  {
+   "pandId": "0363100012181706",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012181707",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012181708",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012181709",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012181710",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012181711",
+   "reason": "sightline to Valckenierstraat crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012182840",
+   "reason": "no frontage on Valckenierstraat: No footprint edge faces Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012182920",
+   "reason": "frontage 53.3 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012253824",
+   "reason": "frontage 40.1 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012570489",
+   "reason": "frontage 95.3 m from Valckenierstraat"
+  },
+  {
+   "pandId": "0363100012170300",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170352",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180445",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180446",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180448",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180451",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181080",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181081",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181174",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181705",
+   "alongM": -21.48,
+   "widthM": 6.99,
+   "eavesM": 3.59,
+   "roofMaxM": 3.61,
+   "storeys3dbag": 0,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181701",
+   "alongM": 0,
+   "widthM": 35.96,
+   "eavesM": 9.14,
+   "roofMaxM": 18.07,
+   "storeys3dbag": 0,
+   "builtYear": 1847,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

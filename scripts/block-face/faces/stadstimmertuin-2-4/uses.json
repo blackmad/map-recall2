@@ -1,0 +1,322 @@
+{
+ "street": "Voormalige Stadstimmertuin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170766",
+   "addresses": [
+    "Voormalige Stadstimmertuin 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voormalige Stadstimmertuin 4",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 3415,
+     "bagId": "0363010000857637"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13230117306,
+     "lngLat": [
+      4.9058348,
+      52.361441
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10862",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 13304612631,
+     "lngLat": [
+      4.905774,
+      52.3613876
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    },
+    {
+     "type": "way",
+     "id": 268999111,
+     "lngLat": [
+      4.9062024,
+      52.3613682
+     ],
+     "tags": {
+      "building": "yes",
+      "name": "Vergader- en Congrescentrum / RvE vastgoed",
+      "office": "government",
+      "ref:bag": "0363100012170766",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1916"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 268999111,
+     "lngLat": [
+      4.9062024,
+      52.3613682
+     ],
+     "tags": {
+      "building": "yes",
+      "name": "Vergader- en Congrescentrum / RvE vastgoed",
+      "office": "government",
+      "ref:bag": "0363100012170766",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1916"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1441847459,
+     "lngLat": [
+      4.9061913,
+      52.3615062
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1441847460,
+     "lngLat": [
+      4.9066456,
+      52.3616009
+     ],
+     "tags": {
+      "access": "delivery",
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1441847459,
+     "lngLat": [
+      4.9061913,
+      52.3615062
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1441847460,
+     "lngLat": [
+      4.9066456,
+      52.3616009
+     ],
+     "tags": {
+      "access": "delivery",
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182001",
+   "addresses": [
+    "Voormalige Stadstimmertuin 2",
+    "Voormalige Stadstimmertuin 2B",
+    "Voormalige Stadstimmertuin 2E",
+    "Voormalige Stadstimmertuin 2F",
+    "Voormalige Stadstimmertuin 2C",
+    "Voormalige Stadstimmertuin 2K",
+    "Voormalige Stadstimmertuin 2D",
+    "Voormalige Stadstimmertuin 2L",
+    "Voormalige Stadstimmertuin 2M",
+    "Voormalige Stadstimmertuin 2N",
+    "Voormalige Stadstimmertuin 2G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voormalige Stadstimmertuin 2",
+     "use": "onderwijsfunctie",
+     "areaM2": 2316,
+     "bagId": "0363010000857635"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2B",
+     "use": "woonfunctie",
+     "areaM2": 234,
+     "bagId": "0363010012105721"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2E",
+     "use": "woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010012105722"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2F",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010012105723"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2C",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012105724"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2K",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012105726"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2D",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012105727"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2L",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012105728"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2M",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010012105729"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2N",
+     "use": "woonfunctie",
+     "areaM2": 446,
+     "bagId": "0363010012105730"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2G",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012105725"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13304584931,
+     "lngLat": [
+      4.9054565,
+      52.3613521
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "floor",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 13304614118,
+     "lngLat": [
+      4.9054654,
+      52.3613285
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    },
+    {
+     "type": "node",
+     "id": 13304614535,
+     "lngLat": [
+      4.9053782,
+      52.3613327
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1441847458,
+     "lngLat": [
+      4.9051105,
+      52.3612704
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "way",
+     "id": 1441847458,
+     "lngLat": [
+      4.9051105,
+      52.3612704
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

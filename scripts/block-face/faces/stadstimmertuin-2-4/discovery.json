@@ -1,0 +1,657 @@
+{
+ "street": "Voormalige Stadstimmertuin",
+ "seed": "0363100012182001",
+ "members": [
+  "0363100012170766",
+  "0363100012182001"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012165755 45.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012182123 39.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171466",
+   "reason": "frontage 191.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012171527",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012171528",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012171529",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012171530",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012171533",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170753",
+   "reason": "frontage 160.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165489",
+   "reason": "frontage 113.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165490",
+   "reason": "frontage 91.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165491",
+   "reason": "frontage 96.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165751",
+   "reason": "frontage 152.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165752",
+   "reason": "frontage 133.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165753",
+   "reason": "frontage 36.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165754",
+   "reason": "frontage 120.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170297",
+   "reason": "frontage 97.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170299",
+   "reason": "frontage 41.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170302",
+   "reason": "frontage 101.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170754",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012182123"
+  },
+  {
+   "pandId": "0363100012170755",
+   "reason": "frontage 55.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170756",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012170754"
+  },
+  {
+   "pandId": "0363100012170757",
+   "reason": "frontage 129.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170758",
+   "reason": "frontage 94.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170759",
+   "reason": "frontage 45.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170760",
+   "reason": "frontage 95.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170761",
+   "reason": "frontage 95.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170762",
+   "reason": "frontage 95.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170763",
+   "reason": "frontage 95.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170765",
+   "reason": "frontage 32.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170767",
+   "reason": "frontage 95.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170768",
+   "reason": "frontage 119.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170769",
+   "reason": "frontage 107.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170843",
+   "reason": "frontage 89.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170844",
+   "reason": "frontage 90.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170845",
+   "reason": "frontage 89.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170846",
+   "reason": "frontage 94.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170849",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012165755"
+  },
+  {
+   "pandId": "0363100012170850",
+   "reason": "frontage 96.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012170851",
+   "reason": "frontage 89.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012180448",
+   "reason": "frontage 34.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181822",
+   "reason": "frontage 114.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181823",
+   "reason": "frontage 118.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181824",
+   "reason": "frontage 107.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181825",
+   "reason": "frontage 114.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181826",
+   "reason": "frontage 113.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181827",
+   "reason": "frontage 101.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012171540",
+   "reason": "frontage 114.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181828",
+   "reason": "frontage 113.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181829",
+   "reason": "frontage 89.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181830",
+   "reason": "frontage 89.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181982",
+   "reason": "frontage 129.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181983",
+   "reason": "frontage 129.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181984",
+   "reason": "frontage 116.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181985",
+   "reason": "frontage 151.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181986",
+   "reason": "frontage 45.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181987",
+   "reason": "frontage 95.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181988",
+   "reason": "frontage 95.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181989",
+   "reason": "frontage 48.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181990",
+   "reason": "frontage 50.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181991",
+   "reason": "frontage 48.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181992",
+   "reason": "frontage 45.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181993",
+   "reason": "frontage 40.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181994",
+   "reason": "frontage 50.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181998",
+   "reason": "frontage 49.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012181999",
+   "reason": "frontage 51.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182000",
+   "reason": "frontage 48.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182003",
+   "reason": "frontage 32.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182004",
+   "reason": "frontage 31.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182005",
+   "reason": "frontage 31.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182006",
+   "reason": "frontage 31.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182007",
+   "reason": "frontage 31.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182008",
+   "reason": "frontage 36.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182009",
+   "reason": "frontage 143.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182010",
+   "reason": "frontage 137.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182016",
+   "reason": "frontage 104.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182017",
+   "reason": "frontage 107.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182018",
+   "reason": "frontage 137.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182022",
+   "reason": "frontage 89.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182023",
+   "reason": "frontage 89.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182024",
+   "reason": "frontage 89.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182026",
+   "reason": "frontage 104.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182027",
+   "reason": "frontage 104.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182028",
+   "reason": "frontage 107.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182029",
+   "reason": "frontage 107.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182030",
+   "reason": "frontage 137.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182031",
+   "reason": "frontage 136.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182032",
+   "reason": "frontage 136.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182033",
+   "reason": "frontage 136.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182124",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012182123"
+  },
+  {
+   "pandId": "0363100012182125",
+   "reason": "frontage 49.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182126",
+   "reason": "frontage 42.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182127",
+   "reason": "frontage 36.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182128",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012182123"
+  },
+  {
+   "pandId": "0363100012182129",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012182123"
+  },
+  {
+   "pandId": "0363100012182878",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183034",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182130",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012182123"
+  },
+  {
+   "pandId": "0363100012182132",
+   "reason": "frontage 37.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182133",
+   "reason": "frontage 38.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182134",
+   "reason": "frontage 43.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182135",
+   "reason": "frontage 46.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182136",
+   "reason": "frontage 35.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182137",
+   "reason": "frontage 35.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182138",
+   "reason": "frontage 36.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182139",
+   "reason": "frontage 35.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182140",
+   "reason": "frontage 38.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182141",
+   "reason": "sightline to Voormalige Stadstimmertuin crosses 0363100012170754"
+  },
+  {
+   "pandId": "0363100012182142",
+   "reason": "frontage 32.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182165",
+   "reason": "frontage 108.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182167",
+   "reason": "frontage 62.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182168",
+   "reason": "frontage 97.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182169",
+   "reason": "frontage 103.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182170",
+   "reason": "frontage 101.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182171",
+   "reason": "frontage 74.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182835",
+   "reason": "frontage 152.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182836",
+   "reason": "frontage 130.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182837",
+   "reason": "frontage 129.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182838",
+   "reason": "frontage 152.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182839",
+   "reason": "frontage 153.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182840",
+   "reason": "frontage 94.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182841",
+   "reason": "frontage 94.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182842",
+   "reason": "frontage 95.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182843",
+   "reason": "frontage 46.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182914",
+   "reason": "frontage 95.4 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182915",
+   "reason": "frontage 95.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182916",
+   "reason": "frontage 94.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182917",
+   "reason": "frontage 42.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182918",
+   "reason": "frontage 111.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182919",
+   "reason": "frontage 95.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182922",
+   "reason": "frontage 105.2 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182923",
+   "reason": "frontage 89.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182924",
+   "reason": "frontage 89.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182166",
+   "reason": "frontage 112.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182172",
+   "reason": "frontage 156.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182176",
+   "reason": "frontage 178.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182177",
+   "reason": "frontage 163.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182951",
+   "reason": "frontage 105.8 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182952",
+   "reason": "frontage 106.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012182953",
+   "reason": "frontage 106.7 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183014",
+   "reason": "frontage 106.1 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183015",
+   "reason": "frontage 119.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183036",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183037",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183038",
+   "reason": "no frontage on Voormalige Stadstimmertuin: No footprint edge faces Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012245513",
+   "reason": "frontage 230.9 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012240685",
+   "reason": "frontage 88.3 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183040",
+   "reason": "frontage 110.0 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183041",
+   "reason": "frontage 108.6 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012183042",
+   "reason": "frontage 107.5 m from Voormalige Stadstimmertuin"
+  },
+  {
+   "pandId": "0363100012165756",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182002",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182921",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012250989",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012170766",
+   "alongM": -61.37,
+   "widthM": 70.13,
+   "eavesM": 9.83,
+   "roofMaxM": 13.97,
+   "storeys3dbag": 0,
+   "builtYear": 1916,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182001",
+   "alongM": 0,
+   "widthM": 35.88,
+   "eavesM": 13.41,
+   "roofMaxM": 21.05,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "street": "Schiemanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177071",
+   "addresses": [
+    "Schiemanstraat 8",
+    "Schiemanstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 117",
+     "use": "industriefunctie",
+     "areaM2": 73,
+     "bagId": "0363010000673755"
+    },
+    {
+     "address": "Schiemanstraat 8",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000975098"
+    },
+    {
+     "address": "Schiemanstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012572586"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149451362,
+     "lngLat": [
+      4.8836929,
+      52.3860495
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177066",
+   "addresses": [
+    "Schiemanstraat 6",
+    "Schiemanstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schiemanstraat 6",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000967080"
+    },
+    {
+     "address": "Schiemanstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010012572587"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171450",
+   "addresses": [
+    "Schiemanstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schiemanstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000806428"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

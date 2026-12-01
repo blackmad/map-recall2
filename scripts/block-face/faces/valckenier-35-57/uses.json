@@ -1,0 +1,397 @@
+{
+ "street": "Valckenierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170352",
+   "addresses": [
+    "Valckenierstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000997105"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165758",
+   "addresses": [
+    "Valckenierstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000849824"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165760",
+   "addresses": [
+    "Valckenierstraat 39",
+    "Valckenierstraat 39C",
+    "Valckenierstraat 39D",
+    "Valckenierstraat 39A",
+    "Valckenierstraat 39B",
+    "Valckenierstraat 39L",
+    "Valckenierstraat 39M",
+    "Valckenierstraat 39K",
+    "Valckenierstraat 39E",
+    "Valckenierstraat 39F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001027583"
+    },
+    {
+     "address": "Valckenierstraat 39C",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012074997"
+    },
+    {
+     "address": "Valckenierstraat 39D",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010012074998"
+    },
+    {
+     "address": "Valckenierstraat 39A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010012074999"
+    },
+    {
+     "address": "Valckenierstraat 39B",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012075000"
+    },
+    {
+     "address": "Valckenierstraat 39L",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012075001"
+    },
+    {
+     "address": "Valckenierstraat 39M",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 286,
+     "bagId": "0363010012075002"
+    },
+    {
+     "address": "Valckenierstraat 39K",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010012075003"
+    },
+    {
+     "address": "Valckenierstraat 39E",
+     "use": "kantoorfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012075004"
+    },
+    {
+     "address": "Valckenierstraat 39F",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012075005"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170416",
+   "addresses": [
+    "Valckenierstraat 41C",
+    "Valckenierstraat 41A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000980312"
+    },
+    {
+     "address": "Valckenierstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001044443"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170418",
+   "addresses": [
+    "Valckenierstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 43-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000849833"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170468",
+   "addresses": [
+    "Valckenierstraat 45C",
+    "Valckenierstraat 45A",
+    "Valckenierstraat 45B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 45C",
+     "use": "kantoorfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000981383"
+    },
+    {
+     "address": "Valckenierstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000981384"
+    },
+    {
+     "address": "Valckenierstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001008148"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170417",
+   "addresses": [
+    "Valckenierstraat 47",
+    "Valckenierstraat 49A",
+    "Valckenierstraat 49B",
+    "Valckenierstraat 51A",
+    "Valckenierstraat 51B",
+    "Valckenierstraat 53A",
+    "Valckenierstraat 53B",
+    "Valckenierstraat 55A",
+    "Valckenierstraat 55B",
+    "Valckenierstraat 57A",
+    "Valckenierstraat 57B",
+    "Valckenierstraat 57C",
+    "Valckenierstraat 57D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 174",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000809857"
+    },
+    {
+     "address": "Roetersstraat 192",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000809889"
+    },
+    {
+     "address": "Roetersstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000809981"
+    },
+    {
+     "address": "Roetersstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000810089"
+    },
+    {
+     "address": "Valckenierstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000810094"
+    },
+    {
+     "address": "Valckenierstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000810095"
+    },
+    {
+     "address": "Valckenierstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000810096"
+    },
+    {
+     "address": "Valckenierstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000810097"
+    },
+    {
+     "address": "Valckenierstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000810098"
+    },
+    {
+     "address": "Valckenierstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000810099"
+    },
+    {
+     "address": "Valckenierstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000810100"
+    },
+    {
+     "address": "Valckenierstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000810101"
+    },
+    {
+     "address": "Valckenierstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989458"
+    },
+    {
+     "address": "Valckenierstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000989459"
+    },
+    {
+     "address": "Valckenierstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000989460"
+    },
+    {
+     "address": "Valckenierstraat 57D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000989461"
+    },
+    {
+     "address": "Valckenierstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000810093"
+    },
+    {
+     "address": "Roetersstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000809979"
+    },
+    {
+     "address": "Roetersstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000809980"
+    },
+    {
+     "address": "Roetersstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000810091"
+    },
+    {
+     "address": "Roetersstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000810092"
+    },
+    {
+     "address": "Roetersstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000809920"
+    },
+    {
+     "address": "Roetersstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000810090"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742805862,
+     "lngLat": [
+      4.9108398,
+      52.3623528
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "192",
+      "addr:postcode": "1018WE",
+      "addr:street": "Roetersstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-02-04",
+      "check_date:opening_hours": "2026-02-04",
+      "contact:facebook": "CalienteLatinoFood",
+      "contact:instagram": "caliente_food",
+      "cuisine": "spanish",
+      "email": "info@calientefood.nl",
+      "name": "Cantina Caliente",
+      "opening_hours": "Su-Th 12:00-23:00, Fr,Sa 12:00-24:00",
+      "phone": "+31 6 11283215",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://calientefood.nl/cantina/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5484557153,
+     "lngLat": [
+      4.910826,
+      52.362405
+     ],
+     "tags": {
+      "check_date": "2025-07-23",
+      "name": "Skonk",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

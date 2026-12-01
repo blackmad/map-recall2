@@ -1,0 +1,387 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182140",
+   "addresses": [
+    "Amstel 147"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182142",
+   "addresses": [
+    "Amstel 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 149-H",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010001993872"
+    },
+    {
+     "address": "Amstel 149-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012118232"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182141",
+   "addresses": [
+    "Amstel 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 151-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000566808"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170756",
+   "addresses": [
+    "Amstel 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 153-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000566812"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170754",
+   "addresses": [
+    "Amstel 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 155-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000566816"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182124",
+   "addresses": [
+    "Amstel 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 157-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000566820"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012250989",
+   "addresses": [
+    "Amstel 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 159-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000566824"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182123",
+   "addresses": [
+    "Amstel 161",
+    "Amstel 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 163-H",
+     "use": "industriefunctie",
+     "areaM2": 256,
+     "bagId": "0363010000566832"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 2A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012085920"
+    },
+    {
+     "address": "Amstel 163-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 230,
+     "bagId": "0363010012109272"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4996964465,
+     "lngLat": [
+      4.9044857,
+      52.3611898
+     ],
+     "tags": {
+      "amenity": "spa",
+      "name": "BBB"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182131",
+   "addresses": [
+    "Amstel 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 165-H",
+     "use": "woonfunctie",
+     "areaM2": 285,
+     "bagId": "0363010000566836"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182130",
+   "addresses": [
+    "Amstel 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 167-H",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000566839"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182129",
+   "addresses": [
+    "Amstel 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 169-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000870871"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182128",
+   "addresses": [
+    "Amstel 171C",
+    "Amstel 171A",
+    "Amstel 171B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 171C",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000566847"
+    },
+    {
+     "address": "Amstel 171A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000566848"
+    },
+    {
+     "address": "Amstel 171B",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000733436"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182127",
+   "addresses": [
+    "Amstel 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 173-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000566849"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182126",
+   "addresses": [
+    "Amstel 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 175-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000566853"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182125",
+   "addresses": [
+    "Amstel 177A",
+    "Amstel 177B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 177A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001025131"
+    },
+    {
+     "address": "Amstel 177B",
+     "use": "woonfunctie",
+     "areaM2": 206,
+     "bagId": "0363010001025132"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170755",
+   "addresses": [
+    "Amstel 179",
+    "Amstel 179A",
+    "Amstel 179B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 179",
+     "use": "woonfunctie",
+     "areaM2": 214,
+     "bagId": "0363010000566867"
+    },
+    {
+     "address": "Sarphatistraat 23",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000804516"
+    },
+    {
+     "address": "Amstel 179A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012122409"
+    },
+    {
+     "address": "Amstel 179B",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012122410"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742806489,
+     "lngLat": [
+      4.9049119,
+      52.360702
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1018EV",
+      "addr:street": "Sarphatistraat",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/lempicka.amsterdam/",
+      "contact:instagram": "https://www.instagram.com/barlempicka/",
+      "email": "info@barlempicka.com",
+      "name": "Bar/Brasserie Lempicka",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "phone": "+31 20 622 0209",
+      "source": "BAG;survey",
+      "source:date": "2014-03-24",
+      "website": "https://barlempicka.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10689301679,
+     "lngLat": [
+      4.904733,
+      52.3606337
+     ],
+     "tags": {
+      "amenity": "clock",
+      "barometer": "no",
+      "date": "no",
+      "display": "analog",
+      "faces": "2",
+      "hygrometer": "no",
+      "indoor": "no",
+      "panoramax": "138d9609-c5d1-4391-a43b-2214fb17f5bc",
+      "support": "wall_mounted",
+      "thermometer": "no",
+      "visibility": "street"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

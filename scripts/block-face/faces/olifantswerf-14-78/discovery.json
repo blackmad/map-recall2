@@ -1,0 +1,193 @@
+{
+ "street": "Olifantswerf",
+ "seed": "0363100012180578",
+ "members": [
+  "0363100012180583",
+  "0363100012180578"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180583 (face continues: 170391 169288 180582)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164931",
+   "reason": "no frontage on Olifantswerf: No footprint edge faces Olifantswerf"
+  },
+  {
+   "pandId": "0363100012169343",
+   "reason": "sightline to Olifantswerf crosses 0363100012170392"
+  },
+  {
+   "pandId": "0363100012169346",
+   "reason": "frontage 107.2 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012170383",
+   "reason": "frontage 85.8 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012170385",
+   "reason": "frontage 90.9 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012170386",
+   "reason": "frontage 96.1 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012170387",
+   "reason": "frontage 100.9 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012170388",
+   "reason": "frontage 78.2 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012170392",
+   "reason": "no frontage on Olifantswerf: No footprint edge faces Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180549",
+   "reason": "frontage 111.9 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180550",
+   "reason": "frontage 126.8 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180551",
+   "reason": "frontage 121.4 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180552",
+   "reason": "frontage 116.4 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180553",
+   "reason": "frontage 111.3 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180554",
+   "reason": "frontage 106.0 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180555",
+   "reason": "frontage 95.4 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180561",
+   "reason": "sightline to Olifantswerf crosses 0363100012170392"
+  },
+  {
+   "pandId": "0363100012180575",
+   "reason": "frontage 80.8 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180576",
+   "reason": "frontage 96.0 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012180577",
+   "reason": "frontage 75.2 m from Olifantswerf"
+  },
+  {
+   "pandId": "0363100012164930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170329",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180580",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180584",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180585",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180591",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180592",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180583",
+   "alongM": -32.38,
+   "widthM": 8.18,
+   "eavesM": 14.33,
+   "roofMaxM": 14.34,
+   "storeys3dbag": 3,
+   "builtYear": 1976,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180578",
+   "alongM": 0,
+   "widthM": 1.73,
+   "eavesM": 3.34,
+   "roofMaxM": 14.7,
+   "storeys3dbag": 0,
+   "builtYear": 1976,
+   "uncertainty": []
+  }
+ ]
+}

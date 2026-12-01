@@ -1,0 +1,226 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182007",
+   "addresses": [
+    "Nieuwe Achtergracht 22",
+    "Nieuwe Achtergracht 24",
+    "Nieuwe Achtergracht 26",
+    "Nieuwe Achtergracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 28",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000784267"
+    },
+    {
+     "address": "Nieuwe Achtergracht 22",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000784268"
+    },
+    {
+     "address": "Nieuwe Achtergracht 24",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000784269"
+    },
+    {
+     "address": "Nieuwe Achtergracht 26",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000784270"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182008",
+   "addresses": [
+    "Nieuwe Achtergracht 18",
+    "Nieuwe Achtergracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 18-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000755063"
+    },
+    {
+     "address": "Nieuwe Achtergracht 20-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000755067"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182006",
+   "addresses": [
+    "Nieuwe Achtergracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 14-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000755055"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182005",
+   "addresses": [
+    "Nieuwe Achtergracht 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 12-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000755048"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182004",
+   "addresses": [
+    "Nieuwe Achtergracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 10-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000755041"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182003",
+   "addresses": [
+    "Nieuwe Achtergracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 8-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000755033"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170765",
+   "addresses": [
+    "Nieuwe Achtergracht 2",
+    "Nieuwe Achtergracht 4A",
+    "Nieuwe Achtergracht 4B",
+    "Nieuwe Achtergracht 4C",
+    "Nieuwe Achtergracht 4D",
+    "Nieuwe Achtergracht 4G",
+    "Nieuwe Achtergracht 4H",
+    "Nieuwe Achtergracht 4E",
+    "Nieuwe Achtergracht 4K",
+    "Nieuwe Achtergracht 4L",
+    "Nieuwe Achtergracht 4F",
+    "Nieuwe Achtergracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 2",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000804619"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000810134"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000810135"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000848966"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000905212"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4G",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000952796"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000952797"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000952798"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4K",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000952799"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4L",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000952800"
+    },
+    {
+     "address": "Nieuwe Achtergracht 6",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000810133"
+    },
+    {
+     "address": "Nieuwe Achtergracht 4F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000664610"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "street": "Planciusstraat",
+ "seed": "0363100012173419",
+ "members": [
+  "0363100012173414",
+  "0363100012173419"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173414 (face continues: 173417 173415)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173419 (face continues: 173416 172100 173413 171519 171523)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171449",
+   "reason": "frontage 34.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012171450",
+   "reason": "sightline to Planciusstraat crosses 0363100012171513"
+  },
+  {
+   "pandId": "0363100012171510",
+   "reason": "frontage 37.1 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012171515",
+   "reason": "sightline to Planciusstraat crosses 0363100012171514"
+  },
+  {
+   "pandId": "0363100012171516",
+   "reason": "frontage 31.2 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012171517",
+   "reason": "frontage 31.5 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012171518",
+   "reason": "frontage 43.9 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172628",
+   "reason": "sightline to Planciusstraat crosses 0363100012173417"
+  },
+  {
+   "pandId": "0363100012172629",
+   "reason": "frontage 31.0 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172630",
+   "reason": "frontage 34.3 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172632",
+   "reason": "frontage 32.8 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172634",
+   "reason": "sightline to Planciusstraat crosses 0363100012173410"
+  },
+  {
+   "pandId": "0363100012173129",
+   "reason": "frontage 31.7 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173212",
+   "reason": "frontage 32.8 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012171520",
+   "reason": "frontage 30.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012171522",
+   "reason": "frontage 35.7 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172101",
+   "reason": "sightline to Planciusstraat crosses 0363100012172100"
+  },
+  {
+   "pandId": "0363100012172102",
+   "reason": "frontage 34.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172103",
+   "reason": "frontage 34.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172623",
+   "reason": "frontage 40.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172624",
+   "reason": "frontage 34.6 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172625",
+   "reason": "frontage 34.5 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172626",
+   "reason": "frontage 40.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172627",
+   "reason": "frontage 34.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172631",
+   "reason": "frontage 34.3 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172635",
+   "reason": "frontage 37.6 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172636",
+   "reason": "frontage 38.0 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172637",
+   "reason": "frontage 38.5 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172638",
+   "reason": "frontage 38.9 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012172640",
+   "reason": "frontage 31.2 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173099",
+   "reason": "frontage 39.4 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173104",
+   "reason": "frontage 31.1 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173105",
+   "reason": "sightline to Planciusstraat crosses 0363100012171523"
+  },
+  {
+   "pandId": "0363100012173107",
+   "reason": "frontage 36.2 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173108",
+   "reason": "frontage 36.7 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173109",
+   "reason": "frontage 37.1 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173326",
+   "reason": "sightline to Planciusstraat crosses 0363100012173328"
+  },
+  {
+   "pandId": "0363100012173327",
+   "reason": "sightline to Planciusstraat crosses 0363100012173326"
+  },
+  {
+   "pandId": "0363100012173329",
+   "reason": "frontage 47.1 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173330",
+   "reason": "frontage 41.9 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173331",
+   "reason": "frontage 36.8 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173409",
+   "reason": "sightline to Planciusstraat crosses 0363100012173224"
+  },
+  {
+   "pandId": "0363100012173411",
+   "reason": "frontage 31.9 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173412",
+   "reason": "frontage 39.1 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012177063",
+   "reason": "frontage 34.5 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012177064",
+   "reason": "frontage 34.8 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012177065",
+   "reason": "frontage 34.7 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012177066",
+   "reason": "sightline to Planciusstraat crosses 0363100012171450"
+  },
+  {
+   "pandId": "0363100012177071",
+   "reason": "frontage 33.6 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012177072",
+   "reason": "frontage 34.5 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012177073",
+   "reason": "frontage 34.9 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012173418",
+   "reason": "sightline to Planciusstraat crosses 0363100012173419"
+  },
+  {
+   "pandId": "0363100012186089",
+   "reason": "frontage 49.8 m from Planciusstraat"
+  },
+  {
+   "pandId": "0363100012186095",
+   "reason": "sightline to Planciusstraat crosses 0363100012186291"
+  },
+  {
+   "pandId": "0363100012171514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172633",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173209",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173224",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171524",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171604",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171605",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173323",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173324",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173410",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177386",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012186291",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173414",
+   "alongM": -13.05,
+   "widthM": 6.62,
+   "eavesM": 13.45,
+   "roofMaxM": 17.93,
+   "storeys3dbag": 5,
+   "builtYear": 1856,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173419",
+   "alongM": 0,
+   "widthM": 19.48,
+   "eavesM": 13.42,
+   "roofMaxM": 18.41,
+   "storeys3dbag": 5,
+   "builtYear": 1856,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

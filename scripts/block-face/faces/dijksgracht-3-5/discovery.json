@@ -1,0 +1,71 @@
+{
+ "street": "Dijksgracht",
+ "seed": "0363100012170822",
+ "members": [
+  "0363100012170822",
+  "0363100012170823"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170821 13.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012209294 8.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012180474",
+   "reason": "sightline to Dijksgracht crosses 0363100012170822"
+  },
+  {
+   "pandId": "0363100012238899",
+   "reason": "frontage 33.3 m from Dijksgracht"
+  },
+  {
+   "pandId": "0363100012170819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012234246",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170822",
+   "alongM": 0,
+   "widthM": 6.32,
+   "eavesM": 4.64,
+   "roofMaxM": 9.81,
+   "storeys3dbag": 2,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170823",
+   "alongM": 6.32,
+   "widthM": 6.33,
+   "eavesM": 4.38,
+   "roofMaxM": 9.56,
+   "storeys3dbag": 2,
+   "builtYear": 1934,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "street": "Schiemanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177068",
+   "addresses": [
+    "Schiemanstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schiemanstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000991285"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177070",
+   "addresses": [
+    "Schiemanstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schiemanstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000991286"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

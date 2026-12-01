@@ -1,0 +1,276 @@
+{
+ "street": "Houtmankade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173101",
+   "addresses": [
+    "Houtmankade 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 59-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673604"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173100",
+   "addresses": [
+    "Houtmankade 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 61-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000673609"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173097",
+   "addresses": [
+    "Houtmankade 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 63-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673613"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172642",
+   "addresses": [
+    "Houtmankade 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 65-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000673621"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172641",
+   "addresses": [
+    "Houtmankade 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 67-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000673628"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173099",
+   "addresses": [
+    "Houtmankade 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 69-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000673636"
+    },
+    {
+     "address": "Houtmankade 69-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010012065032"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172638",
+   "addresses": [
+    "Houtmankade 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 71-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000673644"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172637",
+   "addresses": [
+    "Houtmankade 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 73-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001038907"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172636",
+   "addresses": [
+    "Houtmankade 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 75-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000676106"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172635",
+   "addresses": [
+    "Houtmankade 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 77-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000673666"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173109",
+   "addresses": [
+    "Houtmankade 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 79-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000673669"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173108",
+   "addresses": [
+    "Houtmankade 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 81-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000673673"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173107",
+   "addresses": [
+    "Houtmankade 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 83-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000673677"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171522",
+   "addresses": [
+    "Houtmankade 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 85-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000673681"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12163830275,
+     "lngLat": [
+      4.8845771,
+      52.3873042
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 12944686045,
+     "lngLat": [
+      4.8845363,
+      52.3873102
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  }
+ ]
+}

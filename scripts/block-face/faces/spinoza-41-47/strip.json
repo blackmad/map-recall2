@@ -1,0 +1,179 @@
+{
+ "face": "spinoza-41-47",
+ "image": "staging/block-face/spinoza-41-47/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 961,
+ "height": 725,
+ "groundNAP": 0.662,
+ "heightM": 18.14,
+ "frame": {
+  "midRD": [
+   122561.36837499999,
+   486032.328
+  ],
+  "uRD": [
+   0.5813655622759634,
+   0.8136424786105708
+  ],
+  "nRD": [
+   0.8136424786105708,
+   -0.5813655622759634
+  ]
+ },
+ "x0M": -11.64,
+ "x1M": 12.39,
+ "date": "2024-12-04",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012170413",
+   "x0M": -11.64,
+   "x1M": -5.94,
+   "px": [
+    0,
+    228
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00101",
+     "timestamp": "2024-12-04T10:18:44Z",
+     "distanceM": 5.6,
+     "obliquityDeg": 14.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00100",
+     "timestamp": "2024-12-04T10:18:43Z",
+     "distanceM": 7,
+     "obliquityDeg": 30.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170412",
+   "x0M": -5.94,
+   "x1M": -0.44,
+   "px": [
+    228,
+    448
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00100",
+     "timestamp": "2024-12-04T10:18:43Z",
+     "distanceM": 6.2,
+     "obliquityDeg": 18.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00099",
+     "timestamp": "2024-12-04T10:18:42Z",
+     "distanceM": 6.6,
+     "obliquityDeg": 28.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170752",
+   "x0M": -0.44,
+   "x1M": 6.01,
+   "px": [
+    448,
+    706
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00098",
+     "timestamp": "2024-12-04T10:18:41Z",
+     "distanceM": 6.1,
+     "obliquityDeg": 21.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00099",
+     "timestamp": "2024-12-04T10:18:42Z",
+     "distanceM": 6.5,
+     "obliquityDeg": 26.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170411",
+   "x0M": 6.01,
+   "x1M": 12.39,
+   "px": [
+    706,
+    961
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00097",
+     "timestamp": "2024-12-04T10:18:40Z",
+     "distanceM": 5.6,
+     "obliquityDeg": 8.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00098",
+     "timestamp": "2024-12-04T10:18:41Z",
+     "distanceM": 7,
+     "obliquityDeg": 36.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track15_Sphere_00096",
+     "timestamp": "2024-12-04T10:18:39Z",
+     "distanceM": 8,
+     "obliquityDeg": 44.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-01-14": 3,
+  "2016-06-07": 2,
+  "2019-05-14": 2,
+  "2021-03-19": 4,
+  "2022-04-25": 4,
+  "2020-01-07": 4,
+  "2020-04-29": 4,
+  "2018-11-21": 4,
+  "2025-06-19": 4,
+  "2024-12-04": 4,
+  "2023-01-02": 4,
+  "2021-12-31": 4,
+  "2017-03-23": 3,
+  "2023-01-13": 4,
+  "2017-07-06": 4,
+  "2021-01-26": 1
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

@@ -1,0 +1,95 @@
+{
+ "street": "Valckenierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180446",
+   "addresses": [
+    "Valckenierstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000849724"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180451",
+   "addresses": [
+    "Valckenierstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 3-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000849728"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039123186,
+     "lngLat": [
+      4.9084986,
+      52.3618628
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1018XB",
+      "addr:street": "Valckenierstraat",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "tourism": "guest_house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170300",
+   "addresses": [
+    "Valckenierstraat 5",
+    "Valckenierstraat 7",
+    "Valckenierstraat 9",
+    "Valckenierstraat 11",
+    "Valckenierstraat 13",
+    "Valckenierstraat 15",
+    "Valckenierstraat 17A",
+    "Valckenierstraat 17",
+    "Valckenierstraat 19A",
+    "Valckenierstraat 19",
+    "Valckenierstraat 21A",
+    "Valckenierstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valckenierstraat 5-H",
+     "use": "gezondheidszorgfunctie,kantoorfunctie",
+     "areaM2": 1760,
+     "bagId": "0363010000849732"
+    },
+    {
+     "address": "Valckenierstraat 5-4",
+     "use": "industriefunctie",
+     "areaM2": 101,
+     "bagId": "0363010000849736"
+    }
+   ],
+   "units": 37,
+   "osm": []
+  }
+ ]
+}

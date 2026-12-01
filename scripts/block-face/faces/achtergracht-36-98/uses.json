@@ -1,0 +1,561 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170849",
+   "addresses": [
+    "Nieuwe Achtergracht 98A",
+    "Nieuwe Achtergracht 98B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperplein 4A",
+     "use": "kantoorfunctie",
+     "areaM2": 6891,
+     "bagId": "0363010000864002"
+    },
+    {
+     "address": "Weesperplein 4B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864003"
+    },
+    {
+     "address": "Weesperplein 4C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864004"
+    },
+    {
+     "address": "Weesperplein 4D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864005"
+    },
+    {
+     "address": "Weesperplein 4E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864006"
+    },
+    {
+     "address": "Weesperplein 4A",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 7530,
+     "bagId": "0363010012122036"
+    },
+    {
+     "address": "Nieuwe Achtergracht 98A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 876,
+     "bagId": "0363010012122037"
+    },
+    {
+     "address": "Nieuwe Achtergracht 98B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 18,
+     "bagId": "0363010012122038"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13230594845,
+     "lngLat": [
+      4.9069294,
+      52.3619528
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4A",
+      "addr:postcode": "1018XA",
+      "addr:street": "Weesperplein",
+      "amenity": "restaurant",
+      "name": "Capital Kitchen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182002",
+   "addresses": [
+    "Nieuwe Achtergracht 36",
+    "Nieuwe Achtergracht 38",
+    "Nieuwe Achtergracht 40",
+    "Nieuwe Achtergracht 42",
+    "Nieuwe Achtergracht 44",
+    "Nieuwe Achtergracht 46",
+    "Nieuwe Achtergracht 48",
+    "Nieuwe Achtergracht 50",
+    "Nieuwe Achtergracht 52",
+    "Nieuwe Achtergracht 54",
+    "Nieuwe Achtergracht 56",
+    "Nieuwe Achtergracht 58",
+    "Nieuwe Achtergracht 60",
+    "Nieuwe Achtergracht 62A",
+    "Nieuwe Achtergracht 62B",
+    "Nieuwe Achtergracht 62C",
+    "Nieuwe Achtergracht 62D",
+    "Nieuwe Achtergracht 64",
+    "Nieuwe Achtergracht 66",
+    "Nieuwe Achtergracht 68",
+    "Nieuwe Achtergracht 70",
+    "Nieuwe Achtergracht 72",
+    "Nieuwe Achtergracht 74",
+    "Nieuwe Achtergracht 76",
+    "Nieuwe Achtergracht 78",
+    "Nieuwe Achtergracht 80",
+    "Nieuwe Achtergracht 82",
+    "Nieuwe Achtergracht 84",
+    "Nieuwe Achtergracht 86",
+    "Nieuwe Achtergracht 88A",
+    "Nieuwe Achtergracht 88B",
+    "Nieuwe Achtergracht 88C",
+    "Nieuwe Achtergracht 88D",
+    "Nieuwe Achtergracht 88E",
+    "Nieuwe Achtergracht 90",
+    "Nieuwe Achtergracht 92",
+    "Nieuwe Achtergracht 94",
+    "Nieuwe Achtergracht 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 36",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000755092"
+    },
+    {
+     "address": "Nieuwe Achtergracht 40",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000755094"
+    },
+    {
+     "address": "Nieuwe Achtergracht 54",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000755108"
+    },
+    {
+     "address": "Nieuwe Achtergracht 56",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000755113"
+    },
+    {
+     "address": "Nieuwe Achtergracht 62A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000755122"
+    },
+    {
+     "address": "Nieuwe Achtergracht 62B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000755123"
+    },
+    {
+     "address": "Nieuwe Achtergracht 62C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000755124"
+    },
+    {
+     "address": "Nieuwe Achtergracht 62D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000755125"
+    },
+    {
+     "address": "Nieuwe Achtergracht 64",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000755130"
+    },
+    {
+     "address": "Nieuwe Achtergracht 66",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000755135"
+    },
+    {
+     "address": "Nieuwe Achtergracht 68",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000755140"
+    },
+    {
+     "address": "Nieuwe Achtergracht 76",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000755158"
+    },
+    {
+     "address": "Nieuwe Achtergracht 84",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000755173"
+    },
+    {
+     "address": "Nieuwe Achtergracht 86",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000755178"
+    },
+    {
+     "address": "Nieuwe Achtergracht 88A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000755184"
+    },
+    {
+     "address": "Nieuwe Achtergracht 88B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000755185"
+    },
+    {
+     "address": "Nieuwe Achtergracht 88C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000755186"
+    },
+    {
+     "address": "Nieuwe Achtergracht 88D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000755187"
+    },
+    {
+     "address": "Nieuwe Achtergracht 88E",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000755188"
+    },
+    {
+     "address": "Nieuwe Achtergracht 94",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000755206"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 39",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000857640"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 47A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000857644"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 47B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000857645"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 47C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000857646"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 47D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000857647"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 47E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000857648"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 47F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000857649"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 49",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000857650"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 51",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000857651"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 53",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000857652"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 55",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000857653"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 59",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000857655"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 69",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000857660"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 71",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000857661"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 77",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000857664"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 81",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000857666"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 83",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000857667"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 85",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000857668"
+    },
+    {
+     "address": "Nieuwe Achtergracht 72",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000755151"
+    },
+    {
+     "address": "Nieuwe Achtergracht 80",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000755160"
+    },
+    {
+     "address": "Nieuwe Achtergracht 96",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000755212"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 43",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000857642"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 45",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000857643"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 63",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000857657"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 73",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000857662"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 35",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000857638"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 41",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000857641"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 57",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000857654"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 61",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000857656"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 65",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000857658"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 67",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000857659"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 75",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000857663"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 79",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000857665"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 87",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000857669"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 89",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000857670"
+    },
+    {
+     "address": "Nieuwe Achtergracht 38",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000755093"
+    },
+    {
+     "address": "Nieuwe Achtergracht 42",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000755095"
+    },
+    {
+     "address": "Nieuwe Achtergracht 44",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000755096"
+    },
+    {
+     "address": "Nieuwe Achtergracht 46",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000755097"
+    },
+    {
+     "address": "Nieuwe Achtergracht 48",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000755098"
+    },
+    {
+     "address": "Nieuwe Achtergracht 50",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000755099"
+    },
+    {
+     "address": "Nieuwe Achtergracht 52",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000755104"
+    },
+    {
+     "address": "Nieuwe Achtergracht 58",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000755114"
+    },
+    {
+     "address": "Nieuwe Achtergracht 60",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000755115"
+    },
+    {
+     "address": "Nieuwe Achtergracht 70",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000755144"
+    },
+    {
+     "address": "Nieuwe Achtergracht 74",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000755157"
+    },
+    {
+     "address": "Nieuwe Achtergracht 78",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000755159"
+    },
+    {
+     "address": "Nieuwe Achtergracht 90",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000755194"
+    },
+    {
+     "address": "Nieuwe Achtergracht 92",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000755200"
+    },
+    {
+     "address": "Voormalige Stadstimmertuin 37",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000857639"
+    },
+    {
+     "address": "Nieuwe Achtergracht 82",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000755166"
+    }
+   ],
+   "units": 71,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,580 @@
+{
+ "street": "Leeuwenwerf",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180592",
+   "addresses": [
+    "Leeuwenwerf 51",
+    "Leeuwenwerf 52",
+    "Leeuwenwerf 53",
+    "Leeuwenwerf 54",
+    "Leeuwenwerf 55",
+    "Leeuwenwerf 56",
+    "Leeuwenwerf 57",
+    "Leeuwenwerf 58",
+    "Leeuwenwerf 59",
+    "Leeuwenwerf 60",
+    "Leeuwenwerf 61",
+    "Leeuwenwerf 62",
+    "Leeuwenwerf 63",
+    "Leeuwenwerf 64",
+    "Leeuwenwerf 65",
+    "Leeuwenwerf 66",
+    "Leeuwenwerf 83",
+    "Leeuwenwerf 84",
+    "Leeuwenwerf 85",
+    "Leeuwenwerf 86",
+    "Leeuwenwerf 87",
+    "Leeuwenwerf 88",
+    "Leeuwenwerf 89",
+    "Leeuwenwerf 90",
+    "Leeuwenwerf 91",
+    "Leeuwenwerf 92",
+    "Leeuwenwerf 93",
+    "Leeuwenwerf 94",
+    "Leeuwenwerf 95",
+    "Leeuwenwerf 96",
+    "Leeuwenwerf 97",
+    "Leeuwenwerf 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leeuwenwerf 91",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892432"
+    },
+    {
+     "address": "Leeuwenwerf 92",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892433"
+    },
+    {
+     "address": "Leeuwenwerf 93",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892434"
+    },
+    {
+     "address": "Leeuwenwerf 94",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892435"
+    },
+    {
+     "address": "Leeuwenwerf 95",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892436"
+    },
+    {
+     "address": "Leeuwenwerf 96",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892437"
+    },
+    {
+     "address": "Leeuwenwerf 97",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892438"
+    },
+    {
+     "address": "Leeuwenwerf 98",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892439"
+    },
+    {
+     "address": "Leeuwenwerf 51",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000892392"
+    },
+    {
+     "address": "Leeuwenwerf 52",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892393"
+    },
+    {
+     "address": "Leeuwenwerf 53",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892394"
+    },
+    {
+     "address": "Leeuwenwerf 54",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892395"
+    },
+    {
+     "address": "Leeuwenwerf 55",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892396"
+    },
+    {
+     "address": "Leeuwenwerf 56",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892397"
+    },
+    {
+     "address": "Leeuwenwerf 57",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892398"
+    },
+    {
+     "address": "Leeuwenwerf 58",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892399"
+    },
+    {
+     "address": "Leeuwenwerf 59",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892400"
+    },
+    {
+     "address": "Leeuwenwerf 60",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892401"
+    },
+    {
+     "address": "Leeuwenwerf 61",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892402"
+    },
+    {
+     "address": "Leeuwenwerf 62",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892403"
+    },
+    {
+     "address": "Leeuwenwerf 63",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892404"
+    },
+    {
+     "address": "Leeuwenwerf 64",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892405"
+    },
+    {
+     "address": "Leeuwenwerf 65",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892406"
+    },
+    {
+     "address": "Leeuwenwerf 66",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892407"
+    },
+    {
+     "address": "Leeuwenwerf 83",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892424"
+    },
+    {
+     "address": "Leeuwenwerf 84",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892425"
+    },
+    {
+     "address": "Leeuwenwerf 85",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892426"
+    },
+    {
+     "address": "Leeuwenwerf 86",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892427"
+    },
+    {
+     "address": "Leeuwenwerf 87",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892428"
+    },
+    {
+     "address": "Leeuwenwerf 88",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892429"
+    },
+    {
+     "address": "Leeuwenwerf 89",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892430"
+    },
+    {
+     "address": "Leeuwenwerf 90",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892431"
+    }
+   ],
+   "units": 32,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164931",
+   "addresses": [
+    "Leeuwenwerf 67",
+    "Leeuwenwerf 68",
+    "Leeuwenwerf 69",
+    "Leeuwenwerf 70",
+    "Leeuwenwerf 71",
+    "Leeuwenwerf 72",
+    "Leeuwenwerf 73",
+    "Leeuwenwerf 74",
+    "Leeuwenwerf 75",
+    "Leeuwenwerf 76",
+    "Leeuwenwerf 77",
+    "Leeuwenwerf 78",
+    "Leeuwenwerf 79",
+    "Leeuwenwerf 80",
+    "Leeuwenwerf 81",
+    "Leeuwenwerf 82",
+    "Leeuwenwerf 99",
+    "Leeuwenwerf 100",
+    "Leeuwenwerf 101",
+    "Leeuwenwerf 102",
+    "Leeuwenwerf 103",
+    "Leeuwenwerf 104",
+    "Leeuwenwerf 105",
+    "Leeuwenwerf 106",
+    "Leeuwenwerf 107",
+    "Leeuwenwerf 108",
+    "Leeuwenwerf 109",
+    "Leeuwenwerf 110",
+    "Leeuwenwerf 111",
+    "Leeuwenwerf 112",
+    "Leeuwenwerf 113",
+    "Leeuwenwerf 114",
+    "Leeuwenwerf 115",
+    "Leeuwenwerf 116",
+    "Leeuwenwerf 117",
+    "Leeuwenwerf 118",
+    "Leeuwenwerf 119",
+    "Leeuwenwerf 120",
+    "Leeuwenwerf 121",
+    "Leeuwenwerf 122",
+    "Leeuwenwerf 123",
+    "Leeuwenwerf 124",
+    "Leeuwenwerf 125",
+    "Leeuwenwerf 126",
+    "Leeuwenwerf 127",
+    "Leeuwenwerf 128",
+    "Leeuwenwerf 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leeuwenwerf 99",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892440"
+    },
+    {
+     "address": "Leeuwenwerf 100",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892441"
+    },
+    {
+     "address": "Leeuwenwerf 101",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892442"
+    },
+    {
+     "address": "Leeuwenwerf 102",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892443"
+    },
+    {
+     "address": "Leeuwenwerf 103",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892444"
+    },
+    {
+     "address": "Leeuwenwerf 104",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892445"
+    },
+    {
+     "address": "Leeuwenwerf 105",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892446"
+    },
+    {
+     "address": "Leeuwenwerf 106",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892447"
+    },
+    {
+     "address": "Leeuwenwerf 107",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892448"
+    },
+    {
+     "address": "Leeuwenwerf 108",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892449"
+    },
+    {
+     "address": "Leeuwenwerf 109",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892450"
+    },
+    {
+     "address": "Leeuwenwerf 110",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892451"
+    },
+    {
+     "address": "Leeuwenwerf 111",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892452"
+    },
+    {
+     "address": "Leeuwenwerf 112",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892453"
+    },
+    {
+     "address": "Leeuwenwerf 113",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000892454"
+    },
+    {
+     "address": "Leeuwenwerf 114",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892455"
+    },
+    {
+     "address": "Leeuwenwerf 115",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000892456"
+    },
+    {
+     "address": "Leeuwenwerf 116",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892457"
+    },
+    {
+     "address": "Leeuwenwerf 118",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892459"
+    },
+    {
+     "address": "Leeuwenwerf 119",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892460"
+    },
+    {
+     "address": "Leeuwenwerf 120",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892461"
+    },
+    {
+     "address": "Leeuwenwerf 121",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892462"
+    },
+    {
+     "address": "Leeuwenwerf 122",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892463"
+    },
+    {
+     "address": "Leeuwenwerf 123",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892464"
+    },
+    {
+     "address": "Leeuwenwerf 124",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892465"
+    },
+    {
+     "address": "Leeuwenwerf 125",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892466"
+    },
+    {
+     "address": "Leeuwenwerf 126",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892467"
+    },
+    {
+     "address": "Leeuwenwerf 127",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892468"
+    },
+    {
+     "address": "Leeuwenwerf 128",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000892469"
+    },
+    {
+     "address": "Leeuwenwerf 67",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892408"
+    },
+    {
+     "address": "Leeuwenwerf 68",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892409"
+    },
+    {
+     "address": "Leeuwenwerf 69",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892410"
+    },
+    {
+     "address": "Leeuwenwerf 70",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892411"
+    },
+    {
+     "address": "Leeuwenwerf 71",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892412"
+    },
+    {
+     "address": "Leeuwenwerf 72",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892413"
+    },
+    {
+     "address": "Leeuwenwerf 73",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892414"
+    },
+    {
+     "address": "Leeuwenwerf 74",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892415"
+    },
+    {
+     "address": "Leeuwenwerf 75",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892416"
+    },
+    {
+     "address": "Leeuwenwerf 76",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892417"
+    },
+    {
+     "address": "Leeuwenwerf 77",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892418"
+    },
+    {
+     "address": "Leeuwenwerf 78",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892419"
+    },
+    {
+     "address": "Leeuwenwerf 79",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892420"
+    },
+    {
+     "address": "Leeuwenwerf 80",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892421"
+    },
+    {
+     "address": "Leeuwenwerf 81",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892422"
+    },
+    {
+     "address": "Leeuwenwerf 82",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000892423"
+    },
+    {
+     "address": "Leeuwenwerf 129",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000892470"
+    },
+    {
+     "address": "Leeuwenwerf 117",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000892458"
+    }
+   ],
+   "units": 47,
+   "osm": []
+  }
+ ]
+}

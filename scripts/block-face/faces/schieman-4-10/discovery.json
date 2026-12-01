@@ -1,0 +1,376 @@
+{
+ "street": "Schiemanstraat",
+ "seed": "0363100012171450",
+ "members": [
+  "0363100012177071",
+  "0363100012177066",
+  "0363100012171450"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012171513 10.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012067529",
+   "reason": "frontage 80.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012076075",
+   "reason": "frontage 78.0 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012083445",
+   "reason": "frontage 77.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012104517",
+   "reason": "frontage 74.6 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171449",
+   "reason": "frontage 38.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171510",
+   "reason": "frontage 63.3 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171511",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171514",
+   "reason": "frontage 75.6 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171515",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171516",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012171517",
+   "reason": "frontage 72.8 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172628",
+   "reason": "frontage 68.9 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172629",
+   "reason": "frontage 64.3 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172630",
+   "reason": "frontage 83.5 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172632",
+   "reason": "frontage 77.9 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172633",
+   "reason": "frontage 86.0 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172634",
+   "reason": "frontage 116.8 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173128",
+   "reason": "sightline to Schiemanstraat crosses 0363100012173219"
+  },
+  {
+   "pandId": "0363100012173129",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173207",
+   "reason": "frontage 37.6 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173208",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173209",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173211",
+   "reason": "frontage 32.9 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173212",
+   "reason": "frontage 60.6 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173213",
+   "reason": "frontage 53.8 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173214",
+   "reason": "frontage 50.8 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173215",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173216",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173217",
+   "reason": "sightline to Schiemanstraat crosses 0363100012173220"
+  },
+  {
+   "pandId": "0363100012173218",
+   "reason": "sightline to Schiemanstraat crosses 0363100012173217"
+  },
+  {
+   "pandId": "0363100012173222",
+   "reason": "sightline to Schiemanstraat crosses 0363100012173219"
+  },
+  {
+   "pandId": "0363100012173223",
+   "reason": "sightline to Schiemanstraat crosses 0363100012173220"
+  },
+  {
+   "pandId": "0363100012173224",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173225",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173323",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173324",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173325",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173326",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173327",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012080441",
+   "reason": "frontage 84.1 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012108904",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012147100",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172102",
+   "reason": "frontage 94.6 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172103",
+   "reason": "frontage 100.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012172631",
+   "reason": "frontage 89.1 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173328",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173329",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173330",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173331",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173409",
+   "reason": "frontage 47.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173410",
+   "reason": "frontage 106.0 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173411",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173414",
+   "reason": "frontage 95.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173415",
+   "reason": "frontage 88.8 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173417",
+   "reason": "frontage 69.7 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012176981",
+   "reason": "frontage 78.5 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177057",
+   "reason": "frontage 72.9 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177058",
+   "reason": "frontage 80.3 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177059",
+   "reason": "frontage 78.9 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177060",
+   "reason": "frontage 84.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177062",
+   "reason": "frontage 66.4 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177063",
+   "reason": "frontage 32.2 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012177064",
+   "reason": "sightline to Schiemanstraat crosses 0363100012177072"
+  },
+  {
+   "pandId": "0363100012177065",
+   "reason": "sightline to Schiemanstraat crosses 0363100012177064"
+  },
+  {
+   "pandId": "0363100012177067",
+   "reason": "sightline to Schiemanstraat crosses 0363100012177068"
+  },
+  {
+   "pandId": "0363100012177069",
+   "reason": "sightline to Schiemanstraat crosses 0363100012177070"
+  },
+  {
+   "pandId": "0363100012177072",
+   "reason": "sightline to Schiemanstraat crosses 0363100012177071"
+  },
+  {
+   "pandId": "0363100012177073",
+   "reason": "sightline to Schiemanstraat crosses 0363100012177071"
+  },
+  {
+   "pandId": "0363100012225520",
+   "reason": "no frontage on Schiemanstraat: No footprint edge faces Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012236867",
+   "reason": "frontage 86.4 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173418",
+   "reason": "frontage 101.4 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173419",
+   "reason": "frontage 102.1 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012186095",
+   "reason": "frontage 140.5 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012186291",
+   "reason": "frontage 132.1 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012204179",
+   "reason": "frontage 110.6 m from Schiemanstraat"
+  },
+  {
+   "pandId": "0363100012173219",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173220",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177070",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012177071",
+   "alongM": -14.22,
+   "widthM": 12.13,
+   "eavesM": 4.06,
+   "roofMaxM": 4.08,
+   "storeys3dbag": 0,
+   "builtYear": 1937,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012177066",
+   "alongM": -5.15,
+   "widthM": 6.14,
+   "eavesM": 4.06,
+   "roofMaxM": 4.14,
+   "storeys3dbag": 0,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171450",
+   "alongM": 0,
+   "widthM": 4.15,
+   "eavesM": 4.17,
+   "roofMaxM": 4.19,
+   "storeys3dbag": 2,
+   "builtYear": 1962,
+   "uncertainty": []
+  }
+ ]
+}

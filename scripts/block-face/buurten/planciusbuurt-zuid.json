@@ -1,0 +1,1121 @@
+{
+ "buurt": "Planciusbuurt-Zuid",
+ "code": "AA04",
+ "identificatie": "03630980000022",
+ "slug": "planciusbuurt-zuid",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   120708.024,
+   488685.244
+  ],
+  [
+   120673.951,
+   488626.91
+  ],
+  [
+   120660.281,
+   488594.25
+  ],
+  [
+   120648.358,
+   488571.812
+  ],
+  [
+   120645.398,
+   488567.542
+  ],
+  [
+   120640.429,
+   488570.984
+  ],
+  [
+   120581.443,
+   488599.89
+  ],
+  [
+   120592.842,
+   488628.279
+  ],
+  [
+   120628.794,
+   488711.526
+  ],
+  [
+   120645.353,
+   488742.046
+  ],
+  [
+   120676.292,
+   488802.023
+  ],
+  [
+   120746.718,
+   488764.289
+  ],
+  [
+   120736.458,
+   488746.38
+  ],
+  [
+   120708.024,
+   488685.244
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "haarlemmerplein-42-48",
+   "street": "Haarlemmerplein",
+   "side": "even",
+   "seed": "0363100012176981",
+   "members": [
+    "0363100012177058",
+    "0363100012177060",
+    "0363100012177059",
+    "0363100012176981"
+   ],
+   "numbers": [
+    42,
+    48
+   ],
+   "lengthM": 21.3
+  },
+  {
+   "id": "haarlemmerplein-58-72",
+   "street": "Haarlemmerplein",
+   "side": "even",
+   "seed": "0363100012176980",
+   "members": [
+    "0363100012176980"
+   ],
+   "numbers": [
+    58,
+    72
+   ],
+   "lengthM": 28
+  },
+  {
+   "id": "haarlemmerplein-31-43",
+   "street": "Haarlemmerplein",
+   "side": "odd",
+   "seed": "0363100012176974",
+   "members": [
+    "0363100012176974",
+    "0363100012168770",
+    "0363100012168773",
+    "0363100012168731",
+    "0363100012168726",
+    "0363100012168732"
+   ],
+   "numbers": [
+    31,
+    43
+   ],
+   "lengthM": 36.5
+  },
+  {
+   "id": "marnixkade-2-2",
+   "street": "Korte Marnixkade",
+   "side": "even",
+   "seed": "0363100012173747",
+   "members": [
+    "0363100012173747"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-4-4",
+   "street": "Korte Marnixkade",
+   "side": "even",
+   "seed": "0363100012173754",
+   "members": [
+    "0363100012173754"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 3.1
+  },
+  {
+   "id": "marnixkade-6-6",
+   "street": "Korte Marnixkade",
+   "side": "even",
+   "seed": "0363100012173752",
+   "members": [
+    "0363100012173752"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 6.5
+  },
+  {
+   "id": "marnixkade-8-8",
+   "street": "Korte Marnixkade",
+   "side": "even",
+   "seed": "0363100012173748",
+   "members": [
+    "0363100012173748"
+   ],
+   "numbers": [
+    8,
+    8
+   ],
+   "lengthM": 5.1
+  },
+  {
+   "id": "marnixkade-1-1",
+   "street": "Korte Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168727",
+   "members": [
+    "0363100012168727"
+   ],
+   "numbers": [
+    1,
+    1
+   ],
+   "lengthM": 4.7
+  },
+  {
+   "id": "marnixkade-3-3",
+   "street": "Korte Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173746",
+   "members": [
+    "0363100012173746"
+   ],
+   "numbers": [
+    3,
+    3
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-5-5",
+   "street": "Korte Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173750",
+   "members": [
+    "0363100012173750"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 6.3
+  },
+  {
+   "id": "marnixkade-7-7",
+   "street": "Korte Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173753",
+   "members": [
+    "0363100012173753"
+   ],
+   "numbers": [
+    7,
+    7
+   ],
+   "lengthM": 3.7
+  },
+  {
+   "id": "marnixkade-9-9",
+   "street": "Korte Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173751",
+   "members": [
+    "0363100012173751"
+   ],
+   "numbers": [
+    9,
+    9
+   ],
+   "lengthM": 2.7
+  },
+  {
+   "id": "marnix-4-18",
+   "street": "Korte Marnixstraat",
+   "side": "even",
+   "seed": "0363100012176973",
+   "members": [
+    "0363100012168728",
+    "0363100012168729",
+    "0363100012168730",
+    "0363100012168768",
+    "0363100012168774",
+    "0363100012168771",
+    "0363100012168772",
+    "0363100012176973"
+   ],
+   "numbers": [
+    4,
+    18
+   ],
+   "lengthM": 38.8
+  },
+  {
+   "id": "plancius-26-28",
+   "street": "Planciusstraat",
+   "side": "even",
+   "seed": "0363100012177062",
+   "members": [
+    "0363100012177057",
+    "0363100012177062"
+   ],
+   "numbers": [
+    26,
+    28
+   ],
+   "lengthM": 11.5
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012176974",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {
+    "Korte Marnixstraat": [
+     2
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 17.8,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    120667.44,
+    488647.2
+   ]
+  },
+  {
+   "pandId": "0363100012168770",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.2,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    120662.53,
+    488649.23
+   ]
+  },
+  {
+   "pandId": "0363100012168773",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 17.7,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    120657.55,
+    488651.29
+   ]
+  },
+  {
+   "pandId": "0363100012168731",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    37,
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 18.6,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    120650.52,
+    488654.21
+   ]
+  },
+  {
+   "pandId": "0363100012168726",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 16.6,
+   "ridgeM": 16.6,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    120643.37,
+    488657.17
+   ]
+  },
+  {
+   "pandId": "0363100012176981",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 15.4,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.378,
+    -0.926
+   ],
+   "frontMidRD": [
+    120699.93,
+    488713.13
+   ]
+  },
+  {
+   "pandId": "0363100012168732",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 15.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    120638.47,
+    488659.2
+   ]
+  },
+  {
+   "pandId": "0363100012177059",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 18,
+   "ridgeM": 18.1,
+   "roofMaxM": 18,
+   "normal": [
+    -0.378,
+    -0.926
+   ],
+   "frontMidRD": [
+    120696.07,
+    488714.71
+   ]
+  },
+  {
+   "pandId": "0363100012177060",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.1,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.378,
+    -0.926
+   ],
+   "frontMidRD": [
+    120691.51,
+    488716.57
+   ]
+  },
+  {
+   "pandId": "0363100012177058",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 10.4,
+   "ridgeM": 15,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.603,
+    -0.797
+   ],
+   "frontMidRD": [
+    120685.66,
+    488719.34
+   ]
+  },
+  {
+   "pandId": "0363100012176980",
+   "street": "Haarlemmerplein",
+   "numbers": [
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1840,
+   "storeys3dbag": 4,
+   "units": 12,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 28,
+   "eavesM": 12.2,
+   "ridgeM": 15,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.728,
+    0.685
+   ],
+   "frontMidRD": [
+    120671.54,
+    488693.44
+   ]
+  },
+  {
+   "pandId": "0363100012168727",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 18.7,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.7,
+   "normal": [
+    -0.929,
+    0.37
+   ],
+   "frontMidRD": [
+    120629.88,
+    488648.27
+   ]
+  },
+  {
+   "pandId": "0363100012173747",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 19.6,
+   "ridgeM": 19.8,
+   "roofMaxM": 19.7,
+   "normal": [
+    -0.929,
+    0.37
+   ],
+   "frontMidRD": [
+    120627.93,
+    488643.38
+   ]
+  },
+  {
+   "pandId": "0363100012173746",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 17.5,
+   "ridgeM": 19.7,
+   "roofMaxM": 19.7,
+   "normal": [
+    -0.938,
+    0.346
+   ],
+   "frontMidRD": [
+    120625.81,
+    488637.84
+   ]
+  },
+  {
+   "pandId": "0363100012173754",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.1,
+   "eavesM": 18.9,
+   "ridgeM": 19.6,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.914,
+    0.405
+   ],
+   "frontMidRD": [
+    120624.23,
+    488633.55
+   ]
+  },
+  {
+   "pandId": "0363100012173750",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 18.8,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.9,
+   "normal": [
+    -1,
+    -0.016
+   ],
+   "frontMidRD": [
+    120623.54,
+    488624.97
+   ]
+  },
+  {
+   "pandId": "0363100012173752",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 16.5,
+   "ridgeM": 18.9,
+   "roofMaxM": 19.3,
+   "normal": [
+    -0.916,
+    -0.401
+   ],
+   "frontMidRD": [
+    120624.05,
+    488615.48
+   ]
+  },
+  {
+   "pandId": "0363100012173753",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 18.8,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.826,
+    -0.564
+   ],
+   "frontMidRD": [
+    120627.64,
+    488607.43
+   ]
+  },
+  {
+   "pandId": "0363100012173748",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 16.2,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.8,
+   "normal": [
+    -0.712,
+    -0.703
+   ],
+   "frontMidRD": [
+    120632.86,
+    488603.42
+   ]
+  },
+  {
+   "pandId": "0363100012173751",
+   "street": "Korte Marnixkade",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.7,
+   "eavesM": 14.5,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.703,
+    -0.711
+   ],
+   "frontMidRD": [
+    120634.94,
+    488599.46
+   ]
+  },
+  {
+   "pandId": "0363100012176973",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 16.8,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120663.7,
+    488627.88
+   ]
+  },
+  {
+   "pandId": "0363100012168772",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 13.5,
+   "ridgeM": 16,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120661.8,
+    488623.25
+   ]
+  },
+  {
+   "pandId": "0363100012168771",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 16.9,
+   "ridgeM": 18.2,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120659.93,
+    488618.72
+   ]
+  },
+  {
+   "pandId": "0363100012168774",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 13.4,
+   "ridgeM": 16.1,
+   "roofMaxM": 16,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120657.9,
+    488614.13
+   ]
+  },
+  {
+   "pandId": "0363100012168768",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 14.2,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120655.95,
+    488609.42
+   ]
+  },
+  {
+   "pandId": "0363100012168730",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 16.6,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120653.8,
+    488605.06
+   ]
+  },
+  {
+   "pandId": "0363100012168729",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 14,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    120652.26,
+    488600.31
+   ]
+  },
+  {
+   "pandId": "0363100012168728",
+   "street": "Korte Marnixstraat",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 14,
+   "ridgeM": 16.6,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    120650.61,
+    488596.09
+   ]
+  },
+  {
+   "pandId": "0363100012177062",
+   "street": "Planciusstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 18.2,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.926,
+    -0.378
+   ],
+   "frontMidRD": [
+    120712.41,
+    488735.6
+   ]
+  },
+  {
+   "pandId": "0363100012177057",
+   "street": "Planciusstraat",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.5,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.926,
+    -0.378
+   ],
+   "frontMidRD": [
+    120710.24,
+    488730.28
+   ]
+  }
+ ]
+}

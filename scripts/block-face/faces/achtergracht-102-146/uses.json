@@ -1,0 +1,298 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181098",
+   "addresses": [
+    "Nieuwe Achtergracht 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 146-H",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000755301"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181099",
+   "addresses": [
+    "Nieuwe Achtergracht 142A",
+    "Nieuwe Achtergracht 142C",
+    "Nieuwe Achtergracht 142D",
+    "Nieuwe Achtergracht 142B"
+   ],
+   "groundUnits": [],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181097",
+   "addresses": [
+    "Nieuwe Achtergracht 134A",
+    "Nieuwe Achtergracht 134B",
+    "Nieuwe Achtergracht 134C",
+    "Nieuwe Achtergracht 134D",
+    "Nieuwe Achtergracht 136A",
+    "Nieuwe Achtergracht 136C",
+    "Nieuwe Achtergracht 136D",
+    "Nieuwe Achtergracht 136B",
+    "Nieuwe Achtergracht 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 136A",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000953405"
+    },
+    {
+     "address": "Nieuwe Achtergracht 134A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000953406"
+    },
+    {
+     "address": "Nieuwe Achtergracht 134B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000953408"
+    },
+    {
+     "address": "Nieuwe Achtergracht 136C",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000953409"
+    },
+    {
+     "address": "Nieuwe Achtergracht 134C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000953410"
+    },
+    {
+     "address": "Nieuwe Achtergracht 136D",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000953411"
+    },
+    {
+     "address": "Nieuwe Achtergracht 138",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 360,
+     "bagId": "0363010000954116"
+    },
+    {
+     "address": "Nieuwe Achtergracht 134D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001034732"
+    },
+    {
+     "address": "Nieuwe Achtergracht 136B",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000953407"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181103",
+   "addresses": [
+    "Nieuwe Achtergracht 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 132-H",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000755289"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181102",
+   "addresses": [
+    "Nieuwe Achtergracht 106",
+    "Nieuwe Achtergracht 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 108-H",
+     "use": "industriefunctie",
+     "areaM2": 136,
+     "bagId": "0363010000755250"
+    },
+    {
+     "address": "Nieuwe Achtergracht 106-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000755239"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170357",
+   "addresses": [
+    "Nieuwe Achtergracht 102",
+    "Nieuwe Achtergracht 104A",
+    "Nieuwe Achtergracht 104B",
+    "Nieuwe Achtergracht 104C",
+    "Nieuwe Achtergracht 104G",
+    "Nieuwe Achtergracht 104D",
+    "Nieuwe Achtergracht 104H",
+    "Nieuwe Achtergracht 104E",
+    "Nieuwe Achtergracht 104F",
+    "Nieuwe Achtergracht 110",
+    "Nieuwe Achtergracht 112E",
+    "Nieuwe Achtergracht 112F",
+    "Nieuwe Achtergracht 112G",
+    "Nieuwe Achtergracht 112A",
+    "Nieuwe Achtergracht 112B",
+    "Nieuwe Achtergracht 112C",
+    "Nieuwe Achtergracht 112D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 112E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000755276"
+    },
+    {
+     "address": "Nieuwe Achtergracht 112F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000755277"
+    },
+    {
+     "address": "Nieuwe Achtergracht 112G",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000755278"
+    },
+    {
+     "address": "Nieuwe Achtergracht 102",
+     "use": "industriefunctie",
+     "areaM2": 329,
+     "bagId": "0363010000941013"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000941014"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000941016"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000941019"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104G",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000941020"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104D",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000941022"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000941023"
+    },
+    {
+     "address": "Nieuwe Achtergracht 110",
+     "use": "sportfunctie",
+     "areaM2": 467,
+     "bagId": "0363010001015059"
+    },
+    {
+     "address": "Nieuwe Achtergracht 112A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001015060"
+    },
+    {
+     "address": "Nieuwe Achtergracht 112B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001015061"
+    },
+    {
+     "address": "Nieuwe Achtergracht 112C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001015062"
+    },
+    {
+     "address": "Nieuwe Achtergracht 112D",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001015063"
+    },
+    {
+     "address": "Nieuwe Achtergracht 104F",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000941018"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2376930912,
+     "lngLat": [
+      4.909486,
+      52.3626253
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1018WT",
+      "addr:street": "Nieuwe Achtergracht",
+      "amenity": "bar",
+      "contact:email": "info@indegracht.nl",
+      "contact:facebook": "https://www.facebook.com/poollokaaldegracht/",
+      "name": "De Gracht",
+      "name:prefix": "Poollokaal",
+      "opening_hours": "Su-Th 12:00-01:00; Fr-Sa 12:00-03:00",
+      "phone": "+31 20 620 1908",
+      "sport": "pool;billiards;darts;chess",
+      "website": "https://indegracht.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

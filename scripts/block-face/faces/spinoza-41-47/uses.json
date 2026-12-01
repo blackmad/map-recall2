@@ -1,0 +1,143 @@
+{
+ "street": "Spinozastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170413",
+   "addresses": [
+    "Spinozastraat 41",
+    "Spinozastraat 41A",
+    "Spinozastraat 41B",
+    "Spinozastraat 41C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinozastraat 41-H",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000816495"
+    },
+    {
+     "address": "Spinozastraat 41A",
+     "use": "industriefunctie",
+     "areaM2": 21,
+     "bagId": "0363010012106159"
+    },
+    {
+     "address": "Spinozastraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012106160"
+    },
+    {
+     "address": "Spinozastraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012106161"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9152791686,
+     "lngLat": [
+      4.9108681,
+      52.3611761
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41B",
+      "addr:postcode": "1018HH",
+      "addr:street": "Spinozastraat",
+      "source": "BAG",
+      "source:date": "2021-10-03",
+      "tourism": "apartment"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170412",
+   "addresses": [
+    "Spinozastraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinozastraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000991885"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170752",
+   "addresses": [
+    "Spinozastraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinozastraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000816500"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170411",
+   "addresses": [
+    "Spinozastraat 47",
+    "Spinozastraat 47A",
+    "Spinozastraat 47B",
+    "Spinozastraat 47C",
+    "Spinozastraat 47D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinozastraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000816502"
+    },
+    {
+     "address": "Spinozastraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012137706"
+    },
+    {
+     "address": "Spinozastraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012137707"
+    },
+    {
+     "address": "Spinozastraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012137708"
+    },
+    {
+     "address": "Spinozastraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012137709"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

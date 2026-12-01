@@ -1,0 +1,391 @@
+{
+ "street": "Eerste Breeuwersstraat",
+ "seed": "0363100012172629",
+ "members": [
+  "0363100012171510",
+  "0363100012172629"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012172628 20.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012067529",
+   "reason": "frontage 65.8 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012083445",
+   "reason": "frontage 67.1 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012104517",
+   "reason": "frontage 69.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171517",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171510"
+  },
+  {
+   "pandId": "0363100012172630",
+   "reason": "frontage 30.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172632",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171510"
+  },
+  {
+   "pandId": "0363100012172633",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171514"
+  },
+  {
+   "pandId": "0363100012172634",
+   "reason": "frontage 40.8 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173207",
+   "reason": "frontage 45.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173208",
+   "reason": "frontage 37.7 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173209",
+   "reason": "frontage 33.1 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012064466",
+   "reason": "frontage 93.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012073958",
+   "reason": "frontage 72.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012080441",
+   "reason": "frontage 65.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012080979",
+   "reason": "frontage 87.1 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012086160",
+   "reason": "frontage 110.7 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012100106",
+   "reason": "frontage 80.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012108904",
+   "reason": "frontage 65.4 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012147100",
+   "reason": "frontage 68.4 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171519",
+   "reason": "frontage 102.8 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171520",
+   "reason": "frontage 96.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171521",
+   "reason": "frontage 80.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171522",
+   "reason": "frontage 94.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171523",
+   "reason": "frontage 108.1 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171605",
+   "reason": "frontage 99.1 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172100",
+   "reason": "frontage 77.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172101",
+   "reason": "frontage 77.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172102",
+   "reason": "frontage 41.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172103",
+   "reason": "frontage 47.1 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172623",
+   "reason": "frontage 52.4 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172624",
+   "reason": "frontage 63.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172625",
+   "reason": "frontage 52.9 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172626",
+   "reason": "frontage 69.4 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172627",
+   "reason": "frontage 69.9 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172631",
+   "reason": "frontage 36.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012172640",
+   "reason": "frontage 112.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173105",
+   "reason": "frontage 109.8 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173107",
+   "reason": "frontage 100.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173108",
+   "reason": "frontage 105.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173211",
+   "reason": "frontage 52.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173212",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012173331"
+  },
+  {
+   "pandId": "0363100012173215",
+   "reason": "frontage 47.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173216",
+   "reason": "frontage 42.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173217",
+   "reason": "frontage 59.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173218",
+   "reason": "frontage 59.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173220",
+   "reason": "frontage 61.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173221",
+   "reason": "frontage 56.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173222",
+   "reason": "frontage 63.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173223",
+   "reason": "frontage 60.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173224",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012173225"
+  },
+  {
+   "pandId": "0363100012173225",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012173323"
+  },
+  {
+   "pandId": "0363100012173323",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012173324"
+  },
+  {
+   "pandId": "0363100012173324",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012173325"
+  },
+  {
+   "pandId": "0363100012173325",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012173328"
+  },
+  {
+   "pandId": "0363100012173409",
+   "reason": "frontage 31.8 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173410",
+   "reason": "frontage 37.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173411",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171518"
+  },
+  {
+   "pandId": "0363100012173412",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171518"
+  },
+  {
+   "pandId": "0363100012173414",
+   "reason": "frontage 37.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173415",
+   "reason": "frontage 30.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177063",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171449"
+  },
+  {
+   "pandId": "0363100012177064",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171449"
+  },
+  {
+   "pandId": "0363100012177065",
+   "reason": "sightline to Eerste Breeuwersstraat crosses 0363100012171449"
+  },
+  {
+   "pandId": "0363100012177066",
+   "reason": "frontage 46.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177067",
+   "reason": "frontage 70.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177068",
+   "reason": "frontage 62.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177069",
+   "reason": "frontage 70.0 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177070",
+   "reason": "frontage 60.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177071",
+   "reason": "frontage 46.5 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177072",
+   "reason": "frontage 40.4 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012177073",
+   "reason": "frontage 34.2 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173413",
+   "reason": "frontage 96.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173416",
+   "reason": "frontage 62.9 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173418",
+   "reason": "frontage 43.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012173419",
+   "reason": "frontage 43.6 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012186095",
+   "reason": "frontage 60.3 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012186291",
+   "reason": "frontage 60.9 m from Eerste Breeuwersstraat"
+  },
+  {
+   "pandId": "0363100012171449",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171450",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171513",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173129",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173329",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173331",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171510",
+   "alongM": -6.13,
+   "widthM": 6.13,
+   "eavesM": 13.65,
+   "roofMaxM": 16.13,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172629",
+   "alongM": 0,
+   "widthM": 6.13,
+   "eavesM": 13.59,
+   "roofMaxM": 16.02,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

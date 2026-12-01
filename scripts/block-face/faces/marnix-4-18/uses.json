@@ -1,0 +1,143 @@
+{
+ "street": "Korte Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168728",
+   "addresses": [
+    "Korte Marnixstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000714288"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168729",
+   "addresses": [
+    "Korte Marnixstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000714284"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168730",
+   "addresses": [
+    "Korte Marnixstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000714281"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168768",
+   "addresses": [
+    "Korte Marnixstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000714277"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168774",
+   "addresses": [
+    "Korte Marnixstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000714273"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168771",
+   "addresses": [
+    "Korte Marnixstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000714269"
+    },
+    {
+     "address": "Korte Marnixstraat 8-O",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000714270"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168772",
+   "addresses": [
+    "Korte Marnixstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000714260"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176973",
+   "addresses": [
+    "Korte Marnixstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Marnixstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000714252"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

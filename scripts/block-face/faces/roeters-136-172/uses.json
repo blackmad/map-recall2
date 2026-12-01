@@ -1,0 +1,204 @@
+{
+ "street": "Roetersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253901",
+   "addresses": [
+    "Roetersstraat 170",
+    "Roetersstraat 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 170",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1062,
+     "bagId": "0363010000795497"
+    },
+    {
+     "address": "Roetersstraat 172",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000795498"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 253130481,
+     "lngLat": [
+      4.9106652,
+      52.362493
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "170",
+      "addr:postcode": "1018WE",
+      "addr:street": "Roetersstraat",
+      "amenity": "cinema",
+      "check_date": "2024-11-15",
+      "description": "International art-house movie theater founded by anti-Nazi students in 1945, plus a bright cafe.",
+      "email": "info@kriterion.nl",
+      "name": "Kriterion",
+      "opening_hours": "Mo-Th 12:00-01:00; Fr-Sa 12:00-03:00; Su 12:00-01:00",
+      "phone": "+31 20 623 1708",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.kriterion.nl",
+      "wheelchair": "yes",
+      "wikidata": "Q2344748",
+      "wikimedia_commons": "Category:Filmtheater Kriterion",
+      "wikipedia": "nl:Filmtheater Kriterion"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012181177",
+   "addresses": [
+    "Roetersstraat 154",
+    "Roetersstraat 156",
+    "Roetersstraat 158",
+    "Roetersstraat 160",
+    "Roetersstraat 162",
+    "Roetersstraat 164",
+    "Roetersstraat 166",
+    "Roetersstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795487"
+    },
+    {
+     "address": "Roetersstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795488"
+    },
+    {
+     "address": "Roetersstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795491"
+    },
+    {
+     "address": "Roetersstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000795492"
+    },
+    {
+     "address": "Roetersstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795493"
+    },
+    {
+     "address": "Roetersstraat 164",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795494"
+    },
+    {
+     "address": "Roetersstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795495"
+    },
+    {
+     "address": "Roetersstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000795496"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181175",
+   "addresses": [
+    "Roetersstraat 144",
+    "Roetersstraat 148",
+    "Roetersstraat 150",
+    "Roetersstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000795484"
+    },
+    {
+     "address": "Roetersstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000795485"
+    },
+    {
+     "address": "Roetersstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000795486"
+    },
+    {
+     "address": "Roetersstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010011118208"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181176",
+   "addresses": [
+    "Roetersstraat 136",
+    "Roetersstraat 138",
+    "Roetersstraat 140",
+    "Roetersstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000795478"
+    },
+    {
+     "address": "Roetersstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000795479"
+    },
+    {
+     "address": "Roetersstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000795480"
+    },
+    {
+     "address": "Roetersstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000795481"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

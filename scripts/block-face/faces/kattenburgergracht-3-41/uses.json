@@ -1,0 +1,505 @@
+{
+ "street": "Kattenburgergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164986",
+   "addresses": [
+    "Kattenburgergracht 3A",
+    "Kattenburgergracht 3B",
+    "Kattenburgergracht 3C",
+    "Kattenburgergracht 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 3A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000699889"
+    },
+    {
+     "address": "Kattenburgergracht 3B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000699890"
+    },
+    {
+     "address": "Kattenburgergracht 3C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000699891"
+    },
+    {
+     "address": "Kattenburgergracht 3D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000699892"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170346",
+   "addresses": [
+    "Kattenburgergracht 5A",
+    "Kattenburgergracht 5B",
+    "Kattenburgergracht 5C",
+    "Kattenburgergracht 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 5A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000699894"
+    },
+    {
+     "address": "Kattenburgergracht 5B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000699896"
+    },
+    {
+     "address": "Kattenburgergracht 5C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000699897"
+    },
+    {
+     "address": "Kattenburgergracht 5D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000699898"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180987",
+   "addresses": [
+    "Kattenburgergracht 7A",
+    "Kattenburgergracht 7B",
+    "Kattenburgergracht 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 7A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699900"
+    },
+    {
+     "address": "Kattenburgergracht 7B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000699901"
+    },
+    {
+     "address": "Kattenburgergracht 7C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000699902"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180988",
+   "addresses": [
+    "Kattenburgergracht 9A",
+    "Kattenburgergracht 9B",
+    "Kattenburgergracht 9C",
+    "Kattenburgergracht 9D",
+    "Kattenburgergracht 9E",
+    "Kattenburgergracht 9G",
+    "Kattenburgergracht 9F",
+    "Kattenburgergracht 9H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 9A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000699903"
+    },
+    {
+     "address": "Kattenburgergracht 9B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000699904"
+    },
+    {
+     "address": "Kattenburgergracht 9C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000699905"
+    },
+    {
+     "address": "Kattenburgergracht 9D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000699906"
+    },
+    {
+     "address": "Kattenburgergracht 9E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000699907"
+    },
+    {
+     "address": "Kattenburgergracht 9G",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000699909"
+    },
+    {
+     "address": "Kattenburgergracht 9F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000699908"
+    },
+    {
+     "address": "Kattenburgergracht 9H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699910"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180990",
+   "addresses": [
+    "Kattenburgergracht 11A",
+    "Kattenburgergracht 11B",
+    "Kattenburgergracht 11D",
+    "Kattenburgergracht 11C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 11A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000699911"
+    },
+    {
+     "address": "Kattenburgergracht 11B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000699912"
+    },
+    {
+     "address": "Kattenburgergracht 11D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000699914"
+    },
+    {
+     "address": "Kattenburgergracht 11C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699913"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181057",
+   "addresses": [
+    "Kattenburgergracht 13B",
+    "Kattenburgergracht 13C",
+    "Kattenburgergracht 13A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 13B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000699916"
+    },
+    {
+     "address": "Kattenburgergracht 13C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000699917"
+    },
+    {
+     "address": "Kattenburgergracht 13A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000699915"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181058",
+   "addresses": [
+    "Kattenburgergracht 15A",
+    "Kattenburgergracht 15B",
+    "Kattenburgergracht 15C",
+    "Kattenburgergracht 15D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 15A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000699919"
+    },
+    {
+     "address": "Kattenburgergracht 15B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000699920"
+    },
+    {
+     "address": "Kattenburgergracht 15C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000699921"
+    },
+    {
+     "address": "Kattenburgergracht 15D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000699922"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181059",
+   "addresses": [
+    "Kattenburgergracht 17A",
+    "Kattenburgergracht 17B",
+    "Kattenburgergracht 17C",
+    "Kattenburgergracht 17G",
+    "Kattenburgergracht 17H",
+    "Kattenburgergracht 17K",
+    "Kattenburgergracht 17L",
+    "Kattenburgergracht 17F",
+    "Kattenburgergracht 17E",
+    "Kattenburgergracht 17D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 17A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699923"
+    },
+    {
+     "address": "Kattenburgergracht 17B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699924"
+    },
+    {
+     "address": "Kattenburgergracht 17C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000699925"
+    },
+    {
+     "address": "Kattenburgergracht 17G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000699929"
+    },
+    {
+     "address": "Kattenburgergracht 17H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699930"
+    },
+    {
+     "address": "Kattenburgergracht 17K",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000699931"
+    },
+    {
+     "address": "Kattenburgergracht 17L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699932"
+    },
+    {
+     "address": "Kattenburgergracht 17F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000699928"
+    },
+    {
+     "address": "Kattenburgergracht 17E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000699927"
+    },
+    {
+     "address": "Kattenburgergracht 17D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000699926"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180992",
+   "addresses": [
+    "Kattenburgergracht 19A",
+    "Kattenburgergracht 19B",
+    "Kattenburgergracht 19C",
+    "Kattenburgergracht 19D",
+    "Kattenburgergracht 19E",
+    "Kattenburgergracht 19F",
+    "Kattenburgergracht 21B",
+    "Kattenburgergracht 21A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 19A",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000699933"
+    },
+    {
+     "address": "Kattenburgergracht 19B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699934"
+    },
+    {
+     "address": "Kattenburgergracht 19C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699935"
+    },
+    {
+     "address": "Kattenburgergracht 19D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699936"
+    },
+    {
+     "address": "Kattenburgergracht 19E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699937"
+    },
+    {
+     "address": "Kattenburgergracht 19F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699938"
+    },
+    {
+     "address": "Kattenburgergracht 21B",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000699940"
+    },
+    {
+     "address": "Kattenburgergracht 21A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000699939"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180993",
+   "addresses": [
+    "Kattenburgergracht 23",
+    "Kattenburgergracht 25",
+    "Kattenburgergracht 27",
+    "Kattenburgergracht 29",
+    "Kattenburgergracht 31",
+    "Kattenburgergracht 33",
+    "Kattenburgergracht 35",
+    "Kattenburgergracht 37",
+    "Kattenburgergracht 39",
+    "Kattenburgergracht 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kattenburgergracht 23",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000996258"
+    },
+    {
+     "address": "Kattenburgergracht 25",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000996259"
+    },
+    {
+     "address": "Kattenburgergracht 27",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000996260"
+    },
+    {
+     "address": "Kattenburgergracht 29",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000996261"
+    },
+    {
+     "address": "Kattenburgergracht 31",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000996262"
+    },
+    {
+     "address": "Kattenburgergracht 33",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000996263"
+    },
+    {
+     "address": "Kattenburgergracht 35",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000996264"
+    },
+    {
+     "address": "Kattenburgergracht 37",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000996265"
+    },
+    {
+     "address": "Kattenburgergracht 39",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000996266"
+    },
+    {
+     "address": "Kattenburgergracht 41",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000996267"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

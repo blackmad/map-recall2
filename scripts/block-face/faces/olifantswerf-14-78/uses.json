@@ -1,0 +1,525 @@
+{
+ "street": "Olifantswerf",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180583",
+   "addresses": [
+    "Olifantswerf 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olifantswerf 78",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892548"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13234697973,
+     "lngLat": [
+      4.9205733,
+      52.3725977
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "4"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 13234697974,
+     "lngLat": [
+      4.9205126,
+      52.372561
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "4"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180578",
+   "addresses": [
+    "Olifantswerf 14",
+    "Olifantswerf 15",
+    "Olifantswerf 16",
+    "Olifantswerf 17",
+    "Olifantswerf 18",
+    "Olifantswerf 19",
+    "Olifantswerf 20",
+    "Olifantswerf 21",
+    "Olifantswerf 22",
+    "Olifantswerf 23",
+    "Olifantswerf 24",
+    "Olifantswerf 25",
+    "Olifantswerf 26",
+    "Olifantswerf 27",
+    "Olifantswerf 28",
+    "Olifantswerf 29",
+    "Olifantswerf 30",
+    "Olifantswerf 31",
+    "Olifantswerf 32",
+    "Olifantswerf 33",
+    "Olifantswerf 34",
+    "Olifantswerf 35",
+    "Olifantswerf 36",
+    "Olifantswerf 37",
+    "Olifantswerf 38",
+    "Olifantswerf 39",
+    "Olifantswerf 40",
+    "Olifantswerf 41",
+    "Olifantswerf 42",
+    "Olifantswerf 43",
+    "Olifantswerf 44",
+    "Olifantswerf 45",
+    "Olifantswerf 46",
+    "Olifantswerf 47",
+    "Olifantswerf 48",
+    "Olifantswerf 49",
+    "Olifantswerf 50",
+    "Olifantswerf 51",
+    "Olifantswerf 52",
+    "Olifantswerf 53",
+    "Olifantswerf 54",
+    "Olifantswerf 55",
+    "Olifantswerf 56",
+    "Olifantswerf 57",
+    "Olifantswerf 58",
+    "Olifantswerf 59",
+    "Olifantswerf 60",
+    "Olifantswerf 61",
+    "Olifantswerf 62",
+    "Olifantswerf 63",
+    "Olifantswerf 64",
+    "Olifantswerf 65",
+    "Olifantswerf 66",
+    "Olifantswerf 67",
+    "Olifantswerf 68",
+    "Olifantswerf 69",
+    "Olifantswerf 70",
+    "Olifantswerf 71",
+    "Olifantswerf 72",
+    "Olifantswerf 73",
+    "Olifantswerf 74",
+    "Olifantswerf 75",
+    "Olifantswerf 76",
+    "Olifantswerf 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olifantswerf 14",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892484"
+    },
+    {
+     "address": "Olifantswerf 15",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000892485"
+    },
+    {
+     "address": "Olifantswerf 16",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892486"
+    },
+    {
+     "address": "Olifantswerf 17",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892487"
+    },
+    {
+     "address": "Olifantswerf 18",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892488"
+    },
+    {
+     "address": "Olifantswerf 19",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892489"
+    },
+    {
+     "address": "Olifantswerf 20",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892490"
+    },
+    {
+     "address": "Olifantswerf 21",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892491"
+    },
+    {
+     "address": "Olifantswerf 22",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892492"
+    },
+    {
+     "address": "Olifantswerf 23",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000892493"
+    },
+    {
+     "address": "Olifantswerf 24",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892494"
+    },
+    {
+     "address": "Olifantswerf 25",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892495"
+    },
+    {
+     "address": "Olifantswerf 26",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892496"
+    },
+    {
+     "address": "Olifantswerf 27",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892497"
+    },
+    {
+     "address": "Olifantswerf 28",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892498"
+    },
+    {
+     "address": "Olifantswerf 29",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000892499"
+    },
+    {
+     "address": "Olifantswerf 30",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892500"
+    },
+    {
+     "address": "Olifantswerf 31",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892501"
+    },
+    {
+     "address": "Olifantswerf 32",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892502"
+    },
+    {
+     "address": "Olifantswerf 33",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892503"
+    },
+    {
+     "address": "Olifantswerf 34",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892504"
+    },
+    {
+     "address": "Olifantswerf 35",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892505"
+    },
+    {
+     "address": "Olifantswerf 36",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892506"
+    },
+    {
+     "address": "Olifantswerf 37",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892507"
+    },
+    {
+     "address": "Olifantswerf 38",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892508"
+    },
+    {
+     "address": "Olifantswerf 39",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892509"
+    },
+    {
+     "address": "Olifantswerf 40",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892510"
+    },
+    {
+     "address": "Olifantswerf 41",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892511"
+    },
+    {
+     "address": "Olifantswerf 42",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892512"
+    },
+    {
+     "address": "Olifantswerf 43",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000892513"
+    },
+    {
+     "address": "Olifantswerf 44",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892514"
+    },
+    {
+     "address": "Olifantswerf 45",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000892515"
+    },
+    {
+     "address": "Olifantswerf 46",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892516"
+    },
+    {
+     "address": "Olifantswerf 47",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892517"
+    },
+    {
+     "address": "Olifantswerf 48",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892518"
+    },
+    {
+     "address": "Olifantswerf 49",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892519"
+    },
+    {
+     "address": "Olifantswerf 50",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892520"
+    },
+    {
+     "address": "Olifantswerf 51",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892521"
+    },
+    {
+     "address": "Olifantswerf 52",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892522"
+    },
+    {
+     "address": "Olifantswerf 53",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000892523"
+    },
+    {
+     "address": "Olifantswerf 54",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892524"
+    },
+    {
+     "address": "Olifantswerf 55",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892525"
+    },
+    {
+     "address": "Olifantswerf 56",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000892526"
+    },
+    {
+     "address": "Olifantswerf 57",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892527"
+    },
+    {
+     "address": "Olifantswerf 58",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892528"
+    },
+    {
+     "address": "Olifantswerf 59",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892529"
+    },
+    {
+     "address": "Olifantswerf 60",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892530"
+    },
+    {
+     "address": "Olifantswerf 61",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000892531"
+    },
+    {
+     "address": "Olifantswerf 62",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892532"
+    },
+    {
+     "address": "Olifantswerf 63",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892533"
+    },
+    {
+     "address": "Olifantswerf 64",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000892534"
+    },
+    {
+     "address": "Olifantswerf 65",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892535"
+    },
+    {
+     "address": "Olifantswerf 66",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892536"
+    },
+    {
+     "address": "Olifantswerf 67",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892537"
+    },
+    {
+     "address": "Olifantswerf 68",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892538"
+    },
+    {
+     "address": "Olifantswerf 69",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000892539"
+    },
+    {
+     "address": "Olifantswerf 70",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892540"
+    },
+    {
+     "address": "Olifantswerf 71",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892541"
+    },
+    {
+     "address": "Olifantswerf 72",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892542"
+    },
+    {
+     "address": "Olifantswerf 73",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892543"
+    },
+    {
+     "address": "Olifantswerf 74",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892544"
+    },
+    {
+     "address": "Olifantswerf 75",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892545"
+    },
+    {
+     "address": "Olifantswerf 76",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000892546"
+    },
+    {
+     "address": "Olifantswerf 77",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000892547"
+    },
+    {
+     "address": "Kattenburgerkruisstraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 264,
+     "bagId": "0363010000899171"
+    }
+   ],
+   "units": 65,
+   "osm": []
+  }
+ ]
+}

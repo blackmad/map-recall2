@@ -1,0 +1,205 @@
+{
+ "street": "Huddestraat",
+ "seed": "0363100012165754",
+ "members": [
+  "0363100012165754",
+  "0363100012165752"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012165754 (face continues: 182919)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170753",
+   "reason": "frontage 66.2 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012245513",
+   "reason": "frontage 96.8 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012165751",
+   "reason": "sightline to Huddestraat crosses 0363100012182835"
+  },
+  {
+   "pandId": "0363100012165753",
+   "reason": "no frontage on Huddestraat: No footprint edge faces Huddestraat"
+  },
+  {
+   "pandId": "0363100012165755",
+   "reason": "no frontage on Huddestraat: No footprint edge faces Huddestraat"
+  },
+  {
+   "pandId": "0363100012170757",
+   "reason": "sightline to Huddestraat crosses 0363100012182836"
+  },
+  {
+   "pandId": "0363100012170758",
+   "reason": "frontage 62.6 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012170760",
+   "reason": "frontage 55.8 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012170761",
+   "reason": "frontage 48.5 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012170762",
+   "reason": "frontage 41.8 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012170763",
+   "reason": "sightline to Huddestraat crosses 0363100012170767"
+  },
+  {
+   "pandId": "0363100012170766",
+   "reason": "frontage 51.7 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012170767",
+   "reason": "sightline to Huddestraat crosses 0363100012182842"
+  },
+  {
+   "pandId": "0363100012170768",
+   "reason": "sightline to Huddestraat crosses 0363100012182918"
+  },
+  {
+   "pandId": "0363100012181982",
+   "reason": "frontage 40.9 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181983",
+   "reason": "frontage 52.1 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181984",
+   "reason": "frontage 63.5 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181985",
+   "reason": "frontage 42.8 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181986",
+   "reason": "frontage 51.0 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181987",
+   "reason": "frontage 34.6 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181988",
+   "reason": "sightline to Huddestraat crosses 0363100012170763"
+  },
+  {
+   "pandId": "0363100012181994",
+   "reason": "frontage 61.1 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181998",
+   "reason": "frontage 55.3 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012181999",
+   "reason": "no frontage on Huddestraat: No footprint edge faces Huddestraat"
+  },
+  {
+   "pandId": "0363100012182000",
+   "reason": "no frontage on Huddestraat: No footprint edge faces Huddestraat"
+  },
+  {
+   "pandId": "0363100012182835",
+   "reason": "sightline to Huddestraat crosses 0363100012182838"
+  },
+  {
+   "pandId": "0363100012182836",
+   "reason": "sightline to Huddestraat crosses 0363100012182837"
+  },
+  {
+   "pandId": "0363100012182838",
+   "reason": "sightline to Huddestraat crosses 0363100012182839"
+  },
+  {
+   "pandId": "0363100012182839",
+   "reason": "no frontage on Huddestraat: No footprint edge faces Huddestraat"
+  },
+  {
+   "pandId": "0363100012182840",
+   "reason": "frontage 36.3 m from Huddestraat"
+  },
+  {
+   "pandId": "0363100012182841",
+   "reason": "sightline to Huddestraat crosses 0363100012182914"
+  },
+  {
+   "pandId": "0363100012182914",
+   "reason": "sightline to Huddestraat crosses 0363100012182919"
+  },
+  {
+   "pandId": "0363100012182915",
+   "reason": "sightline to Huddestraat crosses 0363100012182914"
+  },
+  {
+   "pandId": "0363100012182916",
+   "reason": "sightline to Huddestraat crosses 0363100012182914"
+  },
+  {
+   "pandId": "0363100012182917",
+   "reason": "no frontage on Huddestraat: No footprint edge faces Huddestraat"
+  },
+  {
+   "pandId": "0363100012170759",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182843",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182918",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165754",
+   "alongM": 0,
+   "widthM": 12.36,
+   "eavesM": 13.86,
+   "roofMaxM": 17.44,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165752",
+   "alongM": 10.18,
+   "widthM": 8.01,
+   "eavesM": 14.39,
+   "roofMaxM": 18.82,
+   "storeys3dbag": 5,
+   "builtYear": 1798,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "street": "Houtmankade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171449",
+   "addresses": [
+    "Houtmankade 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 105-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673731"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177063",
+   "addresses": [
+    "Houtmankade 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 107-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673735"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177065",
+   "addresses": [
+    "Houtmankade 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 109-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673739"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177064",
+   "addresses": [
+    "Houtmankade 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 111-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673743"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177073",
+   "addresses": [
+    "Houtmankade 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 113-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673747"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177072",
+   "addresses": [
+    "Houtmankade 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 115-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673751"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

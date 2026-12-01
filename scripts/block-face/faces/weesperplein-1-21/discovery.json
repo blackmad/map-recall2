@@ -1,0 +1,313 @@
+{
+ "street": "Weesperplein",
+ "seed": "0363100012170299",
+ "members": [
+  "0363100012170299",
+  "0363100012180444",
+  "0363100012180449",
+  "0363100012180445"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012180448 19.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165490",
+   "reason": "frontage 37.5 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170289",
+   "reason": "frontage 77.0 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170297",
+   "reason": "frontage 39.5 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170300",
+   "reason": "sightline to Weesperplein crosses 0363100012180446"
+  },
+  {
+   "pandId": "0363100012170301",
+   "reason": "frontage 77.7 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170302",
+   "reason": "frontage 44.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170303",
+   "reason": "frontage 128.8 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170304",
+   "reason": "frontage 111.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170306",
+   "reason": "frontage 115.6 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170307",
+   "reason": "frontage 120.4 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170351",
+   "reason": "frontage 115.4 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170353",
+   "reason": "frontage 150.1 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170354",
+   "reason": "frontage 155.5 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012170357",
+   "reason": "frontage 109.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180443",
+   "reason": "frontage 46.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180446",
+   "reason": "sightline to Weesperplein crosses 0363100012180445"
+  },
+  {
+   "pandId": "0363100012180450",
+   "reason": "frontage 64.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180451",
+   "reason": "sightline to Weesperplein crosses 0363100012180445"
+  },
+  {
+   "pandId": "0363100012180452",
+   "reason": "frontage 123.9 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180453",
+   "reason": "frontage 96.7 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180454",
+   "reason": "frontage 94.0 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180455",
+   "reason": "frontage 102.9 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180456",
+   "reason": "frontage 108.0 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180457",
+   "reason": "frontage 113.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180458",
+   "reason": "frontage 119.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180459",
+   "reason": "frontage 127.1 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180460",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012180461",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012180462",
+   "reason": "frontage 91.7 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012180463",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012180464",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012180465",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012181019",
+   "reason": "frontage 102.3 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181020",
+   "reason": "frontage 108.5 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181077",
+   "reason": "frontage 83.3 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181078",
+   "reason": "frontage 90.0 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181079",
+   "reason": "frontage 96.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181080",
+   "reason": "frontage 110.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181082",
+   "reason": "frontage 91.6 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181083",
+   "reason": "frontage 94.9 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181084",
+   "reason": "frontage 98.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181086",
+   "reason": "frontage 104.6 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181091",
+   "reason": "frontage 84.6 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181093",
+   "reason": "frontage 134.1 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181094",
+   "reason": "frontage 139.4 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181095",
+   "reason": "frontage 144.7 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181102",
+   "reason": "frontage 124.3 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181173",
+   "reason": "frontage 120.7 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181701",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012181702",
+   "reason": "frontage 64.7 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181703",
+   "reason": "frontage 70.6 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181705",
+   "reason": "frontage 57.2 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181706",
+   "reason": "sightline to Weesperplein crosses 0363100012181701"
+  },
+  {
+   "pandId": "0363100012181708",
+   "reason": "sightline to Weesperplein crosses 0363100012181707"
+  },
+  {
+   "pandId": "0363100012181709",
+   "reason": "frontage 36.5 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012181710",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012181711",
+   "reason": "no frontage on Weesperplein: No footprint edge faces Weesperplein"
+  },
+  {
+   "pandId": "0363100012253824",
+   "reason": "frontage 63.4 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100100091822",
+   "reason": "frontage 104.4 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100100091823",
+   "reason": "frontage 102.3 m from Weesperplein"
+  },
+  {
+   "pandId": "0363100012165755",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182920",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170299",
+   "alongM": 0,
+   "widthM": 10.7,
+   "eavesM": 27.3,
+   "roofMaxM": 35.61,
+   "storeys3dbag": 0,
+   "builtYear": 1936,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180444",
+   "alongM": 40.53,
+   "widthM": 13.26,
+   "eavesM": 17.9,
+   "roofMaxM": 18.14,
+   "storeys3dbag": 5,
+   "builtYear": 1834,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180449",
+   "alongM": 49.19,
+   "widthM": 4.07,
+   "eavesM": 14.55,
+   "roofMaxM": 16.92,
+   "storeys3dbag": 5,
+   "builtYear": 2005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180445",
+   "alongM": 56.03,
+   "widthM": 9.6,
+   "eavesM": 13.51,
+   "roofMaxM": 18.61,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": []
+  }
+ ]
+}

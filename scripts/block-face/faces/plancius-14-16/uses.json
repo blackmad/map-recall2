@@ -1,0 +1,111 @@
+{
+ "street": "Planciusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173414",
+   "addresses": [
+    "Planciusstraat 16A",
+    "Planciusstraat 16B",
+    "Planciusstraat 16C",
+    "Planciusstraat 16D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001030893"
+    },
+    {
+     "address": "Planciusstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001030894"
+    },
+    {
+     "address": "Planciusstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001030895"
+    },
+    {
+     "address": "Planciusstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001030896"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173419",
+   "addresses": [
+    "Planciusstraat 14B",
+    "Planciusstraat 14C",
+    "Planciusstraat 14F",
+    "Planciusstraat 14G",
+    "Planciusstraat 14A",
+    "Planciusstraat 14D",
+    "Planciusstraat 14E",
+    "Planciusstraat 14H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Planciusstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001030885"
+    },
+    {
+     "address": "Planciusstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001030886"
+    },
+    {
+     "address": "Planciusstraat 14F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001030889"
+    },
+    {
+     "address": "Planciusstraat 14G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001030891"
+    },
+    {
+     "address": "Planciusstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030882"
+    },
+    {
+     "address": "Planciusstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030887"
+    },
+    {
+     "address": "Planciusstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030888"
+    },
+    {
+     "address": "Planciusstraat 14H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001030892"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181987",
+   "addresses": [
+    "Sarphatistraat 24",
+    "Sarphatistraat 24A",
+    "Sarphatistraat 24B",
+    "Sarphatistraat 24C",
+    "Sarphatistraat 24D",
+    "Sarphatistraat 24E",
+    "Sarphatistraat 24F",
+    "Sarphatistraat 24G",
+    "Sarphatistraat 24H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 24",
+     "use": "onderwijsfunctie",
+     "areaM2": 808,
+     "bagId": "0363010000804517"
+    },
+    {
+     "address": "Sarphatistraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012133310"
+    },
+    {
+     "address": "Sarphatistraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012133311"
+    },
+    {
+     "address": "Sarphatistraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012133312"
+    },
+    {
+     "address": "Sarphatistraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012133313"
+    },
+    {
+     "address": "Sarphatistraat 24E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012133314"
+    },
+    {
+     "address": "Sarphatistraat 24F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012133315"
+    },
+    {
+     "address": "Sarphatistraat 24G",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012133316"
+    },
+    {
+     "address": "Sarphatistraat 24H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012133317"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170762",
+   "addresses": [
+    "Sarphatistraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000996330"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170761",
+   "addresses": [
+    "Sarphatistraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 20-H",
+     "use": "kantoorfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000990961"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170760",
+   "addresses": [
+    "Sarphatistraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 18-H",
+     "use": "winkelfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000990962"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4961563770,
+     "lngLat": [
+      4.9058229,
+      52.3605498
+     ],
+     "tags": {
+      "name": "Kwadrat",
+      "shop": "art"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170758",
+   "addresses": [
+    "Sarphatistraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000804505"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4961563771,
+     "lngLat": [
+      4.9057476,
+      52.3605336
+     ],
+     "tags": {
+      "name": "Les Visages",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "street": "Eerste Breeuwersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171510",
+   "addresses": [
+    "Eerste Breeuwersstraat 58",
+    "Eerste Breeuwersstraat 60",
+    "Eerste Breeuwersstraat 62",
+    "Eerste Breeuwersstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000544131"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000544132"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000544133"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000544134"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12944686038,
+     "lngLat": [
+      4.8840563,
+      52.3865567
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "25",
+      "covered": "no",
+      "fee": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172629",
+   "addresses": [
+    "Eerste Breeuwersstraat 50",
+    "Eerste Breeuwersstraat 52",
+    "Eerste Breeuwersstraat 54",
+    "Eerste Breeuwersstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Breeuwersstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000544127"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000544128"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000544129"
+    },
+    {
+     "address": "Eerste Breeuwersstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000544130"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149468933,
+     "lngLat": [
+      4.8842908,
+      52.3866169
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

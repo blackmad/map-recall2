@@ -1,0 +1,281 @@
+{
+ "street": "Prof. Tulpstraat",
+ "seed": "0363100012181984",
+ "members": [
+  "0363100012181984",
+  "0363100012181983",
+  "0363100012181982",
+  "0363100012170757",
+  "0363100012182836",
+  "0363100012182837"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170753",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012181985"
+  },
+  {
+   "pandId": "0363100012165752",
+   "reason": "no frontage on Prof. Tulpstraat: No footprint edge faces Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012165754",
+   "reason": "no frontage on Prof. Tulpstraat: No footprint edge faces Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012170755",
+   "reason": "frontage 81.9 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012170758",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012181984"
+  },
+  {
+   "pandId": "0363100012170759",
+   "reason": "frontage 81.4 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012170760",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012181983"
+  },
+  {
+   "pandId": "0363100012170761",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012181983"
+  },
+  {
+   "pandId": "0363100012170762",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012181982"
+  },
+  {
+   "pandId": "0363100012170763",
+   "reason": "frontage 36.6 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012170767",
+   "reason": "frontage 36.9 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012170768",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012182837"
+  },
+  {
+   "pandId": "0363100012181986",
+   "reason": "frontage 79.9 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181987",
+   "reason": "frontage 36.1 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181988",
+   "reason": "frontage 36.4 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181989",
+   "reason": "frontage 78.7 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181990",
+   "reason": "frontage 78.3 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181991",
+   "reason": "frontage 78.4 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181992",
+   "reason": "frontage 78.8 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181993",
+   "reason": "frontage 79.1 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181994",
+   "reason": "frontage 79.4 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181998",
+   "reason": "frontage 79.8 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012181999",
+   "reason": "frontage 80.3 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182000",
+   "reason": "frontage 80.5 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182001",
+   "reason": "frontage 111.5 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182125",
+   "reason": "frontage 90.2 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182126",
+   "reason": "frontage 96.5 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182127",
+   "reason": "frontage 102.2 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182128",
+   "reason": "frontage 109.0 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182129",
+   "reason": "frontage 114.8 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182130",
+   "reason": "frontage 121.9 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182131",
+   "reason": "frontage 127.9 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182841",
+   "reason": "no frontage on Prof. Tulpstraat: No footprint edge faces Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182842",
+   "reason": "frontage 37.2 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182843",
+   "reason": "frontage 82.7 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182914",
+   "reason": "frontage 41.0 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182915",
+   "reason": "frontage 43.4 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182916",
+   "reason": "frontage 46.6 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182917",
+   "reason": "frontage 85.3 m from Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012182918",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012182837"
+  },
+  {
+   "pandId": "0363100012182919",
+   "reason": "sightline to Prof. Tulpstraat crosses 0363100012165754"
+  },
+  {
+   "pandId": "0363100012240685",
+   "reason": "no frontage on Prof. Tulpstraat: No footprint edge faces Prof. Tulpstraat"
+  },
+  {
+   "pandId": "0363100012165491",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181985",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182835",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182838",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182839",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181984",
+   "alongM": 0,
+   "widthM": 6.12,
+   "eavesM": 14.61,
+   "roofMaxM": 18.37,
+   "storeys3dbag": 5,
+   "builtYear": 1993,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181983",
+   "alongM": 11.84,
+   "widthM": 11.55,
+   "eavesM": 11.81,
+   "roofMaxM": 17.65,
+   "storeys3dbag": 4,
+   "builtYear": 1801,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181982",
+   "alongM": 23.24,
+   "widthM": 11.24,
+   "eavesM": 11.91,
+   "roofMaxM": 15.75,
+   "storeys3dbag": 4,
+   "builtYear": 1800,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170757",
+   "alongM": 37.25,
+   "widthM": 16.78,
+   "eavesM": 12.89,
+   "roofMaxM": 16.84,
+   "storeys3dbag": 0,
+   "builtYear": 1782,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182836",
+   "alongM": 48.39,
+   "widthM": 5.5,
+   "eavesM": 12.74,
+   "roofMaxM": 16.66,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182837",
+   "alongM": 56.78,
+   "widthM": 11.28,
+   "eavesM": 12.8,
+   "roofMaxM": 16.74,
+   "storeys3dbag": 0,
+   "builtYear": 1815,
+   "uncertainty": []
+  }
+ ]
+}

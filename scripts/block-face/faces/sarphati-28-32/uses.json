@@ -1,0 +1,126 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182842",
+   "addresses": [
+    "Sarphatistraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000804531"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4961563769,
+     "lngLat": [
+      4.9065165,
+      52.3606985
+     ],
+     "tags": {
+      "amenity": "hair_clinic",
+      "name": "EchtHaar Clinic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170767",
+   "addresses": [
+    "Sarphatistraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 30",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 447,
+     "bagId": "0363010000631072"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742807472,
+     "lngLat": [
+      4.9064243,
+      52.3606722
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1018GL",
+      "addr:street": "Sarphatistraat",
+      "email": "info@somo.nl",
+      "name": "Stichting Onderzoek Multinationale Ondernemingen",
+      "office": "foundation",
+      "phone": "+31 20 639 1291",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.somo.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170763",
+   "addresses": [
+    "Sarphatistraat 28",
+    "Sarphatistraat 28A",
+    "Sarphatistraat 28B",
+    "Sarphatistraat 28C",
+    "Sarphatistraat 28D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 28",
+     "use": "industriefunctie",
+     "areaM2": 392,
+     "bagId": "0363010000804523"
+    },
+    {
+     "address": "Sarphatistraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010012092917"
+    },
+    {
+     "address": "Sarphatistraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012092918"
+    },
+    {
+     "address": "Sarphatistraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012092919"
+    },
+    {
+     "address": "Sarphatistraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012092920"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}
