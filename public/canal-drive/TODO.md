@@ -24,7 +24,17 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Ring buurt survey and intake** (`lane/ring-survey-20261130`). It paused for the ranking, with 2 buurten done (Nes e.o. and AD05, 64 faces intaken). It resumed at 07:45 with buurt 3 of 160. Each buurt takes about 13 min and 0.8 GB of panoramas, and the lane stops at 35 GB free.
   - **Felix Meritis** (`lane/felix-meritis-20261201`, approved "after ranking"): measure the real hall, rebuild the drum with articulation, and sweep the other round-drum builders.
   - **Famous canal houses** (`lane/famous-houses-20261201`): Herengracht 475/476, the Kleine Trippenhuis, De Gecroonde Raep and Herengracht 502, or peers. Three to five done well, each verified as unmodelled.
-  - **Systemic browse** (`lane/systemic-browse-20261201`): an audit at David's pose in 12+ places. The report goes to `docs/handoffs/systemic-browse-20261201.md`.
+  - **Systemic browse (merged cc3b8a69e5; report `docs/handoffs/systemic-browse-20261201.md`).** The top fault is that point layers and buildings are drawn in two frames.
+    - **What:** trees, furniture, landmarks and the rider use exact Mercator; buildings and ground use the linear local frame.
+    - **How far apart:** the points are drawn 0.2–4 m north of the buildings, growing away from 52.37.
+    - **Effect:** trees drawn on water go from 1,997 to 4,479.
+    - **Fix lane:** `lane/point-frame-20261201`, which also drops trees standing on water in the data.
+    - **Queued after it:**
+      - fade tree crowns that sit between the camera and the rider (in 2 of 22 frames a crown hid the rider; `cameraClearance.ts` only clears buildings);
+      - frame and fix 60 of 1,580 bridge decks whose ends float;
+      - reconcile `height` against 3DBAG ridge and eaves (10 % of drawn tops are more than 2 m high, 8 % more than 2 m low);
+      - the four OSM buildings at the 3 m base cap;
+      - MultiPolygon bases taken from the first polygon only.
   - **Load stretch** (`lane/load-stretch-20261201`): fix lane 1 from `docs/handoffs/real-pose-ranking-20261130.md`. It time-slices ground-slice waydecks, tree-rebuild cells and bases-baked, which take 11.4 s a minute in David's load and push it to 205 frames ≥34 ms a minute against 140 while riding.
   - **Next by ms a minute:**
     - far landmark reach (about 370 ms a minute and 21 MB a minute of GLB at 2 km; it needs a skyline sign-off from David);
