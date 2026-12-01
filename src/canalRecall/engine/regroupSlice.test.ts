@@ -45,6 +45,7 @@ const snap = (tb: any) => ({
 /** Run the sliced job to its end in tiny slices; the number of slices. */
 function drain(tb: any): number {
   let n = 0;
+  while (tb.coverageRegroup) { tb.stepCoverage(0); n++; assert.ok(n < 100000, 'the grouping ahead ends'); }
   while (tb.regroupJob) { tb.stepRegroup(0); n++; assert.ok(n < 100000, 'the job ends'); }
   return n;
 }
@@ -73,6 +74,9 @@ test('sliced regroup ends on the one-call groups, contexts and rebuild queue', (
   const cells = new Set<string>();
   for (const f of one.lastFeatures) { const c = one.groupOf(f).cell; if (c) cells.add(c); }
   both('gate applies', tb => { if (tb === one) for (const c of cells) covered.add(c); tb.setFeatures(tb.lastFeatures); });
+  // The baked tier's coverage change through its host (bakedCoarseHost().regroup): the tiles grouped ahead, then the call.
+  const half = [...cells].filter((_, i) => i % 2 === 0);
+  both('coverage changes', tb => { if (tb === one) for (const c of half) covered.delete(c); tb.regroupCoverage(); });
   both('gate lifts', tb => { if (tb === one) for (const c of cells) covered.delete(c); tb.setFeatures(tb.lastFeatures); });
   // A flush lands while the previous call's slices are still running.
   // The first call takes away one house another group has as a party-wall neighbour (that group's own list stays the

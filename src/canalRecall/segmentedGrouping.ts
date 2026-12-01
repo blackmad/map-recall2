@@ -154,13 +154,21 @@ export class SegmentedGrouper<T> {
 
   constructor(private readonly info: (f: T) => GroupInfoLike, private readonly kitKey: string, private readonly boatPrefix: string, private readonly boatSource: T[]) {}
 
+  /** The last call's ms: the resident cells, the gate's plan, the segments, the merge (diagnostics). */
+  lastPhases = { cells: 0, plan: 0, segments: 0, merge: 0 };
+
   group(segments: readonly (readonly T[])[], inputs: GroupingInputs): Grouping<T> {
     const gate = inputs.gate;
+    const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const t0 = now();
+    let t1 = t0;
     if (gate) {
       const cells = new Set<string>();
       for (const s of segments) for (const c of this.cellsOf(s, inputs.hidden)) cells.add(c);
+      t1 = now();
       gate.plan(cells);
     }
+    const t2 = now();
     let regrouped = 0;
     const parts = new Map<string, T[][]>();
     const bakedParts = new Map<string, T[][]>();
@@ -177,6 +185,7 @@ export class SegmentedGrouper<T> {
       if (sg.kit.length) kitParts.push(sg.kit);
     }
     this.lastRegrouped = regrouped;
+    const t3 = now();
     const groups = new Map<string, T[]>();
     const nextMerged = new Map<string, { parts: T[][]; list: T[] }>();
     for (const [k, p] of parts) groups.set(k, SegmentedGrouper.join(k, p, this.merged, nextMerged));
@@ -194,6 +203,7 @@ export class SegmentedGrouper<T> {
     if (inputs.boatTiles.size) {
       for (const s of segments) for (const tile of this.bySegment.get(s)!.tiles) if (inputs.boatTiles.has(tile)) groups.set(this.boatPrefix + tile, this.boatSource);
     }
+    this.lastPhases = { cells: t1 - t0, plan: t2 - t1, segments: t3 - t2, merge: now() - t3 };
     return { groups, bakedSources };
   }
 
@@ -203,6 +213,23 @@ export class SegmentedGrouper<T> {
     const list = was && sameParts(was.parts, p) ? was.list : ([] as T[]).concat(...p);
     next.set(key, { parts: p, list });
     return list;
+  }
+
+  /**
+   * Group ahead (`?loadSlice=regroup`): every segment whose held grouping is missing or no longer valid for `inputs` as
+   * the gate covers now is grouped and held, until `deadline`; true once none is left. A pure cache: `group` checks each
+   * held grouping against the gate after its plan and regroups what turned out wrong, so its answer is the same.
+   * The gate is not re-planned here (that is `group`'s, in the publish's own frame).
+   */
+  prepare(segments: readonly (readonly T[])[], inputs: GroupingInputs, deadline: number, now: () => number = () => performance.now()): boolean {
+    let grouped = 0;
+    for (const s of segments) {
+      const sg = this.bySegment.get(s);
+      if (sg && this.valid(sg, inputs)) continue;
+      if (grouped++ && now() > deadline) return false; // at least one a call
+      this.bySegment.set(s, this.groupSegment(s, inputs));
+    }
+    return true;
   }
 
   /** Fill the per-segment cell list `group` reads for the baked plan (a pure cache: `?loadSlice=publish` warms it ahead). */

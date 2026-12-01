@@ -1,5 +1,5 @@
 import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
-import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled } from './segmentedGrouping.js';
+import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
 import { kitFadeFlag } from './engine/popFade';
 import { BuildingContextIndex } from './buildingContextIndex.js';
@@ -487,6 +487,7 @@ export class ThreeBuildings {
     if (!this.ready) this.atlasSliceMs = RESTORE_TEXTURE_SLICE_MS;
     // Installs, one budgeted drain per animation frame, also go on timers while the hold waits: frames came 0.3-0.9 s
     // apart behind the loading screen. Back to frames once nothing is left to install.
+    if (this.coverageRegroup) this.stepCoverage(Infinity);
     if (this.regroupJob) this.stepRegroup(Infinity);
     if (this.staged.length || this.pending.length || this.inflight.size) this.installHurried = true;
   }
@@ -1036,7 +1037,39 @@ export class ThreeBuildings {
       this.warmed.add(s);
     }
     this.warmAt = { list: null, i: 0 };
+    // `?loadSlice=regroup`: the tiles grouped ahead as the gate covers now (setFeatures regroups whichever its plan changes).
+    if (this.regroupSliced && this.tilesPublish && segmentsOf(features) && !this.segmentGrouper().prepare(segments, this.groupingInputs(), deadline)) return false;
     return true;
+  }
+  /** What a grouping pass reads besides the features (setFeaturesNow and the grouping ahead). */
+  private groupingInputs(): GroupingInputs {
+    const gate = this.bakedGate && this.look === 'photo' ? this.bakedGate : null;
+    return { detailTiles: this.detailTiles, hidden: KIT_HIDE_SET, boatIds: this.boatIds, boatTiles: this.boatTiles, gate };
+  }
+  /**
+   * The baked tier changed what it covers (or the gate itself changed): regroup the resident set. `?loadSlice=regroup`:
+   * the tiles whose cells changed are grouped ahead `REGROUP_SLICE_MS` a frame first, then setFeatures groups from them.
+   */
+  private regroupCoverage(): void {
+    if (!this.regroupSliced || !this.tilesPublish || !segmentsOf(this.lastFeatures) || this.installHurried) { this.setFeatures(this.lastFeatures); return; }
+    this.coverageRegroup = 'ahead';
+    this.scheduleRegroup();
+  }
+  /** A coverage regroup is owed: its tiles being grouped ahead, then the call (any setFeatures call settles it). */
+  private coverageRegroup: 'ahead' | 'call' | null = null;
+  /** One frame of the owed coverage regroup (`budgetMs` Infinity: all of it now). */
+  private stepCoverage(budgetMs: number): void {
+    if (this.coverageRegroup === 'ahead') {
+      const segments = segmentsOf(this.lastFeatures);
+      let done = true;
+      if (segments) {
+        hitchBegin();
+        try { done = this.segmentGrouper().prepare(segments, this.groupingInputs(), performance.now() + budgetMs); } finally { hitchEnd('features-set', 0, 'regroup ahead'); }
+      }
+      if (done) this.coverageRegroup = 'call';
+      if (budgetMs !== Infinity) { this.scheduleRegroup(); return; }
+    }
+    if (this.coverageRegroup === 'call') this.setFeatures(this.lastFeatures);
   }
   private readonly warmed = new WeakSet<readonly Feature[]>();
   private warmAt: { list: readonly Feature[] | null; i: number } = { list: null, i: 0 };
@@ -1056,15 +1089,16 @@ export class ThreeBuildings {
   /** The call's dominant phase (the features-set mark's label): diff, group, contexts or commit. */
   private regroupPhase: string | null = null;
   /** Recent calls and slices over 4 ms, with their phases (diagnostics; `__canalRecallThreeBuildings.regroupLog`). */
-  readonly regroupLog: { t: number; phases: Record<string, number>; groups: number; regrouped: number; sliced: boolean }[] = [];
-  private noteRegroup(t0: number, phases: Record<string, number>, groups: number, regrouped: number, sliced: boolean): void {
+  readonly regroupLog: { t: number; phases: Record<string, number>; groups: number; regrouped: number; sliced: boolean; grouping?: Record<string, number> }[] = [];
+  private noteRegroup(t0: number, phases: Record<string, number>, groups: number, regrouped: number, sliced: boolean, grouping?: Record<string, number>): void {
     let top = '', ms = -1;
     for (const k in phases) if (phases[k] > ms) { ms = phases[k]; top = k; }
     this.regroupPhase = top || null;
     let total = 0;
     for (const k in phases) total += phases[k];
     if (total < 4) return;
-    this.regroupLog.push({ t: Math.round(t0), phases: Object.fromEntries(Object.entries(phases).map(([k, v]) => [k, Math.round(v * 10) / 10])), groups, regrouped, sliced });
+    const r = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v * 10) / 10]));
+    this.regroupLog.push({ t: Math.round(t0), phases: r(phases), groups, regrouped, sliced, ...(grouping ? { grouping: r(grouping) } : {}) });
     if (this.regroupLog.length > 400) this.regroupLog.splice(0, 100);
   }
   /**
@@ -1075,6 +1109,7 @@ export class ThreeBuildings {
   private regroupScheduled = false;
   private setFeaturesNow(features: readonly Feature[]): void {
     const t0 = performance.now();
+    this.coverageRegroup = null;
     const sliced = this.regroupSliced;
     const job = this.regroupJob;
     let diffs: [readonly Feature[], readonly Feature[]][] = [];
@@ -1099,8 +1134,7 @@ export class ThreeBuildings {
     let groups: Map<string, Feature[]>;
     if (segments) {
       this.bakedSources = new Map();
-      const gate = this.bakedGate && this.look === 'photo' ? this.bakedGate : null;
-      const grouping = this.segmentGrouper().group(segments, { detailTiles: this.detailTiles, hidden: KIT_HIDE_SET, boatIds: this.boatIds, boatTiles: this.boatTiles, gate });
+      const grouping = this.segmentGrouper().group(segments, this.groupingInputs());
       groups = grouping.groups;
       this.bakedSources = grouping.bakedSources;
     } else {
@@ -1129,7 +1163,7 @@ export class ThreeBuildings {
       }
       this.regroupJob = { diffs, changes: null, entries: changed.concat(rest), i: 0, contexts: new Map() };
       const t3 = performance.now();
-      this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true);
+      this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true, segments ? this.grouper?.lastPhases : undefined);
       if (this.installHurried) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
       return;
     }
@@ -1139,7 +1173,7 @@ export class ThreeBuildings {
     for (const k of [...this.contextCache.keys()]) if (!contexts.has(k)) this.contextCache.delete(k);
     const t4 = performance.now();
     this.pump();
-    this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2, contexts: t4 - t3 }, groups.size, regrouped, false);
+    this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2, contexts: t4 - t3 }, groups.size, regrouped, false, segments ? this.grouper?.lastPhases : undefined);
   }
   /** One group: its context (deduplicated by context key), and a rebuild unless its list and context are unchanged. */
   private regroupEntry(key: string, list: Feature[], contexts: Map<string, Feature[]>): void {
@@ -1158,7 +1192,11 @@ export class ThreeBuildings {
   private scheduleRegroup(): void {
     if (this.regroupScheduled) return;
     this.regroupScheduled = true;
-    const run = () => { this.regroupScheduled = false; if (this.regroupJob) this.stepRegroup(this.installHurried ? Infinity : REGROUP_SLICE_MS); };
+    const run = () => {
+      this.regroupScheduled = false;
+      const budget = this.installHurried ? Infinity : REGROUP_SLICE_MS;
+      if (this.coverageRegroup) this.stepCoverage(budget); else if (this.regroupJob) this.stepRegroup(budget);
+    };
     if (this.installHurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
   }
   /** One slice of the regroup job (`budgetMs` Infinity: to the end). */
@@ -1327,8 +1365,8 @@ export class ThreeBuildings {
       groundFoot: () => this.groundFoot,
       // groundBase is undefined only for an id missing from lastFeatures (featureById), so the list is the token.
       baseToken: () => this.lastFeatures,
-      regroup: () => this.setFeatures(this.lastFeatures),
-      setGate: gate => { if (gate === this.bakedGate) return; this.bakedGate = gate; this.setFeatures(this.lastFeatures); },
+      regroup: () => this.regroupCoverage(),
+      setGate: gate => { if (gate === this.bakedGate) return; this.bakedGate = gate; this.regroupCoverage(); },
       setFrame: fn => { this.bakedFrame = fn; },
     };
   }
@@ -2830,7 +2868,7 @@ export class ThreeBuildings {
    */
   get loadingCount(): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
-    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob ? 1 : 0);
+    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup ? 1 : 0);
   }
 
   /**
@@ -2843,7 +2881,7 @@ export class ThreeBuildings {
   loadingWithin(ringM: number): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
     const keys = [...this.pending.keys(), ...this.inflight.keys(), ...this.staged.map(job => job.key)];
-    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob ? 1 : 0);
+    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup ? 1 : 0);
     for (const key of new Set(keys)) if (chunkKeyDistanceM(key, this.rider, TILE_ZOOM) <= ringM) n++;
     return n;
   }
