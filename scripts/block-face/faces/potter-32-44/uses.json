@@ -1,0 +1,217 @@
+{
+ "street": "Paulus Potterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236592",
+   "addresses": [
+    "Paulus Potterstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000772613"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236670",
+   "addresses": [
+    "Paulus Potterstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000772611"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237363",
+   "addresses": [
+    "Paulus Potterstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 40-H",
+     "use": "kantoorfunctie",
+     "areaM2": 325,
+     "bagId": "0363010000772608"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164811",
+   "addresses": [
+    "Paulus Potterstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 38",
+     "use": "kantoorfunctie",
+     "areaM2": 358,
+     "bagId": "0363010000772607"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162818",
+   "addresses": [
+    "Paulus Potterstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 325,
+     "bagId": "0363010000772606"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167070",
+   "addresses": [
+    "Paulus Potterstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 34",
+     "use": "kantoorfunctie",
+     "areaM2": 412,
+     "bagId": "0363010000772605"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4881472739,
+     "lngLat": [
+      4.8800833,
+      52.3586371
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157072",
+   "addresses": [
+    "Paulus Potterstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 32-H",
+     "use": "kantoorfunctie",
+     "areaM2": 244,
+     "bagId": "0363010000772603"
+    },
+    {
+     "address": "Paulus Potterstraat 32-2",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012597171"
+    },
+    {
+     "address": "Paulus Potterstraat 32-1",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012597170"
+    },
+    {
+     "address": "Paulus Potterstraat 32-H",
+     "use": "kantoorfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012597169"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4881472739,
+     "lngLat": [
+      4.8800833,
+      52.3586371
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "node",
+     "id": 5580792768,
+     "lngLat": [
+      4.8801983,
+      52.3587035
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "check_date": "2025-03-16",
+      "man_made": "water_tap",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "node",
+     "id": 11107415907,
+     "lngLat": [
+      4.8801738,
+      52.3587395
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "24",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  }
+ ]
+}

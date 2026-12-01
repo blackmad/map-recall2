@@ -1,0 +1,428 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012071456",
+   "addresses": [
+    "Van Hallstraat 103"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121509",
+   "addresses": [
+    "Van Hallstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000839397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099168",
+   "addresses": [
+    "Van Hallstraat 501",
+    "Van Hallstraat 503",
+    "Van Hallstraat 505",
+    "Van Hallstraat 507",
+    "Van Hallstraat 509",
+    "Van Hallstraat 511",
+    "Van Hallstraat 513",
+    "Van Hallstraat 515"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 505",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839519"
+    },
+    {
+     "address": "Van Hallstraat 507",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000839520"
+    },
+    {
+     "address": "Van Hallstraat 509",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000839521"
+    },
+    {
+     "address": "Van Hallstraat 511",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839522"
+    },
+    {
+     "address": "Van Hallstraat 515",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000839524"
+    },
+    {
+     "address": "Van Hallstraat 501",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000839517"
+    },
+    {
+     "address": "Van Hallstraat 503",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839518"
+    },
+    {
+     "address": "Van Hallstraat 513",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839523"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071912",
+   "addresses": [
+    "Van Hallstraat 517",
+    "Van Hallstraat 519",
+    "Van Hallstraat 521",
+    "Van Hallstraat 523",
+    "Van Hallstraat 525",
+    "Van Hallstraat 527",
+    "Van Hallstraat 529",
+    "Van Hallstraat 531"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 529",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839531"
+    },
+    {
+     "address": "Van Hallstraat 517",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000839525"
+    },
+    {
+     "address": "Van Hallstraat 525",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000839529"
+    },
+    {
+     "address": "Van Hallstraat 523",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000839528"
+    },
+    {
+     "address": "Van Hallstraat 521",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839527"
+    },
+    {
+     "address": "Van Hallstraat 527",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839530"
+    },
+    {
+     "address": "Van Hallstraat 519",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000839526"
+    },
+    {
+     "address": "Van Hallstraat 531",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839532"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105216",
+   "addresses": [
+    "Van Hallstraat 533",
+    "Van Hallstraat 535",
+    "Van Hallstraat 537",
+    "Van Hallstraat 539",
+    "Van Hallstraat 541",
+    "Van Hallstraat 543",
+    "Van Hallstraat 545",
+    "Van Hallstraat 547",
+    "Van Hallstraat 549",
+    "Van Hallstraat 551",
+    "Van Hallstraat 553",
+    "Van Hallstraat 555",
+    "Van Hallstraat 557",
+    "Van Hallstraat 559",
+    "Van Hallstraat 561"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 533",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000839533"
+    },
+    {
+     "address": "Van Hallstraat 539",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000839536"
+    },
+    {
+     "address": "Van Hallstraat 545",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000839539"
+    },
+    {
+     "address": "Van Hallstraat 547",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 266,
+     "bagId": "0363010000839540"
+    },
+    {
+     "address": "Van Hallstraat 555",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000839544"
+    },
+    {
+     "address": "Van Hallstraat 537",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839535"
+    },
+    {
+     "address": "Van Hallstraat 535",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839534"
+    },
+    {
+     "address": "Van Hallstraat 549",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839541"
+    },
+    {
+     "address": "Van Hallstraat 559",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839546"
+    },
+    {
+     "address": "Van Hallstraat 557",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839545"
+    },
+    {
+     "address": "Van Hallstraat 541",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839537"
+    },
+    {
+     "address": "Van Hallstraat 553",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839543"
+    },
+    {
+     "address": "Van Hallstraat 551",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000839542"
+    },
+    {
+     "address": "Van Hallstraat 543",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839538"
+    },
+    {
+     "address": "Van Hallstraat 561",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839547"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12231341288,
+     "lngLat": [
+      4.8716462,
+      52.3803762
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "building",
+      "operator": "Stalling Amsterdam",
+      "operator:type": "private",
+      "website": "https://stallingamsterdam.nl/03-1051-hc-547-van-hallstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012151390",
+   "addresses": [
+    "Van Hallstraat 563",
+    "Van Hallstraat 565",
+    "Van Hallstraat 567",
+    "Van Hallstraat 569",
+    "Van Hallstraat 571",
+    "Van Hallstraat 573",
+    "Van Hallstraat 575",
+    "Van Hallstraat 577"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 569",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000839551"
+    },
+    {
+     "address": "Van Hallstraat 575",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839554"
+    },
+    {
+     "address": "Van Hallstraat 577",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000839555"
+    },
+    {
+     "address": "Van Hallstraat 563",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000839548"
+    },
+    {
+     "address": "Van Hallstraat 571",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839552"
+    },
+    {
+     "address": "Van Hallstraat 567",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839550"
+    },
+    {
+     "address": "Van Hallstraat 573",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839553"
+    },
+    {
+     "address": "Van Hallstraat 565",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839549"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084174",
+   "addresses": [
+    "Van Hallstraat 579",
+    "Van Hallstraat 581",
+    "Van Hallstraat 583",
+    "Van Hallstraat 585",
+    "Van Hallstraat 587",
+    "Van Hallstraat 589",
+    "Van Hallstraat 591",
+    "Van Hallstraat 593"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 587",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839560"
+    },
+    {
+     "address": "Van Hallstraat 579",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000839556"
+    },
+    {
+     "address": "Van Hallstraat 593",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839563"
+    },
+    {
+     "address": "Van Hallstraat 589",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839561"
+    },
+    {
+     "address": "Van Hallstraat 583",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839558"
+    },
+    {
+     "address": "Van Hallstraat 591",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839562"
+    },
+    {
+     "address": "Van Hallstraat 585",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839559"
+    },
+    {
+     "address": "Van Hallstraat 581",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839557"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

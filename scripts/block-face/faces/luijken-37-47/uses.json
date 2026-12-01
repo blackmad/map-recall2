@@ -1,0 +1,185 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164116",
+   "addresses": [
+    "Jan Luijkenstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 37-H",
+     "use": "logiesfunctie",
+     "areaM2": 605,
+     "bagId": "0363010000685552"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497173404,
+     "lngLat": [
+      4.8797991,
+      52.3591216
+     ],
+     "tags": {
+      "check_date": "2025-05-08",
+      "name": "Hotel Fita",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012235925",
+   "addresses": [
+    "Jan Luijkenstraat 39",
+    "Jan Luijkenstraat 39A",
+    "Jan Luijkenstraat 39B",
+    "Jan Luijkenstraat 39C",
+    "Jan Luijkenstraat 39D",
+    "Jan Luijkenstraat 39E",
+    "Jan Luijkenstraat 39F",
+    "Jan Luijkenstraat 39G",
+    "Jan Luijkenstraat 39H",
+    "Jan Luijkenstraat 39K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000685556"
+    },
+    {
+     "address": "Jan Luijkenstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012131710"
+    },
+    {
+     "address": "Jan Luijkenstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012131711"
+    },
+    {
+     "address": "Jan Luijkenstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012131712"
+    },
+    {
+     "address": "Jan Luijkenstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012131713"
+    },
+    {
+     "address": "Jan Luijkenstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012131749"
+    },
+    {
+     "address": "Jan Luijkenstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012131750"
+    },
+    {
+     "address": "Jan Luijkenstraat 39G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012131751"
+    },
+    {
+     "address": "Jan Luijkenstraat 39H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012131752"
+    },
+    {
+     "address": "Jan Luijkenstraat 39K",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012131753"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236074",
+   "addresses": [
+    "Jan Luijkenstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 525,
+     "bagId": "0363010001004555"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237346",
+   "addresses": [
+    "Jan Luijkenstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000685563"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236181",
+   "addresses": [
+    "Jan Luijkenstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000685565"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236096",
+   "addresses": [
+    "Jan Luijkenstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 242,
+     "bagId": "0363010000685570"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

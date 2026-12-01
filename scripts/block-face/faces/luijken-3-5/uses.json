@@ -1,0 +1,62 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166582",
+   "addresses": [
+    "Jan Luijkenstraat 3C",
+    "Jan Luijkenstraat 3B",
+    "Jan Luijkenstraat 3D",
+    "Jan Luijkenstraat 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000685495"
+    },
+    {
+     "address": "Jan Luijkenstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000685494"
+    },
+    {
+     "address": "Jan Luijkenstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000685496"
+    },
+    {
+     "address": "Jan Luijkenstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000685493"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110836",
+   "addresses": [
+    "Jan Luijkenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 5",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 601,
+     "bagId": "0363010000940689"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

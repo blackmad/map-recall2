@@ -1,0 +1,108 @@
+{
+ "street": "Schaepmanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107201",
+   "addresses": [
+    "Schaepmanstraat 244",
+    "Schaepmanstraat 246",
+    "Schaepmanstraat 248",
+    "Schaepmanstraat 250"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 244",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805797"
+    },
+    {
+     "address": "Schaepmanstraat 248",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000805799"
+    },
+    {
+     "address": "Schaepmanstraat 250",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000805800"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127839",
+   "addresses": [
+    "Schaepmanstraat 236",
+    "Schaepmanstraat 238",
+    "Schaepmanstraat 240",
+    "Schaepmanstraat 242"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 236",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805793"
+    },
+    {
+     "address": "Schaepmanstraat 238",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805794"
+    },
+    {
+     "address": "Schaepmanstraat 240",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805795"
+    },
+    {
+     "address": "Schaepmanstraat 242",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000805796"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134894",
+   "addresses": [
+    "Schaepmanstraat 228",
+    "Schaepmanstraat 230",
+    "Schaepmanstraat 232",
+    "Schaepmanstraat 234"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 228",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000805789"
+    },
+    {
+     "address": "Schaepmanstraat 232",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805791"
+    },
+    {
+     "address": "Schaepmanstraat 234",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000805792"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

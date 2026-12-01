@@ -1,0 +1,408 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152571",
+   "addresses": [
+    "Jan Luijkenstraat 50",
+    "Jan Luijkenstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 263,
+     "bagId": "0363010000685575"
+    },
+    {
+     "address": "Jan Luijkenstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 1155,
+     "bagId": "0363010012073905"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160261",
+   "addresses": [
+    "Jan Luijkenstraat 48",
+    "Jan Luijkenstraat 48A",
+    "Jan Luijkenstraat 48B",
+    "Jan Luijkenstraat 48C",
+    "Jan Luijkenstraat 48D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 263,
+     "bagId": "0363010000685572"
+    },
+    {
+     "address": "Jan Luijkenstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010012163741"
+    },
+    {
+     "address": "Jan Luijkenstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012163742"
+    },
+    {
+     "address": "Jan Luijkenstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012163743"
+    },
+    {
+     "address": "Jan Luijkenstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010012163744"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160504",
+   "addresses": [
+    "Jan Luijkenstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 46-H",
+     "use": "logiesfunctie",
+     "areaM2": 274,
+     "bagId": "0363010001009980"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166029",
+   "addresses": [
+    "Jan Luijkenstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 44",
+     "use": "logiesfunctie",
+     "areaM2": 946,
+     "bagId": "0363010000685564"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155509",
+   "addresses": [
+    "Jan Luijkenstraat 42A",
+    "Jan Luijkenstraat 42B",
+    "Jan Luijkenstraat 42C",
+    "Jan Luijkenstraat 42D",
+    "Jan Luijkenstraat 42E",
+    "Jan Luijkenstraat 42F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001171253"
+    },
+    {
+     "address": "Jan Luijkenstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001171254"
+    },
+    {
+     "address": "Jan Luijkenstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001171255"
+    },
+    {
+     "address": "Jan Luijkenstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001171256"
+    },
+    {
+     "address": "Jan Luijkenstraat 42E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001171257"
+    },
+    {
+     "address": "Jan Luijkenstraat 42F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001171258"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3915276957,
+     "lngLat": [
+      4.882086,
+      52.360094
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-46",
+      "addr:street": "Jan Luijkenstraat",
+      "atm": "no",
+      "check_date": "2024-02-16",
+      "internet_access": "wlan",
+      "name": "Max Brown Hotel Museum Square",
+      "source": "Bing, local knowledge",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118590",
+   "addresses": [
+    "Jan Luijkenstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 40-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001025883"
+    },
+    {
+     "address": "Jan Luijkenstraat 40-O",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001025123"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153155",
+   "addresses": [
+    "Jan Luijkenstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 321,
+     "bagId": "0363010000685554"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157092",
+   "addresses": [
+    "Jan Luijkenstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000685550"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152995",
+   "addresses": [
+    "Jan Luijkenstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 272,
+     "bagId": "0363010000685546"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166020",
+   "addresses": [
+    "Jan Luijkenstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000685542"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155711",
+   "addresses": [
+    "Jan Luijkenstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 292,
+     "bagId": "0363010000685539"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155475",
+   "addresses": [
+    "Jan Luijkenstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 293,
+     "bagId": "0363010000685535"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097621",
+   "addresses": [
+    "Jan Luijkenstraat 26",
+    "Jan Luijkenstraat 26A",
+    "Jan Luijkenstraat 26B",
+    "Jan Luijkenstraat 26C",
+    "Jan Luijkenstraat 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000685532"
+    },
+    {
+     "address": "Jan Luijkenstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010012122883"
+    },
+    {
+     "address": "Jan Luijkenstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012122884"
+    },
+    {
+     "address": "Jan Luijkenstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012122885"
+    },
+    {
+     "address": "Jan Luijkenstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010012122886"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143402",
+   "addresses": [
+    "Jan Luijkenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 273,
+     "bagId": "0363010000685529"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078463",
+   "addresses": [
+    "Jan Luijkenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 22-H",
+     "use": "logiesfunctie",
+     "areaM2": 268,
+     "bagId": "0363010000685526"
+    },
+    {
+     "address": "Jan Luijkenstraat 22-2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 292,
+     "bagId": "0363010000685527"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310554573,
+     "lngLat": [
+      4.8829853,
+      52.3603577
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1071CN",
+      "addr:street": "Jan Luijkenstraat",
+      "internet_access": "wlan",
+      "name": "Hotel Museumzicht",
+      "phone": "+31 20 671 2954",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.hotelmuseumzicht.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "street": "Gillis van Ledenberchstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236281",
+   "addresses": [
+    "Gillis van Ledenberchstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 130",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 11,
+     "bagId": "0363010012118694"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143493",
+   "addresses": [
+    "Gillis van Ledenberchstraat 122",
+    "Gillis van Ledenberchstraat 124",
+    "Gillis van Ledenberchstraat 126",
+    "Gillis van Ledenberchstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 126-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000646716"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 126-H",
+     "use": "industriefunctie",
+     "areaM2": 248,
+     "bagId": "0363010012064073"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012064074"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012069069"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012069070"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809575439,
+     "lngLat": [
+      4.8712124,
+      52.3754699
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "124-3",
+      "addr:postcode": "1052VL",
+      "addr:street": "Gillis van Ledenberchstraat",
+      "email": "info@e-launch.nl",
+      "internet_access": "wlan",
+      "level": "3",
+      "name": "E-Launch Internet Services",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.e-launch.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237116",
+   "addresses": [
+    "Gillis van Ledenberchstraat 114A",
+    "Gillis van Ledenberchstraat 114B",
+    "Gillis van Ledenberchstraat 114C",
+    "Gillis van Ledenberchstraat 114D",
+    "Gillis van Ledenberchstraat 114E",
+    "Gillis van Ledenberchstraat 114F",
+    "Gillis van Ledenberchstraat 114G",
+    "Gillis van Ledenberchstraat 114H",
+    "Gillis van Ledenberchstraat 114K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 114A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001027852"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001027853"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027854"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027855"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027856"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114F",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027857"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001027858"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001027859"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 114K",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001164786"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233544",
+   "addresses": [
+    "Gillis van Ledenberchstraat 110",
+    "Gillis van Ledenberchstraat 110A",
+    "Gillis van Ledenberchstraat 110C",
+    "Gillis van Ledenberchstraat 110D",
+    "Gillis van Ledenberchstraat 110F",
+    "Gillis van Ledenberchstraat 110G",
+    "Gillis van Ledenberchstraat 110K",
+    "Gillis van Ledenberchstraat 110B",
+    "Gillis van Ledenberchstraat 110E",
+    "Gillis van Ledenberchstraat 110H",
+    "Gillis van Ledenberchstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000984337"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 112",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 592,
+     "bagId": "0363010001172416"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 112",
+     "use": "kantoorfunctie",
+     "areaM2": 732,
+     "bagId": "0363010012165462"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012165463"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012165465"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012165466"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012165468"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012165469"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110K",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012165471"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012165464"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012165467"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 110H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012165470"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236753",
+   "addresses": [
+    "Gillis van Ledenberchstraat 108",
+    "Gillis van Ledenberchstraat 108A",
+    "Gillis van Ledenberchstraat 108E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 108",
+     "use": "kantoorfunctie",
+     "areaM2": 426,
+     "bagId": "0363010000979942"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 108A",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001168934"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 108E",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010003684900"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

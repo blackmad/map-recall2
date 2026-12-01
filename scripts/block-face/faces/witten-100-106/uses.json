@@ -1,0 +1,369 @@
+{
+ "street": "De Wittenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155430",
+   "addresses": [
+    "De Wittenstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000552853"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11304006186,
+     "lngLat": [
+      4.877836,
+      52.3828534
+     ],
+     "tags": {
+      "check_date:opening_hours": "2025-05-17",
+      "name": "Magazijn Sportief",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-17:00",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163031",
+   "addresses": [
+    "De Wittenstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 104-H",
+     "use": "kantoorfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012113079"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11486880080,
+     "lngLat": [
+      4.8780389,
+      52.3828609
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162995",
+   "addresses": [
+    "De Wittenstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 102-H",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000620065"
+    },
+    {
+     "address": "De Wittenstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012113078"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11486880078,
+     "lngLat": [
+      4.8780862,
+      52.3828871
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2026-08-09",
+      "recycling:glass_bottles": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "node",
+     "id": 11486880079,
+     "lngLat": [
+      4.8780642,
+      52.3828744
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2026-08-09",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "node",
+     "id": 11486880080,
+     "lngLat": [
+      4.8780389,
+      52.3828609
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158161",
+   "addresses": [
+    "De Wittenstraat 100B",
+    "De Wittenstraat 100C",
+    "De Wittenstraat 100D",
+    "De Wittenstraat 100A",
+    "De Wittenstraat 100E",
+    "De Wittenstraat 100F",
+    "De Wittenstraat 100G",
+    "De Wittenstraat 100H",
+    "De Wittenstraat 100K",
+    "De Wittenstraat 100L",
+    "De Wittenstraat 100M",
+    "De Wittenstraat 100N",
+    "De Wittenstraat 100P",
+    "De Wittenstraat 100R",
+    "De Wittenstraat 100S",
+    "De Wittenstraat 100T",
+    "De Wittenstraat 100U"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 100B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 246,
+     "bagId": "0363010000768745"
+    },
+    {
+     "address": "De Wittenstraat 100C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000768746"
+    },
+    {
+     "address": "De Wittenstraat 100D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000768747"
+    },
+    {
+     "address": "De Wittenstraat 100A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 418,
+     "bagId": "0363010000767786"
+    },
+    {
+     "address": "De Wittenstraat 100E",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000769207"
+    },
+    {
+     "address": "De Wittenstraat 100F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000769208"
+    },
+    {
+     "address": "De Wittenstraat 100G",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000769209"
+    },
+    {
+     "address": "De Wittenstraat 100H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000769210"
+    },
+    {
+     "address": "De Wittenstraat 100K",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000769211"
+    },
+    {
+     "address": "De Wittenstraat 100L",
+     "use": "woonfunctie",
+     "areaM2": 256,
+     "bagId": "0363010000769212"
+    },
+    {
+     "address": "De Wittenstraat 100M",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000770172"
+    },
+    {
+     "address": "De Wittenstraat 100N",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000770197"
+    },
+    {
+     "address": "De Wittenstraat 100P",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000770198"
+    },
+    {
+     "address": "De Wittenstraat 100R",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000770199"
+    },
+    {
+     "address": "De Wittenstraat 100S",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000770200"
+    },
+    {
+     "address": "De Wittenstraat 100T",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000770201"
+    },
+    {
+     "address": "De Wittenstraat 100U",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000770202"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4716327833,
+     "lngLat": [
+      4.8780599,
+      52.3830202
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "100",
+      "addr:postcode": "1052BA",
+      "addr:street": "De Wittenstraat",
+      "amenity": "theatre",
+      "check_date": "2025-12-26",
+      "name": "Zaal 100",
+      "website": "https://zaal100.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11271468411,
+     "lngLat": [
+      4.8781553,
+      52.3830292
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "check_date": "2025-12-26",
+      "name": "Zaal 100"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11486880078,
+     "lngLat": [
+      4.8780862,
+      52.3828871
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2026-08-09",
+      "recycling:glass_bottles": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "node",
+     "id": 11486880081,
+     "lngLat": [
+      4.878168,
+      52.3829673
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010758"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "node",
+     "id": 13564712602,
+     "lngLat": [
+      4.8780936,
+      52.3830102
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": " 100",
+      "addr:street": "De Wittenstraat",
+      "amenity": "dancing_school",
+      "name": "Practica La Chispa"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

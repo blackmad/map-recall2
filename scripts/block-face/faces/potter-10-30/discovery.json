@@ -1,0 +1,967 @@
+{
+ "street": "Paulus Potterstraat",
+ "seed": "0363100012157606",
+ "members": [
+  "0363100012159341",
+  "0363100012163226",
+  "0363100012162377",
+  "0363100012166654",
+  "0363100012164530",
+  "0363100012162186",
+  "0363100012159662",
+  "0363100012236848",
+  "0363100012157606"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012157072 22.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012160188 44.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066146",
+   "reason": "frontage 182.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012068180",
+   "reason": "frontage 123.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012080749",
+   "reason": "frontage 157.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012117119",
+   "reason": "frontage 155.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012118590",
+   "reason": "frontage 94.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012130040",
+   "reason": "frontage 207.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012138862",
+   "reason": "frontage 158.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152454",
+   "reason": "frontage 123.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152571",
+   "reason": "frontage 94.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152766",
+   "reason": "frontage 202.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012078463",
+   "reason": "frontage 87.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012089719",
+   "reason": "frontage 119.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012097621",
+   "reason": "frontage 87.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012110836",
+   "reason": "frontage 54.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012118374",
+   "reason": "frontage 52.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012143402",
+   "reason": "frontage 87.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152889",
+   "reason": "frontage 98.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152995",
+   "reason": "frontage 94.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012071488",
+   "reason": "frontage 30.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012075424",
+   "reason": "frontage 55.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012082824",
+   "reason": "frontage 102.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012086110",
+   "reason": "frontage 40.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012121306",
+   "reason": "frontage 33.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012122201",
+   "reason": "frontage 31.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012141919",
+   "reason": "frontage 57.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012143529",
+   "reason": "frontage 54.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152402",
+   "reason": "frontage 52.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152413",
+   "reason": "frontage 121.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012152656",
+   "reason": "sightline to Paulus Potterstraat crosses 0363100012157606"
+  },
+  {
+   "pandId": "0363100012152893",
+   "reason": "frontage 30.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012077925",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012089377",
+   "reason": "frontage 158.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012114637",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012116235",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012135386",
+   "reason": "frontage 52.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012136082",
+   "reason": "frontage 34.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012138066",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012153236",
+   "reason": "frontage 124.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012154312",
+   "reason": "frontage 199.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155378",
+   "reason": "frontage 202.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155433",
+   "reason": "frontage 157.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155477",
+   "reason": "frontage 157.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155509",
+   "reason": "frontage 94.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155608",
+   "reason": "frontage 158.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155688",
+   "reason": "frontage 202.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155759",
+   "reason": "frontage 157.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156055",
+   "reason": "frontage 120.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156099",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156542",
+   "reason": "frontage 181.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156546",
+   "reason": "frontage 158.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156592",
+   "reason": "frontage 129.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156593",
+   "reason": "frontage 157.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157077",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157275",
+   "reason": "frontage 157.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157954",
+   "reason": "frontage 158.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158276",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158320",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158450",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158597",
+   "reason": "frontage 202.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158610",
+   "reason": "frontage 157.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159031",
+   "reason": "frontage 157.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012153155",
+   "reason": "frontage 94.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012153202",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012153223",
+   "reason": "frontage 50.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012154288",
+   "reason": "frontage 153.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155334",
+   "reason": "frontage 114.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155475",
+   "reason": "frontage 88.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155711",
+   "reason": "frontage 90.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157092",
+   "reason": "frontage 94.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157150",
+   "reason": "frontage 129.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157173",
+   "reason": "frontage 118.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157642",
+   "reason": "frontage 95.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158272",
+   "reason": "frontage 125.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158410",
+   "reason": "frontage 122.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012154101",
+   "reason": "frontage 48.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155328",
+   "reason": "frontage 49.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155575",
+   "reason": "frontage 94.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012155720",
+   "reason": "frontage 94.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156033",
+   "reason": "frontage 93.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012156337",
+   "reason": "frontage 94.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157555",
+   "reason": "frontage 37.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012157982",
+   "reason": "frontage 56.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158575",
+   "reason": "frontage 94.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012158770",
+   "reason": "frontage 120.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159272",
+   "reason": "frontage 200.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159275",
+   "reason": "frontage 94.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159316",
+   "reason": "frontage 128.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159597",
+   "reason": "frontage 122.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159651",
+   "reason": "frontage 202.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159753",
+   "reason": "frontage 120.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160088",
+   "reason": "frontage 200.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160223",
+   "reason": "frontage 94.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160242",
+   "reason": "frontage 122.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160261",
+   "reason": "frontage 94.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160504",
+   "reason": "frontage 94.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160580",
+   "reason": "frontage 207.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160724",
+   "reason": "frontage 120.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160740",
+   "reason": "frontage 120.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160820",
+   "reason": "frontage 120.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160907",
+   "reason": "frontage 120.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161000",
+   "reason": "frontage 120.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161527",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161622",
+   "reason": "frontage 122.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161857",
+   "reason": "frontage 205.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161993",
+   "reason": "frontage 202.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012162359",
+   "reason": "frontage 207.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012162488",
+   "reason": "frontage 158.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012162637",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012163549",
+   "reason": "frontage 199.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012163614",
+   "reason": "frontage 122.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012164089",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159279",
+   "reason": "frontage 120.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159765",
+   "reason": "frontage 101.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012159989",
+   "reason": "frontage 92.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160305",
+   "reason": "frontage 115.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160688",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161425",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161791",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012163842",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160735",
+   "reason": "frontage 94.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160783",
+   "reason": "frontage 55.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012160953",
+   "reason": "frontage 44.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161292",
+   "reason": "frontage 93.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012161445",
+   "reason": "sightline to Paulus Potterstraat crosses 0363100012152656"
+  },
+  {
+   "pandId": "0363100012163550",
+   "reason": "frontage 59.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012163551",
+   "reason": "frontage 51.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012163955",
+   "reason": "frontage 94.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012164350",
+   "reason": "frontage 199.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012164893",
+   "reason": "frontage 122.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012165964",
+   "reason": "frontage 207.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012165983",
+   "reason": "frontage 182.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166029",
+   "reason": "frontage 94.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166143",
+   "reason": "frontage 156.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166565",
+   "reason": "frontage 207.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166585",
+   "reason": "frontage 120.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166659",
+   "reason": "frontage 157.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166884",
+   "reason": "frontage 157.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012183408",
+   "reason": "frontage 181.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012191191",
+   "reason": "frontage 120.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012195737",
+   "reason": "frontage 122.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012195738",
+   "reason": "frontage 122.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012215676",
+   "reason": "frontage 172.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012215868",
+   "reason": "frontage 122.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012235895",
+   "reason": "frontage 120.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012235982",
+   "reason": "frontage 94.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236029",
+   "reason": "frontage 157.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236042",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012165827",
+   "reason": "frontage 121.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012165945",
+   "reason": "frontage 129.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012165990",
+   "reason": "frontage 118.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166020",
+   "reason": "frontage 92.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166348",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012166582",
+   "reason": "frontage 54.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012194734",
+   "reason": "no frontage on Paulus Potterstraat: No footprint edge faces Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012196740",
+   "reason": "frontage 119.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012210137",
+   "reason": "frontage 127.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012229949",
+   "reason": "frontage 66.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012164116",
+   "reason": "frontage 51.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012164296",
+   "reason": "frontage 55.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012164813",
+   "reason": "frontage 93.9 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012205160",
+   "reason": "frontage 52.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012211564",
+   "reason": "frontage 72.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012225637",
+   "reason": "frontage 91.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012228574",
+   "reason": "frontage 113.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012235925",
+   "reason": "frontage 55.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012235977",
+   "reason": "frontage 94.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012235990",
+   "reason": "frontage 34.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012193432",
+   "reason": "frontage 48.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012220038",
+   "reason": "frontage 40.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236075",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236082",
+   "reason": "frontage 120.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236097",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236117",
+   "reason": "frontage 120.4 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236225",
+   "reason": "frontage 158.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236492",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236660",
+   "reason": "frontage 120.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236696",
+   "reason": "frontage 158.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012244669",
+   "reason": "frontage 157.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012245314",
+   "reason": "frontage 158.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012254583",
+   "reason": "frontage 120.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236074",
+   "reason": "frontage 57.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236093",
+   "reason": "frontage 93.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236096",
+   "reason": "frontage 57.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236126",
+   "reason": "frontage 65.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236130",
+   "reason": "frontage 48.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236181",
+   "reason": "frontage 58.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236256",
+   "reason": "frontage 128.5 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236400",
+   "reason": "frontage 57.8 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236413",
+   "reason": "frontage 57.7 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236429",
+   "reason": "frontage 94.0 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236772",
+   "reason": "frontage 41.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012236916",
+   "reason": "frontage 119.6 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012237096",
+   "reason": "frontage 121.1 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012237346",
+   "reason": "frontage 58.2 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012251804",
+   "reason": "frontage 47.3 m from Paulus Potterstraat"
+  },
+  {
+   "pandId": "0363100012072070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094841",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103936",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149861",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157619",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184771",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184772",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235882",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237298",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012242075",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012159341",
+   "alongM": -93.37,
+   "widthM": 6.63,
+   "eavesM": 9.16,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 4,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163226",
+   "alongM": -86.33,
+   "widthM": 7.44,
+   "eavesM": 12.94,
+   "roofMaxM": 18.07,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162377",
+   "alongM": -78.68,
+   "widthM": 7.87,
+   "eavesM": 18.06,
+   "roofMaxM": 20.78,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166654",
+   "alongM": -70.96,
+   "widthM": 7.55,
+   "eavesM": 16.71,
+   "roofMaxM": 18.64,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164530",
+   "alongM": -59.8,
+   "widthM": 14.79,
+   "eavesM": 16.95,
+   "roofMaxM": 20.51,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012162186",
+   "alongM": -48.75,
+   "widthM": 7.31,
+   "eavesM": 17.56,
+   "roofMaxM": 19.47,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012159662",
+   "alongM": -41.35,
+   "widthM": 7.47,
+   "eavesM": 18.3,
+   "roofMaxM": 18.31,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236848",
+   "alongM": -26.28,
+   "widthM": 22.67,
+   "eavesM": 14.89,
+   "roofMaxM": 20.41,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157606",
+   "alongM": 0,
+   "widthM": 21.09,
+   "eavesM": 16.24,
+   "roofMaxM": 19.92,
+   "storeys3dbag": 0,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

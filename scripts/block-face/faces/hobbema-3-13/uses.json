@@ -1,0 +1,162 @@
+{
+ "street": "Hobbemastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233471",
+   "addresses": [
+    "Hobbemastraat 3",
+    "Hobbemastraat 5",
+    "Hobbemastraat 7",
+    "Hobbemastraat 9",
+    "Hobbemastraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stadhouderskade 25",
+     "use": "logiesfunctie",
+     "areaM2": 9856,
+     "bagId": "0363010000818601"
+    },
+    {
+     "address": "Stadhouderskade 25A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 15,
+     "bagId": "0363010000818602"
+    },
+    {
+     "address": "Hobbemastraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012095437"
+    },
+    {
+     "address": "Hobbemastraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012095438"
+    },
+    {
+     "address": "Hobbemastraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012095439"
+    },
+    {
+     "address": "Hobbemastraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012095440"
+    },
+    {
+     "address": "Hobbemastraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012095441"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 863195537,
+     "lngLat": [
+      4.8825862,
+      52.3615027
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "1",
+      "addr:postcode": "1071XZ",
+      "addr:street": "Hobbemastraat",
+      "alt_name": "Momo Club",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Momo",
+      "outdoor_seating": "no",
+      "phone": "+31 20 6717474",
+      "source": "survey",
+      "website": "https://www.momo-amsterdam.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 863195540,
+     "lngLat": [
+      4.8832127,
+      52.3615125
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "25",
+      "addr:postcode": "1071ZD",
+      "addr:street": "Stadhouderskade",
+      "air_conditioning": "yes",
+      "internet_access": "wlan",
+      "name": "Park Centraal",
+      "tourism": "hotel",
+      "website": "https://www.parkcentraal.com/nl/amsterdam/",
+      "wheelchair": "yes",
+      "wikidata": "Q22015127",
+      "wikimedia_commons": "Category:Parkhotel, Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8336008505,
+     "lngLat": [
+      4.882625,
+      52.3613652
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1071XZ",
+      "addr:street": "Hobbemastraat",
+      "amenity": "cafe",
+      "cuisine": "bubble_tea",
+      "indoor_seating": "yes",
+      "name": "Tea Kee",
+      "opening_hours": "Mo-Su 10:00-19:30",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://linktr.ee/teakee",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012151887",
+   "addresses": [
+    "Hobbemastraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemastraat 13",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000667941"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

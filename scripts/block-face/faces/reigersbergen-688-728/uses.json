@@ -1,0 +1,174 @@
+{
+ "street": "Van Reigersbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103128",
+   "addresses": [
+    "Van Reigersbergenstraat 688",
+    "Van Reigersbergenstraat 690",
+    "Van Reigersbergenstraat 692",
+    "Van Reigersbergenstraat 694",
+    "Van Reigersbergenstraat 696",
+    "Van Reigersbergenstraat 698",
+    "Van Reigersbergenstraat 700",
+    "Van Reigersbergenstraat 702",
+    "Van Reigersbergenstraat 704",
+    "Van Reigersbergenstraat 706",
+    "Van Reigersbergenstraat 708"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 700",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000846038"
+    },
+    {
+     "address": "Van Reigersbergenstraat 702",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846039"
+    },
+    {
+     "address": "Van Reigersbergenstraat 704",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000846040"
+    },
+    {
+     "address": "Van Reigersbergenstraat 706",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000846041"
+    },
+    {
+     "address": "Van Reigersbergenstraat 708",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000846042"
+    },
+    {
+     "address": "Van Reigersbergenstraat 688",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000846032"
+    },
+    {
+     "address": "Van Reigersbergenstraat 690",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846033"
+    },
+    {
+     "address": "Van Reigersbergenstraat 692",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000846034"
+    },
+    {
+     "address": "Van Reigersbergenstraat 694",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846035"
+    },
+    {
+     "address": "Van Reigersbergenstraat 696",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000846036"
+    },
+    {
+     "address": "Van Reigersbergenstraat 698",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846037"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129784",
+   "addresses": [
+    "Van Reigersbergenstraat 710",
+    "Van Reigersbergenstraat 712",
+    "Van Reigersbergenstraat 714",
+    "Van Reigersbergenstraat 716",
+    "Van Reigersbergenstraat 718",
+    "Van Reigersbergenstraat 720",
+    "Van Reigersbergenstraat 722",
+    "Van Reigersbergenstraat 724",
+    "Van Reigersbergenstraat 726",
+    "Van Reigersbergenstraat 728"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 710",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846043"
+    },
+    {
+     "address": "Van Reigersbergenstraat 712",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846044"
+    },
+    {
+     "address": "Van Reigersbergenstraat 714",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846045"
+    },
+    {
+     "address": "Van Reigersbergenstraat 716",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846046"
+    },
+    {
+     "address": "Van Reigersbergenstraat 718",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846047"
+    },
+    {
+     "address": "Van Reigersbergenstraat 720",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846048"
+    },
+    {
+     "address": "Van Reigersbergenstraat 722",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846049"
+    },
+    {
+     "address": "Van Reigersbergenstraat 724",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846050"
+    },
+    {
+     "address": "Van Reigersbergenstraat 726",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000846051"
+    },
+    {
+     "address": "Van Reigersbergenstraat 728",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000846052"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

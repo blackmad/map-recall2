@@ -1,0 +1,147 @@
+{
+ "street": "Eerste Nassaustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236945",
+   "addresses": [
+    "Eerste Nassaustraat 1",
+    "Eerste Nassaustraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 1-H",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010000547529"
+    },
+    {
+     "address": "Eerste Nassaustraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001002780"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012192707",
+   "addresses": [],
+   "groundUnits": [],
+   "units": 0,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237030",
+   "addresses": [
+    "Eerste Nassaustraat 5",
+    "Eerste Nassaustraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 5",
+     "use": "sportfunctie",
+     "areaM2": 619,
+     "bagId": "0363010000547553"
+    },
+    {
+     "address": "Eerste Nassaustraat 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 955,
+     "bagId": "0363010000547558"
+    },
+    {
+     "address": "Eerste Nassaustraat 5",
+     "use": "onderwijsfunctie",
+     "areaM2": 2311,
+     "bagId": "0363010012153362"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108770",
+   "addresses": [
+    "Eerste Nassaustraat 9A",
+    "Eerste Nassaustraat 9B",
+    "Eerste Nassaustraat 9C",
+    "Eerste Nassaustraat 9D",
+    "Eerste Nassaustraat 11A",
+    "Eerste Nassaustraat 11B",
+    "Eerste Nassaustraat 11C",
+    "Eerste Nassaustraat 11D",
+    "Eerste Nassaustraat 11E",
+    "Eerste Nassaustraat 11F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000547563"
+    },
+    {
+     "address": "Eerste Nassaustraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000547564"
+    },
+    {
+     "address": "Eerste Nassaustraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000547565"
+    },
+    {
+     "address": "Eerste Nassaustraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000547566"
+    },
+    {
+     "address": "Eerste Nassaustraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000547571"
+    },
+    {
+     "address": "Eerste Nassaustraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000547572"
+    },
+    {
+     "address": "Eerste Nassaustraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000547573"
+    },
+    {
+     "address": "Eerste Nassaustraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000547574"
+    },
+    {
+     "address": "Eerste Nassaustraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000547575"
+    },
+    {
+     "address": "Eerste Nassaustraat 11F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000989649"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

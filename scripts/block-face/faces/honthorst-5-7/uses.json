@@ -1,0 +1,41 @@
+{
+ "street": "Honthorststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086110",
+   "addresses": [
+    "Honthorststraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 5",
+     "use": "woonfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000670411"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121306",
+   "addresses": [
+    "Honthorststraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 7",
+     "use": "woonfunctie",
+     "areaM2": 278,
+     "bagId": "0363010000670414"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

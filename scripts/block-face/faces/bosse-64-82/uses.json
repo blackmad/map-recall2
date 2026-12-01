@@ -1,0 +1,181 @@
+{
+ "street": "Van Bossestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091573",
+   "addresses": [
+    "Van Bossestraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836763"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118556",
+   "addresses": [
+    "Van Bossestraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000836756"
+    },
+    {
+     "address": "Van Bossestraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012062211"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149501",
+   "addresses": [
+    "Van Bossestraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 78-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000836742"
+    },
+    {
+     "address": "Van Bossestraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012074340"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067269",
+   "addresses": [
+    "Van Bossestraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012074341"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063302",
+   "addresses": [
+    "Van Bossestraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000836734"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096416",
+   "addresses": [
+    "Van Bossestraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000836726"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105064",
+   "addresses": [
+    "Van Bossestraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000836718"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100048",
+   "addresses": [
+    "Van Bossestraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000836710"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082753",
+   "addresses": [
+    "Van Bossestraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000836702"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117377",
+   "addresses": [
+    "Van Bossestraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000836694"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

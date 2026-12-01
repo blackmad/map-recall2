@@ -1,0 +1,306 @@
+{
+ "street": "Van Bossestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089238",
+   "addresses": [
+    "Van Bossestraat 110A",
+    "Van Bossestraat 110B",
+    "Van Bossestraat 110C",
+    "Van Bossestraat 110D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 110A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001018795"
+    },
+    {
+     "address": "Van Bossestraat 110B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001018796"
+    },
+    {
+     "address": "Van Bossestraat 110C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001018797"
+    },
+    {
+     "address": "Van Bossestraat 110D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001018798"
+    },
+    {
+     "address": "Van Rappardstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001018799"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7372614686,
+     "lngLat": [
+      4.8694968,
+      52.3785178
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012080643",
+   "addresses": [
+    "Van Bossestraat 108A",
+    "Van Bossestraat 108B",
+    "Van Bossestraat 108C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 108A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001018792"
+    },
+    {
+     "address": "Van Bossestraat 108B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001018793"
+    },
+    {
+     "address": "Van Bossestraat 108C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001018794"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151909",
+   "addresses": [
+    "Van Bossestraat 106A",
+    "Van Bossestraat 106B",
+    "Van Bossestraat 106C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 106A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001018789"
+    },
+    {
+     "address": "Van Bossestraat 106B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001018790"
+    },
+    {
+     "address": "Van Bossestraat 106C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001018791"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080315",
+   "addresses": [
+    "Van Bossestraat 104A",
+    "Van Bossestraat 104B",
+    "Van Bossestraat 104C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 104A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001018786"
+    },
+    {
+     "address": "Van Bossestraat 104B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001018787"
+    },
+    {
+     "address": "Van Bossestraat 104C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001018788"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122662",
+   "addresses": [
+    "Van Bossestraat 102A",
+    "Van Bossestraat 102B",
+    "Van Bossestraat 102C",
+    "Van Bossestraat 102D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 102A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001019120"
+    },
+    {
+     "address": "Van Bossestraat 102B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001019121"
+    },
+    {
+     "address": "Van Bossestraat 102C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001019122"
+    },
+    {
+     "address": "Van Bossestraat 102D",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001019123"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121962",
+   "addresses": [
+    "Van Bossestraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 100-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836828"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097121",
+   "addresses": [
+    "Van Bossestraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836820"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146680",
+   "addresses": [
+    "Van Bossestraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836812"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087596",
+   "addresses": [
+    "Van Bossestraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836804"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103920",
+   "addresses": [
+    "Van Bossestraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836796"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146833",
+   "addresses": [
+    "Van Bossestraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836788"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120687",
+   "addresses": [
+    "Van Bossestraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000836779"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

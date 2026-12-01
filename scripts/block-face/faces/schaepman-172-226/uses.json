@@ -1,0 +1,289 @@
+{
+ "street": "Schaepmanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012122434",
+   "addresses": [
+    "Schaepmanstraat 220",
+    "Schaepmanstraat 222",
+    "Schaepmanstraat 224",
+    "Schaepmanstraat 224A",
+    "Schaepmanstraat 226"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 222",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000805786"
+    },
+    {
+     "address": "Schaepmanstraat 224",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000805787"
+    },
+    {
+     "address": "Schaepmanstraat 224A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001027875"
+    },
+    {
+     "address": "Schaepmanstraat 226",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000805788"
+    },
+    {
+     "address": "Schaepmanstraat 220",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000805785"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078521",
+   "addresses": [
+    "Schaepmanstraat 212",
+    "Schaepmanstraat 214",
+    "Schaepmanstraat 216",
+    "Schaepmanstraat 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805781"
+    },
+    {
+     "address": "Schaepmanstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805782"
+    },
+    {
+     "address": "Schaepmanstraat 216",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000805783"
+    },
+    {
+     "address": "Schaepmanstraat 218",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000805784"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138606",
+   "addresses": [
+    "Schaepmanstraat 204",
+    "Schaepmanstraat 206",
+    "Schaepmanstraat 208",
+    "Schaepmanstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000805777"
+    },
+    {
+     "address": "Schaepmanstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805778"
+    },
+    {
+     "address": "Schaepmanstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000805779"
+    },
+    {
+     "address": "Schaepmanstraat 210",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000805780"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115163",
+   "addresses": [
+    "Schaepmanstraat 196",
+    "Schaepmanstraat 198",
+    "Schaepmanstraat 200",
+    "Schaepmanstraat 202"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 198",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805774"
+    },
+    {
+     "address": "Schaepmanstraat 200",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805775"
+    },
+    {
+     "address": "Schaepmanstraat 202",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805776"
+    },
+    {
+     "address": "Schaepmanstraat 196",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000805773"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237330",
+   "addresses": [
+    "Schaepmanstraat 188",
+    "Schaepmanstraat 190",
+    "Schaepmanstraat 192",
+    "Schaepmanstraat 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805769"
+    },
+    {
+     "address": "Schaepmanstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805770"
+    },
+    {
+     "address": "Schaepmanstraat 192",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805771"
+    },
+    {
+     "address": "Schaepmanstraat 194",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000805772"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233444",
+   "addresses": [
+    "Schaepmanstraat 180",
+    "Schaepmanstraat 182",
+    "Schaepmanstraat 184",
+    "Schaepmanstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000805765"
+    },
+    {
+     "address": "Schaepmanstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805766"
+    },
+    {
+     "address": "Schaepmanstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805767"
+    },
+    {
+     "address": "Schaepmanstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000805768"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074663",
+   "addresses": [
+    "Schaepmanstraat 172",
+    "Schaepmanstraat 174",
+    "Schaepmanstraat 176",
+    "Schaepmanstraat 178",
+    "Schaepmanstraat 178A",
+    "Schaepmanstraat 178B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 174",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000805762"
+    },
+    {
+     "address": "Schaepmanstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000805763"
+    },
+    {
+     "address": "Schaepmanstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000805764"
+    },
+    {
+     "address": "Schaepmanstraat 172",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000986635"
+    },
+    {
+     "address": "Schaepmanstraat 178A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012047083"
+    },
+    {
+     "address": "Schaepmanstraat 178B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012047084"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

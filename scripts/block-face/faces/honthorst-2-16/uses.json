@@ -1,0 +1,254 @@
+{
+ "street": "Honthorststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152656",
+   "addresses": [
+    "Honthorststraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 16-H",
+     "use": "kantoorfunctie",
+     "areaM2": 309,
+     "bagId": "0363010012061120"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161445",
+   "addresses": [
+    "Honthorststraat 14",
+    "Honthorststraat 14A",
+    "Honthorststraat 14B",
+    "Honthorststraat 14C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 14",
+     "use": "woonfunctie",
+     "areaM2": 354,
+     "bagId": "0363010000670420"
+    },
+    {
+     "address": "Honthorststraat 14A",
+     "use": "kantoorfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012128011"
+    },
+    {
+     "address": "Honthorststraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012128012"
+    },
+    {
+     "address": "Honthorststraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010012149505"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152893",
+   "addresses": [
+    "Honthorststraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 12",
+     "use": "woonfunctie",
+     "areaM2": 375,
+     "bagId": "0363010000952015"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157555",
+   "addresses": [
+    "Honthorststraat 10",
+    "Honthorststraat 10A",
+    "Honthorststraat 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 10",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 502,
+     "bagId": "0363010000670417"
+    },
+    {
+     "address": "Honthorststraat 10A",
+     "use": "kantoorfunctie",
+     "areaM2": 172,
+     "bagId": "0363010012148011"
+    },
+    {
+     "address": "Honthorststraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 281,
+     "bagId": "0363010012148012"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160953",
+   "addresses": [
+    "Honthorststraat 8",
+    "Honthorststraat 8A",
+    "Honthorststraat 8B",
+    "Honthorststraat 8E",
+    "Honthorststraat 8F",
+    "Honthorststraat 8H",
+    "Honthorststraat 8G",
+    "Honthorststraat 8C",
+    "Honthorststraat 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 8",
+     "use": "woonfunctie",
+     "areaM2": 495,
+     "bagId": "0363010000670415"
+    },
+    {
+     "address": "Honthorststraat 8A",
+     "use": "kantoorfunctie",
+     "areaM2": 191,
+     "bagId": "0363010012143259"
+    },
+    {
+     "address": "Honthorststraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012143260"
+    },
+    {
+     "address": "Honthorststraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012143263"
+    },
+    {
+     "address": "Honthorststraat 8F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012143264"
+    },
+    {
+     "address": "Honthorststraat 8H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012143265"
+    },
+    {
+     "address": "Honthorststraat 8G",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012143266"
+    },
+    {
+     "address": "Honthorststraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012143261"
+    },
+    {
+     "address": "Honthorststraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012143262"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163551",
+   "addresses": [
+    "Honthorststraat 6",
+    "Honthorststraat 6A",
+    "Honthorststraat 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 6-H",
+     "use": "kantoorfunctie",
+     "areaM2": 526,
+     "bagId": "0363010000670412"
+    },
+    {
+     "address": "Honthorststraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012119285"
+    },
+    {
+     "address": "Honthorststraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 268,
+     "bagId": "0363010012119286"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163550",
+   "addresses": [
+    "Honthorststraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 276,
+     "bagId": "0363010000670409"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236126",
+   "addresses": [
+    "Honthorststraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Honthorststraat 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 600,
+     "bagId": "0363010000670407"
+    },
+    {
+     "address": "Honthorststraat 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 262,
+     "bagId": "0363010012097513"
+    },
+    {
+     "address": "Jan Luijkenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 261,
+     "bagId": "0363010012097514"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

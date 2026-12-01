@@ -1,0 +1,297 @@
+{
+ "street": "Van Reigersbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012146211",
+   "addresses": [
+    "Van Reigersbergenstraat 550",
+    "Van Reigersbergenstraat 552",
+    "Van Reigersbergenstraat 554",
+    "Van Reigersbergenstraat 556",
+    "Van Reigersbergenstraat 558",
+    "Van Reigersbergenstraat 560",
+    "Van Reigersbergenstraat 562",
+    "Van Reigersbergenstraat 564",
+    "Van Reigersbergenstraat 566",
+    "Van Reigersbergenstraat 568",
+    "Van Reigersbergenstraat 570"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 550",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000845963"
+    },
+    {
+     "address": "Van Reigersbergenstraat 552",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845964"
+    },
+    {
+     "address": "Van Reigersbergenstraat 554",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000845965"
+    },
+    {
+     "address": "Van Reigersbergenstraat 556",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845966"
+    },
+    {
+     "address": "Van Reigersbergenstraat 558",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000845967"
+    },
+    {
+     "address": "Van Reigersbergenstraat 560",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845968"
+    },
+    {
+     "address": "Van Reigersbergenstraat 562",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000845969"
+    },
+    {
+     "address": "Van Reigersbergenstraat 564",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845970"
+    },
+    {
+     "address": "Van Reigersbergenstraat 566",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000845971"
+    },
+    {
+     "address": "Van Reigersbergenstraat 570",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000845972"
+    },
+    {
+     "address": "Van Reigersbergenstraat 568",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000989518"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114314",
+   "addresses": [
+    "Van Reigersbergenstraat 572",
+    "Van Reigersbergenstraat 574",
+    "Van Reigersbergenstraat 576",
+    "Van Reigersbergenstraat 578",
+    "Van Reigersbergenstraat 580",
+    "Van Reigersbergenstraat 582",
+    "Van Reigersbergenstraat 584",
+    "Van Reigersbergenstraat 586",
+    "Van Reigersbergenstraat 588",
+    "Van Reigersbergenstraat 590"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 572",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000845973"
+    },
+    {
+     "address": "Van Reigersbergenstraat 574",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845974"
+    },
+    {
+     "address": "Van Reigersbergenstraat 576",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000845975"
+    },
+    {
+     "address": "Van Reigersbergenstraat 578",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845976"
+    },
+    {
+     "address": "Van Reigersbergenstraat 580",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000845977"
+    },
+    {
+     "address": "Van Reigersbergenstraat 582",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845978"
+    },
+    {
+     "address": "Van Reigersbergenstraat 584",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000845979"
+    },
+    {
+     "address": "Van Reigersbergenstraat 586",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845980"
+    },
+    {
+     "address": "Van Reigersbergenstraat 588",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000845981"
+    },
+    {
+     "address": "Van Reigersbergenstraat 590",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000845982"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071113",
+   "addresses": [
+    "Van Reigersbergenstraat 592"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 592",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845983"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063408",
+   "addresses": [
+    "Van Reigersbergenstraat 594",
+    "Van Reigersbergenstraat 596",
+    "Van Reigersbergenstraat 598",
+    "Van Reigersbergenstraat 600",
+    "Van Reigersbergenstraat 602",
+    "Van Reigersbergenstraat 604",
+    "Van Reigersbergenstraat 606",
+    "Van Reigersbergenstraat 608",
+    "Van Reigersbergenstraat 610",
+    "Van Reigersbergenstraat 612",
+    "Van Reigersbergenstraat 614",
+    "Van Reigersbergenstraat 616",
+    "Van Reigersbergenstraat 618",
+    "Van Reigersbergenstraat 620"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 594",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000845984"
+    },
+    {
+     "address": "Van Reigersbergenstraat 596",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845985"
+    },
+    {
+     "address": "Van Reigersbergenstraat 598",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000845986"
+    },
+    {
+     "address": "Van Reigersbergenstraat 600",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000845987"
+    },
+    {
+     "address": "Van Reigersbergenstraat 602",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000845988"
+    },
+    {
+     "address": "Van Reigersbergenstraat 604",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845989"
+    },
+    {
+     "address": "Van Reigersbergenstraat 606",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000845991"
+    },
+    {
+     "address": "Van Reigersbergenstraat 608",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000845992"
+    },
+    {
+     "address": "Van Reigersbergenstraat 610",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000845993"
+    },
+    {
+     "address": "Van Reigersbergenstraat 612",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845994"
+    },
+    {
+     "address": "Van Reigersbergenstraat 614",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000845995"
+    },
+    {
+     "address": "Van Reigersbergenstraat 616",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000845996"
+    },
+    {
+     "address": "Van Reigersbergenstraat 618",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000845997"
+    },
+    {
+     "address": "Van Reigersbergenstraat 620",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000845998"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

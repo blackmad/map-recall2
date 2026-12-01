@@ -1,0 +1,295 @@
+{
+ "street": "Van Rappardstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012087173",
+   "addresses": [
+    "Van Rappardstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000845710"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087736",
+   "addresses": [
+    "Van Rappardstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845718"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087389",
+   "addresses": [
+    "Van Rappardstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845726"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137034",
+   "addresses": [
+    "Van Rappardstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845734"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112478",
+   "addresses": [
+    "Van Rappardstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000845738"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135417",
+   "addresses": [
+    "Van Rappardstraat 19",
+    "Van Rappardstraat 19B",
+    "Van Rappardstraat 19A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000845742"
+    },
+    {
+     "address": "Van Rappardstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011290778"
+    },
+    {
+     "address": "Van Rappardstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011290779"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106908",
+   "addresses": [
+    "Van Rappardstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000845746"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091108",
+   "addresses": [
+    "Van Rappardstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845750"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086214",
+   "addresses": [
+    "Van Rappardstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845754"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105986",
+   "addresses": [
+    "Van Rappardstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845758"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090997",
+   "addresses": [
+    "Van Rappardstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845762"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079488",
+   "addresses": [
+    "Van Rappardstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845766"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126060",
+   "addresses": [
+    "Van Rappardstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845770"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141239",
+   "addresses": [
+    "Van Rappardstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845774"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130110",
+   "addresses": [
+    "Van Rappardstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000845778"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084074",
+   "addresses": [
+    "Van Rappardstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000845782"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138938",
+   "addresses": [
+    "Van Rappardstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001006486"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

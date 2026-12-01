@@ -1,0 +1,3229 @@
+{
+ "buurt": "Frederik Hendrikbuurt-Zuidwest",
+ "code": "EJ02",
+ "identificatie": "03630980000140",
+ "slug": "frederik-hendrikbuurt-zuidwest",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   119856.312,
+   487589.655
+  ],
+  [
+   119871.963,
+   487582.497
+  ],
+  [
+   119799.115,
+   487420
+  ],
+  [
+   119744.27,
+   487306.714
+  ],
+  [
+   119753.458,
+   487277.549
+  ],
+  [
+   119600.614,
+   487228.894
+  ],
+  [
+   119529.09,
+   487206.125
+  ],
+  [
+   119589.702,
+   487311.78
+  ],
+  [
+   119767.369,
+   487630.388
+  ],
+  [
+   119792.099,
+   487681.416
+  ],
+  [
+   119812.202,
+   487722.896
+  ],
+  [
+   119883.754,
+   487843.505
+  ],
+  [
+   119944.148,
+   487956.46
+  ],
+  [
+   119997.874,
+   487934.897
+  ],
+  [
+   119924.695,
+   487756.09
+  ],
+  [
+   119856.312,
+   487589.655
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "ledenberch-2-6",
+   "street": "Gillis van Ledenberchstraat",
+   "side": "even",
+   "seed": "0363100012112373",
+   "members": [
+    "0363100012112373"
+   ],
+   "numbers": [
+    2,
+    6
+   ],
+   "lengthM": 33.4
+  },
+  {
+   "id": "ledenberch-12-18",
+   "street": "Gillis van Ledenberchstraat",
+   "side": "even",
+   "seed": "0363100012238387",
+   "members": [
+    "0363100012238387"
+   ],
+   "numbers": [
+    12,
+    18
+   ],
+   "lengthM": 12
+  },
+  {
+   "id": "ledenberch-14-62",
+   "street": "Gillis van Ledenberchstraat",
+   "side": "even",
+   "seed": "0363100012238382",
+   "members": [
+    "0363100012095635",
+    "0363100012167215",
+    "0363100012097064",
+    "0363100012243953",
+    "0363100012243971",
+    "0363100012243962",
+    "0363100012243974",
+    "0363100012099406",
+    "0363100012238383",
+    "0363100012091744",
+    "0363100012078245",
+    "0363100012113687",
+    "0363100012243844",
+    "0363100012117498",
+    "0363100012243845",
+    "0363100012238388",
+    "0363100012243846",
+    "0363100012238389",
+    "0363100012243965",
+    "0363100012238390",
+    "0363100012244015",
+    "0363100012238384",
+    "0363100012243968",
+    "0363100012238385",
+    "0363100012243960",
+    "0363100012238382",
+    "0363100012243955",
+    "0363100012238386",
+    "0363100012238391",
+    "0363100012238351",
+    "0363100012238392",
+    "0363100012238393"
+   ],
+   "numbers": [
+    14,
+    62
+   ],
+   "lengthM": 290.2,
+   "intakeError": "Seed 0363100012238382 has no frontage on Gillis van Ledenberchstraat: frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "id": "ledenberch-78-78",
+   "street": "Gillis van Ledenberchstraat",
+   "side": "even",
+   "seed": "0363100012096312",
+   "members": [
+    "0363100012096312"
+   ],
+   "numbers": [
+    78,
+    78
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "ledenberch-108-130",
+   "street": "Gillis van Ledenberchstraat",
+   "side": "even",
+   "seed": "0363100012236753",
+   "members": [
+    "0363100012236281",
+    "0363100012143493",
+    "0363100012233631",
+    "0363100012236984",
+    "0363100012237116",
+    "0363100012233544",
+    "0363100012236753"
+   ],
+   "numbers": [
+    108,
+    130
+   ],
+   "lengthM": 82.9
+  },
+  {
+   "id": "groot-62-80",
+   "street": "Tweede Hugo de Grootstraat",
+   "side": "even",
+   "seed": "0363100012236745",
+   "members": [
+    "0363100012236745"
+   ],
+   "numbers": [
+    62,
+    80
+   ],
+   "lengthM": 44.3
+  },
+  {
+   "id": "groot-82-82",
+   "street": "Tweede Hugo de Grootstraat",
+   "side": "even",
+   "seed": "0363100012214280",
+   "members": [
+    "0363100012214280"
+   ],
+   "numbers": [
+    82,
+    82
+   ],
+   "lengthM": 5.1
+  },
+  {
+   "id": "groot-43-97",
+   "street": "Tweede Hugo de Grootstraat",
+   "side": "odd",
+   "seed": "0363100012148379",
+   "members": [
+    "0363100012148379"
+   ],
+   "numbers": [
+    43,
+    97
+   ],
+   "lengthM": 14.2
+  },
+  {
+   "id": "reigersbergen-24-78",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012065603",
+   "members": [
+    "0363100012065603"
+   ],
+   "numbers": [
+    24,
+    78
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "reigersbergen-80-112",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012078592",
+   "members": [
+    "0363100012078592"
+   ],
+   "numbers": [
+    80,
+    112
+   ],
+   "lengthM": 7
+  },
+  {
+   "id": "reigersbergen-114-144",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012105271",
+   "members": [
+    "0363100012105271"
+   ],
+   "numbers": [
+    114,
+    144
+   ],
+   "lengthM": 10.1
+  },
+  {
+   "id": "reigersbergen-146-160",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012082280",
+   "members": [
+    "0363100012082280"
+   ],
+   "numbers": [
+    146,
+    160
+   ],
+   "lengthM": 8.8
+  },
+  {
+   "id": "reigersbergen-162-176",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012114065",
+   "members": [
+    "0363100012114065"
+   ],
+   "numbers": [
+    162,
+    176
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "reigersbergen-178-248",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012134308",
+   "members": [
+    "0363100012134308"
+   ],
+   "numbers": [
+    178,
+    248
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "reigersbergen-250-282",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012108051",
+   "members": [
+    "0363100012108051"
+   ],
+   "numbers": [
+    250,
+    282
+   ],
+   "lengthM": 7
+  },
+  {
+   "id": "reigersbergen-284-314",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012121031",
+   "members": [
+    "0363100012121031"
+   ],
+   "numbers": [
+    284,
+    314
+   ],
+   "lengthM": 10
+  },
+  {
+   "id": "reigersbergen-316-330",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012087535",
+   "members": [
+    "0363100012087535"
+   ],
+   "numbers": [
+    316,
+    330
+   ],
+   "lengthM": 8.8
+  },
+  {
+   "id": "reigersbergen-332-346",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012124271",
+   "members": [
+    "0363100012124271"
+   ],
+   "numbers": [
+    332,
+    346
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "reigersbergen-348-368",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012148234",
+   "members": [
+    "0363100012148234"
+   ],
+   "numbers": [
+    348,
+    368
+   ],
+   "lengthM": 7.7
+  },
+  {
+   "id": "reigersbergen-370-390",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012115688",
+   "members": [
+    "0363100012115688"
+   ],
+   "numbers": [
+    370,
+    390
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "reigersbergen-392-414",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012138688",
+   "members": [
+    "0363100012138688"
+   ],
+   "numbers": [
+    392,
+    414
+   ],
+   "lengthM": 7.7
+  },
+  {
+   "id": "reigersbergen-416-460",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012096039",
+   "members": [
+    "0363100012096039",
+    "0363100012081097"
+   ],
+   "numbers": [
+    416,
+    460
+   ],
+   "lengthM": 15
+  },
+  {
+   "id": "reigersbergen-462-484",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012064442",
+   "members": [
+    "0363100012064442"
+   ],
+   "numbers": [
+    462,
+    484
+   ],
+   "lengthM": 5.1
+  },
+  {
+   "id": "reigersbergen-486-548",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012116611",
+   "members": [
+    "0363100012116611"
+   ],
+   "numbers": [
+    486,
+    548
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "reigersbergen-550-620",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012146211",
+   "members": [
+    "0363100012146211",
+    "0363100012114314",
+    "0363100012071113",
+    "0363100012063408"
+   ],
+   "numbers": [
+    550,
+    620
+   ],
+   "lengthM": 22.3
+  },
+  {
+   "id": "reigersbergen-622-622",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012066087",
+   "members": [
+    "0363100012066087"
+   ],
+   "numbers": [
+    622,
+    622
+   ],
+   "lengthM": 3
+  },
+  {
+   "id": "reigersbergen-624-686",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012151725",
+   "members": [
+    "0363100012151725"
+   ],
+   "numbers": [
+    624,
+    686
+   ],
+   "lengthM": 5.3
+  },
+  {
+   "id": "reigersbergen-688-728",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012103128",
+   "members": [
+    "0363100012103128",
+    "0363100012129784"
+   ],
+   "numbers": [
+    688,
+    728
+   ],
+   "lengthM": 15.2
+  },
+  {
+   "id": "reigersbergen-730-730",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012082703",
+   "members": [
+    "0363100012082703"
+   ],
+   "numbers": [
+    730,
+    730
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "reigersbergen-760-760",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012126136",
+   "members": [
+    "0363100012126136"
+   ],
+   "numbers": [
+    760,
+    760
+   ],
+   "lengthM": 3
+  },
+  {
+   "id": "reigersbergen-732-758",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012080804",
+   "members": [
+    "0363100012080804"
+   ],
+   "numbers": [
+    732,
+    758
+   ],
+   "lengthM": 4.5
+  },
+  {
+   "id": "reigersbergen-762-824",
+   "street": "Van Reigersbergenstraat",
+   "side": "even",
+   "seed": "0363100012069855",
+   "members": [
+    "0363100012069855"
+   ],
+   "numbers": [
+    762,
+    824
+   ],
+   "lengthM": 1.3
+  },
+  {
+   "id": "reigersbergen-825-922",
+   "street": "Van Reigersbergenstraat",
+   "side": "odd",
+   "seed": "0363100012086878",
+   "members": [
+    "0363100012086878"
+   ],
+   "numbers": [
+    825,
+    922
+   ],
+   "lengthM": 15.8
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012112373",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    2,
+    4,
+    6
+   ],
+   "otherStreets": {
+    "Zaagmolenstraat": [
+     25
+    ]
+   },
+   "side": "even",
+   "builtYear": 1920,
+   "storeys3dbag": 4,
+   "units": 29,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 33.4,
+   "eavesM": 12.6,
+   "ridgeM": 13.4,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119981.72,
+    487915.33
+   ]
+  },
+  {
+   "pandId": "0363100012238387",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    12,
+    14,
+    16,
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119961.48,
+    487865.86
+   ]
+  },
+  {
+   "pandId": "0363100012238382",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119918.34,
+    487846.53
+   ]
+  },
+  {
+   "pandId": "0363100012238384",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119914.02,
+    487836
+   ]
+  },
+  {
+   "pandId": "0363100012238385",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119916.15,
+    487841.19
+   ]
+  },
+  {
+   "pandId": "0363100012238388",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 10.7,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119907.61,
+    487820.35
+   ]
+  },
+  {
+   "pandId": "0363100012238389",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119909.77,
+    487825.62
+   ]
+  },
+  {
+   "pandId": "0363100012238390",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 12.8,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119911.9,
+    487830.81
+   ]
+  },
+  {
+   "pandId": "0363100012238351",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14,
+    16,
+    18,
+    20,
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 21.1,
+   "eavesM": 15.6,
+   "ridgeM": 17,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119954.2,
+    487848.24
+   ]
+  },
+  {
+   "pandId": "0363100012238386",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119922.66,
+    487851.05
+   ]
+  },
+  {
+   "pandId": "0363100012238391",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119924.81,
+    487856.31
+   ]
+  },
+  {
+   "pandId": "0363100012238392",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119926.97,
+    487861.57
+   ]
+  },
+  {
+   "pandId": "0363100012238393",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119929.12,
+    487866.83
+   ]
+  },
+  {
+   "pandId": "0363100012243955",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119949.19,
+    487835.65
+   ]
+  },
+  {
+   "pandId": "0363100012243960",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119946.92,
+    487830.12
+   ]
+  },
+  {
+   "pandId": "0363100012243968",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119944.65,
+    487824.6
+   ]
+  },
+  {
+   "pandId": "0363100012244015",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119942.39,
+    487819.07
+   ]
+  },
+  {
+   "pandId": "0363100012243965",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119940.12,
+    487813.55
+   ]
+  },
+  {
+   "pandId": "0363100012117498",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    34,
+    36,
+    38,
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 0,
+   "units": 37,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 18.3,
+   "eavesM": 13.5,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119935.51,
+    487802.32
+   ]
+  },
+  {
+   "pandId": "0363100012238383",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    34,
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2010,
+   "storeys3dbag": 4,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 54.8,
+   "eavesM": 11,
+   "ridgeM": 12,
+   "roofMaxM": 12.2,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119894.07,
+    487787.3
+   ]
+  },
+  {
+   "pandId": "0363100012243846",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2013,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119937.85,
+    487808.03
+   ]
+  },
+  {
+   "pandId": "0363100012243845",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119935.55,
+    487802.41
+   ]
+  },
+  {
+   "pandId": "0363100012243844",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119933.2,
+    487796.69
+   ]
+  },
+  {
+   "pandId": "0363100012113687",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119930.9,
+    487791.08
+   ]
+  },
+  {
+   "pandId": "0363100012078245",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119928.63,
+    487785.54
+   ]
+  },
+  {
+   "pandId": "0363100012091744",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.379
+   ],
+   "frontMidRD": [
+    119926.35,
+    487779.99
+   ]
+  },
+  {
+   "pandId": "0363100012099406",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119924.07,
+    487774.44
+   ]
+  },
+  {
+   "pandId": "0363100012243974",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.1,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119921.8,
+    487768.89
+   ]
+  },
+  {
+   "pandId": "0363100012243962",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2013,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119919.52,
+    487763.34
+   ]
+  },
+  {
+   "pandId": "0363100012243971",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119917.24,
+    487757.79
+   ]
+  },
+  {
+   "pandId": "0363100012243953",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119914.96,
+    487752.24
+   ]
+  },
+  {
+   "pandId": "0363100012097064",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    56,
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 13.7,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119911.55,
+    487743.91
+   ]
+  },
+  {
+   "pandId": "0363100012095635",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.7,
+   "ridgeM": 17.6,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.925,
+    -0.38
+   ],
+   "frontMidRD": [
+    119908.11,
+    487735.53
+   ]
+  },
+  {
+   "pandId": "0363100012167215",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "sportfunctie"
+   ],
+   "frontWidthM": 24.6,
+   "eavesM": 4.6,
+   "ridgeM": 7.4,
+   "roofMaxM": 7.4,
+   "normal": [
+    0.846,
+    -0.533
+   ],
+   "frontMidRD": [
+    119884.97,
+    487748.26
+   ]
+  },
+  {
+   "pandId": "0363100012214303",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "factsError": "No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159733",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012096312",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1631,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 4.8,
+   "ridgeM": 13.1,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.994,
+    0.105
+   ],
+   "frontMidRD": [
+    119848.68,
+    487714.08
+   ]
+  },
+  {
+   "pandId": "0363100012158370",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "factsError": "No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012236753",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    108
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1917,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "kantoorfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 14,
+   "eavesM": 12.4,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    119885.38,
+    487680.18
+   ]
+  },
+  {
+   "pandId": "0363100012233544",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    110,
+    112
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1917,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 16,
+   "eavesM": 16.1,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    119879.65,
+    487666.27
+   ]
+  },
+  {
+   "pandId": "0363100012237116",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    114
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2006,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 19.6,
+   "eavesM": 15.6,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.927,
+    -0.376
+   ],
+   "frontMidRD": [
+    119872.84,
+    487649.83
+   ]
+  },
+  {
+   "pandId": "0363100012236984",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    116,
+    118
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2006,
+   "storeys3dbag": 4,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 3.7,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.883,
+    -0.47
+   ],
+   "frontMidRD": [
+    119838.72,
+    487654.08
+   ]
+  },
+  {
+   "pandId": "0363100012233631",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    120
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1917,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 3.4,
+   "ridgeM": 13.8,
+   "roofMaxM": 13.9,
+   "normal": [
+    0.883,
+    -0.47
+   ],
+   "frontMidRD": [
+    119836.45,
+    487649.82
+   ]
+  },
+  {
+   "pandId": "0363100012143493",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    122,
+    124,
+    126,
+    128
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1934,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.9,
+   "eavesM": 15.1,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    119865.37,
+    487631.57
+   ]
+  },
+  {
+   "pandId": "0363100012236281",
+   "street": "Gillis van Ledenberchstraat",
+   "numbers": [
+    130
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1917,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 16.1,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.924,
+    -0.383
+   ],
+   "frontMidRD": [
+    119856.12,
+    487622.51
+   ]
+  },
+  {
+   "pandId": "0363100012148379",
+   "street": "Tweede Hugo de Grootstraat",
+   "numbers": [
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97
+   ],
+   "otherStreets": {
+    "Van Reigersbergenstraat": [
+     2
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1995,
+   "storeys3dbag": 5,
+   "units": 43,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "overige gebruiksfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 14.2,
+   "eavesM": 8.2,
+   "ridgeM": 19.2,
+   "roofMaxM": 19,
+   "normal": [
+    0.412,
+    0.911
+   ],
+   "frontMidRD": [
+    119848.87,
+    487578.07
+   ]
+  },
+  {
+   "pandId": "0363100012236745",
+   "street": "Tweede Hugo de Grootstraat",
+   "numbers": [
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80
+   ],
+   "otherStreets": {
+    "Gillis van Ledenberchstraat": [
+     132,
+     134
+    ]
+   },
+   "side": "even",
+   "builtYear": 1933,
+   "storeys3dbag": 5,
+   "units": 41,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "winkelfunctie,woonfunctie",
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 44.3,
+   "eavesM": 16.3,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.384,
+    -0.923
+   ],
+   "frontMidRD": [
+    119829.35,
+    487615.78
+   ]
+  },
+  {
+   "pandId": "0363100012214280",
+   "street": "Tweede Hugo de Grootstraat",
+   "numbers": [
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1917,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "logiesfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 6.3,
+   "ridgeM": 7.4,
+   "roofMaxM": 7.2,
+   "normal": [
+    -0.478,
+    -0.879
+   ],
+   "frontMidRD": [
+    119792.5,
+    487633.75
+   ]
+  },
+  {
+   "pandId": "0363100012065603",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 0,
+   "units": 28,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 19.6,
+   "ridgeM": 23.1,
+   "roofMaxM": 23.1,
+   "normal": [
+    0.571,
+    -0.821
+   ],
+   "frontMidRD": [
+    119776.64,
+    487539.11
+   ]
+  },
+  {
+   "pandId": "0363100012078592",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 14.5,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.897,
+    0.442
+   ],
+   "frontMidRD": [
+    119791.18,
+    487541.19
+   ]
+  },
+  {
+   "pandId": "0363100012105271",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.443,
+    0.897
+   ],
+   "frontMidRD": [
+    119819.81,
+    487535.8
+   ]
+  },
+  {
+   "pandId": "0363100012082280",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.8,
+   "eavesM": 11.7,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.7,
+   "normal": [
+    0.919,
+    -0.393
+   ],
+   "frontMidRD": [
+    119829.99,
+    487509.5
+   ]
+  },
+  {
+   "pandId": "0363100012114065",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    162,
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 11.8,
+   "ridgeM": 11.9,
+   "roofMaxM": 11.8,
+   "normal": [
+    -0.39,
+    -0.921
+   ],
+   "frontMidRD": [
+    119818.4,
+    487489.72
+   ]
+  },
+  {
+   "pandId": "0363100012134308",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    178,
+    180,
+    182,
+    184,
+    186,
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202,
+    204,
+    206,
+    208,
+    210,
+    212,
+    214,
+    216,
+    218,
+    220,
+    222,
+    224,
+    226,
+    228,
+    230,
+    232,
+    234,
+    236,
+    238,
+    240,
+    242,
+    244,
+    246,
+    248
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 0,
+   "units": 36,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 25.3,
+   "ridgeM": 28.9,
+   "roofMaxM": 28.9,
+   "normal": [
+    0.574,
+    -0.819
+   ],
+   "frontMidRD": [
+    119750.35,
+    487483.74
+   ]
+  },
+  {
+   "pandId": "0363100012108051",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    250,
+    252,
+    254,
+    256,
+    258,
+    260,
+    262,
+    264,
+    266,
+    268,
+    270,
+    272,
+    274,
+    276,
+    278,
+    280,
+    282
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 4,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 14.5,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.898,
+    0.44
+   ],
+   "frontMidRD": [
+    119770.31,
+    487489.75
+   ]
+  },
+  {
+   "pandId": "0363100012121031",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    284,
+    286,
+    288,
+    290,
+    292,
+    294,
+    296,
+    298,
+    300,
+    302,
+    304,
+    306,
+    308,
+    310,
+    312,
+    314
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 14.6,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.442,
+    0.897
+   ],
+   "frontMidRD": [
+    119798.94,
+    487484.38
+   ]
+  },
+  {
+   "pandId": "0363100012087535",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    316,
+    318,
+    320,
+    322,
+    326,
+    328,
+    330
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.8,
+   "eavesM": 11.7,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.7,
+   "normal": [
+    0.919,
+    -0.393
+   ],
+   "frontMidRD": [
+    119809.12,
+    487458.05
+   ]
+  },
+  {
+   "pandId": "0363100012124271",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    332,
+    334,
+    336,
+    338,
+    340,
+    342,
+    344,
+    346
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 11.9,
+   "ridgeM": 12,
+   "roofMaxM": 11.9,
+   "normal": [
+    -0.396,
+    -0.918
+   ],
+   "frontMidRD": [
+    119797.52,
+    487438.29
+   ]
+  },
+  {
+   "pandId": "0363100012148234",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    348,
+    350,
+    352,
+    354,
+    356,
+    358,
+    360,
+    362,
+    364,
+    366,
+    368
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 14.6,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.904,
+    -0.427
+   ],
+   "frontMidRD": [
+    119792.84,
+    487421.73
+   ]
+  },
+  {
+   "pandId": "0363100012115688",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    370,
+    372,
+    374,
+    376,
+    378,
+    380,
+    382,
+    384,
+    386,
+    388,
+    390
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.7,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.533,
+    0.846
+   ],
+   "frontMidRD": [
+    119777.69,
+    487433.31
+   ]
+  },
+  {
+   "pandId": "0363100012222950",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    371
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "No footprint edge faces Van Reigersbergenstraat"
+  },
+  {
+   "pandId": "0363100012138688",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    392,
+    394,
+    396,
+    398,
+    400,
+    402,
+    404,
+    406,
+    408,
+    410,
+    412,
+    414
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 11.7,
+   "ridgeM": 11.9,
+   "roofMaxM": 11.7,
+   "normal": [
+    -0.641,
+    0.768
+   ],
+   "frontMidRD": [
+    119747.02,
+    487449.03
+   ]
+  },
+  {
+   "pandId": "0363100012096039",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    416,
+    418,
+    420,
+    422,
+    424,
+    426,
+    428,
+    430,
+    432,
+    434,
+    436,
+    438
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 14.6,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    119776.27,
+    487397.47
+   ]
+  },
+  {
+   "pandId": "0363100012081097",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    440,
+    442,
+    444,
+    446,
+    448,
+    450,
+    452,
+    454,
+    456,
+    458,
+    460
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.427,
+    0.904
+   ],
+   "frontMidRD": [
+    119760.13,
+    487403.82
+   ]
+  },
+  {
+   "pandId": "0363100012064442",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    462,
+    464,
+    466,
+    468,
+    470,
+    472,
+    474,
+    476,
+    478,
+    480,
+    482,
+    484
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 11.7,
+   "ridgeM": 12,
+   "roofMaxM": 11.8,
+   "normal": [
+    0.684,
+    0.729
+   ],
+   "frontMidRD": [
+    119734.56,
+    487419.09
+   ]
+  },
+  {
+   "pandId": "0363100012116611",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    486,
+    488,
+    490,
+    492,
+    494,
+    496,
+    498,
+    500,
+    502,
+    504,
+    506,
+    508,
+    510,
+    512,
+    514,
+    516,
+    518,
+    520,
+    522,
+    524,
+    526,
+    528,
+    530,
+    532,
+    534,
+    536,
+    538,
+    540,
+    542,
+    544,
+    546,
+    548
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 0,
+   "units": 32,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 22.6,
+   "ridgeM": 26.1,
+   "roofMaxM": 26.1,
+   "normal": [
+    0.539,
+    -0.842
+   ],
+   "frontMidRD": [
+    119721.98,
+    487436.38
+   ]
+  },
+  {
+   "pandId": "0363100012146211",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    550,
+    552,
+    554,
+    556,
+    558,
+    560,
+    562,
+    564,
+    566,
+    568,
+    570
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.7,
+   "eavesM": 14.6,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.427,
+    0.904
+   ],
+   "frontMidRD": [
+    119761.73,
+    487369.42
+   ]
+  },
+  {
+   "pandId": "0363100012114314",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    572,
+    574,
+    576,
+    578,
+    580,
+    582,
+    584,
+    586,
+    588,
+    590
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.262,
+    0.965
+   ],
+   "frontMidRD": [
+    119747.09,
+    487372.24
+   ]
+  },
+  {
+   "pandId": "0363100012071113",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    592
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 11.6,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.6,
+   "normal": [
+    0.259,
+    0.966
+   ],
+   "frontMidRD": [
+    119733.17,
+    487375.99
+   ]
+  },
+  {
+   "pandId": "0363100012063408",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    594,
+    596,
+    598,
+    600,
+    602,
+    604,
+    606,
+    608,
+    610,
+    612,
+    614,
+    616,
+    618,
+    620
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.1,
+   "eavesM": 11.7,
+   "ridgeM": 11.9,
+   "roofMaxM": 11.7,
+   "normal": [
+    0.263,
+    0.965
+   ],
+   "frontMidRD": [
+    119725.49,
+    487381.4
+   ]
+  },
+  {
+   "pandId": "0363100012066087",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    622
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3,
+   "eavesM": 11.5,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.5,
+   "normal": [
+    -0.956,
+    0.295
+   ],
+   "frontMidRD": [
+    119708.35,
+    487386.3
+   ]
+  },
+  {
+   "pandId": "0363100012151725",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    624,
+    626,
+    628,
+    630,
+    634,
+    636,
+    638,
+    640,
+    642,
+    644,
+    646,
+    648,
+    650,
+    652,
+    654,
+    656,
+    658,
+    660,
+    662,
+    664,
+    666,
+    668,
+    670,
+    672,
+    674,
+    676,
+    678,
+    680,
+    682,
+    684,
+    686
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 31,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 22.7,
+   "ridgeM": 26,
+   "roofMaxM": 26,
+   "normal": [
+    0.568,
+    -0.823
+   ],
+   "frontMidRD": [
+    119694.41,
+    487386.49
+   ]
+  },
+  {
+   "pandId": "0363100012103128",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    688,
+    690,
+    692,
+    694,
+    696,
+    698,
+    700,
+    702,
+    704,
+    706,
+    708
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 14.7,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.429,
+    0.903
+   ],
+   "frontMidRD": [
+    119746.53,
+    487340.27
+   ]
+  },
+  {
+   "pandId": "0363100012129784",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    710,
+    712,
+    714,
+    716,
+    718,
+    720,
+    722,
+    724,
+    726,
+    728
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.082,
+    0.997
+   ],
+   "frontMidRD": [
+    119729.87,
+    487340.87
+   ]
+  },
+  {
+   "pandId": "0363100012082703",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    730
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 11.6,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.6,
+   "normal": [
+    0.082,
+    0.997
+   ],
+   "frontMidRD": [
+    119715.46,
+    487342.05
+   ]
+  },
+  {
+   "pandId": "0363100012080804",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    732,
+    734,
+    736,
+    738,
+    740,
+    742,
+    744,
+    746,
+    748,
+    750,
+    752,
+    754,
+    756,
+    758
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 11.7,
+   "ridgeM": 11.9,
+   "roofMaxM": 11.7,
+   "normal": [
+    -0.904,
+    -0.427
+   ],
+   "frontMidRD": [
+    119692.02,
+    487339.27
+   ]
+  },
+  {
+   "pandId": "0363100012126136",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    760
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3,
+   "eavesM": 11.6,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.6,
+   "normal": [
+    -0.992,
+    0.123
+   ],
+   "frontMidRD": [
+    119689.21,
+    487347.74
+   ]
+  },
+  {
+   "pandId": "0363100012069855",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    762,
+    764,
+    766,
+    768,
+    770,
+    772,
+    774,
+    776,
+    778,
+    780,
+    782,
+    784,
+    786,
+    788,
+    790,
+    792,
+    794,
+    796,
+    798,
+    800,
+    802,
+    804,
+    806,
+    808,
+    810,
+    812,
+    814,
+    816,
+    818,
+    820,
+    822,
+    824
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 32,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 1.3,
+   "eavesM": 22.4,
+   "ridgeM": 25.8,
+   "roofMaxM": 25.8,
+   "normal": [
+    0.996,
+    -0.094
+   ],
+   "frontMidRD": [
+    119673.83,
+    487336.93
+   ]
+  },
+  {
+   "pandId": "0363100012086878",
+   "street": "Van Reigersbergenstraat",
+   "numbers": [
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846,
+    847,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    880,
+    881,
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    894,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 98,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie,gezondheidszorgfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 15.8,
+   "eavesM": 12.4,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.458,
+    0.889
+   ],
+   "frontMidRD": [
+    119662.09,
+    487302.27
+   ]
+  }
+ ]
+}

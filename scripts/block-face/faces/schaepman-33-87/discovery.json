@@ -1,0 +1,562 @@
+{
+ "street": "Schaepmanstraat",
+ "seed": "0363100012065708",
+ "members": [
+  "0363100012065708",
+  "0363100012122711",
+  "0363100012117636",
+  "0363100012146087",
+  "0363100012139640"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012243778 47.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012139640 (face continues: 110642)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012067809",
+   "reason": "frontage 60.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "frontage 40.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012069354",
+   "reason": "frontage 43.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012069971",
+   "reason": "frontage 31.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012071912",
+   "reason": "frontage 79.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012072349",
+   "reason": "frontage 66.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012074557",
+   "reason": "frontage 36.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012074734",
+   "reason": "frontage 49.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "frontage 71.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012077697",
+   "reason": "frontage 35.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012079546",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012122434"
+  },
+  {
+   "pandId": "0363100012081225",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012078521"
+  },
+  {
+   "pandId": "0363100012081851",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012074663"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012084174",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012070283"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "frontage 60.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "frontage 60.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012091496",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012074663"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012097121",
+   "reason": "frontage 78.5 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012099456",
+   "reason": "frontage 43.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012100041",
+   "reason": "frontage 31.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "frontage 71.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "frontage 79.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "frontage 60.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012105216",
+   "reason": "frontage 51.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012109168",
+   "reason": "frontage 51.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "frontage 60.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "frontage 79.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012113425",
+   "reason": "frontage 77.5 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012113484",
+   "reason": "frontage 63.2 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012114337",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012105201"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "frontage 85.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "frontage 85.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012105201"
+  },
+  {
+   "pandId": "0363100012120305",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012110642"
+  },
+  {
+   "pandId": "0363100012120924",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "frontage 44.5 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012121644",
+   "reason": "frontage 46.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012124644",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012109556"
+  },
+  {
+   "pandId": "0363100012125325",
+   "reason": "frontage 54.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012125687",
+   "reason": "frontage 76.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012126567",
+   "reason": "frontage 81.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "frontage 92.0 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012131323",
+   "reason": "frontage 46.2 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "frontage 60.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012132286",
+   "reason": "frontage 42.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012132327",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012067155"
+  },
+  {
+   "pandId": "0363100012133131",
+   "reason": "frontage 57.0 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012133155",
+   "reason": "frontage 41.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012133817",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012109556"
+  },
+  {
+   "pandId": "0363100012135408",
+   "reason": "frontage 79.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "frontage 35.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012142448",
+   "reason": "frontage 72.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 82.0 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "frontage 60.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012149781",
+   "reason": "frontage 68.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012151390",
+   "reason": "frontage 37.5 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012155015",
+   "reason": "frontage 61.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012133193"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012133193"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "frontage 30.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "no frontage on Schaepmanstraat: No footprint edge faces Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "frontage 83.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212451",
+   "reason": "frontage 41.1 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212452",
+   "reason": "frontage 41.1 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212453",
+   "reason": "frontage 41.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212454",
+   "reason": "frontage 41.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212456",
+   "reason": "frontage 41.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212457",
+   "reason": "frontage 41.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212458",
+   "reason": "frontage 41.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012212460",
+   "reason": "frontage 37.8 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012214778",
+   "reason": "frontage 88.7 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012214779",
+   "reason": "frontage 90.1 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "frontage 83.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012222664",
+   "reason": "frontage 41.3 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012222665",
+   "reason": "frontage 71.6 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "frontage 85.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "frontage 77.1 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012133193"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012133193"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "frontage 31.0 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "frontage 32.9 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012234604",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012146087"
+  },
+  {
+   "pandId": "0363100012234612",
+   "reason": "sightline to Schaepmanstraat crosses 0363100012117636"
+  },
+  {
+   "pandId": "0363100012242444",
+   "reason": "frontage 55.0 m from Schaepmanstraat"
+  },
+  {
+   "pandId": "0363100012061960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067144",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069991",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074663",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074839",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079445",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090370",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106259",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114647",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125714",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133180",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138606",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233444",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237330",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012065708",
+   "alongM": 0,
+   "widthM": 7.53,
+   "eavesM": 12.87,
+   "roofMaxM": 18.07,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012122711",
+   "alongM": 6.67,
+   "widthM": 5.81,
+   "eavesM": 12.87,
+   "roofMaxM": 17.99,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117636",
+   "alongM": 10.89,
+   "widthM": 2.63,
+   "eavesM": 12.87,
+   "roofMaxM": 17.99,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146087",
+   "alongM": 19.87,
+   "widthM": 2.68,
+   "eavesM": 15.3,
+   "roofMaxM": 18.04,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139640",
+   "alongM": 24.12,
+   "widthM": 5.82,
+   "eavesM": 12.94,
+   "roofMaxM": 18.03,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  }
+ ]
+}

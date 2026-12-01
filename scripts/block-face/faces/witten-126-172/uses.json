@@ -1,0 +1,222 @@
+{
+ "street": "De Wittenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069353",
+   "addresses": [
+    "De Wittenstraat 158",
+    "De Wittenstraat 160",
+    "De Wittenstraat 162",
+    "De Wittenstraat 164",
+    "De Wittenstraat 166",
+    "De Wittenstraat 168",
+    "De Wittenstraat 170",
+    "De Wittenstraat 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000956468"
+    },
+    {
+     "address": "De Wittenstraat 164",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956470"
+    },
+    {
+     "address": "De Wittenstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000956472"
+    },
+    {
+     "address": "De Wittenstraat 170",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000956473"
+    },
+    {
+     "address": "De Wittenstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000956469"
+    },
+    {
+     "address": "De Wittenstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000956471"
+    },
+    {
+     "address": "De Wittenstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000956467"
+    },
+    {
+     "address": "De Wittenstraat 172",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000956474"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154846",
+   "addresses": [
+    "De Wittenstraat 142",
+    "De Wittenstraat 144",
+    "De Wittenstraat 146",
+    "De Wittenstraat 148",
+    "De Wittenstraat 150",
+    "De Wittenstraat 152",
+    "De Wittenstraat 154",
+    "De Wittenstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000956460"
+    },
+    {
+     "address": "De Wittenstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000956461"
+    },
+    {
+     "address": "De Wittenstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000956462"
+    },
+    {
+     "address": "De Wittenstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000956463"
+    },
+    {
+     "address": "De Wittenstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956464"
+    },
+    {
+     "address": "De Wittenstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956465"
+    },
+    {
+     "address": "De Wittenstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000956466"
+    },
+    {
+     "address": "De Wittenstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000956459"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122895",
+   "addresses": [
+    "De Wittenstraat 126",
+    "De Wittenstraat 128",
+    "De Wittenstraat 130",
+    "De Wittenstraat 132",
+    "De Wittenstraat 134",
+    "De Wittenstraat 136",
+    "De Wittenstraat 138",
+    "De Wittenstraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000956453"
+    },
+    {
+     "address": "De Wittenstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000956454"
+    },
+    {
+     "address": "De Wittenstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000956455"
+    },
+    {
+     "address": "De Wittenstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956456"
+    },
+    {
+     "address": "De Wittenstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956457"
+    },
+    {
+     "address": "De Wittenstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000956451"
+    },
+    {
+     "address": "De Wittenstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000956458"
+    },
+    {
+     "address": "De Wittenstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000956452"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12014949256,
+     "lngLat": [
+      4.8772509,
+      52.3823761
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

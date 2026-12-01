@@ -1,0 +1,73 @@
+{
+ "street": "Hobbemastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236123",
+   "addresses": [
+    "Hobbemastraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemastraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000667931"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157537",
+   "addresses": [
+    "Hobbemastraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemastraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 340,
+     "bagId": "0363010000667927"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156112",
+   "addresses": [
+    "Hobbemastraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemastraat 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000667925"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237305",
+   "addresses": [
+    "Hobbemastraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemastraat 2",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 775,
+     "bagId": "0363010001025194"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

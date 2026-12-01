@@ -1,0 +1,469 @@
+{
+ "street": "Van Reenenstraat",
+ "seed": "0363100012099658",
+ "members": [
+  "0363100012099658",
+  "0363100012082118",
+  "0363100012121239",
+  "0363100012068720"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012144707 16.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065708",
+   "reason": "frontage 32.8 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012067155",
+   "reason": "frontage 51.6 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012069991",
+   "reason": "frontage 48.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012070283",
+   "reason": "frontage 87.9 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012074663",
+   "reason": "frontage 71.2 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012074839",
+   "reason": "frontage 68.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012079348",
+   "reason": "frontage 60.0 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "frontage 92.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012080171",
+   "reason": "frontage 68.0 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "frontage 49.9 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "frontage 73.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "frontage 83.6 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012084174",
+   "reason": "frontage 93.0 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012205289"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "frontage 87.2 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012086704",
+   "reason": "frontage 57.0 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 82.7 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "frontage 82.6 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "frontage 82.6 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "frontage 90.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "frontage 85.9 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012091496",
+   "reason": "frontage 83.8 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012092032",
+   "reason": "frontage 56.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012205292"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012205291"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "frontage 38.2 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012105201",
+   "reason": "frontage 46.9 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "frontage 88.7 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "frontage 84.8 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "frontage 58.2 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012107564",
+   "reason": "frontage 62.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012110642",
+   "reason": "frontage 33.0 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "frontage 83.2 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012112525",
+   "reason": "frontage 65.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012114337",
+   "reason": "frontage 37.6 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012076192"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "frontage 83.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012117636",
+   "reason": "frontage 45.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012136905"
+  },
+  {
+   "pandId": "0363100012120305",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012099456"
+  },
+  {
+   "pandId": "0363100012120309",
+   "reason": "frontage 92.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012205295"
+  },
+  {
+   "pandId": "0363100012122711",
+   "reason": "frontage 46.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012125714",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "frontage 94.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "frontage 32.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "frontage 83.8 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012205290"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "frontage 83.9 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "frontage 82.9 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "frontage 83.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012139640",
+   "reason": "frontage 46.6 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012205290"
+  },
+  {
+   "pandId": "0363100012146087",
+   "reason": "frontage 45.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "frontage 44.1 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "frontage 47.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "frontage 50.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "frontage 102.7 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012214783",
+   "reason": "frontage 98.0 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "frontage 48.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "frontage 49.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012218919",
+   "reason": "frontage 47.7 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012218920",
+   "reason": "frontage 50.7 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012218921",
+   "reason": "frontage 46.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012230537",
+   "reason": "frontage 92.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012201938"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012201938"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "sightline to Van Reenenstraat crosses 0363100012201938"
+  },
+  {
+   "pandId": "0363100012234604",
+   "reason": "frontage 36.4 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012234612",
+   "reason": "frontage 36.5 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "frontage 56.3 m from Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012243778",
+   "reason": "no frontage on Van Reenenstraat: No footprint edge faces Van Reenenstraat"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099456",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012099658",
+   "alongM": 0,
+   "widthM": 4.3,
+   "eavesM": 2.63,
+   "roofMaxM": 7.01,
+   "storeys3dbag": 2,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012082118",
+   "alongM": 7.8,
+   "widthM": 4.19,
+   "eavesM": 2.62,
+   "roofMaxM": 7.05,
+   "storeys3dbag": 2,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012121239",
+   "alongM": 15.55,
+   "widthM": 4.19,
+   "eavesM": 2.61,
+   "roofMaxM": 7.02,
+   "storeys3dbag": 2,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012068720",
+   "alongM": 23.29,
+   "widthM": 4.2,
+   "eavesM": 2.64,
+   "roofMaxM": 7.04,
+   "storeys3dbag": 2,
+   "builtYear": 1998,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "street": "Van Beuningenplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082780",
+   "addresses": [
+    "Van Beuningenplein 71",
+    "Van Beuningenplein 73",
+    "Van Beuningenplein 75",
+    "Van Beuningenplein 77",
+    "Van Beuningenplein 79",
+    "Van Beuningenplein 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 71",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000835086"
+    },
+    {
+     "address": "Van Beuningenplein 73",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000835088"
+    },
+    {
+     "address": "Van Beuningenplein 75",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000835089"
+    },
+    {
+     "address": "Van Beuningenplein 77",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835091"
+    },
+    {
+     "address": "Van Beuningenplein 79",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835092"
+    },
+    {
+     "address": "Van Beuningenplein 81",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835094"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074645",
+   "addresses": [
+    "Van Beuningenplein 83",
+    "Van Beuningenplein 85",
+    "Van Beuningenplein 87",
+    "Van Beuningenplein 89",
+    "Van Beuningenplein 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 83",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835096"
+    },
+    {
+     "address": "Van Beuningenplein 85",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000835098"
+    },
+    {
+     "address": "Van Beuningenplein 87",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000835100"
+    },
+    {
+     "address": "Van Beuningenplein 89",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000835102"
+    },
+    {
+     "address": "Van Beuningenplein 91",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000835104"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101389",
+   "addresses": [
+    "Van Beuningenplein 95",
+    "Van Beuningenplein 97",
+    "Van Beuningenplein 99",
+    "Van Beuningenplein 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 95",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000835107"
+    },
+    {
+     "address": "Van Beuningenplein 99",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000835111"
+    },
+    {
+     "address": "Van Beuningenplein 101",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000835113"
+    },
+    {
+     "address": "Van Beuningenplein 97",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000835109"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012242444",
+   "addresses": [
+    "Van Beuningenplein 93",
+    "Van Beuningenplein 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 93",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 338,
+     "bagId": "0363010000835105"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113425",
+   "addresses": [
+    "Van Beuningenplein 105",
+    "Van Beuningenplein 107",
+    "Van Beuningenplein 109",
+    "Van Beuningenplein 111",
+    "Van Beuningenplein 113",
+    "Van Beuningenplein 115",
+    "Van Beuningenplein 117",
+    "Van Beuningenplein 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 107",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000835119"
+    },
+    {
+     "address": "Van Beuningenplein 109",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000835121"
+    },
+    {
+     "address": "Van Beuningenplein 111",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000835122"
+    },
+    {
+     "address": "Van Beuningenplein 115",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000835126"
+    },
+    {
+     "address": "Van Beuningenplein 117",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000835128"
+    },
+    {
+     "address": "Van Beuningenplein 119",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000835130"
+    },
+    {
+     "address": "Van Beuningenplein 105",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835117"
+    },
+    {
+     "address": "Van Beuningenplein 113",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000835124"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126567",
+   "addresses": [
+    "Van Beuningenplein 121",
+    "Van Beuningenplein 123",
+    "Van Beuningenplein 125",
+    "Van Beuningenplein 127",
+    "Van Beuningenplein 129",
+    "Van Beuningenplein 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 123",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000835134"
+    },
+    {
+     "address": "Van Beuningenplein 129",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000835140"
+    },
+    {
+     "address": "Van Beuningenplein 131",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000835142"
+    },
+    {
+     "address": "Van Beuningenplein 121",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000835132"
+    },
+    {
+     "address": "Van Beuningenplein 125",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000835136"
+    },
+    {
+     "address": "Van Beuningenplein 127",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000835138"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

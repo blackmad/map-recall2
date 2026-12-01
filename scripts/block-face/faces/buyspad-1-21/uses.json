@@ -1,0 +1,104 @@
+{
+ "street": "Buyspad",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086087",
+   "addresses": [
+    "Buyspad 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buyspad 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001014092"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083932",
+   "addresses": [
+    "Buyspad 3",
+    "Buyspad 5",
+    "Buyspad 7",
+    "Buyspad 9",
+    "Buyspad 11",
+    "Buyspad 13",
+    "Buyspad 15",
+    "Buyspad 17",
+    "Buyspad 19",
+    "Buyspad 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buyspad 3",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014093"
+    },
+    {
+     "address": "Buyspad 5",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014094"
+    },
+    {
+     "address": "Buyspad 7",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014095"
+    },
+    {
+     "address": "Buyspad 9",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014097"
+    },
+    {
+     "address": "Buyspad 11",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014098"
+    },
+    {
+     "address": "Buyspad 13",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014100"
+    },
+    {
+     "address": "Buyspad 15",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014101"
+    },
+    {
+     "address": "Buyspad 17",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014103"
+    },
+    {
+     "address": "Buyspad 19",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014105"
+    },
+    {
+     "address": "Buyspad 21",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014107"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

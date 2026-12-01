@@ -1,0 +1,412 @@
+{
+ "street": "Eerste Nassaustraat",
+ "seed": "0363100012236945",
+ "members": [
+  "0363100012236945",
+  "0363100012192707",
+  "0363100012237030",
+  "0363100012108770"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012236945 (face continues: 151785)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012156653 27.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061440",
+   "reason": "frontage 60.8 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012063147",
+   "reason": "frontage 38.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012064452",
+   "reason": "frontage 121.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012074850",
+   "reason": "frontage 31.7 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012086223",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012130780"
+  },
+  {
+   "pandId": "0363100012118411",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012108770"
+  },
+  {
+   "pandId": "0363100012118843",
+   "reason": "frontage 43.5 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012124403",
+   "reason": "frontage 46.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012130780",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012156653"
+  },
+  {
+   "pandId": "0363100012142931",
+   "reason": "frontage 33.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012152892",
+   "reason": "frontage 47.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012153053",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012151785"
+  },
+  {
+   "pandId": "0363100012153187",
+   "reason": "frontage 37.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012153285",
+   "reason": "frontage 53.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012154374",
+   "reason": "frontage 81.0 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012155826",
+   "reason": "frontage 36.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012155865",
+   "reason": "frontage 64.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156016",
+   "reason": "frontage 40.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156250",
+   "reason": "frontage 46.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156826",
+   "reason": "frontage 70.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156862",
+   "reason": "frontage 42.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156980",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012146757"
+  },
+  {
+   "pandId": "0363100012157359",
+   "reason": "frontage 32.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012157629",
+   "reason": "frontage 76.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012158560",
+   "reason": "frontage 121.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012158897",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012159330"
+  },
+  {
+   "pandId": "0363100012159585",
+   "reason": "frontage 131.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012159807",
+   "reason": "frontage 69.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012159975",
+   "reason": "frontage 58.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012160234",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012158897"
+  },
+  {
+   "pandId": "0363100012161203",
+   "reason": "frontage 34.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012161863",
+   "reason": "frontage 121.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012161864",
+   "reason": "frontage 121.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012163438",
+   "reason": "frontage 58.6 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012163542",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012158897"
+  },
+  {
+   "pandId": "0363100012163611",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012151785"
+  },
+  {
+   "pandId": "0363100012163809",
+   "reason": "frontage 86.5 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012163987",
+   "reason": "frontage 75.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012165450",
+   "reason": "frontage 82.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012165722",
+   "reason": "frontage 64.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012165834",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012163269"
+  },
+  {
+   "pandId": "0363100012165974",
+   "reason": "frontage 137.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012166244",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012151785"
+  },
+  {
+   "pandId": "0363100012166836",
+   "reason": "frontage 30.9 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012166896",
+   "reason": "frontage 52.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012167032",
+   "reason": "frontage 127.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012167371",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012146757"
+  },
+  {
+   "pandId": "0363100012168672",
+   "reason": "frontage 60.7 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012168673",
+   "reason": "frontage 60.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012168674",
+   "reason": "frontage 60.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012173380",
+   "reason": "frontage 71.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012173381",
+   "reason": "frontage 68.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012173382",
+   "reason": "frontage 65.6 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012173445",
+   "reason": "frontage 63.5 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012173446",
+   "reason": "frontage 61.8 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012183995",
+   "reason": "frontage 77.0 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012192329",
+   "reason": "frontage 46.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012202121",
+   "reason": "frontage 40.7 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012208510",
+   "reason": "frontage 36.6 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012214796",
+   "reason": "sightline to Eerste Nassaustraat crosses 0363100012166225"
+  },
+  {
+   "pandId": "0363100012218295",
+   "reason": "frontage 58.2 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012223296",
+   "reason": "frontage 37.0 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012225420",
+   "reason": "no frontage on Eerste Nassaustraat: No footprint edge faces Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012231097",
+   "reason": "frontage 46.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012232492",
+   "reason": "frontage 64.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012233537",
+   "reason": "frontage 88.1 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236026",
+   "reason": "frontage 36.7 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236888",
+   "reason": "frontage 88.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236951",
+   "reason": "frontage 74.4 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012255056",
+   "reason": "frontage 57.3 m from Eerste Nassaustraat"
+  },
+  {
+   "pandId": "0363100012087750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146757",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156202",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163147",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163269",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163456",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165298",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165683",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166633",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236945",
+   "alongM": 0,
+   "widthM": 12.96,
+   "eavesM": 15.06,
+   "roofMaxM": 15.07,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012192707",
+   "alongM": 7.8,
+   "widthM": 2.65,
+   "eavesM": 3.93,
+   "roofMaxM": 4.02,
+   "storeys3dbag": 0,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237030",
+   "alongM": 34.21,
+   "widthM": 50.17,
+   "eavesM": 15,
+   "roofMaxM": 19.45,
+   "storeys3dbag": 0,
+   "builtYear": 1896,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012108770",
+   "alongM": 68.72,
+   "widthM": 18.84,
+   "eavesM": 14,
+   "roofMaxM": 14,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": []
+  }
+ ]
+}

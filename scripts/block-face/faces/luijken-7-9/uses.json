@@ -1,0 +1,34 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118374",
+   "addresses": [
+    "Jan Luijkenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 365,
+     "bagId": "0363010000979788"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135386",
+   "addresses": [
+    "Jan Luijkenstraat 9"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

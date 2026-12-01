@@ -1,0 +1,1427 @@
+{
+ "street": "Wichersstraat",
+ "seed": "0363100012240951",
+ "members": [
+  "0363100012240949",
+  "0363100012240950",
+  "0363100012240952",
+  "0363100012240951"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062538",
+   "reason": "frontage 31.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012063099",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012065708",
+   "reason": "frontage 170.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012067155",
+   "reason": "frontage 183.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012068431",
+   "reason": "frontage 115.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012069991",
+   "reason": "frontage 149.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "frontage 100.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012070283",
+   "reason": "frontage 195.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012071545",
+   "reason": "frontage 114.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012074067",
+   "reason": "frontage 69.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012074839",
+   "reason": "frontage 179.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "frontage 119.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012076887",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012077697",
+   "reason": "frontage 153.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012078521",
+   "reason": "frontage 208.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012078535",
+   "reason": "frontage 132.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079348",
+   "reason": "frontage 69.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079524",
+   "reason": "frontage 94.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079698",
+   "reason": "frontage 183.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012080171",
+   "reason": "frontage 69.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012080315",
+   "reason": "frontage 95.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012080643",
+   "reason": "frontage 82.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "frontage 81.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012083825",
+   "reason": "frontage 69.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012062230",
+   "reason": "frontage 165.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012062644",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012063004",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012063655",
+   "reason": "frontage 171.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012063971",
+   "reason": "frontage 179.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012066756",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012068143",
+   "reason": "frontage 182.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012076415",
+   "reason": "frontage 153.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012076846",
+   "reason": "frontage 162.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012077276",
+   "reason": "frontage 200.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012078028",
+   "reason": "frontage 145.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012078245",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079409",
+   "reason": "frontage 213.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079609",
+   "reason": "frontage 205.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079654",
+   "reason": "frontage 185.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012079667",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012080591",
+   "reason": "frontage 176.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012080971",
+   "reason": "frontage 173.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012082928",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012083932",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012084074",
+   "reason": "frontage 45.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "frontage 142.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "frontage 125.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "frontage 43.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012086704",
+   "reason": "frontage 69.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 44.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "frontage 43.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012087596",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "frontage 43.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012088003",
+   "reason": "frontage 136.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012089238",
+   "reason": "frontage 69.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012090509",
+   "reason": "frontage 39.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012091573",
+   "reason": "frontage 214.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012091635",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012092032",
+   "reason": "frontage 69.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012093244",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012095141",
+   "reason": "frontage 147.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "frontage 130.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012097121",
+   "reason": "frontage 114.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012097976",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012098975",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012099456",
+   "reason": "frontage 141.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "frontage 110.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "frontage 119.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "frontage 113.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012102163",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "sightline to Wichersstraat crosses 0363100012240951"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012103125",
+   "reason": "frontage 142.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "frontage 94.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012084063",
+   "reason": "frontage 197.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012085153",
+   "reason": "frontage 138.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012086087",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012087997",
+   "reason": "frontage 160.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012089036",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012090065",
+   "reason": "frontage 143.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012091744",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012092812",
+   "reason": "frontage 151.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012093320",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012095858",
+   "reason": "frontage 191.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012096842",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012097760",
+   "reason": "frontage 169.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012098068",
+   "reason": "frontage 134.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012099406",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012102459",
+   "reason": "frontage 187.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012103415",
+   "reason": "frontage 207.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012103920",
+   "reason": "frontage 133.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012104326",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012104580",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012104724",
+   "reason": "frontage 126.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012105201",
+   "reason": "frontage 183.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012107043",
+   "reason": "frontage 158.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "frontage 44.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012107201",
+   "reason": "frontage 208.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012107564",
+   "reason": "frontage 69.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012109556",
+   "reason": "frontage 183.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012110642",
+   "reason": "frontage 170.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012110699",
+   "reason": "frontage 174.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012111892",
+   "reason": "frontage 187.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012112373",
+   "reason": "frontage 83.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "frontage 113.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012112525",
+   "reason": "frontage 69.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012113188",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "sightline to Wichersstraat crosses 0363100012103015"
+  },
+  {
+   "pandId": "0363100012114337",
+   "reason": "frontage 173.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "frontage 107.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012115163",
+   "reason": "frontage 208.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012116986",
+   "reason": "frontage 116.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012117636",
+   "reason": "frontage 183.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "frontage 107.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "frontage 66.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "frontage 163.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012120305",
+   "reason": "frontage 155.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012120687",
+   "reason": "frontage 146.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "frontage 135.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012121962",
+   "reason": "frontage 108.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012104430",
+   "reason": "frontage 202.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012106033",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012110905",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012111830",
+   "reason": "frontage 188.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012113687",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012115240",
+   "reason": "frontage 133.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012115796",
+   "reason": "frontage 162.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012116800",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "frontage 97.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012117517",
+   "reason": "frontage 190.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012119164",
+   "reason": "frontage 194.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012122263",
+   "reason": "frontage 154.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012122434",
+   "reason": "frontage 208.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012122662",
+   "reason": "frontage 101.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012122711",
+   "reason": "frontage 184.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012124644",
+   "reason": "frontage 173.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012125714",
+   "reason": "frontage 190.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012127839",
+   "reason": "frontage 208.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "frontage 101.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "frontage 117.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012130110",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012130589",
+   "reason": "frontage 157.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "frontage 122.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012132718",
+   "reason": "frontage 154.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012132803",
+   "reason": "frontage 88.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012133817",
+   "reason": "frontage 163.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012134894",
+   "reason": "frontage 208.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012135348",
+   "reason": "frontage 35.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012135507",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012136744",
+   "reason": "sightline to Wichersstraat crosses 0363100012240949"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "frontage 153.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "frontage 33.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012138606",
+   "reason": "frontage 208.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012138938",
+   "reason": "frontage 45.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012139640",
+   "reason": "frontage 184.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012141239",
+   "reason": "frontage 43.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012142579",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 79.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012146087",
+   "reason": "frontage 183.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012146680",
+   "reason": "frontage 120.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "frontage 125.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012146833",
+   "reason": "frontage 139.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012123870",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012124396",
+   "reason": "frontage 136.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012125244",
+   "reason": "frontage 167.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012125419",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012126612",
+   "reason": "frontage 188.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012130868",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012140238",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012142476",
+   "reason": "frontage 161.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012143287",
+   "reason": "frontage 193.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012144128",
+   "reason": "frontage 140.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012145455",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012145552",
+   "reason": "frontage 191.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012148890",
+   "reason": "frontage 210.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012149559",
+   "reason": "frontage 152.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012151155",
+   "reason": "frontage 81.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012151909",
+   "reason": "frontage 89.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "frontage 88.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012155250",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "frontage 94.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "frontage 92.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012188298",
+   "reason": "frontage 31.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012201614",
+   "reason": "frontage 110.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012201615",
+   "reason": "frontage 137.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012201616",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "frontage 141.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "frontage 100.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "frontage 119.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "frontage 122.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "frontage 124.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "frontage 126.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "frontage 117.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "frontage 131.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "frontage 113.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012209871",
+   "reason": "frontage 89.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012149958",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012151991",
+   "reason": "frontage 148.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012155170",
+   "reason": "frontage 187.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012167215",
+   "reason": "frontage 164.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184487",
+   "reason": "frontage 182.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184488",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184489",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184490",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184491",
+   "reason": "frontage 175.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012184492",
+   "reason": "frontage 176.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012185745",
+   "reason": "frontage 156.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012189193",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012190731",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012193521",
+   "reason": "frontage 165.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012197130",
+   "reason": "frontage 150.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012197132",
+   "reason": "frontage 150.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012197508",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012197546",
+   "reason": "frontage 152.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012202381",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012203479",
+   "reason": "frontage 159.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012204847",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205076",
+   "reason": "frontage 169.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012205077",
+   "reason": "frontage 170.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012210515",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "frontage 94.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "frontage 92.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217673",
+   "reason": "frontage 139.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217674",
+   "reason": "frontage 112.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217675",
+   "reason": "frontage 114.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217676",
+   "reason": "frontage 125.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217677",
+   "reason": "frontage 127.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217678",
+   "reason": "frontage 137.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217679",
+   "reason": "frontage 150.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217680",
+   "reason": "frontage 152.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012218919",
+   "reason": "frontage 123.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012218920",
+   "reason": "frontage 123.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012218921",
+   "reason": "frontage 118.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "frontage 113.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012223836",
+   "reason": "frontage 143.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "frontage 110.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "frontage 119.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "frontage 100.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012230537",
+   "reason": "frontage 196.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012233428",
+   "reason": "frontage 154.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012233552",
+   "reason": "frontage 163.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "frontage 155.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "frontage 155.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "frontage 155.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "frontage 155.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012234604",
+   "reason": "frontage 174.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012234612",
+   "reason": "frontage 174.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012210503",
+   "reason": "frontage 60.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012210584",
+   "reason": "frontage 140.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012212761",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012212782",
+   "reason": "frontage 156.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012212783",
+   "reason": "frontage 159.0 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012214474",
+   "reason": "frontage 164.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012225158",
+   "reason": "frontage 167.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012225160",
+   "reason": "frontage 162.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012225161",
+   "reason": "frontage 163.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012225286",
+   "reason": "frontage 153.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012225947",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012233426",
+   "reason": "frontage 161.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012233498",
+   "reason": "frontage 131.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012233554",
+   "reason": "frontage 160.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012235285",
+   "reason": "frontage 151.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012235286",
+   "reason": "frontage 151.6 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012235700",
+   "reason": "frontage 174.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "frontage 87.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012236880",
+   "reason": "frontage 133.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012236972",
+   "reason": "frontage 139.3 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012236990",
+   "reason": "frontage 130.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012240957",
+   "reason": "frontage 35.7 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "sightline to Wichersstraat crosses 0363100012240955"
+  },
+  {
+   "pandId": "0363100012243778",
+   "reason": "frontage 163.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012237181",
+   "reason": "frontage 129.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012237260",
+   "reason": "frontage 129.8 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012237319",
+   "reason": "frontage 160.9 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238351",
+   "reason": "frontage 110.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238382",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238383",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238384",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238385",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238386",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238387",
+   "reason": "frontage 80.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238388",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238389",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238390",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238391",
+   "reason": "frontage 90.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238392",
+   "reason": "frontage 87.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012238393",
+   "reason": "frontage 84.4 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "frontage 48.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "frontage 34.5 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243844",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243845",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243846",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243955",
+   "reason": "frontage 120.1 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243960",
+   "reason": "frontage 123.2 m from Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243962",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243965",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243968",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243971",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012243974",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012244015",
+   "reason": "no frontage on Wichersstraat: No footprint edge faces Wichersstraat"
+  },
+  {
+   "pandId": "0363100012062013",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112067",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012240949",
+   "alongM": -65.02,
+   "widthM": 54.65,
+   "eavesM": 12.71,
+   "roofMaxM": 16.68,
+   "storeys3dbag": 5,
+   "builtYear": 2014,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012240950",
+   "alongM": -31.18,
+   "widthM": 13.04,
+   "eavesM": 12.58,
+   "roofMaxM": 16.51,
+   "storeys3dbag": 0,
+   "builtYear": 2014,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012240952",
+   "alongM": -18.18,
+   "widthM": 12.95,
+   "eavesM": 12.91,
+   "roofMaxM": 16.5,
+   "storeys3dbag": 0,
+   "builtYear": 2014,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012240951",
+   "alongM": 0,
+   "widthM": 23.41,
+   "eavesM": 12.64,
+   "roofMaxM": 16.55,
+   "storeys3dbag": 5,
+   "builtYear": 2014,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

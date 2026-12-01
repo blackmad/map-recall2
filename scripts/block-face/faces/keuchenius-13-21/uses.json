@@ -1,0 +1,74 @@
+{
+ "street": "Eerste Keucheniusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012073504",
+   "addresses": [
+    "Eerste Keucheniusstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000547096"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074349",
+   "addresses": [
+    "Eerste Keucheniusstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000547106"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089678",
+   "addresses": [
+    "Eerste Keucheniusstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000547113"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236946",
+   "addresses": [
+    "Eerste Keucheniusstraat 19",
+    "Eerste Keucheniusstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010003701813"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "street": "Hobbemastraat",
+ "seed": "0363100012233471",
+ "members": [
+  "0363100012233471",
+  "0363100012151887"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012151887 (face continues: 148313)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066258",
+   "reason": "frontage 36.7 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012085844",
+   "reason": "frontage 33.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012117119",
+   "reason": "frontage 48.1 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012138862",
+   "reason": "frontage 60.4 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012155608",
+   "reason": "frontage 80.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012156546",
+   "reason": "frontage 73.2 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012158084",
+   "reason": "sightline to Hobbemastraat crosses 0363100012089604"
+  },
+  {
+   "pandId": "0363100012161669",
+   "reason": "frontage 54.8 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012162066",
+   "reason": "frontage 61.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012162488",
+   "reason": "frontage 66.8 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012087499",
+   "reason": "sightline to Hobbemastraat crosses 0363100012148313"
+  },
+  {
+   "pandId": "0363100012089604",
+   "reason": "sightline to Hobbemastraat crosses 0363100012237305"
+  },
+  {
+   "pandId": "0363100012089719",
+   "reason": "frontage 31.7 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012152416",
+   "reason": "sightline to Hobbemastraat crosses 0363100012166357"
+  },
+  {
+   "pandId": "0363100012152826",
+   "reason": "frontage 34.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012152889",
+   "reason": "sightline to Hobbemastraat crosses 0363100012157642"
+  },
+  {
+   "pandId": "0363100012153202",
+   "reason": "frontage 55.4 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012153801",
+   "reason": "frontage 54.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012154288",
+   "reason": "frontage 41.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012155485",
+   "reason": "sightline to Hobbemastraat crosses 0363100012152416"
+  },
+  {
+   "pandId": "0363100012156234",
+   "reason": "frontage 51.6 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012156466",
+   "reason": "frontage 70.8 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012157150",
+   "reason": "sightline to Hobbemastraat crosses 0363100012165990"
+  },
+  {
+   "pandId": "0363100012157173",
+   "reason": "frontage 37.7 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012157259",
+   "reason": "frontage 56.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012157642",
+   "reason": "sightline to Hobbemastraat crosses 0363100012159989"
+  },
+  {
+   "pandId": "0363100012158245",
+   "reason": "frontage 66.0 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012158410",
+   "reason": "frontage 56.7 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012159279",
+   "reason": "frontage 50.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012159765",
+   "reason": "sightline to Hobbemastraat crosses 0363100012152889"
+  },
+  {
+   "pandId": "0363100012160173",
+   "reason": "frontage 41.8 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012160305",
+   "reason": "sightline to Hobbemastraat crosses 0363100012155334"
+  },
+  {
+   "pandId": "0363100012160688",
+   "reason": "frontage 76.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012161102",
+   "reason": "frontage 58.9 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012161425",
+   "reason": "frontage 69.2 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012161472",
+   "reason": "frontage 75.9 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012161508",
+   "reason": "frontage 48.1 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012161791",
+   "reason": "frontage 41.1 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012162498",
+   "reason": "frontage 79.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012162787",
+   "reason": "frontage 44.8 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012163397",
+   "reason": "frontage 31.4 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012163825",
+   "reason": "sightline to Hobbemastraat crosses 0363100012152416"
+  },
+  {
+   "pandId": "0363100012166143",
+   "reason": "frontage 54.2 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012205536",
+   "reason": "frontage 58.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012209233",
+   "reason": "frontage 45.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012230690",
+   "reason": "frontage 69.4 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012236696",
+   "reason": "frontage 87.0 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012163842",
+   "reason": "frontage 48.2 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012163937",
+   "reason": "frontage 38.2 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012164343",
+   "reason": "frontage 86.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012164620",
+   "reason": "sightline to Hobbemastraat crosses 0363100012157150"
+  },
+  {
+   "pandId": "0363100012165601",
+   "reason": "sightline to Hobbemastraat crosses 0363100012152416"
+  },
+  {
+   "pandId": "0363100012165827",
+   "reason": "sightline to Hobbemastraat crosses 0363100012155334"
+  },
+  {
+   "pandId": "0363100012165945",
+   "reason": "sightline to Hobbemastraat crosses 0363100012157150"
+  },
+  {
+   "pandId": "0363100012166302",
+   "reason": "frontage 74.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012166348",
+   "reason": "frontage 62.5 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012166899",
+   "reason": "frontage 86.4 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012168683",
+   "reason": "frontage 46.1 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012168687",
+   "reason": "frontage 49.2 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012168689",
+   "reason": "frontage 79.0 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012169473",
+   "reason": "frontage 96.9 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012196740",
+   "reason": "frontage 34.8 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012205515",
+   "reason": "frontage 58.6 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012210137",
+   "reason": "frontage 34.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012233530",
+   "reason": "sightline to Hobbemastraat crosses 0363100012148313"
+  },
+  {
+   "pandId": "0363100012236673",
+   "reason": "frontage 65.3 m from Hobbemastraat"
+  },
+  {
+   "pandId": "0363100012155334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159368",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012215801",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236123",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237305",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012233471",
+   "alongM": 0,
+   "widthM": 54.91,
+   "eavesM": 17.32,
+   "roofMaxM": 29.64,
+   "storeys3dbag": 0,
+   "builtYear": 1930,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012151887",
+   "alongM": 29.94,
+   "widthM": 4.97,
+   "eavesM": 4.17,
+   "roofMaxM": 4.32,
+   "storeys3dbag": 0,
+   "builtYear": 1916,
+   "uncertainty": []
+  }
+ ]
+}

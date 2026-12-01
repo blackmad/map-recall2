@@ -1,0 +1,644 @@
+{
+ "street": "De Wittenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118411",
+   "addresses": [
+    "De Wittenstraat 61A",
+    "De Wittenstraat 61B",
+    "De Wittenstraat 61C",
+    "De Wittenstraat 61D",
+    "De Wittenstraat 61E",
+    "De Wittenstraat 63A",
+    "De Wittenstraat 63B",
+    "De Wittenstraat 63C",
+    "De Wittenstraat 63D",
+    "De Wittenstraat 63E",
+    "De Wittenstraat 63F"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619935"
+    },
+    {
+     "address": "De Wittenstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619936"
+    },
+    {
+     "address": "De Wittenstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619937"
+    },
+    {
+     "address": "De Wittenstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000619938"
+    },
+    {
+     "address": "De Wittenstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619947"
+    },
+    {
+     "address": "De Wittenstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619948"
+    },
+    {
+     "address": "De Wittenstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619949"
+    },
+    {
+     "address": "De Wittenstraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619950"
+    },
+    {
+     "address": "De Wittenstraat 63E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000619951"
+    },
+    {
+     "address": "De Wittenstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000988501"
+    },
+    {
+     "address": "De Wittenstraat 63F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988502"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074850",
+   "addresses": [
+    "De Wittenstraat 65A",
+    "De Wittenstraat 65B",
+    "De Wittenstraat 65C",
+    "De Wittenstraat 65D",
+    "De Wittenstraat 65E",
+    "De Wittenstraat 65F",
+    "De Wittenstraat 67A",
+    "De Wittenstraat 67B",
+    "De Wittenstraat 67C",
+    "De Wittenstraat 67D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000619956"
+    },
+    {
+     "address": "De Wittenstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619957"
+    },
+    {
+     "address": "De Wittenstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619958"
+    },
+    {
+     "address": "De Wittenstraat 65D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619959"
+    },
+    {
+     "address": "De Wittenstraat 65E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000619960"
+    },
+    {
+     "address": "De Wittenstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619965"
+    },
+    {
+     "address": "De Wittenstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619966"
+    },
+    {
+     "address": "De Wittenstraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619967"
+    },
+    {
+     "address": "De Wittenstraat 67D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619968"
+    },
+    {
+     "address": "De Wittenstraat 65F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000988503"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124403",
+   "addresses": [
+    "De Wittenstraat 69A",
+    "De Wittenstraat 69B",
+    "De Wittenstraat 69C",
+    "De Wittenstraat 69D",
+    "De Wittenstraat 71A",
+    "De Wittenstraat 71B",
+    "De Wittenstraat 71C",
+    "De Wittenstraat 71D",
+    "De Wittenstraat 71E"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619973"
+    },
+    {
+     "address": "De Wittenstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619974"
+    },
+    {
+     "address": "De Wittenstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619977"
+    },
+    {
+     "address": "De Wittenstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619978"
+    },
+    {
+     "address": "De Wittenstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000619983"
+    },
+    {
+     "address": "De Wittenstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619984"
+    },
+    {
+     "address": "De Wittenstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619985"
+    },
+    {
+     "address": "De Wittenstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619986"
+    },
+    {
+     "address": "De Wittenstraat 71E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619987"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061440",
+   "addresses": [
+    "De Wittenstraat 73A",
+    "De Wittenstraat 73B",
+    "De Wittenstraat 73C",
+    "De Wittenstraat 73",
+    "De Wittenstraat 75A",
+    "De Wittenstraat 75B",
+    "De Wittenstraat 75C",
+    "De Wittenstraat 75",
+    "De Wittenstraat 77A",
+    "De Wittenstraat 77B",
+    "De Wittenstraat 77C",
+    "De Wittenstraat 77",
+    "De Wittenstraat 79A",
+    "De Wittenstraat 79B",
+    "De Wittenstraat 79C",
+    "De Wittenstraat 79",
+    "De Wittenstraat 81A",
+    "De Wittenstraat 81B",
+    "De Wittenstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948788"
+    },
+    {
+     "address": "De Wittenstraat 75A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948789"
+    },
+    {
+     "address": "De Wittenstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948790"
+    },
+    {
+     "address": "De Wittenstraat 79A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948791"
+    },
+    {
+     "address": "De Wittenstraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948792"
+    },
+    {
+     "address": "De Wittenstraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983639"
+    },
+    {
+     "address": "De Wittenstraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983640"
+    },
+    {
+     "address": "De Wittenstraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983641"
+    },
+    {
+     "address": "De Wittenstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983642"
+    },
+    {
+     "address": "De Wittenstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983644"
+    },
+    {
+     "address": "De Wittenstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983646"
+    },
+    {
+     "address": "De Wittenstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983647"
+    },
+    {
+     "address": "De Wittenstraat 81A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983648"
+    },
+    {
+     "address": "De Wittenstraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983649"
+    },
+    {
+     "address": "De Wittenstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012141875"
+    },
+    {
+     "address": "De Wittenstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012141876"
+    },
+    {
+     "address": "De Wittenstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012141877"
+    },
+    {
+     "address": "De Wittenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012141874"
+    },
+    {
+     "address": "De Wittenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012141873"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236951",
+   "addresses": [
+    "De Wittenstraat 85A",
+    "De Wittenstraat 85B",
+    "De Wittenstraat 85C",
+    "De Wittenstraat 85D",
+    "De Wittenstraat 85E",
+    "De Wittenstraat 87A",
+    "De Wittenstraat 87B",
+    "De Wittenstraat 87C",
+    "De Wittenstraat 87D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620023"
+    },
+    {
+     "address": "De Wittenstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620024"
+    },
+    {
+     "address": "De Wittenstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620025"
+    },
+    {
+     "address": "De Wittenstraat 85D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620026"
+    },
+    {
+     "address": "De Wittenstraat 85E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000620027"
+    },
+    {
+     "address": "De Wittenstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620028"
+    },
+    {
+     "address": "De Wittenstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620029"
+    },
+    {
+     "address": "De Wittenstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620030"
+    },
+    {
+     "address": "De Wittenstraat 87D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000620031"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237192",
+   "addresses": [
+    "De Wittenstraat 89A",
+    "De Wittenstraat 89B",
+    "De Wittenstraat 89C",
+    "De Wittenstraat 89D",
+    "De Wittenstraat 91A",
+    "De Wittenstraat 91B",
+    "De Wittenstraat 91C",
+    "De Wittenstraat 91D",
+    "De Wittenstraat 91E",
+    "De Wittenstraat 93A",
+    "De Wittenstraat 93B",
+    "De Wittenstraat 93C",
+    "De Wittenstraat 93D",
+    "De Wittenstraat 95A",
+    "De Wittenstraat 95B",
+    "De Wittenstraat 95C",
+    "De Wittenstraat 95D",
+    "De Wittenstraat 95F",
+    "De Wittenstraat 95E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 24",
+     "use": "winkelfunctie",
+     "areaM2": 218,
+     "bagId": "0363010000552836"
+    },
+    {
+     "address": "De Wittenstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000620032"
+    },
+    {
+     "address": "De Wittenstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000620039"
+    },
+    {
+     "address": "De Wittenstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000620040"
+    },
+    {
+     "address": "De Wittenstraat 89D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000620041"
+    },
+    {
+     "address": "De Wittenstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000620042"
+    },
+    {
+     "address": "De Wittenstraat 91B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000620043"
+    },
+    {
+     "address": "De Wittenstraat 91C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000620044"
+    },
+    {
+     "address": "De Wittenstraat 91D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000620045"
+    },
+    {
+     "address": "De Wittenstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000620046"
+    },
+    {
+     "address": "De Wittenstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000620047"
+    },
+    {
+     "address": "De Wittenstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000620048"
+    },
+    {
+     "address": "De Wittenstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000620049"
+    },
+    {
+     "address": "De Wittenstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000620050"
+    },
+    {
+     "address": "De Wittenstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000620051"
+    },
+    {
+     "address": "De Wittenstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000620052"
+    },
+    {
+     "address": "De Wittenstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000620053"
+    },
+    {
+     "address": "De Wittenstraat 95F",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000620054"
+    },
+    {
+     "address": "De Wittenstraat 91E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000988504"
+    },
+    {
+     "address": "De Wittenstraat 95E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000988505"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11271483598,
+     "lngLat": [
+      4.8781353,
+      52.3826866
+     ],
+     "tags": {
+      "brand": "Zeeman",
+      "brand:website": "https://www.zeeman.com",
+      "brand:wikidata": "Q184399",
+      "brand:wikipedia": "nl:Zeeman (winkel)",
+      "name": "Zeeman",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-17:00",
+      "shop": "clothes",
+      "website": "https://www.zeeman.com/nl/store/amsterdam-nassau-2e-nassaustraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12080523630,
+     "lngLat": [
+      4.8780091,
+      52.3827181
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.6
+    }
+   ]
+  }
+ ]
+}

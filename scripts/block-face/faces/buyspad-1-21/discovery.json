@@ -1,0 +1,169 @@
+{
+ "street": "Buyspad",
+ "seed": "0363100012086087",
+ "members": [
+  "0363100012086087",
+  "0363100012083932"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012086087 (face continues: 110905)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012149958 35.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062013",
+   "reason": "frontage 71.5 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "sightline to Buyspad crosses 0363100012241004"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012240957",
+   "reason": "frontage 40.3 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "sightline to Buyspad crosses 0363100012240953"
+  },
+  {
+   "pandId": "0363100012062644",
+   "reason": "frontage 60.6 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012079667",
+   "reason": "sightline to Buyspad crosses 0363100012149958"
+  },
+  {
+   "pandId": "0363100012095635",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012097064",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "frontage 52.7 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012128139",
+   "reason": "frontage 108.3 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012130868",
+   "reason": "frontage 34.6 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012140238",
+   "reason": "frontage 75.1 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012167215",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012197508",
+   "reason": "sightline to Buyspad crosses 0363100012083932"
+  },
+  {
+   "pandId": "0363100012202381",
+   "reason": "frontage 58.1 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012204847",
+   "reason": "frontage 30.7 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012210503",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012210584",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012214302",
+   "reason": "frontage 96.1 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012214303",
+   "reason": "frontage 113.6 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012238383",
+   "reason": "frontage 52.7 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012238388",
+   "reason": "frontage 47.9 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012238389",
+   "reason": "frontage 48.3 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012238390",
+   "reason": "frontage 49.3 m from Buyspad"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "sightline to Buyspad crosses 0363100012241004"
+  },
+  {
+   "pandId": "0363100012243953",
+   "reason": "no frontage on Buyspad: No footprint edge faces Buyspad"
+  },
+  {
+   "pandId": "0363100012210514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012086087",
+   "alongM": 0,
+   "widthM": 4.52,
+   "eavesM": 4.4,
+   "roofMaxM": 30.93,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012083932",
+   "alongM": 17.61,
+   "widthM": 27.51,
+   "eavesM": 7.29,
+   "roofMaxM": 8.92,
+   "storeys3dbag": 0,
+   "builtYear": 2003,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

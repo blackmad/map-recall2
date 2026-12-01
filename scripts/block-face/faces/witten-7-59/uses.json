@@ -1,0 +1,225 @@
+{
+ "street": "Korte De Wittenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124512",
+   "addresses": [
+    "Korte De Wittenstraat 7",
+    "Korte De Wittenstraat 13",
+    "Korte De Wittenstraat 15",
+    "Korte De Wittenstraat 17",
+    "Korte De Wittenstraat 19",
+    "Korte De Wittenstraat 21",
+    "Korte De Wittenstraat 23",
+    "Korte De Wittenstraat 25",
+    "Korte De Wittenstraat 27",
+    "Korte De Wittenstraat 29",
+    "Korte De Wittenstraat 31",
+    "Korte De Wittenstraat 33",
+    "Korte De Wittenstraat 35",
+    "Korte De Wittenstraat 37",
+    "Korte De Wittenstraat 39",
+    "Korte De Wittenstraat 41",
+    "Korte De Wittenstraat 43",
+    "Korte De Wittenstraat 45",
+    "Korte De Wittenstraat 47",
+    "Korte De Wittenstraat 49",
+    "Korte De Wittenstraat 51",
+    "Korte De Wittenstraat 53",
+    "Korte De Wittenstraat 55",
+    "Korte De Wittenstraat 57",
+    "Korte De Wittenstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte De Wittenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000544495"
+    },
+    {
+     "address": "Korte De Wittenstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000834183"
+    },
+    {
+     "address": "Korte De Wittenstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000867371"
+    },
+    {
+     "address": "Korte De Wittenstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000955486"
+    },
+    {
+     "address": "Korte De Wittenstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000955487"
+    },
+    {
+     "address": "Korte De Wittenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000955488"
+    },
+    {
+     "address": "Korte De Wittenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000955489"
+    },
+    {
+     "address": "Korte De Wittenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000955490"
+    },
+    {
+     "address": "Korte De Wittenstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955491"
+    },
+    {
+     "address": "Korte De Wittenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955492"
+    },
+    {
+     "address": "Korte De Wittenstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955493"
+    },
+    {
+     "address": "Korte De Wittenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955494"
+    },
+    {
+     "address": "Korte De Wittenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955495"
+    },
+    {
+     "address": "Korte De Wittenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955496"
+    },
+    {
+     "address": "Korte De Wittenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955497"
+    },
+    {
+     "address": "Korte De Wittenstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955498"
+    },
+    {
+     "address": "Korte De Wittenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000955499"
+    },
+    {
+     "address": "Korte De Wittenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000955501"
+    },
+    {
+     "address": "Korte De Wittenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000955502"
+    },
+    {
+     "address": "Korte De Wittenstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000955503"
+    },
+    {
+     "address": "Korte De Wittenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000955504"
+    },
+    {
+     "address": "Korte De Wittenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000955506"
+    },
+    {
+     "address": "Korte De Wittenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000955507"
+    },
+    {
+     "address": "Korte De Wittenstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000955508"
+    },
+    {
+     "address": "Korte De Wittenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000955509"
+    }
+   ],
+   "units": 25,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124834",
+   "addresses": [
+    "Korte De Wittenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte De Wittenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000955500"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068417",
+   "addresses": [
+    "Korte De Wittenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte De Wittenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000955505"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "street": "Donker Curtiusstraat",
+ "seed": "0363100012113799",
+ "members": [
+  "0363100012103015",
+  "0363100012113799"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012103015 (face continues: 240951)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012113799 (face continues: 138348)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062013",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012062538",
+   "reason": "frontage 97.4 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012074067",
+   "reason": "frontage 88.3 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012079348",
+   "reason": "frontage 66.1 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "frontage 79.9 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012079524",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012080171",
+   "reason": "frontage 83.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "frontage 34.7 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012116726"
+  },
+  {
+   "pandId": "0363100012084074",
+   "reason": "frontage 97.6 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "frontage 66.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012086704",
+   "reason": "frontage 57.9 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 30.2 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "frontage 40.1 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "frontage 36.0 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012090509",
+   "reason": "frontage 99.6 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "frontage 75.4 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "frontage 62.3 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012092032",
+   "reason": "frontage 62.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012144707"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "frontage 71.0 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "frontage 57.7 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012107564",
+   "reason": "frontage 71.8 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012112067",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012097976"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "frontage 48.9 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012112525",
+   "reason": "frontage 77.8 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "frontage 42.4 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "frontage 84.3 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012083411"
+  },
+  {
+   "pandId": "0363100012130110",
+   "reason": "frontage 93.1 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012132803",
+   "reason": "frontage 91.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012135348",
+   "reason": "frontage 97.2 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "frontage 53.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012136744",
+   "reason": "frontage 98.0 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "frontage 44.7 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012141239",
+   "reason": "frontage 88.7 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012151155",
+   "reason": "frontage 89.2 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012138348"
+  },
+  {
+   "pandId": "0363100012188298",
+   "reason": "frontage 63.2 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "frontage 31.8 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "frontage 30.4 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012113799"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "sightline to Donker Curtiusstraat crosses 0363100012103015"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "frontage 102.8 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012240949",
+   "reason": "frontage 57.6 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012240950",
+   "reason": "frontage 44.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012240952",
+   "reason": "frontage 31.6 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "frontage 60.2 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "frontage 47.3 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "frontage 34.3 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012149958",
+   "reason": "no frontage on Donker Curtiusstraat: No footprint edge faces Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012238387",
+   "reason": "frontage 48.7 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012238393",
+   "reason": "frontage 45.5 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "frontage 34.6 m from Donker Curtiusstraat"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012103015",
+   "alongM": -6.21,
+   "widthM": 6.32,
+   "eavesM": 15.02,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 5,
+   "builtYear": 1937,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012113799",
+   "alongM": 0,
+   "widthM": 6.09,
+   "eavesM": 15,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 5,
+   "builtYear": 1937,
+   "uncertainty": []
+  }
+ ]
+}

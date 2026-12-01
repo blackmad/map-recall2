@@ -1,0 +1,997 @@
+{
+ "street": "Visseringstraat",
+ "seed": "0363100012149958",
+ "members": [
+  "0363100012149958",
+  "0363100012079667",
+  "0363100012130868",
+  "0363100012062644",
+  "0363100012140238"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012240949 54.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062013",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "frontage 53.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012074067",
+   "reason": "frontage 32.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012079348",
+   "reason": "frontage 53.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "frontage 30.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012079524",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012080171",
+   "reason": "frontage 36.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012080315",
+   "reason": "frontage 37.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012080643",
+   "reason": "sightline to Visseringstraat crosses 0363100012089238"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "frontage 64.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "frontage 124.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012084074",
+   "reason": "sightline to Visseringstraat crosses 0363100012138938"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "frontage 43.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012086704",
+   "reason": "frontage 64.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 79.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "frontage 70.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012087596",
+   "reason": "frontage 68.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "frontage 74.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "frontage 74.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "frontage 34.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "frontage 48.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012092032",
+   "reason": "frontage 59.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012097121",
+   "reason": "frontage 56.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012063004",
+   "reason": "frontage 145.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012066756",
+   "reason": "frontage 132.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012069106",
+   "reason": "frontage 139.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012070765",
+   "reason": "frontage 130.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012078245",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012082928",
+   "reason": "frontage 126.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012083882",
+   "reason": "frontage 175.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012083932",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012086087",
+   "reason": "sightline to Visseringstraat crosses 0363100012140238"
+  },
+  {
+   "pandId": "0363100012089036",
+   "reason": "frontage 130.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012091744",
+   "reason": "frontage 107.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012092812",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012093320",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012094166",
+   "reason": "frontage 116.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012095635",
+   "reason": "frontage 80.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012096312",
+   "reason": "frontage 57.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012097064",
+   "reason": "frontage 79.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012097369",
+   "reason": "frontage 124.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012097976",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "frontage 142.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "frontage 68.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "frontage 63.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "frontage 98.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "frontage 79.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "frontage 69.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012103920",
+   "reason": "frontage 75.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "frontage 39.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "frontage 52.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012107564",
+   "reason": "frontage 47.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "frontage 83.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012112067",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012112373",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "frontage 61.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012112525",
+   "reason": "frontage 40.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "frontage 98.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "frontage 58.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012121962",
+   "reason": "frontage 49.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012122662",
+   "reason": "frontage 43.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "sightline to Visseringstraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "frontage 118.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "frontage 85.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012130110",
+   "reason": "sightline to Visseringstraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012132803",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "frontage 56.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012099406",
+   "reason": "frontage 100.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012102459",
+   "reason": "frontage 132.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012102987",
+   "reason": "frontage 116.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012103957",
+   "reason": "frontage 116.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012106033",
+   "reason": "frontage 139.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012110842",
+   "reason": "frontage 118.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012110905",
+   "reason": "sightline to Visseringstraat crosses 0363100012086087"
+  },
+  {
+   "pandId": "0363100012113687",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012116800",
+   "reason": "frontage 135.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012119296",
+   "reason": "frontage 136.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012122263",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012123870",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "frontage 65.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012141239",
+   "reason": "sightline to Visseringstraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 96.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012146680",
+   "reason": "frontage 62.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "frontage 75.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012151155",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012151909",
+   "reason": "frontage 31.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "frontage 65.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012185555",
+   "reason": "frontage 111.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012188298",
+   "reason": "sightline to Visseringstraat crosses 0363100012062538"
+  },
+  {
+   "pandId": "0363100012188909",
+   "reason": "frontage 120.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "frontage 79.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012201614",
+   "reason": "frontage 66.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012201615",
+   "reason": "frontage 63.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012201616",
+   "reason": "frontage 51.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012201926",
+   "reason": "frontage 129.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012145455",
+   "reason": "frontage 139.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012151991",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012152548",
+   "reason": "frontage 140.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012153139",
+   "reason": "frontage 117.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012154196",
+   "reason": "frontage 138.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012155661",
+   "reason": "frontage 138.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012155912",
+   "reason": "frontage 116.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012158370",
+   "reason": "frontage 76.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012159572",
+   "reason": "frontage 116.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012159733",
+   "reason": "frontage 78.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012159921",
+   "reason": "frontage 119.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012160502",
+   "reason": "frontage 138.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012160979",
+   "reason": "frontage 139.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012162933",
+   "reason": "frontage 138.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012164073",
+   "reason": "frontage 120.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012164206",
+   "reason": "frontage 117.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012167215",
+   "reason": "frontage 49.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012167222",
+   "reason": "frontage 122.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012167241",
+   "reason": "frontage 141.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012197508",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012197630",
+   "reason": "frontage 133.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012202381",
+   "reason": "frontage 50.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012202595",
+   "reason": "frontage 61.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012204593",
+   "reason": "frontage 131.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012204847",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012204909",
+   "reason": "frontage 139.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012209871",
+   "reason": "frontage 31.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012210505",
+   "reason": "frontage 157.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012210515",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217673",
+   "reason": "frontage 81.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217674",
+   "reason": "frontage 54.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217675",
+   "reason": "frontage 56.1 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217676",
+   "reason": "frontage 66.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217677",
+   "reason": "frontage 68.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217678",
+   "reason": "frontage 79.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012218919",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012218920",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012218921",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012206208",
+   "reason": "frontage 130.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012207145",
+   "reason": "frontage 86.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012207146",
+   "reason": "frontage 132.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012207147",
+   "reason": "frontage 132.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012208547",
+   "reason": "frontage 130.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012210516",
+   "reason": "frontage 137.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012210517",
+   "reason": "frontage 175.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012214302",
+   "reason": "frontage 42.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012214303",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012216372",
+   "reason": "frontage 134.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012216967",
+   "reason": "frontage 130.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012218617",
+   "reason": "frontage 130.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012220713",
+   "reason": "frontage 128.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012222274",
+   "reason": "frontage 131.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012223378",
+   "reason": "frontage 136.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012224098",
+   "reason": "frontage 135.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012225245",
+   "reason": "frontage 132.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012225947",
+   "reason": "frontage 148.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012228860",
+   "reason": "frontage 132.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012233544",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012235917",
+   "reason": "frontage 163.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012236753",
+   "reason": "frontage 83.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240950",
+   "reason": "frontage 60.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240951",
+   "reason": "frontage 86.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240952",
+   "reason": "frontage 73.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "frontage 38.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "frontage 57.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "frontage 70.3 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "frontage 83.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240957",
+   "reason": "frontage 95.0 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "sightline to Visseringstraat crosses 0363100012240949"
+  },
+  {
+   "pandId": "0363100012246513",
+   "reason": "frontage 126.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012246514",
+   "reason": "frontage 121.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012246515",
+   "reason": "frontage 125.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238351",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238382",
+   "reason": "frontage 130.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238383",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238384",
+   "reason": "frontage 120.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238385",
+   "reason": "frontage 125.4 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238386",
+   "reason": "frontage 136.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238387",
+   "reason": "frontage 166.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238388",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238389",
+   "reason": "frontage 111.2 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238390",
+   "reason": "frontage 115.8 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238391",
+   "reason": "frontage 141.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238392",
+   "reason": "frontage 146.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012238393",
+   "reason": "frontage 151.7 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "frontage 91.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243844",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243845",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243846",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243953",
+   "reason": "frontage 90.5 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243955",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243960",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243962",
+   "reason": "frontage 94.9 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243965",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243968",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243971",
+   "reason": "frontage 92.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012243974",
+   "reason": "frontage 97.6 m from Visseringstraat"
+  },
+  {
+   "pandId": "0363100012244015",
+   "reason": "no frontage on Visseringstraat: No footprint edge faces Visseringstraat"
+  },
+  {
+   "pandId": "0363100012083825",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089238",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210503",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210584",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012149958",
+   "alongM": 0,
+   "widthM": 25.47,
+   "eavesM": 15.81,
+   "roofMaxM": 16.72,
+   "storeys3dbag": 5,
+   "builtYear": 2005,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012079667",
+   "alongM": 15.03,
+   "widthM": 4.59,
+   "eavesM": 15.4,
+   "roofMaxM": 16.99,
+   "storeys3dbag": 4,
+   "builtYear": 1973,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012130868",
+   "alongM": 45.81,
+   "widthM": 34.04,
+   "eavesM": 16.23,
+   "roofMaxM": 16.25,
+   "storeys3dbag": 4,
+   "builtYear": 1933,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012062644",
+   "alongM": 72.27,
+   "widthM": 18.88,
+   "eavesM": 16.33,
+   "roofMaxM": 16.36,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140238",
+   "alongM": 85.14,
+   "widthM": 7.09,
+   "eavesM": 21.49,
+   "roofMaxM": 29.74,
+   "storeys3dbag": 0,
+   "builtYear": 2003,
+   "uncertainty": []
+  }
+ ]
+}

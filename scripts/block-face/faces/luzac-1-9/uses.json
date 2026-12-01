@@ -1,0 +1,89 @@
+{
+ "street": "Luzacstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012084468",
+   "addresses": [
+    "Luzacstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Luzacstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730917"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132037",
+   "addresses": [
+    "Luzacstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Luzacstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730922"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109597",
+   "addresses": [
+    "Luzacstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Luzacstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010003702491"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103025",
+   "addresses": [
+    "Luzacstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Luzacstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730938"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146718",
+   "addresses": [
+    "Luzacstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Luzacstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000730946"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Van Rappardstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080171",
+   "addresses": [
+    "Van Rappardstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000845714"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112525",
+   "addresses": [
+    "Van Rappardstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000845706"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107564",
+   "addresses": [
+    "Van Rappardstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000845698"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079348",
+   "addresses": [
+    "Van Rappardstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000845690"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092032",
+   "addresses": [
+    "Van Rappardstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000845682"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

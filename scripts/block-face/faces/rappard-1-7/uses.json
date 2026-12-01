@@ -1,0 +1,90 @@
+{
+ "street": "Van Rappardstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012138348",
+   "addresses": [
+    "Van Rappardstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000845678"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104084861,
+     "lngLat": [
+      4.8709921,
+      52.3784932
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16084",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012116726",
+   "addresses": [
+    "Van Rappardstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000845686"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083411",
+   "addresses": [
+    "Van Rappardstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000845694"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129760",
+   "addresses": [
+    "Van Rappardstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Rappardstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000845702"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

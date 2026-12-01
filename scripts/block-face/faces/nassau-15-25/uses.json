@@ -1,0 +1,111 @@
+{
+ "street": "Eerste Nassaustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095450",
+   "addresses": [
+    "Eerste Nassaustraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000547584"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066502",
+   "addresses": [
+    "Eerste Nassaustraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000547591"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145823",
+   "addresses": [
+    "Eerste Nassaustraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000547599"
+    },
+    {
+     "address": "Eerste Nassaustraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012091418"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128869",
+   "addresses": [
+    "Eerste Nassaustraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000547607"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132841",
+   "addresses": [
+    "Eerste Nassaustraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000547615"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089053",
+   "addresses": [
+    "Eerste Nassaustraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001000575"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,698 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012067155",
+   "addresses": [
+    "Van Hallstraat 198",
+    "Van Hallstraat 200",
+    "Van Hallstraat 202C",
+    "Van Hallstraat 202E",
+    "Van Hallstraat 202F",
+    "Van Hallstraat 202B",
+    "Van Hallstraat 202A",
+    "Van Hallstraat 202D",
+    "Van Hallstraat 204B",
+    "Van Hallstraat 204F",
+    "Van Hallstraat 204C",
+    "Van Hallstraat 204A",
+    "Van Hallstraat 204E",
+    "Van Hallstraat 204D",
+    "Van Hallstraat 206C",
+    "Van Hallstraat 206E",
+    "Van Hallstraat 206B",
+    "Van Hallstraat 206D",
+    "Van Hallstraat 206F",
+    "Van Hallstraat 206A",
+    "Van Hallstraat 208B",
+    "Van Hallstraat 208E",
+    "Van Hallstraat 208A",
+    "Van Hallstraat 208F",
+    "Van Hallstraat 208C",
+    "Van Hallstraat 208D",
+    "Van Hallstraat 210D",
+    "Van Hallstraat 210A",
+    "Van Hallstraat 210E",
+    "Van Hallstraat 210F",
+    "Van Hallstraat 210C",
+    "Van Hallstraat 210B",
+    "Van Hallstraat 212B",
+    "Van Hallstraat 212F",
+    "Van Hallstraat 212C",
+    "Van Hallstraat 212D",
+    "Van Hallstraat 212A",
+    "Van Hallstraat 212E",
+    "Van Hallstraat 214C",
+    "Van Hallstraat 214D",
+    "Van Hallstraat 214A",
+    "Van Hallstraat 214B",
+    "Van Hallstraat 216B",
+    "Van Hallstraat 216D",
+    "Van Hallstraat 216C",
+    "Van Hallstraat 216A",
+    "Van Hallstraat 218A",
+    "Van Hallstraat 218B",
+    "Van Hallstraat 220A",
+    "Van Hallstraat 220B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 200",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 933,
+     "bagId": "0363010000839431"
+    },
+    {
+     "address": "Van Hallstraat 202C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000839434"
+    },
+    {
+     "address": "Van Hallstraat 202E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000839436"
+    },
+    {
+     "address": "Van Hallstraat 204B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000839439"
+    },
+    {
+     "address": "Van Hallstraat 206C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000839446"
+    },
+    {
+     "address": "Van Hallstraat 208B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000839451"
+    },
+    {
+     "address": "Van Hallstraat 210D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839459"
+    },
+    {
+     "address": "Van Hallstraat 212B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000839463"
+    },
+    {
+     "address": "Van Hallstraat 212F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000839467"
+    },
+    {
+     "address": "Van Hallstraat 214C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000839470"
+    },
+    {
+     "address": "Van Hallstraat 216B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000839473"
+    },
+    {
+     "address": "Van Hallstraat 210A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839456"
+    },
+    {
+     "address": "Van Hallstraat 202F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839437"
+    },
+    {
+     "address": "Van Hallstraat 210E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839460"
+    },
+    {
+     "address": "Van Hallstraat 202B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000839433"
+    },
+    {
+     "address": "Van Hallstraat 212C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000839464"
+    },
+    {
+     "address": "Van Hallstraat 206E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839448"
+    },
+    {
+     "address": "Van Hallstraat 206B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000839445"
+    },
+    {
+     "address": "Van Hallstraat 212D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839465"
+    },
+    {
+     "address": "Van Hallstraat 204F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839443"
+    },
+    {
+     "address": "Van Hallstraat 204C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000839440"
+    },
+    {
+     "address": "Van Hallstraat 208E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839454"
+    },
+    {
+     "address": "Van Hallstraat 220A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839478"
+    },
+    {
+     "address": "Van Hallstraat 212A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839462"
+    },
+    {
+     "address": "Van Hallstraat 212E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839466"
+    },
+    {
+     "address": "Van Hallstraat 202A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839432"
+    },
+    {
+     "address": "Van Hallstraat 198",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000839430"
+    },
+    {
+     "address": "Schaepmanstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000805685"
+    },
+    {
+     "address": "Van Hallstraat 214D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839471"
+    },
+    {
+     "address": "Van Hallstraat 208A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839450"
+    },
+    {
+     "address": "Van Hallstraat 210F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839461"
+    },
+    {
+     "address": "Van Hallstraat 218A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839476"
+    },
+    {
+     "address": "Van Hallstraat 204A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839438"
+    },
+    {
+     "address": "Van Hallstraat 206D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839447"
+    },
+    {
+     "address": "Van Hallstraat 210C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000839458"
+    },
+    {
+     "address": "Van Hallstraat 214A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839468"
+    },
+    {
+     "address": "Van Hallstraat 216D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839475"
+    },
+    {
+     "address": "Van Hallstraat 216C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000839474"
+    },
+    {
+     "address": "Van Hallstraat 204E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839442"
+    },
+    {
+     "address": "Van Hallstraat 202D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839435"
+    },
+    {
+     "address": "Van Hallstraat 216A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839472"
+    },
+    {
+     "address": "Van Hallstraat 208F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839455"
+    },
+    {
+     "address": "Van Hallstraat 208C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000839452"
+    },
+    {
+     "address": "Van Hallstraat 220B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839479"
+    },
+    {
+     "address": "Van Hallstraat 218B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839477"
+    },
+    {
+     "address": "Van Hallstraat 210B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000839457"
+    },
+    {
+     "address": "Van Hallstraat 206F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839449"
+    },
+    {
+     "address": "Van Hallstraat 206A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839444"
+    },
+    {
+     "address": "Van Hallstraat 208D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839453"
+    },
+    {
+     "address": "Van Hallstraat 214B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000839469"
+    },
+    {
+     "address": "Van Hallstraat 204D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839441"
+    }
+   ],
+   "units": 51,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12012687487,
+     "lngLat": [
+      4.8714159,
+      52.3799646
+     ],
+     "tags": {
+      "amenity": "pharmacy",
+      "healthcare": "pharmacy",
+      "name": "Medicijnman Apotheek Staatslieden"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12012689880,
+     "lngLat": [
+      4.8714117,
+      52.3799368
+     ],
+     "tags": {
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "SAG"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012131323",
+   "addresses": [
+    "Van Hallstraat 148",
+    "Van Hallstraat 150",
+    "Van Hallstraat 152",
+    "Van Hallstraat 154",
+    "Van Hallstraat 156",
+    "Van Hallstraat 158",
+    "Van Hallstraat 160",
+    "Van Hallstraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839422"
+    },
+    {
+     "address": "Van Hallstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000839423"
+    },
+    {
+     "address": "Van Hallstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000839424"
+    },
+    {
+     "address": "Van Hallstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000839425"
+    },
+    {
+     "address": "Van Hallstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839426"
+    },
+    {
+     "address": "Van Hallstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839427"
+    },
+    {
+     "address": "Van Hallstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839429"
+    },
+    {
+     "address": "Van Hallstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839428"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120924",
+   "addresses": [
+    "Van Hallstraat 136",
+    "Van Hallstraat 138",
+    "Van Hallstraat 140",
+    "Van Hallstraat 142",
+    "Van Hallstraat 144",
+    "Van Hallstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839416"
+    },
+    {
+     "address": "Van Hallstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000839418"
+    },
+    {
+     "address": "Van Hallstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000839419"
+    },
+    {
+     "address": "Van Hallstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000839420"
+    },
+    {
+     "address": "Van Hallstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000839421"
+    },
+    {
+     "address": "Van Hallstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000839417"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149781",
+   "addresses": [
+    "Van Hallstraat 122",
+    "Van Hallstraat 124",
+    "Van Hallstraat 126",
+    "Van Hallstraat 128",
+    "Van Hallstraat 130",
+    "Van Hallstraat 132",
+    "Van Hallstraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839409"
+    },
+    {
+     "address": "Van Hallstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000839410"
+    },
+    {
+     "address": "Van Hallstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839412"
+    },
+    {
+     "address": "Van Hallstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000839414"
+    },
+    {
+     "address": "Van Hallstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000839413"
+    },
+    {
+     "address": "Van Hallstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000839415"
+    },
+    {
+     "address": "Van Hallstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000839411"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071137",
+   "addresses": [
+    "Van Hallstraat 110",
+    "Van Hallstraat 112",
+    "Van Hallstraat 114",
+    "Van Hallstraat 116",
+    "Van Hallstraat 118",
+    "Van Hallstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000839403"
+    },
+    {
+     "address": "Van Hallstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000839404"
+    },
+    {
+     "address": "Van Hallstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000839406"
+    },
+    {
+     "address": "Van Hallstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000839407"
+    },
+    {
+     "address": "Van Hallstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000839408"
+    },
+    {
+     "address": "Van Hallstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000839405"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117968",
+   "addresses": [
+    "Van Hallstraat 94",
+    "Van Hallstraat 96",
+    "Van Hallstraat 98",
+    "Van Hallstraat 100",
+    "Van Hallstraat 102",
+    "Van Hallstraat 104",
+    "Van Hallstraat 106",
+    "Van Hallstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839377"
+    },
+    {
+     "address": "Van Hallstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839381"
+    },
+    {
+     "address": "Van Hallstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839383"
+    },
+    {
+     "address": "Van Hallstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839388"
+    },
+    {
+     "address": "Van Hallstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839392"
+    },
+    {
+     "address": "Van Hallstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839396"
+    },
+    {
+     "address": "Van Hallstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839401"
+    },
+    {
+     "address": "Van Hallstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839402"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

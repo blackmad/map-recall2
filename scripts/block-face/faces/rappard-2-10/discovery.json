@@ -1,0 +1,620 @@
+{
+ "street": "Van Rappardstraat",
+ "seed": "0363100012092032",
+ "members": [
+  "0363100012080171",
+  "0363100012112525",
+  "0363100012107564",
+  "0363100012079348",
+  "0363100012092032"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012080171 (face continues: 074067)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012092032 (face continues: 086704)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062013",
+   "reason": "frontage 60.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012062538",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "frontage 66.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "frontage 69.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "frontage 40.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "frontage 58.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012077697",
+   "reason": "frontage 93.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012079524",
+   "reason": "frontage 34.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012080315",
+   "reason": "frontage 35.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012080643",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012089238"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012086704"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "frontage 65.8 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "frontage 92.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "frontage 64.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012087596",
+   "reason": "frontage 67.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "frontage 67.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012090509",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012138938"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "frontage 90.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012097121",
+   "reason": "frontage 54.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012099456",
+   "reason": "frontage 81.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "frontage 65.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "frontage 58.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "frontage 52.8 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "frontage 95.1 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "no frontage on Van Rappardstraat: No footprint edge faces Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "frontage 66.8 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "frontage 34.1 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012103920",
+   "reason": "frontage 73.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012107043",
+   "reason": "frontage 98.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "no frontage on Van Rappardstraat: No footprint edge faces Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "frontage 66.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "frontage 52.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "no frontage on Van Rappardstraat: No footprint edge faces Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "frontage 46.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "frontage 46.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "frontage 47.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "frontage 102.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012120305",
+   "reason": "frontage 94.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012120687",
+   "reason": "frontage 86.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "frontage 67.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "frontage 91.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012121962",
+   "reason": "frontage 48.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012122662",
+   "reason": "frontage 42.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012124644",
+   "reason": "frontage 112.8 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "frontage 40.1 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "frontage 56.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "frontage 66.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "frontage 86.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012132803",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012074067"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "frontage 100.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012133817",
+   "reason": "frontage 102.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012135348",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012090509"
+  },
+  {
+   "pandId": "0363100012136744",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012062538"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "frontage 92.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "frontage 97.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012146680",
+   "reason": "frontage 61.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "frontage 65.1 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012146833",
+   "reason": "frontage 79.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012149559",
+   "reason": "frontage 92.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012151155",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012074067"
+  },
+  {
+   "pandId": "0363100012151909",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012080643"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012080992"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "frontage 34.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "frontage 31.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012116726"
+  },
+  {
+   "pandId": "0363100012188298",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012090997"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012129760"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012083411"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "frontage 83.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "frontage 40.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "frontage 82.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "frontage 87.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "frontage 85.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "frontage 79.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "frontage 80.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "frontage 80.5 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "frontage 80.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "frontage 79.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "frontage 81.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "frontage 52.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012209871",
+   "reason": "frontage 30.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012210515",
+   "reason": "no frontage on Van Rappardstraat: No footprint edge faces Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "frontage 34.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "frontage 31.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012083411"
+  },
+  {
+   "pandId": "0363100012217673",
+   "reason": "frontage 80.3 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217674",
+   "reason": "frontage 53.3 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217675",
+   "reason": "frontage 55.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217676",
+   "reason": "frontage 65.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217677",
+   "reason": "frontage 67.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217678",
+   "reason": "frontage 78.4 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217679",
+   "reason": "frontage 91.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217680",
+   "reason": "frontage 92.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012116726"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "frontage 52.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "frontage 50.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012113799"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "frontage 58.7 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012138348"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "frontage 40.3 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "frontage 96.3 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "frontage 95.9 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "frontage 95.6 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "frontage 95.3 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240949",
+   "reason": "frontage 33.1 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240950",
+   "reason": "frontage 40.2 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240951",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012103015"
+  },
+  {
+   "pandId": "0363100012240952",
+   "reason": "no frontage on Van Rappardstraat: No footprint edge faces Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "frontage 67.1 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "frontage 67.3 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "no frontage on Van Rappardstraat: No footprint edge faces Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "frontage 51.0 m from Van Rappardstraat"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "sightline to Van Rappardstraat crosses 0363100012103015"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084074",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012080171",
+   "alongM": -24.87,
+   "widthM": 5.41,
+   "eavesM": 15.16,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 5,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012112525",
+   "alongM": -18.93,
+   "widthM": 6.48,
+   "eavesM": 15.14,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 5,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012107564",
+   "alongM": -12.4,
+   "widthM": 6.51,
+   "eavesM": 15.04,
+   "roofMaxM": 16.43,
+   "storeys3dbag": 5,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079348",
+   "alongM": -5.9,
+   "widthM": 6.5,
+   "eavesM": 15.2,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012092032",
+   "alongM": 0,
+   "widthM": 5.3,
+   "eavesM": 15.1,
+   "roofMaxM": 15.13,
+   "storeys3dbag": 5,
+   "builtYear": 1927,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,644 @@
+{
+ "street": "De Kempenaerstraat",
+ "seed": "0363100012110642",
+ "members": [
+  "0363100012110642",
+  "0363100012120305",
+  "0363100012099456"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012090370 53.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012129072 22.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061960",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012090370"
+  },
+  {
+   "pandId": "0363100012063302",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012065708",
+   "reason": "frontage 38.3 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012067144",
+   "reason": "frontage 44.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012067155",
+   "reason": "frontage 61.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012067269",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012069354",
+   "reason": "frontage 35.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "frontage 35.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012077697",
+   "reason": "frontage 30.2 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012078521",
+   "reason": "frontage 34.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012079445",
+   "reason": "frontage 33.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012079546",
+   "reason": "frontage 32.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012079698",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012105201"
+  },
+  {
+   "pandId": "0363100012081225",
+   "reason": "frontage 31.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012082753",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012087596",
+   "reason": "frontage 62.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "frontage 40.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012088185",
+   "reason": "frontage 60.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012091573",
+   "reason": "frontage 60.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012096416",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012097121",
+   "reason": "frontage 62.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012100041",
+   "reason": "frontage 35.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012100048",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "frontage 36.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "frontage 35.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012103920",
+   "reason": "frontage 62.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012105016",
+   "reason": "frontage 34.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012105064",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012106259",
+   "reason": "frontage 38.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012107043",
+   "reason": "frontage 59.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012107201",
+   "reason": "frontage 74.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012109556",
+   "reason": "frontage 31.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012111576",
+   "reason": "frontage 35.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012114647",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012061960"
+  },
+  {
+   "pandId": "0363100012115163",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012074663"
+  },
+  {
+   "pandId": "0363100012117377",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012117636",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012110642"
+  },
+  {
+   "pandId": "0363100012118556",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "frontage 35.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012120687",
+   "reason": "frontage 63.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012120924",
+   "reason": "frontage 92.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012121962",
+   "reason": "frontage 62.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012122434",
+   "reason": "frontage 39.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012122711",
+   "reason": "frontage 32.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012124644",
+   "reason": "frontage 31.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012125325",
+   "reason": "frontage 35.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012127839",
+   "reason": "frontage 69.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012131323",
+   "reason": "frontage 92.3 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012067809"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012132327",
+   "reason": "frontage 57.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012133180",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012061960"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "frontage 37.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012133817",
+   "reason": "frontage 30.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012134894",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012138606",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012074663"
+  },
+  {
+   "pandId": "0363100012139640",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012110642"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012146087",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012110642"
+  },
+  {
+   "pandId": "0363100012146680",
+   "reason": "frontage 62.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "frontage 35.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012146833",
+   "reason": "frontage 62.8 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012148572",
+   "reason": "frontage 50.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012149501",
+   "reason": "frontage 59.9 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012149559",
+   "reason": "frontage 63.3 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012149781",
+   "reason": "frontage 91.8 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012198491",
+   "reason": "frontage 72.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012099456"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012127932"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012112385"
+  },
+  {
+   "pandId": "0363100012212451",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012090370"
+  },
+  {
+   "pandId": "0363100012212452",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012090370"
+  },
+  {
+   "pandId": "0363100012212453",
+   "reason": "frontage 38.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012212454",
+   "reason": "frontage 37.2 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012212456",
+   "reason": "frontage 50.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012212457",
+   "reason": "frontage 49.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012212458",
+   "reason": "frontage 44.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012212460",
+   "reason": "no frontage on De Kempenaerstraat: No footprint edge faces De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217673",
+   "reason": "frontage 78.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217674",
+   "reason": "frontage 78.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217675",
+   "reason": "frontage 78.1 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217676",
+   "reason": "frontage 78.3 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217677",
+   "reason": "frontage 78.3 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217678",
+   "reason": "frontage 78.4 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217679",
+   "reason": "frontage 78.6 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012217680",
+   "reason": "frontage 78.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012112385"
+  },
+  {
+   "pandId": "0363100012222664",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012090370"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012114768"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012076192"
+  },
+  {
+   "pandId": "0363100012225326",
+   "reason": "frontage 39.7 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012225327",
+   "reason": "frontage 39.8 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012225328",
+   "reason": "frontage 32.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012127932"
+  },
+  {
+   "pandId": "0363100012233444",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012074663"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "frontage 32.2 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "frontage 30.2 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012120305"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012120305"
+  },
+  {
+   "pandId": "0363100012234604",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012110642"
+  },
+  {
+   "pandId": "0363100012234612",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012110642"
+  },
+  {
+   "pandId": "0363100012237330",
+   "reason": "sightline to De Kempenaerstraat crosses 0363100012074663"
+  },
+  {
+   "pandId": "0363100012242444",
+   "reason": "frontage 43.0 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012243778",
+   "reason": "frontage 88.5 m from De Kempenaerstraat"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072349",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074557",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074663",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091496",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105201",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109168",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114337",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121644",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133131",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135408",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142448",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155015",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012110642",
+   "alongM": 0,
+   "widthM": 21.66,
+   "eavesM": 12.61,
+   "roofMaxM": 18.05,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012120305",
+   "alongM": 18.58,
+   "widthM": 15.5,
+   "eavesM": 12.71,
+   "roofMaxM": 17.99,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012099456",
+   "alongM": 33.08,
+   "widthM": 13.5,
+   "eavesM": 12.69,
+   "roofMaxM": 18.01,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  }
+ ]
+}

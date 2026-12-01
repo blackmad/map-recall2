@@ -1,0 +1,489 @@
+{
+ "street": "Visseringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012149958",
+   "addresses": [
+    "Visseringstraat 19B",
+    "Visseringstraat 19C",
+    "Visseringstraat 19D",
+    "Visseringstraat 19E",
+    "Visseringstraat 19F",
+    "Visseringstraat 19G",
+    "Visseringstraat 19H",
+    "Visseringstraat 19K",
+    "Visseringstraat 19L",
+    "Visseringstraat 19M",
+    "Visseringstraat 19N",
+    "Visseringstraat 19R",
+    "Visseringstraat 19T",
+    "Visseringstraat 19S",
+    "Visseringstraat 19P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buyspad 27",
+     "use": "industriefunctie",
+     "areaM2": 105,
+     "bagId": "0363010001021922"
+    },
+    {
+     "address": "Visseringstraat 19B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001021935"
+    },
+    {
+     "address": "Visseringstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001021936"
+    },
+    {
+     "address": "Visseringstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021937"
+    },
+    {
+     "address": "Visseringstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021938"
+    },
+    {
+     "address": "Visseringstraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021940"
+    },
+    {
+     "address": "Visseringstraat 19G",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001021942"
+    },
+    {
+     "address": "Visseringstraat 19H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001021943"
+    },
+    {
+     "address": "Visseringstraat 19K",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021945"
+    },
+    {
+     "address": "Visseringstraat 19L",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021947"
+    },
+    {
+     "address": "Visseringstraat 19M",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001021949"
+    },
+    {
+     "address": "Visseringstraat 19N",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001021950"
+    },
+    {
+     "address": "Visseringstraat 19R",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001021952"
+    },
+    {
+     "address": "Visseringstraat 19T",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001021956"
+    },
+    {
+     "address": "Buyspad 25",
+     "use": "kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001021921"
+    },
+    {
+     "address": "Buyspad 23",
+     "use": "industriefunctie",
+     "areaM2": 105,
+     "bagId": "0363010001021919"
+    },
+    {
+     "address": "Visseringstraat 19S",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001021954"
+    },
+    {
+     "address": "Visseringstraat 19P",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010001021923"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079667",
+   "addresses": [
+    "Visseringstraat 21A",
+    "Visseringstraat 21B",
+    "Visseringstraat 21E",
+    "Visseringstraat 21C",
+    "Visseringstraat 21D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 21A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001172661"
+    },
+    {
+     "address": "Visseringstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001172662"
+    },
+    {
+     "address": "Visseringstraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001172663"
+    },
+    {
+     "address": "Visseringstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001172664"
+    },
+    {
+     "address": "Visseringstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001172665"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130868",
+   "addresses": [
+    "Visseringstraat 25",
+    "Visseringstraat 29",
+    "Visseringstraat 31",
+    "Visseringstraat 33",
+    "Visseringstraat 35",
+    "Visseringstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 37",
+     "use": "industriefunctie",
+     "areaM2": 220,
+     "bagId": "0363010012101817"
+    },
+    {
+     "address": "Visseringstraat 33-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 426,
+     "bagId": "0363010000855376"
+    }
+   ],
+   "units": 20,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062644",
+   "addresses": [
+    "Visseringstraat 39",
+    "Visseringstraat 41",
+    "Visseringstraat 41A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 41A-H",
+     "use": "sportfunctie",
+     "areaM2": 440,
+     "bagId": "0363010000855402"
+    },
+    {
+     "address": "Visseringstraat 39-H",
+     "use": "sportfunctie",
+     "areaM2": 246,
+     "bagId": "0363010000855393"
+    },
+    {
+     "address": "Visseringstraat 41-H",
+     "use": "sportfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000855398"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140238",
+   "addresses": [
+    "Visseringstraat 51",
+    "Visseringstraat 53",
+    "Visseringstraat 55",
+    "Visseringstraat 57",
+    "Visseringstraat 59",
+    "Visseringstraat 61",
+    "Visseringstraat 63",
+    "Visseringstraat 65",
+    "Visseringstraat 67",
+    "Visseringstraat 69",
+    "Visseringstraat 71",
+    "Visseringstraat 73",
+    "Visseringstraat 75",
+    "Visseringstraat 77",
+    "Visseringstraat 79",
+    "Visseringstraat 81",
+    "Visseringstraat 83",
+    "Visseringstraat 85",
+    "Visseringstraat 87",
+    "Visseringstraat 89",
+    "Visseringstraat 91",
+    "Visseringstraat 93",
+    "Visseringstraat 95",
+    "Visseringstraat 97",
+    "Visseringstraat 99",
+    "Visseringstraat 101",
+    "Visseringstraat 103",
+    "Visseringstraat 105",
+    "Visseringstraat 107",
+    "Visseringstraat 109",
+    "Visseringstraat 111",
+    "Visseringstraat 113",
+    "Visseringstraat 115",
+    "Visseringstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 51",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010001014744"
+    },
+    {
+     "address": "Visseringstraat 53",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010001014745"
+    },
+    {
+     "address": "Visseringstraat 55",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010001014746"
+    },
+    {
+     "address": "Visseringstraat 57",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010001014747"
+    },
+    {
+     "address": "Visseringstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014748"
+    },
+    {
+     "address": "Visseringstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001014749"
+    },
+    {
+     "address": "Visseringstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014750"
+    },
+    {
+     "address": "Visseringstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014752"
+    },
+    {
+     "address": "Visseringstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001014753"
+    },
+    {
+     "address": "Visseringstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014754"
+    },
+    {
+     "address": "Visseringstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014755"
+    },
+    {
+     "address": "Visseringstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014756"
+    },
+    {
+     "address": "Visseringstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014757"
+    },
+    {
+     "address": "Visseringstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001014758"
+    },
+    {
+     "address": "Visseringstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014759"
+    },
+    {
+     "address": "Visseringstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014760"
+    },
+    {
+     "address": "Visseringstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014761"
+    },
+    {
+     "address": "Visseringstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001014762"
+    },
+    {
+     "address": "Visseringstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014763"
+    },
+    {
+     "address": "Visseringstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014764"
+    },
+    {
+     "address": "Visseringstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014765"
+    },
+    {
+     "address": "Visseringstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001014766"
+    },
+    {
+     "address": "Visseringstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014767"
+    },
+    {
+     "address": "Visseringstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014768"
+    },
+    {
+     "address": "Visseringstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014769"
+    },
+    {
+     "address": "Visseringstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001014770"
+    },
+    {
+     "address": "Visseringstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014771"
+    },
+    {
+     "address": "Visseringstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014772"
+    },
+    {
+     "address": "Visseringstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010001014773"
+    },
+    {
+     "address": "Visseringstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001014774"
+    },
+    {
+     "address": "Visseringstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014775"
+    },
+    {
+     "address": "Visseringstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010001014776"
+    },
+    {
+     "address": "Visseringstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001014777"
+    },
+    {
+     "address": "Visseringstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010001014778"
+    }
+   ],
+   "units": 34,
+   "osm": []
+  }
+ ]
+}

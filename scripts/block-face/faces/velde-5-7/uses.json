@@ -1,0 +1,47 @@
+{
+ "street": "Van de Veldestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236772",
+   "addresses": [
+    "Van de Veldestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van de Veldestraat 5",
+     "use": "logiesfunctie",
+     "areaM2": 492,
+     "bagId": "0363010001023841"
+    },
+    {
+     "address": "Van de Veldestraat 5",
+     "use": "logiesfunctie",
+     "areaM2": 1556,
+     "bagId": "0363010012061118"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235990",
+   "addresses": [
+    "Van de Veldestraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van de Veldestraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000838300"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

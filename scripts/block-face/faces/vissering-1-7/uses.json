@@ -1,0 +1,73 @@
+{
+ "street": "Visseringstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012090509",
+   "addresses": [
+    "Visseringstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000855354"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135348",
+   "addresses": [
+    "Visseringstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000855357"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062538",
+   "addresses": [
+    "Visseringstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 5-H",
+     "use": "industriefunctie",
+     "areaM2": 225,
+     "bagId": "0363010000855361"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136744",
+   "addresses": [
+    "Visseringstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Visseringstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 151,
+     "bagId": "0363010001005583"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

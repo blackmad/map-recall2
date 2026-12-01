@@ -1,0 +1,172 @@
+{
+ "street": "De Wittenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163140",
+   "addresses": [
+    "De Wittenkade 55",
+    "De Wittenkade 55A",
+    "De Wittenkade 55B",
+    "De Wittenkade 55C",
+    "De Wittenkade 55D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 55-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000619410"
+    },
+    {
+     "address": "De Wittenkade 55A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010011872143"
+    },
+    {
+     "address": "De Wittenkade 55B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010011872145"
+    },
+    {
+     "address": "De Wittenkade 55C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010011872146"
+    },
+    {
+     "address": "De Wittenkade 55D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010011872144"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155423",
+   "addresses": [
+    "De Wittenkade 57",
+    "De Wittenkade 57B",
+    "De Wittenkade 57C",
+    "De Wittenkade 57A"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 57-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619420"
+    },
+    {
+     "address": "De Wittenkade 57B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010011872147"
+    },
+    {
+     "address": "De Wittenkade 57C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010011872148"
+    },
+    {
+     "address": "De Wittenkade 57A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010011872149"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157221",
+   "addresses": [
+    "De Wittenkade 59",
+    "De Wittenkade 61",
+    "De Wittenkade 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 36",
+     "use": "sportfunctie",
+     "areaM2": 435,
+     "bagId": "0363010000547650"
+    },
+    {
+     "address": "De Wittenkade 61-H",
+     "use": "sportfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005507"
+    },
+    {
+     "address": "De Wittenkade 59",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 450,
+     "bagId": "0363010012080589"
+    }
+   ],
+   "units": 21,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11271441675,
+     "lngLat": [
+      4.8786535,
+      52.3838078
+     ],
+     "tags": {
+      "healthcare": "physiotherapist",
+      "name": "Fysio Westerpark",
+      "opening_hours": "Mo-Th 08:00-20:00; Fr 08:00-17:00; Sa 08:00-14:00; Su off"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11278413857,
+     "lngLat": [
+      4.8785412,
+      52.3838385
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16031",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    },
+    {
+     "type": "node",
+     "id": 12875429363,
+     "lngLat": [
+      4.8786229,
+      52.3838987
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam",
+      "waste": "trash",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "street": "Van Reigersbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096039",
+   "addresses": [
+    "Van Reigersbergenstraat 416",
+    "Van Reigersbergenstraat 418",
+    "Van Reigersbergenstraat 420",
+    "Van Reigersbergenstraat 422",
+    "Van Reigersbergenstraat 424",
+    "Van Reigersbergenstraat 426",
+    "Van Reigersbergenstraat 428",
+    "Van Reigersbergenstraat 430",
+    "Van Reigersbergenstraat 432",
+    "Van Reigersbergenstraat 434",
+    "Van Reigersbergenstraat 436",
+    "Van Reigersbergenstraat 438"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 420",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000944043"
+    },
+    {
+     "address": "Van Reigersbergenstraat 424",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000944052"
+    },
+    {
+     "address": "Van Reigersbergenstraat 426",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000944053"
+    },
+    {
+     "address": "Van Reigersbergenstraat 428",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000944082"
+    },
+    {
+     "address": "Van Reigersbergenstraat 432",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000944099"
+    },
+    {
+     "address": "Van Reigersbergenstraat 434",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000944100"
+    },
+    {
+     "address": "Van Reigersbergenstraat 436",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000944101"
+    },
+    {
+     "address": "Van Reigersbergenstraat 416",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000945786"
+    },
+    {
+     "address": "Van Reigersbergenstraat 418",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945787"
+    },
+    {
+     "address": "Van Reigersbergenstraat 422",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945788"
+    },
+    {
+     "address": "Van Reigersbergenstraat 430",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945789"
+    },
+    {
+     "address": "Van Reigersbergenstraat 438",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989516"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081097",
+   "addresses": [
+    "Van Reigersbergenstraat 440",
+    "Van Reigersbergenstraat 442",
+    "Van Reigersbergenstraat 444",
+    "Van Reigersbergenstraat 446",
+    "Van Reigersbergenstraat 448",
+    "Van Reigersbergenstraat 450",
+    "Van Reigersbergenstraat 452",
+    "Van Reigersbergenstraat 454",
+    "Van Reigersbergenstraat 456",
+    "Van Reigersbergenstraat 458",
+    "Van Reigersbergenstraat 460"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Reigersbergenstraat 448",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000944054"
+    },
+    {
+     "address": "Van Reigersbergenstraat 450",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000944055"
+    },
+    {
+     "address": "Van Reigersbergenstraat 456",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000944102"
+    },
+    {
+     "address": "Van Reigersbergenstraat 460",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000944103"
+    },
+    {
+     "address": "Van Reigersbergenstraat 440",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945790"
+    },
+    {
+     "address": "Van Reigersbergenstraat 442",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945791"
+    },
+    {
+     "address": "Van Reigersbergenstraat 444",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945792"
+    },
+    {
+     "address": "Van Reigersbergenstraat 446",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945793"
+    },
+    {
+     "address": "Van Reigersbergenstraat 452",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945794"
+    },
+    {
+     "address": "Van Reigersbergenstraat 454",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000945795"
+    },
+    {
+     "address": "Van Reigersbergenstraat 458",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989517"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

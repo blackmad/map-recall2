@@ -1,0 +1,296 @@
+{
+ "street": "Korte De Wittenstraat",
+ "seed": "0363100012124512",
+ "members": [
+  "0363100012124512",
+  "0363100012124834",
+  "0363100012068417"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012124512 (face continues: 087369 140995)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062303",
+   "reason": "sightline to Korte De Wittenstraat crosses 0363100012075296"
+  },
+  {
+   "pandId": "0363100012064558",
+   "reason": "frontage 42.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012067671",
+   "reason": "frontage 42.4 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012069299",
+   "reason": "frontage 68.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012069353",
+   "reason": "frontage 46.1 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012072573",
+   "reason": "frontage 37.4 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012077069",
+   "reason": "frontage 86.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012080448",
+   "reason": "frontage 46.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012080488",
+   "reason": "frontage 67.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012080820",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012082316",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012095051",
+   "reason": "frontage 50.1 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012102037",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012106036",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012106307",
+   "reason": "frontage 50.1 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012116056",
+   "reason": "frontage 46.8 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012120394",
+   "reason": "frontage 68.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012122895",
+   "reason": "frontage 85.6 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012124168",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012127138",
+   "reason": "sightline to Korte De Wittenstraat crosses 0363100012087369"
+  },
+  {
+   "pandId": "0363100012127205",
+   "reason": "frontage 41.6 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012130524",
+   "reason": "frontage 44.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012131972",
+   "reason": "frontage 67.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012136326",
+   "reason": "sightline to Korte De Wittenstraat crosses 0363100012087453"
+  },
+  {
+   "pandId": "0363100012146305",
+   "reason": "frontage 41.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012148937",
+   "reason": "frontage 44.1 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012154132",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012154846",
+   "reason": "frontage 67.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012155896",
+   "reason": "frontage 74.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012156311",
+   "reason": "frontage 46.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012156760",
+   "reason": "frontage 91.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012156904",
+   "reason": "frontage 87.0 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012157020",
+   "reason": "frontage 96.0 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012157193",
+   "reason": "frontage 56.4 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012157236",
+   "reason": "frontage 51.5 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012157469",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012157892",
+   "reason": "frontage 41.4 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012158565",
+   "reason": "frontage 100.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012159586",
+   "reason": "frontage 103.9 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012161309",
+   "reason": "frontage 32.1 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012161385",
+   "reason": "frontage 70.0 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012161573",
+   "reason": "frontage 31.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012162363",
+   "reason": "frontage 68.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012162682",
+   "reason": "frontage 65.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012162757",
+   "reason": "frontage 51.4 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012163607",
+   "reason": "frontage 104.6 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012163857",
+   "reason": "frontage 56.2 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012164667",
+   "reason": "frontage 61.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012165283",
+   "reason": "frontage 62.6 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012165563",
+   "reason": "frontage 36.3 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012165917",
+   "reason": "sightline to Korte De Wittenstraat crosses 0363100012075296"
+  },
+  {
+   "pandId": "0363100012166776",
+   "reason": "frontage 60.7 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012167231",
+   "reason": "frontage 65.2 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012187483",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012205475",
+   "reason": "no frontage on Korte De Wittenstraat: No footprint edge faces Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012210586",
+   "reason": "frontage 59.9 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012236006",
+   "reason": "frontage 83.1 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012237112",
+   "reason": "frontage 101.0 m from Korte De Wittenstraat"
+  },
+  {
+   "pandId": "0363100012075296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087453",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012124512",
+   "alongM": 0,
+   "widthM": 7.21,
+   "eavesM": 14.26,
+   "roofMaxM": 14.3,
+   "storeys3dbag": 5,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124834",
+   "alongM": 7.21,
+   "widthM": 7.21,
+   "eavesM": 14.29,
+   "roofMaxM": 14.33,
+   "storeys3dbag": 3,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012068417",
+   "alongM": 15.1,
+   "widthM": 8.59,
+   "eavesM": 14.61,
+   "roofMaxM": 15.43,
+   "storeys3dbag": 3,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

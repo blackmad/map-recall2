@@ -1,0 +1,133 @@
+{
+ "street": "Eerste Nassaustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162588",
+   "addresses": [
+    "Eerste Nassaustraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000547643"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162945",
+   "addresses": [
+    "Eerste Nassaustraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 32-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000547638"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1628629821,
+     "lngLat": [
+      4.8789597,
+      52.3836547
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date:opening_hours": "2026-08-09",
+      "diet:vegetarian": "yes",
+      "name": "Queen of Sheba",
+      "opening_hours": "Mo-Su 17:00-23:00",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163269",
+   "addresses": [
+    "Eerste Nassaustraat 30A",
+    "Eerste Nassaustraat 30B",
+    "Eerste Nassaustraat 30C",
+    "Eerste Nassaustraat 30D",
+    "Eerste Nassaustraat 30E",
+    "Eerste Nassaustraat 30F",
+    "Eerste Nassaustraat 30G",
+    "Eerste Nassaustraat 30H",
+    "Eerste Nassaustraat 30K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Nassaustraat 30A",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001027453"
+    },
+    {
+     "address": "Eerste Nassaustraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027454"
+    },
+    {
+     "address": "Eerste Nassaustraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027455"
+    },
+    {
+     "address": "Eerste Nassaustraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027456"
+    },
+    {
+     "address": "Eerste Nassaustraat 30E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027457"
+    },
+    {
+     "address": "Eerste Nassaustraat 30F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027458"
+    },
+    {
+     "address": "Eerste Nassaustraat 30G",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027459"
+    },
+    {
+     "address": "Eerste Nassaustraat 30H",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027460"
+    },
+    {
+     "address": "Eerste Nassaustraat 30K",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001027461"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

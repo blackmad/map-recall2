@@ -1,0 +1,243 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236400",
+   "addresses": [
+    "Jan Luijkenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 13",
+     "use": "logiesfunctie",
+     "areaM2": 969,
+     "bagId": "0363010000685514"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4150447290,
+     "lngLat": [
+      4.8809802,
+      52.3595541
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:street": "Jan Luijkenstraat",
+      "internet_access": "wlan",
+      "name": "Aalders",
+      "phone": "+31 20 662 0116",
+      "tourism": "hotel",
+      "website": "https://hotelaalders.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012141919",
+   "addresses": [
+    "Jan Luijkenstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 444,
+     "bagId": "0363010000946598"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155328",
+   "addresses": [
+    "Jan Luijkenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 800,
+     "bagId": "0363010000685522"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152402",
+   "addresses": [
+    "Jan Luijkenstraat 21",
+    "Jan Luijkenstraat 21A",
+    "Jan Luijkenstraat 21B",
+    "Jan Luijkenstraat 21C",
+    "Jan Luijkenstraat 21D",
+    "Jan Luijkenstraat 21E",
+    "Jan Luijkenstraat 21F",
+    "Jan Luijkenstraat 21G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 543,
+     "bagId": "0363010000685525"
+    },
+    {
+     "address": "Jan Luijkenstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 219,
+     "bagId": "0363010012151310"
+    },
+    {
+     "address": "Jan Luijkenstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012151311"
+    },
+    {
+     "address": "Jan Luijkenstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012151312"
+    },
+    {
+     "address": "Jan Luijkenstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012151313"
+    },
+    {
+     "address": "Jan Luijkenstraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012151314"
+    },
+    {
+     "address": "Jan Luijkenstraat 21F",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012151315"
+    },
+    {
+     "address": "Jan Luijkenstraat 21G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012151316"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143529",
+   "addresses": [
+    "Jan Luijkenstraat 23B",
+    "Jan Luijkenstraat 23C",
+    "Jan Luijkenstraat 23A",
+    "Jan Luijkenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012578728"
+    },
+    {
+     "address": "Jan Luijkenstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010012571316"
+    },
+    {
+     "address": "Jan Luijkenstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 217,
+     "bagId": "0363010012571315"
+    },
+    {
+     "address": "Jan Luijkenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 522,
+     "bagId": "0363010001994526"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160783",
+   "addresses": [
+    "Jan Luijkenstraat 25",
+    "Jan Luijkenstraat 25A",
+    "Jan Luijkenstraat 25B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 573,
+     "bagId": "0363010000685531"
+    },
+    {
+     "address": "Jan Luijkenstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010012581612"
+    },
+    {
+     "address": "Jan Luijkenstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 322,
+     "bagId": "0363010012581613"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164296",
+   "addresses": [
+    "Jan Luijkenstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 334,
+     "bagId": "0363010000988781"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157982",
+   "addresses": [
+    "Jan Luijkenstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 581,
+     "bagId": "0363010000685538"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

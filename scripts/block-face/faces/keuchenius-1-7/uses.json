@@ -1,0 +1,82 @@
+{
+ "street": "Eerste Keucheniusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091732",
+   "addresses": [
+    "Eerste Keucheniusstraat 1",
+    "Eerste Keucheniusstraat 3",
+    "Eerste Keucheniusstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000776455"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 3",
+     "use": "kantoorfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012073030"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12014949266,
+     "lngLat": [
+      4.8733942,
+      52.3810317
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "waste": "household"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 13022847876,
+     "lngLat": [
+      4.8733902,
+      52.381026
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "waste": "household"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233693",
+   "addresses": [
+    "Eerste Keucheniusstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000547073"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

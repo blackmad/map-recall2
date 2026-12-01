@@ -1,0 +1,394 @@
+{
+ "street": "Tweede Nassaustraat",
+ "seed": "0363100012161863",
+ "members": [
+  "0363100012161863",
+  "0363100012161864",
+  "0363100012064452",
+  "0363100012167180",
+  "0363100012063532",
+  "0363100012140258"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012161863 (face continues: 158560)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012113842 62.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061440",
+   "reason": "frontage 40.0 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012062298",
+   "reason": "frontage 74.5 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012067849",
+   "reason": "frontage 64.1 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012068430",
+   "reason": "frontage 53.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012075167",
+   "reason": "frontage 45.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012087250",
+   "reason": "frontage 30.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012115709",
+   "reason": "frontage 59.0 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012124403",
+   "reason": "frontage 53.5 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012134084",
+   "reason": "frontage 69.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012136102",
+   "reason": "frontage 79.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012151785",
+   "reason": "frontage 88.6 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012153053",
+   "reason": "frontage 79.8 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012155865",
+   "reason": "frontage 43.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156016",
+   "reason": "frontage 63.8 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156250",
+   "reason": "frontage 59.9 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012156826",
+   "reason": "frontage 37.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012157337",
+   "reason": "frontage 34.6 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012157394",
+   "reason": "frontage 67.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012157629",
+   "reason": "frontage 31.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012158161",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012155430"
+  },
+  {
+   "pandId": "0363100012158351",
+   "reason": "frontage 39.5 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012158424",
+   "reason": "frontage 102.1 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012158634",
+   "reason": "frontage 76.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012159119",
+   "reason": "frontage 44.5 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012159258",
+   "reason": "frontage 62.5 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012159585",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012158560"
+  },
+  {
+   "pandId": "0363100012159975",
+   "reason": "frontage 49.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012159977",
+   "reason": "frontage 71.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012160358",
+   "reason": "frontage 39.5 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012160900",
+   "reason": "frontage 97.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012161203",
+   "reason": "frontage 68.9 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012161427",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012159585"
+  },
+  {
+   "pandId": "0363100012161446",
+   "reason": "frontage 89.2 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012162113",
+   "reason": "frontage 85.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012162619",
+   "reason": "frontage 106.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012162995",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012155430"
+  },
+  {
+   "pandId": "0363100012163031",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012155430"
+  },
+  {
+   "pandId": "0363100012163611",
+   "reason": "frontage 74.2 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012163851",
+   "reason": "frontage 93.9 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012163889",
+   "reason": "frontage 76.3 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012163984",
+   "reason": "frontage 67.2 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012164426",
+   "reason": "frontage 80.8 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012164768",
+   "reason": "no frontage on Tweede Nassaustraat: No footprint edge faces Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012165450",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012236888"
+  },
+  {
+   "pandId": "0363100012165974",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012158560"
+  },
+  {
+   "pandId": "0363100012165997",
+   "reason": "frontage 35.0 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012166244",
+   "reason": "frontage 83.1 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012166896",
+   "reason": "frontage 55.1 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012167032",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012158560"
+  },
+  {
+   "pandId": "0363100012167349",
+   "reason": "no frontage on Tweede Nassaustraat: No footprint edge faces Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012183995",
+   "reason": "frontage 31.0 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012192540",
+   "reason": "frontage 59.8 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012192707",
+   "reason": "frontage 100.9 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012193153",
+   "reason": "frontage 80.0 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012202121",
+   "reason": "frontage 67.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012207166",
+   "reason": "frontage 35.1 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012208510",
+   "reason": "frontage 73.1 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012212055",
+   "reason": "frontage 69.2 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012218295",
+   "reason": "frontage 49.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012223296",
+   "reason": "frontage 55.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012231097",
+   "reason": "frontage 61.6 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012232492",
+   "reason": "frontage 43.6 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236026",
+   "reason": "frontage 40.4 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236824",
+   "reason": "frontage 50.0 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236945",
+   "reason": "frontage 92.7 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012236951",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012237192"
+  },
+  {
+   "pandId": "0363100012237030",
+   "reason": "frontage 77.2 m from Tweede Nassaustraat"
+  },
+  {
+   "pandId": "0363100012237328",
+   "reason": "sightline to Tweede Nassaustraat crosses 0363100012113842"
+  },
+  {
+   "pandId": "0363100012094692",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160552",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202804",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237192",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012161863",
+   "alongM": 0,
+   "widthM": 10.8,
+   "eavesM": 15.39,
+   "roofMaxM": 16.95,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161864",
+   "alongM": 8.21,
+   "widthM": 5.62,
+   "eavesM": 15.94,
+   "roofMaxM": 17.62,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064452",
+   "alongM": 13.85,
+   "widthM": 5.66,
+   "eavesM": 14.89,
+   "roofMaxM": 16.91,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167180",
+   "alongM": 19.48,
+   "widthM": 5.6,
+   "eavesM": 14.68,
+   "roofMaxM": 19.2,
+   "storeys3dbag": 0,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012063532",
+   "alongM": 25.17,
+   "widthM": 5.79,
+   "eavesM": 14.65,
+   "roofMaxM": 16.8,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140258",
+   "alongM": 45.32,
+   "widthM": 34.46,
+   "eavesM": 16.18,
+   "roofMaxM": 16.23,
+   "storeys3dbag": 5,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

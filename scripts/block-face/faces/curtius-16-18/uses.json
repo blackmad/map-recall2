@@ -1,0 +1,41 @@
+{
+ "street": "Donker Curtiusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103015",
+   "addresses": [
+    "Donker Curtiusstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Donker Curtiusstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000625607"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113799",
+   "addresses": [
+    "Donker Curtiusstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Donker Curtiusstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000625602"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

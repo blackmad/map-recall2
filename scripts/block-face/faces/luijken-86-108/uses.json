@@ -1,0 +1,328 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162894",
+   "addresses": [
+    "Jan Luijkenstraat 104",
+    "Jan Luijkenstraat 106",
+    "Jan Luijkenstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000834759"
+    },
+    {
+     "address": "Van Baerlestraat 23",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000834766"
+    },
+    {
+     "address": "Van Baerlestraat 25",
+     "use": "winkelfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001982798"
+    },
+    {
+     "address": "Jan Luijkenstraat 104",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001982799"
+    },
+    {
+     "address": "Van Baerlestraat 25",
+     "use": "winkelfunctie",
+     "areaM2": 415,
+     "bagId": "0363010012077418"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5800859473,
+     "lngLat": [
+      4.8780966,
+      52.359171
+     ],
+     "tags": {
+      "shop": "bakery",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13458215289,
+     "lngLat": [
+      4.8781926,
+      52.3590876
+     ],
+     "tags": {
+      "brand": "Zara Home",
+      "brand:wikidata": "Q3114054",
+      "name": "Zara Home",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163189",
+   "addresses": [
+    "Jan Luijkenstraat 102",
+    "Jan Luijkenstraat 102F",
+    "Jan Luijkenstraat 102E",
+    "Jan Luijkenstraat 102D",
+    "Jan Luijkenstraat 102C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000685610"
+    },
+    {
+     "address": "Jan Luijkenstraat 102F",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012169615"
+    },
+    {
+     "address": "Jan Luijkenstraat 102E",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012169614"
+    },
+    {
+     "address": "Jan Luijkenstraat 102D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012169613"
+    },
+    {
+     "address": "Jan Luijkenstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010012601809"
+    },
+    {
+     "address": "Jan Luijkenstraat 102C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012601810"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166580",
+   "addresses": [
+    "Jan Luijkenstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 100-H",
+     "use": "kantoorfunctie",
+     "areaM2": 291,
+     "bagId": "0363010000685608"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157975",
+   "addresses": [
+    "Jan Luijkenstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 98",
+     "use": "onderwijsfunctie",
+     "areaM2": 397,
+     "bagId": "0363010000685607"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236093",
+   "addresses": [
+    "Jan Luijkenstraat 92A",
+    "Jan Luijkenstraat 92B",
+    "Jan Luijkenstraat 92C",
+    "Jan Luijkenstraat 92D",
+    "Jan Luijkenstraat 92E",
+    "Jan Luijkenstraat 92F",
+    "Jan Luijkenstraat 92H",
+    "Jan Luijkenstraat 92K",
+    "Jan Luijkenstraat 92P",
+    "Jan Luijkenstraat 92R",
+    "Jan Luijkenstraat 92M",
+    "Jan Luijkenstraat 92L",
+    "Jan Luijkenstraat 92N",
+    "Jan Luijkenstraat 94",
+    "Jan Luijkenstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 92A",
+     "use": "kantoorfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001012240"
+    },
+    {
+     "address": "Jan Luijkenstraat 92B",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001012241"
+    },
+    {
+     "address": "Jan Luijkenstraat 92C",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001012242"
+    },
+    {
+     "address": "Jan Luijkenstraat 92D",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001012243"
+    },
+    {
+     "address": "Jan Luijkenstraat 92E",
+     "use": "kantoorfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001012244"
+    },
+    {
+     "address": "Jan Luijkenstraat 92F",
+     "use": "kantoorfunctie",
+     "areaM2": 185,
+     "bagId": "0363010001012245"
+    },
+    {
+     "address": "Jan Luijkenstraat 92H",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001012246"
+    },
+    {
+     "address": "Jan Luijkenstraat 92K",
+     "use": "kantoorfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001012247"
+    },
+    {
+     "address": "Jan Luijkenstraat 92P",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001012251"
+    },
+    {
+     "address": "Jan Luijkenstraat 92R",
+     "use": "kantoorfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001012252"
+    },
+    {
+     "address": "Jan Luijkenstraat 94",
+     "use": "kantoorfunctie",
+     "areaM2": 220,
+     "bagId": "0363010001012253"
+    },
+    {
+     "address": "Jan Luijkenstraat 96",
+     "use": "kantoorfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001012254"
+    },
+    {
+     "address": "Jan Luijkenstraat 92M",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001012249"
+    },
+    {
+     "address": "Jan Luijkenstraat 92L",
+     "use": "kantoorfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001012248"
+    },
+    {
+     "address": "Jan Luijkenstraat 92N",
+     "use": "kantoorfunctie",
+     "areaM2": 321,
+     "bagId": "0363010001012250"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156033",
+   "addresses": [
+    "Jan Luijkenstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000685603"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161292",
+   "addresses": [
+    "Jan Luijkenstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 273,
+     "bagId": "0363010000685601"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164813",
+   "addresses": [
+    "Jan Luijkenstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010001006935"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

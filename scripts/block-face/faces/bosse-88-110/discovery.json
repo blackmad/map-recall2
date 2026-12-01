@@ -1,0 +1,1280 @@
+{
+ "street": "Van Bossestraat",
+ "seed": "0363100012120687",
+ "members": [
+  "0363100012089238",
+  "0363100012080643",
+  "0363100012151909",
+  "0363100012080315",
+  "0363100012122662",
+  "0363100012121962",
+  "0363100012097121",
+  "0363100012146680",
+  "0363100012087596",
+  "0363100012103920",
+  "0363100012146833",
+  "0363100012120687"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012134894 62.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061960",
+   "reason": "frontage 67.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012062013",
+   "reason": "frontage 135.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012062538",
+   "reason": "sightline to Van Bossestraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012063342",
+   "reason": "sightline to Van Bossestraat crosses 0363100012132392"
+  },
+  {
+   "pandId": "0363100012065708",
+   "reason": "frontage 92.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012067144",
+   "reason": "frontage 97.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012067155",
+   "reason": "frontage 115.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "frontage 43.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012069971",
+   "reason": "frontage 34.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012070283",
+   "reason": "frontage 175.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012071137",
+   "reason": "frontage 144.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012071456",
+   "reason": "frontage 174.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012071912",
+   "reason": "frontage 174.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012072349",
+   "reason": "frontage 35.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012074557",
+   "reason": "frontage 34.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012074645",
+   "reason": "frontage 113.2 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012074663",
+   "reason": "frontage 39.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012074734",
+   "reason": "frontage 59.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "frontage 38.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012078521",
+   "reason": "sightline to Van Bossestraat crosses 0363100012122434"
+  },
+  {
+   "pandId": "0363100012079348",
+   "reason": "frontage 32.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012079445",
+   "reason": "frontage 86.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "sightline to Van Bossestraat crosses 0363100012126060"
+  },
+  {
+   "pandId": "0363100012079698",
+   "reason": "sightline to Van Bossestraat crosses 0363100012109556"
+  },
+  {
+   "pandId": "0363100012080171",
+   "reason": "sightline to Van Bossestraat crosses 0363100012074067"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "frontage 39.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "frontage 110.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012081851",
+   "reason": "frontage 34.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012082780",
+   "reason": "frontage 127.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "frontage 73.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012083825",
+   "reason": "sightline to Van Bossestraat crosses 0363100012089238"
+  },
+  {
+   "pandId": "0363100012084074",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012084174",
+   "reason": "frontage 174.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "frontage 38.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "sightline to Van Bossestraat crosses 0363100012079488"
+  },
+  {
+   "pandId": "0363100012086704",
+   "reason": "frontage 43.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 62.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "frontage 53.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "frontage 57.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012090370",
+   "reason": "frontage 59.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012090509",
+   "reason": "sightline to Van Bossestraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "sightline to Van Bossestraat crosses 0363100012079488"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "frontage 31.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012091496",
+   "reason": "frontage 35.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012092032",
+   "reason": "frontage 39.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012093683",
+   "reason": "frontage 35.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012095520",
+   "reason": "sightline to Van Bossestraat crosses 0363100012088185"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012097976",
+   "reason": "frontage 143.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012099168",
+   "reason": "frontage 174.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012099456",
+   "reason": "frontage 63.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012101389",
+   "reason": "frontage 104.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "frontage 88.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "sightline to Van Bossestraat crosses 0363100012087752"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "frontage 38.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012104316",
+   "reason": "frontage 192.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012104959",
+   "reason": "sightline to Van Bossestraat crosses 0363100012133641"
+  },
+  {
+   "pandId": "0363100012105201",
+   "reason": "frontage 37.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012105216",
+   "reason": "frontage 175.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "sightline to Van Bossestraat crosses 0363100012079488"
+  },
+  {
+   "pandId": "0363100012106259",
+   "reason": "frontage 92.2 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "frontage 35.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012107043",
+   "reason": "sightline to Van Bossestraat crosses 0363100012149559"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "frontage 121.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012107201",
+   "reason": "sightline to Van Bossestraat crosses 0363100012127839"
+  },
+  {
+   "pandId": "0363100012107564",
+   "reason": "sightline to Van Bossestraat crosses 0363100012074067"
+  },
+  {
+   "pandId": "0363100012109168",
+   "reason": "frontage 34.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "sightline to Van Bossestraat crosses 0363100012087752"
+  },
+  {
+   "pandId": "0363100012109691",
+   "reason": "frontage 31.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012110642",
+   "reason": "frontage 62.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012112067",
+   "reason": "frontage 138.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "frontage 38.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "frontage 44.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012112525",
+   "reason": "sightline to Van Bossestraat crosses 0363100012074067"
+  },
+  {
+   "pandId": "0363100012113425",
+   "reason": "frontage 85.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012113484",
+   "reason": "frontage 59.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "frontage 86.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012114337",
+   "reason": "frontage 41.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012114647",
+   "reason": "frontage 74.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "frontage 38.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012115163",
+   "reason": "sightline to Van Bossestraat crosses 0363100012078521"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "frontage 78.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012117636",
+   "reason": "frontage 81.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012117968",
+   "reason": "frontage 140.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "frontage 44.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012120305",
+   "reason": "frontage 65.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012120924",
+   "reason": "frontage 145.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012121509",
+   "reason": "frontage 174.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012121644",
+   "reason": "frontage 34.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012122389",
+   "reason": "sightline to Van Bossestraat crosses 0363100012088185"
+  },
+  {
+   "pandId": "0363100012122711",
+   "reason": "frontage 86.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012124644",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012125687",
+   "reason": "frontage 58.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012126272",
+   "reason": "sightline to Van Bossestraat crosses 0363100012105064"
+  },
+  {
+   "pandId": "0363100012126567",
+   "reason": "frontage 72.2 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012127839",
+   "reason": "sightline to Van Bossestraat crosses 0363100012134894"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "frontage 38.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "frontage 65.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "frontage 67.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012131323",
+   "reason": "frontage 145.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "frontage 31.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012132286",
+   "reason": "frontage 59.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012132327",
+   "reason": "frontage 110.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012133131",
+   "reason": "frontage 34.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012133155",
+   "reason": "frontage 34.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012133180",
+   "reason": "frontage 80.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "frontage 95.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012133817",
+   "reason": "frontage 31.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012135348",
+   "reason": "sightline to Van Bossestraat crosses 0363100012084074"
+  },
+  {
+   "pandId": "0363100012135408",
+   "reason": "sightline to Van Bossestraat crosses 0363100012105016"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "frontage 40.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012136744",
+   "reason": "frontage 30.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "frontage 40.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "frontage 49.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "frontage 84.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012138606",
+   "reason": "sightline to Van Bossestraat crosses 0363100012078521"
+  },
+  {
+   "pandId": "0363100012138938",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012139640",
+   "reason": "frontage 69.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012141239",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012142448",
+   "reason": "frontage 33.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012144264",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 64.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012146087",
+   "reason": "frontage 75.2 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "sightline to Van Bossestraat crosses 0363100012087752"
+  },
+  {
+   "pandId": "0363100012148572",
+   "reason": "frontage 103.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012149559",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012149600",
+   "reason": "frontage 185.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012149781",
+   "reason": "frontage 144.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012151390",
+   "reason": "frontage 175.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012155015",
+   "reason": "frontage 34.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "frontage 38.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "sightline to Van Bossestraat crosses 0363100012079524"
+  },
+  {
+   "pandId": "0363100012185555",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "sightline to Van Bossestraat crosses 0363100012132803"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "frontage 74.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012149958",
+   "reason": "frontage 98.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012202596",
+   "reason": "frontage 221.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012188298",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012188909",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012192882",
+   "reason": "frontage 72.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012192883",
+   "reason": "frontage 72.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012194936",
+   "reason": "frontage 43.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012196507",
+   "reason": "frontage 100.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "frontage 66.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012198491",
+   "reason": "sightline to Van Bossestraat crosses 0363100012149501"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "frontage 69.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201614",
+   "reason": "frontage 72.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201615",
+   "reason": "frontage 71.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201616",
+   "reason": "frontage 67.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201617",
+   "reason": "frontage 116.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201619",
+   "reason": "frontage 73.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201620",
+   "reason": "frontage 48.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201926",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "frontage 83.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "sightline to Van Bossestraat crosses 0363100012070250"
+  },
+  {
+   "pandId": "0363100012204909",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "sightline to Van Bossestraat crosses 0363100012102050"
+  },
+  {
+   "pandId": "0363100012209871",
+   "reason": "sightline to Van Bossestraat crosses 0363100012151909"
+  },
+  {
+   "pandId": "0363100012210505",
+   "reason": "frontage 146.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012210514",
+   "reason": "frontage 73.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012210515",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212451",
+   "reason": "frontage 73.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212452",
+   "reason": "frontage 71.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212453",
+   "reason": "frontage 92.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212454",
+   "reason": "frontage 90.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212456",
+   "reason": "frontage 103.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212457",
+   "reason": "frontage 102.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012188762",
+   "reason": "frontage 134.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012188765",
+   "reason": "frontage 134.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012197414",
+   "reason": "frontage 124.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201618",
+   "reason": "frontage 83.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012201922",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012202597",
+   "reason": "frontage 107.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012205969",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012207040",
+   "reason": "frontage 141.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012210504",
+   "reason": "frontage 209.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012202381",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212458",
+   "reason": "frontage 97.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012212460",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "sightline to Van Bossestraat crosses 0363100012079524"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "sightline to Van Bossestraat crosses 0363100012132803"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "frontage 72.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012217673",
+   "reason": "sightline to Van Bossestraat crosses 0363100012146833"
+  },
+  {
+   "pandId": "0363100012217674",
+   "reason": "sightline to Van Bossestraat crosses 0363100012121962"
+  },
+  {
+   "pandId": "0363100012217675",
+   "reason": "sightline to Van Bossestraat crosses 0363100012097121"
+  },
+  {
+   "pandId": "0363100012217676",
+   "reason": "sightline to Van Bossestraat crosses 0363100012146680"
+  },
+  {
+   "pandId": "0363100012217677",
+   "reason": "sightline to Van Bossestraat crosses 0363100012087596"
+  },
+  {
+   "pandId": "0363100012217678",
+   "reason": "sightline to Van Bossestraat crosses 0363100012103920"
+  },
+  {
+   "pandId": "0363100012217679",
+   "reason": "sightline to Van Bossestraat crosses 0363100012120687"
+  },
+  {
+   "pandId": "0363100012217680",
+   "reason": "sightline to Van Bossestraat crosses 0363100012120687"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "frontage 77.3 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012218041",
+   "reason": "sightline to Van Bossestraat crosses 0363100012118106"
+  },
+  {
+   "pandId": "0363100012218042",
+   "reason": "sightline to Van Bossestraat crosses 0363100012095827"
+  },
+  {
+   "pandId": "0363100012221208",
+   "reason": "sightline to Van Bossestraat crosses 0363100012063302"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "sightline to Van Bossestraat crosses 0363100012102050"
+  },
+  {
+   "pandId": "0363100012221835",
+   "reason": "sightline to Van Bossestraat crosses 0363100012151038"
+  },
+  {
+   "pandId": "0363100012222664",
+   "reason": "frontage 78.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012222665",
+   "reason": "frontage 114.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "sightline to Van Bossestraat crosses 0363100012119374"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "frontage 82.6 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "sightline to Van Bossestraat crosses 0363100012101015"
+  },
+  {
+   "pandId": "0363100012225328",
+   "reason": "sightline to Van Bossestraat crosses 0363100012105016"
+  },
+  {
+   "pandId": "0363100012228570",
+   "reason": "sightline to Van Bossestraat crosses 0363100012118106"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "frontage 79.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "sightline to Van Bossestraat crosses 0363100012070250"
+  },
+  {
+   "pandId": "0363100012233444",
+   "reason": "frontage 34.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012233510",
+   "reason": "sightline to Van Bossestraat crosses 0363100012063342"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "frontage 87.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "frontage 85.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "frontage 83.8 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "frontage 82.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012234604",
+   "reason": "frontage 78.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012234612",
+   "reason": "frontage 85.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012237066",
+   "reason": "sightline to Van Bossestraat crosses 0363100012133641"
+  },
+  {
+   "pandId": "0363100012237330",
+   "reason": "sightline to Van Bossestraat crosses 0363100012078521"
+  },
+  {
+   "pandId": "0363100012237936",
+   "reason": "sightline to Van Bossestraat crosses 0363100012067269"
+  },
+  {
+   "pandId": "0363100012240949",
+   "reason": "frontage 34.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240950",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240951",
+   "reason": "frontage 82.4 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240952",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "frontage 73.0 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "frontage 80.7 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240957",
+   "reason": "frontage 127.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "no frontage on Van Bossestraat: No footprint edge faces Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012242444",
+   "reason": "frontage 95.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012243778",
+   "reason": "frontage 144.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012246513",
+   "reason": "frontage 144.1 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012246514",
+   "reason": "frontage 140.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012246515",
+   "reason": "frontage 147.2 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "frontage 132.9 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "frontage 102.5 m from Van Bossestraat"
+  },
+  {
+   "pandId": "0363100012069354",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074067",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079524",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100041",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105016",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111576",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119028",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132803",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133641",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133767",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151038",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012225326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012225327",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012089238",
+   "alongM": -72.74,
+   "widthM": 11.12,
+   "eavesM": 12.91,
+   "roofMaxM": 17.94,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080643",
+   "alongM": -63.57,
+   "widthM": 7.23,
+   "eavesM": 13.09,
+   "roofMaxM": 16.77,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012151909",
+   "alongM": -56.8,
+   "widthM": 6.3,
+   "eavesM": 13.11,
+   "roofMaxM": 16.8,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080315",
+   "alongM": -50.5,
+   "widthM": 6.34,
+   "eavesM": 13.12,
+   "roofMaxM": 16.78,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012122662",
+   "alongM": -44.24,
+   "widthM": 6.22,
+   "eavesM": 13.07,
+   "roofMaxM": 16.74,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012121962",
+   "alongM": -37.94,
+   "widthM": 6.38,
+   "eavesM": 13.11,
+   "roofMaxM": 16.97,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012097121",
+   "alongM": -31.56,
+   "widthM": 6.38,
+   "eavesM": 13.16,
+   "roofMaxM": 16.98,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146680",
+   "alongM": -25.18,
+   "widthM": 6.38,
+   "eavesM": 13.14,
+   "roofMaxM": 16.97,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087596",
+   "alongM": -18.76,
+   "widthM": 6.04,
+   "eavesM": 13.11,
+   "roofMaxM": 17.05,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012103920",
+   "alongM": -12.58,
+   "widthM": 6.3,
+   "eavesM": 13.06,
+   "roofMaxM": 17.08,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012146833",
+   "alongM": -6.29,
+   "widthM": 6.29,
+   "eavesM": 13.01,
+   "roofMaxM": 17.02,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012120687",
+   "alongM": 0,
+   "widthM": 6.29,
+   "eavesM": 12.9,
+   "roofMaxM": 16.99,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

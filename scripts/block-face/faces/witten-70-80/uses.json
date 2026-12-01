@@ -1,0 +1,129 @@
+{
+ "street": "De Wittenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118843",
+   "addresses": [
+    "De Wittenstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001005535"
+    },
+    {
+     "address": "De Wittenstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012095331"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063147",
+   "addresses": [
+    "De Wittenstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000620016"
+    },
+    {
+     "address": "De Wittenstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012095330"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142931",
+   "addresses": [
+    "De Wittenstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 76-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000620012"
+    },
+    {
+     "address": "De Wittenstraat 76-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010012091032"
+    },
+    {
+     "address": "De Wittenstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012095329"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086223",
+   "addresses": [
+    "De Wittenstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000620008"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130780",
+   "addresses": [
+    "De Wittenstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619988"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156653",
+   "addresses": [
+    "De Wittenstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001008223"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

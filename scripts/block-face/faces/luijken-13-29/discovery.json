@@ -1,0 +1,430 @@
+{
+ "street": "Jan Luijkenstraat",
+ "seed": "0363100012236400",
+ "members": [
+  "0363100012236400",
+  "0363100012141919",
+  "0363100012155328",
+  "0363100012152402",
+  "0363100012143529",
+  "0363100012160783",
+  "0363100012164296",
+  "0363100012157982"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012236400 (face continues: 236126)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012157982 (face continues: 236130 154101)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012152454",
+   "reason": "frontage 40.0 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012153236",
+   "reason": "frontage 41.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012156055",
+   "reason": "frontage 38.3 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012156099",
+   "reason": "frontage 75.0 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012156592",
+   "reason": "frontage 47.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012157954",
+   "reason": "frontage 75.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012158320",
+   "reason": "frontage 75.1 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012159031",
+   "reason": "frontage 75.2 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012159597",
+   "reason": "frontage 38.9 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012159753",
+   "reason": "frontage 38.2 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160242",
+   "reason": "frontage 39.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160724",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012071488",
+   "reason": "frontage 32.1 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012072070",
+   "reason": "frontage 106.5 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012086110",
+   "reason": "frontage 35.5 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012121306",
+   "reason": "frontage 43.0 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012152656",
+   "reason": "frontage 59.3 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012152893",
+   "reason": "frontage 44.8 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012157072",
+   "reason": "frontage 52.1 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012157555",
+   "reason": "frontage 37.8 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012157606",
+   "reason": "frontage 66.5 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012157619",
+   "reason": "frontage 113.9 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012158770",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012159341",
+   "reason": "frontage 49.6 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012159662",
+   "reason": "frontage 56.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160188",
+   "reason": "frontage 55.9 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012076129",
+   "reason": "frontage 52.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160740",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160820",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160907",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012161000",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012163614",
+   "reason": "frontage 39.1 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012166585",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012166884",
+   "reason": "frontage 75.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012191191",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012235895",
+   "reason": "frontage 37.8 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236075",
+   "reason": "frontage 75.1 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236082",
+   "reason": "frontage 37.7 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236117",
+   "reason": "frontage 37.8 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236492",
+   "reason": "frontage 75.1 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236660",
+   "reason": "frontage 37.8 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012245314",
+   "reason": "frontage 75.6 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012254583",
+   "reason": "frontage 38.2 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012160953",
+   "reason": "frontage 30.5 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012161445",
+   "reason": "frontage 51.9 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012162186",
+   "reason": "frontage 56.4 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012162377",
+   "reason": "frontage 56.3 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012162818",
+   "reason": "frontage 57.5 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012163226",
+   "reason": "frontage 52.9 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012163550",
+   "reason": "sightline to Jan Luijkenstraat crosses 0363100012236126"
+  },
+  {
+   "pandId": "0363100012163551",
+   "reason": "sightline to Jan Luijkenstraat crosses 0363100012163550"
+  },
+  {
+   "pandId": "0363100012164530",
+   "reason": "frontage 53.9 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012164811",
+   "reason": "frontage 57.6 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012166654",
+   "reason": "frontage 56.3 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012167070",
+   "reason": "frontage 57.6 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012184772",
+   "reason": "frontage 114.0 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012235990",
+   "reason": "frontage 41.6 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236772",
+   "reason": "frontage 34.6 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012236848",
+   "reason": "frontage 52.2 m from Jan Luijkenstraat"
+  },
+  {
+   "pandId": "0363100012118590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152571",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159275",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160223",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157092",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155575",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155720",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156337",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158575",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166029",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235982",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160735",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235977",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236429",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236400",
+   "alongM": 0,
+   "widthM": 14.79,
+   "eavesM": 15.44,
+   "roofMaxM": 21.16,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012141919",
+   "alongM": 11.1,
+   "widthM": 7.41,
+   "eavesM": 15.32,
+   "roofMaxM": 20.5,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155328",
+   "alongM": 19.44,
+   "widthM": 9.27,
+   "eavesM": 15.68,
+   "roofMaxM": 20.11,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012152402",
+   "alongM": 27.59,
+   "widthM": 7.03,
+   "eavesM": 15.21,
+   "roofMaxM": 17.31,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012143529",
+   "alongM": 34.82,
+   "widthM": 7.44,
+   "eavesM": 15.22,
+   "roofMaxM": 17.45,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012160783",
+   "alongM": 42.09,
+   "widthM": 7.09,
+   "eavesM": 15.26,
+   "roofMaxM": 17.52,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164296",
+   "alongM": 49.45,
+   "widthM": 7.64,
+   "eavesM": 15.43,
+   "roofMaxM": 17.73,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157982",
+   "alongM": 56.99,
+   "widthM": 7.45,
+   "eavesM": 17.53,
+   "roofMaxM": 17.57,
+   "storeys3dbag": 0,
+   "builtYear": 1902,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "street": "Pieter Cornelisz. Hooftstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012148313",
+   "addresses": [
+    "Pieter Cornelisz. Hooftstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 28",
+     "use": "winkelfunctie",
+     "areaM2": 475,
+     "bagId": "0363010003780172"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816456156,
+     "lngLat": [
+      4.8829323,
+      52.3609609
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1071BX",
+      "addr:street": "Pieter Cornelisz. Hooftstraat",
+      "brand": "G-Star Raw",
+      "brand:wikidata": "Q1484081",
+      "brand:wikipedia": "en:G-Star Raw",
+      "name": "G-Star Raw",
+      "opening_hours": "Mo 12:00-18:00; Tu-Sa 10:00-18:00; Su 12:00-17:00",
+      "phone": "+31 20 471 1117",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.g-star.com/nl_nl/stores/nl/g-star-raw-store-amsterdam-pc-hooftstr"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233530",
+   "addresses": [
+    "Pieter Cornelisz. Hooftstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 1372,
+     "bagId": "0363010003780171"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497169605,
+     "lngLat": [
+      4.8829935,
+      52.361013
+     ],
+     "tags": {
+      "name": "Hotel Cornelisz",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4964087931,
+     "lngLat": [
+      4.8831789,
+      52.3609243
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012087499",
+   "addresses": [
+    "Pieter Cornelisz. Hooftstraat 22A",
+    "Pieter Cornelisz. Hooftstraat 22D",
+    "Pieter Cornelisz. Hooftstraat 22E",
+    "Pieter Cornelisz. Hooftstraat 22B",
+    "Pieter Cornelisz. Hooftstraat 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000769882"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000769883"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000769884"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 22B",
+     "use": "kantoorfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001029587"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 22C",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001029588"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163397",
+   "addresses": [
+    "Pieter Cornelisz. Hooftstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 20-O",
+     "use": "kantoorfunctie",
+     "areaM2": 199,
+     "bagId": "0363010000769877"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163937",
+   "addresses": [
+    "Pieter Cornelisz. Hooftstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 18-H",
+     "use": "winkelfunctie",
+     "areaM2": 171,
+     "bagId": "0363010003767100"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162787",
+   "addresses": [
+    "Pieter Cornelisz. Hooftstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000769862"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 16-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000769863"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012079371"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

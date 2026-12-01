@@ -1,0 +1,534 @@
+{
+ "street": "Wichersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012240949",
+   "addresses": [
+    "Wichersstraat 88",
+    "Wichersstraat 90",
+    "Wichersstraat 92",
+    "Wichersstraat 94",
+    "Wichersstraat 96",
+    "Wichersstraat 98",
+    "Wichersstraat 100",
+    "Wichersstraat 102",
+    "Wichersstraat 104",
+    "Wichersstraat 106",
+    "Wichersstraat 108",
+    "Wichersstraat 110",
+    "Wichersstraat 112",
+    "Wichersstraat 114",
+    "Wichersstraat 116",
+    "Wichersstraat 118",
+    "Wichersstraat 120",
+    "Wichersstraat 122",
+    "Wichersstraat 124",
+    "Wichersstraat 126",
+    "Wichersstraat 128",
+    "Wichersstraat 130",
+    "Wichersstraat 132",
+    "Wichersstraat 134",
+    "Wichersstraat 136",
+    "Wichersstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wichersstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012074390"
+    },
+    {
+     "address": "Wichersstraat 138",
+     "use": "kantoorfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012074391"
+    },
+    {
+     "address": "Wichersstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012074393"
+    },
+    {
+     "address": "Wichersstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012074403"
+    },
+    {
+     "address": "Wichersstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012074404"
+    },
+    {
+     "address": "Wichersstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012074405"
+    },
+    {
+     "address": "Wichersstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074407"
+    },
+    {
+     "address": "Wichersstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012074419"
+    },
+    {
+     "address": "Wichersstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012074420"
+    },
+    {
+     "address": "Wichersstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012074421"
+    },
+    {
+     "address": "Wichersstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074423"
+    },
+    {
+     "address": "Wichersstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012074434"
+    },
+    {
+     "address": "Wichersstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012074435"
+    },
+    {
+     "address": "Wichersstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012074436"
+    },
+    {
+     "address": "Wichersstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074438"
+    },
+    {
+     "address": "Wichersstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012074454"
+    },
+    {
+     "address": "Wichersstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012074455"
+    },
+    {
+     "address": "Wichersstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012074456"
+    },
+    {
+     "address": "Visseringstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012074459"
+    },
+    {
+     "address": "Wichersstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074406"
+    },
+    {
+     "address": "Wichersstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074422"
+    },
+    {
+     "address": "Wichersstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012074424"
+    },
+    {
+     "address": "Wichersstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010012074453"
+    },
+    {
+     "address": "Wichersstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012074392"
+    },
+    {
+     "address": "Wichersstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012074408"
+    },
+    {
+     "address": "Wichersstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012074439"
+    },
+    {
+     "address": "Wichersstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074437"
+    }
+   ],
+   "units": 27,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240950",
+   "addresses": [
+    "Wichersstraat 68",
+    "Wichersstraat 70",
+    "Wichersstraat 72",
+    "Wichersstraat 74",
+    "Wichersstraat 76",
+    "Wichersstraat 78",
+    "Wichersstraat 80",
+    "Wichersstraat 82",
+    "Wichersstraat 84",
+    "Wichersstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wichersstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012074378"
+    },
+    {
+     "address": "Wichersstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074379"
+    },
+    {
+     "address": "Wichersstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074401"
+    },
+    {
+     "address": "Wichersstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074417"
+    },
+    {
+     "address": "Wichersstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074432"
+    },
+    {
+     "address": "Wichersstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012074451"
+    },
+    {
+     "address": "Wichersstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012074452"
+    },
+    {
+     "address": "Wichersstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074433"
+    },
+    {
+     "address": "Wichersstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074418"
+    },
+    {
+     "address": "Wichersstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074402"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240952",
+   "addresses": [
+    "Wichersstraat 50",
+    "Wichersstraat 52",
+    "Wichersstraat 54",
+    "Wichersstraat 56",
+    "Wichersstraat 58",
+    "Wichersstraat 60",
+    "Wichersstraat 62",
+    "Wichersstraat 64",
+    "Wichersstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wichersstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012074384"
+    },
+    {
+     "address": "Wichersstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074385"
+    },
+    {
+     "address": "Wichersstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074399"
+    },
+    {
+     "address": "Wichersstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074415"
+    },
+    {
+     "address": "Wichersstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074430"
+    },
+    {
+     "address": "Wichersstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074400"
+    },
+    {
+     "address": "Wichersstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012074450"
+    },
+    {
+     "address": "Wichersstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074416"
+    },
+    {
+     "address": "Wichersstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074431"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240951",
+   "addresses": [
+    "Wichersstraat 2",
+    "Wichersstraat 4",
+    "Wichersstraat 6",
+    "Wichersstraat 8",
+    "Wichersstraat 10",
+    "Wichersstraat 12",
+    "Wichersstraat 14",
+    "Wichersstraat 16",
+    "Wichersstraat 18",
+    "Wichersstraat 20",
+    "Wichersstraat 22",
+    "Wichersstraat 24",
+    "Wichersstraat 26",
+    "Wichersstraat 28",
+    "Wichersstraat 30",
+    "Wichersstraat 32",
+    "Wichersstraat 34",
+    "Wichersstraat 36",
+    "Wichersstraat 38",
+    "Wichersstraat 40",
+    "Wichersstraat 42",
+    "Wichersstraat 44",
+    "Wichersstraat 46",
+    "Wichersstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wichersstraat 2",
+     "use": "kantoorfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012074380"
+    },
+    {
+     "address": "Wichersstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074381"
+    },
+    {
+     "address": "Wichersstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012074382"
+    },
+    {
+     "address": "Wichersstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074395"
+    },
+    {
+     "address": "Wichersstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012074396"
+    },
+    {
+     "address": "Wichersstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012074397"
+    },
+    {
+     "address": "Wichersstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074398"
+    },
+    {
+     "address": "Wichersstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074411"
+    },
+    {
+     "address": "Wichersstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012074412"
+    },
+    {
+     "address": "Wichersstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012074413"
+    },
+    {
+     "address": "Wichersstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074414"
+    },
+    {
+     "address": "Wichersstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074426"
+    },
+    {
+     "address": "Wichersstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012074427"
+    },
+    {
+     "address": "Wichersstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012074428"
+    },
+    {
+     "address": "Wichersstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074429"
+    },
+    {
+     "address": "Wichersstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012074448"
+    },
+    {
+     "address": "Wichersstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012074445"
+    },
+    {
+     "address": "Wichersstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012074449"
+    },
+    {
+     "address": "Wichersstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012074447"
+    },
+    {
+     "address": "Wichersstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074410"
+    },
+    {
+     "address": "Wichersstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012074383"
+    },
+    {
+     "address": "Wichersstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012074446"
+    },
+    {
+     "address": "Wichersstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074425"
+    },
+    {
+     "address": "Wichersstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012074394"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  }
+ ]
+}

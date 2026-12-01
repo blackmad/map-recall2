@@ -1,0 +1,169 @@
+{
+ "street": "De Kempenaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091496",
+   "addresses": [
+    "De Kempenaerstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000977869"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081851",
+   "addresses": [
+    "De Kempenaerstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000617718"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069971",
+   "addresses": [
+    "De Kempenaerstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000617714"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074557",
+   "addresses": [
+    "De Kempenaerstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000617710"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133155",
+   "addresses": [
+    "De Kempenaerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000617706"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121644",
+   "addresses": [
+    "De Kempenaerstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000617702"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109168",
+   "addresses": [
+    "De Kempenaerstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000617698"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133131",
+   "addresses": [
+    "De Kempenaerstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000617694"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155015",
+   "addresses": [
+    "De Kempenaerstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000617690"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072349",
+   "addresses": [
+    "De Kempenaerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000617686"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

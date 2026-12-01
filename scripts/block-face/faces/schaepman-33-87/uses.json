@@ -1,0 +1,250 @@
+{
+ "street": "Schaepmanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012065708",
+   "addresses": [
+    "Schaepmanstraat 33",
+    "Schaepmanstraat 35",
+    "Schaepmanstraat 37",
+    "Schaepmanstraat 39",
+    "Schaepmanstraat 41",
+    "Schaepmanstraat 43",
+    "Schaepmanstraat 45",
+    "Schaepmanstraat 47",
+    "Schaepmanstraat 49",
+    "Schaepmanstraat 51",
+    "Schaepmanstraat 53",
+    "Schaepmanstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000805662"
+    },
+    {
+     "address": "Schaepmanstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000805668"
+    },
+    {
+     "address": "Schaepmanstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000805665"
+    },
+    {
+     "address": "Schaepmanstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000805658"
+    },
+    {
+     "address": "Schaepmanstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000805664"
+    },
+    {
+     "address": "Schaepmanstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000805663"
+    },
+    {
+     "address": "Schaepmanstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000805667"
+    },
+    {
+     "address": "Schaepmanstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000805661"
+    },
+    {
+     "address": "Schaepmanstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000805659"
+    },
+    {
+     "address": "Schaepmanstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000805660"
+    },
+    {
+     "address": "Schaepmanstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000805669"
+    },
+    {
+     "address": "Schaepmanstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000805666"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122711",
+   "addresses": [
+    "Schaepmanstraat 57",
+    "Schaepmanstraat 59",
+    "Schaepmanstraat 61",
+    "Schaepmanstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805671"
+    },
+    {
+     "address": "Schaepmanstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805672"
+    },
+    {
+     "address": "Schaepmanstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805673"
+    },
+    {
+     "address": "Schaepmanstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000805670"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117636",
+   "addresses": [
+    "Schaepmanstraat 65",
+    "Schaepmanstraat 67",
+    "Schaepmanstraat 69",
+    "Schaepmanstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000805675"
+    },
+    {
+     "address": "Schaepmanstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000805676"
+    },
+    {
+     "address": "Schaepmanstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000805674"
+    },
+    {
+     "address": "Schaepmanstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000805677"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146087",
+   "addresses": [
+    "Schaepmanstraat 73",
+    "Schaepmanstraat 75",
+    "Schaepmanstraat 77",
+    "Schaepmanstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000805679"
+    },
+    {
+     "address": "Schaepmanstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000805681"
+    },
+    {
+     "address": "Schaepmanstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000805680"
+    },
+    {
+     "address": "Schaepmanstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000805678"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139640",
+   "addresses": [
+    "Schaepmanstraat 81",
+    "Schaepmanstraat 83",
+    "Schaepmanstraat 85",
+    "Schaepmanstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000805682"
+    },
+    {
+     "address": "Schaepmanstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805683"
+    },
+    {
+     "address": "Schaepmanstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805684"
+    },
+    {
+     "address": "Schaepmanstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000805686"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

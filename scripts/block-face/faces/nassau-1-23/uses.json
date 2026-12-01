@@ -1,0 +1,434 @@
+{
+ "street": "Tweede Nassaustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161863",
+   "addresses": [
+    "Tweede Nassaustraat 1A",
+    "Tweede Nassaustraat 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 1A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000552750"
+    },
+    {
+     "address": "Tweede Nassaustraat 1B-H",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000552751"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808995919,
+     "lngLat": [
+      4.8785639,
+      52.3821712
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1B-1",
+      "addr:postcode": "1052BJ",
+      "addr:street": "Tweede Nassaustraat",
+      "name": "Westerpark Home",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "guest_house",
+      "website": "https://eatbu.nl/westerpark-home-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161864",
+   "addresses": [
+    "Tweede Nassaustraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000552755"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064452",
+   "addresses": [
+    "Tweede Nassaustraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000552760"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167180",
+   "addresses": [
+    "Tweede Nassaustraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000552768"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11271484415,
+     "lngLat": [
+      4.8783757,
+      52.3822911
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1052BJ",
+      "addr:street": "Tweede Nassaustraat",
+      "name": "Toko Hangalampoe",
+      "opening_hours": "Tu-Fr 10:00-18:00; Sa 09:00-17:00; Su,Mo,PH off",
+      "phone": "+31 20 684 4181",
+      "shop": "convenience",
+      "website": "https://www.tokohangalampoe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012063532",
+   "addresses": [
+    "Tweede Nassaustraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000552776"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140258",
+   "addresses": [
+    "Tweede Nassaustraat 11B",
+    "Tweede Nassaustraat 11A",
+    "Tweede Nassaustraat 11C",
+    "Tweede Nassaustraat 13D",
+    "Tweede Nassaustraat 13C",
+    "Tweede Nassaustraat 13A",
+    "Tweede Nassaustraat 13B",
+    "Tweede Nassaustraat 15C",
+    "Tweede Nassaustraat 15B",
+    "Tweede Nassaustraat 15A",
+    "Tweede Nassaustraat 17D",
+    "Tweede Nassaustraat 17B",
+    "Tweede Nassaustraat 17C",
+    "Tweede Nassaustraat 17A",
+    "Tweede Nassaustraat 19C",
+    "Tweede Nassaustraat 19B",
+    "Tweede Nassaustraat 19A",
+    "Tweede Nassaustraat 19D",
+    "Tweede Nassaustraat 21A",
+    "Tweede Nassaustraat 21B",
+    "Tweede Nassaustraat 21C",
+    "Tweede Nassaustraat 21D",
+    "Tweede Nassaustraat 21E",
+    "Tweede Nassaustraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000552799"
+    },
+    {
+     "address": "Tweede Nassaustraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000552815"
+    },
+    {
+     "address": "Tweede Nassaustraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000552826"
+    },
+    {
+     "address": "Tweede Nassaustraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000552829"
+    },
+    {
+     "address": "Tweede Nassaustraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000552830"
+    },
+    {
+     "address": "Tweede Nassaustraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000552831"
+    },
+    {
+     "address": "Tweede Nassaustraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000552832"
+    },
+    {
+     "address": "Tweede Nassaustraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000552833"
+    },
+    {
+     "address": "Tweede Nassaustraat 23",
+     "use": "winkelfunctie",
+     "areaM2": 768,
+     "bagId": "0363010000552835"
+    },
+    {
+     "address": "De Wittenstraat 97A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000620055"
+    },
+    {
+     "address": "De Wittenstraat 97B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000620056"
+    },
+    {
+     "address": "De Wittenstraat 97C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000620057"
+    },
+    {
+     "address": "De Wittenstraat 97D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000620058"
+    },
+    {
+     "address": "De Wittenstraat 99B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000620062"
+    },
+    {
+     "address": "Tweede Nassaustraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552813"
+    },
+    {
+     "address": "Tweede Nassaustraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552793"
+    },
+    {
+     "address": "Tweede Nassaustraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000552798"
+    },
+    {
+     "address": "Tweede Nassaustraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552796"
+    },
+    {
+     "address": "Tweede Nassaustraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000552803"
+    },
+    {
+     "address": "Tweede Nassaustraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552797"
+    },
+    {
+     "address": "De Wittenstraat 99A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000620061"
+    },
+    {
+     "address": "Tweede Nassaustraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000552825"
+    },
+    {
+     "address": "De Wittenstraat 99D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000620064"
+    },
+    {
+     "address": "De Wittenstraat 99C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000620063"
+    },
+    {
+     "address": "Tweede Nassaustraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552792"
+    },
+    {
+     "address": "Tweede Nassaustraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000552814"
+    },
+    {
+     "address": "Tweede Nassaustraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000552824"
+    },
+    {
+     "address": "De Wittenstraat 97E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000620059"
+    },
+    {
+     "address": "Tweede Nassaustraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000552794"
+    },
+    {
+     "address": "Tweede Nassaustraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552812"
+    },
+    {
+     "address": "Tweede Nassaustraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000552827"
+    },
+    {
+     "address": "Tweede Nassaustraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552802"
+    },
+    {
+     "address": "Tweede Nassaustraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000552801"
+    }
+   ],
+   "units": 33,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34045960,
+     "lngLat": [
+      4.8778677,
+      52.382555
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1052BK",
+      "addr:street": "Tweede Nassaustraat",
+      "brand": "Dirk",
+      "brand:wikidata": "Q17502722",
+      "brand:wikipedia": "nl:Dirk (supermarkt)",
+      "check_date:opening_hours": "2025-05-17",
+      "name": "Dirk",
+      "note": "ODBL clean: geen disclaimer/copyright aangetroffen op winkelgegevens Dirk (stand: juni 2012)",
+      "old_name": "Dirk van den Broek",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+      "shop": "supermarket",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12198721300,
+     "lngLat": [
+      4.877783,
+      52.3825679
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "30",
+      "covered": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12198751634,
+     "lngLat": [
+      4.8778937,
+      52.3826087
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "floor",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

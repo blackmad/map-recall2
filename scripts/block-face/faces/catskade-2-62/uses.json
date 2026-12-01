@@ -1,0 +1,337 @@
+{
+ "street": "Jacob Catskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160900",
+   "addresses": [
+    "Jacob Catskade 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 36-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000679151"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163851",
+   "addresses": [
+    "Jacob Catskade 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 34-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000679143"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161446",
+   "addresses": [
+    "Jacob Catskade 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 32-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000679134"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162113",
+   "addresses": [
+    "Jacob Catskade 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 30-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000679126"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164426",
+   "addresses": [
+    "Jacob Catskade 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 28-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000679118"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163889",
+   "addresses": [
+    "Jacob Catskade 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 26-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000679110"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159977",
+   "addresses": [
+    "Jacob Catskade 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 24-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000679102"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163984",
+   "addresses": [
+    "Jacob Catskade 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 22-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000679094"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11355974732,
+     "lngLat": [
+      4.8778488,
+      52.3817868
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16112",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159258",
+   "addresses": [
+    "Jacob Catskade 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 20-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000679086"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236824",
+   "addresses": [
+    "Jacob Catskade 16",
+    "Jacob Catskade 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 16-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000679071"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159119",
+   "addresses": [
+    "Jacob Catskade 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 14-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000679062"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160358",
+   "addresses": [
+    "Jacob Catskade 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 12-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000679053"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157337",
+   "addresses": [
+    "Jacob Catskade 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 10-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000679044"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161427",
+   "addresses": [
+    "Jacob Catskade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000679035"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165974",
+   "addresses": [
+    "Jacob Catskade 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000679026"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159585",
+   "addresses": [
+    "Jacob Catskade 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 4-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000679017"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167032",
+   "addresses": [
+    "Jacob Catskade 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 2A-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000679008"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158560",
+   "addresses": [
+    "Jacob Catskade 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000552749"
+    },
+    {
+     "address": "Jacob Catskade 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000679004"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11271449631,
+     "lngLat": [
+      4.8786571,
+      52.3821157
+     ],
+     "tags": {
+      "name": "De Republiek",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

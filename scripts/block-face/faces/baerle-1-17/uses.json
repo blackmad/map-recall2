@@ -1,0 +1,218 @@
+{
+ "street": "Van Baerlestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012122426",
+   "addresses": [
+    "Van Baerlestraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 1-H",
+     "use": "kantoorfunctie",
+     "areaM2": 278,
+     "bagId": "0363010000834713"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069703",
+   "addresses": [
+    "Van Baerlestraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 399,
+     "bagId": "0363010001021734"
+    },
+    {
+     "address": "Van Baerlestraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 266,
+     "bagId": "0363010012061142"
+    },
+    {
+     "address": "Van Baerlestraat 3-2",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012061145"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165349",
+   "addresses": [
+    "Van Baerlestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000834723"
+    },
+    {
+     "address": "Van Baerlestraat 5-1",
+     "use": "kantoorfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000834724"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816414704,
+     "lngLat": [
+      4.8774651,
+      52.3599445
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1071AL",
+      "addr:street": "Van Baerlestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-08-25",
+      "contact:website": "http://www.theseafoodbar.nl/contact",
+      "cuisine": "fish",
+      "name": "The Seafood Bar",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "phone": "+31 20 670 8355",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "http://www.theseafoodbar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157809",
+   "addresses": [
+    "Van Baerlestraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 298,
+     "bagId": "0363010000834728"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6405833385,
+     "lngLat": [
+      4.8774935,
+      52.3598881
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-08-25",
+      "internet_access": "wlan",
+      "name": "The uptown meat club"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152941",
+   "addresses": [
+    "Van Baerlestraat 9",
+    "Van Baerlestraat 11",
+    "Van Baerlestraat 13A",
+    "Van Baerlestraat 13E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 13A",
+     "use": "onderwijsfunctie",
+     "areaM2": 798,
+     "bagId": "0363010000586909"
+    },
+    {
+     "address": "Van Baerlestraat 13E",
+     "use": "winkelfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000586941"
+    },
+    {
+     "address": "Van Baerlestraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 273,
+     "bagId": "0363010000586971"
+    },
+    {
+     "address": "Van Baerlestraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000834734"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166876",
+   "addresses": [
+    "Van Baerlestraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000834740"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162374",
+   "addresses": [
+    "Van Baerlestraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Baerlestraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 155,
+     "bagId": "0363010003684866"
+    },
+    {
+     "address": "Pieter Cornelisz. Hooftstraat 142F",
+     "use": "winkelfunctie",
+     "areaM2": 260,
+     "bagId": "0363010012114449"
+    },
+    {
+     "address": "Van Baerlestraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 260,
+     "bagId": "0363010012130902"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

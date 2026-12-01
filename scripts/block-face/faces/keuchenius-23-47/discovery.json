@@ -1,0 +1,633 @@
+{
+ "street": "Eerste Keucheniusstraat",
+ "seed": "0363100012154581",
+ "members": [
+  "0363100012154581",
+  "0363100012233423",
+  "0363100012237321",
+  "0363100012237202",
+  "0363100012076763",
+  "0363100012064489",
+  "0363100012132630",
+  "0363100012124129",
+  "0363100012078624",
+  "0363100012133434",
+  "0363100012104316",
+  "0363100012149600"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012154581 (face continues: 073504 074349 089678 236946)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012149600 (face continues: 144264)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071456",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012071765",
+   "reason": "frontage 71.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012071785",
+   "reason": "frontage 70.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012071912",
+   "reason": "frontage 41.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012073607",
+   "reason": "frontage 68.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012075923",
+   "reason": "frontage 45.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012080520",
+   "reason": "frontage 72.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012082116",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012082186",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012236868"
+  },
+  {
+   "pandId": "0363100012082726",
+   "reason": "frontage 44.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012086011",
+   "reason": "frontage 38.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012088735",
+   "reason": "frontage 93.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012090977",
+   "reason": "frontage 40.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012090978",
+   "reason": "frontage 44.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012092427",
+   "reason": "frontage 82.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012094847",
+   "reason": "frontage 48.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012099168",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012071456"
+  },
+  {
+   "pandId": "0363100012100878",
+   "reason": "frontage 33.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012102415",
+   "reason": "frontage 44.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012105216",
+   "reason": "frontage 55.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012107221",
+   "reason": "frontage 46.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012107380",
+   "reason": "frontage 43.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012111983",
+   "reason": "frontage 43.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012113927",
+   "reason": "frontage 43.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012115460",
+   "reason": "frontage 70.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012120622",
+   "reason": "frontage 43.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012120924",
+   "reason": "frontage 51.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012121509",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012071456"
+  },
+  {
+   "pandId": "0363100012124817",
+   "reason": "frontage 72.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012124869",
+   "reason": "frontage 40.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012124875",
+   "reason": "frontage 46.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012125793",
+   "reason": "frontage 68.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012129312",
+   "reason": "frontage 69.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012131323",
+   "reason": "frontage 70.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012134424",
+   "reason": "frontage 45.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012135945",
+   "reason": "frontage 43.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012139077",
+   "reason": "frontage 45.8 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012139687",
+   "reason": "frontage 49.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012143343",
+   "reason": "frontage 43.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012145004",
+   "reason": "frontage 43.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012145917",
+   "reason": "frontage 45.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012148684",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012082186"
+  },
+  {
+   "pandId": "0363100012149781",
+   "reason": "frontage 38.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012151390",
+   "reason": "frontage 83.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012152318",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012154362",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012162041"
+  },
+  {
+   "pandId": "0363100012155570",
+   "reason": "frontage 31.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012156949",
+   "reason": "frontage 49.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012157705",
+   "reason": "frontage 30.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012158163",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012160985"
+  },
+  {
+   "pandId": "0363100012158957",
+   "reason": "frontage 50.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012160612",
+   "reason": "frontage 38.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012160985",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012165806"
+  },
+  {
+   "pandId": "0363100012162041",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012162170",
+   "reason": "frontage 43.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012162955",
+   "reason": "frontage 34.4 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012163532",
+   "reason": "frontage 55.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012164041",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012165148",
+   "reason": "frontage 48.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012165723",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012160985"
+  },
+  {
+   "pandId": "0363100012165848",
+   "reason": "frontage 45.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012166512",
+   "reason": "frontage 40.8 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012167229",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012187069",
+   "reason": "frontage 34.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012187295",
+   "reason": "frontage 34.8 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012188467",
+   "reason": "frontage 34.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012190556",
+   "reason": "frontage 58.8 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012190557",
+   "reason": "frontage 53.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012191253",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012193093",
+   "reason": "frontage 32.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012195396",
+   "reason": "frontage 44.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012197504",
+   "reason": "frontage 92.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012207148",
+   "reason": "frontage 85.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012207531",
+   "reason": "frontage 31.4 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012208548",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012064489"
+  },
+  {
+   "pandId": "0363100012210956",
+   "reason": "frontage 34.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012211400",
+   "reason": "frontage 34.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012213246",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012124129"
+  },
+  {
+   "pandId": "0363100012214778",
+   "reason": "frontage 49.3 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012214779",
+   "reason": "frontage 47.8 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012214780",
+   "reason": "frontage 33.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012214781",
+   "reason": "frontage 35.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012214785",
+   "reason": "frontage 90.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012216951",
+   "reason": "frontage 35.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012219046",
+   "reason": "frontage 65.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012220274",
+   "reason": "frontage 31.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012226467",
+   "reason": "frontage 49.1 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012227329",
+   "reason": "frontage 33.0 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012228007",
+   "reason": "frontage 34.7 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012228718",
+   "reason": "frontage 35.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012230538",
+   "reason": "frontage 35.9 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012230539",
+   "reason": "frontage 39.2 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012230602",
+   "reason": "frontage 68.5 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012230628",
+   "reason": "frontage 79.8 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012232045",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012132630"
+  },
+  {
+   "pandId": "0363100012233432",
+   "reason": "sightline to Eerste Keucheniusstraat crosses 0363100012233593"
+  },
+  {
+   "pandId": "0363100012233673",
+   "reason": "frontage 46.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012236820",
+   "reason": "frontage 35.6 m from Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012236855",
+   "reason": "no frontage on Eerste Keucheniusstraat: No footprint edge faces Eerste Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012065829",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069316",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072753",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078053",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089675",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091732",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100218",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100652",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106666",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110331",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113595",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147199",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154636",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157295",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165806",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233593",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233693",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236868",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012154581",
+   "alongM": 0,
+   "widthM": 4.95,
+   "eavesM": 15.76,
+   "roofMaxM": 15.76,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233423",
+   "alongM": 5.02,
+   "widthM": 5.09,
+   "eavesM": 15.76,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237321",
+   "alongM": 10.11,
+   "widthM": 5.09,
+   "eavesM": 15.93,
+   "roofMaxM": 15.96,
+   "storeys3dbag": 4,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237202",
+   "alongM": 17.76,
+   "widthM": 10.22,
+   "eavesM": 15.93,
+   "roofMaxM": 15.94,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076763",
+   "alongM": 25.41,
+   "widthM": 5.08,
+   "eavesM": 15.96,
+   "roofMaxM": 15.97,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064489",
+   "alongM": 30.52,
+   "widthM": 5.14,
+   "eavesM": 16,
+   "roofMaxM": 16.01,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012132630",
+   "alongM": 35.65,
+   "widthM": 5.12,
+   "eavesM": 16.12,
+   "roofMaxM": 16.13,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124129",
+   "alongM": 40.77,
+   "widthM": 5.12,
+   "eavesM": 15.82,
+   "roofMaxM": 15.86,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012078624",
+   "alongM": 45.9,
+   "widthM": 5.14,
+   "eavesM": 15.78,
+   "roofMaxM": 15.81,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012133434",
+   "alongM": 51.04,
+   "widthM": 5.14,
+   "eavesM": 15.72,
+   "roofMaxM": 15.89,
+   "storeys3dbag": 4,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104316",
+   "alongM": 56.56,
+   "widthM": 5.9,
+   "eavesM": 13.23,
+   "roofMaxM": 16.17,
+   "storeys3dbag": 0,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012149600",
+   "alongM": 62.63,
+   "widthM": 6.25,
+   "eavesM": 15.69,
+   "roofMaxM": 15.7,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  }
+ ]
+}

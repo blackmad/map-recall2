@@ -1,0 +1,197 @@
+{
+ "street": "Jan Luijkenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161791",
+   "addresses": [
+    "Jan Luijkenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 12",
+     "use": "kantoorfunctie",
+     "areaM2": 430,
+     "bagId": "0363010000685513"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163842",
+   "addresses": [
+    "Jan Luijkenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 547,
+     "bagId": "0363010000685512"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153202",
+   "addresses": [
+    "Jan Luijkenstraat 8",
+    "Jan Luijkenstraat 8A",
+    "Jan Luijkenstraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 8-H",
+     "use": "kantoorfunctie",
+     "areaM2": 567,
+     "bagId": "0363010012145973"
+    },
+    {
+     "address": "Jan Luijkenstraat 8A",
+     "use": "kantoorfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012168506"
+    },
+    {
+     "address": "Jan Luijkenstraat 8B",
+     "use": "kantoorfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012168507"
+    },
+    {
+     "address": "Jan Luijkenstraat 8-H",
+     "use": "kantoorfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012168572"
+    },
+    {
+     "address": "Jan Luijkenstraat 8-H",
+     "use": "kantoorfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000685505"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166348",
+   "addresses": [
+    "Jan Luijkenstraat 6",
+    "Jan Luijkenstraat 6B",
+    "Jan Luijkenstraat 6A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 6B",
+     "use": "kantoorfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012168510"
+    },
+    {
+     "address": "Jan Luijkenstraat 6A",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012168511"
+    },
+    {
+     "address": "Jan Luijkenstraat 6-H",
+     "use": "kantoorfunctie",
+     "areaM2": 194,
+     "bagId": "0363010012168574"
+    },
+    {
+     "address": "Jan Luijkenstraat 6-H",
+     "use": "kantoorfunctie",
+     "areaM2": 258,
+     "bagId": "0363010000685500"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161425",
+   "addresses": [
+    "Jan Luijkenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 289,
+     "bagId": "0363010000685497"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160688",
+   "addresses": [
+    "Jan Luijkenstraat 2A",
+    "Jan Luijkenstraat 2F",
+    "Jan Luijkenstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000685492"
+    },
+    {
+     "address": "Jan Luijkenstraat 2F",
+     "use": "kantoorfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012085070"
+    },
+    {
+     "address": "Jan Luijkenstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012085071"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236473",
+   "addresses": [
+    "Jan Luijkenstraat 2",
+    "Jan Luijkenstraat 2A",
+    "Jan Luijkenstraat 2B",
+    "Jan Luijkenstraat 2D",
+    "Jan Luijkenstraat 2E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Luijkenstraat 2",
+     "use": "kantoorfunctie",
+     "areaM2": 1191,
+     "bagId": "0363010000685491"
+    },
+    {
+     "address": "Jan Luijkenstraat 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 213,
+     "bagId": "0363010012085066"
+    },
+    {
+     "address": "Stadhouderskade 42",
+     "use": "kantoorfunctie",
+     "areaM2": 251,
+     "bagId": "0363010012106976"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

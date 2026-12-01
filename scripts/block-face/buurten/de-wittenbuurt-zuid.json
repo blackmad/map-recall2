@@ -1,0 +1,2654 @@
+{
+ "buurt": "De Wittenbuurt-Zuid",
+ "code": "EH05",
+ "identificatie": "03630980000137",
+ "slug": "de-wittenbuurt-zuid",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   120056.207,
+   488201.848
+  ],
+  [
+   120043.429,
+   488215.594
+  ],
+  [
+   120038.918,
+   488228.604
+  ],
+  [
+   120039.987,
+   488247.826
+  ],
+  [
+   120044.054,
+   488259.816
+  ],
+  [
+   120049.07,
+   488269.371
+  ],
+  [
+   120266.534,
+   488490.677
+  ],
+  [
+   120313.867,
+   488443.308
+  ],
+  [
+   120326.043,
+   488433.425
+  ],
+  [
+   120390.387,
+   488370.304
+  ],
+  [
+   120395.856,
+   488363.232
+  ],
+  [
+   120399.978,
+   488355.299
+  ],
+  [
+   120402.622,
+   488346.759
+  ],
+  [
+   120404.579,
+   488335.849
+  ],
+  [
+   120056.207,
+   488201.848
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "wittenkade-117-265",
+   "street": "De Wittenkade",
+   "side": "odd",
+   "seed": "0363100012136326",
+   "members": [
+    "0363100012136326",
+    "0363100012087453"
+   ],
+   "numbers": [
+    117,
+    265
+   ],
+   "lengthM": 89.7
+  },
+  {
+   "id": "wittenkade-267-359",
+   "street": "De Wittenkade",
+   "side": "odd",
+   "seed": "0363100012072573",
+   "members": [
+    "0363100012072573"
+   ],
+   "numbers": [
+    267,
+    359
+   ],
+   "lengthM": 13.7
+  },
+  {
+   "id": "wittenkade-361-441",
+   "street": "De Wittenkade",
+   "side": "odd",
+   "seed": "0363100012077069",
+   "members": [
+    "0363100012077069"
+   ],
+   "numbers": [
+    361,
+    441
+   ],
+   "lengthM": 7.5
+  },
+  {
+   "id": "witten-114-116",
+   "street": "De Wittenstraat",
+   "side": "even",
+   "seed": "0363100012237328",
+   "members": [
+    "0363100012237328"
+   ],
+   "numbers": [
+    114,
+    116
+   ],
+   "lengthM": 24.8
+  },
+  {
+   "id": "witten-126-172",
+   "street": "De Wittenstraat",
+   "side": "even",
+   "seed": "0363100012122895",
+   "members": [
+    "0363100012069353",
+    "0363100012154846",
+    "0363100012122895"
+   ],
+   "numbers": [
+    126,
+    172
+   ],
+   "lengthM": 64.4
+  },
+  {
+   "id": "witten-174-174",
+   "street": "De Wittenstraat",
+   "side": "even",
+   "seed": "0363100012161309",
+   "members": [
+    "0363100012161309"
+   ],
+   "numbers": [
+    174,
+    174
+   ],
+   "lengthM": 6.2
+  },
+  {
+   "id": "witten-103-227",
+   "street": "De Wittenstraat",
+   "side": "odd",
+   "seed": "0363100012087250",
+   "members": [
+    "0363100012087250",
+    "0363100012165997",
+    "0363100012158351",
+    "0363100012075167",
+    "0363100012068430",
+    "0363100012115709",
+    "0363100012067849",
+    "0363100012134084",
+    "0363100012062298",
+    "0363100012136102",
+    "0363100012121875",
+    "0363100012066639",
+    "0363100012091948",
+    "0363100012155896",
+    "0363100012161385",
+    "0363100012162682",
+    "0363100012166776",
+    "0363100012163857",
+    "0363100012157236",
+    "0363100012062303",
+    "0363100012075296"
+   ],
+   "numbers": [
+    103,
+    227
+   ],
+   "lengthM": 149.3,
+   "dropped": [
+    "0363100012075296"
+   ]
+  },
+  {
+   "id": "catskade-2-62",
+   "street": "Jacob Catskade",
+   "side": "even",
+   "seed": "0363100012158560",
+   "members": [
+    "0363100012165917",
+    "0363100012161573",
+    "0363100012165563",
+    "0363100012157892",
+    "0363100012156311",
+    "0363100012162757",
+    "0363100012157193",
+    "0363100012164667",
+    "0363100012164282",
+    "0363100012162210",
+    "0363100012166304",
+    "0363100012162619",
+    "0363100012158424",
+    "0363100012160900",
+    "0363100012163851",
+    "0363100012161446",
+    "0363100012162113",
+    "0363100012164426",
+    "0363100012163889",
+    "0363100012159977",
+    "0363100012163984",
+    "0363100012159258",
+    "0363100012236824",
+    "0363100012159119",
+    "0363100012160358",
+    "0363100012157337",
+    "0363100012161427",
+    "0363100012165974",
+    "0363100012159585",
+    "0363100012167032",
+    "0363100012158560"
+   ],
+   "numbers": [
+    2,
+    62
+   ],
+   "lengthM": 168.8,
+   "dropped": [
+    "0363100012165917",
+    "0363100012161573",
+    "0363100012165563",
+    "0363100012157892",
+    "0363100012156311",
+    "0363100012162757",
+    "0363100012157193",
+    "0363100012164667",
+    "0363100012164282",
+    "0363100012162210",
+    "0363100012166304",
+    "0363100012162619",
+    "0363100012158424"
+   ]
+  },
+  {
+   "id": "catskade-88-88",
+   "street": "Jacob Catskade",
+   "side": "even",
+   "seed": "0363100012071248",
+   "members": [
+    "0363100012071248"
+   ],
+   "numbers": [
+    88,
+    88
+   ],
+   "lengthM": 4.3
+  },
+  {
+   "id": "witten-1-5",
+   "street": "Korte De Wittenstraat",
+   "side": "odd",
+   "seed": "0363100012127138",
+   "members": [
+    "0363100012127138",
+    "0363100012087369",
+    "0363100012140995"
+   ],
+   "numbers": [
+    1,
+    5
+   ],
+   "lengthM": 22.5,
+   "intakeError": "Seed 0363100012127138 has no frontage on Korte De Wittenstraat: sightline to Korte De Wittenstraat crosses 0363100012087369"
+  },
+  {
+   "id": "witten-7-59",
+   "street": "Korte De Wittenstraat",
+   "side": "odd",
+   "seed": "0363100012124512",
+   "members": [
+    "0363100012124512",
+    "0363100012124834",
+    "0363100012068417"
+   ],
+   "numbers": [
+    7,
+    59
+   ],
+   "lengthM": 23
+  },
+  {
+   "id": "nassau-1-23",
+   "street": "Tweede Nassaustraat",
+   "side": "odd",
+   "seed": "0363100012161863",
+   "members": [
+    "0363100012161863",
+    "0363100012161864",
+    "0363100012064452",
+    "0363100012167180",
+    "0363100012063532",
+    "0363100012140258"
+   ],
+   "numbers": [
+    1,
+    23
+   ],
+   "lengthM": 68
+  },
+  {
+   "id": "nassau-25-33",
+   "street": "Tweede Nassaustraat",
+   "side": "odd",
+   "seed": "0363100012113842",
+   "members": [
+    "0363100012113842"
+   ],
+   "numbers": [
+    25,
+    33
+   ],
+   "lengthM": 44.3
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012136326",
+   "street": "De Wittenkade",
+   "numbers": [
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159,
+    161,
+    163,
+    165,
+    167,
+    169,
+    171,
+    173,
+    175,
+    177,
+    179,
+    181,
+    183,
+    185,
+    187,
+    189
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 37,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 73.1,
+   "eavesM": 14.1,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.1,
+   "normal": [
+    -0.706,
+    0.708
+   ],
+   "frontMidRD": [
+    120215.84,
+    488403.58
+   ]
+  },
+  {
+   "pandId": "0363100012087453",
+   "street": "De Wittenkade",
+   "numbers": [
+    191,
+    193,
+    195,
+    197,
+    199,
+    201,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219,
+    221,
+    223,
+    225,
+    227,
+    229,
+    231,
+    233,
+    235,
+    237,
+    239,
+    241,
+    243,
+    245,
+    247,
+    249,
+    251,
+    253,
+    255,
+    257,
+    259,
+    261,
+    263,
+    265
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1995,
+   "storeys3dbag": 5,
+   "units": 38,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 11.5,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.706,
+    0.708
+   ],
+   "frontMidRD": [
+    120184.07,
+    488371.9
+   ]
+  },
+  {
+   "pandId": "0363100012072573",
+   "street": "De Wittenkade",
+   "numbers": [
+    267,
+    269,
+    271,
+    273,
+    275,
+    277,
+    279,
+    281,
+    283,
+    285,
+    287,
+    289,
+    291,
+    293,
+    295,
+    297,
+    299,
+    301,
+    303,
+    305,
+    307,
+    309,
+    311,
+    313,
+    315,
+    317,
+    319,
+    321,
+    323,
+    325,
+    327,
+    329,
+    331,
+    333,
+    335,
+    337,
+    339,
+    341,
+    343,
+    345,
+    347,
+    349,
+    351,
+    353,
+    355,
+    357,
+    359
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 47,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.7,
+   "eavesM": 14.6,
+   "ridgeM": 24.3,
+   "roofMaxM": 24.3,
+   "normal": [
+    -0.708,
+    0.706
+   ],
+   "frontMidRD": [
+    120135.16,
+    488325.05
+   ]
+  },
+  {
+   "pandId": "0363100012077069",
+   "street": "De Wittenkade",
+   "numbers": [
+    361,
+    363,
+    365,
+    367,
+    369,
+    371,
+    373,
+    375,
+    377,
+    379,
+    381,
+    383,
+    385,
+    387,
+    389,
+    391,
+    393,
+    395,
+    397,
+    399,
+    401,
+    403,
+    405,
+    407,
+    409,
+    411,
+    413,
+    415,
+    417,
+    419,
+    421,
+    423,
+    425,
+    427,
+    429,
+    431,
+    433,
+    435,
+    437,
+    439,
+    441
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 41,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 15.5,
+   "ridgeM": 21.9,
+   "roofMaxM": 21.9,
+   "normal": [
+    0.575,
+    0.818
+   ],
+   "frontMidRD": [
+    120102.07,
+    488302.27
+   ]
+  },
+  {
+   "pandId": "0363100012087250",
+   "street": "De Wittenstraat",
+   "numbers": [
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 16.6,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120303.15,
+    488410.02
+   ]
+  },
+  {
+   "pandId": "0363100012165997",
+   "street": "De Wittenstraat",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120299.96,
+    488406.78
+   ]
+  },
+  {
+   "pandId": "0363100012158351",
+   "street": "De Wittenstraat",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 14.5,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120296.32,
+    488403.07
+   ]
+  },
+  {
+   "pandId": "0363100012075167",
+   "street": "De Wittenstraat",
+   "numbers": [
+    109,
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 8.3,
+   "eavesM": 15.8,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120291.36,
+    488398.02
+   ]
+  },
+  {
+   "pandId": "0363100012068430",
+   "street": "De Wittenstraat",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.1,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120286.61,
+    488393.18
+   ]
+  },
+  {
+   "pandId": "0363100012237328",
+   "street": "De Wittenstraat",
+   "numbers": [
+    114,
+    116
+   ],
+   "otherStreets": {
+    "De Wittenkade": [
+     109,
+     111
+    ]
+   },
+   "side": "even",
+   "builtYear": 1926,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 24.8,
+   "eavesM": 3.9,
+   "ridgeM": 25.3,
+   "roofMaxM": 27.4,
+   "normal": [
+    0.712,
+    -0.702
+   ],
+   "frontMidRD": [
+    120288.48,
+    488416.34
+   ]
+  },
+  {
+   "pandId": "0363100012115709",
+   "street": "De Wittenstraat",
+   "numbers": [
+    115
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 13.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.713,
+    0.701
+   ],
+   "frontMidRD": [
+    120282.94,
+    488389.45
+   ]
+  },
+  {
+   "pandId": "0363100012067849",
+   "street": "De Wittenstraat",
+   "numbers": [
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120279.32,
+    488385.75
+   ]
+  },
+  {
+   "pandId": "0363100012134084",
+   "street": "De Wittenstraat",
+   "numbers": [
+    119
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.713,
+    0.701
+   ],
+   "frontMidRD": [
+    120275.7,
+    488382.07
+   ]
+  },
+  {
+   "pandId": "0363100012062298",
+   "street": "De Wittenstraat",
+   "numbers": [
+    121
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.2,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120272.08,
+    488378.38
+   ]
+  },
+  {
+   "pandId": "0363100012136102",
+   "street": "De Wittenstraat",
+   "numbers": [
+    123
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120268.45,
+    488374.68
+   ]
+  },
+  {
+   "pandId": "0363100012121875",
+   "street": "De Wittenstraat",
+   "numbers": [
+    125
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.713,
+    0.701
+   ],
+   "frontMidRD": [
+    120264.83,
+    488370.99
+   ]
+  },
+  {
+   "pandId": "0363100012122895",
+   "street": "De Wittenstraat",
+   "numbers": [
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 22,
+   "eavesM": 11.4,
+   "ridgeM": 11.5,
+   "roofMaxM": 11.4,
+   "normal": [
+    0.714,
+    -0.7
+   ],
+   "frontMidRD": [
+    120265.25,
+    488392.9
+   ]
+  },
+  {
+   "pandId": "0363100012066639",
+   "street": "De Wittenstraat",
+   "numbers": [
+    127
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120261.2,
+    488367.3
+   ]
+  },
+  {
+   "pandId": "0363100012091948",
+   "street": "De Wittenstraat",
+   "numbers": [
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.1,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120257.54,
+    488363.57
+   ]
+  },
+  {
+   "pandId": "0363100012154846",
+   "street": "De Wittenstraat",
+   "numbers": [
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.9,
+   "eavesM": 11.5,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.5,
+   "normal": [
+    0.714,
+    -0.701
+   ],
+   "frontMidRD": [
+    120250.62,
+    488377.89
+   ]
+  },
+  {
+   "pandId": "0363100012155896",
+   "street": "De Wittenstraat",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 11.9,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120253.88,
+    488359.84
+   ]
+  },
+  {
+   "pandId": "0363100012161385",
+   "street": "De Wittenstraat",
+   "numbers": [
+    147
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 12.5,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120250.36,
+    488356.26
+   ]
+  },
+  {
+   "pandId": "0363100012162682",
+   "street": "De Wittenstraat",
+   "numbers": [
+    149
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120246.89,
+    488352.72
+   ]
+  },
+  {
+   "pandId": "0363100012166776",
+   "street": "De Wittenstraat",
+   "numbers": [
+    151
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 12.6,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120243.29,
+    488349.06
+   ]
+  },
+  {
+   "pandId": "0363100012163857",
+   "street": "De Wittenstraat",
+   "numbers": [
+    153
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.5,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.713,
+    0.701
+   ],
+   "frontMidRD": [
+    120239.87,
+    488345.57
+   ]
+  },
+  {
+   "pandId": "0363100012157236",
+   "street": "De Wittenstraat",
+   "numbers": [
+    155
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.5,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120236.36,
+    488341.99
+   ]
+  },
+  {
+   "pandId": "0363100012062303",
+   "street": "De Wittenstraat",
+   "numbers": [
+    157,
+    159,
+    161,
+    163,
+    165,
+    167,
+    169,
+    171,
+    173,
+    175,
+    177,
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 4,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 24.5,
+   "eavesM": 6.1,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.5,
+   "normal": [
+    -0.714,
+    0.7
+   ],
+   "frontMidRD": [
+    120226.01,
+    488331.45
+   ]
+  },
+  {
+   "pandId": "0363100012069353",
+   "street": "De Wittenstraat",
+   "numbers": [
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    170,
+    172
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 22.5,
+   "eavesM": 11.5,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.5,
+   "normal": [
+    0.714,
+    -0.701
+   ],
+   "frontMidRD": [
+    120235.73,
+    488362.74
+   ]
+  },
+  {
+   "pandId": "0363100012161309",
+   "street": "De Wittenstraat",
+   "numbers": [
+    174
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 6.9,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.8,
+   "normal": [
+    0.721,
+    -0.693
+   ],
+   "frontMidRD": [
+    120219.81,
+    488346.44
+   ]
+  },
+  {
+   "pandId": "0363100012075296",
+   "street": "De Wittenstraat",
+   "numbers": [
+    181,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    195,
+    197,
+    199,
+    201,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219,
+    221,
+    223,
+    225,
+    227
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 4,
+   "units": 24,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 24.6,
+   "eavesM": 6.1,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.714,
+    0.701
+   ],
+   "frontMidRD": [
+    120208.79,
+    488313.92
+   ]
+  },
+  {
+   "pandId": "0363100012158560",
+   "street": "Jacob Catskade",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {
+    "Tweede Nassaustraat": [
+     1
+    ]
+   },
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "winkelfunctie",
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 14.7,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120379.38,
+    488363.42
+   ]
+  },
+  {
+   "pandId": "0363100012167032",
+   "street": "Jacob Catskade",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.3,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120373.56,
+    488361.18
+   ]
+  },
+  {
+   "pandId": "0363100012159585",
+   "street": "Jacob Catskade",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 15.4,
+   "ridgeM": 18.5,
+   "roofMaxM": 18.5,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120368.37,
+    488359.18
+   ]
+  },
+  {
+   "pandId": "0363100012165974",
+   "street": "Jacob Catskade",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.5,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120362.93,
+    488357.09
+   ]
+  },
+  {
+   "pandId": "0363100012161427",
+   "street": "Jacob Catskade",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.5,
+   "ridgeM": 18.9,
+   "roofMaxM": 18.9,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120357.2,
+    488354.89
+   ]
+  },
+  {
+   "pandId": "0363100012157337",
+   "street": "Jacob Catskade",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15.1,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120351.77,
+    488352.8
+   ]
+  },
+  {
+   "pandId": "0363100012160358",
+   "street": "Jacob Catskade",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.1,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120346.68,
+    488350.84
+   ]
+  },
+  {
+   "pandId": "0363100012159119",
+   "street": "Jacob Catskade",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 15.1,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120341.49,
+    488348.84
+   ]
+  },
+  {
+   "pandId": "0363100012236824",
+   "street": "Jacob Catskade",
+   "numbers": [
+    16,
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1912,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.2,
+   "eavesM": 14.3,
+   "ridgeM": 17.1,
+   "roofMaxM": 17,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120332.22,
+    488345.28
+   ]
+  },
+  {
+   "pandId": "0363100012159258",
+   "street": "Jacob Catskade",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 13,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120323.2,
+    488341.8
+   ]
+  },
+  {
+   "pandId": "0363100012163984",
+   "street": "Jacob Catskade",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 13,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120318.48,
+    488339.99
+   ]
+  },
+  {
+   "pandId": "0363100012159977",
+   "street": "Jacob Catskade",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.9,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120313.81,
+    488338.19
+   ]
+  },
+  {
+   "pandId": "0363100012163889",
+   "street": "Jacob Catskade",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.8,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120309.14,
+    488336.4
+   ]
+  },
+  {
+   "pandId": "0363100012164426",
+   "street": "Jacob Catskade",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.7,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120304.48,
+    488334.6
+   ]
+  },
+  {
+   "pandId": "0363100012162113",
+   "street": "Jacob Catskade",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 12.8,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120299.87,
+    488332.83
+   ]
+  },
+  {
+   "pandId": "0363100012161446",
+   "street": "Jacob Catskade",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 17.2,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120295.35,
+    488331.09
+   ]
+  },
+  {
+   "pandId": "0363100012163851",
+   "street": "Jacob Catskade",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 17.2,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120291.22,
+    488329.51
+   ]
+  },
+  {
+   "pandId": "0363100012160900",
+   "street": "Jacob Catskade",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 17.2,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120287.01,
+    488327.89
+   ]
+  },
+  {
+   "pandId": "0363100012158424",
+   "street": "Jacob Catskade",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 17.1,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120282.8,
+    488326.27
+   ]
+  },
+  {
+   "pandId": "0363100012162619",
+   "street": "Jacob Catskade",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 13.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120278.35,
+    488324.56
+   ]
+  },
+  {
+   "pandId": "0363100012166304",
+   "street": "Jacob Catskade",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 13.4,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120273.67,
+    488322.77
+   ]
+  },
+  {
+   "pandId": "0363100012162210",
+   "street": "Jacob Catskade",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.9,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120268.98,
+    488320.97
+   ]
+  },
+  {
+   "pandId": "0363100012164282",
+   "street": "Jacob Catskade",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.7,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120264.32,
+    488319.18
+   ]
+  },
+  {
+   "pandId": "0363100012164667",
+   "street": "Jacob Catskade",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.9,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120259.66,
+    488317.39
+   ]
+  },
+  {
+   "pandId": "0363100012157193",
+   "street": "Jacob Catskade",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 12.8,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.359,
+    -0.934
+   ],
+   "frontMidRD": [
+    120255.04,
+    488315.62
+   ]
+  },
+  {
+   "pandId": "0363100012162757",
+   "street": "Jacob Catskade",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 14.9,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120250.43,
+    488313.85
+   ]
+  },
+  {
+   "pandId": "0363100012156311",
+   "street": "Jacob Catskade",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 15,
+   "ridgeM": 14.9,
+   "roofMaxM": 15,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120245.71,
+    488312.04
+   ]
+  },
+  {
+   "pandId": "0363100012157892",
+   "street": "Jacob Catskade",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120241,
+    488310.23
+   ]
+  },
+  {
+   "pandId": "0363100012165563",
+   "street": "Jacob Catskade",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.2,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120236.35,
+    488308.45
+   ]
+  },
+  {
+   "pandId": "0363100012161573",
+   "street": "Jacob Catskade",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.358,
+    -0.934
+   ],
+   "frontMidRD": [
+    120231.68,
+    488306.66
+   ]
+  },
+  {
+   "pandId": "0363100012165917",
+   "street": "Jacob Catskade",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.359,
+    -0.934
+   ],
+   "frontMidRD": [
+    120227,
+    488304.86
+   ]
+  },
+  {
+   "pandId": "0363100012071248",
+   "street": "Jacob Catskade",
+   "numbers": [
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1917,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 3.2,
+   "ridgeM": 3.2,
+   "roofMaxM": 3.2,
+   "normal": [
+    0.708,
+    -0.706
+   ],
+   "frontMidRD": [
+    120067.87,
+    488250.81
+   ]
+  },
+  {
+   "pandId": "0363100012127138",
+   "street": "Korte De Wittenstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 13.6,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.993,
+    0.121
+   ],
+   "frontMidRD": [
+    120171.56,
+    488310.59
+   ]
+  },
+  {
+   "pandId": "0363100012087369",
+   "street": "Korte De Wittenstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 15.2,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.886,
+    0.463
+   ],
+   "frontMidRD": [
+    120179.87,
+    488316.02
+   ]
+  },
+  {
+   "pandId": "0363100012140995",
+   "street": "Korte De Wittenstraat",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 13.7,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.942,
+    0.337
+   ],
+   "frontMidRD": [
+    120177.53,
+    488320.42
+   ]
+  },
+  {
+   "pandId": "0363100012124512",
+   "street": "Korte De Wittenstraat",
+   "numbers": [
+    7,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 25,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 14.3,
+   "ridgeM": 15.1,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.94,
+    0.342
+   ],
+   "frontMidRD": [
+    120171.06,
+    488332.47
+   ]
+  },
+  {
+   "pandId": "0363100012124834",
+   "street": "Korte De Wittenstraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 14.3,
+   "ridgeM": 15.1,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.94,
+    0.342
+   ],
+   "frontMidRD": [
+    120168.59,
+    488339.25
+   ]
+  },
+  {
+   "pandId": "0363100012068417",
+   "street": "Korte De Wittenstraat",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.6,
+   "eavesM": 14.6,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.939,
+    0.343
+   ],
+   "frontMidRD": [
+    120167.74,
+    488347.34
+   ]
+  },
+  {
+   "pandId": "0363100012161863",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 15.4,
+   "ridgeM": 17.1,
+   "roofMaxM": 17,
+   "normal": [
+    0.698,
+    0.716
+   ],
+   "frontMidRD": [
+    120371.02,
+    488378.93
+   ]
+  },
+  {
+   "pandId": "0363100012161864",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 15.9,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.698,
+    0.716
+   ],
+   "frontMidRD": [
+    120365.14,
+    488384.66
+   ]
+  },
+  {
+   "pandId": "0363100012064452",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.9,
+   "ridgeM": 17.6,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.698,
+    0.716
+   ],
+   "frontMidRD": [
+    120361.1,
+    488388.6
+   ]
+  },
+  {
+   "pandId": "0363100012167180",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.7,
+   "ridgeM": 19.3,
+   "roofMaxM": 19.2,
+   "normal": [
+    0.698,
+    0.716
+   ],
+   "frontMidRD": [
+    120357.06,
+    488392.53
+   ]
+  },
+  {
+   "pandId": "0363100012063532",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.721,
+    0.693
+   ],
+   "frontMidRD": [
+    120353.04,
+    488396.55
+   ]
+  },
+  {
+   "pandId": "0363100012140258",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+   ],
+   "otherStreets": {
+    "De Wittenstraat": [
+     97,
+     99
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 33,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 34.5,
+   "eavesM": 16.2,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.698,
+    0.716
+   ],
+   "frontMidRD": [
+    120338.95,
+    488410.95
+   ]
+  },
+  {
+   "pandId": "0363100012113842",
+   "street": "Tweede Nassaustraat",
+   "numbers": [
+    25,
+    27,
+    29,
+    31,
+    33
+   ],
+   "otherStreets": {
+    "De Wittenstraat": [
+     110,
+     112
+    ],
+    "De Wittenkade": [
+     105
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 30,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 44.3,
+   "eavesM": 15.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.695,
+    0.719
+   ],
+   "frontMidRD": [
+    120294.25,
+    488453.88
+   ]
+  }
+ ]
+}

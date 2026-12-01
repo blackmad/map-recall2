@@ -1,0 +1,228 @@
+{
+ "street": "De Kempenaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012110642",
+   "addresses": [
+    "De Kempenaerstraat 117",
+    "De Kempenaerstraat 119",
+    "De Kempenaerstraat 121",
+    "De Kempenaerstraat 123",
+    "De Kempenaerstraat 125",
+    "De Kempenaerstraat 127",
+    "De Kempenaerstraat 129",
+    "De Kempenaerstraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schaepmanstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000805692"
+    },
+    {
+     "address": "Schaepmanstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000805690"
+    },
+    {
+     "address": "De Kempenaerstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000617808"
+    },
+    {
+     "address": "De Kempenaerstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000617804"
+    },
+    {
+     "address": "De Kempenaerstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617811"
+    },
+    {
+     "address": "De Kempenaerstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617810"
+    },
+    {
+     "address": "De Kempenaerstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000617806"
+    },
+    {
+     "address": "De Kempenaerstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617807"
+    },
+    {
+     "address": "De Kempenaerstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617809"
+    },
+    {
+     "address": "Schaepmanstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000805694"
+    },
+    {
+     "address": "De Kempenaerstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000617805"
+    },
+    {
+     "address": "Schaepmanstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000805688"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120305",
+   "addresses": [
+    "De Kempenaerstraat 133",
+    "De Kempenaerstraat 135",
+    "De Kempenaerstraat 137",
+    "De Kempenaerstraat 139",
+    "De Kempenaerstraat 141",
+    "De Kempenaerstraat 143",
+    "De Kempenaerstraat 145",
+    "De Kempenaerstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000617812"
+    },
+    {
+     "address": "De Kempenaerstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617819"
+    },
+    {
+     "address": "De Kempenaerstraat 137",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617814"
+    },
+    {
+     "address": "De Kempenaerstraat 139",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617815"
+    },
+    {
+     "address": "De Kempenaerstraat 141",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000617816"
+    },
+    {
+     "address": "De Kempenaerstraat 145",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617818"
+    },
+    {
+     "address": "De Kempenaerstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617817"
+    },
+    {
+     "address": "De Kempenaerstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617813"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099456",
+   "addresses": [
+    "De Kempenaerstraat 149",
+    "De Kempenaerstraat 151",
+    "De Kempenaerstraat 153",
+    "De Kempenaerstraat 155",
+    "De Kempenaerstraat 157",
+    "De Kempenaerstraat 159",
+    "De Kempenaerstraat 161",
+    "De Kempenaerstraat 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000617824"
+    },
+    {
+     "address": "De Kempenaerstraat 153",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000617822"
+    },
+    {
+     "address": "De Kempenaerstraat 149",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000617820"
+    },
+    {
+     "address": "De Kempenaerstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000617827"
+    },
+    {
+     "address": "De Kempenaerstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000617823"
+    },
+    {
+     "address": "De Kempenaerstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000617821"
+    },
+    {
+     "address": "De Kempenaerstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000617825"
+    },
+    {
+     "address": "De Kempenaerstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000617826"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

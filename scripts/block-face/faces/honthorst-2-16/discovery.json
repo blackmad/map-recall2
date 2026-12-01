@@ -1,0 +1,489 @@
+{
+ "street": "Honthorststraat",
+ "seed": "0363100012236126",
+ "members": [
+  "0363100012152656",
+  "0363100012161445",
+  "0363100012152893",
+  "0363100012157555",
+  "0363100012160953",
+  "0363100012163551",
+  "0363100012163550",
+  "0363100012236126"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012152656 (face continues: 157606)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012235982 36.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068180",
+   "reason": "frontage 46.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012118590",
+   "reason": "frontage 51.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012152454",
+   "reason": "frontage 33.9 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012152571",
+   "reason": "sightline to Honthorststraat crosses 0363100012160223"
+  },
+  {
+   "pandId": "0363100012153236",
+   "reason": "frontage 45.7 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012155509",
+   "reason": "frontage 43.9 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012155759",
+   "reason": "sightline to Honthorststraat crosses 0363100012156593"
+  },
+  {
+   "pandId": "0363100012156055",
+   "reason": "sightline to Honthorststraat crosses 0363100012254583"
+  },
+  {
+   "pandId": "0363100012156542",
+   "reason": "frontage 74.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012156592",
+   "reason": "frontage 39.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012156593",
+   "reason": "no frontage on Honthorststraat: No footprint edge faces Honthorststraat"
+  },
+  {
+   "pandId": "0363100012157275",
+   "reason": "frontage 33.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012157954",
+   "reason": "frontage 51.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012158320",
+   "reason": "frontage 56.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012158450",
+   "reason": "no frontage on Honthorststraat: No footprint edge faces Honthorststraat"
+  },
+  {
+   "pandId": "0363100012159031",
+   "reason": "frontage 45.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012159275",
+   "reason": "sightline to Honthorststraat crosses 0363100012235982"
+  },
+  {
+   "pandId": "0363100012159316",
+   "reason": "frontage 40.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012110836",
+   "reason": "frontage 64.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012118374",
+   "reason": "frontage 48.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012152995",
+   "reason": "frontage 72.9 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012153155",
+   "reason": "frontage 58.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012155711",
+   "reason": "frontage 87.4 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012157092",
+   "reason": "frontage 65.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012158410",
+   "reason": "frontage 66.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012159279",
+   "reason": "frontage 72.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012071488",
+   "reason": "frontage 133.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012141919",
+   "reason": "frontage 50.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012143529",
+   "reason": "frontage 73.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012152402",
+   "reason": "frontage 66.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012154101",
+   "reason": "frontage 110.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012155328",
+   "reason": "frontage 57.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012155575",
+   "reason": "frontage 67.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012155720",
+   "reason": "frontage 74.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012156337",
+   "reason": "frontage 44.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012157072",
+   "reason": "frontage 133.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012157982",
+   "reason": "frontage 96.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012158575",
+   "reason": "frontage 52.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012159341",
+   "reason": "frontage 110.4 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012076129",
+   "reason": "frontage 40.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012135386",
+   "reason": "frontage 40.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012159597",
+   "reason": "sightline to Honthorststraat crosses 0363100012160242"
+  },
+  {
+   "pandId": "0363100012159753",
+   "reason": "sightline to Honthorststraat crosses 0363100012156055"
+  },
+  {
+   "pandId": "0363100012160261",
+   "reason": "sightline to Honthorststraat crosses 0363100012152571"
+  },
+  {
+   "pandId": "0363100012160504",
+   "reason": "sightline to Honthorststraat crosses 0363100012152571"
+  },
+  {
+   "pandId": "0363100012160724",
+   "reason": "frontage 58.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012160740",
+   "reason": "frontage 70.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012160820",
+   "reason": "frontage 65.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012160907",
+   "reason": "frontage 75.7 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012161000",
+   "reason": "frontage 32.9 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012161622",
+   "reason": "frontage 59.4 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012163614",
+   "reason": "sightline to Honthorststraat crosses 0363100012160242"
+  },
+  {
+   "pandId": "0363100012164893",
+   "reason": "frontage 53.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012166029",
+   "reason": "frontage 36.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012166585",
+   "reason": "frontage 52.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012166884",
+   "reason": "frontage 40.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012191191",
+   "reason": "frontage 39.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012195737",
+   "reason": "no frontage on Honthorststraat: No footprint edge faces Honthorststraat"
+  },
+  {
+   "pandId": "0363100012195738",
+   "reason": "no frontage on Honthorststraat: No footprint edge faces Honthorststraat"
+  },
+  {
+   "pandId": "0363100012215868",
+   "reason": "no frontage on Honthorststraat: No footprint edge faces Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236075",
+   "reason": "frontage 75.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236082",
+   "reason": "frontage 81.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236117",
+   "reason": "frontage 91.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012166020",
+   "reason": "frontage 80.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012194734",
+   "reason": "frontage 70.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012159662",
+   "reason": "frontage 58.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012160735",
+   "reason": "frontage 96.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012160783",
+   "reason": "frontage 81.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012162186",
+   "reason": "frontage 65.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012162377",
+   "reason": "frontage 95.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012163226",
+   "reason": "frontage 103.0 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012163955",
+   "reason": "frontage 37.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012164296",
+   "reason": "frontage 88.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012164530",
+   "reason": "frontage 72.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012166654",
+   "reason": "frontage 87.6 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012167070",
+   "reason": "frontage 139.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012235977",
+   "reason": "frontage 81.9 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012235990",
+   "reason": "frontage 101.2 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236130",
+   "reason": "frontage 103.4 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236400",
+   "reason": "frontage 35.4 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012193432",
+   "reason": "frontage 36.4 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236492",
+   "reason": "frontage 68.9 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236660",
+   "reason": "frontage 97.1 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012245314",
+   "reason": "frontage 80.8 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236429",
+   "reason": "frontage 59.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236772",
+   "reason": "frontage 101.5 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012236848",
+   "reason": "frontage 35.3 m from Honthorststraat"
+  },
+  {
+   "pandId": "0363100012075424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121306",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103936",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160223",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160242",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166659",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160188",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012152656",
+   "alongM": -50.36,
+   "widthM": 7.04,
+   "eavesM": 14.11,
+   "roofMaxM": 17.04,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161445",
+   "alongM": -43.18,
+   "widthM": 7.31,
+   "eavesM": 13.53,
+   "roofMaxM": 17.94,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152893",
+   "alongM": -35.98,
+   "widthM": 7.1,
+   "eavesM": 13.73,
+   "roofMaxM": 16.94,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157555",
+   "alongM": -28.8,
+   "widthM": 7.26,
+   "eavesM": 16.49,
+   "roofMaxM": 16.95,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160953",
+   "alongM": -21.59,
+   "widthM": 7.16,
+   "eavesM": 13.68,
+   "roofMaxM": 17.2,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163551",
+   "alongM": -14.48,
+   "widthM": 7.06,
+   "eavesM": 12.2,
+   "roofMaxM": 17.4,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163550",
+   "alongM": -7.49,
+   "widthM": 6.93,
+   "eavesM": 13.87,
+   "roofMaxM": 17.18,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236126",
+   "alongM": 0,
+   "widthM": 8.04,
+   "eavesM": 15.01,
+   "roofMaxM": 20.28,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  }
+ ]
+}

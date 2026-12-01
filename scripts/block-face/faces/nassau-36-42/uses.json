@@ -1,0 +1,121 @@
+{
+ "street": "Tweede Nassaustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166652",
+   "addresses": [
+    "Tweede Nassaustraat 42"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11304020170,
+     "lngLat": [
+      4.8775383,
+      52.3830139
+     ],
+     "tags": {
+      "name": "Zijlstra's IJzerwaren",
+      "opening_hours": "Mo,Tu,Th,Fr 08:30-18:00; We 08:30-13:00; Sa 08:30-17:00",
+      "shop": "hardware"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157992",
+   "addresses": [
+    "Tweede Nassaustraat 40"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160552",
+   "addresses": [
+    "Tweede Nassaustraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 38-H",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000552871"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808999599,
+     "lngLat": [
+      4.8776744,
+      52.3829317
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38-H",
+      "addr:postcode": "1052BP",
+      "addr:street": "Tweede Nassaustraat",
+      "alt_name": "Suri-Kitchen",
+      "amenity": "fast_food",
+      "cuisine": "surinamese;indonesian",
+      "diet:vegan": "yes",
+      "name": "SuriKitchen",
+      "opening_hours": "Mo-Sa 10:00-22:00; Su 14:00-22:00",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://surikitchenamsterdam.sitedish.shop/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012094692",
+   "addresses": [
+    "Tweede Nassaustraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 36-H",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001000597"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11304013790,
+     "lngLat": [
+      4.8777296,
+      52.3829017
+     ],
+     "tags": {
+      "name": "Perfect",
+      "opening_hours": "Mo-Fr 08:00-18:00; Sa 08:30-17:30",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

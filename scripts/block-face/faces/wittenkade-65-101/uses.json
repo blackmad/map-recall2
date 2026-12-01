@@ -1,0 +1,331 @@
+{
+ "street": "De Wittenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012133894",
+   "addresses": [
+    "De Wittenkade 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 65-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000619442"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132987",
+   "addresses": [
+    "De Wittenkade 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 67-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619447"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138727",
+   "addresses": [
+    "De Wittenkade 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 69-H",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010000619452"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064808",
+   "addresses": [
+    "De Wittenkade 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 71-H",
+     "use": "industriefunctie",
+     "areaM2": 113,
+     "bagId": "0363010001005512"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149443849,
+     "lngLat": [
+      4.8781761,
+      52.3835397
+     ],
+     "tags": {
+      "check_date:opening_hours": "2026-08-10",
+      "name": "Garage Faroek",
+      "opening_hours:signed": "no",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163578",
+   "addresses": [
+    "De Wittenkade 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 75",
+     "use": "onderwijsfunctie",
+     "areaM2": 835,
+     "bagId": "0363010000619462"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149473964,
+     "lngLat": [
+      4.8781232,
+      52.3835078
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "Ikke&zo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12149477746,
+     "lngLat": [
+      4.8778294,
+      52.3834088
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam",
+      "waste": "trash",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155482",
+   "addresses": [
+    "De Wittenkade 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 87-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000619470"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167194",
+   "addresses": [
+    "De Wittenkade 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 89-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000619476"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156840",
+   "addresses": [
+    "De Wittenkade 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 91-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000619484"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153774",
+   "addresses": [
+    "De Wittenkade 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 93-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000986616"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149483815,
+     "lngLat": [
+      4.877638,
+      52.3832885
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-1453"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165438",
+   "addresses": [
+    "De Wittenkade 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 95-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000619502"
+    },
+    {
+     "address": "De Wittenkade 95-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012118816"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163311",
+   "addresses": [
+    "De Wittenkade 97",
+    "De Wittenkade 97C",
+    "De Wittenkade 97D",
+    "De Wittenkade 97A",
+    "De Wittenkade 97B"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 97-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000619509"
+    },
+    {
+     "address": "De Wittenkade 97-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010003763616"
+    },
+    {
+     "address": "De Wittenkade 97C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012069029"
+    },
+    {
+     "address": "De Wittenkade 97D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012069030"
+    },
+    {
+     "address": "De Wittenkade 97A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012069031"
+    },
+    {
+     "address": "De Wittenkade 97B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012069032"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158708",
+   "addresses": [
+    "De Wittenkade 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 99-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000619517"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097653",
+   "addresses": [
+    "De Wittenkade 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Nassaustraat 44",
+     "use": "winkelfunctie",
+     "areaM2": 383,
+     "bagId": "0363010000552888"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

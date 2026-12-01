@@ -1,0 +1,349 @@
+{
+ "street": "Paulus Potterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159341",
+   "addresses": [
+    "Paulus Potterstraat 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 30A",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 444,
+     "bagId": "0363010000772602"
+    },
+    {
+     "address": "Paulus Potterstraat 30A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 172,
+     "bagId": "0363010012095417"
+    },
+    {
+     "address": "Van de Veldestraat 9",
+     "use": "woonfunctie",
+     "areaM2": 222,
+     "bagId": "0363010012095418"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816413058,
+     "lngLat": [
+      4.8803835,
+      52.3587949
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30A",
+      "addr:postcode": "1071DA",
+      "addr:street": "Paulus Potterstraat",
+      "amenity": "cafe",
+      "check_date": "2025-03-16",
+      "check_date:diet:vegan": "2025-03-16",
+      "check_date:diet:vegetarian": "2025-03-16",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Blushing",
+      "opening_hours": "Mo-Su 08:00-18:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 363 8081",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.enjoyblushing.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12084998369,
+     "lngLat": [
+      4.8803175,
+      52.3587224
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163226",
+   "addresses": [
+    "Paulus Potterstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 30-H",
+     "use": "kantoorfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000772600"
+    },
+    {
+     "address": "Paulus Potterstraat 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012140969"
+    },
+    {
+     "address": "Paulus Potterstraat 30-1B",
+     "use": "kantoorfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012140971"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816413056,
+     "lngLat": [
+      4.8804885,
+      52.3588224
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1071DA",
+      "addr:street": "Paulus Potterstraat",
+      "amenity": "fast_food",
+      "contact:facebook": "TheBurgerRoom",
+      "contact:instagram": "theburgerroomamsterdam",
+      "cuisine": "burger",
+      "diet:vegetarian": "yes",
+      "email": "info@theburgerroom.com",
+      "indoor_seating": "yes",
+      "name": "The Burger Room",
+      "not:website": "http://theburgerroom.com",
+      "note:website": "2026-05-21: Warning. theburgerroom.com and www.theburgerroom.com are not the same website. Without www it is a sex site with a certificate error in the https version.",
+      "opening_hours": "Mo-Su 12:00-21:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 785 4773",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.theburgerroom.com",
+      "website:menu": "https://www.theburgerroom.com/menukaartengels"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162377",
+   "addresses": [
+    "Paulus Potterstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 28-H",
+     "use": "kantoorfunctie",
+     "areaM2": 349,
+     "bagId": "0363010000772598"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166654",
+   "addresses": [
+    "Paulus Potterstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 26",
+     "use": "kantoorfunctie",
+     "areaM2": 521,
+     "bagId": "0363010000772597"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164530",
+   "addresses": [
+    "Paulus Potterstraat 22",
+    "Paulus Potterstraat 22A",
+    "Paulus Potterstraat 22B",
+    "Paulus Potterstraat 24A",
+    "Paulus Potterstraat 24B",
+    "Paulus Potterstraat 24C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 22",
+     "use": "kantoorfunctie",
+     "areaM2": 1089,
+     "bagId": "0363010000772596"
+    },
+    {
+     "address": "Paulus Potterstraat 22A",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010012105678"
+    },
+    {
+     "address": "Paulus Potterstraat 22B",
+     "use": "kantoorfunctie",
+     "areaM2": 208,
+     "bagId": "0363010012105679"
+    },
+    {
+     "address": "Paulus Potterstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010012105680"
+    },
+    {
+     "address": "Paulus Potterstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010012105681"
+    },
+    {
+     "address": "Paulus Potterstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 265,
+     "bagId": "0363010012105682"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162186",
+   "addresses": [
+    "Paulus Potterstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 20",
+     "use": "kantoorfunctie",
+     "areaM2": 570,
+     "bagId": "0363010000772595"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159662",
+   "addresses": [
+    "Paulus Potterstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 18",
+     "use": "kantoorfunctie",
+     "areaM2": 570,
+     "bagId": "0363010000772594"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816412163,
+     "lngLat": [
+      4.8810755,
+      52.3590027
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1071DA",
+      "addr:street": "Paulus Potterstraat",
+      "check_date": "2024-10-23",
+      "name": "Amsterdamse Orde van Advocaten",
+      "office": "association",
+      "phone": "+31 20 589 6000",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.advocatenorde-amsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236848",
+   "addresses": [
+    "Paulus Potterstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 12",
+     "use": "kantoorfunctie",
+     "areaM2": 1813,
+     "bagId": "0363010000772593"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13874687468,
+     "lngLat": [
+      4.8812819,
+      52.3590426
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1071CZ",
+      "addr:street": "Paulus Potterstraat",
+      "name": "House of Bols",
+      "phone": "+31 20 570 8575",
+      "tourism": "museum",
+      "website": "https://www.houseofbols.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157606",
+   "addresses": [
+    "Paulus Potterstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paulus Potterstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 774,
+     "bagId": "0363010000670421"
+    },
+    {
+     "address": "Paulus Potterstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 774,
+     "bagId": "0363010012061119"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}
