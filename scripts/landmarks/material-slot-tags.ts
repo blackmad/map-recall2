@@ -1,15 +1,18 @@
 /**
  * Explicit material slots for bespoke landmark builders (lane #138, re-tag of inferred slots).
  *
- * The landmark builders paint by palette name (`slate`, `red`, `ochre`, …) and the city look (`?cityLook=1`) reads a
+ * The landmark builders paint by palette name (`slate`, `red`, `ochre`, …) and the city look (the default) reads a
  * slot from that name and colour (src/canalRecall/look/materialSlotInference.ts). Where the name says one material and
  * the building is another (a tiled roof drawn in `slate`, a painted steel container drawn in `red`, buff brick walls
  * drawn in `sandstone`), the builder declares the slot here, per model and per palette name, judged against the photo.
  *
  * `build-manual-landmarks.ts` writes the tag on export; `apply-material-slot-tags.ts` writes it into the shipped GLB and
- * its lod1 without touching geometry (JSON chunk only). The tag keeps `materialSlotSource: 'inferred'` so the default
- * look stays byte-for-byte as it is: signature-landmarks-source.js `_dress` treats any non-inferred slot as an opt-in to
- * the recipe look with the flag off. `materialSlotTag: 'builder'` marks it as declared, not guessed.
+ * its lod1 without touching geometry (JSON chunk only). The tag keeps `materialSlotSource: 'inferred'`, because
+ * signature-landmarks-source.js `_dress` treats any non-inferred slot as an opt-in to the legacy recipe look under
+ * `?cityLook=0`. `materialSlotTag: 'builder'` marks it as declared, not guessed.
+ *
+ * The city look is the default (`cityLookEnabled()` is true unless `?cityLook=0`), so these tags, and a `measured`
+ * colour in particular, change what every player sees; `?cityLook=0` falls back to the GLB's base colours.
  */
 import type {MaterialSlot} from '../../src/canalRecall/look/palette';
 
@@ -26,8 +29,8 @@ export const MATERIAL_SLOT_TAG = 'builder';
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
-  // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the default
-  // look draws the spec's materialOverrides, so the same colours are set there (the `measured` here is for ?cityLook=1).
+  // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
+  // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
   // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
   'herengracht-475': {
     stone: {slot: 'stone', measured: '#93897d', why: 'the weathered grey-buff sandstone front of 475. White reference: the fresh white trim of 473 in the same crop (cornice and rosette frieze, 85th-percentile pixels: 2023-02-20 #a9a495, 2023-01-16 #9f9a8e, 2022-04-25 #adad9b), drawn #e6e1d4. Piers 0.67-0.73, rusticated corner strips 0.57-0.66, spandrels 0.47-0.59, frieze 0.57-0.71 over the three overcast crops (TMX…002976_pano_0006_000195, …002937_pano_0009_000051, …002542_pano_0000_002566); the area-weighted front is 0.64/0.61/0.59 times the anchor. Was #cbc2a8 (0.88 of the white), which read pale cream beside the photo'},
@@ -71,6 +74,15 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   vijzelbank: {
     stone: {slot: 'stone', measured: '#878985', why: 'the grey stone cladding of the former ABN bank (62 %), builder colour from the rectified panorama recording_2025-06-16_06-42-40_01588 (catalogue source); the city stone rule drew it #b4b2a9'},
+  },
+  // Round 2, same lane: landmarks still on the default palette stone #cfc2a6 (city stone rule draws it #cfc5ae, ~0.85 of
+  // white). Measured only where a rectified front gave an agreeing reading in at least two crops (artifacts/landmark-tone/r2/,
+  // tools/lref.cjs: per-channel sample / white member x #ece8dc).
+  tuschinski: {
+    stone: {slot: 'stone', measured: '#766560', why: 'the brown-grey glazed stone and tile front of the 1921 theatre (91 % of the model). White reference: the white window frames of the neighbour west of it on Reguliersbreestraat in the same rectified crop (BAG 0363100012168188 north front). Towers 0.41-0.53 and the upper wall 0.38-0.51 of that white in three crops (2022-04-22 TMX7316010203-002537_pano_0000_000577, 2022-12-15 TMX…002858_pano_0000_000014, 2022-12-15 TMX…002865_pano_0002_000017; the 2025 crop is clipped and left out); per-channel mean #776560. Was the palette #cfc2a6, drawn #cfc5ae, a cream theatre where the photo is dark brown-grey. The model also uses this colour for the Reguliersdwarsstraat rear, which is a lighter grey-buff brick: the front wins'},
+  },
+  'pathe-city': {
+    stone: {slot: 'stone', measured: '#b8a88e', why: 'the tan brick front on Kleine-Gartmanplantsoen (75 % of the model). White reference: the white frames of the neighbour north of it in the same crop (BAG 0363100012174390). Wall 0.71-0.80 of that white in the two crops clear of the trees (2024-12-11 b_20241211_0954_Track09_Sphere_00073, 2025-07-14 recording_2025-07-14_06-43-08_00192), per-channel #b4a48a-#c5be78. Was the palette #cfc2a6, drawn #cfc5ae (~0.85)'},
   },
   'eden-hotel': {
     brick: {slot: 'brick', measured: '#a17d67', why: 'the tan-orange brick of the hotel front: median brick pixel of the 2019-11-11 panorama cut at the hotel (house:frames likeness photo); 2018 rectified w05-6 #775e54 has the same hue'},

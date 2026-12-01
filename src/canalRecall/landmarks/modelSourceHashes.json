@@ -1,5 +1,5 @@
 {
-  "toolchain": "15d93bdb8516b1bb36e87f9ea46769e5673af55a301db76155549a7c861d7bf4",
+  "toolchain": "74e77571f6e8e768df10ff97158023809a9aab0d510f0c0ec36cc7fbc2551818",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -346,7 +346,7 @@
     "melkweg": "2bb10039075803ad94e80ef8e948a7f4c36911d36f64cecda6127bbead2ee7c5",
     "mercatorplein-noordtoren": "0188297391518b841f58e986ca918fd8693ac0b9d047a0e9e01f1710ecc8afea",
     "mercatorplein-zuidtoren": "0b9d36b58d5767a06f6e811eee36e6606cd2834f2054f09c24c765b9c65d8b22",
-    "metz-keizersgracht-455": "8b62c65cfd1da821fc6ee6f3086273006aaf2a5ca81aff8dbd816f21652dc606",
+    "metz-keizersgracht-455": "259b125dd15e378e27fb2f3ce1f43a620314ddfdf1733f53e97b5cc0bd2dc9b3",
     "micropia-ledenlokalen": "017c3add6bf0d233e21ab5e7d0c53d0dbfa16c93da43bd1c92a1c84d1fbcef22",
     "midwest": "f679f0927d9b552f307c8f2537ac128bf728b04269b9398b9227a4870eb1f462",
     "moco-museum": "75ed8d8dcf168870161c006790616b6f5052d7cb5e9c0a4c6fe878748ce29aed",

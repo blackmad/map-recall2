@@ -985,26 +985,26 @@
   }
  },
  "tuschinski": {
-  "sourceHash": "65b1a1fc35bd541d",
+  "sourceHash": "a0e492c256a385ac",
   "buildVersion": 2,
-  "bytes": 22792,
+  "bytes": 22844,
   "triangles": 948,
   "lod2": {
-   "sourceHash": "65b1a1fc35bd541d",
+   "sourceHash": "a0e492c256a385ac",
    "buildVersion": 6,
-   "bytes": 5008,
+   "bytes": 5060,
    "triangles": 154
   }
  },
  "pathe-city": {
-  "sourceHash": "7722dbfe0633ea77",
+  "sourceHash": "9a681d089ab1d6b0",
   "buildVersion": 2,
-  "bytes": 24652,
+  "bytes": 24704,
   "triangles": 932,
   "lod2": {
-   "sourceHash": "7722dbfe0633ea77",
+   "sourceHash": "9a681d089ab1d6b0",
    "buildVersion": 6,
-   "bytes": 5124,
+   "bytes": 5176,
    "triangles": 90
   }
  },
@@ -7343,14 +7343,14 @@
   }
  },
  "metz-keizersgracht-455": {
-  "sourceHash": "0f22e7fb211c492b",
+  "sourceHash": "f8b5ec6158df89e6",
   "buildVersion": 2,
-  "bytes": 86512,
+  "bytes": 87084,
   "triangles": 4090,
   "lod2": {
-   "sourceHash": "0f22e7fb211c492b",
+   "sourceHash": "f8b5ec6158df89e6",
    "buildVersion": 6,
-   "bytes": 14112,
+   "bytes": 14552,
    "triangles": 442
   }
  },
