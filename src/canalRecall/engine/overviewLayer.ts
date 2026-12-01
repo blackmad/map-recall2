@@ -4,9 +4,9 @@
 // basemap. Flat, depth-write off, drawn first, so the own ground and the
 // buildings draw over it; it also feeds `isWater` (engine/waterIndex.ts).
 //
-// Geometry is in the own map's local frame (ownMap/frame.ts). Mercator x is
-// linear in it; Mercator y is linearised at the view centre every frame
-// (≤ ~2.5 m at 5 km from the centre, beyond the own ground's ring).
+// Geometry is in the own map's local frame (ownMap/frame.ts), drawn through
+// the building frame's transform (rendererShared/worldFrame.ts) like the own
+// ground and the buildings.
 
 import * as THREE from 'three';
 import { decodeOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
@@ -20,9 +20,10 @@ import { LANDUSE_CLASSES } from '../ownMap/overviewFormat';
 import { overviewColours } from './themePalette';
 import { overviewGroundColours } from '../ownGround/basemapPalette';
 import { OVERVIEW_GROUP_ORDER, OverviewFootprints, type FootprintFeatureLike } from './overviewFootprints';
-import { KX, KY, ORIGIN, toLocal, type Vec2 } from '../ownMap/frame';
+import { ORIGIN, toLocal, type Vec2 } from '../ownMap/frame';
 import { metresPerPixel } from '../ownMap/mapCamera';
 import { WaterIndex } from './waterIndex';
+import { FRAME_MERCATOR_FROM_LOCAL } from '../rendererShared/worldFrame';
 import { cutMesh, growTileSpheres } from '../rendererShared/tiledGeometry';
 import type { FrameContext, FrameParticipant } from '../rendererShared/sharedFrame';
 
@@ -56,14 +57,16 @@ export function geometryOf(a: GeometryArrays): THREE.BufferGeometry {
   return g;
 }
 
-/** Mercator ← own-map local metres, linearised in y at `lat` (column-major). */
+/**
+ * Mercator ← own-map local metres (column-major): the building frame (rendererShared/worldFrame.ts), so the overview
+ * and the route lines lie on the own ground and the buildings. Only the vertical scale follows `lat` (metres above
+ * z = 0 at the view centre). It was linearised in y at the view centre, i.e. exact Mercator there, which put it up
+ * to 4 m north of the ground in Zuidoost (lane point-frame-20261201).
+ */
 export function mercatorFromOwnLocal(lat: number): number[] {
-  const cos = Math.cos(lat * Math.PI / 180);
-  const yc = (lat - ORIGIN.lat) * KY;
-  const Yc = (180 - (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))) / 360;
-  const sY = -1 / (360 * cos * KY);
-  const u = 1 / (2 * Math.PI * 6371008.8 * cos);
-  return [1 / (360 * KX), 0, 0, 0, 0, sY, 0, 0, 0, 0, u, 0, (ORIGIN.lng + 180) / 360, Yc - yc * sY, 0, 1];
+  const m = [...FRAME_MERCATOR_FROM_LOCAL];
+  m[10] = 1 / (2 * Math.PI * 6371008.8 * Math.cos(lat * Math.PI / 180));
+  return m;
 }
 
 /**

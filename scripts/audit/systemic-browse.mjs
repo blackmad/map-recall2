@@ -55,6 +55,8 @@ export const VERIFY = [
   { name: 'zuid-trees', at: [52.34340, 4.85100], to: [52.34300, 4.85037], kind: 'Zuid: trees drawn 0.9 m north (wet-points)' },
   { name: 'centre-wet-trees', at: [52.37610, 4.86500], to: [52.37583, 4.86461], kind: 'Oud-West: tree row on water in the data' },
   { name: 'abri-wet', at: [52.38345, 4.87760], to: [52.38320, 4.87702], kind: 'Westerdok: bus shelter on water in the data' },
+  // Lane point-frame-20261201: a GLB landmark against its own footprint where the drift was largest (Zuidoost, ~4 m).
+  { name: 'ziggo-dome', at: [52.31250, 4.93640], to: [52.31356, 4.93749], kind: 'Zuidoost: Ziggo Dome GLB vs its footprint (point frame)' },
 ];
 const places = only ? [...PLACES, ...VERIFY].filter(p => only.split(',').includes(p.name)) : PLACES;
 
@@ -167,6 +169,14 @@ const measure = p => page.evaluate(at => {
     const lin = [e[0] * x + e[12], e[5] * y + e[13]], m = ml.MercatorCoordinate.fromLngLat(rider, 0), u = m.meterInMercatorCoordinateUnits();
     out.frameDriftM = { east: +((lin[0] - m.x) / u).toFixed(2), north: +(-(lin[1] - m.y) / u).toFixed(2) };
   } catch (err) { out.frameDriftM = String(err).slice(0, 80); }
+  // Each resident GLB landmark's drawn anchor (its holder's translation) against the building frame at its anchor, metres.
+  try {
+    const e = tb.transform.elements;
+    out.landmarkDriftM = (vm.extras?.signature?._entries ?? []).filter(en => en.placement?.anchor && near(en.placement.anchor)).map(en => {
+      const [x, y] = toLocal(en.placement.anchor), m = en.holder.matrix.elements, u = e[0];
+      return { id: en.spec?.id, east: +((m[12] - (e[0] * x + e[12])) / u).toFixed(2), north: +(-(m[13] - (e[5] * y + e[13])) / u).toFixed(2) };
+    });
+  } catch (err) { out.landmarkDriftM = String(err).slice(0, 80); }
   out.wetAtRider = rider ? wet(rider) : null;
   return out;
 }, p.at);

@@ -32,7 +32,7 @@ import { isRideAim, poseCamera, revealLandmarkBudget, revealPose, revealSwapBudg
 import { censusGrid, coveredFrameMs, startHoldEnabled, startHoldFramesEnabled, startTierCensus, type StartTierCensus, type StartTierSample } from './startHold';
 import { cellBounds, cellKeyOf, cellOf, parseCellKey } from '../world/cellGrid';
 import { isTouchPointer, START_SETTLE_GROUND_RADIUS_M, START_SETTLE_LEGACY_CAP_MS, StartSettleHold, startSettleCoveredFrameMs, startSettleGates, startSettleCapMs, startSettleEnabled, type StartSettleStep } from './startSettle';
-import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercatorY } from './cameraMap';
+import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercatorY, lngOfMercatorX, latOfMercatorY } from './cameraMap';
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
 import { clearCamera, clearanceResidents, residentIndex } from './cameraClearance';
 import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
@@ -138,7 +138,8 @@ const coarse = () => !!W().matchMedia?.('(pointer: coarse)')?.matches;
 const OWN_GROUND_BUNDLE = 'js/own-ground-game.bundle.js?v=20261030-rails-tunnels';
 const OWN_GROUND_WORKER = 'js/own-ground-worker.bundle.js?v=20261030-rails-tunnels';
 
-/** `maplibregl.MercatorCoordinate`, the one MapLibre member the participants use (MapLibre's earth). */
+/** `maplibregl.MercatorCoordinate`, the one MapLibre member the participants use (MapLibre's earth for metres), placing
+ *  lng/lat in the drawn building frame (rendererShared/worldFrame.ts via cameraMap), not exact Web Mercator. */
 export class MercatorCoordinate {
   constructor(public x: number, public y: number, public z = 0) {}
   static fromLngLat(lngLat: any, altitude = 0): MercatorCoordinate {
@@ -147,12 +148,10 @@ export class MercatorCoordinate {
     return new MercatorCoordinate(mercatorX(lng), mercatorY(lat), altitude * unitsPerMetre(lat));
   }
   meterInMercatorCoordinateUnits(): number {
-    const lat = (360 / Math.PI) * Math.atan(Math.exp(((180 - this.y * 360) * Math.PI) / 180)) - 90;
-    return unitsPerMetre(lat);
+    return unitsPerMetre(latOfMercatorY(this.y));
   }
   toLngLat() {
-    const lat = (360 / Math.PI) * Math.atan(Math.exp(((180 - this.y * 360) * Math.PI) / 180)) - 90;
-    return { lng: this.x * 360 - 180, lat };
+    return { lng: lngOfMercatorX(this.x), lat: latOfMercatorY(this.y) };
   }
 }
 export const MERCATOR = { MercatorCoordinate };

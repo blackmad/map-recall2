@@ -24,6 +24,8 @@ import {TreeInstanceCache,groupOf,treesIncrementalFlag} from '../../../src/canal
 import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC,TREE_PLACE_MS} from '../../../src/canalRecall/rendererShared/treeCells.ts';
 import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
+// Trees on the water in the data are dropped at tile load (trees/wetTrees.ts, lane point-frame-20261201); `?wetTrees=1` keeps them.
+import {WET_TREES_FILE,wetTreesKept,wetTreeIndex,dropWetTrees} from '../../../src/canalRecall/trees/wetTrees.ts';
 const {THREE} = window.CanalRecallThree;
 const MIN_ZOOM = 15.5;
 const BUDGET = 12;
@@ -165,9 +167,11 @@ export class InventoryTrees {
     if (!root.endsWith('/amsterdam')) return;
     this.root=new URL(`${root}/municipal-trees/`,location.href);
     try {
+      const wet=wetTreesKept(location.search)?null:fetch(new URL(WET_TREES_FILE,this.root)).then(r=>r.ok?r.json():null).catch(()=>null);
       const response=await fetch(new URL('index.json',this.root));
       if (!response.ok) return;
       const index=await response.json();
+      this.wetTrees=wet?wetTreeIndex(await wet):null;
       if (generation!==this.generation) return;
       if (index.version!==1 || index.zoom!==15 || !Array.isArray(index.tiles) || !index.sourceUrl?.startsWith('https://maps.amsterdam.nl/')) throw Error('Invalid municipal tree index');
       this.index=index;this.meta=new Map(index.tiles.map(t=>[t.key,t]));
@@ -275,6 +279,7 @@ export class InventoryTrees {
       const text=bytes[0]===0x1f&&bytes[1]===0x8b ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
       const data=JSON.parse(text);
       if(data.version!==1||data.key!==key||!Array.isArray(data.trees))throw Error('Invalid municipal tree tile');
+      data.trees=dropWetTrees(data.trees,this.wetTrees,key);
       // With cells on, every tile compiles in idle slices on arrival, from the air too: landing finds it compiled.
       if(!controller.signal.aborted&&generation===this.generation&&this.tilesOn)this.queueCellSource(data.trees,'tile',key);
       if(!controller.signal.aborted&&generation===this.generation&&this.cellsActive)this.tiles.set(key,data.trees);
