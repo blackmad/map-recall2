@@ -1,0 +1,198 @@
+{
+ "schemaVersion": 1,
+ "id": "kleine-trippenhuis",
+ "pand": "0363100012171633",
+ "brief": "scripts/landmarks/kleine-trippenhuis-brief.md",
+ "signature": [
+  "curved-crown",
+  "oculus",
+  "sphinxes",
+  "crown-group",
+  "pilaster-strips",
+  "narrow-front"
+ ],
+ "walls": [
+  {
+   "tag": "w00-119",
+   "bearing": 119,
+   "lengthM": 2.4,
+   "centre": [
+    4.8988365,
+    52.3716865
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002973_pano_0000_000115",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "note": "The canal front on the Kloveniersburgwal (facadeRing edge 5, 2.41 m). The brief missed it: its exposed-wall pass drops walls under 3 m.",
+   "items": [
+    {
+     "id": "narrow-front",
+     "kind": "other",
+     "where": "the whole 2.4 m white-painted front, 0-12 m",
+     "approxSizeM": [
+      2.4,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000115",
+     "how": "shell front set on the BAG line, white"
+    },
+    {
+     "id": "pilaster-strips",
+     "kind": "other",
+     "where": "two pilaster strips (lisenen) from the shop fascia (3.4 m) to the ledge (10.4 m)",
+     "approxSizeM": [
+      0.34,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000115",
+     "how": "white slabs 10 cm proud"
+    },
+    {
+     "id": "acanthus-drops",
+     "kind": "relief",
+     "where": "acanthus drops for capitals at the pilaster heads, about 9.3-10.4 m",
+     "approxSizeM": [
+      0.35,
+      1.05
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "stack of four leaf lumps"
+    },
+    {
+     "id": "sash-windows",
+     "kind": "other",
+     "where": "two tall sash windows of small panes, 4.06-6.1 m and 6.9-8.6 m, 1.2 m wide, moulded lintels",
+     "approxSizeM": [
+      1.2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000115",
+     "how": "sash() 4 x 6 and 4 x 5 panes, white surround and lintel"
+    },
+    {
+     "id": "shop-front",
+     "kind": "other",
+     "where": "shop front with window, door and fascia, 0-3.4 m",
+     "approxSizeM": [
+      2.4,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002973_pano_0000_000115",
+     "how": "piers, riser, glass, door, fascia slabs"
+    },
+    {
+     "id": "ledge",
+     "kind": "other",
+     "where": "the ledge broken forward over the pilasters, 10.4-10.6 m",
+     "approxSizeM": [
+      2.5,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000115",
+     "how": "slab and two cornice() returns"
+    },
+    {
+     "id": "curved-crown",
+     "kind": "crest",
+     "where": "round arch over the ledge, extrados top about 11.45 m, with the year 1696",
+     "approxSizeM": [
+      2,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "semicircular plate and arch moulding, year tablet"
+    },
+    {
+     "id": "year-1696",
+     "kind": "lettering",
+     "where": "the year 1696 in the arch",
+     "approxSizeM": [
+      0.45,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "plain tablet; digits not drawn (too small at riding distance)"
+    },
+    {
+     "id": "oculus",
+     "kind": "other",
+     "where": "round window with radial bars in a round recess under the arch, centre about 10.1 m, r 0.28",
+     "approxSizeM": [
+      0.8,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "oculus() 8 spokes, recess ring"
+    },
+    {
+     "id": "garland",
+     "kind": "relief",
+     "where": "carved garland hanging under the oculus with ribbon drops, about 9.2-9.8 m",
+     "approxSizeM": [
+      1.6,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "festoon() and drop lumps"
+    },
+    {
+     "id": "sphinxes",
+     "kind": "sculpture",
+     "where": "crouching sphinxes on both shoulders of the ledge, 10.6-11.6 m",
+     "approxSizeM": [
+      0.45,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "three ellipsoid lumps each (haunch, chest, head)"
+    },
+    {
+     "id": "crown-group",
+     "kind": "sculpture",
+     "where": "sculpted group on the crown, up to about 12.0 m",
+     "approxSizeM": [
+      1,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000081",
+     "how": "mound of four lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w01-301",
+   "bearing": 301,
+   "lengthM": 6.1,
+   "centre": [
+    4.8988365,
+    52.3716865
+   ],
+   "evidence": "inferred",
+   "panoId": "TMX7316010203-001662_pano_0000_000194",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [],
+   "note": "Bearing 301 is the back of the pand, behind the neighbours: the brief pano looks at another front. Shell brick, no items."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

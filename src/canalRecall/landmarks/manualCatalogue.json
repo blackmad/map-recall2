@@ -117356,5 +117356,106 @@
     ]
    ]
   }
+ },
+ {
+  "id": "kleine-trippenhuis",
+  "name": "Kleine Trippenhuis",
+  "modelUrl": "./models/kleine-trippenhuis.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012171633"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89889224,
+    52.37166452
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 11.5,
+   "widthMetres": 11.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89889224,
+    52.37166452
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012171633 (3DBAG CC BY 4.0, BAG CC0: Kloveniersburgwal 26) in native east/south metres (scripts/landmarks/kleine-trippenhuis-footprints.json, bag-shell-prepare.ts); the front read from the Gemeente Amsterdam panoramas TMX7316010203-002973_pano_0000_000115 (2023-02-20, across the canal) and TMX7316010203-002987_pano_0001_000081 (2023-03-06, near), rectified onto the BAG front (CC BY 4.0), heights from the pavement. Rijksmonument 3026. Per wall in scripts/landmarks/kleine-trippenhuis-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 13,
+  "galleryView": {
+   "theta": 1.1,
+   "phi": 1.2
+  },
+  "bagYear": 1696,
+  "materialOverrides": {
+   "white": "#e9e6dc",
+   "brick": "#7a4a3c",
+   "glass": "#2f3a44",
+   "dark": "#2a2d30",
+   "slate": "#55595b",
+   "concrete": "#7d7975"
+  },
+  "attribution": {
+   "title": "Kleine Trippenhuis, Kloveniersburgwal 26, Amsterdam: very narrow pilaster front under a sculpted curved crown (1696; rijksmonument 3026)",
+   "author": "Map Recall",
+   "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/3026",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012171633 (CC0): the white-painted 2.4 m front with pilaster strips and acanthus drops, two sash windows of small panes, the shop front, the ledge and the curved crown with the arch, year tablet, oculus, garland, sphinxes and crowning group. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8989262,
+      52.3716909
+     ],
+     [
+      4.898865,
+      52.3717125
+     ],
+     [
+      4.8988598,
+      52.3717068
+     ],
+     [
+      4.8988558,
+      52.3717081
+     ],
+     [
+      4.8988112,
+      52.3716613
+     ],
+     [
+      4.8988161,
+      52.3716595
+     ],
+     [
+      4.8989581,
+      52.3716101
+     ],
+     [
+      4.8989592,
+      52.3716097
+     ],
+     [
+      4.8989764,
+      52.3716289
+     ],
+     [
+      4.8988946,
+      52.3716574
+     ],
+     [
+      4.8989262,
+      52.3716909
+     ]
+    ]
+   ]
+  }
  }
 ]
