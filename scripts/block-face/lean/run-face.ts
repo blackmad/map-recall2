@@ -33,7 +33,7 @@ import {partitionFace} from './partition.ts';
 import {authorFace} from './author.ts';
 import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
-import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
+import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
 import {PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
@@ -41,6 +41,7 @@ import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/l
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {measureSplits, readRaw} from './windowSize.ts';
+import {settleFromRound, skyRoofFromStrip} from './openingRows.ts';
 import {courseStoreysTowardPhoto} from '../../../src/canalRecall/blockFace/lean/courseWall.ts';
 
 export {leanContinuity};
@@ -192,7 +193,18 @@ export async function runFace(face: string, o: RunOptions = {}) {
         fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
       splits = ms.measured;
       if (ms.log.length) state.stages.frontSplits = ms.log.map(l => ({design: l.design, pand: l.pand, receipt: l.receipt}));
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size) {
+      // Souterrain and stoop (openingRows.ts, souterrain.ts, David 2026-12-01 on koninginneweg-5-13): a design whose plots
+      // read a half-height souterrain row under a raised ground floor draws one, with the stoop to the bel-etage door.
+      const sout = settleFromRound(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM})), ppm: ff.pixelsPerMetre, fd,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), report: JSON.parse(fs.readFileSync(path.join(run.dir, 'report.json'), 'utf8'))});
+      const souterrains = sout.settled.filter(x => x.mode !== 'skip');
+      if (sout.settled.length) state.stages.souterrain = sout.settled.map(x => ({design: x.design, mode: x.mode, changes: x.changes, receipt: x.receipt}));
+      for (const x of sout.settled.filter(y => y.mode === 'skip')) schemaLimits.push({component: 'souterrain', what: `read, not drawn: ${x.design}: ${x.receipt}`});
+      // The roof over a plain cornice (skyRoof.ts): flat where the strip shows sky over the eaves and the front read says so.
+      const frNotes = new Map(((state.stages.frontRead?.notes ?? []) as string[]).map(n => { const m = /^(\d+): (.*)$/s.exec(n); return m && ff.plots[+m[1] - 1] ? [ff.plots[+m[1] - 1].pandId, m[2]] as const : null; }).filter(x => x !== null));
+      const skyRoofs = skyRoofFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM})), ppm: ff.pixelsPerMetre, fd, notes: frNotes});
+      if (skyRoofs.length) state.stages.skyRoof = skyRoofs;
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}; recompiling`);
