@@ -4,6 +4,13 @@ import source from './westerkerk-footprints.json';
 import {openTopPrism,upwardRoofPlane} from './house-geometry';
 import {renaissanceWindow,type RenaissanceWindowSpec} from './renaissance-window';
 type Colour=Parameters<BuildingTools['add']>[1];
+/** The tower's dressings (quoins, string courses, window arches, the stone stage at 40 m, its cornices and balustrades, the clock
+ * surrounds): weathered dark-grey sandstone in every Prinsengracht crop, where the nave's cornices, pilasters and gable dressings
+ * read pale. Palette name only (`greyBrick`), so material-slot-tags.ts can tag the two stones apart (lane landmark-r6-20261202). */
+const towerStone='greyBrick' as Colour;
+/** The tower's brick shaft, cleaned in the 2023-24 restoration and now a muted brown, lighter than the uncleaned nave brick beside it in
+ * every post-2024 crop. Palette name only (`ochre`), tagged in material-slot-tags.ts; the nave and aisles keep `brick`. */
+const towerBrick='ochre' as Colour;
 /** Original Renaissance church: exact double-cross roofs and stepped bell tower. */
 export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
@@ -13,7 +20,7 @@ export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
  function segment(a:number[],q:number[],y:number,h:number,d:number,c:Colour){const dx=q[0]-a[0],dz=q[1]-a[1];box((a[0]+q[0])/2,y,(a[1]+q[1])/2,Math.hypot(dx,dz),h,d,c,-Math.atan2(dz,dx));}
  function arch(x:number,y:number,z:number,w:number,h:number,a:number,c:Colour,depth=.12){const s=new T.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h-w/2);s.absarc(0,h-w/2,w/2,0,Math.PI,false);s.closePath();add(new T.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:6}),c,x,y,z,a);}
  function window(x:number,y:number,z:number,w:number,h:number,a:number,open=false){
-  const nx=Math.sin(a),nz=Math.cos(a);arch(x,y,z,w+.35,h+.3,a,'stone');arch(x+nx*.14,y+.14,z+nz*.14,w,h,a,open?'dark':'glass');
+  const nx=Math.sin(a),nz=Math.cos(a);arch(x,y,z,w+.35,h+.3,a,towerStone);arch(x+nx*.14,y+.14,z+nz*.14,w,h,a,open?'dark':'glass');
   const px=x+nx*.36,pz=z+nz*.36;box(px,y+.2,pz,.13,h-w*.42,.11,'white',a);
  }
  /** Kit Renaissance window (renaissance-window.ts) with its sill centre at (x, y, z) on the wall face, facing `a`. */
@@ -58,7 +65,7 @@ export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
    const a=ring[i],q=ring[i+1],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);if(len<2.5)continue;
    const angle=-Math.atan2(dz,dx)+(winding>0?Math.PI:0),nx=Math.sin(angle),nz=Math.cos(angle),tower=kind==='tower',upper=kind==='upper',ux=dx/len,uz=dz/len;
    const at=(u:number,out=.5)=>[a[0]+ux*u+nx*out,a[1]+uz*u+nz*out];
-   if(tower||upper)for(const y of tower?[1.3,10,23,eaves-.55]:[base+.25,eaves-.4])segment(a,q,y,.35,.45,'stone');
+   if(tower||upper)for(const y of tower?[1.3,10,23,eaves-.55]:[base+.25,eaves-.4])segment(a,q,y,.35,.45,towerStone);
    else for(const [y,h,d] of [[base+.3,.35,.45],[eaves-.35,.45,.8]]){
     // Bands run only where the wall is exposed at their height and stop flush at a re-entrant corner, so the nave and transept
     // cornices no longer cross into a stone "+" where the two walls meet (2026-10-17 review).
@@ -110,7 +117,7 @@ export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
      }
     }
    }
-   for(const t of [0,1]){const x=a[0]+dx*t+nx*.05,z=a[1]+dz*t+nz*.05;box(x,base+.4,z,upper?.38:.55,eaves-base-.8,upper?.38:.55,'stone');if(!tower&&!upper){box(x,eaves,z,1.2,.6,1.2,'stone');b.hip(x,eaves+.6,z,1.1,1.1,.5,'stone');}}
+   for(const t of [0,1]){const x=a[0]+dx*t+nx*.05,z=a[1]+dz*t+nz*.05;box(x,base+.4,z,upper?.38:.55,eaves-base-.8,upper?.38:.55,tower||upper?towerStone:'stone');if(!tower&&!upper){box(x,eaves,z,1.2,.6,1.2,'stone');b.hip(x,eaves+.6,z,1.1,1.1,.5,'stone');}}
   }
  }
  /** Lean-to slate roofs over the aisle bays, a hidden plateau under the nave, and brick infill on the aisle's east and west end walls up to the slope. */
@@ -153,7 +160,7 @@ export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
   const tags=part.properties as Record<string,string>,top=Number(tags.height),base=Number(tags.min_height||0),[x0,z0,x1,z1]=part.bounds,cx=(x0+x1)/2,cz=(z0+z1)/2;
   const tower=part.osmId.startsWith('w751083'),gable=tags['roof:shape']==='gabled',pyramid=tags['roof:shape']==='pyramidal';
   const rise=Number(tags['roof:height']||0),aisle=part.osmId==='w749268115',eaves=aisle?12.5:top-rise;
-  const colour:Colour=tower?(base===0?'brick':base===40?'stone':'white'):'brick';
+  const colour:Colour=tower?(base===0?towerBrick:base===40?towerStone:'white'):'brick';
   body(part.localPolygons,base,eaves-base,colour);
   if(top>5)for(const rings of part.localPolygons)facade(rings[0],base,eaves,tower?(base===0?'tower':'upper'):aisle?'aisle':top>15?'nave':'aisle',part.osmId);
   const height=(x:number,z:number)=>{if(gable){const v=part.roofAxis==='x'?x:z,m=part.roofAxis==='x'?cx:cz,r=part.roofAxis==='x'?(x1-x0)/2:(z1-z0)/2;return eaves+rise*Math.max(0,1-Math.abs(v-m)/r);}if(aisle)return eaves+(top-eaves)*Math.max(0,1-Math.abs(z-cz)/((z1-z0)/2));return top;};
@@ -179,8 +186,8 @@ export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
   if(tower&&base>0&&top<82){
    // Real projecting cornices/balustrades, not the old imported stray scaffolding.
    for(const rings of part.localPolygons)for(let i=0;i<rings[0].length-1;i++){
-    const a=rings[0][i],q=rings[0][i+1];if(Math.hypot(a[0]-q[0],a[1]-q[1])<2.5)continue;segment(a,q,top-.6,.55,.8,'stone');segment(a,q,top+.8,.12,.26,'stone');
-    const n=Math.floor(Math.hypot(a[0]-q[0],a[1]-q[1])/.8);for(let j=0;j<=n;j++){const t=j/(n||1);box(a[0]+(q[0]-a[0])*t,top-.1,a[1]+(q[1]-a[1])*t,.12,.95,.12,'stone');}
+    const a=rings[0][i],q=rings[0][i+1];if(Math.hypot(a[0]-q[0],a[1]-q[1])<2.5)continue;segment(a,q,top-.6,.55,.8,towerStone);segment(a,q,top+.8,.12,.26,towerStone);
+    const n=Math.floor(Math.hypot(a[0]-q[0],a[1]-q[1])/.8);for(let j=0;j<=n;j++){const t=j/(n||1);box(a[0]+(q[0]-a[0])*t,top-.1,a[1]+(q[1]-a[1])*t,.12,.95,.12,towerStone);}
    }
   }
  }
@@ -198,7 +205,7 @@ export function buildWesterkerk(_w:number,_d:number,b:BuildingTools){
  }
  const lower=source.parts.find(p=>p.osmId==='w751083598')!,[x0,z0,x1,z1]=lower.bounds,cx=(x0+x1)/2,cz=(z0+z1)/2;
  for(const [x,z,angle] of [[cx,z0-.18,Math.PI],[cx,z1+.18,0],[x0-.18,cz,-Math.PI/2],[x1+.18,cz,Math.PI/2]]){
-  const nx=Math.sin(angle),nz=Math.cos(angle),y=52.3;box(x,y-2.4,z,5.3,4.8,.22,'stone',angle);box(x+nx*.17,y-2.15,z+nz*.17,4.8,4.35,.2,'red',angle);
+  const nx=Math.sin(angle),nz=Math.cos(angle),y=52.3;box(x,y-2.4,z,5.3,4.8,.22,towerStone,angle);box(x+nx*.17,y-2.15,z+nz*.17,4.8,4.35,.2,'red',angle);
   const disk=(r:number,d:number,c:Colour,offset:number)=>add(new T.CylinderGeometry(r,r,d,20).rotateX(Math.PI/2),c,x+nx*offset,y,z+nz*offset,angle);
   disk(2.05,.16,'gold',.33);disk(1.83,.18,'red',.44);
   for(let i=0;i<12;i++){const a=i*Math.PI/6,u=1.55*Math.sin(a),v=1.55*Math.cos(a);box(x+nx*.59+Math.cos(angle)*u,y+v-.1,z+nz*.59-Math.sin(angle)*u,.12,.22,.07,'gold',angle);}
