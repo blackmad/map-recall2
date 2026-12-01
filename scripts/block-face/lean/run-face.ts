@@ -36,14 +36,16 @@ import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
-import {PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import {exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {measureSplits, readRaw} from './windowSize.ts';
 import {recordedStripHold, spanGreyShare} from '../../../src/canalRecall/blockFace/strip.ts';
-import {hasSouterrain, settleFromRound, skyRoofFromStrip} from './openingRows.ts';
+import {frontageRefusal, probeIntent} from '../../../src/canalRecall/blockFace/lean/frontageProbe.ts';
+import {compileFace} from '../compile.ts';
+import {hasSouterrain, settleFromRound, skyPlotsFromStrip, skyRoofFromStrip} from './openingRows.ts';
 import {footRead} from './foot-read.ts';
 import {settleEntrances} from '../../../src/canalRecall/blockFace/lean/entrance.ts';
 import {whiteCornices} from '../../../src/canalRecall/blockFace/lean/cornice.ts';
@@ -60,9 +62,11 @@ export interface RunOptions { authorModel?: string; authorBackend?: Backend; jud
    *  the judge sampled twice); `legacy` is the old rule (every failing check, any judge-held plot). */
   verdict?: 'recal' | 'legacy';
   /** Author passes in all (comparePatch.ts REVISE, default 3): the first authoring plus revision passes on the render. */
-  revisePasses?: number }
+  revisePasses?: number;
+  /** The frontage probe before authoring (default on; `--no-frontage-probe` skips it). */
+  frontageProbe?: boolean }
 
-export type LeanStatus = 'staged' | 'held:strip' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
+export type LeanStatus = 'staged' | 'held:strip' | 'held:frontage' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
 
 const laneAuthored = (face: string) => {
   const f = path.join(FACES, face, 'intent.json');
@@ -96,6 +100,18 @@ export async function runFace(face: string, o: RunOptions = {}) {
   }
   // 1. Seed.
   const ff = await faceFacts(face);
+  // 1a. Frontage probe (frontageProbe.ts): a plain design per plot compiled before any model call; a surveyed frontage
+  // the kit refuses with any design is held here (helmers-14-26, toussaint-53-71, eeghen-59-67 spent ~415k tokens first).
+  if (o.frontageProbe !== false) {
+    const probeDir = path.join(outDir, 'frontage-probe');
+    try { await compileFace(face, {intent: probeIntent(ff), outDir: probeDir}); state.stages.frontageProbe = {ok: true}; }
+    catch (e) {
+      const msg = (e as Error).message, held = frontageRefusal(msg);
+      state.stages.frontageProbe = {ok: false, error: msg.split('\n')[0].slice(0, 300)};
+      if (held) return stop('held:frontage', held);
+    }
+    fs.rmSync(probeDir, {recursive: true, force: true});
+  }
   state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};
   const retail = ff.plots.filter(p => p.retailTemplate).map(p => p.pandId);
   // 1b. Front read (round 3): the cornice line and the wall family by eye, one call; the wall re-fitted inside the family.
@@ -306,11 +322,14 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // call returns patches for structure and feel, the accepted ones are applied and the face recompiled; up to
   // `revisePasses` passes in all (the first is the authoring above), stopping on an empty patch list or the token reserve.
   const passes = o.revisePasses ?? REVISE.passes, revise: any[] = [];
+  // Where the strip shows sky directly above the cornice (skyRoof.ts): the only plots the revise prompt asks a low roof on.
+  const skyPlots = passes > 1 ? skyPlotsFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({px: p.px, eavesM: rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM})), ppm: ff.pixelsPerMetre}) : [];
+  if (passes > 1) state.stages.skyOverCornice = skyPlots;
   for (let pass = 2; pass <= passes; pass++) {
     const prev = rounds.at(-1)!;
     const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: revise.filter(c => c.tokens).at(-1)?.tokens});
     if (!fits.ok) { revise.push({pass, stopped: 'reserve', why: fits.why}); break; }
-    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes}},
+    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots}},
       {model: o.authorModel, ledgerFace});
     const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
     revise.push({pass, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
@@ -445,7 +464,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const gap = verdict.repairs.find(r => r.id === 'kit-gap');
     if (gap) state.schemaLimits = [...(state.schemaLimits ?? []), {component: PARAPET_KIT_GAP.component, what: `${PARAPET_KIT_GAP.what} (plots ${gap.plots!.join(', ')})`}];
   }
-  const numericOk = lastRun.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass);
+  // Round 3 item 4: opening-rows and colour on a strip the exposure check flags are unread, neither pass nor hold.
+  const exp = exposureUnread({plots: ff.plots, checks: lastRun.checks, exposure: lastRun.exposure, colourRatios: lastRun.colour.ratios});
+  if (exp.unread.length) state.stages.unread = exp.unread.map(c => ({id: c.id, ...(c.design ? {design: c.design} : {}), detail: c.detail}));
+  const numericOk = exp.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass);
   state.tokensByStage = Object.fromEntries(readLedger().filter(r => r.face === ledgerFace && !r.cached).reduce((m, r) => m.set(r.stage, (m.get(r.stage) ?? 0) + r.usage.total), new Map<string, number>()));
   if (verdict) {
     if (verdict.verdict === 'stage') return stop('staged', `stage verdict: no named defect${verdict.repairs.length ? `; ${verdict.repairs.length} item(s) on the repair list` : ''}; manifest entry staged, not installed`);
@@ -453,8 +475,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     return stop(verdict.holds.every(h => h.id === 'judge') ? 'held:judge' : 'held:self-check', why);
   }
   if (judged && judged.verdict === 'hold') return stop('held:judge', `judge holds plots ${judged.holds.join(', ')}: ${judged.tags.join(', ')}${numericOk ? '' : '; self-check fails too'}`);
-  if (!numericOk) return stop('held:self-check', lastRun.checks.filter(c => !c.pass).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`).join('; '));
-  return stop('staged', 'self-check and judge pass; manifest entry staged, not installed');
+  if (!numericOk) return stop('held:self-check', exp.checks.filter(c => !c.pass).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`).join('; '));
+  return stop('staged', `self-check and judge pass${exp.unread.length ? ` (unread on exposure: ${exp.unread.map(c => `${c.id}${c.design ? '/' + c.design : ''}`).join(', ')})` : ''}; manifest entry staged, not installed`);
 }
 
 if (process.argv[1]?.endsWith('lean/run-face.ts')) {
@@ -462,5 +484,5 @@ if (process.argv[1]?.endsWith('lean/run-face.ts')) {
   const face = arg('face');
   if (!face) throw Error('Use --face=<id>');
   await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
-    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), revisePasses: arg('revise-passes') ? +arg('revise-passes')! : undefined, verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), revisePasses: arg('revise-passes') ? +arg('revise-passes')! : undefined, frontageProbe: !process.argv.includes('--no-frontage-probe'), verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
 }

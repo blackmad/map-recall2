@@ -13,7 +13,7 @@ import {classifyPixel} from '../../../src/canalRecall/blockFace/stripPalette.ts'
 import {isLeaf} from '../../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import {settleSouterrain, souterrainCheck, type DrawnGround, type DrawnSouterrain, type SouterrainSettlement} from '../../../src/canalRecall/blockFace/lean/souterrain.ts';
 import type {FaceDesigns} from '../../../src/canalRecall/blockFace/lean/designs.ts';
-import {flatRoofFromSky, skyBand} from '../../../src/canalRecall/blockFace/lean/skyRoof.ts';
+import {flatRoofFromSky, skyBand, skyOverCornice} from '../../../src/canalRecall/blockFace/lean/skyRoof.ts';
 import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 
 const median = (v: number[]) => { const s = v.filter(Number.isFinite).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : NaN; };
@@ -118,6 +118,12 @@ export function skyRoofFromStrip(raw: Raw, a: {plots: {pandId: string; px: [numb
   const img = {rgb: raw.rgb, width: raw.width, height: raw.height, ppm: a.ppm, topM: raw.height / a.ppm};
   const bands = a.plots.map(p => ({pandId: p.pandId, ...skyBand(img, p.px[0], p.px[1], p.eavesM, isLeaf)}));
   return flatRoofFromSky(a.fd, bands, a.notes);
+}
+
+/** The plots (1-based) whose strip shows sky directly above the cornice: the revise prompt's low-roof ask (skyOverCornice). */
+export function skyPlotsFromStrip(raw: Raw, a: {plots: {px: [number, number]; eavesM: number}[]; ppm: number}): number[] {
+  const img = {rgb: raw.rgb, width: raw.width, height: raw.height, ppm: a.ppm, topM: raw.height / a.ppm};
+  return skyOverCornice(a.plots.map(p => skyBand(img, p.px[0], p.px[1], p.eavesM, isLeaf)));
 }
 
 /** Whether any design draws a souterrain (the foot read's gate: a face without one keeps its entrances). */

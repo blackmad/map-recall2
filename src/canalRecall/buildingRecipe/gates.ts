@@ -12,6 +12,15 @@ export interface Tri { a: number[]; b: number[]; c: number[]; surface: string; m
 export interface Gate { id: string; pass: boolean; value: unknown; limit: string; advisory?: boolean }
 
 export const BUDGET_TRIANGLES = 3000;
+/**
+ * Block-face triangle budget by front width (integrator 2026-12-02): today's density, 3000 triangles per ~8 m front, per
+ * metre, never under the flat 3000 a front had (no front that passed holds now) and never over 6000 per front. A 22 m
+ * nine-axis front (bilder-236022-167243 236022) was held at 4692 against a flat 3000 sized for a narrow house.
+ */
+export const FRONT_BUDGET = {perMetre: BUDGET_TRIANGLES / 8, floor: BUDGET_TRIANGLES, ceiling: 6000} as const;
+export function frontTriangleBudget(widthsM: readonly number[], r = FRONT_BUDGET): number {
+  return widthsM.reduce((s, w) => s + Math.round(Math.min(r.ceiling, Math.max(r.floor, (Number.isFinite(w) ? w : 0) * r.perMetre))), 0);
+}
 
 export function footprintIoU(facts: BuildingFacts, modelRingsLocal: number[][][], anchorRD: [number, number], unionRingsLocal: number[][][] = []) {
   // Raster IoU on a 10 cm grid in RD, model rings converted back from local (x east, z south). `unionRingsLocal`: plan
