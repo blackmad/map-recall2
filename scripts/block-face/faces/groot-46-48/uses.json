@@ -1,0 +1,41 @@
+{
+ "street": "Eerste Hugo de Grootstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127274",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545553"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090511",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

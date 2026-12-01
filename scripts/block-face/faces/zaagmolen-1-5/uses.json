@@ -1,0 +1,48 @@
+{
+ "street": "Zaagmolenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012105971",
+   "addresses": [
+    "Zaagmolenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000876839"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068677",
+   "addresses": [
+    "Zaagmolenstraat 3",
+    "Zaagmolenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000876848"
+    },
+    {
+     "address": "Zaagmolenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876856"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "street": "Kraijenhoffstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185488",
+   "addresses": [
+    "Kraijenhoffstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000712104"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11914212762,
+     "lngLat": [
+      4.9294875,
+      52.3690945
+     ],
+     "tags": {
+      "amenity": "charging_station"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012185490",
+   "addresses": [
+    "Kraijenhoffstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000712100"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185487",
+   "addresses": [
+    "Kraijenhoffstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000712096"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185492",
+   "addresses": [
+    "Kraijenhoffstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000712092"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185491",
+   "addresses": [
+    "Kraijenhoffstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000712088"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185493",
+   "addresses": [
+    "Kraijenhoffstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000712084"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11914236091,
+     "lngLat": [
+      4.9289743,
+      52.3687881
+     ],
+     "tags": {
+      "amenity": "charging_station"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  }
+ ]
+}

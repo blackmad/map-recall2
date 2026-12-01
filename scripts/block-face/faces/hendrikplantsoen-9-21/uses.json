@@ -1,0 +1,174 @@
+{
+ "street": "Frederik Hendrikplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164762",
+   "addresses": [
+    "Frederik Hendrikplantsoen 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 9-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000986610"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 9-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012607898"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167388",
+   "addresses": [
+    "Frederik Hendrikplantsoen 11",
+    "Frederik Hendrikplantsoen 11A",
+    "Frederik Hendrikplantsoen 11B",
+    "Frederik Hendrikplantsoen 11C",
+    "Frederik Hendrikplantsoen 11E",
+    "Frederik Hendrikplantsoen 11D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 11-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000639146"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11-O",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000639147"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012061471"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012122912"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012122913"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012122914"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012122916"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 11D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012122915"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156516",
+   "addresses": [
+    "Frederik Hendrikplantsoen 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 13-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000639151"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163383",
+   "addresses": [
+    "Frederik Hendrikplantsoen 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 15-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000639156"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158304",
+   "addresses": [
+    "Frederik Hendrikplantsoen 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 17-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001005537"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155344",
+   "addresses": [
+    "Frederik Hendrikplantsoen 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 19-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000639172"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161476",
+   "addresses": [
+    "Frederik Hendrikplantsoen 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 21-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000639181"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "street": "Nassaukade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012085603",
+   "addresses": [
+    "Nassaukade 340A",
+    "Nassaukade 340B",
+    "Nassaukade 340C",
+    "Nassaukade 340D",
+    "Nassaukade 340E",
+    "Nassaukade 340F",
+    "Nassaukade 340G",
+    "Nassaukade 340H",
+    "Nassaukade 340K",
+    "Nassaukade 340L",
+    "Nassaukade 340M",
+    "Nassaukade 340N",
+    "Nassaukade 340P",
+    "Nassaukade 340R"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nassaukade 340A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000748563"
+    },
+    {
+     "address": "Nassaukade 340B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000748564"
+    },
+    {
+     "address": "Nassaukade 340C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000748565"
+    },
+    {
+     "address": "Nassaukade 340D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000748566"
+    },
+    {
+     "address": "Nassaukade 340E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000748567"
+    },
+    {
+     "address": "Nassaukade 340F",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000748568"
+    },
+    {
+     "address": "Nassaukade 340G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000748569"
+    },
+    {
+     "address": "Nassaukade 340H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000748570"
+    },
+    {
+     "address": "Nassaukade 340K",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000748571"
+    },
+    {
+     "address": "Nassaukade 340L",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000748572"
+    },
+    {
+     "address": "Nassaukade 340M",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000748573"
+    },
+    {
+     "address": "Nassaukade 340N",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000748574"
+    },
+    {
+     "address": "Nassaukade 340P",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000748575"
+    },
+    {
+     "address": "Nassaukade 340R",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000748577"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166266",
+   "addresses": [
+    "Nassaukade 338"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

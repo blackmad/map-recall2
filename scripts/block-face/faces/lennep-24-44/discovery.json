@@ -1,0 +1,599 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "seed": "0363100012156934",
+ "members": [
+  "0363100012152933",
+  "0363100012237268",
+  "0363100012159799",
+  "0363100012162236",
+  "0363100012162072",
+  "0363100012157126",
+  "0363100012152589",
+  "0363100012166073",
+  "0363100012155799",
+  "0363100012156934"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012153628 21.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012088841",
+   "reason": "frontage 30.8 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012103660",
+   "reason": "frontage 68.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012104946",
+   "reason": "frontage 59.9 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012124002",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012071900"
+  },
+  {
+   "pandId": "0363100012124342",
+   "reason": "frontage 72.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012125376",
+   "reason": "frontage 40.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012125479",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012086276"
+  },
+  {
+   "pandId": "0363100012143296",
+   "reason": "frontage 76.2 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012152705",
+   "reason": "frontage 33.7 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012152833",
+   "reason": "frontage 94.6 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012152848",
+   "reason": "frontage 38.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012154317",
+   "reason": "frontage 35.9 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012154385",
+   "reason": "frontage 105.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012155382",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012157022"
+  },
+  {
+   "pandId": "0363100012155664",
+   "reason": "frontage 32.2 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012155731",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012154136"
+  },
+  {
+   "pandId": "0363100012156086",
+   "reason": "frontage 94.7 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012156198",
+   "reason": "frontage 37.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012156458",
+   "reason": "frontage 34.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012156482",
+   "reason": "frontage 102.1 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012156899",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012157834"
+  },
+  {
+   "pandId": "0363100012157004",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012156934"
+  },
+  {
+   "pandId": "0363100012157022",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012161388"
+  },
+  {
+   "pandId": "0363100012157246",
+   "reason": "frontage 60.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012157440",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012156899"
+  },
+  {
+   "pandId": "0363100012157474",
+   "reason": "frontage 94.9 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012157535",
+   "reason": "frontage 32.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012157674",
+   "reason": "frontage 38.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012157749",
+   "reason": "frontage 90.1 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012157834",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012164441"
+  },
+  {
+   "pandId": "0363100012157835",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012237159"
+  },
+  {
+   "pandId": "0363100012131737",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012152933"
+  },
+  {
+   "pandId": "0363100012153164",
+   "reason": "frontage 89.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012153713",
+   "reason": "frontage 34.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012154359",
+   "reason": "frontage 109.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012155369",
+   "reason": "frontage 108.7 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012157926",
+   "reason": "frontage 109.8 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012158028",
+   "reason": "frontage 72.2 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012158255",
+   "reason": "frontage 30.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012158289",
+   "reason": "frontage 64.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012158968",
+   "reason": "frontage 110.2 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012159399",
+   "reason": "frontage 33.8 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012159537",
+   "reason": "frontage 31.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012159621",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012157835"
+  },
+  {
+   "pandId": "0363100012160388",
+   "reason": "frontage 36.6 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012160525",
+   "reason": "frontage 37.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012160648",
+   "reason": "frontage 34.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012160678",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012155799"
+  },
+  {
+   "pandId": "0363100012160679",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012156934"
+  },
+  {
+   "pandId": "0363100012161068",
+   "reason": "frontage 56.7 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012161128",
+   "reason": "frontage 52.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012161673",
+   "reason": "frontage 95.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012161724",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012153628"
+  },
+  {
+   "pandId": "0363100012162285",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012154136"
+  },
+  {
+   "pandId": "0363100012162794",
+   "reason": "frontage 48.7 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012163498",
+   "reason": "frontage 85.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012165169",
+   "reason": "frontage 32.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012159384",
+   "reason": "frontage 109.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012160073",
+   "reason": "frontage 108.9 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012160074",
+   "reason": "frontage 109.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012160351",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012152933"
+  },
+  {
+   "pandId": "0363100012160456",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012160431"
+  },
+  {
+   "pandId": "0363100012160646",
+   "reason": "frontage 109.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012161457",
+   "reason": "frontage 109.6 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012161818",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012152933"
+  },
+  {
+   "pandId": "0363100012163083",
+   "reason": "frontage 99.2 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012163836",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012160431"
+  },
+  {
+   "pandId": "0363100012164571",
+   "reason": "frontage 93.9 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012164753",
+   "reason": "frontage 104.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012165590",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012165307"
+  },
+  {
+   "pandId": "0363100012165591",
+   "reason": "frontage 100.6 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012165613",
+   "reason": "frontage 94.8 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012165767",
+   "reason": "frontage 32.3 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012166311",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012157022"
+  },
+  {
+   "pandId": "0363100012166379",
+   "reason": "frontage 54.2 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012166486",
+   "reason": "frontage 43.8 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012166838",
+   "reason": "frontage 32.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012167031",
+   "reason": "frontage 36.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012167043",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012154136"
+  },
+  {
+   "pandId": "0363100012167057",
+   "reason": "frontage 97.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012189809",
+   "reason": "frontage 44.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012211292",
+   "reason": "frontage 92.8 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012226330",
+   "reason": "frontage 81.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012235256",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012237159"
+  },
+  {
+   "pandId": "0363100012236345",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012157835"
+  },
+  {
+   "pandId": "0363100012236389",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012161267"
+  },
+  {
+   "pandId": "0363100012236679",
+   "reason": "frontage 95.5 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012236701",
+   "reason": "frontage 95.1 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012237107",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012165701"
+  },
+  {
+   "pandId": "0363100012243207",
+   "reason": "frontage 38.1 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012166778",
+   "reason": "frontage 84.0 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012166889",
+   "reason": "sightline to Jacob van Lennepstraat crosses 0363100012160431"
+  },
+  {
+   "pandId": "0363100012167106",
+   "reason": "frontage 104.4 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012202201",
+   "reason": "frontage 85.1 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012243198",
+   "reason": "frontage 78.7 m from Jacob van Lennepstraat"
+  },
+  {
+   "pandId": "0363100012086276",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138462",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152624",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154136",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160137",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160801",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162115",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163215",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165307",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160431",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165701",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166814",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237159",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012152933",
+   "alongM": -53.47,
+   "widthM": 6.35,
+   "eavesM": 13.51,
+   "roofMaxM": 17.19,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012237268",
+   "alongM": -44.72,
+   "widthM": 11.16,
+   "eavesM": 13.46,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012159799",
+   "alongM": -36.12,
+   "widthM": 6.03,
+   "eavesM": 13.28,
+   "roofMaxM": 16.11,
+   "storeys3dbag": 4,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162236",
+   "alongM": -30.2,
+   "widthM": 5.8,
+   "eavesM": 13.25,
+   "roofMaxM": 15.96,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162072",
+   "alongM": -24.29,
+   "widthM": 6.03,
+   "eavesM": 13.32,
+   "roofMaxM": 16.46,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157126",
+   "alongM": -18.55,
+   "widthM": 5.43,
+   "eavesM": 15.05,
+   "roofMaxM": 17.79,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012152589",
+   "alongM": -13.63,
+   "widthM": 4.43,
+   "eavesM": 14.28,
+   "roofMaxM": 17.08,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166073",
+   "alongM": -9.65,
+   "widthM": 3.53,
+   "eavesM": 15.53,
+   "roofMaxM": 16.25,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155799",
+   "alongM": -5.53,
+   "widthM": 4.71,
+   "eavesM": 16.02,
+   "roofMaxM": 17.83,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156934",
+   "alongM": 0,
+   "widthM": 6.36,
+   "eavesM": 10.59,
+   "roofMaxM": 13.96,
+   "storeys3dbag": 4,
+   "builtYear": 1879,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

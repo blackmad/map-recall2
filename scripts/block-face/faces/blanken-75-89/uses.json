@@ -1,0 +1,179 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185575",
+   "addresses": [
+    "Blankenstraat 75",
+    "Blankenstraat 77B",
+    "Blankenstraat 77A",
+    "Blankenstraat 77C",
+    "Blankenstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000587317"
+    },
+    {
+     "address": "Blankenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909557"
+    },
+    {
+     "address": "Blankenstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011909565"
+    },
+    {
+     "address": "Blankenstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011909566"
+    },
+    {
+     "address": "Blankenstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010011909567"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185576",
+   "addresses": [
+    "Blankenstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000587322"
+    },
+    {
+     "address": "Blankenstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012110001"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185570",
+   "addresses": [
+    "Blankenstraat 83",
+    "Blankenstraat 83A",
+    "Blankenstraat 83B",
+    "Blankenstraat 83C",
+    "Blankenstraat 83D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000587327"
+    },
+    {
+     "address": "Blankenstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010011909551"
+    },
+    {
+     "address": "Blankenstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010011909552"
+    },
+    {
+     "address": "Blankenstraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010011909553"
+    },
+    {
+     "address": "Blankenstraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010011909554"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185571",
+   "addresses": [
+    "Blankenstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000587332"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185572",
+   "addresses": [
+    "Blankenstraat 87",
+    "Blankenstraat 87B",
+    "Blankenstraat 87A",
+    "Blankenstraat 87C",
+    "Blankenstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 87-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000587334"
+    },
+    {
+     "address": "Blankenstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011909547"
+    },
+    {
+     "address": "Blankenstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011909548"
+    },
+    {
+     "address": "Blankenstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011909549"
+    },
+    {
+     "address": "Blankenstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011909550"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "street": "Frederik Hendrikplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153443",
+   "addresses": [
+    "Frederik Hendrikplantsoen 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 80-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000639274"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167146",
+   "addresses": [
+    "Frederik Hendrikplantsoen 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 78-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000639270"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158076",
+   "addresses": [
+    "Frederik Hendrikplantsoen 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 76-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000639266"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163627",
+   "addresses": [
+    "Frederik Hendrikplantsoen 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 74-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000639262"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

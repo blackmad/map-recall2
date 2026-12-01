@@ -1,0 +1,146 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154116",
+   "addresses": [
+    "Bilderdijkkade 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 105-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000585674"
+    },
+    {
+     "address": "Bilderdijkkade 105-O",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000585675"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166670",
+   "addresses": [
+    "Bilderdijkkade 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 107-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000585679"
+    },
+    {
+     "address": "Bilderdijkkade 107-O",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010000585680"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098962",
+   "addresses": [
+    "Bilderdijkkade 119",
+    "Bilderdijkkade 121",
+    "Bilderdijkkade 123",
+    "Bilderdijkkade 125",
+    "Bilderdijkkade 127",
+    "Bilderdijkkade 129",
+    "Bilderdijkkade 131",
+    "Bilderdijkkade 133",
+    "Bilderdijkkade 135",
+    "Bilderdijkkade 137",
+    "Bilderdijkkade 139",
+    "Bilderdijkkade 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 119",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000585684"
+    },
+    {
+     "address": "Bilderdijkkade 129",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000585689"
+    },
+    {
+     "address": "Bilderdijkkade 133",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000585691"
+    },
+    {
+     "address": "Bilderdijkkade 139",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000585694"
+    },
+    {
+     "address": "Bilderdijkkade 123",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000585686"
+    },
+    {
+     "address": "Bilderdijkkade 137",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585693"
+    },
+    {
+     "address": "Bilderdijkkade 131",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585690"
+    },
+    {
+     "address": "Bilderdijkkade 121",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000585685"
+    },
+    {
+     "address": "Bilderdijkkade 127",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000585688"
+    },
+    {
+     "address": "Bilderdijkkade 141",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000585695"
+    },
+    {
+     "address": "Bilderdijkkade 125",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585687"
+    },
+    {
+     "address": "Bilderdijkkade 135",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000585692"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

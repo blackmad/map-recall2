@@ -1,0 +1,258 @@
+{
+ "street": "Lodewijk Tripstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012123273",
+   "addresses": [
+    "Lodewijk Tripstraat 6B",
+    "Lodewijk Tripstraat 6D",
+    "Lodewijk Tripstraat 6F",
+    "Lodewijk Tripstraat 6H",
+    "Lodewijk Tripstraat 6L",
+    "Lodewijk Tripstraat 6M",
+    "Lodewijk Tripstraat 6C",
+    "Lodewijk Tripstraat 6G",
+    "Lodewijk Tripstraat 6A",
+    "Lodewijk Tripstraat 6E",
+    "Lodewijk Tripstraat 6K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000726921"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000726923"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000726925"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000726927"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6L",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000726929"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6M",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000726930"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000726922"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000726926"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000726920"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000726924"
+    },
+    {
+     "address": "Lodewijk Tripstraat 6K",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000726928"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112093",
+   "addresses": [
+    "Lodewijk Tripstraat 4C",
+    "Lodewijk Tripstraat 4D",
+    "Lodewijk Tripstraat 4F",
+    "Lodewijk Tripstraat 4H",
+    "Lodewijk Tripstraat 4K",
+    "Lodewijk Tripstraat 4L",
+    "Lodewijk Tripstraat 4M",
+    "Lodewijk Tripstraat 4N",
+    "Lodewijk Tripstraat 4B",
+    "Lodewijk Tripstraat 4E",
+    "Lodewijk Tripstraat 4A",
+    "Lodewijk Tripstraat 4G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 36",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000639221"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000726903"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000726904"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000726906"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000726908"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4K",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000726909"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4L",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000726910"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4M",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000726911"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4N",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726912"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000726902"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000726905"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000726901"
+    },
+    {
+     "address": "Lodewijk Tripstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000726907"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809521539,
+     "lngLat": [
+      4.8770334,
+      52.3798818
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1052XS",
+      "addr:street": "Frederik Hendrikplantsoen",
+      "amenity": "restaurant",
+      "contact:instagram": "https://www.instagram.com/kidamsterdam/",
+      "email": "info@kidamsterdam.com",
+      "name": "KID Amsterdam",
+      "opening_hours": "Mo-Su 10:00-16:30,17:30-24:00",
+      "phone": "+31 20 221 7869",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://kidamsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11211049590,
+     "lngLat": [
+      4.8768269,
+      52.379988
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010397-1"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "node",
+     "id": 11211049594,
+     "lngLat": [
+      4.87693,
+      52.3798071
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16024",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

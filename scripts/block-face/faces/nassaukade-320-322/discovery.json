@@ -1,0 +1,333 @@
+{
+ "street": "Nassaukade",
+ "seed": "0363100012161762",
+ "members": [
+  "0363100012158533",
+  "0363100012161762"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012158533 (face continues: 161331 157055 157054 154100)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012161762 (face continues: 155657 165898 154241 162368 164663 156130 157238 162083 161701 156556 156555 162089 162090 166290 159934 157131 166694)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012103619",
+   "reason": "frontage 33.1 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012152521",
+   "reason": "frontage 68.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012153200",
+   "reason": "sightline to Nassaukade crosses 0363100012158533"
+  },
+  {
+   "pandId": "0363100012155541",
+   "reason": "frontage 34.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012155746",
+   "reason": "frontage 83.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012156139",
+   "reason": "sightline to Nassaukade crosses 0363100012158478"
+  },
+  {
+   "pandId": "0363100012157023",
+   "reason": "frontage 78.2 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012157476",
+   "reason": "frontage 77.7 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012157807",
+   "reason": "frontage 59.8 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012158003",
+   "reason": "frontage 88.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012158140",
+   "reason": "frontage 67.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012158478",
+   "reason": "sightline to Nassaukade crosses 0363100012166843"
+  },
+  {
+   "pandId": "0363100012158983",
+   "reason": "frontage 63.0 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012159971",
+   "reason": "frontage 73.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012160746",
+   "reason": "frontage 56.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012153000",
+   "reason": "frontage 54.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012153613",
+   "reason": "frontage 49.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012154346",
+   "reason": "frontage 53.6 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012154369",
+   "reason": "frontage 45.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012156446",
+   "reason": "frontage 52.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012157393",
+   "reason": "frontage 58.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012159117",
+   "reason": "frontage 40.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012159634",
+   "reason": "frontage 54.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012160463",
+   "reason": "frontage 50.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012161265",
+   "reason": "frontage 53.8 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012137280",
+   "reason": "frontage 97.1 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012152383",
+   "reason": "frontage 57.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012153311",
+   "reason": "frontage 55.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012157590",
+   "reason": "frontage 55.8 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012159360",
+   "reason": "frontage 55.8 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012160755",
+   "reason": "frontage 83.6 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012161656",
+   "reason": "frontage 55.7 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012185422",
+   "reason": "frontage 55.7 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012210308",
+   "reason": "frontage 33.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012224253",
+   "reason": "sightline to Nassaukade crosses 0363100012156130"
+  },
+  {
+   "pandId": "0363100012225200",
+   "reason": "frontage 33.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012229187",
+   "reason": "frontage 33.8 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012233799",
+   "reason": "frontage 34.1 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012162482",
+   "reason": "sightline to Nassaukade crosses 0363100012157055"
+  },
+  {
+   "pandId": "0363100012163174",
+   "reason": "frontage 37.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012163325",
+   "reason": "sightline to Nassaukade crosses 0363100012161331"
+  },
+  {
+   "pandId": "0363100012164188",
+   "reason": "sightline to Nassaukade crosses 0363100012157055"
+  },
+  {
+   "pandId": "0363100012165338",
+   "reason": "frontage 69.1 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012166562",
+   "reason": "frontage 59.2 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012166689",
+   "reason": "sightline to Nassaukade crosses 0363100012158478"
+  },
+  {
+   "pandId": "0363100012205646",
+   "reason": "frontage 35.2 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012210725",
+   "reason": "sightline to Nassaukade crosses 0363100012128825"
+  },
+  {
+   "pandId": "0363100012235988",
+   "reason": "frontage 61.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012236360",
+   "reason": "frontage 45.0 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012236379",
+   "reason": "frontage 40.6 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012236383",
+   "reason": "sightline to Nassaukade crosses 0363100012157055"
+  },
+  {
+   "pandId": "0363100012236471",
+   "reason": "frontage 71.7 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012236814",
+   "reason": "frontage 49.0 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012237211",
+   "reason": "frontage 41.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012163171",
+   "reason": "frontage 55.5 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012163832",
+   "reason": "frontage 55.0 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012164150",
+   "reason": "frontage 58.0 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012164805",
+   "reason": "frontage 58.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012165670",
+   "reason": "frontage 60.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012165783",
+   "reason": "frontage 54.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012165988",
+   "reason": "frontage 54.0 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012166587",
+   "reason": "frontage 58.6 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012166588",
+   "reason": "frontage 59.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012166625",
+   "reason": "frontage 53.4 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012167024",
+   "reason": "frontage 56.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012167025",
+   "reason": "frontage 56.2 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012163461",
+   "reason": "frontage 57.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012164420",
+   "reason": "frontage 55.3 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012236603",
+   "reason": "frontage 86.9 m from Nassaukade"
+  },
+  {
+   "pandId": "0363100012237357",
+   "reason": "sightline to Nassaukade crosses 0363100012157055"
+  },
+  {
+   "pandId": "0363100012243757",
+   "reason": "no frontage on Nassaukade: No footprint edge faces Nassaukade"
+  },
+  {
+   "pandId": "0363100012202239",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012158533",
+   "alongM": -5.75,
+   "widthM": 5.87,
+   "eavesM": 18.61,
+   "roofMaxM": 18.74,
+   "storeys3dbag": 0,
+   "builtYear": 1897,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161762",
+   "alongM": 0,
+   "widthM": 5.66,
+   "eavesM": 16.75,
+   "roofMaxM": 18.74,
+   "storeys3dbag": 5,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

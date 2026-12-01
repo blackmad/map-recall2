@@ -1,0 +1,64 @@
+{
+ "street": "Kostverlorenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151641",
+   "addresses": [
+    "Kostverlorenstraat 22",
+    "Kostverlorenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000710816"
+    },
+    {
+     "address": "Kostverlorenstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000710824"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140107",
+   "addresses": [
+    "Kostverlorenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000710808"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12033357991,
+     "lngLat": [
+      4.8738418,
+      52.3788382
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  }
+ ]
+}

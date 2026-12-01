@@ -1,0 +1,125 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236335",
+   "addresses": [
+    "Da Costastraat 40A",
+    "Da Costastraat 40B",
+    "Da Costastraat 40C",
+    "Da Costastraat 40D",
+    "Da Costastraat 42A",
+    "Da Costastraat 42B",
+    "Da Costastraat 42C",
+    "Da Costastraat 42D",
+    "Da Costastraat 42E",
+    "Da Costastraat 44A",
+    "Da Costastraat 44B",
+    "Da Costastraat 44C",
+    "Da Costastraat 44D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614040"
+    },
+    {
+     "address": "Da Costastraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614041"
+    },
+    {
+     "address": "Da Costastraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614042"
+    },
+    {
+     "address": "Da Costastraat 40D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614043"
+    },
+    {
+     "address": "Da Costastraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614049"
+    },
+    {
+     "address": "Da Costastraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614050"
+    },
+    {
+     "address": "Da Costastraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614051"
+    },
+    {
+     "address": "Da Costastraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000614052"
+    },
+    {
+     "address": "Da Costastraat 42E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000614053"
+    },
+    {
+     "address": "Da Costastraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614058"
+    },
+    {
+     "address": "Da Costastraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614059"
+    },
+    {
+     "address": "Da Costastraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614060"
+    },
+    {
+     "address": "Da Costastraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614061"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236416",
+   "addresses": [
+    "Da Costastraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 36",
+     "use": "onderwijsfunctie",
+     "areaM2": 3564,
+     "bagId": "0363010000614029"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

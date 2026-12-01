@@ -1,0 +1,511 @@
+{
+ "street": "Blankenstraat",
+ "seed": "0363100012170649",
+ "members": [
+  "0363100012180805",
+  "0363100012170777",
+  "0363100012170773",
+  "0363100012170649"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012170649 (face continues: 180866)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169354",
+   "reason": "sightline to Blankenstraat crosses 0363100012169353"
+  },
+  {
+   "pandId": "0363100012170640",
+   "reason": "sightline to Blankenstraat crosses 0363100012180863"
+  },
+  {
+   "pandId": "0363100012170648",
+   "reason": "sightline to Blankenstraat crosses 0363100012180866"
+  },
+  {
+   "pandId": "0363100012170703",
+   "reason": "frontage 50.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012170704",
+   "reason": "sightline to Blankenstraat crosses 0363100012170634"
+  },
+  {
+   "pandId": "0363100012170705",
+   "reason": "sightline to Blankenstraat crosses 0363100012180848"
+  },
+  {
+   "pandId": "0363100012170706",
+   "reason": "sightline to Blankenstraat crosses 0363100012180855"
+  },
+  {
+   "pandId": "0363100012170707",
+   "reason": "sightline to Blankenstraat crosses 0363100012180854"
+  },
+  {
+   "pandId": "0363100012170710",
+   "reason": "frontage 89.2 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012170712",
+   "reason": "sightline to Blankenstraat crosses 0363100012170773"
+  },
+  {
+   "pandId": "0363100012170778",
+   "reason": "sightline to Blankenstraat crosses 0363100012170786"
+  },
+  {
+   "pandId": "0363100012170779",
+   "reason": "sightline to Blankenstraat crosses 0363100012180802"
+  },
+  {
+   "pandId": "0363100012170786",
+   "reason": "sightline to Blankenstraat crosses 0363100012180800"
+  },
+  {
+   "pandId": "0363100012170787",
+   "reason": "sightline to Blankenstraat crosses 0363100012180804"
+  },
+  {
+   "pandId": "0363100012180798",
+   "reason": "frontage 91.4 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180800",
+   "reason": "sightline to Blankenstraat crosses 0363100012180801"
+  },
+  {
+   "pandId": "0363100012180811",
+   "reason": "sightline to Blankenstraat crosses 0363100012180800"
+  },
+  {
+   "pandId": "0363100012180835",
+   "reason": "frontage 43.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180838",
+   "reason": "sightline to Blankenstraat crosses 0363100012180850"
+  },
+  {
+   "pandId": "0363100012180839",
+   "reason": "sightline to Blankenstraat crosses 0363100012180837"
+  },
+  {
+   "pandId": "0363100012180840",
+   "reason": "sightline to Blankenstraat crosses 0363100012180844"
+  },
+  {
+   "pandId": "0363100012180841",
+   "reason": "sightline to Blankenstraat crosses 0363100012180845"
+  },
+  {
+   "pandId": "0363100012180842",
+   "reason": "sightline to Blankenstraat crosses 0363100012180846"
+  },
+  {
+   "pandId": "0363100012180843",
+   "reason": "sightline to Blankenstraat crosses 0363100012180847"
+  },
+  {
+   "pandId": "0363100012180860",
+   "reason": "sightline to Blankenstraat crosses 0363100012180865"
+  },
+  {
+   "pandId": "0363100012180868",
+   "reason": "sightline to Blankenstraat crosses 0363100012180869"
+  },
+  {
+   "pandId": "0363100012180870",
+   "reason": "sightline to Blankenstraat crosses 0363100012180868"
+  },
+  {
+   "pandId": "0363100012180872",
+   "reason": "sightline to Blankenstraat crosses 0363100012180877"
+  },
+  {
+   "pandId": "0363100012180873",
+   "reason": "sightline to Blankenstraat crosses 0363100012180876"
+  },
+  {
+   "pandId": "0363100012180874",
+   "reason": "sightline to Blankenstraat crosses 0363100012180902"
+  },
+  {
+   "pandId": "0363100012180878",
+   "reason": "sightline to Blankenstraat crosses 0363100012169353"
+  },
+  {
+   "pandId": "0363100012180879",
+   "reason": "sightline to Blankenstraat crosses 0363100012170772"
+  },
+  {
+   "pandId": "0363100012180880",
+   "reason": "frontage 49.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180881",
+   "reason": "frontage 49.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180882",
+   "reason": "frontage 49.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180883",
+   "reason": "frontage 49.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180884",
+   "reason": "frontage 64.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180885",
+   "reason": "frontage 64.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180886",
+   "reason": "frontage 49.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180887",
+   "reason": "frontage 49.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180888",
+   "reason": "frontage 49.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180889",
+   "reason": "frontage 49.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180890",
+   "reason": "frontage 65.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180891",
+   "reason": "frontage 65.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180892",
+   "reason": "frontage 64.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180893",
+   "reason": "frontage 64.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180894",
+   "reason": "frontage 50.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180895",
+   "reason": "frontage 65.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180897",
+   "reason": "sightline to Blankenstraat crosses 0363100012170771"
+  },
+  {
+   "pandId": "0363100012180898",
+   "reason": "sightline to Blankenstraat crosses 0363100012170776"
+  },
+  {
+   "pandId": "0363100012180899",
+   "reason": "frontage 64.9 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012180900",
+   "reason": "sightline to Blankenstraat crosses 0363100012169355"
+  },
+  {
+   "pandId": "0363100012185393",
+   "reason": "sightline to Blankenstraat crosses 0363100012185395"
+  },
+  {
+   "pandId": "0363100012185394",
+   "reason": "sightline to Blankenstraat crosses 0363100012180896"
+  },
+  {
+   "pandId": "0363100012185396",
+   "reason": "frontage 49.7 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012185397",
+   "reason": "sightline to Blankenstraat crosses 0363100012185392"
+  },
+  {
+   "pandId": "0363100012185398",
+   "reason": "frontage 49.7 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012185399",
+   "reason": "frontage 49.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012185401",
+   "reason": "frontage 62.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012185402",
+   "reason": "frontage 62.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012185403",
+   "reason": "frontage 49.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012185592",
+   "reason": "sightline to Blankenstraat crosses 0363100012170709"
+  },
+  {
+   "pandId": "0363100012185678",
+   "reason": "frontage 90.2 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012239628",
+   "reason": "frontage 49.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012244598",
+   "reason": "sightline to Blankenstraat crosses 0363100012180806"
+  },
+  {
+   "pandId": "0363100012247349",
+   "reason": "sightline to Blankenstraat crosses 0363100012180806"
+  },
+  {
+   "pandId": "0363100012247355",
+   "reason": "sightline to Blankenstraat crosses 0363100012180806"
+  },
+  {
+   "pandId": "0363100012247356",
+   "reason": "sightline to Blankenstraat crosses 0363100012180806"
+  },
+  {
+   "pandId": "0363100012247361",
+   "reason": "frontage 31.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012247362",
+   "reason": "frontage 32.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012247363",
+   "reason": "frontage 38.0 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012247364",
+   "reason": "frontage 32.8 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012247365",
+   "reason": "frontage 40.2 m from Blankenstraat"
+  },
+  {
+   "pandId": "0363100012169353",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169355",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170641",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170708",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170709",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170771",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170772",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170776",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180799",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180801",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180802",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180803",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180804",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180806",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180808",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180810",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180813",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180847",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180848",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180849",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180854",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180855",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180863",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180876",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180877",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180896",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180902",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185671",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180805",
+   "alongM": -40.06,
+   "widthM": 15.28,
+   "eavesM": 13.85,
+   "roofMaxM": 13.93,
+   "storeys3dbag": 4,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170777",
+   "alongM": -25.13,
+   "widthM": 14.58,
+   "eavesM": 11.18,
+   "roofMaxM": 11.2,
+   "storeys3dbag": 4,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170773",
+   "alongM": -10.56,
+   "widthM": 14.58,
+   "eavesM": 11.15,
+   "roofMaxM": 11.15,
+   "storeys3dbag": 4,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170649",
+   "alongM": 0,
+   "widthM": 6.54,
+   "eavesM": 4.13,
+   "roofMaxM": 8.69,
+   "storeys3dbag": 2,
+   "builtYear": 1908,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

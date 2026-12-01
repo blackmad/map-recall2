@@ -1,0 +1,123 @@
+{
+ "street": "Gerard Schaepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086734",
+   "addresses": [
+    "Gerard Schaepstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000644253"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090215",
+   "addresses": [
+    "Gerard Schaepstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000644260"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138911",
+   "addresses": [
+    "Gerard Schaepstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000644268"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138185",
+   "addresses": [
+    "Gerard Schaepstraat 7",
+    "Gerard Schaepstraat 7A",
+    "Gerard Schaepstraat 7B",
+    "Gerard Schaepstraat 7C",
+    "Gerard Schaepstraat 7D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000644276"
+    },
+    {
+     "address": "Gerard Schaepstraat 7-O",
+     "use": "industriefunctie",
+     "areaM2": 88,
+     "bagId": "0363010000644277"
+    },
+    {
+     "address": "Gerard Schaepstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012099769"
+    },
+    {
+     "address": "Gerard Schaepstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012099770"
+    },
+    {
+     "address": "Gerard Schaepstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012099771"
+    },
+    {
+     "address": "Gerard Schaepstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012099772"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101682",
+   "addresses": [
+    "Gerard Schaepstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000644284"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

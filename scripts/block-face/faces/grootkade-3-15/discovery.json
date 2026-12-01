@@ -1,0 +1,335 @@
+{
+ "street": "Hugo de Grootkade",
+ "seed": "0363100012163177",
+ "members": [
+  "0363100012163177",
+  "0363100012158555",
+  "0363100012166246",
+  "0363100012153239",
+  "0363100012237292",
+  "0363100012157123"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012163177 (face continues: 163064)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012157123 (face continues: 157594)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061963",
+   "reason": "frontage 41.7 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012077314",
+   "reason": "frontage 54.6 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012129181",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012130131",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012152464",
+   "reason": "frontage 55.9 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012152665",
+   "reason": "frontage 46.6 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012152724",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012153066",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012154129",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012154294",
+   "reason": "sightline to Hugo de Grootkade crosses 0363100012163177"
+  },
+  {
+   "pandId": "0363100012155777",
+   "reason": "frontage 53.5 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012155995",
+   "reason": "frontage 58.7 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012156454",
+   "reason": "frontage 101.8 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012157075",
+   "reason": "frontage 50.5 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012157171",
+   "reason": "frontage 51.7 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012157610",
+   "reason": "frontage 50.6 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012157618",
+   "reason": "frontage 99.6 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012157952",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012158387",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012158603",
+   "reason": "frontage 92.0 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012158653",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012159114",
+   "reason": "frontage 55.5 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012159173",
+   "reason": "frontage 51.5 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012159182",
+   "reason": "frontage 87.5 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012159650",
+   "reason": "frontage 36.0 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012159895",
+   "reason": "sightline to Hugo de Grootkade crosses 0363100012157594"
+  },
+  {
+   "pandId": "0363100012160092",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012161143",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012161568",
+   "reason": "frontage 30.3 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012162078",
+   "reason": "frontage 53.2 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012164290",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012091500",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012120593",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012164917",
+   "reason": "sightline to Hugo de Grootkade crosses 0363100012157594"
+  },
+  {
+   "pandId": "0363100012165211",
+   "reason": "frontage 50.2 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012165792",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012166551",
+   "reason": "frontage 47.4 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012166570",
+   "reason": "frontage 43.2 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012167295",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012195413",
+   "reason": "frontage 78.2 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012223314",
+   "reason": "frontage 85.2 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012223988",
+   "reason": "no frontage on Hugo de Grootkade: No footprint edge faces Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012236262",
+   "reason": "frontage 90.7 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012236521",
+   "reason": "sightline to Hugo de Grootkade crosses 0363100012163064"
+  },
+  {
+   "pandId": "0363100012236681",
+   "reason": "frontage 86.3 m from Hugo de Grootkade"
+  },
+  {
+   "pandId": "0363100012236791",
+   "reason": "sightline to Hugo de Grootkade crosses 0363100012237050"
+  },
+  {
+   "pandId": "0363100012100326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128263",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157099",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164363",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237064",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012163177",
+   "alongM": 0,
+   "widthM": 10.67,
+   "eavesM": 14.94,
+   "roofMaxM": 19.67,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158555",
+   "alongM": 8.27,
+   "widthM": 5.87,
+   "eavesM": 15.27,
+   "roofMaxM": 18.22,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166246",
+   "alongM": 14.26,
+   "widthM": 6.1,
+   "eavesM": 15.32,
+   "roofMaxM": 18.29,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153239",
+   "alongM": 20.54,
+   "widthM": 6.45,
+   "eavesM": 17.28,
+   "roofMaxM": 19.22,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237292",
+   "alongM": 29.98,
+   "widthM": 12.43,
+   "eavesM": 18.47,
+   "roofMaxM": 18.5,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157123",
+   "alongM": 39.18,
+   "widthM": 5.98,
+   "eavesM": 18.47,
+   "roofMaxM": 18.52,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  }
+ ]
+}

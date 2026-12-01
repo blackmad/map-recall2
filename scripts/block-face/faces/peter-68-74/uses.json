@@ -1,0 +1,123 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185410",
+   "addresses": [
+    "Czaar Peterstraat 72",
+    "Czaar Peterstraat 72C",
+    "Czaar Peterstraat 72A",
+    "Czaar Peterstraat 72E",
+    "Czaar Peterstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 74",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 99,
+     "bagId": "0363010011909497"
+    },
+    {
+     "address": "Czaar Peterstraat 72C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909499"
+    },
+    {
+     "address": "Czaar Peterstraat 72A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909501"
+    },
+    {
+     "address": "Czaar Peterstraat 72E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010011909503"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743107518,
+     "lngLat": [
+      4.9285551,
+      52.3693469
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74",
+      "addr:postcode": "1018PR",
+      "addr:street": "Czaar Peterstraat",
+      "amenity": "fast_food",
+      "name": "Heart-Garden",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://heart-garden.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012185416",
+   "addresses": [
+    "Czaar Peterstraat 70",
+    "Czaar Peterstraat 72D",
+    "Czaar Peterstraat 72B",
+    "Czaar Peterstraat 72F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 70-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000612604"
+    },
+    {
+     "address": "Czaar Peterstraat 72D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909500"
+    },
+    {
+     "address": "Czaar Peterstraat 72B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909502"
+    },
+    {
+     "address": "Czaar Peterstraat 72F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010011909504"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185415",
+   "addresses": [
+    "Czaar Peterstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 68",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010011909496"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "street": "Potgieterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236381",
+   "addresses": [
+    "Potgieterstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 112",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000781127"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154153",
+   "addresses": [
+    "Potgieterstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001009390"
+    },
+    {
+     "address": "Potgieterstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012133128"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162097",
+   "addresses": [
+    "Potgieterstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000781134"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155426",
+   "addresses": [
+    "Potgieterstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000781138"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153562",
+   "addresses": [
+    "Potgieterstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000781145"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157218",
+   "addresses": [
+    "Potgieterstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000781149"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161112",
+   "addresses": [
+    "Potgieterstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012067122"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161171",
+   "addresses": [
+    "Potgieterstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 63-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000781156"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10688890917,
+     "lngLat": [
+      4.8715782,
+      52.3689842
+     ],
+     "tags": {
+      "addr:housenumber": "63",
+      "addr:street": "Potgieterstraat",
+      "amenity": "restaurant",
+      "description": "Stand Up | Pizza",
+      "name": "Patron Stage",
+      "phone": "+31 20 616 1000",
+      "website": "https://patronstage.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155408",
+   "addresses": [
+    "Potgieterstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000781160"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155867",
+   "addresses": [
+    "Potgieterstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 67-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000781164"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160293",
+   "addresses": [
+    "Potgieterstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001005596"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132643",
+   "addresses": [
+    "Potgieterstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 71-H",
+     "use": "winkelfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000674898"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161281",
+   "addresses": [
+    "Potgieterstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 113",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001042726"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11381117868,
+     "lngLat": [
+      4.8712947,
+      52.3689039
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "contact:instagram": "https://www.instagram.com/skina.amsterdam/",
+      "cuisine": "coffee_shop",
+      "name": "Skina"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

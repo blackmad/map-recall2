@@ -1,0 +1,777 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236605",
+   "addresses": [
+    "Bilderdijkstraat 37",
+    "Bilderdijkstraat 39",
+    "Bilderdijkstraat 41",
+    "Bilderdijkstraat 43",
+    "Bilderdijkstraat 45",
+    "Bilderdijkstraat 47",
+    "Bilderdijkstraat 49",
+    "Bilderdijkstraat 51",
+    "Bilderdijkstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001022828"
+    },
+    {
+     "address": "De Clercqstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001022829"
+    },
+    {
+     "address": "De Clercqstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001022830"
+    },
+    {
+     "address": "De Clercqstraat 49E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001022831"
+    },
+    {
+     "address": "Bilderdijkstraat 51",
+     "use": "winkelfunctie",
+     "areaM2": 1142,
+     "bagId": "0363010012077338"
+    },
+    {
+     "address": "Bilderdijkstraat 47-H",
+     "use": "winkelfunctie",
+     "areaM2": 276,
+     "bagId": "0363010012077431"
+    },
+    {
+     "address": "Bilderdijkstraat 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 1176,
+     "bagId": "0363010012141854"
+    }
+   ],
+   "units": 38,
+   "osm": [
+    {
+     "type": "node",
+     "id": 467095980,
+     "lngLat": [
+      4.8706425,
+      52.3705959
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45-47",
+      "addr:postcode": "1053KK",
+      "addr:street": "Bilderdijkstraat",
+      "brand": "Etos",
+      "brand:website": "https://www.etos.nl/",
+      "brand:wikidata": "Q2609459",
+      "brand:wikipedia": "nl:Etos",
+      "name": "Etos",
+      "opening_hours": "Mo 10:00-18:00; Tu-Sa 09:00-18:00; Su 12:00-18:00",
+      "phone": "+31 20 689 0315",
+      "ref": "7722",
+      "shop": "chemist",
+      "website": "https://www.etos.nl/winkels/amsterdam/bilderdijkstraat-45-47-7722/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1328346485,
+     "lngLat": [
+      4.8706429,
+      52.3705605
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "37",
+      "addr:postcode": "1053KK",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "In Albert Heijn",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "ref": "1053006",
+      "source": "Geldmaat",
+      "source:date": "2025-06-07",
+      "speech_output": "yes",
+      "website": "https://www.locatiewijzer.geldmaat.nl/nl/location/1053006"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3721693221,
+     "lngLat": [
+      4.870686,
+      52.3708588
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1053KK",
+      "addr:street": "Bilderdijkstraat",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "check_date": "2026-04-26",
+      "diet:gluten_free": "yes",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su,PH 09:00-22:00",
+      "phone": "+31 20 683 3040",
+      "shop": "supermarket",
+      "website": "https://www.ah.nl/winkel/1117",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6595090459,
+     "lngLat": [
+      4.8706555,
+      52.370477
+     ],
+     "tags": {
+      "addr:housenumber": "49",
+      "addr:street": "Bilderdijkstraat",
+      "branch": "Amsterdam City Bilderdijkstraat",
+      "brand": "Decathlon",
+      "brand:website": "https://www.decathlon.nl/",
+      "brand:wikidata": "Q509349",
+      "name": "Decathlon",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-17:00",
+      "phone": "+31 85 000 3637",
+      "shop": "sports",
+      "sport": "cycling;fitness;padel;running;swimming;tennis;yoga",
+      "website": "https://www.decathlon.nl/vc/amsterdam-bilderdijkstraat",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165174",
+   "addresses": [
+    "Bilderdijkstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585951"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 926571668,
+     "lngLat": [
+      4.8706577,
+      52.3703191
+     ],
+     "tags": {
+      "name": "Freewheel",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157141",
+   "addresses": [
+    "Bilderdijkstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 57-H",
+     "use": "winkelfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000585955"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809240518,
+     "lngLat": [
+      4.8706491,
+      52.3702606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57-H",
+      "addr:postcode": "1053KL",
+      "addr:street": "Bilderdijkstraat",
+      "name": "Swapfiets",
+      "phone": "+31 88 991 1600",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://swapfiets.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012101090",
+   "addresses": [
+    "Bilderdijkstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 59-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000696548"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12138036125,
+     "lngLat": [
+      4.8706739,
+      52.3702156
+     ],
+     "tags": {
+      "name": "Bilderdijk Wijnhuys",
+      "shop": "wine"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152485",
+   "addresses": [
+    "Bilderdijkstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 61-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000585961"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5173763223,
+     "lngLat": [
+      4.8706877,
+      52.3701563
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1053KL",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "cafe",
+      "cuisine": "pancake",
+      "email": "info@pannenkoekenhuiscandela.nl",
+      "name": "Pannenkoekenhuis Candela",
+      "name:en": "Pancake house Candela",
+      "name:nl": "Pannenkoekenhuis Candela",
+      "opening_hours": "Mo-Sa 10:00-20:30; Su 12:00-20:30",
+      "phone": "+31 20 689 8252",
+      "website": "http://pannenkoekenhuiscandela.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161369",
+   "addresses": [
+    "Bilderdijkstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 63-H",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000585965"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12138055660,
+     "lngLat": [
+      4.8706717,
+      52.3701009
+     ],
+     "tags": {
+      "name": "Canard Mimi",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236476",
+   "addresses": [
+    "Bilderdijkstraat 65",
+    "Bilderdijkstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000585982"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4352862945,
+     "lngLat": [
+      4.8706729,
+      52.370045
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65-67",
+      "addr:postcode": "1053KL",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "restaurant",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only",
+      "email": "info@meatlessdistrict.com",
+      "name": "Meatless district",
+      "opening_hours": "We-Mo 17:30-22:00",
+      "phone": "+31 20 722 0804",
+      "toilets:wheelchair": "no",
+      "website": "https://meatlessdistrict.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162776",
+   "addresses": [
+    "Bilderdijkstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 69-H",
+     "use": "winkelfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000585993"
+    },
+    {
+     "address": "Bilderdijkstraat 69-H1",
+     "use": "winkelfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012150019"
+    },
+    {
+     "address": "Bilderdijkstraat 69-H2",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012150020"
+    },
+    {
+     "address": "Bilderdijkstraat 69-H3",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012150021"
+    },
+    {
+     "address": "Bilderdijkstraat 69-H4",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012150022"
+    },
+    {
+     "address": "Bilderdijkstraat 69-H5",
+     "use": "winkelfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012150023"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039148604,
+     "lngLat": [
+      4.8707125,
+      52.3699499
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69-H5",
+      "addr:postcode": "1053KM",
+      "addr:street": "Bilderdijkstraat",
+      "bicycle:type": "road;gravel",
+      "brand": "time;sensa;apex;factor",
+      "name": "Echelon Cycle Sport",
+      "opening_hours": "Tu-Fr 09:00-17:30; Sa 10:00-16:00",
+      "operator": "Wim Essers",
+      "phone": "+31 20 7795508",
+      "service:bicycle:bike_fit": "yes",
+      "service:bicycle:maintenance": "yes",
+      "service:bicycle:repair": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2021-08-08"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236628",
+   "addresses": [
+    "Bilderdijkstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 71-H",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000585999"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12138027449,
+     "lngLat": [
+      4.8707172,
+      52.3698921
+     ],
+     "tags": {
+      "name": "Amsterdam Skin Clinic",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237152",
+   "addresses": [
+    "Bilderdijkstraat 73",
+    "Bilderdijkstraat 75",
+    "Bilderdijkstraat 77",
+    "Bilderdijkstraat 77B",
+    "Bilderdijkstraat 77C",
+    "Bilderdijkstraat 77D",
+    "Bilderdijkstraat 79",
+    "Bilderdijkstraat 79A",
+    "Bilderdijkstraat 79B",
+    "Bilderdijkstraat 79C",
+    "Bilderdijkstraat 79D",
+    "Bilderdijkstraat 79E",
+    "Bilderdijkstraat 79F",
+    "Bilderdijkstraat 79G",
+    "Bilderdijkstraat 79H",
+    "Bilderdijkstraat 79K",
+    "Bilderdijkstraat 79L",
+    "Bilderdijkstraat 79M",
+    "Bilderdijkstraat 79N",
+    "Bilderdijkstraat 79P",
+    "Bilderdijkstraat 79Q",
+    "Bilderdijkstraat 79R",
+    "Bilderdijkstraat 79S",
+    "Bilderdijkstraat 79T",
+    "Bilderdijkstraat 79U"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 73-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000586013"
+    },
+    {
+     "address": "Bilderdijkstraat 77",
+     "use": "winkelfunctie",
+     "areaM2": 868,
+     "bagId": "0363010000586027"
+    },
+    {
+     "address": "Bilderdijkstraat 79",
+     "use": "winkelfunctie",
+     "areaM2": 1500,
+     "bagId": "0363010000586032"
+    },
+    {
+     "address": "Bilderdijkstraat 79A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001014442"
+    },
+    {
+     "address": "Bilderdijkstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001014443"
+    },
+    {
+     "address": "Bilderdijkstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001014444"
+    },
+    {
+     "address": "Bilderdijkstraat 79D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001014445"
+    },
+    {
+     "address": "Bilderdijkstraat 79E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001014446"
+    },
+    {
+     "address": "Bilderdijkstraat 79F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001014447"
+    },
+    {
+     "address": "Bilderdijkstraat 79G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001014448"
+    },
+    {
+     "address": "Bilderdijkstraat 79H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001014449"
+    },
+    {
+     "address": "Bilderdijkstraat 79K",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001014450"
+    },
+    {
+     "address": "Bilderdijkstraat 79L",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001014451"
+    },
+    {
+     "address": "Bilderdijkstraat 79M",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001014452"
+    },
+    {
+     "address": "Bilderdijkstraat 79N",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001014453"
+    },
+    {
+     "address": "Bilderdijkstraat 79P",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001014454"
+    },
+    {
+     "address": "Bilderdijkstraat 79Q",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001014455"
+    },
+    {
+     "address": "Bilderdijkstraat 79R",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001014456"
+    },
+    {
+     "address": "Bilderdijkstraat 79S",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001014457"
+    },
+    {
+     "address": "Bilderdijkstraat 79T",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001014458"
+    },
+    {
+     "address": "Bilderdijkstraat 79U",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001014459"
+    },
+    {
+     "address": "Bilderdijkstraat 77B",
+     "use": "kantoorfunctie",
+     "areaM2": 797,
+     "bagId": "0363010012164227"
+    },
+    {
+     "address": "Bilderdijkstraat 77C",
+     "use": "winkelfunctie",
+     "areaM2": 365,
+     "bagId": "0363010012164228"
+    },
+    {
+     "address": "Bilderdijkstraat 77D",
+     "use": "winkelfunctie",
+     "areaM2": 782,
+     "bagId": "0363010012164229"
+    },
+    {
+     "address": "Bilderdijkstraat 77B",
+     "use": "kantoorfunctie",
+     "areaM2": 797,
+     "bagId": "0363010012567256"
+    }
+   ],
+   "units": 31,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4801174085,
+     "lngLat": [
+      4.8707996,
+      52.3697389
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1053KM",
+      "addr:street": "Bilderdijkstraat",
+      "brand": "Kruidvat",
+      "brand:website": "https://www.kruidvat.nl",
+      "brand:wikidata": "Q2226366",
+      "brand:wikipedia": "nl:Kruidvat",
+      "name": "Kruidvat",
+      "note": "75, 77, 79, 81, 83, 85, 87",
+      "opening_hours": "Mo 11:00-18:00; Tu-Sa 09:00-18:00; Su 12:00-17:00; PH off",
+      "operator": "AS Watson Health & Beauty Benelux",
+      "ref": "6521",
+      "shop": "chemist",
+      "source": "AS Watson BNL",
+      "website": "https://www.kruidvat.nl/store/drogisterij-kruidvat-6521",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9039148535,
+     "lngLat": [
+      4.8708447,
+      52.3696048
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "81",
+      "addr:postcode": "1053KM",
+      "addr:street": "Bilderdijkstraat",
+      "branch": "Amsterdam Centrum",
+      "brand": "Toolstation",
+      "brand:website": "https://www.toolstation.nl",
+      "brand:wikidata": "Q7824103",
+      "email": "info@toolstation.nl",
+      "name": "Toolstation",
+      "opening_hours": "Mo-Fr 07:00-18:00; Sa 08:00-17:00; Su,PH off",
+      "phone": "+31 71 581 5050",
+      "shop": "doityourself",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.toolstation.nl/branches/amsterdam-centrum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12138084139,
+     "lngLat": [
+      4.87083,
+      52.369659
+     ],
+     "tags": {
+      "name": "The Gallery",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

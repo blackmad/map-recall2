@@ -1,0 +1,476 @@
+{
+ "street": "Fagelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098354",
+   "addresses": [
+    "Fagelstraat 19C",
+    "Fagelstraat 19B",
+    "Fagelstraat 19A",
+    "Fagelstraat 19D",
+    "Fagelstraat 21A",
+    "Fagelstraat 21B",
+    "Fagelstraat 21C",
+    "Fagelstraat 21D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634152"
+    },
+    {
+     "address": "Fagelstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634153"
+    },
+    {
+     "address": "Fagelstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634154"
+    },
+    {
+     "address": "Fagelstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634155"
+    },
+    {
+     "address": "Fagelstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000634146"
+    },
+    {
+     "address": "Fagelstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000634145"
+    },
+    {
+     "address": "Fagelstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000634144"
+    },
+    {
+     "address": "Fagelstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000634147"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133347",
+   "addresses": [
+    "Fagelstraat 23B",
+    "Fagelstraat 23C",
+    "Fagelstraat 23D",
+    "Fagelstraat 23A",
+    "Fagelstraat 25D",
+    "Fagelstraat 25B",
+    "Fagelstraat 25A",
+    "Fagelstraat 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634161"
+    },
+    {
+     "address": "Fagelstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634162"
+    },
+    {
+     "address": "Fagelstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634163"
+    },
+    {
+     "address": "Fagelstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634171"
+    },
+    {
+     "address": "Fagelstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634160"
+    },
+    {
+     "address": "Fagelstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634169"
+    },
+    {
+     "address": "Fagelstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634168"
+    },
+    {
+     "address": "Fagelstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634170"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068153",
+   "addresses": [
+    "Fagelstraat 27A",
+    "Fagelstraat 27C",
+    "Fagelstraat 27B",
+    "Fagelstraat 27D",
+    "Fagelstraat 29A",
+    "Fagelstraat 29B",
+    "Fagelstraat 29C",
+    "Fagelstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634184"
+    },
+    {
+     "address": "Fagelstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634185"
+    },
+    {
+     "address": "Fagelstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634186"
+    },
+    {
+     "address": "Fagelstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634187"
+    },
+    {
+     "address": "Fagelstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634176"
+    },
+    {
+     "address": "Fagelstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634178"
+    },
+    {
+     "address": "Fagelstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634177"
+    },
+    {
+     "address": "Fagelstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000634179"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124484",
+   "addresses": [
+    "Fagelstraat 31A",
+    "Fagelstraat 31B",
+    "Fagelstraat 31C",
+    "Fagelstraat 31D",
+    "Fagelstraat 33A",
+    "Fagelstraat 33B",
+    "Fagelstraat 33C",
+    "Fagelstraat 33D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000634192"
+    },
+    {
+     "address": "Fagelstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000634193"
+    },
+    {
+     "address": "Fagelstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000634194"
+    },
+    {
+     "address": "Fagelstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000634195"
+    },
+    {
+     "address": "Fagelstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000634200"
+    },
+    {
+     "address": "Fagelstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000634201"
+    },
+    {
+     "address": "Fagelstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000634202"
+    },
+    {
+     "address": "Fagelstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000634203"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098639",
+   "addresses": [
+    "Fagelstraat 35A",
+    "Fagelstraat 35C",
+    "Fagelstraat 35B",
+    "Fagelstraat 35D",
+    "Fagelstraat 37B",
+    "Fagelstraat 37D",
+    "Fagelstraat 37A",
+    "Fagelstraat 37C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634216"
+    },
+    {
+     "address": "Fagelstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634208"
+    },
+    {
+     "address": "Fagelstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634210"
+    },
+    {
+     "address": "Fagelstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634209"
+    },
+    {
+     "address": "Fagelstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634218"
+    },
+    {
+     "address": "Fagelstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634211"
+    },
+    {
+     "address": "Fagelstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634215"
+    },
+    {
+     "address": "Fagelstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634217"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098941",
+   "addresses": [
+    "Fagelstraat 39B",
+    "Fagelstraat 39H",
+    "Fagelstraat 39D",
+    "Fagelstraat 39F",
+    "Fagelstraat 39E",
+    "Fagelstraat 39C",
+    "Fagelstraat 39G",
+    "Fagelstraat 39A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000634224"
+    },
+    {
+     "address": "Fagelstraat 39H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000634230"
+    },
+    {
+     "address": "Fagelstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000634226"
+    },
+    {
+     "address": "Fagelstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000634228"
+    },
+    {
+     "address": "Fagelstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634227"
+    },
+    {
+     "address": "Fagelstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634225"
+    },
+    {
+     "address": "Fagelstraat 39G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634229"
+    },
+    {
+     "address": "Fagelstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634223"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140210",
+   "addresses": [
+    "Fagelstraat 41A",
+    "Fagelstraat 41B",
+    "Fagelstraat 41C",
+    "Fagelstraat 41D",
+    "Fagelstraat 41E",
+    "Fagelstraat 41F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000634235"
+    },
+    {
+     "address": "Lodewijk Tripstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000726935"
+    },
+    {
+     "address": "Fagelstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000988517"
+    },
+    {
+     "address": "Fagelstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000988518"
+    },
+    {
+     "address": "Fagelstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000988519"
+    },
+    {
+     "address": "Fagelstraat 41E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000988520"
+    },
+    {
+     "address": "Fagelstraat 41F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000988521"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052961994,
+     "lngLat": [
+      4.8767007,
+      52.3802134
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010805"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  }
+ ]
+}

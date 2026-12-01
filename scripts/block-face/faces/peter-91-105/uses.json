@@ -1,0 +1,208 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185593",
+   "addresses": [
+    "Czaar Peterstraat 91",
+    "Czaar Peterstraat 93C",
+    "Czaar Peterstraat 93A",
+    "Czaar Peterstraat 93B",
+    "Czaar Peterstraat 93E",
+    "Czaar Peterstraat 93F",
+    "Czaar Peterstraat 93D",
+    "Czaar Peterstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000612710"
+    },
+    {
+     "address": "Czaar Peterstraat 91",
+     "use": "industriefunctie",
+     "areaM2": 97,
+     "bagId": "0363010011211272"
+    },
+    {
+     "address": "Czaar Peterstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011211273"
+    },
+    {
+     "address": "Czaar Peterstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011211275"
+    },
+    {
+     "address": "Czaar Peterstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011211276"
+    },
+    {
+     "address": "Czaar Peterstraat 93E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011211277"
+    },
+    {
+     "address": "Czaar Peterstraat 93F",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010011211278"
+    },
+    {
+     "address": "Czaar Peterstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011211274"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743197717,
+     "lngLat": [
+      4.9292868,
+      52.370146
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91",
+      "addr:postcode": "1018PD",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Sprezzatura",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://enoteca-sprezzatura.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012185665",
+   "addresses": [
+    "Czaar Peterstraat 95",
+    "Czaar Peterstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000612727"
+    },
+    {
+     "address": "Czaar Peterstraat 95",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010011211279"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185590",
+   "addresses": [
+    "Czaar Peterstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000612735"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239630",
+   "addresses": [
+    "Czaar Peterstraat 103A",
+    "Czaar Peterstraat 103B",
+    "Czaar Peterstraat 103C",
+    "Czaar Peterstraat 103D",
+    "Czaar Peterstraat 103E",
+    "Czaar Peterstraat 103F",
+    "Czaar Peterstraat 103G",
+    "Czaar Peterstraat 103H",
+    "Czaar Peterstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 103A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027800"
+    },
+    {
+     "address": "Czaar Peterstraat 103B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027801"
+    },
+    {
+     "address": "Czaar Peterstraat 103C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027802"
+    },
+    {
+     "address": "Czaar Peterstraat 103D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027803"
+    },
+    {
+     "address": "Czaar Peterstraat 103E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027804"
+    },
+    {
+     "address": "Czaar Peterstraat 103F",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027805"
+    },
+    {
+     "address": "Czaar Peterstraat 103G",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027806"
+    },
+    {
+     "address": "Czaar Peterstraat 103H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027807"
+    },
+    {
+     "address": "Czaar Peterstraat 105",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001027808"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

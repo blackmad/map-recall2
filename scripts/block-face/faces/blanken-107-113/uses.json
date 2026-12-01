@@ -1,0 +1,128 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185671",
+   "addresses": [
+    "Blankenstraat 107",
+    "Blankenstraat 107A",
+    "Blankenstraat 107D",
+    "Blankenstraat 107C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 107-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000587381"
+    },
+    {
+     "address": "Blankenstraat 107A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012027494"
+    },
+    {
+     "address": "Eerste Leeghwaterstraat 5A",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012027498"
+    },
+    {
+     "address": "Blankenstraat 107D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012027497"
+    },
+    {
+     "address": "Blankenstraat 107C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012027496"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170641",
+   "addresses": [
+    "Blankenstraat 107B",
+    "Blankenstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001007131"
+    },
+    {
+     "address": "Blankenstraat 107B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012027495"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170708",
+   "addresses": [
+    "Blankenstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000587392"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170709",
+   "addresses": [
+    "Blankenstraat 113",
+    "Blankenstraat 113B",
+    "Blankenstraat 113F",
+    "Blankenstraat 113D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587396"
+    },
+    {
+     "address": "Blankenstraat 113B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012027502"
+    },
+    {
+     "address": "Blankenstraat 113F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012027504"
+    },
+    {
+     "address": "Blankenstraat 113D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012027506"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

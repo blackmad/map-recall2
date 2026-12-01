@@ -1,0 +1,245 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153319",
+   "addresses": [
+    "Da Costakade 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 83-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000613328"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161223",
+   "addresses": [
+    "Da Costakade 83A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 83A-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000613332"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156171",
+   "addresses": [
+    "Da Costakade 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 85-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000613336"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156735",
+   "addresses": [
+    "Da Costakade 85A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 85A-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000613340"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158443",
+   "addresses": [
+    "Da Costakade 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 87-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000613344"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161304",
+   "addresses": [
+    "Da Costakade 87A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 87A-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000613348"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166335",
+   "addresses": [
+    "Da Costakade 87B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 87B-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000613352"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166516",
+   "addresses": [
+    "Da Costakade 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 89-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000613356"
+    },
+    {
+     "address": "Da Costakade 89-H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012072975"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154336",
+   "addresses": [
+    "Da Costakade 89A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 89A-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000613360"
+    },
+    {
+     "address": "Da Costakade 89A-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012079726"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159032",
+   "addresses": [
+    "Da Costakade 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 91-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000613364"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160415",
+   "addresses": [
+    "Da Costakade 91A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 91A-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000613368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166736",
+   "addresses": [
+    "Da Costakade 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 93-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000613372"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166397",
+   "addresses": [
+    "Da Costakade 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 32",
+     "use": "industriefunctie",
+     "areaM2": 156,
+     "bagId": "0363010000781095"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411970060,
+     "lngLat": [
+      4.8727159,
+      52.3695031
+     ],
+     "tags": {
+      "name": "Moto Dick",
+      "shop": "motorcycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

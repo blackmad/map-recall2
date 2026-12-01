@@ -1,0 +1,1448 @@
+{
+ "street": "Fagelstraat",
+ "seed": "0363100012158083",
+ "members": [
+  "0363100012241621",
+  "0363100012162604",
+  "0363100012165219",
+  "0363100012155702",
+  "0363100012156627",
+  "0363100012161258",
+  "0363100012156076",
+  "0363100012152745",
+  "0363100012162427",
+  "0363100012161482",
+  "0363100012157167",
+  "0363100012152959",
+  "0363100012158561",
+  "0363100012160908",
+  "0363100012157408",
+  "0363100012162942",
+  "0363100012162412",
+  "0363100012157276",
+  "0363100012153526",
+  "0363100012166870",
+  "0363100012159823",
+  "0363100012158083"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012241621 (face continues: 165411 153363)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012158083 (face continues: 160815)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062298",
+   "reason": "frontage 170.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012062303",
+   "reason": "frontage 150.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012063532",
+   "reason": "frontage 175.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012064452",
+   "reason": "frontage 166.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012066639",
+   "reason": "frontage 166.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012067849",
+   "reason": "frontage 177.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012068430",
+   "reason": "frontage 180.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012068498",
+   "reason": "frontage 48.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012069353",
+   "reason": "frontage 182.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012075167",
+   "reason": "frontage 184.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012075296",
+   "reason": "frontage 128.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012086401",
+   "reason": "sightline to Fagelstraat crosses 0363100012152473"
+  },
+  {
+   "pandId": "0363100012087250",
+   "reason": "frontage 186.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012087453",
+   "reason": "frontage 154.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012088605",
+   "reason": "frontage 65.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012091948",
+   "reason": "frontage 160.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012106140",
+   "reason": "sightline to Fagelstraat crosses 0363100012068153"
+  },
+  {
+   "pandId": "0363100012110530",
+   "reason": "frontage 62.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012111433",
+   "reason": "frontage 38.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012112093",
+   "reason": "frontage 33.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012115709",
+   "reason": "frontage 181.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012117411",
+   "reason": "frontage 34.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012121875",
+   "reason": "frontage 167.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012122895",
+   "reason": "frontage 203.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012123273",
+   "reason": "sightline to Fagelstraat crosses 0363100012140210"
+  },
+  {
+   "pandId": "0363100012124441",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012128348",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012130729",
+   "reason": "frontage 45.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012134084",
+   "reason": "frontage 176.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012136102",
+   "reason": "frontage 171.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012136326",
+   "reason": "frontage 201.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012138492",
+   "reason": "frontage 44.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012140158",
+   "reason": "frontage 32.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012140258",
+   "reason": "frontage 178.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012152353",
+   "reason": "frontage 31.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012152440",
+   "reason": "sightline to Fagelstraat crosses 0363100012157017"
+  },
+  {
+   "pandId": "0363100012152876",
+   "reason": "frontage 31.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012152967",
+   "reason": "frontage 54.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012153063",
+   "reason": "frontage 56.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012153310",
+   "reason": "frontage 34.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012153376",
+   "reason": "frontage 38.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012153461",
+   "reason": "frontage 57.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012153587",
+   "reason": "frontage 56.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012154846",
+   "reason": "frontage 193.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012155526",
+   "reason": "frontage 36.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012155865",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012155896",
+   "reason": "frontage 165.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012156289",
+   "reason": "frontage 42.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012156311",
+   "reason": "frontage 131.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012156826",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012156992",
+   "reason": "frontage 58.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012157193",
+   "reason": "frontage 132.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012157223",
+   "reason": "sightline to Fagelstraat crosses 0363100012160815"
+  },
+  {
+   "pandId": "0363100012157236",
+   "reason": "frontage 153.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012157337",
+   "reason": "frontage 140.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012157394",
+   "reason": "frontage 67.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012157629",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012157892",
+   "reason": "frontage 131.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012158067",
+   "reason": "frontage 55.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012158351",
+   "reason": "frontage 189.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012158424",
+   "reason": "frontage 134.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012158529",
+   "reason": "sightline to Fagelstraat crosses 0363100012152473"
+  },
+  {
+   "pandId": "0363100012158560",
+   "reason": "frontage 144.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012158634",
+   "reason": "frontage 62.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012159119",
+   "reason": "frontage 139.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012159141",
+   "reason": "sightline to Fagelstraat crosses 0363100012165411"
+  },
+  {
+   "pandId": "0363100012159258",
+   "reason": "frontage 137.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012159543",
+   "reason": "frontage 58.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012159585",
+   "reason": "frontage 142.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012159975",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012159977",
+   "reason": "frontage 137.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012160120",
+   "reason": "frontage 50.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012160358",
+   "reason": "frontage 139.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012160555",
+   "reason": "frontage 56.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012160900",
+   "reason": "frontage 134.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161155",
+   "reason": "frontage 55.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161309",
+   "reason": "frontage 171.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161385",
+   "reason": "frontage 162.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161427",
+   "reason": "frontage 140.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161435",
+   "reason": "frontage 59.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161446",
+   "reason": "frontage 135.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161573",
+   "reason": "frontage 130.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161863",
+   "reason": "frontage 156.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161864",
+   "reason": "frontage 163.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012161946",
+   "reason": "sightline to Fagelstraat crosses 0363100012157223"
+  },
+  {
+   "pandId": "0363100012162113",
+   "reason": "frontage 135.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012162125",
+   "reason": "frontage 47.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012162210",
+   "reason": "frontage 133.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012162363",
+   "reason": "frontage 48.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012162619",
+   "reason": "frontage 134.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012162682",
+   "reason": "frontage 160.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012162757",
+   "reason": "frontage 131.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012163627",
+   "reason": "frontage 59.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012163851",
+   "reason": "frontage 135.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012163857",
+   "reason": "frontage 155.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012163889",
+   "reason": "frontage 136.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012163984",
+   "reason": "frontage 137.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012164168",
+   "reason": "frontage 49.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012164282",
+   "reason": "frontage 133.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012164426",
+   "reason": "frontage 136.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012164667",
+   "reason": "frontage 132.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012164768",
+   "reason": "frontage 63.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165283",
+   "reason": "frontage 49.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165326",
+   "reason": "sightline to Fagelstraat crosses 0363100012157223"
+  },
+  {
+   "pandId": "0363100012165359",
+   "reason": "frontage 54.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165383",
+   "reason": "frontage 50.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165450",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165563",
+   "reason": "frontage 130.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165917",
+   "reason": "frontage 130.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165930",
+   "reason": "frontage 41.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165966",
+   "reason": "frontage 57.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165974",
+   "reason": "frontage 141.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012165997",
+   "reason": "frontage 195.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012166304",
+   "reason": "frontage 133.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012166776",
+   "reason": "frontage 158.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012166896",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012167032",
+   "reason": "frontage 143.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012167042",
+   "reason": "sightline to Fagelstraat crosses 0363100012165411"
+  },
+  {
+   "pandId": "0363100012167114",
+   "reason": "frontage 54.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012167180",
+   "reason": "frontage 170.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012167231",
+   "reason": "frontage 52.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012167349",
+   "reason": "frontage 60.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012167423",
+   "reason": "frontage 44.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168306",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168307",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168354",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168355",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168356",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168357",
+   "reason": "frontage 74.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168358",
+   "reason": "frontage 71.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168359",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168360",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168361",
+   "reason": "frontage 69.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168362",
+   "reason": "frontage 66.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168363",
+   "reason": "frontage 65.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168364",
+   "reason": "frontage 63.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168365",
+   "reason": "frontage 93.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168617",
+   "reason": "frontage 186.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168618",
+   "reason": "frontage 155.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168620",
+   "reason": "frontage 152.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168621",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168622",
+   "reason": "frontage 173.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168623",
+   "reason": "frontage 149.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168624",
+   "reason": "frontage 150.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168633",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168634",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168672",
+   "reason": "frontage 233.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168673",
+   "reason": "frontage 239.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168674",
+   "reason": "frontage 244.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168679",
+   "reason": "frontage 213.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012168902",
+   "reason": "frontage 218.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169397",
+   "reason": "frontage 196.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169398",
+   "reason": "frontage 117.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169399",
+   "reason": "frontage 113.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169422",
+   "reason": "frontage 201.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169467",
+   "reason": "frontage 85.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169468",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169469",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169481",
+   "reason": "frontage 207.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 225.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169682",
+   "reason": "frontage 203.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169692",
+   "reason": "frontage 149.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169693",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169694",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169695",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169696",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012169697",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012172708",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012172793",
+   "reason": "frontage 224.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012172794",
+   "reason": "frontage 234.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173171",
+   "reason": "frontage 186.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173172",
+   "reason": "frontage 183.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173173",
+   "reason": "frontage 190.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173174",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173175",
+   "reason": "frontage 137.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173176",
+   "reason": "frontage 132.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173177",
+   "reason": "frontage 127.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173178",
+   "reason": "frontage 122.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173179",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173180",
+   "reason": "frontage 191.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173181",
+   "reason": "frontage 186.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173182",
+   "reason": "frontage 177.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173254",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173255",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173256",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173257",
+   "reason": "frontage 98.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173258",
+   "reason": "frontage 150.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173259",
+   "reason": "frontage 198.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173260",
+   "reason": "frontage 210.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173261",
+   "reason": "frontage 214.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173262",
+   "reason": "frontage 191.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173263",
+   "reason": "frontage 199.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173264",
+   "reason": "frontage 204.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173265",
+   "reason": "frontage 197.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173266",
+   "reason": "frontage 157.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173267",
+   "reason": "frontage 153.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173268",
+   "reason": "frontage 161.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173269",
+   "reason": "frontage 151.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173270",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173271",
+   "reason": "frontage 168.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173272",
+   "reason": "frontage 189.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173273",
+   "reason": "frontage 180.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173274",
+   "reason": "frontage 194.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173275",
+   "reason": "frontage 89.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173276",
+   "reason": "frontage 115.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173277",
+   "reason": "frontage 88.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173278",
+   "reason": "frontage 120.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173336",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173337",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173338",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173356",
+   "reason": "frontage 92.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173357",
+   "reason": "frontage 70.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173358",
+   "reason": "frontage 72.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173359",
+   "reason": "frontage 96.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173360",
+   "reason": "frontage 102.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173361",
+   "reason": "frontage 130.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173362",
+   "reason": "frontage 134.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173363",
+   "reason": "frontage 67.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173364",
+   "reason": "frontage 140.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173365",
+   "reason": "frontage 63.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173366",
+   "reason": "frontage 63.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173367",
+   "reason": "frontage 63.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173368",
+   "reason": "frontage 64.4 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173369",
+   "reason": "frontage 65.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173370",
+   "reason": "frontage 86.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173371",
+   "reason": "frontage 85.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173372",
+   "reason": "frontage 112.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173373",
+   "reason": "frontage 112.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173374",
+   "reason": "frontage 84.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173375",
+   "reason": "frontage 110.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173376",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173377",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173378",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173380",
+   "reason": "frontage 206.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173381",
+   "reason": "frontage 211.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173382",
+   "reason": "frontage 217.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173445",
+   "reason": "frontage 222.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173446",
+   "reason": "frontage 228.2 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173506",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173507",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173508",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173509",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173510",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173511",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012173512",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174066",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174067",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174068",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174069",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174070",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174071",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174072",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174073",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174170",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174171",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012174172",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012183603",
+   "reason": "frontage 55.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012186020",
+   "reason": "frontage 42.7 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012192540",
+   "reason": "frontage 155.8 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012193153",
+   "reason": "frontage 154.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012200926",
+   "reason": "sightline to Fagelstraat crosses 0363100012241621"
+  },
+  {
+   "pandId": "0363100012202804",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012207164",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012207166",
+   "reason": "frontage 182.9 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012212055",
+   "reason": "frontage 155.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012212763",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012213209",
+   "reason": "sightline to Fagelstraat crosses 0363100012161482"
+  },
+  {
+   "pandId": "0363100012233537",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012236824",
+   "reason": "frontage 138.5 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012236888",
+   "reason": "frontage 157.6 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012237028",
+   "reason": "sightline to Fagelstraat crosses 0363100012166040"
+  },
+  {
+   "pandId": "0363100012237234",
+   "reason": "sightline to Fagelstraat crosses 0363100012155702"
+  },
+  {
+   "pandId": "0363100012237328",
+   "reason": "frontage 219.1 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012239321",
+   "reason": "frontage 202.3 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012241620",
+   "reason": "frontage 49.0 m from Fagelstraat"
+  },
+  {
+   "pandId": "0363100012241622",
+   "reason": "sightline to Fagelstraat crosses 0363100012241621"
+  },
+  {
+   "pandId": "0363100012241623",
+   "reason": "sightline to Fagelstraat crosses 0363100012241621"
+  },
+  {
+   "pandId": "0363100012571346",
+   "reason": "no frontage on Fagelstraat: No footprint edge faces Fagelstraat"
+  },
+  {
+   "pandId": "0363100012068153",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068608",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098354",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098941",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133347",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140210",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156569",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160984",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162331",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162720",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166040",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012241621",
+   "alongM": -113.21,
+   "widthM": 42.45,
+   "eavesM": 12.42,
+   "roofMaxM": 17.06,
+   "storeys3dbag": 5,
+   "builtYear": 2014,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162604",
+   "alongM": -89.74,
+   "widthM": 4.49,
+   "eavesM": 13.86,
+   "roofMaxM": 16.16,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165219",
+   "alongM": -85.25,
+   "widthM": 4.49,
+   "eavesM": 12.14,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012155702",
+   "alongM": -80.76,
+   "widthM": 4.49,
+   "eavesM": 11.9,
+   "roofMaxM": 14.4,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156627",
+   "alongM": -76.27,
+   "widthM": 4.5,
+   "eavesM": 11.59,
+   "roofMaxM": 17.4,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161258",
+   "alongM": -71.78,
+   "widthM": 4.49,
+   "eavesM": 11.82,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156076",
+   "alongM": -67.39,
+   "widthM": 4.29,
+   "eavesM": 11.65,
+   "roofMaxM": 14.47,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012152745",
+   "alongM": -62.74,
+   "widthM": 4.36,
+   "eavesM": 11.88,
+   "roofMaxM": 14.52,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012162427",
+   "alongM": -58.31,
+   "widthM": 4.51,
+   "eavesM": 11.86,
+   "roofMaxM": 14.48,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161482",
+   "alongM": -53.82,
+   "widthM": 4.49,
+   "eavesM": 11.79,
+   "roofMaxM": 16.66,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157167",
+   "alongM": -49.33,
+   "widthM": 4.49,
+   "eavesM": 12.19,
+   "roofMaxM": 15.11,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152959",
+   "alongM": -44.84,
+   "widthM": 4.49,
+   "eavesM": 12.28,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158561",
+   "alongM": -40.35,
+   "widthM": 4.49,
+   "eavesM": 12.62,
+   "roofMaxM": 15.15,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160908",
+   "alongM": -35.86,
+   "widthM": 4.51,
+   "eavesM": 14.75,
+   "roofMaxM": 17.21,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157408",
+   "alongM": -31.37,
+   "widthM": 4.49,
+   "eavesM": 11.69,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162942",
+   "alongM": -26.88,
+   "widthM": 4.49,
+   "eavesM": 12.43,
+   "roofMaxM": 14.91,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162412",
+   "alongM": -22.39,
+   "widthM": 4.49,
+   "eavesM": 14.8,
+   "roofMaxM": 17.55,
+   "storeys3dbag": 0,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157276",
+   "alongM": -17.9,
+   "widthM": 4.49,
+   "eavesM": 12.23,
+   "roofMaxM": 17.46,
+   "storeys3dbag": 0,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153526",
+   "alongM": -13.41,
+   "widthM": 4.49,
+   "eavesM": 12.55,
+   "roofMaxM": 14.76,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012166870",
+   "alongM": -8.92,
+   "widthM": 4.6,
+   "eavesM": 12.22,
+   "roofMaxM": 14.55,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012159823",
+   "alongM": -4.43,
+   "widthM": 4.49,
+   "eavesM": 14.43,
+   "roofMaxM": 17.48,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158083",
+   "alongM": 0,
+   "widthM": 4.37,
+   "eavesM": 12.3,
+   "roofMaxM": 15.12,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  }
+ ]
+}

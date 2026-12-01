@@ -1,0 +1,347 @@
+{
+ "street": "Jacob Catskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012130729",
+   "addresses": [
+    "Jacob Catskade 55",
+    "Jacob Catskade 57",
+    "Jacob Catskade 59",
+    "Jacob Catskade 61",
+    "Jacob Catskade 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 55",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000595987"
+    },
+    {
+     "address": "Jacob Catskade 63",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000950637"
+    },
+    {
+     "address": "Jacob Catskade 59",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000950635"
+    },
+    {
+     "address": "Jacob Catskade 61",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000950636"
+    },
+    {
+     "address": "Jacob Catskade 57",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000950634"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211023985,
+     "lngLat": [
+      4.8761629,
+      52.3808469
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012138492",
+   "addresses": [
+    "Jacob Catskade 65",
+    "Jacob Catskade 67",
+    "Jacob Catskade 69",
+    "Jacob Catskade 71",
+    "Jacob Catskade 73",
+    "Jacob Catskade 75",
+    "Jacob Catskade 77",
+    "Jacob Catskade 79",
+    "Jacob Catskade 81",
+    "Jacob Catskade 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 67",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000950628"
+    },
+    {
+     "address": "Jacob Catskade 65",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000950629"
+    },
+    {
+     "address": "Jacob Catskade 71",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950638"
+    },
+    {
+     "address": "Jacob Catskade 75",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950641"
+    },
+    {
+     "address": "Jacob Catskade 79",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950644"
+    },
+    {
+     "address": "Jacob Catskade 83",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950649"
+    },
+    {
+     "address": "Jacob Catskade 69",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950650"
+    },
+    {
+     "address": "Jacob Catskade 73",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950653"
+    },
+    {
+     "address": "Jacob Catskade 77",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950656"
+    },
+    {
+     "address": "Jacob Catskade 81",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950659"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211023983,
+     "lngLat": [
+      4.8758708,
+      52.3807942
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    },
+    {
+     "type": "node",
+     "id": 11211023984,
+     "lngLat": [
+      4.8758525,
+      52.3807942
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113455",
+   "addresses": [
+    "Jacob Catskade 85",
+    "Jacob Catskade 87",
+    "Jacob Catskade 89",
+    "Jacob Catskade 91",
+    "Jacob Catskade 93",
+    "Jacob Catskade 95",
+    "Jacob Catskade 97",
+    "Jacob Catskade 99",
+    "Jacob Catskade 101",
+    "Jacob Catskade 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 87",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000950630"
+    },
+    {
+     "address": "Jacob Catskade 85",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000950631"
+    },
+    {
+     "address": "Jacob Catskade 91",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950639"
+    },
+    {
+     "address": "Jacob Catskade 95",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950642"
+    },
+    {
+     "address": "Jacob Catskade 99",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950645"
+    },
+    {
+     "address": "Jacob Catskade 103",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950648"
+    },
+    {
+     "address": "Jacob Catskade 89",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950651"
+    },
+    {
+     "address": "Jacob Catskade 93",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950654"
+    },
+    {
+     "address": "Jacob Catskade 97",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950657"
+    },
+    {
+     "address": "Jacob Catskade 101",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950660"
+    },
+    {
+     "address": "Antonie Heinsiusstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000950663"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102283",
+   "addresses": [
+    "Jacob Catskade 105",
+    "Jacob Catskade 107",
+    "Jacob Catskade 109",
+    "Jacob Catskade 111",
+    "Jacob Catskade 113",
+    "Jacob Catskade 115",
+    "Jacob Catskade 117",
+    "Jacob Catskade 119",
+    "Jacob Catskade 121",
+    "Jacob Catskade 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 107",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000950632"
+    },
+    {
+     "address": "Jacob Catskade 105",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000950633"
+    },
+    {
+     "address": "Jacob Catskade 111",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950640"
+    },
+    {
+     "address": "Jacob Catskade 115",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950643"
+    },
+    {
+     "address": "Jacob Catskade 119",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950646"
+    },
+    {
+     "address": "Jacob Catskade 123",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000950647"
+    },
+    {
+     "address": "Jacob Catskade 109",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950652"
+    },
+    {
+     "address": "Jacob Catskade 113",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950655"
+    },
+    {
+     "address": "Jacob Catskade 117",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950658"
+    },
+    {
+     "address": "Jacob Catskade 121",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000950661"
+    },
+    {
+     "address": "Antonie Heinsiusstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000950664"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

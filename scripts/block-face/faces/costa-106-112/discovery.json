@@ -1,0 +1,503 @@
+{
+ "street": "Da Costastraat",
+ "seed": "0363100012167043",
+ "members": [
+  "0363100012165169",
+  "0363100012162285",
+  "0363100012155731",
+  "0363100012167043"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012165169 (face continues: 157674)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012167043 (face continues: 154136)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071900",
+   "reason": "frontage 77.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012080345",
+   "reason": "frontage 50.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012086276",
+   "reason": "frontage 44.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012090216",
+   "reason": "frontage 45.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012110245",
+   "reason": "frontage 64.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012124002",
+   "reason": "frontage 77.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012125479",
+   "reason": "frontage 44.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012138462",
+   "reason": "frontage 50.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012152568",
+   "reason": "sightline to Da Costastraat crosses 0363100012159800"
+  },
+  {
+   "pandId": "0363100012152589",
+   "reason": "sightline to Da Costastraat crosses 0363100012155799"
+  },
+  {
+   "pandId": "0363100012152624",
+   "reason": "frontage 50.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012152705",
+   "reason": "sightline to Da Costastraat crosses 0363100012157674"
+  },
+  {
+   "pandId": "0363100012152833",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012152842",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012152848",
+   "reason": "frontage 61.0 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012153662",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012153816",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012154317",
+   "reason": "sightline to Da Costastraat crosses 0363100012167031"
+  },
+  {
+   "pandId": "0363100012155382",
+   "reason": "frontage 57.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012155664",
+   "reason": "frontage 60.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012155799",
+   "reason": "sightline to Da Costastraat crosses 0363100012157004"
+  },
+  {
+   "pandId": "0363100012156086",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012156198",
+   "reason": "frontage 56.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012156512",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012157022",
+   "reason": "frontage 62.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012157126",
+   "reason": "sightline to Da Costastraat crosses 0363100012152589"
+  },
+  {
+   "pandId": "0363100012157474",
+   "reason": "frontage 48.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012157535",
+   "reason": "sightline to Da Costastraat crosses 0363100012154317"
+  },
+  {
+   "pandId": "0363100012157638",
+   "reason": "frontage 71.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012157835",
+   "reason": "frontage 64.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012158255",
+   "reason": "frontage 30.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012131737",
+   "reason": "frontage 53.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012152933",
+   "reason": "frontage 61.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012153164",
+   "reason": "frontage 53.0 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012158587",
+   "reason": "frontage 49.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012158611",
+   "reason": "frontage 32.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012158679",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012158787",
+   "reason": "frontage 78.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012159047",
+   "reason": "frontage 56.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012159399",
+   "reason": "sightline to Da Costastraat crosses 0363100012152705"
+  },
+  {
+   "pandId": "0363100012159537",
+   "reason": "frontage 57.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012159621",
+   "reason": "frontage 61.0 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012159799",
+   "reason": "frontage 44.7 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012159800",
+   "reason": "sightline to Da Costastraat crosses 0363100012162115"
+  },
+  {
+   "pandId": "0363100012160107",
+   "reason": "frontage 51.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012160137",
+   "reason": "sightline to Da Costastraat crosses 0363100012154136"
+  },
+  {
+   "pandId": "0363100012160285",
+   "reason": "frontage 82.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012160388",
+   "reason": "frontage 62.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012160525",
+   "reason": "sightline to Da Costastraat crosses 0363100012157674"
+  },
+  {
+   "pandId": "0363100012160648",
+   "reason": "frontage 50.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012160801",
+   "reason": "frontage 32.6 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012161267",
+   "reason": "frontage 44.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012161286",
+   "reason": "frontage 70.6 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012161673",
+   "reason": "frontage 45.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012162072",
+   "reason": "frontage 32.7 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012162115",
+   "reason": "sightline to Da Costastraat crosses 0363100012164441"
+  },
+  {
+   "pandId": "0363100012162236",
+   "reason": "frontage 38.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012163172",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012163215",
+   "reason": "sightline to Da Costastraat crosses 0363100012154136"
+  },
+  {
+   "pandId": "0363100012163778",
+   "reason": "no frontage on Da Costastraat: No footprint edge faces Da Costastraat"
+  },
+  {
+   "pandId": "0363100012164283",
+   "reason": "frontage 66.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012164400",
+   "reason": "frontage 47.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012164836",
+   "reason": "frontage 61.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165307",
+   "reason": "frontage 38.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165530",
+   "reason": "frontage 80.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165590",
+   "reason": "frontage 37.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165613",
+   "reason": "frontage 51.2 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165701",
+   "reason": "frontage 38.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165767",
+   "reason": "frontage 51.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012165932",
+   "reason": "frontage 37.7 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012160351",
+   "reason": "frontage 61.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012161388",
+   "reason": "frontage 62.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012161818",
+   "reason": "frontage 61.7 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012163083",
+   "reason": "frontage 49.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012164571",
+   "reason": "frontage 53.0 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012166073",
+   "reason": "sightline to Da Costastraat crosses 0363100012155799"
+  },
+  {
+   "pandId": "0363100012166180",
+   "reason": "frontage 56.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012166311",
+   "reason": "frontage 62.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012166814",
+   "reason": "sightline to Da Costastraat crosses 0363100012154136"
+  },
+  {
+   "pandId": "0363100012166838",
+   "reason": "sightline to Da Costastraat crosses 0363100012154317"
+  },
+  {
+   "pandId": "0363100012166867",
+   "reason": "frontage 43.7 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012167190",
+   "reason": "frontage 63.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012189809",
+   "reason": "frontage 32.4 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012233509",
+   "reason": "sightline to Da Costastraat crosses 0363100012153628"
+  },
+  {
+   "pandId": "0363100012235256",
+   "reason": "frontage 57.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012236345",
+   "reason": "frontage 64.6 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012236389",
+   "reason": "frontage 44.3 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012236701",
+   "reason": "frontage 43.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012237107",
+   "reason": "frontage 32.9 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012237159",
+   "reason": "frontage 56.6 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012237268",
+   "reason": "frontage 50.6 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012237355",
+   "reason": "frontage 74.1 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012243207",
+   "reason": "frontage 40.8 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012166778",
+   "reason": "frontage 53.0 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012202201",
+   "reason": "frontage 32.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012243198",
+   "reason": "frontage 50.5 m from Da Costastraat"
+  },
+  {
+   "pandId": "0363100012088841",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103660",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153628",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157246",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157834",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161128",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167031",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165169",
+   "alongM": -17.11,
+   "widthM": 5.99,
+   "eavesM": 16.91,
+   "roofMaxM": 17.63,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162285",
+   "alongM": -11.06,
+   "widthM": 5.82,
+   "eavesM": 16.98,
+   "roofMaxM": 17.8,
+   "storeys3dbag": 0,
+   "builtYear": 1886,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012155731",
+   "alongM": -5.38,
+   "widthM": 5.54,
+   "eavesM": 15.19,
+   "roofMaxM": 17.65,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167043",
+   "alongM": 0,
+   "widthM": 5.21,
+   "eavesM": 13.99,
+   "roofMaxM": 17.55,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  }
+ ]
+}

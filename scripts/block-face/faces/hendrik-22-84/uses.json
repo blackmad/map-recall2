@@ -1,0 +1,283 @@
+{
+ "street": "Frederik Hendrikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012144215",
+   "addresses": [
+    "Frederik Hendrikstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000639510"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143555",
+   "addresses": [
+    "Frederik Hendrikstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000639503"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12041511283,
+     "lngLat": [
+      4.8741069,
+      52.3769262
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012108123",
+   "addresses": [
+    "Frederik Hendrikstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000639493"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119618",
+   "addresses": [
+    "Frederik Hendrikstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000639489"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121125",
+   "addresses": [
+    "Frederik Hendrikstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000639480"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140894",
+   "addresses": [
+    "Frederik Hendrikstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000639472"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099234",
+   "addresses": [
+    "Frederik Hendrikstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000639464"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103255",
+   "addresses": [
+    "Frederik Hendrikstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000639455"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064782",
+   "addresses": [
+    "Frederik Hendrikstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000639446"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090085",
+   "addresses": [
+    "Frederik Hendrikstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000639437"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112457",
+   "addresses": [
+    "Frederik Hendrikstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 32-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000639433"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079083",
+   "addresses": [
+    "Frederik Hendrikstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000639429"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100811",
+   "addresses": [
+    "Frederik Hendrikstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 28-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000639425"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108781",
+   "addresses": [
+    "Frederik Hendrikstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000639421"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119134",
+   "addresses": [
+    "Frederik Hendrikstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000639417"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115212",
+   "addresses": [
+    "Frederik Hendrikstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000639410"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

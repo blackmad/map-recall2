@@ -1,0 +1,245 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163045",
+   "addresses": [
+    "Jacob van Lennepstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 86-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000681762"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13078340101,
+     "lngLat": [
+      4.8718685,
+      52.3659799
+     ],
+     "tags": {
+      "addr:housenumber": "86-H",
+      "addr:postcode": "1053HM",
+      "addr:street": "Jacob van Lennepstraat",
+      "amenity": "bar",
+      "contact:instagram": "pamela.amsterdam",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "PAMELA",
+      "website": "https://pamela.amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012074026",
+   "addresses": [
+    "Jacob van Lennepstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000681756"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162049",
+   "addresses": [
+    "Jacob van Lennepstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 82-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000681747"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165416",
+   "addresses": [
+    "Jacob van Lennepstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 80-H",
+     "use": "industriefunctie",
+     "areaM2": 171,
+     "bagId": "0363010000681735"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153161",
+   "addresses": [
+    "Jacob van Lennepstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000959573"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066694",
+   "addresses": [
+    "Jacob van Lennepstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 76-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000681716"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166380",
+   "addresses": [
+    "Jacob van Lennepstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 74-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000681701"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162294",
+   "addresses": [
+    "Jacob van Lennepstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 72-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000681690"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159426",
+   "addresses": [
+    "Jacob van Lennepstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 202-H",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000586440"
+    },
+    {
+     "address": "Jacob van Lennepstraat 70-H",
+     "use": "winkelfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012077413"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411974224,
+     "lngLat": [
+      4.8725449,
+      52.3662839
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "asian",
+      "indoor_seating": "yes",
+      "name": "Soytasty",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160788",
+   "addresses": [
+    "Jacob van Lennepstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 202A",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000586444"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411969886,
+     "lngLat": [
+      4.8726093,
+      52.3661984
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "202A",
+      "addr:postcode": "1053LE",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "cafe",
+      "contact:facebook": "http://facebook.com/kazikamsterdam",
+      "contact:instagram": "http://instagram.com/kazikamsterdam",
+      "cuisine": "polish",
+      "indoor_seating": "yes",
+      "name": "Kazik",
+      "outdoor_seating": "yes",
+      "website": "https://kazikamsterdam.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

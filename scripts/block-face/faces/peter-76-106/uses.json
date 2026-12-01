@@ -1,0 +1,527 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185669",
+   "addresses": [
+    "Czaar Peterstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 106-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000612751"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743100662,
+     "lngLat": [
+      4.9293123,
+      52.3698604
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "106-H",
+      "addr:postcode": "1018PS",
+      "addr:street": "Czaar Peterstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian;pizza",
+      "name": "The Pizza Vagabond",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 235 2156",
+      "self_service": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://thepizzavagabond.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012185668",
+   "addresses": [
+    "Czaar Peterstraat 104",
+    "Czaar Peterstraat 104A",
+    "Czaar Peterstraat 104B",
+    "Czaar Peterstraat 104C",
+    "Czaar Peterstraat 104D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000612744"
+    },
+    {
+     "address": "Czaar Peterstraat 104A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010011909523"
+    },
+    {
+     "address": "Czaar Peterstraat 104B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909524"
+    },
+    {
+     "address": "Czaar Peterstraat 104C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909525"
+    },
+    {
+     "address": "Czaar Peterstraat 104D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909527"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185670",
+   "addresses": [
+    "Czaar Peterstraat 102A",
+    "Czaar Peterstraat 102C",
+    "Czaar Peterstraat 102D",
+    "Czaar Peterstraat 102B",
+    "Czaar Peterstraat 102E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 102A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011073666"
+    },
+    {
+     "address": "Czaar Peterstraat 102C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011073667"
+    },
+    {
+     "address": "Czaar Peterstraat 102D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011073668"
+    },
+    {
+     "address": "Czaar Peterstraat 102B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011073669"
+    },
+    {
+     "address": "Czaar Peterstraat 102E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011073670"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185675",
+   "addresses": [
+    "Czaar Peterstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010011073665"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185583",
+   "addresses": [
+    "Czaar Peterstraat 98B",
+    "Czaar Peterstraat 98C",
+    "Czaar Peterstraat 98D",
+    "Czaar Peterstraat 98A",
+    "Czaar Peterstraat 98E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000612715"
+    },
+    {
+     "address": "Czaar Peterstraat 98C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000612725"
+    },
+    {
+     "address": "Czaar Peterstraat 98D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000612726"
+    },
+    {
+     "address": "Czaar Peterstraat 98A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001009504"
+    },
+    {
+     "address": "Czaar Peterstraat 98E",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010001036876"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185581",
+   "addresses": [
+    "Czaar Peterstraat 94E",
+    "Czaar Peterstraat 94G",
+    "Czaar Peterstraat 94C",
+    "Czaar Peterstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 96-H",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000612706"
+    },
+    {
+     "address": "Czaar Peterstraat 94E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909515"
+    },
+    {
+     "address": "Czaar Peterstraat 94G",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909518"
+    },
+    {
+     "address": "Czaar Peterstraat 96",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011909521"
+    },
+    {
+     "address": "Czaar Peterstraat 94C",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011909514"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185586",
+   "addresses": [
+    "Czaar Peterstraat 94",
+    "Czaar Peterstraat 94A",
+    "Czaar Peterstraat 94B",
+    "Czaar Peterstraat 94F",
+    "Czaar Peterstraat 94D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 94-H",
+     "use": "kantoorfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000612702"
+    },
+    {
+     "address": "Czaar Peterstraat 94A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010011909520"
+    },
+    {
+     "address": "Czaar Peterstraat 94B",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011909512"
+    },
+    {
+     "address": "Czaar Peterstraat 94F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909517"
+    },
+    {
+     "address": "Czaar Peterstraat 94D",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011909516"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185585",
+   "addresses": [
+    "Czaar Peterstraat 92B",
+    "Czaar Peterstraat 92C",
+    "Czaar Peterstraat 92D",
+    "Czaar Peterstraat 92A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 92B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000612699"
+    },
+    {
+     "address": "Czaar Peterstraat 92C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000612700"
+    },
+    {
+     "address": "Czaar Peterstraat 92D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000612701"
+    },
+    {
+     "address": "Czaar Peterstraat 92A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001016416"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185587",
+   "addresses": [
+    "Czaar Peterstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 90-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000612694"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170650",
+   "addresses": [
+    "Czaar Peterstraat 88",
+    "Czaar Peterstraat 88A",
+    "Czaar Peterstraat 88B",
+    "Czaar Peterstraat 88C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 88-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000612671"
+    },
+    {
+     "address": "Czaar Peterstraat 88A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011211008"
+    },
+    {
+     "address": "Czaar Peterstraat 88B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010011211009"
+    },
+    {
+     "address": "Czaar Peterstraat 88C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010011211010"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170651",
+   "addresses": [
+    "Czaar Peterstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000612670"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170638",
+   "addresses": [
+    "Czaar Peterstraat 84",
+    "Czaar Peterstraat 84C",
+    "Czaar Peterstraat 84A",
+    "Czaar Peterstraat 84E",
+    "Czaar Peterstraat 84G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000971314"
+    },
+    {
+     "address": "Czaar Peterstraat 84C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010011909505"
+    },
+    {
+     "address": "Czaar Peterstraat 84A",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010011909507"
+    },
+    {
+     "address": "Czaar Peterstraat 84E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010011909509"
+    },
+    {
+     "address": "Czaar Peterstraat 84G",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012051902"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185577",
+   "addresses": [
+    "Czaar Peterstraat 82",
+    "Czaar Peterstraat 84D",
+    "Czaar Peterstraat 84B",
+    "Czaar Peterstraat 84F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 82-H",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000612663"
+    },
+    {
+     "address": "Czaar Peterstraat 82",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011909498"
+    },
+    {
+     "address": "Czaar Peterstraat 84D",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010011909506"
+    },
+    {
+     "address": "Czaar Peterstraat 84B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010011909508"
+    },
+    {
+     "address": "Czaar Peterstraat 84F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010011909510"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185414",
+   "addresses": [
+    "Czaar Peterstraat 80"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185413",
+   "addresses": [
+    "Czaar Peterstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 78-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000612642"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185412",
+   "addresses": [
+    "Czaar Peterstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000612637"
+    },
+    {
+     "address": "Czaar Peterstraat 76-O",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010000612638"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

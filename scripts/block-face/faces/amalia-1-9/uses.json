@@ -1,0 +1,164 @@
+{
+ "street": "Amaliastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012087685",
+   "addresses": [
+    "Amaliastraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000565500"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107729",
+   "addresses": [
+    "Amaliastraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000986525"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052937849,
+     "lngLat": [
+      4.8747049,
+      52.3793466
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012144827",
+   "addresses": [
+    "Amaliastraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 5",
+     "use": "kantoorfunctie",
+     "areaM2": 1420,
+     "bagId": "0363010000565516"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052937850,
+     "lngLat": [
+      4.8742078,
+      52.3794699
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "node",
+     "id": 12052944227,
+     "lngLat": [
+      4.8743699,
+      52.379348
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "Blos"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084914",
+   "addresses": [
+    "Amaliastraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000565521"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122367",
+   "addresses": [
+    "Amaliastraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000565529"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052976564,
+     "lngLat": [
+      4.8739445,
+      52.3795258
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  }
+ ]
+}

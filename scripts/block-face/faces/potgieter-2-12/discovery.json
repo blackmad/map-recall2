@@ -1,0 +1,449 @@
+{
+ "street": "Potgieterstraat",
+ "seed": "0363100012159336",
+ "members": [
+  "0363100012236674",
+  "0363100012158179",
+  "0363100012166777",
+  "0363100012161418",
+  "0363100012159457",
+  "0363100012159336"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012236674 (face continues: 162013)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012159336 (face continues: 166093)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012156555",
+   "reason": "frontage 64.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012156556",
+   "reason": "frontage 70.5 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012157131",
+   "reason": "frontage 34.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012157568",
+   "reason": "sightline to Potgieterstraat crosses 0363100012162289"
+  },
+  {
+   "pandId": "0363100012159934",
+   "reason": "frontage 39.0 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012065246",
+   "reason": "frontage 41.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012067323",
+   "reason": "frontage 64.5 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012074481",
+   "reason": "frontage 69.3 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012080331",
+   "reason": "sightline to Potgieterstraat crosses 0363100012236993"
+  },
+  {
+   "pandId": "0363100012087403",
+   "reason": "no frontage on Potgieterstraat: No footprint edge faces Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012089614",
+   "reason": "frontage 113.4 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012098532",
+   "reason": "no frontage on Potgieterstraat: No footprint edge faces Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012104275",
+   "reason": "frontage 62.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012109707",
+   "reason": "frontage 74.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012117447",
+   "reason": "frontage 70.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012117971",
+   "reason": "frontage 52.8 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012127426",
+   "reason": "no frontage on Potgieterstraat: No footprint edge faces Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012129233",
+   "reason": "frontage 47.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012134129",
+   "reason": "frontage 86.4 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012145150",
+   "reason": "frontage 35.3 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012149984",
+   "reason": "no frontage on Potgieterstraat: No footprint edge faces Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012152051",
+   "reason": "frontage 58.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012153093",
+   "reason": "frontage 54.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012153335",
+   "reason": "frontage 92.8 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012153613",
+   "reason": "sightline to Potgieterstraat crosses 0363100012165670"
+  },
+  {
+   "pandId": "0363100012154346",
+   "reason": "frontage 60.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012155666",
+   "reason": "sightline to Potgieterstraat crosses 0363100012162013"
+  },
+  {
+   "pandId": "0363100012156985",
+   "reason": "frontage 113.4 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012157393",
+   "reason": "frontage 35.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012157536",
+   "reason": "sightline to Potgieterstraat crosses 0363100012164340"
+  },
+  {
+   "pandId": "0363100012157700",
+   "reason": "frontage 30.4 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012158339",
+   "reason": "no frontage on Potgieterstraat: No footprint edge faces Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012158497",
+   "reason": "sightline to Potgieterstraat crosses 0363100012160622"
+  },
+  {
+   "pandId": "0363100012158742",
+   "reason": "frontage 113.5 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012160568",
+   "reason": "frontage 35.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012160569",
+   "reason": "frontage 41.9 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012161701",
+   "reason": "frontage 76.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012162083",
+   "reason": "frontage 82.9 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012162089",
+   "reason": "frontage 57.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012162090",
+   "reason": "frontage 51.5 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012162289",
+   "reason": "sightline to Potgieterstraat crosses 0363100012162529"
+  },
+  {
+   "pandId": "0363100012162529",
+   "reason": "sightline to Potgieterstraat crosses 0363100012162530"
+  },
+  {
+   "pandId": "0363100012166290",
+   "reason": "frontage 45.2 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012166694",
+   "reason": "frontage 30.3 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012169342",
+   "reason": "frontage 77.4 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012170732",
+   "reason": "frontage 95.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012161265",
+   "reason": "frontage 54.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012162870",
+   "reason": "frontage 85.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012163545",
+   "reason": "frontage 86.2 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012163983",
+   "reason": "frontage 47.8 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012164150",
+   "reason": "frontage 49.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012164340",
+   "reason": "sightline to Potgieterstraat crosses 0363100012166093"
+  },
+  {
+   "pandId": "0363100012164805",
+   "reason": "sightline to Potgieterstraat crosses 0363100012153613"
+  },
+  {
+   "pandId": "0363100012165198",
+   "reason": "frontage 85.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012166000",
+   "reason": "frontage 32.2 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012166587",
+   "reason": "frontage 44.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012166588",
+   "reason": "frontage 39.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012197182",
+   "reason": "frontage 41.5 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012197285",
+   "reason": "sightline to Potgieterstraat crosses 0363100012236674"
+  },
+  {
+   "pandId": "0363100012203675",
+   "reason": "frontage 75.9 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012206277",
+   "reason": "frontage 32.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012212729",
+   "reason": "sightline to Potgieterstraat crosses 0363100012158179"
+  },
+  {
+   "pandId": "0363100012223494",
+   "reason": "frontage 63.0 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012223495",
+   "reason": "frontage 62.8 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012235901",
+   "reason": "frontage 44.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012235971",
+   "reason": "frontage 60.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012236016",
+   "reason": "frontage 67.0 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012236122",
+   "reason": "frontage 73.4 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012236191",
+   "reason": "frontage 79.7 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012236663",
+   "reason": "frontage 37.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012237167",
+   "reason": "frontage 50.1 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012237300",
+   "reason": "frontage 57.0 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012252153",
+   "reason": "frontage 118.6 m from Potgieterstraat"
+  },
+  {
+   "pandId": "0363100012089346",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154369",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158178",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159117",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159787",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160463",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165670",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166078",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166650",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236416",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236674",
+   "alongM": -36.08,
+   "widthM": 12.28,
+   "eavesM": 14.53,
+   "roofMaxM": 18.34,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012158179",
+   "alongM": -26.74,
+   "widthM": 6.4,
+   "eavesM": 14.31,
+   "roofMaxM": 16.96,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012166777",
+   "alongM": -20.33,
+   "widthM": 6.41,
+   "eavesM": 14.49,
+   "roofMaxM": 16.9,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161418",
+   "alongM": -13.91,
+   "widthM": 6.44,
+   "eavesM": 14.39,
+   "roofMaxM": 17.54,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159457",
+   "alongM": -7.47,
+   "widthM": 6.44,
+   "eavesM": 14.33,
+   "roofMaxM": 17.61,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012159336",
+   "alongM": 0,
+   "widthM": 8.5,
+   "eavesM": 13.42,
+   "roofMaxM": 17.19,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  }
+ ]
+}

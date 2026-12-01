@@ -1,0 +1,125 @@
+{
+ "street": "Cornelis Vermuydenstraat",
+ "seed": "0363100012243816",
+ "members": [
+  "0363100012243817",
+  "0363100012243816"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169169",
+   "reason": "frontage 84.6 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012169760",
+   "reason": "frontage 50.7 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012169761",
+   "reason": "frontage 114.2 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012169763",
+   "reason": "frontage 100.4 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180741",
+   "reason": "frontage 50.4 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180742",
+   "reason": "frontage 50.4 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180743",
+   "reason": "frontage 50.4 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180744",
+   "reason": "frontage 74.6 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012253666",
+   "reason": "frontage 78.1 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012169762",
+   "reason": "frontage 71.2 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012170567",
+   "reason": "frontage 113.9 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180704",
+   "reason": "no frontage on Cornelis Vermuydenstraat: No footprint edge faces Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180710",
+   "reason": "frontage 85.5 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180712",
+   "reason": "frontage 73.6 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180713",
+   "reason": "frontage 52.0 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180745",
+   "reason": "frontage 60.1 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012180747",
+   "reason": "frontage 50.4 m from Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012238656",
+   "reason": "no frontage on Cornelis Vermuydenstraat: No footprint edge faces Cornelis Vermuydenstraat"
+  },
+  {
+   "pandId": "0363100012243818",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012243817",
+   "alongM": -12.82,
+   "widthM": 69.01,
+   "eavesM": 15.62,
+   "roofMaxM": 19.27,
+   "storeys3dbag": 0,
+   "builtYear": 2016,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012243816",
+   "alongM": 0,
+   "widthM": 11.5,
+   "eavesM": 14.79,
+   "roofMaxM": 19.08,
+   "storeys3dbag": 0,
+   "builtYear": 2016,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

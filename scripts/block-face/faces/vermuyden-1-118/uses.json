@@ -1,0 +1,1592 @@
+{
+ "street": "Cornelis Vermuydenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012243817",
+   "addresses": [
+    "Cornelis Vermuydenstraat 1",
+    "Cornelis Vermuydenstraat 3",
+    "Cornelis Vermuydenstraat 5",
+    "Cornelis Vermuydenstraat 7",
+    "Cornelis Vermuydenstraat 9",
+    "Cornelis Vermuydenstraat 11",
+    "Cornelis Vermuydenstraat 13",
+    "Cornelis Vermuydenstraat 15",
+    "Cornelis Vermuydenstraat 17",
+    "Cornelis Vermuydenstraat 19",
+    "Cornelis Vermuydenstraat 21",
+    "Cornelis Vermuydenstraat 23",
+    "Cornelis Vermuydenstraat 25",
+    "Cornelis Vermuydenstraat 27",
+    "Cornelis Vermuydenstraat 29",
+    "Cornelis Vermuydenstraat 31",
+    "Cornelis Vermuydenstraat 33",
+    "Cornelis Vermuydenstraat 35",
+    "Cornelis Vermuydenstraat 37",
+    "Cornelis Vermuydenstraat 39",
+    "Cornelis Vermuydenstraat 41",
+    "Cornelis Vermuydenstraat 43",
+    "Cornelis Vermuydenstraat 45",
+    "Cornelis Vermuydenstraat 47",
+    "Cornelis Vermuydenstraat 49",
+    "Cornelis Vermuydenstraat 51",
+    "Cornelis Vermuydenstraat 53",
+    "Cornelis Vermuydenstraat 55",
+    "Cornelis Vermuydenstraat 57",
+    "Cornelis Vermuydenstraat 59",
+    "Cornelis Vermuydenstraat 61",
+    "Cornelis Vermuydenstraat 63",
+    "Cornelis Vermuydenstraat 65",
+    "Cornelis Vermuydenstraat 67",
+    "Cornelis Vermuydenstraat 69",
+    "Cornelis Vermuydenstraat 71",
+    "Cornelis Vermuydenstraat 73",
+    "Cornelis Vermuydenstraat 75",
+    "Cornelis Vermuydenstraat 77",
+    "Cornelis Vermuydenstraat 79",
+    "Cornelis Vermuydenstraat 81",
+    "Cornelis Vermuydenstraat 83",
+    "Cornelis Vermuydenstraat 85",
+    "Cornelis Vermuydenstraat 87",
+    "Cornelis Vermuydenstraat 89",
+    "Cornelis Vermuydenstraat 91",
+    "Cornelis Vermuydenstraat 93",
+    "Cornelis Vermuydenstraat 95",
+    "Cornelis Vermuydenstraat 97",
+    "Cornelis Vermuydenstraat 99",
+    "Cornelis Vermuydenstraat 101",
+    "Cornelis Vermuydenstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Coehoornstraat 26",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000544224"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087800"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012087801"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012087802"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012087805"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087806"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087807"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012087809"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087810"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087811"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087812"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087816"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087817"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087819"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087820"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087823"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087824"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087825"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087826"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012087827"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012087828"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087829"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087830"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087831"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087832"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087833"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087836"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087837"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087838"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012087840"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012087841"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087843"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087844"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087849"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087850"
+    },
+    {
+     "address": "Czaar Peterstraat 2C",
+     "use": "winkelfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012087855"
+    },
+    {
+     "address": "Czaar Peterstraat 2E",
+     "use": "winkelfunctie",
+     "areaM2": 293,
+     "bagId": "0363010012087856"
+    },
+    {
+     "address": "Czaar Peterstraat 2G",
+     "use": "winkelfunctie",
+     "areaM2": 144,
+     "bagId": "0363010012087857"
+    },
+    {
+     "address": "Cruquiuskade 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 456,
+     "bagId": "0363010012087858"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087920"
+    },
+    {
+     "address": "Czaar Peterstraat 2C",
+     "use": "winkelfunctie",
+     "areaM2": 572,
+     "bagId": "0363010012115783"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087846"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087808"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087821"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087845"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012087822"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012087835"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087834"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087848"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087847"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012087814"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087803"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087839"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087813"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012087815"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087804"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087842"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087818"
+    }
+   ],
+   "units": 58,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4249157032,
+     "lngLat": [
+      4.9260536,
+      52.3678545
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2C",
+      "addr:postcode": "1018PR",
+      "addr:street": "Czaar Peterstraat",
+      "branch": "Amsterdam Czaar Peter",
+      "brand": "Odin",
+      "brand:website": "https://www.odin.nl/",
+      "brand:wikidata": "Q114839627",
+      "description": "coöperatieve supermarkt",
+      "name": "Odin",
+      "opening_hours": "Mo-Sa 08:30-20:30; Su 10:00-20:00",
+      "operator": "Odin",
+      "operator:wikidata": "Q114839627",
+      "organic": "only",
+      "payment:cash": "yes",
+      "phone": "+31 20 2382552",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.odin.nl/over-odin/winkels/-182851-odin-amsterdam-czaar-peter/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9041249659,
+     "lngLat": [
+      4.9258975,
+      52.3675893
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2A",
+      "addr:postcode": "1018PR",
+      "addr:street": "Czaar Peterstraat",
+      "amenity": "restaurant",
+      "changing_table": "yes",
+      "check_date": "2024-11-17",
+      "diet:organic": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "only",
+      "level": "0",
+      "name": "Spirit",
+      "note": "Has buffet style option as well, pay per 100g",
+      "opening_hours": "Mo-Sa 08:00-23:00, Su 09:00-23:00",
+      "opening_hours:kitchen": "Mo-Sa 08:00-22:00, Su 09:00-22:00",
+      "organic": "only",
+      "outdoor_seating": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 737 1671",
+      "self_service": "yes",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "takeaway": "yes",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.spiritrestaurants.nl/amsterdam/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012243816",
+   "addresses": [
+    "Cornelis Vermuydenstraat 1",
+    "Cornelis Vermuydenstraat 2",
+    "Cornelis Vermuydenstraat 3",
+    "Cornelis Vermuydenstraat 4",
+    "Cornelis Vermuydenstraat 5",
+    "Cornelis Vermuydenstraat 6",
+    "Cornelis Vermuydenstraat 7",
+    "Cornelis Vermuydenstraat 8",
+    "Cornelis Vermuydenstraat 9",
+    "Cornelis Vermuydenstraat 10",
+    "Cornelis Vermuydenstraat 11",
+    "Cornelis Vermuydenstraat 12",
+    "Cornelis Vermuydenstraat 13",
+    "Cornelis Vermuydenstraat 14",
+    "Cornelis Vermuydenstraat 15",
+    "Cornelis Vermuydenstraat 16",
+    "Cornelis Vermuydenstraat 17",
+    "Cornelis Vermuydenstraat 18",
+    "Cornelis Vermuydenstraat 19",
+    "Cornelis Vermuydenstraat 20",
+    "Cornelis Vermuydenstraat 21",
+    "Cornelis Vermuydenstraat 22",
+    "Cornelis Vermuydenstraat 23",
+    "Cornelis Vermuydenstraat 24",
+    "Cornelis Vermuydenstraat 25",
+    "Cornelis Vermuydenstraat 26",
+    "Cornelis Vermuydenstraat 27",
+    "Cornelis Vermuydenstraat 28",
+    "Cornelis Vermuydenstraat 29",
+    "Cornelis Vermuydenstraat 30",
+    "Cornelis Vermuydenstraat 31",
+    "Cornelis Vermuydenstraat 32",
+    "Cornelis Vermuydenstraat 33",
+    "Cornelis Vermuydenstraat 34",
+    "Cornelis Vermuydenstraat 35",
+    "Cornelis Vermuydenstraat 36",
+    "Cornelis Vermuydenstraat 37",
+    "Cornelis Vermuydenstraat 38",
+    "Cornelis Vermuydenstraat 39",
+    "Cornelis Vermuydenstraat 40",
+    "Cornelis Vermuydenstraat 41",
+    "Cornelis Vermuydenstraat 42",
+    "Cornelis Vermuydenstraat 43",
+    "Cornelis Vermuydenstraat 44",
+    "Cornelis Vermuydenstraat 45",
+    "Cornelis Vermuydenstraat 46",
+    "Cornelis Vermuydenstraat 47",
+    "Cornelis Vermuydenstraat 48",
+    "Cornelis Vermuydenstraat 49",
+    "Cornelis Vermuydenstraat 50",
+    "Cornelis Vermuydenstraat 51",
+    "Cornelis Vermuydenstraat 52",
+    "Cornelis Vermuydenstraat 53",
+    "Cornelis Vermuydenstraat 54",
+    "Cornelis Vermuydenstraat 55",
+    "Cornelis Vermuydenstraat 56",
+    "Cornelis Vermuydenstraat 57",
+    "Cornelis Vermuydenstraat 58",
+    "Cornelis Vermuydenstraat 59",
+    "Cornelis Vermuydenstraat 60",
+    "Cornelis Vermuydenstraat 61",
+    "Cornelis Vermuydenstraat 62",
+    "Cornelis Vermuydenstraat 63",
+    "Cornelis Vermuydenstraat 64",
+    "Cornelis Vermuydenstraat 65",
+    "Cornelis Vermuydenstraat 66",
+    "Cornelis Vermuydenstraat 67",
+    "Cornelis Vermuydenstraat 68",
+    "Cornelis Vermuydenstraat 69",
+    "Cornelis Vermuydenstraat 70",
+    "Cornelis Vermuydenstraat 71",
+    "Cornelis Vermuydenstraat 72",
+    "Cornelis Vermuydenstraat 73",
+    "Cornelis Vermuydenstraat 74",
+    "Cornelis Vermuydenstraat 75",
+    "Cornelis Vermuydenstraat 76",
+    "Cornelis Vermuydenstraat 77",
+    "Cornelis Vermuydenstraat 78",
+    "Cornelis Vermuydenstraat 79",
+    "Cornelis Vermuydenstraat 80",
+    "Cornelis Vermuydenstraat 81",
+    "Cornelis Vermuydenstraat 82",
+    "Cornelis Vermuydenstraat 83",
+    "Cornelis Vermuydenstraat 84",
+    "Cornelis Vermuydenstraat 85",
+    "Cornelis Vermuydenstraat 86",
+    "Cornelis Vermuydenstraat 87",
+    "Cornelis Vermuydenstraat 88",
+    "Cornelis Vermuydenstraat 89",
+    "Cornelis Vermuydenstraat 90",
+    "Cornelis Vermuydenstraat 91",
+    "Cornelis Vermuydenstraat 92",
+    "Cornelis Vermuydenstraat 93",
+    "Cornelis Vermuydenstraat 94",
+    "Cornelis Vermuydenstraat 95",
+    "Cornelis Vermuydenstraat 96",
+    "Cornelis Vermuydenstraat 97",
+    "Cornelis Vermuydenstraat 98",
+    "Cornelis Vermuydenstraat 99",
+    "Cornelis Vermuydenstraat 100",
+    "Cornelis Vermuydenstraat 101",
+    "Cornelis Vermuydenstraat 102",
+    "Cornelis Vermuydenstraat 103",
+    "Cornelis Vermuydenstraat 104",
+    "Cornelis Vermuydenstraat 106",
+    "Cornelis Vermuydenstraat 108",
+    "Cornelis Vermuydenstraat 110",
+    "Cornelis Vermuydenstraat 112",
+    "Cornelis Vermuydenstraat 114",
+    "Cornelis Vermuydenstraat 116",
+    "Cornelis Vermuydenstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Coehoornstraat 26",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000544224"
+    },
+    {
+     "address": "Cruquiuskade 27",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012087799"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087800"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012087801"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012087802"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012087805"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087806"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087807"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012087809"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087810"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087811"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087812"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087816"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087817"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087819"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087820"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087823"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087824"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087825"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087826"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012087827"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012087828"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087829"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087830"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087831"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087832"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087833"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087836"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087837"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087838"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012087840"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012087841"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087843"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087844"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087849"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087850"
+    },
+    {
+     "address": "Johannis de Rijkestraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012087851"
+    },
+    {
+     "address": "Johannis de Rijkestraat 19",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 12,
+     "bagId": "0363010012087852"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087853"
+    },
+    {
+     "address": "Czaar Peterstraat 2C",
+     "use": "winkelfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012087855"
+    },
+    {
+     "address": "Czaar Peterstraat 2E",
+     "use": "winkelfunctie",
+     "areaM2": 293,
+     "bagId": "0363010012087856"
+    },
+    {
+     "address": "Czaar Peterstraat 2G",
+     "use": "winkelfunctie",
+     "areaM2": 144,
+     "bagId": "0363010012087857"
+    },
+    {
+     "address": "Cruquiuskade 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 456,
+     "bagId": "0363010012087858"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087861"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012087867"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087868"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087869"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087870"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087871"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087874"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087875"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087876"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087877"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012087879"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087881"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087883"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087886"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087888"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087889"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087891"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012087892"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087894"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087895"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087896"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087897"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087898"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087899"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087900"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087901"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087902"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012087904"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012087905"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087907"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087908"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087909"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012087910"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087911"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012087912"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012087913"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012087914"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012087916"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087917"
+    },
+    {
+     "address": "Johannis de Rijkestraat 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 2494,
+     "bagId": "0363010012087918"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 1612,
+     "bagId": "0363010012087919"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087920"
+    },
+    {
+     "address": "Johannis de Rijkestraat 5",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087776"
+    },
+    {
+     "address": "Johannis de Rijkestraat 13",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012087780"
+    },
+    {
+     "address": "Johannis de Rijkestraat 15",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012087781"
+    },
+    {
+     "address": "Cruquiuskade 9",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087784"
+    },
+    {
+     "address": "Cruquiuskade 7",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087785"
+    },
+    {
+     "address": "Cruquiuskade 5",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012087786"
+    },
+    {
+     "address": "Cruquiuskade 3",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087787"
+    },
+    {
+     "address": "Cruquiuskade 17",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087788"
+    },
+    {
+     "address": "Cruquiuskade 13",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012087790"
+    },
+    {
+     "address": "Cruquiuskade 25",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087792"
+    },
+    {
+     "address": "Cruquiuskade 21",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012087794"
+    },
+    {
+     "address": "Cruquiuskade 19",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087795"
+    },
+    {
+     "address": "Cruquiuskade 31",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012087797"
+    },
+    {
+     "address": "Czaar Peterstraat 2C",
+     "use": "winkelfunctie",
+     "areaM2": 572,
+     "bagId": "0363010012115783"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087846"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087808"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087821"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087845"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012087822"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012087835"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087834"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087848"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087847"
+    },
+    {
+     "address": "Cruquiuskade 11",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087791"
+    },
+    {
+     "address": "Johannis de Rijkestraat 11",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012087779"
+    },
+    {
+     "address": "Cruquiuskade 33",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087796"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012087915"
+    },
+    {
+     "address": "Cruquiuskade 15",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087789"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087854"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012087814"
+    },
+    {
+     "address": "Johannis de Rijkestraat 7",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012087777"
+    },
+    {
+     "address": "Cruquiuskade 29",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012087798"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087872"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087859"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087866"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012087803"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087873"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087839"
+    },
+    {
+     "address": "Cruquiuskade 23",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012087793"
+    },
+    {
+     "address": "Johannis de Rijkestraat 9",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012087778"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087865"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087903"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087890"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087860"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087882"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087884"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087813"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012087887"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087893"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012087815"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012087906"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087804"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012087880"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087842"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012087885"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012087862"
+    },
+    {
+     "address": "Cornelis Vermuydenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012087818"
+    }
+   ],
+   "units": 142,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4249156214,
+     "lngLat": [
+      4.9265135,
+      52.3676095
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1018RN",
+      "addr:street": "Cornelis Vermuydenstraat",
+      "brand": "Vomar",
+      "brand:website": "https://www.vomar.nl",
+      "brand:wikidata": "Q3202837",
+      "brand:wikipedia": "nl:Vomar",
+      "name": "Vomar",
+      "opening_hours": "Mo-Sa 07:30-22:00; Su 08:00-22:00",
+      "phone": "+31 20 218 4570",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2016-06-17",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.vomar.nl/winkels/vomar-cornelis-vermuydenstraat-2-amsterdam.htm",
+      "wheelchair": "yes",
+      "wheelchair:description": "invalidenparkeerplaats in parkeergarage (betaald parkeren)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4249157032,
+     "lngLat": [
+      4.9260536,
+      52.3678545
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2C",
+      "addr:postcode": "1018PR",
+      "addr:street": "Czaar Peterstraat",
+      "branch": "Amsterdam Czaar Peter",
+      "brand": "Odin",
+      "brand:website": "https://www.odin.nl/",
+      "brand:wikidata": "Q114839627",
+      "description": "coöperatieve supermarkt",
+      "name": "Odin",
+      "opening_hours": "Mo-Sa 08:30-20:30; Su 10:00-20:00",
+      "operator": "Odin",
+      "operator:wikidata": "Q114839627",
+      "organic": "only",
+      "payment:cash": "yes",
+      "phone": "+31 20 2382552",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.odin.nl/over-odin/winkels/-182851-odin-amsterdam-czaar-peter/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4375630374,
+     "lngLat": [
+      4.9267697,
+      52.3675578
+     ],
+     "tags": {
+      "access": "customers",
+      "amenity": "parking",
+      "fee": "yes",
+      "operator": "Vomar",
+      "operator:wikidata": "Q3202837",
+      "parking": "underground",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9041249659,
+     "lngLat": [
+      4.9258975,
+      52.3675893
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2A",
+      "addr:postcode": "1018PR",
+      "addr:street": "Czaar Peterstraat",
+      "amenity": "restaurant",
+      "changing_table": "yes",
+      "check_date": "2024-11-17",
+      "diet:organic": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "only",
+      "level": "0",
+      "name": "Spirit",
+      "note": "Has buffet style option as well, pay per 100g",
+      "opening_hours": "Mo-Sa 08:00-23:00, Su 09:00-23:00",
+      "opening_hours:kitchen": "Mo-Sa 08:00-22:00, Su 09:00-22:00",
+      "organic": "only",
+      "outdoor_seating": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 737 1671",
+      "self_service": "yes",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "takeaway": "yes",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.spiritrestaurants.nl/amsterdam/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

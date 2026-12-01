@@ -1,0 +1,1442 @@
+{
+ "street": "Da Costakade",
+ "seed": "0363100012166975",
+ "members": [
+  "0363100012166975",
+  "0363100012167334",
+  "0363100012152977",
+  "0363100012152562",
+  "0363100012236917",
+  "0363100012160912",
+  "0363100012159131",
+  "0363100012163843",
+  "0363100012166084",
+  "0363100012164050",
+  "0363100012164129",
+  "0363100012157742",
+  "0363100012161828",
+  "0363100012154205",
+  "0363100012164499"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012153066 52.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012164499 (face continues: 156172)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061963",
+   "reason": "frontage 53.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012062980",
+   "reason": "frontage 42.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012064444",
+   "reason": "frontage 95.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012065246",
+   "reason": "frontage 58.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012065764",
+   "reason": "frontage 96.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012066589",
+   "reason": "frontage 38.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012067323",
+   "reason": "frontage 60.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012074481",
+   "reason": "frontage 88.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012074982",
+   "reason": "frontage 35.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012075947",
+   "reason": "frontage 37.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012076000",
+   "reason": "frontage 43.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012076436",
+   "reason": "frontage 37.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012078225",
+   "reason": "frontage 38.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012080331",
+   "reason": "frontage 60.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012081246",
+   "reason": "frontage 95.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012083574",
+   "reason": "frontage 45.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012085290",
+   "reason": "sightline to Da Costakade crosses 0363100012156172"
+  },
+  {
+   "pandId": "0363100012087403",
+   "reason": "frontage 106.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012089346",
+   "reason": "frontage 119.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012089614",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012098532",
+   "reason": "frontage 105.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012100222",
+   "reason": "sightline to Da Costakade crosses 0363100012164023"
+  },
+  {
+   "pandId": "0363100012101090",
+   "reason": "frontage 51.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012104275",
+   "reason": "frontage 88.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012109707",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012116526",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012117310",
+   "reason": "frontage 44.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012117447",
+   "reason": "frontage 63.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012117971",
+   "reason": "frontage 58.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012122240",
+   "reason": "sightline to Da Costakade crosses 0363100012085290"
+  },
+  {
+   "pandId": "0363100012125327",
+   "reason": "frontage 46.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012127426",
+   "reason": "frontage 103.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012127485",
+   "reason": "frontage 89.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012128480",
+   "reason": "frontage 49.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012129233",
+   "reason": "frontage 58.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012129802",
+   "reason": "frontage 96.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012132160",
+   "reason": "frontage 32.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012134129",
+   "reason": "frontage 113.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012138334",
+   "reason": "frontage 38.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012142733",
+   "reason": "frontage 108.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012143088",
+   "reason": "frontage 39.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012143235",
+   "reason": "frontage 97.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012144845",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012145150",
+   "reason": "frontage 59.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012149984",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012150400",
+   "reason": "frontage 116.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012150852",
+   "reason": "frontage 94.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012152051",
+   "reason": "frontage 59.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012152349",
+   "reason": "frontage 35.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012152484",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012152485",
+   "reason": "frontage 51.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012152490",
+   "reason": "frontage 170.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012152598",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012152684",
+   "reason": "frontage 173.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012152830",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012152883",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012153048",
+   "reason": "frontage 129.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012153093",
+   "reason": "frontage 137.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012153203",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012153239",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012153283",
+   "reason": "frontage 107.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012153335",
+   "reason": "frontage 129.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012153436",
+   "reason": "sightline to Da Costakade crosses 0363100012153319"
+  },
+  {
+   "pandId": "0363100012154426",
+   "reason": "frontage 40.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012155377",
+   "reason": "frontage 64.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012155422",
+   "reason": "frontage 145.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012155538",
+   "reason": "frontage 49.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012155666",
+   "reason": "frontage 85.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012156077",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156126",
+   "reason": "frontage 96.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012156131",
+   "reason": "sightline to Da Costakade crosses 0363100012152883"
+  },
+  {
+   "pandId": "0363100012156157",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156215",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156315",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156320",
+   "reason": "frontage 179.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012156454",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156758",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156892",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156901",
+   "reason": "sightline to Da Costakade crosses 0363100012152883"
+  },
+  {
+   "pandId": "0363100012156960",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156985",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012156993",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012157005",
+   "reason": "frontage 32.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157068",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012157123",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012157141",
+   "reason": "frontage 37.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157413",
+   "reason": "frontage 71.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157426",
+   "reason": "frontage 43.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157536",
+   "reason": "frontage 143.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157594",
+   "reason": "frontage 58.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157618",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012157746",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012157866",
+   "reason": "frontage 95.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012157989",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012158179",
+   "reason": "frontage 105.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012158339",
+   "reason": "frontage 87.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012158387",
+   "reason": "frontage 53.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012158490",
+   "reason": "frontage 40.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012158555",
+   "reason": "sightline to Da Costakade crosses 0363100012163177"
+  },
+  {
+   "pandId": "0363100012158603",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012158742",
+   "reason": "frontage 93.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012158752",
+   "reason": "frontage 31.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012158889",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012158909",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012158911",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012159037",
+   "reason": "frontage 69.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159117",
+   "reason": "frontage 108.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159182",
+   "reason": "sightline to Da Costakade crosses 0363100012165792"
+  },
+  {
+   "pandId": "0363100012159268",
+   "reason": "frontage 97.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159278",
+   "reason": "frontage 34.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159336",
+   "reason": "frontage 130.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159457",
+   "reason": "frontage 124.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159530",
+   "reason": "frontage 123.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162289",
+   "reason": "frontage 137.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162529",
+   "reason": "frontage 137.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159538",
+   "reason": "frontage 33.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159650",
+   "reason": "frontage 53.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159694",
+   "reason": "frontage 36.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159739",
+   "reason": "frontage 95.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012159895",
+   "reason": "frontage 53.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160273",
+   "reason": "frontage 40.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160483",
+   "reason": "frontage 67.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160568",
+   "reason": "frontage 132.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160569",
+   "reason": "frontage 132.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160704",
+   "reason": "frontage 35.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160713",
+   "reason": "frontage 149.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012160733",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012161369",
+   "reason": "frontage 49.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012161400",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012161418",
+   "reason": "frontage 118.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012161422",
+   "reason": "frontage 45.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012161568",
+   "reason": "frontage 53.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012161830",
+   "reason": "frontage 46.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162013",
+   "reason": "frontage 84.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162168",
+   "reason": "frontage 30.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162190",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012162291",
+   "reason": "sightline to Da Costakade crosses 0363100012158911"
+  },
+  {
+   "pandId": "0363100012162435",
+   "reason": "frontage 38.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162530",
+   "reason": "frontage 133.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162614",
+   "reason": "frontage 37.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162674",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012162776",
+   "reason": "frontage 35.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162782",
+   "reason": "frontage 33.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012162796",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012162870",
+   "reason": "frontage 125.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012163027",
+   "reason": "frontage 32.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012163177",
+   "reason": "sightline to Da Costakade crosses 0363100012163064"
+  },
+  {
+   "pandId": "0363100012163403",
+   "reason": "frontage 61.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012163545",
+   "reason": "frontage 136.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012163548",
+   "reason": "frontage 143.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012163874",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012163983",
+   "reason": "frontage 137.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164219",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012164247",
+   "reason": "frontage 58.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164289",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012164340",
+   "reason": "frontage 142.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164451",
+   "reason": "frontage 95.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164475",
+   "reason": "frontage 73.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164841",
+   "reason": "frontage 88.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164843",
+   "reason": "frontage 47.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012164917",
+   "reason": "frontage 53.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165174",
+   "reason": "frontage 50.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165180",
+   "reason": "frontage 76.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165198",
+   "reason": "frontage 119.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165239",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012165242",
+   "reason": "frontage 56.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165269",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012165444",
+   "reason": "frontage 95.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165505",
+   "reason": "frontage 52.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012165919",
+   "reason": "frontage 112.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166000",
+   "reason": "frontage 87.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166078",
+   "reason": "frontage 124.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166093",
+   "reason": "frontage 139.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166189",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012166246",
+   "reason": "frontage 30.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166375",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012166409",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012166462",
+   "reason": "frontage 51.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166499",
+   "reason": "frontage 77.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166551",
+   "reason": "frontage 53.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166650",
+   "reason": "frontage 113.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012168904",
+   "reason": "frontage 147.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169391",
+   "reason": "frontage 59.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169812",
+   "reason": "frontage 108.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169813",
+   "reason": "frontage 108.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169814",
+   "reason": "frontage 108.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169816",
+   "reason": "frontage 109.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169817",
+   "reason": "frontage 122.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169818",
+   "reason": "frontage 162.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169819",
+   "reason": "frontage 169.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169820",
+   "reason": "frontage 154.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169821",
+   "reason": "frontage 129.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169822",
+   "reason": "frontage 63.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169823",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012169824",
+   "reason": "frontage 48.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169825",
+   "reason": "frontage 64.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169826",
+   "reason": "frontage 60.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012169827",
+   "reason": "frontage 74.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012186296",
+   "reason": "frontage 63.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166777",
+   "reason": "frontage 111.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012166817",
+   "reason": "sightline to Da Costakade crosses 0363100012153319"
+  },
+  {
+   "pandId": "0363100012167013",
+   "reason": "sightline to Da Costakade crosses 0363100012160170"
+  },
+  {
+   "pandId": "0363100012167348",
+   "reason": "frontage 95.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012184271",
+   "reason": "frontage 93.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012184780",
+   "reason": "frontage 88.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012184865",
+   "reason": "frontage 87.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012188192",
+   "reason": "frontage 32.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012192610",
+   "reason": "frontage 96.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012193938",
+   "reason": "frontage 95.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012194179",
+   "reason": "frontage 39.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012194934",
+   "reason": "frontage 96.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012195413",
+   "reason": "sightline to Da Costakade crosses 0363100012155995"
+  },
+  {
+   "pandId": "0363100012196685",
+   "reason": "frontage 33.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012196945",
+   "reason": "frontage 31.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012197182",
+   "reason": "frontage 115.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012197285",
+   "reason": "frontage 102.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012197627",
+   "reason": "frontage 34.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012198875",
+   "reason": "frontage 32.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012199375",
+   "reason": "frontage 40.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012201941",
+   "reason": "frontage 90.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012202690",
+   "reason": "frontage 76.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012203639",
+   "reason": "frontage 35.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012203675",
+   "reason": "frontage 125.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012204273",
+   "reason": "frontage 31.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012206277",
+   "reason": "frontage 108.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012208420",
+   "reason": "sightline to Da Costakade crosses 0363100012164129"
+  },
+  {
+   "pandId": "0363100012209222",
+   "reason": "frontage 113.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012212729",
+   "reason": "frontage 108.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012212788",
+   "reason": "frontage 117.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012214118",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012217801",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012221704",
+   "reason": "frontage 98.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012223314",
+   "reason": "frontage 33.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012223494",
+   "reason": "frontage 127.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012223495",
+   "reason": "frontage 129.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012223988",
+   "reason": "frontage 39.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012227008",
+   "reason": "frontage 92.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012231386",
+   "reason": "frontage 116.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012233491",
+   "reason": "frontage 113.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012234277",
+   "reason": "frontage 77.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012235892",
+   "reason": "frontage 95.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012235901",
+   "reason": "frontage 87.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012235971",
+   "reason": "frontage 137.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236016",
+   "reason": "frontage 137.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236122",
+   "reason": "frontage 138.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236141",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012236191",
+   "reason": "frontage 138.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236194",
+   "reason": "sightline to Da Costakade crosses 0363100012160170"
+  },
+  {
+   "pandId": "0363100012236262",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012236315",
+   "reason": "frontage 96.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236458",
+   "reason": "frontage 117.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236476",
+   "reason": "frontage 51.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236605",
+   "reason": "sightline to Da Costakade crosses 0363100012236332"
+  },
+  {
+   "pandId": "0363100012236628",
+   "reason": "frontage 35.0 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236641",
+   "reason": "frontage 79.3 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236663",
+   "reason": "frontage 87.5 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236674",
+   "reason": "frontage 92.9 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236681",
+   "reason": "frontage 31.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236806",
+   "reason": "frontage 123.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012236815",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012236836",
+   "reason": "sightline to Da Costakade crosses 0363100012161162"
+  },
+  {
+   "pandId": "0363100012236993",
+   "reason": "frontage 51.7 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012237152",
+   "reason": "frontage 35.2 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012237167",
+   "reason": "frontage 88.1 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012237236",
+   "reason": "frontage 54.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012237291",
+   "reason": "sightline to Da Costakade crosses 0363100012161678"
+  },
+  {
+   "pandId": "0363100012237292",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012237300",
+   "reason": "frontage 88.4 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012237383",
+   "reason": "frontage 117.6 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012570817",
+   "reason": "frontage 33.8 m from Da Costakade"
+  },
+  {
+   "pandId": "0363100012571959",
+   "reason": "no frontage on Da Costakade: No footprint edge faces Da Costakade"
+  },
+  {
+   "pandId": "0363100012077314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081167",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153145",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153319",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154336",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156054",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156735",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158443",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160415",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161162",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161223",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161304",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161678",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161865",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164014",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164023",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165154",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166335",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166516",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166685",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166736",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167295",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236332",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236796",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012166975",
+   "alongM": 0,
+   "widthM": 12.69,
+   "eavesM": 13.37,
+   "roofMaxM": 18.75,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167334",
+   "alongM": 9.55,
+   "widthM": 6.41,
+   "eavesM": 14.25,
+   "roofMaxM": 20.48,
+   "storeys3dbag": 0,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152977",
+   "alongM": 15.85,
+   "widthM": 6.22,
+   "eavesM": 14.35,
+   "roofMaxM": 20.13,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152562",
+   "alongM": 21.69,
+   "widthM": 5.48,
+   "eavesM": 17.58,
+   "roofMaxM": 17.95,
+   "storeys3dbag": 0,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236917",
+   "alongM": 27.61,
+   "widthM": 6.41,
+   "eavesM": 13.94,
+   "roofMaxM": 17.84,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160912",
+   "alongM": 33.78,
+   "widthM": 5.99,
+   "eavesM": 17.09,
+   "roofMaxM": 17.74,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159131",
+   "alongM": 39.69,
+   "widthM": 5.91,
+   "eavesM": 14.02,
+   "roofMaxM": 17.81,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163843",
+   "alongM": 45.6,
+   "widthM": 6.07,
+   "eavesM": 13.71,
+   "roofMaxM": 17.2,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166084",
+   "alongM": 51.54,
+   "widthM": 6,
+   "eavesM": 16.2,
+   "roofMaxM": 16.89,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164050",
+   "alongM": 57.41,
+   "widthM": 6.01,
+   "eavesM": 16.66,
+   "roofMaxM": 17.42,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164129",
+   "alongM": 63.28,
+   "widthM": 6.07,
+   "eavesM": 13.95,
+   "roofMaxM": 17.57,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157742",
+   "alongM": 69.11,
+   "widthM": 5.99,
+   "eavesM": 16.75,
+   "roofMaxM": 16.97,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161828",
+   "alongM": 74.88,
+   "widthM": 6.06,
+   "eavesM": 13.82,
+   "roofMaxM": 16.92,
+   "storeys3dbag": 0,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154205",
+   "alongM": 81.08,
+   "widthM": 6.97,
+   "eavesM": 13.54,
+   "roofMaxM": 16.91,
+   "storeys3dbag": 0,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164499",
+   "alongM": 87.62,
+   "widthM": 6.89,
+   "eavesM": 13.51,
+   "roofMaxM": 16.88,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  }
+ ]
+}

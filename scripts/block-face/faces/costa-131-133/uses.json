@@ -1,0 +1,27 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161724",
+   "addresses": [
+    "Da Costastraat 131"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153628",
+   "addresses": [
+    "Da Costastraat 133"
+   ],
+   "groundUnits": [],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

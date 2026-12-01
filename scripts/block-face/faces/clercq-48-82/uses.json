@@ -1,0 +1,403 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012076749",
+   "addresses": [
+    "De Clercqstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000617016"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130345",
+   "addresses": [
+    "De Clercqstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000617008"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077995",
+   "addresses": [
+    "De Clercqstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 76-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000957605"
+    },
+    {
+     "address": "De Clercqstraat 76-H",
+     "use": "winkelfunctie",
+     "areaM2": 335,
+     "bagId": "0363010012105847"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096164",
+   "addresses": [
+    "De Clercqstraat 74"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809245837,
+     "lngLat": [
+      4.8689691,
+      52.3707829
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74H",
+      "addr:postcode": "1052NK",
+      "addr:street": "De Clercqstraat",
+      "name": "About Lifestyle",
+      "phone": "+31 20 7867882",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://aboutlifestyle.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012129992",
+   "addresses": [
+    "De Clercqstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 72-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000616989"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064291",
+   "addresses": [
+    "De Clercqstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 70-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000616981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081848",
+   "addresses": [
+    "De Clercqstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000616973"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089902",
+   "addresses": [
+    "De Clercqstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 66-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001001347"
+    },
+    {
+     "address": "De Clercqstraat 66-H",
+     "use": "gezondheidszorgfunctie,winkelfunctie",
+     "areaM2": 267,
+     "bagId": "0363010011291142"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079850",
+   "addresses": [
+    "De Clercqstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 64-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010000616959"
+    },
+    {
+     "address": "De Clercqstraat 64-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012075774"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086480",
+   "addresses": [
+    "De Clercqstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 62-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012085176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088573",
+   "addresses": [
+    "De Clercqstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 60-H",
+     "use": "winkelfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000616944"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135474",
+   "addresses": [
+    "De Clercqstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 58-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000616926"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077976",
+   "addresses": [
+    "De Clercqstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 56-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000616922"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068916",
+   "addresses": [
+    "De Clercqstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 54-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000616918"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809238855,
+     "lngLat": [
+      4.8697989,
+      52.3709539
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54-H",
+      "addr:postcode": "1052NH",
+      "addr:street": "De Clercqstraat",
+      "branch": "Amsterdam West",
+      "brand": "Makker",
+      "brand:website": "https://makker.nl",
+      "brand:wikidata": "Q137169736",
+      "email": "amsterdam.west@makker.nl",
+      "name": "Makker",
+      "opening_hours": "Mo-Fr 09:00-17:30; Sa 09:00-15:00",
+      "phone": "+31 20 787 1327",
+      "shop": "hearing_aids",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://makker.nl/Amsterdam-west/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237383",
+   "addresses": [
+    "De Clercqstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 52-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000616914"
+    },
+    {
+     "address": "De Clercqstraat 52",
+     "use": "logiesfunctie",
+     "areaM2": 496,
+     "bagId": "0363010001986994"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165919",
+   "addresses": [
+    "De Clercqstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 50-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000616907"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809236856,
+     "lngLat": [
+      4.869999,
+      52.3710163
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50-1",
+      "addr:postcode": "1052NH",
+      "addr:street": "De Clercqstraat",
+      "cuisine": "coffee_shop",
+      "diet:vegan": "only",
+      "diet:vegetarian": "yes",
+      "disused:shop": "cafe",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153283",
+   "addresses": [
+    "De Clercqstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000616903"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809235382,
+     "lngLat": [
+      4.8700981,
+      52.3710179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48-H",
+      "addr:postcode": "1052NH",
+      "addr:street": "De Clercqstraat",
+      "description": "motorkleding en -accessoires",
+      "name": "Rusty Gold",
+      "phone": "+31 20 737 2751",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.rustygold.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

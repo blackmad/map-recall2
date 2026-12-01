@@ -1,0 +1,178 @@
+{
+ "street": "Conradstraat",
+ "seed": "0363100012180725",
+ "members": [
+  "0363100012180726",
+  "0363100012180725",
+  "0363100012180730"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180726 (face continues: 180714 180721 180718 180717 180716 180715 180720 180719 180724 180723 180727)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180730 (face continues: 180732 180731 169767 169766 169765 180750 169764 180748)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169170",
+   "reason": "frontage 50.9 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170701",
+   "reason": "sightline to Conradstraat crosses 0363100012170577"
+  },
+  {
+   "pandId": "0363100012180722",
+   "reason": "sightline to Conradstraat crosses 0363100012180714"
+  },
+  {
+   "pandId": "0363100012180728",
+   "reason": "sightline to Conradstraat crosses 0363100012180716"
+  },
+  {
+   "pandId": "0363100012169763",
+   "reason": "sightline to Conradstraat crosses 0363100012180744"
+  },
+  {
+   "pandId": "0363100012180741",
+   "reason": "no frontage on Conradstraat: No footprint edge faces Conradstraat"
+  },
+  {
+   "pandId": "0363100012170569",
+   "reason": "frontage 86.0 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170570",
+   "reason": "frontage 86.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170571",
+   "reason": "frontage 86.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170572",
+   "reason": "frontage 101.4 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170573",
+   "reason": "frontage 122.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180705",
+   "reason": "frontage 101.0 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180706",
+   "reason": "frontage 100.7 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180708",
+   "reason": "frontage 85.8 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180709",
+   "reason": "frontage 101.7 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180710",
+   "reason": "frontage 85.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180711",
+   "reason": "frontage 100.9 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180712",
+   "reason": "frontage 85.5 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180713",
+   "reason": "frontage 95.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180729",
+   "reason": "sightline to Conradstraat crosses 0363100012180727"
+  },
+  {
+   "pandId": "0363100012180733",
+   "reason": "sightline to Conradstraat crosses 0363100012169767"
+  },
+  {
+   "pandId": "0363100012180747",
+   "reason": "sightline to Conradstraat crosses 0363100012180745"
+  },
+  {
+   "pandId": "0363100012238656",
+   "reason": "frontage 49.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012254087",
+   "reason": "frontage 88.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012169769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170265",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180736",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180738",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180752",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180726",
+   "alongM": -2.82,
+   "widthM": 2.82,
+   "eavesM": 2.54,
+   "roofMaxM": 2.55,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180725",
+   "alongM": 0,
+   "widthM": 2.82,
+   "eavesM": 2.53,
+   "roofMaxM": 2.54,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180730",
+   "alongM": 2.82,
+   "widthM": 2.82,
+   "eavesM": 2.54,
+   "roofMaxM": 2.55,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

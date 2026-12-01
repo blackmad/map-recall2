@@ -1,0 +1,110 @@
+{
+ "street": "Kostverlorenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012090341",
+   "addresses": [
+    "Kostverlorenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000710803"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113514",
+   "addresses": [
+    "Kostverlorenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000710795"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087893",
+   "addresses": [
+    "Kostverlorenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000710787"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131677",
+   "addresses": [
+    "Kostverlorenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000710779"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096031",
+   "addresses": [
+    "Kostverlorenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000710771"
+    },
+    {
+     "address": "Kostverlorenstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012064184"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12033366007,
+     "lngLat": [
+      4.8743556,
+      52.3788643
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  }
+ ]
+}

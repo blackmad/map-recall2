@@ -1,0 +1,41 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152665",
+   "addresses": [
+    "Da Costakade 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 15-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000613130"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164290",
+   "addresses": [
+    "Da Costakade 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 17-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000613134"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

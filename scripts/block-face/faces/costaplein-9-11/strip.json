@@ -1,0 +1,127 @@
+{
+ "face": "costaplein-9-11",
+ "image": "staging/block-face/costaplein-9-11/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 490,
+ "height": 672,
+ "groundNAP": 0.355,
+ "heightM": 16.81,
+ "frame": {
+  "midRD": [
+   120030.4926875,
+   487076.876
+  ],
+  "uRD": [
+   -0.37145823672916023,
+   -0.9284496638838657
+  ],
+  "nRD": [
+   -0.9284496638838657,
+   0.37145823672916023
+  ]
+ },
+ "x0M": -6.15,
+ "x1M": 6.09,
+ "date": "2023-01-10",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012098532",
+   "x0M": -6.15,
+   "x1M": 0.03,
+   "px": [
+    0,
+    247
+   ],
+   "date": "2023-01-10",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002921_pano_0015_000223",
+     "timestamp": "2023-01-10T10:52:07.796720Z",
+     "distanceM": 15.5,
+     "obliquityDeg": 3.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002921_pano_0015_000224",
+     "timestamp": "2023-01-10T10:52:09.046850Z",
+     "distanceM": 14.6,
+     "obliquityDeg": 16.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002921_pano_0015_000222",
+     "timestamp": "2023-01-10T10:52:06.556660Z",
+     "distanceM": 17.7,
+     "obliquityDeg": 20,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012127426",
+   "x0M": 0.03,
+   "x1M": 6.09,
+   "px": [
+    247,
+    489
+   ],
+   "date": "2023-01-10",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002921_pano_0015_000223",
+     "timestamp": "2023-01-10T10:52:07.796720Z",
+     "distanceM": 15.7,
+     "obliquityDeg": 7.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002921_pano_0015_000222",
+     "timestamp": "2023-01-10T10:52:06.556660Z",
+     "distanceM": 16,
+     "obliquityDeg": 11.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002921_pano_0015_000224",
+     "timestamp": "2023-01-10T10:52:09.046850Z",
+     "distanceM": 16.8,
+     "obliquityDeg": 25.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2023-01-10": 2,
+  "2016-08-03": 2,
+  "2018-06-13": 0,
+  "2022-05-02": 0,
+  "2025-07-03": 0,
+  "2024-11-29": 0,
+  "2021-12-31": 0,
+  "2021-03-24": 0,
+  "2019-04-30": 0,
+  "2020-05-11": 0,
+  "2023-01-12": 0,
+  "2017-04-26": 0,
+  "2022-04-29": 0,
+  "2019-01-09": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

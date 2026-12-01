@@ -1,0 +1,57 @@
+{
+ "street": "Van Oldenbarneveldtplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158973",
+   "addresses": [
+    "Van Oldenbarneveldtplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 10-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000843699"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160890",
+   "addresses": [
+    "Van Oldenbarneveldtplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 8-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000843690"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153301",
+   "addresses": [
+    "Van Oldenbarneveldtplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 6-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000843681"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

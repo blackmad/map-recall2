@@ -1,0 +1,512 @@
+{
+ "street": "Jacob Catskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164768",
+   "addresses": [
+    "Jacob Catskade 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 3-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000679013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167349",
+   "addresses": [
+    "Jacob Catskade 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 5-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000679022"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161435",
+   "addresses": [
+    "Jacob Catskade 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 7-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000679031"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12162303903,
+     "lngLat": [
+      4.8784603,
+      52.3813665
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165359",
+   "addresses": [
+    "Jacob Catskade 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 9-H",
+     "use": "industriefunctie",
+     "areaM2": 82,
+     "bagId": "0363010000679040"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140158",
+   "addresses": [
+    "Jacob Catskade 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 907,
+     "bagId": "0363010000679049"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156992",
+   "addresses": [
+    "Jacob Catskade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 13-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000679058"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159543",
+   "addresses": [
+    "Jacob Catskade 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 15-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000679067"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165966",
+   "addresses": [
+    "Jacob Catskade 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 17-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000679075"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153461",
+   "addresses": [
+    "Jacob Catskade 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 19-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000679082"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12162299772,
+     "lngLat": [
+      4.8779762,
+      52.3812551
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "operator": "Gemeente Amsterdam",
+      "ref": "16026",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153587",
+   "addresses": [
+    "Jacob Catskade 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 21-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000679090"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160555",
+   "addresses": [
+    "Jacob Catskade 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 23-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000679098"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161155",
+   "addresses": [
+    "Jacob Catskade 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 25-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000679106"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158067",
+   "addresses": [
+    "Jacob Catskade 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 27-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000679114"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167114",
+   "addresses": [
+    "Jacob Catskade 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 29-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000679122"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152967",
+   "addresses": [
+    "Jacob Catskade 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 31-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000679130"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12162319222,
+     "lngLat": [
+      4.8774444,
+      52.3811271
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237234",
+   "addresses": [
+    "Jacob Catskade 33",
+    "Jacob Catskade 35A",
+    "Jacob Catskade 35C",
+    "Jacob Catskade 35E",
+    "Jacob Catskade 35B",
+    "Jacob Catskade 35D",
+    "Jacob Catskade 35F",
+    "Jacob Catskade 35",
+    "Jacob Catskade 35G",
+    "Jacob Catskade 35H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 33-H",
+     "use": "industriefunctie",
+     "areaM2": 195,
+     "bagId": "0363010000679139"
+    },
+    {
+     "address": "Jacob Catskade 35A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000679140"
+    },
+    {
+     "address": "Jacob Catskade 35C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000679141"
+    },
+    {
+     "address": "Jacob Catskade 35E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000679142"
+    },
+    {
+     "address": "Jacob Catskade 35B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000679148"
+    },
+    {
+     "address": "Jacob Catskade 35D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000679149"
+    },
+    {
+     "address": "Jacob Catskade 35F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000679150"
+    },
+    {
+     "address": "Jacob Catskade 35-H",
+     "use": "industriefunctie",
+     "areaM2": 97,
+     "bagId": "0363010001005563"
+    },
+    {
+     "address": "Jacob Catskade 33",
+     "use": "industriefunctie",
+     "areaM2": 302,
+     "bagId": "0363010012062509"
+    },
+    {
+     "address": "Jacob Catskade 35G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012062510"
+    },
+    {
+     "address": "Jacob Catskade 35H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012062512"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12162303904,
+     "lngLat": [
+      4.8773964,
+      52.3810524
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "Klein & co"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12162319222,
+     "lngLat": [
+      4.8774444,
+      52.3811271
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241620",
+   "addresses": [
+    "Jacob Catskade 37",
+    "Jacob Catskade 37A",
+    "Jacob Catskade 37C",
+    "Jacob Catskade 37B",
+    "Jacob Catskade 37E",
+    "Jacob Catskade 37D",
+    "Jacob Catskade 39",
+    "Jacob Catskade 39A",
+    "Jacob Catskade 39C",
+    "Jacob Catskade 39B",
+    "Jacob Catskade 39E",
+    "Jacob Catskade 39D",
+    "Jacob Catskade 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Catskade 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 581,
+     "bagId": "0363010000679156"
+    },
+    {
+     "address": "Jacob Catskade 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005564"
+    },
+    {
+     "address": "Jacob Catskade 41-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005565"
+    },
+    {
+     "address": "Jacob Catskade 39A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012075379"
+    },
+    {
+     "address": "Jacob Catskade 37A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012075380"
+    },
+    {
+     "address": "Jacob Catskade 39C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012075381"
+    },
+    {
+     "address": "Jacob Catskade 39B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012075382"
+    },
+    {
+     "address": "Jacob Catskade 39E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012075383"
+    },
+    {
+     "address": "Jacob Catskade 39D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012075384"
+    },
+    {
+     "address": "Jacob Catskade 37C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012075385"
+    },
+    {
+     "address": "Jacob Catskade 37B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012075386"
+    },
+    {
+     "address": "Jacob Catskade 37E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012075387"
+    },
+    {
+     "address": "Jacob Catskade 37D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012075388"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  }
+ ]
+}

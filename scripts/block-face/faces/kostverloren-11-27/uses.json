@@ -1,0 +1,263 @@
+{
+ "street": "Kostverlorenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012128414",
+   "addresses": [
+    "Kostverlorenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000710775"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809572110,
+     "lngLat": [
+      4.8741366,
+      52.3785962
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1052GS",
+      "addr:street": "Kostverlorenstraat",
+      "amenity": "cafe",
+      "contact:instagram": "westerperk",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "WesterPerk Coffee & Shop",
+      "opening_hours": "Mo-Fr 07:30-16:00; Sa 08:00-16:00; Su 09:00-16:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "toilets:access": "customers",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13410991117,
+     "lngLat": [
+      4.8742529,
+      52.378622
+     ],
+     "tags": {
+      "amenity": "car_rental",
+      "operator": "Greenwheels"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012141769",
+   "addresses": [
+    "Kostverlorenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000710783"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110423",
+   "addresses": [
+    "Kostverlorenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000710791"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12033345340,
+     "lngLat": [
+      4.8740555,
+      52.3787146
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012106424",
+   "addresses": [
+    "Kostverlorenstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000710799"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093244",
+   "addresses": [
+    "Kostverlorenstraat 19A",
+    "Kostverlorenstraat 19B",
+    "Kostverlorenstraat 19C",
+    "Kostverlorenstraat 19D",
+    "Kostverlorenstraat 19E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 19A",
+     "use": "industriefunctie",
+     "areaM2": 260,
+     "bagId": "0363010001009178"
+    },
+    {
+     "address": "Kostverlorenstraat 19B",
+     "use": "industriefunctie",
+     "areaM2": 189,
+     "bagId": "0363010001009181"
+    },
+    {
+     "address": "Kostverlorenstraat 19C",
+     "use": "industriefunctie",
+     "areaM2": 179,
+     "bagId": "0363010001009182"
+    },
+    {
+     "address": "Kostverlorenstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010001009183"
+    },
+    {
+     "address": "Kostverlorenstraat 19A",
+     "use": "kantoorfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012105508"
+    },
+    {
+     "address": "Kostverlorenstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010012105509"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12033368114,
+     "lngLat": [
+      4.8738104,
+      52.3786994
+     ],
+     "tags": {
+      "amenity": "clock"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012104326",
+   "addresses": [
+    "Kostverlorenstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000710812"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098975",
+   "addresses": [
+    "Kostverlorenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000710820"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104580",
+   "addresses": [
+    "Kostverlorenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000710828"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076887",
+   "addresses": [
+    "Kostverlorenstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001005614"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

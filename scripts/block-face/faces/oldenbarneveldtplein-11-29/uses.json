@@ -1,0 +1,186 @@
+{
+ "street": "Van Oldenbarneveldtplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157062",
+   "addresses": [
+    "Van Oldenbarneveldtplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 11-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000843704"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156798",
+   "addresses": [
+    "Van Oldenbarneveldtplein 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 13-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000843708"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161428",
+   "addresses": [
+    "Van Oldenbarneveldtplein 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 15-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001003099"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153313",
+   "addresses": [
+    "Van Oldenbarneveldtplein 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 17-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000843717"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 17-O",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000843718"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131801",
+   "addresses": [
+    "Van Oldenbarneveldtplein 19A",
+    "Van Oldenbarneveldtplein 19B",
+    "Van Oldenbarneveldtplein 21A",
+    "Van Oldenbarneveldtplein 21B",
+    "Van Oldenbarneveldtplein 21C",
+    "Van Oldenbarneveldtplein 23A",
+    "Van Oldenbarneveldtplein 23B",
+    "Van Oldenbarneveldtplein 25A",
+    "Van Oldenbarneveldtplein 25B",
+    "Van Oldenbarneveldtplein 27A",
+    "Van Oldenbarneveldtplein 27B",
+    "Van Oldenbarneveldtplein 27C",
+    "Van Oldenbarneveldtplein 29A",
+    "Van Oldenbarneveldtplein 29B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 19A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954333"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 19B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954334"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 21A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954335"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 21B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000954336"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 21C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000954337"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 23A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000954338"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 23B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000954339"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 25A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000954340"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 25B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000954341"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 27A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000954342"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 27B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000954343"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 27C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000954344"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 29A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954345"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 29B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000954346"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

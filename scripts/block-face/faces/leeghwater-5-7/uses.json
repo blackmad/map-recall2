@@ -1,0 +1,40 @@
+{
+ "street": "Eerste Leeghwaterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180865",
+   "addresses": [
+    "Eerste Leeghwaterstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Leeghwaterstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547362"
+    },
+    {
+     "address": "Blankenstraat 254",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012089894"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180860",
+   "addresses": [
+    "Eerste Leeghwaterstraat 7"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

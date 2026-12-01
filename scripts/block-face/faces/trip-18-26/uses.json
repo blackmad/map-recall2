@@ -1,0 +1,107 @@
+{
+ "street": "Lodewijk Tripstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165930",
+   "addresses": [
+    "Lodewijk Tripstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000726980"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153310",
+   "addresses": [
+    "Lodewijk Tripstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726976"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159141",
+   "addresses": [
+    "Lodewijk Tripstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000726972"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167042",
+   "addresses": [
+    "Lodewijk Tripstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000726968"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12162315963,
+     "lngLat": [
+      4.8764932,
+      52.3805496
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165411",
+   "addresses": [
+    "Lodewijk Tripstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000726960"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170637",
+   "addresses": [
+    "Blankenstraat 91A",
+    "Blankenstraat 91B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000587344"
+    },
+    {
+     "address": "Blankenstraat 91B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000587345"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170642",
+   "addresses": [
+    "Blankenstraat 93",
+    "Blankenstraat 93A",
+    "Blankenstraat 93B",
+    "Blankenstraat 93C",
+    "Blankenstraat 93D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587347"
+    },
+    {
+     "address": "Blankenstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010011909543"
+    },
+    {
+     "address": "Blankenstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909544"
+    },
+    {
+     "address": "Blankenstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909545"
+    },
+    {
+     "address": "Blankenstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909546"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185579",
+   "addresses": [
+    "Blankenstraat 95",
+    "Blankenstraat 95A",
+    "Blankenstraat 95B",
+    "Blankenstraat 95C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 95-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000587352"
+    },
+    {
+     "address": "Blankenstraat 95-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000587353"
+    },
+    {
+     "address": "Blankenstraat 95B",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012063027"
+    },
+    {
+     "address": "Blankenstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012078450"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185580",
+   "addresses": [
+    "Blankenstraat 97",
+    "Blankenstraat 97A",
+    "Blankenstraat 97B",
+    "Blankenstraat 97C",
+    "Blankenstraat 97D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000587357"
+    },
+    {
+     "address": "Blankenstraat 97A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010011909529"
+    },
+    {
+     "address": "Blankenstraat 97B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909531"
+    },
+    {
+     "address": "Blankenstraat 97C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909532"
+    },
+    {
+     "address": "Blankenstraat 97D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011909533"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

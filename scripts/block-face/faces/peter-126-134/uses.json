@@ -1,0 +1,270 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170705",
+   "addresses": [
+    "Czaar Peterstraat 134",
+    "Czaar Peterstraat 134A",
+    "Czaar Peterstraat 134D",
+    "Czaar Peterstraat 134B",
+    "Czaar Peterstraat 134C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 134-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000612854"
+    },
+    {
+     "address": "Czaar Peterstraat 134A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012027934"
+    },
+    {
+     "address": "Czaar Peterstraat 134D",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012027935"
+    },
+    {
+     "address": "Czaar Peterstraat 134B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012027936"
+    },
+    {
+     "address": "Czaar Peterstraat 134C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012027937"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180843",
+   "addresses": [
+    "Czaar Peterstraat 132",
+    "Czaar Peterstraat 132B",
+    "Czaar Peterstraat 132G",
+    "Czaar Peterstraat 132D",
+    "Czaar Peterstraat 132F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 132-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000612850"
+    },
+    {
+     "address": "Czaar Peterstraat 132B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027928"
+    },
+    {
+     "address": "Czaar Peterstraat 132G",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012027930"
+    },
+    {
+     "address": "Czaar Peterstraat 132D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027931"
+    },
+    {
+     "address": "Czaar Peterstraat 132F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027933"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180842",
+   "addresses": [
+    "Czaar Peterstraat 130",
+    "Czaar Peterstraat 132A",
+    "Czaar Peterstraat 132E",
+    "Czaar Peterstraat 132C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000612846"
+    },
+    {
+     "address": "Czaar Peterstraat 130",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012027926"
+    },
+    {
+     "address": "Czaar Peterstraat 132A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027927"
+    },
+    {
+     "address": "Czaar Peterstraat 132E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027929"
+    },
+    {
+     "address": "Czaar Peterstraat 132C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012064997"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2415190890,
+     "lngLat": [
+      4.9301381,
+      52.3703421
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "130",
+      "addr:postcode": "1018PV",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Kaffa",
+      "shop": "coffee",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://kaffakoffie.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180841",
+   "addresses": [
+    "Czaar Peterstraat 126D",
+    "Czaar Peterstraat 126B",
+    "Czaar Peterstraat 126F",
+    "Czaar Peterstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 126D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027919"
+    },
+    {
+     "address": "Czaar Peterstraat 126B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012027922"
+    },
+    {
+     "address": "Czaar Peterstraat 128",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012027925"
+    },
+    {
+     "address": "Czaar Peterstraat 126F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012027924"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180840",
+   "addresses": [
+    "Czaar Peterstraat 126",
+    "Czaar Peterstraat 126C",
+    "Czaar Peterstraat 126G",
+    "Czaar Peterstraat 126A",
+    "Czaar Peterstraat 126E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 126-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000612837"
+    },
+    {
+     "address": "Czaar Peterstraat 126C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012027918"
+    },
+    {
+     "address": "Czaar Peterstraat 126G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012027920"
+    },
+    {
+     "address": "Czaar Peterstraat 126A",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012027921"
+    },
+    {
+     "address": "Czaar Peterstraat 126E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012027923"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2415190892,
+     "lngLat": [
+      4.9300075,
+      52.3702966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "126A",
+      "addr:postcode": "1018PV",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Haare Majes",
+      "phone": "+31 20 620 60 70",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://haaremajes.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

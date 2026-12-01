@@ -1,0 +1,248 @@
+{
+ "street": "Frederik Hendrikplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012110530",
+   "addresses": [
+    "Frederik Hendrikplantsoen 42A",
+    "Frederik Hendrikplantsoen 42D",
+    "Frederik Hendrikplantsoen 42E",
+    "Frederik Hendrikplantsoen 42B",
+    "Frederik Hendrikplantsoen 42C",
+    "Frederik Hendrikplantsoen 44D",
+    "Frederik Hendrikplantsoen 44B",
+    "Frederik Hendrikplantsoen 44C",
+    "Frederik Hendrikplantsoen 44A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 42A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000639237"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 44D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000639245"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 42D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000639240"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 44B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639243"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 42E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000639241"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 42B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000639238"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 44C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639244"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 44A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639242"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 42C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000639239"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068498",
+   "addresses": [
+    "Frederik Hendrikplantsoen 38A",
+    "Frederik Hendrikplantsoen 38E",
+    "Frederik Hendrikplantsoen 38B",
+    "Frederik Hendrikplantsoen 38C",
+    "Frederik Hendrikplantsoen 38D",
+    "Frederik Hendrikplantsoen 40A",
+    "Frederik Hendrikplantsoen 40C",
+    "Frederik Hendrikplantsoen 40E",
+    "Frederik Hendrikplantsoen 40G",
+    "Frederik Hendrikplantsoen 40K",
+    "Frederik Hendrikplantsoen 40H",
+    "Frederik Hendrikplantsoen 40L",
+    "Frederik Hendrikplantsoen 40D",
+    "Frederik Hendrikplantsoen 40F",
+    "Frederik Hendrikplantsoen 40B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 38A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000639224"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000639229"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000639231"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000639233"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40G",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000639235"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40K",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000639236"
+    },
+    {
+     "address": "Lodewijk Tripstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000726892"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000988537"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40L",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000988538"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 38E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000639228"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 38B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639225"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639232"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40F",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639234"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 40B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639230"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 38C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639226"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 38D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000639227"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211049591,
+     "lngLat": [
+      4.8767762,
+      52.3797683
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "underground": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    },
+    {
+     "type": "node",
+     "id": 11211049592,
+     "lngLat": [
+      4.8767661,
+      52.379785
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "underground": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 11211049593,
+     "lngLat": [
+      4.8767533,
+      52.3797992
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

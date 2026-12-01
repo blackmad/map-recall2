@@ -1,0 +1,435 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158497",
+   "addresses": [
+    "Da Costastraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000614030"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153613",
+   "addresses": [
+    "Da Costastraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000614035"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164805",
+   "addresses": [
+    "Da Costastraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000614044"
+    },
+    {
+     "address": "Da Costastraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012101799"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157393",
+   "addresses": [
+    "Da Costastraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000614054"
+    },
+    {
+     "address": "Da Costastraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012111613"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166588",
+   "addresses": [
+    "Da Costastraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000614062"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166587",
+   "addresses": [
+    "Da Costastraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000614067"
+    },
+    {
+     "address": "Da Costastraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012169620"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164150",
+   "addresses": [
+    "Da Costastraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000614079"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161265",
+   "addresses": [
+    "Da Costastraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 51-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000614092"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154346",
+   "addresses": [
+    "Da Costastraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000614104"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167024",
+   "addresses": [
+    "Da Costastraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000614112"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167025",
+   "addresses": [
+    "Da Costastraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000614121"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156446",
+   "addresses": [
+    "Da Costastraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000614129"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153000",
+   "addresses": [
+    "Da Costastraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000614134"
+    },
+    {
+     "address": "Da Costastraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012603688"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165988",
+   "addresses": [
+    "Da Costastraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001983144"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165783",
+   "addresses": [
+    "Da Costastraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000614141"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159634",
+   "addresses": [
+    "Da Costastraat 67C",
+    "Da Costastraat 67A",
+    "Da Costastraat 67B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000614153"
+    },
+    {
+     "address": "Da Costastraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010003696032"
+    },
+    {
+     "address": "Da Costastraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010003696033"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163832",
+   "addresses": [
+    "Da Costastraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000948744"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166625",
+   "addresses": [
+    "Da Costastraat 71C",
+    "Da Costastraat 71A",
+    "Da Costastraat 71B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000614169"
+    },
+    {
+     "address": "Da Costastraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010003685075"
+    },
+    {
+     "address": "Da Costastraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010003685077"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164420",
+   "addresses": [
+    "Da Costastraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000614174"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161656",
+   "addresses": [
+    "Da Costastraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000614184"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157590",
+   "addresses": [
+    "Da Costastraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000614193"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153311",
+   "addresses": [
+    "Da Costastraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000614204"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159360",
+   "addresses": [
+    "Da Costastraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 81-O",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000614216"
+    },
+    {
+     "address": "Da Costastraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000614215"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

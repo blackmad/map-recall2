@@ -1,0 +1,145 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163943",
+   "addresses": [
+    "Da Costakade 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 44-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000613216"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161865",
+   "addresses": [
+    "Da Costakade 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 42-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000613210"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 268768175,
+     "lngLat": [
+      4.8715082,
+      52.3707513
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165154",
+   "addresses": [
+    "Da Costakade 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 40-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000613203"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161162",
+   "addresses": [
+    "Da Costakade 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 38-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000613196"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161678",
+   "addresses": [
+    "Da Costakade 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 36-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000613189"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160170",
+   "addresses": [
+    "Da Costakade 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 34-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000613181"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166685",
+   "addresses": [
+    "Da Costakade 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 29",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000616856"
+    },
+    {
+     "address": "De Clercqstraat 33",
+     "use": "winkelfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000616862"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

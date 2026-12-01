@@ -1,0 +1,197 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180812",
+   "addresses": [
+    "Blankenstraat 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 175-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000587520"
+    },
+    {
+     "address": "Czaar Peterstraat 174-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000977898"
+    },
+    {
+     "address": "Czaar Peterstraat 174-1",
+     "use": "kantoorfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001993880"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4232359403,
+     "lngLat": [
+      4.9314796,
+      52.3711714
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Counter"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180799",
+   "addresses": [
+    "Blankenstraat 177A",
+    "Blankenstraat 177B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 177A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001007800"
+    },
+    {
+     "address": "Blankenstraat 177B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001007801"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180804",
+   "addresses": [
+    "Blankenstraat 179",
+    "Blankenstraat 181E",
+    "Blankenstraat 181F",
+    "Blankenstraat 181A",
+    "Blankenstraat 181B",
+    "Blankenstraat 181C",
+    "Blankenstraat 181D",
+    "Blankenstraat 183",
+    "Blankenstraat 185",
+    "Blankenstraat 187C",
+    "Blankenstraat 187D",
+    "Blankenstraat 187E",
+    "Blankenstraat 187A",
+    "Blankenstraat 187B",
+    "Blankenstraat 187F",
+    "Blankenstraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 179",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001021122"
+    },
+    {
+     "address": "Blankenstraat 183",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001021124"
+    },
+    {
+     "address": "Blankenstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001021127"
+    },
+    {
+     "address": "Blankenstraat 187C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021132"
+    },
+    {
+     "address": "Blankenstraat 187D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001021133"
+    },
+    {
+     "address": "Blankenstraat 181E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001021134"
+    },
+    {
+     "address": "Blankenstraat 181F",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001021135"
+    },
+    {
+     "address": "Blankenstraat 187E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001021136"
+    },
+    {
+     "address": "Blankenstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001021138"
+    },
+    {
+     "address": "Blankenstraat 181A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021139"
+    },
+    {
+     "address": "Blankenstraat 181B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001021140"
+    },
+    {
+     "address": "Blankenstraat 187A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001021141"
+    },
+    {
+     "address": "Blankenstraat 187B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001021142"
+    },
+    {
+     "address": "Blankenstraat 181C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021144"
+    },
+    {
+     "address": "Blankenstraat 181D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001021145"
+    },
+    {
+     "address": "Blankenstraat 187F",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001021146"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  }
+ ]
+}

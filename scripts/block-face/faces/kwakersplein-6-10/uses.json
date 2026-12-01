@@ -1,0 +1,85 @@
+{
+ "street": "Kwakersplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061715",
+   "addresses": [
+    "Kwakersplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersplein 10-H",
+     "use": "kantoorfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000716443"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237059",
+   "addresses": [
+    "Kwakersplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersplein 8-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000716435"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118254",
+   "addresses": [
+    "Kwakersplein 6",
+    "Kwakersplein 6B",
+    "Kwakersplein 6C",
+    "Kwakersplein 6F",
+    "Kwakersplein 6G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersplein 6-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000716427"
+    },
+    {
+     "address": "Kwakersplein 6B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012158634"
+    },
+    {
+     "address": "Kwakersplein 6C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012158635"
+    },
+    {
+     "address": "Kwakersplein 6F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012161651"
+    },
+    {
+     "address": "Kwakersplein 6G",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012161652"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

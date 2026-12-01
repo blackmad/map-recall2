@@ -1,0 +1,94 @@
+{
+ "street": "Eerste Kostverlorenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115954",
+   "addresses": [
+    "Eerste Kostverlorenkade 8",
+    "Eerste Kostverlorenkade 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Kostverlorenkade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000547229"
+    },
+    {
+     "address": "Eerste Kostverlorenkade 9-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000547233"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111892",
+   "addresses": [
+    "Eerste Kostverlorenkade 10",
+    "Eerste Kostverlorenkade 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Kostverlorenkade 10-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547237"
+    },
+    {
+     "address": "Eerste Kostverlorenkade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547241"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110699",
+   "addresses": [
+    "Eerste Kostverlorenkade 12",
+    "Eerste Kostverlorenkade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Kostverlorenkade 12-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000547245"
+    },
+    {
+     "address": "Eerste Kostverlorenkade 13-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000547249"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12137253987,
+     "lngLat": [
+      4.8734286,
+      52.3789779
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "street": "Potgieterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236674",
+   "addresses": [
+    "Potgieterstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000781002"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158179",
+   "addresses": [
+    "Potgieterstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000780998"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166777",
+   "addresses": [
+    "Potgieterstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000780994"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161418",
+   "addresses": [
+    "Potgieterstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000780990"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159457",
+   "addresses": [
+    "Potgieterstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000780986"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159336",
+   "addresses": [
+    "Potgieterstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000780982"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

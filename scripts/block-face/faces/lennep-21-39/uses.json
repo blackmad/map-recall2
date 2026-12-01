@@ -1,0 +1,364 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154136",
+   "addresses": [
+    "Jacob van Lennepstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010000681425"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160137",
+   "addresses": [
+    "Jacob van Lennepstraat 23A",
+    "Jacob van Lennepstraat 23B",
+    "Jacob van Lennepstraat 23D",
+    "Jacob van Lennepstraat 23C",
+    "Jacob van Lennepstraat 23F",
+    "Jacob van Lennepstraat 23E",
+    "Jacob van Lennepstraat 23H",
+    "Jacob van Lennepstraat 23G",
+    "Jacob van Lennepstraat 23K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000681439"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000681440"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000681441"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23F",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000681442"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000681443"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000681444"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23G",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000681445"
+    },
+    {
+     "address": "Jacob van Lennepstraat 23K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001022699"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166814",
+   "addresses": [
+    "Jacob van Lennepstraat 25A",
+    "Jacob van Lennepstraat 25B",
+    "Jacob van Lennepstraat 25C",
+    "Jacob van Lennepstraat 25D",
+    "Jacob van Lennepstraat 25E",
+    "Jacob van Lennepstraat 25F",
+    "Jacob van Lennepstraat 25G",
+    "Jacob van Lennepstraat 25H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001166940"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001166941"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001166942"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001166943"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25E",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001166944"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001166945"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25G",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001166946"
+    },
+    {
+     "address": "Jacob van Lennepstraat 25H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012027944"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163215",
+   "addresses": [
+    "Jacob van Lennepstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010003696017"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158611",
+   "addresses": [
+    "Jacob van Lennepstraat 29B",
+    "Jacob van Lennepstraat 29A",
+    "Jacob van Lennepstraat 29D",
+    "Jacob van Lennepstraat 29C",
+    "Jacob van Lennepstraat 29F",
+    "Jacob van Lennepstraat 29E",
+    "Jacob van Lennepstraat 29",
+    "Jacob van Lennepstraat 29G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000681474"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000681475"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000681476"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000681477"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000681478"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000681479"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010003696014"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010012143108"
+    },
+    {
+     "address": "Jacob van Lennepstraat 29G",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001172151"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165701",
+   "addresses": [
+    "Jacob van Lennepstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010003696015"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086276",
+   "addresses": [
+    "Jacob van Lennepstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000681499"
+    },
+    {
+     "address": "Jacob van Lennepstraat 33-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001010352"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138462",
+   "addresses": [
+    "Jacob van Lennepstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000681510"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159047",
+   "addresses": [
+    "Jacob van Lennepstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001024071"
+    },
+    {
+     "address": "Jacob van Lennepstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012138209"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161388",
+   "addresses": [
+    "Jacob van Lennepstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 39-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000681538"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809440820,
+     "lngLat": [
+      4.8747534,
+      52.3665869
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39-H",
+      "addr:postcode": "1053HB",
+      "addr:street": "Jacob van Lennepstraat",
+      "amenity": "pub",
+      "check_date": "2023-08-13",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "l'Affiche",
+      "name:nl": "l'Affiche",
+      "opening_hours": "Su-Th 11:30-01:00, Fr,Sa 11:30-03:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

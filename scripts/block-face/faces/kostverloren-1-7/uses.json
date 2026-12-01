@@ -1,0 +1,85 @@
+{
+ "street": "Kostverlorenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012108995",
+   "addresses": [
+    "Kostverlorenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000710739"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076592",
+   "addresses": [
+    "Kostverlorenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000710747"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138917",
+   "addresses": [
+    "Kostverlorenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000710755"
+    },
+    {
+     "address": "Kostverlorenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010011266477"
+    },
+    {
+     "address": "Kostverlorenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012078591"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079743",
+   "addresses": [
+    "Kostverlorenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kostverlorenstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000710763"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Lodewijk Tripstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156289",
+   "addresses": [
+    "Lodewijk Tripstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 3-H",
+     "use": "industriefunctie",
+     "areaM2": 82,
+     "bagId": "0363010000726894"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155526",
+   "addresses": [
+    "Lodewijk Tripstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000726913"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152353",
+   "addresses": [
+    "Lodewijk Tripstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000726931"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086401",
+   "addresses": [
+    "Lodewijk Tripstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000726936"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158529",
+   "addresses": [
+    "Lodewijk Tripstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Tripstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000726943"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

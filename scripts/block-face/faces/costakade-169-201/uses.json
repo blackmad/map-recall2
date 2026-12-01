@@ -1,0 +1,528 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164753",
+   "addresses": [
+    "Da Costakade 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 169-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001162854"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163083",
+   "addresses": [
+    "Da Costakade 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 171-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001020651"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164571",
+   "addresses": [
+    "Da Costakade 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 173-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000613609"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153164",
+   "addresses": [
+    "Da Costakade 175",
+    "Da Costakade 175A",
+    "Da Costakade 175B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 175-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000613624"
+    },
+    {
+     "address": "Da Costakade 175-O",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000613625"
+    },
+    {
+     "address": "Da Costakade 175A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012051898"
+    },
+    {
+     "address": "Da Costakade 175B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012051899"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166778",
+   "addresses": [
+    "Da Costakade 177",
+    "Da Costakade 177B",
+    "Da Costakade 177A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 177-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000613641"
+    },
+    {
+     "address": "Da Costakade 177-O",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000613642"
+    },
+    {
+     "address": "Da Costakade 177B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012051900"
+    },
+    {
+     "address": "Da Costakade 177A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012051901"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012243198",
+   "addresses": [
+    "Da Costakade 179",
+    "Da Costakade 179A",
+    "Da Costakade 179B",
+    "Da Costakade 179C",
+    "Da Costakade 179D",
+    "Da Costakade 179E",
+    "Da Costakade 179F",
+    "Da Costakade 179G",
+    "Da Costakade 179H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 179-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000613656"
+    },
+    {
+     "address": "Da Costakade 179-O",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000613657"
+    },
+    {
+     "address": "Da Costakade 179A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012084901"
+    },
+    {
+     "address": "Da Costakade 179B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084902"
+    },
+    {
+     "address": "Da Costakade 179C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084903"
+    },
+    {
+     "address": "Da Costakade 179D",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012084904"
+    },
+    {
+     "address": "Da Costakade 179E",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012084905"
+    },
+    {
+     "address": "Da Costakade 179F",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012084906"
+    },
+    {
+     "address": "Da Costakade 179G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012084907"
+    },
+    {
+     "address": "Da Costakade 179H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012084908"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131737",
+   "addresses": [
+    "Da Costakade 183A",
+    "Da Costakade 183B",
+    "Da Costakade 183C",
+    "Da Costakade 183D",
+    "Da Costakade 183E",
+    "Da Costakade 183F",
+    "Da Costakade 185A",
+    "Da Costakade 185B",
+    "Da Costakade 185C",
+    "Da Costakade 185D",
+    "Da Costakade 185E",
+    "Da Costakade 185F",
+    "Da Costakade 187A",
+    "Da Costakade 187B",
+    "Da Costakade 187C",
+    "Da Costakade 187D",
+    "Da Costakade 187E",
+    "Da Costakade 187F",
+    "Da Costakade 189B",
+    "Da Costakade 189C",
+    "Da Costakade 189D",
+    "Da Costakade 189E",
+    "Da Costakade 189F",
+    "Da Costakade 191F",
+    "Da Costakade 191A",
+    "Da Costakade 191B",
+    "Da Costakade 191C",
+    "Da Costakade 191D",
+    "Da Costakade 191E",
+    "Da Costakade 193A",
+    "Da Costakade 193B",
+    "Da Costakade 193C",
+    "Da Costakade 193D",
+    "Da Costakade 193E",
+    "Da Costakade 193F",
+    "Da Costakade 195A",
+    "Da Costakade 195B",
+    "Da Costakade 195C",
+    "Da Costakade 195D",
+    "Da Costakade 195E",
+    "Da Costakade 195F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 191F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950727"
+    },
+    {
+     "address": "Da Costakade 193A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000950728"
+    },
+    {
+     "address": "Da Costakade 193B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000950729"
+    },
+    {
+     "address": "Da Costakade 193C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000950730"
+    },
+    {
+     "address": "Da Costakade 193D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000950731"
+    },
+    {
+     "address": "Da Costakade 193E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000950732"
+    },
+    {
+     "address": "Da Costakade 193F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000950733"
+    },
+    {
+     "address": "Da Costakade 195A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000950734"
+    },
+    {
+     "address": "Da Costakade 195B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950735"
+    },
+    {
+     "address": "Da Costakade 195C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950736"
+    },
+    {
+     "address": "Da Costakade 195D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950737"
+    },
+    {
+     "address": "Da Costakade 195E",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950738"
+    },
+    {
+     "address": "Da Costakade 195F",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950739"
+    },
+    {
+     "address": "Da Costakade 183A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000950699"
+    },
+    {
+     "address": "Da Costakade 183B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000950700"
+    },
+    {
+     "address": "Da Costakade 183C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000950701"
+    },
+    {
+     "address": "Da Costakade 183D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000950702"
+    },
+    {
+     "address": "Da Costakade 183E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000950703"
+    },
+    {
+     "address": "Da Costakade 183F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000950704"
+    },
+    {
+     "address": "Da Costakade 185A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950705"
+    },
+    {
+     "address": "Da Costakade 185B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950706"
+    },
+    {
+     "address": "Da Costakade 185C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950707"
+    },
+    {
+     "address": "Da Costakade 185D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950708"
+    },
+    {
+     "address": "Da Costakade 185E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950709"
+    },
+    {
+     "address": "Da Costakade 185F",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000950710"
+    },
+    {
+     "address": "Da Costakade 187A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000950711"
+    },
+    {
+     "address": "Da Costakade 187B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000950712"
+    },
+    {
+     "address": "Da Costakade 187C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000950713"
+    },
+    {
+     "address": "Da Costakade 187D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000950714"
+    },
+    {
+     "address": "Da Costakade 187E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000950715"
+    },
+    {
+     "address": "Da Costakade 187F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000950716"
+    },
+    {
+     "address": "Da Costakade 189B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000950717"
+    },
+    {
+     "address": "Da Costakade 189C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000950718"
+    },
+    {
+     "address": "Da Costakade 189D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000950719"
+    },
+    {
+     "address": "Da Costakade 189E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000950720"
+    },
+    {
+     "address": "Da Costakade 189F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000950721"
+    },
+    {
+     "address": "Da Costakade 191A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000950722"
+    },
+    {
+     "address": "Da Costakade 191B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950723"
+    },
+    {
+     "address": "Da Costakade 191C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950724"
+    },
+    {
+     "address": "Da Costakade 191D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950725"
+    },
+    {
+     "address": "Da Costakade 191E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000950726"
+    }
+   ],
+   "units": 41,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161818",
+   "addresses": [
+    "Da Costakade 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 199-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000613782"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160351",
+   "addresses": [
+    "Da Costakade 201"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

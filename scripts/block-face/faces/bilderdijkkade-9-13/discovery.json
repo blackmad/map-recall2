@@ -1,0 +1,550 @@
+{
+ "street": "Bilderdijkkade",
+ "seed": "0363100012109388",
+ "members": [
+  "0363100012109388",
+  "0363100012115483",
+  "0363100012093309",
+  "0363100012132077",
+  "0363100012237142"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012132271 36.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012236973 27.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063077",
+   "reason": "frontage 47.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012064291",
+   "reason": "frontage 42.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012064444",
+   "reason": "frontage 49.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012068916",
+   "reason": "frontage 89.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012076749",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012132271"
+  },
+  {
+   "pandId": "0363100012077976",
+   "reason": "frontage 84.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012077995",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012076749"
+  },
+  {
+   "pandId": "0363100012078290",
+   "reason": "frontage 89.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012079850",
+   "reason": "frontage 60.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012080836",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012096066"
+  },
+  {
+   "pandId": "0363100012081848",
+   "reason": "frontage 49.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012083793",
+   "reason": "frontage 30.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012086480",
+   "reason": "frontage 65.8 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012088573",
+   "reason": "frontage 72.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012089058",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012120183"
+  },
+  {
+   "pandId": "0363100012089902",
+   "reason": "frontage 55.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012095814",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012089058"
+  },
+  {
+   "pandId": "0363100012096066",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012113152"
+  },
+  {
+   "pandId": "0363100012096164",
+   "reason": "frontage 31.2 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012099292",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012115483"
+  },
+  {
+   "pandId": "0363100012103503",
+   "reason": "frontage 31.1 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012107485",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012080836"
+  },
+  {
+   "pandId": "0363100012109420",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012099292"
+  },
+  {
+   "pandId": "0363100012110417",
+   "reason": "frontage 40.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012114631",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012086076"
+  },
+  {
+   "pandId": "0363100012114962",
+   "reason": "frontage 102.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012123626",
+   "reason": "frontage 45.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012125476",
+   "reason": "frontage 43.2 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012125553",
+   "reason": "frontage 44.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012125896",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012086076"
+  },
+  {
+   "pandId": "0363100012126278",
+   "reason": "frontage 44.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012128023",
+   "reason": "frontage 95.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012129802",
+   "reason": "frontage 125.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012129992",
+   "reason": "frontage 37.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012130345",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012076749"
+  },
+  {
+   "pandId": "0363100012135474",
+   "reason": "frontage 77.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012136827",
+   "reason": "frontage 33.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012138402",
+   "reason": "frontage 36.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012139367",
+   "reason": "frontage 45.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012140685",
+   "reason": "frontage 82.1 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012140713",
+   "reason": "frontage 39.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012141698",
+   "reason": "frontage 42.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012143235",
+   "reason": "frontage 72.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012148915",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012086076"
+  },
+  {
+   "pandId": "0363100012152711",
+   "reason": "frontage 56.2 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012153177",
+   "reason": "frontage 35.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012153283",
+   "reason": "frontage 111.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012156126",
+   "reason": "frontage 66.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012157621",
+   "reason": "frontage 38.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012157866",
+   "reason": "frontage 49.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012158303",
+   "reason": "frontage 40.8 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012159268",
+   "reason": "frontage 118.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012159739",
+   "reason": "frontage 59.2 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012159766",
+   "reason": "frontage 30.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012160399",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012237142"
+  },
+  {
+   "pandId": "0363100012162122",
+   "reason": "frontage 51.1 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012163470",
+   "reason": "frontage 55.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012164451",
+   "reason": "frontage 55.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012164855",
+   "reason": "frontage 54.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012165444",
+   "reason": "frontage 60.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012165569",
+   "reason": "frontage 50.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012165919",
+   "reason": "frontage 105.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012167348",
+   "reason": "frontage 60.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012189747",
+   "reason": "frontage 31.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012190659",
+   "reason": "frontage 32.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012193196",
+   "reason": "frontage 43.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012195681",
+   "reason": "frontage 34.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012195712",
+   "reason": "frontage 31.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012200518",
+   "reason": "frontage 32.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012200823",
+   "reason": "frontage 33.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012201047",
+   "reason": "frontage 61.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012201917",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012091881"
+  },
+  {
+   "pandId": "0363100012201918",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012091881"
+  },
+  {
+   "pandId": "0363100012201921",
+   "reason": "frontage 34.2 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012203129",
+   "reason": "frontage 31.2 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012205017",
+   "reason": "frontage 55.1 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012210193",
+   "reason": "frontage 31.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012210194",
+   "reason": "frontage 31.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012212788",
+   "reason": "frontage 117.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012215540",
+   "reason": "frontage 37.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012215541",
+   "reason": "frontage 37.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012218007",
+   "reason": "frontage 31.7 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012222724",
+   "reason": "frontage 38.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012225469",
+   "reason": "frontage 32.3 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012230306",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012093309"
+  },
+  {
+   "pandId": "0363100012230486",
+   "reason": "frontage 35.1 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012235313",
+   "reason": "frontage 33.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012235445",
+   "reason": "sightline to Bilderdijkkade crosses 0363100012068330"
+  },
+  {
+   "pandId": "0363100012235892",
+   "reason": "frontage 54.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012235950",
+   "reason": "frontage 66.6 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236003",
+   "reason": "frontage 43.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236121",
+   "reason": "frontage 61.1 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236209",
+   "reason": "frontage 46.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236266",
+   "reason": "frontage 37.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236302",
+   "reason": "frontage 39.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236397",
+   "reason": "frontage 66.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236418",
+   "reason": "frontage 49.0 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236422",
+   "reason": "frontage 61.5 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012236432",
+   "reason": "frontage 54.9 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012237383",
+   "reason": "frontage 97.4 m from Bilderdijkkade"
+  },
+  {
+   "pandId": "0363100012067598",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077880",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098774",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098775",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112384",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113152",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123006",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130468",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130469",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131653",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136575",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142088",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012109388",
+   "alongM": 0,
+   "widthM": 4.35,
+   "eavesM": 14.61,
+   "roofMaxM": 18.66,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012115483",
+   "alongM": 6.54,
+   "widthM": 8.73,
+   "eavesM": 13.38,
+   "roofMaxM": 17.24,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012093309",
+   "alongM": 15.27,
+   "widthM": 8.72,
+   "eavesM": 13.41,
+   "roofMaxM": 18.05,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012132077",
+   "alongM": 23.99,
+   "widthM": 8.73,
+   "eavesM": 13.69,
+   "roofMaxM": 17.6,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237142",
+   "alongM": 35.32,
+   "widthM": 13.92,
+   "eavesM": 14.52,
+   "roofMaxM": 18.68,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "street": "Zeeburgerpad",
+ "seed": "0363100012180827",
+ "members": [
+  "0363100012180827",
+  "0363100012180828"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180827 (face continues: 253675 170568 180831 180830 180829)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180828 (face continues: 145112)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012073961",
+   "reason": "frontage 68.1 m from Zeeburgerpad"
+  },
+  {
+   "pandId": "0363100012091478",
+   "reason": "frontage 67.5 m from Zeeburgerpad"
+  },
+  {
+   "pandId": "0363100012125164",
+   "reason": "frontage 68.3 m from Zeeburgerpad"
+  },
+  {
+   "pandId": "0363100012128400",
+   "reason": "frontage 68.5 m from Zeeburgerpad"
+  },
+  {
+   "pandId": "0363100012184743",
+   "reason": "frontage 83.9 m from Zeeburgerpad"
+  },
+  {
+   "pandId": "0363100012233489",
+   "reason": "frontage 67.8 m from Zeeburgerpad"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180827",
+   "alongM": 0,
+   "widthM": 24,
+   "eavesM": 4.93,
+   "roofMaxM": 7.26,
+   "storeys3dbag": 0,
+   "builtYear": 1951,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180828",
+   "alongM": 17.09,
+   "widthM": 10.17,
+   "eavesM": 7.25,
+   "roofMaxM": 7.28,
+   "storeys3dbag": 0,
+   "builtYear": 1988,
+   "uncertainty": []
+  }
+ ]
+}

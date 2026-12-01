@@ -1,0 +1,122 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166462",
+   "addresses": [
+    "Da Costastraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 16-H",
+     "use": "kantoorfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000613947"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125327",
+   "addresses": [
+    "Da Costastraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000613939"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154426",
+   "addresses": [
+    "Da Costastraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000613931"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075947",
+   "addresses": [
+    "Da Costastraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000613923"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162168",
+   "addresses": [
+    "Da Costastraat 6",
+    "Da Costastraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000613908"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162614",
+   "addresses": [
+    "Da Costastraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000613899"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162435",
+   "addresses": [
+    "Da Costastraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 2-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012073939"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

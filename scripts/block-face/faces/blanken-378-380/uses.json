@@ -1,0 +1,55 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180810",
+   "addresses": [
+    "Blankenstraat 378A",
+    "Blankenstraat 378B",
+    "Blankenstraat 378C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 378A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010003692026"
+    },
+    {
+     "address": "Blankenstraat 378B",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010003692027"
+    },
+    {
+     "address": "Blankenstraat 378C",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010003692028"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180803",
+   "addresses": [
+    "Blankenstraat 380"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 380",
+     "use": "industriefunctie",
+     "areaM2": 1442,
+     "bagId": "0363010000587655"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

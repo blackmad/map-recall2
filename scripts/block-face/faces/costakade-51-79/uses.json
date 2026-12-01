@@ -1,0 +1,279 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166975",
+   "addresses": [
+    "Da Costakade 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 51-H",
+     "use": "winkelfunctie",
+     "areaM2": 343,
+     "bagId": "0363010012073545"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11235761544,
+     "lngLat": [
+      4.8725466,
+      52.3712723
+     ],
+     "tags": {
+      "addr:housenumber": "27-H",
+      "addr:street": "De Clercqstraat",
+      "amenity": "cafe",
+      "check_date": "2023-10-04",
+      "cuisine": "coffee_shop",
+      "name": "CoffeeRoastery DaCosta",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa-Su 09:00-17:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 370 8495",
+      "website": "https://coffeeroastery.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167334",
+   "addresses": [
+    "Da Costakade 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 53-H",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010012085010"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152977",
+   "addresses": [
+    "Da Costakade 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 55-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000613250"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152562",
+   "addresses": [
+    "Da Costakade 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 57-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000613256"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236917",
+   "addresses": [
+    "Da Costakade 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 59-H",
+     "use": "woonfunctie",
+     "areaM2": 253,
+     "bagId": "0363010000695060"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160912",
+   "addresses": [
+    "Da Costakade 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 61-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001041857"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159131",
+   "addresses": [
+    "Da Costakade 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 63-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000613273"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163843",
+   "addresses": [
+    "Da Costakade 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 65-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001975668"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166084",
+   "addresses": [
+    "Da Costakade 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 67-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000613287"
+    },
+    {
+     "address": "Da Costakade 67-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012068313"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164050",
+   "addresses": [
+    "Da Costakade 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 69-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000613294"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164129",
+   "addresses": [
+    "Da Costakade 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 71-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000613301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157742",
+   "addresses": [
+    "Da Costakade 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 73-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000613308"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161828",
+   "addresses": [
+    "Da Costakade 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 75-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000613312"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154205",
+   "addresses": [
+    "Da Costakade 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 77-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000613316"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164499",
+   "addresses": [
+    "Da Costakade 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 79-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000613320"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

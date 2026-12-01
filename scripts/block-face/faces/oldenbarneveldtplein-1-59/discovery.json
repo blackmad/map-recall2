@@ -1,0 +1,471 @@
+{
+ "street": "Van Oldenbarneveldtplein",
+ "seed": "0363100012158433",
+ "members": [
+  "0363100012158433",
+  "0363100012158593",
+  "0363100012157326",
+  "0363100012158355",
+  "0363100012158160",
+  "0363100012124619"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012160428 28.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012157508",
+   "reason": "frontage 30.0 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012157907",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012158973"
+  },
+  {
+   "pandId": "0363100012158000",
+   "reason": "frontage 30.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012159648",
+   "reason": "frontage 37.3 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012160476",
+   "reason": "frontage 31.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012152453",
+   "reason": "frontage 74.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012152460",
+   "reason": "frontage 37.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012153697",
+   "reason": "frontage 104.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012155766",
+   "reason": "frontage 49.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012155947",
+   "reason": "frontage 33.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012156120",
+   "reason": "frontage 116.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012156140",
+   "reason": "frontage 122.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012156324",
+   "reason": "frontage 110.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012156565",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012164748"
+  },
+  {
+   "pandId": "0363100012157113",
+   "reason": "frontage 39.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012157189",
+   "reason": "frontage 95.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012158209",
+   "reason": "frontage 38.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012158247",
+   "reason": "frontage 45.0 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012158372",
+   "reason": "frontage 32.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012158744",
+   "reason": "frontage 62.2 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012159285",
+   "reason": "frontage 88.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012159327",
+   "reason": "frontage 55.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012159500",
+   "reason": "frontage 67.5 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012159744",
+   "reason": "frontage 74.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012159880",
+   "reason": "frontage 78.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012160013",
+   "reason": "frontage 86.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012160026",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012124619"
+  },
+  {
+   "pandId": "0363100012160028",
+   "reason": "frontage 92.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012160052",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012124619"
+  },
+  {
+   "pandId": "0363100012160633",
+   "reason": "frontage 44.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012161448",
+   "reason": "frontage 62.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012161449",
+   "reason": "frontage 101.3 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012161629",
+   "reason": "frontage 80.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012161837",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012160428"
+  },
+  {
+   "pandId": "0363100012162561",
+   "reason": "frontage 50.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012164262",
+   "reason": "frontage 30.9 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163101",
+   "reason": "frontage 81.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163331",
+   "reason": "frontage 43.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163400",
+   "reason": "frontage 68.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163423",
+   "reason": "frontage 84.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163570",
+   "reason": "frontage 98.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163603",
+   "reason": "frontage 107.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163804",
+   "reason": "frontage 61.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012163841",
+   "reason": "frontage 56.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012164521",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012158433"
+  },
+  {
+   "pandId": "0363100012164587",
+   "reason": "frontage 90.1 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012164748",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012236162"
+  },
+  {
+   "pandId": "0363100012164853",
+   "reason": "frontage 102.5 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012165157",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012156565"
+  },
+  {
+   "pandId": "0363100012165325",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012124619"
+  },
+  {
+   "pandId": "0363100012165451",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012158433"
+  },
+  {
+   "pandId": "0363100012165649",
+   "reason": "frontage 31.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012165859",
+   "reason": "frontage 67.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012166043",
+   "reason": "frontage 50.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012166170",
+   "reason": "frontage 73.2 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012166372",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012158433"
+  },
+  {
+   "pandId": "0363100012166629",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012160428"
+  },
+  {
+   "pandId": "0363100012166704",
+   "reason": "frontage 56.3 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012167111",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012160428"
+  },
+  {
+   "pandId": "0363100012167130",
+   "reason": "frontage 95.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012168511",
+   "reason": "frontage 80.0 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012169033",
+   "reason": "frontage 84.2 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012173527",
+   "reason": "no frontage on Van Oldenbarneveldtplein: No footprint edge faces Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012173528",
+   "reason": "no frontage on Van Oldenbarneveldtplein: No footprint edge faces Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012173529",
+   "reason": "no frontage on Van Oldenbarneveldtplein: No footprint edge faces Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012173530",
+   "reason": "no frontage on Van Oldenbarneveldtplein: No footprint edge faces Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174106",
+   "reason": "no frontage on Van Oldenbarneveldtplein: No footprint edge faces Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174107",
+   "reason": "frontage 78.7 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174110",
+   "reason": "frontage 63.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174111",
+   "reason": "frontage 60.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174112",
+   "reason": "frontage 75.5 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174113",
+   "reason": "frontage 58.5 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174115",
+   "reason": "frontage 56.9 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174117",
+   "reason": "frontage 56.0 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174118",
+   "reason": "frontage 55.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174119",
+   "reason": "frontage 56.2 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174120",
+   "reason": "frontage 59.2 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174189",
+   "reason": "frontage 68.3 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174190",
+   "reason": "frontage 61.6 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174191",
+   "reason": "frontage 63.2 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012174293",
+   "reason": "frontage 57.4 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012187087",
+   "reason": "frontage 31.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012202877",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012124619"
+  },
+  {
+   "pandId": "0363100012237093",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012163104"
+  },
+  {
+   "pandId": "0363100012206926",
+   "reason": "frontage 55.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012211295",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012158160"
+  },
+  {
+   "pandId": "0363100012216064",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012158355"
+  },
+  {
+   "pandId": "0363100012220044",
+   "reason": "sightline to Van Oldenbarneveldtplein crosses 0363100012157326"
+  },
+  {
+   "pandId": "0363100012227132",
+   "reason": "frontage 61.8 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012235265",
+   "reason": "frontage 62.3 m from Van Oldenbarneveldtplein"
+  },
+  {
+   "pandId": "0363100012153301",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158973",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163104",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167313",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236162",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012158433",
+   "alongM": 0,
+   "widthM": 19.38,
+   "eavesM": 13.48,
+   "roofMaxM": 15.91,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158593",
+   "alongM": 12.33,
+   "widthM": 5.27,
+   "eavesM": 13.19,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157326",
+   "alongM": 17.6,
+   "widthM": 5.28,
+   "eavesM": 14.8,
+   "roofMaxM": 14.93,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158355",
+   "alongM": 23.2,
+   "widthM": 5.92,
+   "eavesM": 15.01,
+   "roofMaxM": 16.7,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158160",
+   "alongM": 29.23,
+   "widthM": 6.14,
+   "eavesM": 13.19,
+   "roofMaxM": 16.64,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124619",
+   "alongM": 38.81,
+   "widthM": 13.02,
+   "eavesM": 12.9,
+   "roofMaxM": 18.3,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": []
+  }
+ ]
+}

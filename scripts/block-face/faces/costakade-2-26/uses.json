@@ -1,0 +1,796 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077314",
+   "addresses": [
+    "Da Costakade 14A",
+    "Da Costakade 14B",
+    "Da Costakade 14C",
+    "Da Costakade 14E",
+    "Da Costakade 14G",
+    "Da Costakade 14H",
+    "Da Costakade 14D",
+    "Da Costakade 14F",
+    "Da Costakade 14K",
+    "Da Costakade 14L",
+    "Da Costakade 16B",
+    "Da Costakade 16D",
+    "Da Costakade 16F",
+    "Da Costakade 16H",
+    "Da Costakade 16K",
+    "Da Costakade 16A",
+    "Da Costakade 16C",
+    "Da Costakade 16E",
+    "Da Costakade 16G",
+    "Da Costakade 16L",
+    "Da Costakade 18A",
+    "Da Costakade 18B",
+    "Da Costakade 18C",
+    "Da Costakade 18D",
+    "Da Costakade 18E",
+    "Da Costakade 18F",
+    "Da Costakade 20A",
+    "Da Costakade 20B",
+    "Da Costakade 20C",
+    "Da Costakade 20E",
+    "Da Costakade 20F",
+    "Da Costakade 20D",
+    "Da Costakade 22B",
+    "Da Costakade 22C",
+    "Da Costakade 22A",
+    "Da Costakade 24L",
+    "Da Costakade 24H",
+    "Da Costakade 24A",
+    "Da Costakade 24G",
+    "Da Costakade 24B",
+    "Da Costakade 24D",
+    "Da Costakade 24F",
+    "Da Costakade 24K",
+    "Da Costakade 24M",
+    "Da Costakade 24C",
+    "Da Costakade 24E",
+    "Da Costakade 26A",
+    "Da Costakade 26B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 453,
+     "bagId": "0363010000548533"
+    },
+    {
+     "address": "Bilderdijkstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000612588"
+    },
+    {
+     "address": "Bilderdijkstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000612589"
+    },
+    {
+     "address": "Bilderdijkstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612591"
+    },
+    {
+     "address": "Bilderdijkstraat 19K",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000612592"
+    },
+    {
+     "address": "Bilderdijkstraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000612594"
+    },
+    {
+     "address": "Bilderdijkstraat 19G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000612595"
+    },
+    {
+     "address": "Bilderdijkstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612596"
+    },
+    {
+     "address": "Bilderdijkstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612599"
+    },
+    {
+     "address": "Bilderdijkstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612611"
+    },
+    {
+     "address": "Bilderdijkstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612612"
+    },
+    {
+     "address": "Bilderdijkstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612684"
+    },
+    {
+     "address": "Bilderdijkstraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000612686"
+    },
+    {
+     "address": "Bilderdijkstraat 21F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000612687"
+    },
+    {
+     "address": "Bilderdijkstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612688"
+    },
+    {
+     "address": "Bilderdijkstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612689"
+    },
+    {
+     "address": "Bilderdijkstraat 23F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000612716"
+    },
+    {
+     "address": "Bilderdijkstraat 23G",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000612718"
+    },
+    {
+     "address": "Bilderdijkstraat 23H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000612720"
+    },
+    {
+     "address": "Bilderdijkstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000612721"
+    },
+    {
+     "address": "Bilderdijkstraat 25E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000612723"
+    },
+    {
+     "address": "Bilderdijkstraat 25F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000616930"
+    },
+    {
+     "address": "Bilderdijkstraat 25L",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000616932"
+    },
+    {
+     "address": "Bilderdijkstraat 25K",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000616933"
+    },
+    {
+     "address": "Bilderdijkstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000616934"
+    },
+    {
+     "address": "Bilderdijkstraat 25G",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000616935"
+    },
+    {
+     "address": "Bilderdijkstraat 25N",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000616936"
+    },
+    {
+     "address": "Bilderdijkstraat 25M",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000616937"
+    },
+    {
+     "address": "Bilderdijkstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000616938"
+    },
+    {
+     "address": "Bilderdijkstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000629176"
+    },
+    {
+     "address": "Bilderdijkstraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000629177"
+    },
+    {
+     "address": "De Liefde 1",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000643745"
+    },
+    {
+     "address": "De Liefde 13",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000643765"
+    },
+    {
+     "address": "De Liefde 7",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000643767"
+    },
+    {
+     "address": "De Liefde 11",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000643768"
+    },
+    {
+     "address": "De Liefde 4",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000681246"
+    },
+    {
+     "address": "De Liefde 6",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000681268"
+    },
+    {
+     "address": "De Liefde 14",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000681272"
+    },
+    {
+     "address": "Da Costakade 22B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000681274"
+    },
+    {
+     "address": "Da Costakade 22C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000681275"
+    },
+    {
+     "address": "Da Costakade 26A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000681276"
+    },
+    {
+     "address": "Da Costakade 24L",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000713545"
+    },
+    {
+     "address": "Da Costakade 24H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000723976"
+    },
+    {
+     "address": "Da Costakade 24A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000723978"
+    },
+    {
+     "address": "Da Costakade 24G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000721591"
+    },
+    {
+     "address": "Da Costakade 24B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000737354"
+    },
+    {
+     "address": "Da Costakade 24D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745774"
+    },
+    {
+     "address": "Da Costakade 24F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745775"
+    },
+    {
+     "address": "Da Costakade 20A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745791"
+    },
+    {
+     "address": "Da Costakade 20B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745792"
+    },
+    {
+     "address": "Da Costakade 20C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745794"
+    },
+    {
+     "address": "Da Costakade 20E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000745798"
+    },
+    {
+     "address": "Da Costakade 20F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000745800"
+    },
+    {
+     "address": "Da Costakade 18A",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000745802"
+    },
+    {
+     "address": "Da Costakade 18B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745803"
+    },
+    {
+     "address": "Da Costakade 18C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745804"
+    },
+    {
+     "address": "Da Costakade 18D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745805"
+    },
+    {
+     "address": "Da Costakade 18E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000745806"
+    },
+    {
+     "address": "Da Costakade 18F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000745807"
+    },
+    {
+     "address": "Da Costakade 16B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000745808"
+    },
+    {
+     "address": "Da Costakade 16D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000745809"
+    },
+    {
+     "address": "Da Costakade 16F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000745810"
+    },
+    {
+     "address": "Da Costakade 16H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000745811"
+    },
+    {
+     "address": "Da Costakade 16K",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000745812"
+    },
+    {
+     "address": "Da Costakade 16A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000745813"
+    },
+    {
+     "address": "Da Costakade 16C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745814"
+    },
+    {
+     "address": "Da Costakade 16E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745815"
+    },
+    {
+     "address": "Da Costakade 16G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745816"
+    },
+    {
+     "address": "Da Costakade 16L",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000745817"
+    },
+    {
+     "address": "Da Costakade 14A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000751548"
+    },
+    {
+     "address": "Da Costakade 14B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000751860"
+    },
+    {
+     "address": "Da Costakade 14C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000757035"
+    },
+    {
+     "address": "Da Costakade 14E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000759387"
+    },
+    {
+     "address": "Da Costakade 14G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000781282"
+    },
+    {
+     "address": "Da Costakade 14H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000781283"
+    },
+    {
+     "address": "Da Costakade 14D",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000781284"
+    },
+    {
+     "address": "Da Costakade 14F",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000781285"
+    },
+    {
+     "address": "Da Costakade 14K",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000781287"
+    },
+    {
+     "address": "Da Costakade 22A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000940243"
+    },
+    {
+     "address": "Bilderdijkstraat 19",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1456,
+     "bagId": "0363010001963766"
+    },
+    {
+     "address": "Da Costakade 14L",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012080720"
+    },
+    {
+     "address": "De Liefde 10",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000681270"
+    },
+    {
+     "address": "De Liefde 2",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000681245"
+    },
+    {
+     "address": "Da Costakade 24K",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000745790"
+    },
+    {
+     "address": "De Liefde 16",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000681273"
+    },
+    {
+     "address": "De Liefde 3",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000643766"
+    },
+    {
+     "address": "Bilderdijkstraat 25H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000612724"
+    },
+    {
+     "address": "Da Costakade 26B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000686414"
+    },
+    {
+     "address": "Da Costakade 24M",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000714161"
+    },
+    {
+     "address": "De Liefde 5",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000643746"
+    },
+    {
+     "address": "Da Costakade 24C",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000686440"
+    },
+    {
+     "address": "De Liefde 9",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000643747"
+    },
+    {
+     "address": "Bilderdijkstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000612722"
+    },
+    {
+     "address": "Bilderdijkstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000612597"
+    },
+    {
+     "address": "Bilderdijkstraat 19H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000612600"
+    },
+    {
+     "address": "Da Costakade 20D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000745796"
+    },
+    {
+     "address": "Da Costakade 24E",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000696703"
+    },
+    {
+     "address": "Bilderdijkstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000612685"
+    },
+    {
+     "address": "Bilderdijkstraat 19L",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000612593"
+    },
+    {
+     "address": "Bilderdijkstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000612590"
+    },
+    {
+     "address": "De Liefde 8",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000681269"
+    },
+    {
+     "address": "Bilderdijkstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000616929"
+    },
+    {
+     "address": "De Liefde 12",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000681271"
+    },
+    {
+     "address": "De Liefde 15",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000643769"
+    }
+   ],
+   "units": 104,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9041359824,
+     "lngLat": [
+      4.871559,
+      52.371757
+     ],
+     "tags": {
+      "artwork_type": "sculpture",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152724",
+   "addresses": [
+    "Da Costakade 10C",
+    "Da Costakade 10",
+    "Da Costakade 10A",
+    "Da Costakade 10B",
+    "Da Costakade 12A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 12A",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012080719"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167295",
+   "addresses": [
+    "Da Costakade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000613122"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154294",
+   "addresses": [
+    "Da Costakade 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000613118"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236521",
+   "addresses": [
+    "Da Costakade 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 4-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000613116"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163064",
+   "addresses": [
+    "Da Costakade 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 1-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000674736"
+    },
+    {
+     "address": "Da Costakade 2-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010011266345"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

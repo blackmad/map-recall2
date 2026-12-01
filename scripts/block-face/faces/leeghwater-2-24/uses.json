@@ -1,0 +1,103 @@
+{
+ "street": "Tweede Leeghwaterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180870",
+   "addresses": [
+    "Tweede Leeghwaterstraat 20",
+    "Tweede Leeghwaterstraat 22",
+    "Tweede Leeghwaterstraat 22A",
+    "Tweede Leeghwaterstraat 22B",
+    "Tweede Leeghwaterstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Leeghwaterstraat 9",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 264,
+     "bagId": "0363010001009526"
+    },
+    {
+     "address": "Eerste Leeghwaterstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001009527"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001009528"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010001009529"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 24",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012099472"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012579774"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012579775"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180868",
+   "addresses": [
+    "Tweede Leeghwaterstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Leeghwaterstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000552574"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180869",
+   "addresses": [
+    "Tweede Leeghwaterstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Leeghwaterstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000552567"
+    },
+    {
+     "address": "Blankenstraat 352",
+     "use": "industriefunctie",
+     "areaM2": 36,
+     "bagId": "0363010012089974"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

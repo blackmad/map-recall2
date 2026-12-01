@@ -1,0 +1,87 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157022",
+   "addresses": [
+    "Da Costakade 203C",
+    "Da Costakade 203B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 203C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000613797"
+    },
+    {
+     "address": "Da Costakade 203B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000613796"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166311",
+   "addresses": [
+    "Da Costakade 205A",
+    "Da Costakade 205B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 205A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001962845"
+    },
+    {
+     "address": "Da Costakade 205B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001962846"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155382",
+   "addresses": [
+    "Da Costakade 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 207-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000613812"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159537",
+   "addresses": [
+    "Da Costakade 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 209-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000613821"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

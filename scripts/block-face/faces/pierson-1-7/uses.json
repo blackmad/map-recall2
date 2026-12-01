@@ -1,0 +1,73 @@
+{
+ "street": "Allard Piersonstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162870",
+   "addresses": [
+    "Allard Piersonstraat 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 1A-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010011259479"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165198",
+   "addresses": [
+    "Allard Piersonstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000982056"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134129",
+   "addresses": [
+    "Allard Piersonstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000565286"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087403",
+   "addresses": [
+    "Allard Piersonstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costaplein 7",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000613859"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

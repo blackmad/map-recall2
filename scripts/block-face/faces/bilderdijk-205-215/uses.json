@@ -1,0 +1,185 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012235998",
+   "addresses": [
+    "Bilderdijkstraat 205",
+    "Bilderdijkstraat 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 205-1A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000586454"
+    },
+    {
+     "address": "Bilderdijkstraat 205-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000979574"
+    },
+    {
+     "address": "Bilderdijkstraat 207-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010003701828"
+    },
+    {
+     "address": "Bilderdijkstraat 205-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012109403"
+    },
+    {
+     "address": "Bilderdijkstraat 207-H",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012115507"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809431353,
+     "lngLat": [
+      4.8732435,
+      52.3660619
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "207-H",
+      "addr:postcode": "1053KT",
+      "addr:street": "Bilderdijkstraat",
+      "branch": "Bilderdijkstraat, Amsterdam",
+      "brand": "The Color",
+      "brand:website": "https://www.thecolor.nl",
+      "email": "bilderdijkstraat@thecolor.nl",
+      "name": "The Color",
+      "phone": "+31 6 11238800",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.thecolor.nl/salon/bilderdijkstraat-amsterdam/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160655",
+   "addresses": [
+    "Bilderdijkstraat 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 209-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010003701829"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160514",
+   "addresses": [
+    "Bilderdijkstraat 211"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 211-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000586477"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411977675,
+     "lngLat": [
+      4.8733149,
+      52.3659848
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "211",
+      "addr:postcode": "1053KT",
+      "addr:street": "Bilderdijkstraat",
+      "contact:instagram": "https://www.instagram.com/studiononews/",
+      "name": "No News",
+      "shop": "tattoo",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236357",
+   "addresses": [
+    "Bilderdijkstraat 213",
+    "Bilderdijkstraat 215"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 213-H",
+     "use": "winkelfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000586485"
+    },
+    {
+     "address": "Bilderdijkstraat 213-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012079080"
+    },
+    {
+     "address": "Bilderdijkstraat 215-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012079081"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11412895929,
+     "lngLat": [
+      4.8733376,
+      52.3659335
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "215",
+      "addr:postcode": "1053KT",
+      "addr:street": "Bilderdijkstraat",
+      "name": "Dasha Tattoo Supplies",
+      "opening_hours": "Mo-Fr 10:00-17:00",
+      "shop": "yes",
+      "website": "https://www.dashatattoo.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

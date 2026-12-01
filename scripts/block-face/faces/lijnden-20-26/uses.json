@@ -1,0 +1,123 @@
+{
+ "street": "Lijndenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180901",
+   "addresses": [
+    "Lijndenstraat 26A",
+    "Lijndenstraat 26B",
+    "Lijndenstraat 26C",
+    "Lijndenstraat 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000724566"
+    },
+    {
+     "address": "Lijndenstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000724567"
+    },
+    {
+     "address": "Lijndenstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001024546"
+    },
+    {
+     "address": "Lijndenstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001024547"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185400",
+   "addresses": [
+    "Lijndenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 24-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000724558"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170780",
+   "addresses": [
+    "Lijndenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000955410"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170781",
+   "addresses": [
+    "Lijndenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000724547"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10275869395,
+     "lngLat": [
+      4.9307343,
+      52.3713711
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 10275869396,
+     "lngLat": [
+      4.9307491,
+      52.3713812
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

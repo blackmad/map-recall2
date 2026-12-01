@@ -1,0 +1,41 @@
+{
+ "street": "Da Costaplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098532",
+   "addresses": [
+    "Da Costaplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costaplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000613863"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127426",
+   "addresses": [
+    "Da Costaplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costaplein 11-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000613869"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156157",
+   "addresses": [
+    "De Clercqstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 32-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000616860"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156077",
+   "addresses": [
+    "De Clercqstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000616857"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809223508,
+     "lngLat": [
+      4.8714645,
+      52.3713333
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1052NE",
+      "addr:street": "De Clercqstraat",
+      "amenity": "ice_cream",
+      "brand": "IJscuypje",
+      "brand:wikidata": "Q121742244",
+      "cuisine": "ice_cream",
+      "email": "info@ijscuypje.nl",
+      "name": "IJscuypje",
+      "opening_hours": "Mo-Su 13:00-22:00",
+      "phone": "+31 20 617 0039",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ijscuypje.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162674",
+   "addresses": [
+    "De Clercqstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 28-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000616852"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156993",
+   "addresses": [
+    "De Clercqstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 26-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000616845"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156758",
+   "addresses": [
+    "De Clercqstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000616838"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8482168109,
+     "lngLat": [
+      4.871685,
+      52.3713942
+     ],
+     "tags": {
+      "addr:housenumber": "24-H",
+      "addr:street": "De Clercqstraat",
+      "name": "Flowers & Powers",
+      "shop": "florist"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

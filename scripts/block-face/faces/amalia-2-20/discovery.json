@@ -1,0 +1,639 @@
+{
+ "street": "Amaliastraat",
+ "seed": "0363100012147242",
+ "members": [
+  "0363100012124053",
+  "0363100012102596",
+  "0363100012091441",
+  "0363100012117755",
+  "0363100012067834",
+  "0363100012103818",
+  "0363100012112375",
+  "0363100012090382",
+  "0363100012139108",
+  "0363100012147242"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012124053 (face continues: 121711)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065489",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012067635",
+   "reason": "frontage 60.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012072360",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012076592",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012079743",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012082828",
+   "reason": "sightline to Amaliastraat crosses 0363100012102161"
+  },
+  {
+   "pandId": "0363100012085653",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012086734",
+   "reason": "frontage 37.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012087893",
+   "reason": "frontage 50.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012088605",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012089382",
+   "reason": "sightline to Amaliastraat crosses 0363100012114328"
+  },
+  {
+   "pandId": "0363100012090215",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012090341",
+   "reason": "frontage 57.9 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012092478",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012093244",
+   "reason": "frontage 91.9 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012096031",
+   "reason": "frontage 44.6 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012096064",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012097547",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012098881",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012101682",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012102007",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012102161",
+   "reason": "sightline to Amaliastraat crosses 0363100012147242"
+  },
+  {
+   "pandId": "0363100012106021",
+   "reason": "frontage 44.5 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012106424",
+   "reason": "frontage 91.9 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012107565",
+   "reason": "frontage 67.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012108995",
+   "reason": "frontage 48.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012110423",
+   "reason": "frontage 92.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012110530",
+   "reason": "frontage 90.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012111892",
+   "reason": "frontage 46.5 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012113274",
+   "reason": "sightline to Amaliastraat crosses 0363100012124185"
+  },
+  {
+   "pandId": "0363100012113514",
+   "reason": "frontage 55.5 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012114328",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012115954",
+   "reason": "frontage 33.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012117470",
+   "reason": "sightline to Amaliastraat crosses 0363100012089382"
+  },
+  {
+   "pandId": "0363100012120102",
+   "reason": "frontage 33.4 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012123032",
+   "reason": "frontage 75.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012124185",
+   "reason": "sightline to Amaliastraat crosses 0363100012141822"
+  },
+  {
+   "pandId": "0363100012124329",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012128414",
+   "reason": "frontage 92.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012129737",
+   "reason": "frontage 76.2 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012131677",
+   "reason": "frontage 45.6 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012137278",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012138185",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012138749",
+   "reason": "frontage 30.3 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012138911",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012138917",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012140107",
+   "reason": "frontage 57.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012140167",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012141769",
+   "reason": "frontage 92.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012151641",
+   "reason": "frontage 61.3 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012152385",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012152473",
+   "reason": "frontage 125.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012153443",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012154107",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012154154",
+   "reason": "frontage 105.3 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012155057",
+   "reason": "frontage 80.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012155740",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012156169",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012156528",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012156569",
+   "reason": "frontage 122.3 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012156689",
+   "reason": "frontage 89.6 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012156808",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012157280",
+   "reason": "frontage 102.2 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012157697",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012158076",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012158239",
+   "reason": "frontage 96.6 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012158529",
+   "reason": "frontage 120.5 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012158677",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012159891",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012160488",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012160892",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012160984",
+   "reason": "frontage 118.1 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012161114",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012161474",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012162103",
+   "reason": "frontage 100.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012162148",
+   "reason": "frontage 52.1 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012162331",
+   "reason": "frontage 113.6 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012162720",
+   "reason": "frontage 111.4 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012163627",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012163724",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012163734",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012165888",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012166040",
+   "reason": "frontage 107.2 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012167146",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012185000",
+   "reason": "sightline to Amaliastraat crosses 0363100012103818"
+  },
+  {
+   "pandId": "0363100012187222",
+   "reason": "frontage 36.2 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012187276",
+   "reason": "sightline to Amaliastraat crosses 0363100012107729"
+  },
+  {
+   "pandId": "0363100012188573",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012191498",
+   "reason": "frontage 44.4 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012194930",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012199197",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012199480",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012200346",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012200347",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012200380",
+   "reason": "frontage 30.9 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012204545",
+   "reason": "sightline to Amaliastraat crosses 0363100012087685"
+  },
+  {
+   "pandId": "0363100012206884",
+   "reason": "sightline to Amaliastraat crosses 0363100012087685"
+  },
+  {
+   "pandId": "0363100012207161",
+   "reason": "frontage 31.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012208173",
+   "reason": "frontage 71.0 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012208646",
+   "reason": "sightline to Amaliastraat crosses 0363100012067834"
+  },
+  {
+   "pandId": "0363100012208954",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012209193",
+   "reason": "frontage 39.4 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012210808",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012212763",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012212860",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012217959",
+   "reason": "sightline to Amaliastraat crosses 0363100012107729"
+  },
+  {
+   "pandId": "0363100012221504",
+   "reason": "frontage 70.7 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012225007",
+   "reason": "frontage 35.7 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012228694",
+   "reason": "sightline to Amaliastraat crosses 0363100012139108"
+  },
+  {
+   "pandId": "0363100012228770",
+   "reason": "sightline to Amaliastraat crosses 0363100012102596"
+  },
+  {
+   "pandId": "0363100012230419",
+   "reason": "sightline to Amaliastraat crosses 0363100012087685"
+  },
+  {
+   "pandId": "0363100012230868",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012233068",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012233582",
+   "reason": "frontage 56.4 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012235416",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012236771",
+   "reason": "frontage 66.9 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012237028",
+   "reason": "frontage 85.7 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012237274",
+   "reason": "no frontage on Amaliastraat: No footprint edge faces Amaliastraat"
+  },
+  {
+   "pandId": "0363100012571249",
+   "reason": "frontage 41.8 m from Amaliastraat"
+  },
+  {
+   "pandId": "0363100012084914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087685",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107729",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122367",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141822",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144827",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012124053",
+   "alongM": -62.67,
+   "widthM": 6.87,
+   "eavesM": 15.74,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012102596",
+   "alongM": -55.77,
+   "widthM": 6.94,
+   "eavesM": 15.35,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012091441",
+   "alongM": -48.83,
+   "widthM": 6.94,
+   "eavesM": 15.36,
+   "roofMaxM": 15.37,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117755",
+   "alongM": -41.9,
+   "widthM": 6.93,
+   "eavesM": 15.42,
+   "roofMaxM": 15.5,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012067834",
+   "alongM": -34.8,
+   "widthM": 7.27,
+   "eavesM": 15.33,
+   "roofMaxM": 15.39,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012103818",
+   "alongM": -27.73,
+   "widthM": 6.87,
+   "eavesM": 15.44,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012112375",
+   "alongM": -21.23,
+   "widthM": 6.15,
+   "eavesM": 15.37,
+   "roofMaxM": 15.47,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090382",
+   "alongM": -15.08,
+   "widthM": 6.14,
+   "eavesM": 15.37,
+   "roofMaxM": 15.42,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139108",
+   "alongM": -9.09,
+   "widthM": 5.84,
+   "eavesM": 15.75,
+   "roofMaxM": 15.77,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012147242",
+   "alongM": 0,
+   "widthM": 12.36,
+   "eavesM": 16.92,
+   "roofMaxM": 19.36,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

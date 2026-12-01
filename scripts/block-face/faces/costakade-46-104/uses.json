@@ -1,0 +1,257 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164014",
+   "addresses": [
+    "Da Costakade 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 104-H",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000969849"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236796",
+   "addresses": [
+    "Da Costakade 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 102",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 2270,
+     "bagId": "0363010000613393"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11023699614,
+     "lngLat": [
+      4.8715839,
+      52.3697802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "102",
+      "addr:postcode": "1053WP",
+      "addr:street": "Da Costakade",
+      "name": "Het Prins Bernhard Cultuurfonds",
+      "office": "foundation",
+      "phone": "+31 20 520 6130",
+      "website": "https://www.cultuurfonds.nl",
+      "wikidata": "Q1825344",
+      "wikimedia_commons": "Category:Prins Bernhard Cultuurfonds",
+      "wikipedia": "nl:Prins Bernhard Cultuurfonds"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "relation",
+     "id": 3674345,
+     "lngLat": [
+      4.8713801,
+      52.3697564
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "building": "yes",
+      "height": "17.8",
+      "name": "De Nieuwe Liefde",
+      "note": "opening in February 2010",
+      "ref:bag": "0363100012236796",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1904"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159615",
+   "addresses": [
+    "Da Costakade 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 72-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000613305"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159112",
+   "addresses": [
+    "Da Costakade 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 70-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010001170025"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153010",
+   "addresses": [
+    "Da Costakade 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 68-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000613291"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163989",
+   "addresses": [
+    "Da Costakade 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 66-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010012600697"
+    },
+    {
+     "address": "Da Costakade 66-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000613284"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157434",
+   "addresses": [
+    "Da Costakade 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 64-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000613277"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156054",
+   "addresses": [
+    "Da Costakade 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 62-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000613270"
+    },
+    {
+     "address": "Da Costakade 62-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012080711"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163719",
+   "addresses": [
+    "Da Costakade 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 60-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000613264"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152517",
+   "addresses": [
+    "Da Costakade 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 58-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000613260"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156920",
+   "addresses": [
+    "Da Costakade 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 56-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001003281"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236332",
+   "addresses": [
+    "Da Costakade 50",
+    "Da Costakade 52",
+    "Da Costakade 54"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "street": "Kwakersplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236894",
+   "addresses": [
+    "Kwakersplein 3",
+    "Kwakersplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersplein 3-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000716417"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081480",
+   "addresses": [
+    "Kwakersplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersplein 7-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000716431"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128633",
+   "addresses": [
+    "Kwakersplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000716439"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Allard Piersonstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158742",
+   "addresses": [
+    "Allard Piersonstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000565297"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089614",
+   "addresses": [
+    "Allard Piersonstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000565295"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156985",
+   "addresses": [
+    "Allard Piersonstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000565288"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165269",
+   "addresses": [
+    "Allard Piersonstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000565282"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162796",
+   "addresses": [
+    "Allard Piersonstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Allard Piersonstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000565274"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

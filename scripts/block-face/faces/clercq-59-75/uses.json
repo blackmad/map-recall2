@@ -1,0 +1,195 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236397",
+   "addresses": [
+    "De Clercqstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 59-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000616940"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10995571851,
+     "lngLat": [
+      4.8696479,
+      52.3706463
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "kebab",
+      "name": "Mesut",
+      "opening_hours": "Tu-Th,Su 12:00-01:00, Fr,Sa 12:00-03:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236121",
+   "addresses": [
+    "De Clercqstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 61-H",
+     "use": "kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000616948"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236432",
+   "addresses": [
+    "De Clercqstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 63-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000616955"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236418",
+   "addresses": [
+    "De Clercqstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 65-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000616962"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236003",
+   "addresses": [
+    "De Clercqstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000616968"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236266",
+   "addresses": [
+    "De Clercqstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 69-H",
+     "use": "kantoorfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000616977"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103503",
+   "addresses": [
+    "De Clercqstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 71-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000616985"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109420",
+   "addresses": [
+    "De Clercqstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 73-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012130737"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099292",
+   "addresses": [
+    "De Clercqstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000617000"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809245876,
+     "lngLat": [
+      4.8689691,
+      52.3705057
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75-H",
+      "addr:postcode": "1053AE",
+      "addr:street": "De Clercqstraat",
+      "amenity": "bar",
+      "description": "Cocktails and private karaoke bar",
+      "name": "Bar Karakter",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://bar-karakter.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

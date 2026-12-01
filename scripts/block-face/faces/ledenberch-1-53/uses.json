@@ -1,0 +1,236 @@
+{
+ "street": "Gillis van Ledenberchstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236880",
+   "addresses": [
+    "Gillis van Ledenberchstraat 1",
+    "Gillis van Ledenberchstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000646437"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000646433"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236990",
+   "addresses": [
+    "Gillis van Ledenberchstraat 5",
+    "Gillis van Ledenberchstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010000646446"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000646441"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237181",
+   "addresses": [
+    "Gillis van Ledenberchstraat 9",
+    "Gillis van Ledenberchstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000646455"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000646450"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237260",
+   "addresses": [
+    "Gillis van Ledenberchstraat 13",
+    "Gillis van Ledenberchstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000646463"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000646459"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233498",
+   "addresses": [
+    "Gillis van Ledenberchstraat 17",
+    "Gillis van Ledenberchstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000646471"
+    },
+    {
+     "address": "Gillis van Ledenberchstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000646467"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115240",
+   "addresses": [
+    "Gillis van Ledenberchstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000646477"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098068",
+   "addresses": [
+    "Gillis van Ledenberchstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000646481"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124396",
+   "addresses": [
+    "Gillis van Ledenberchstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000646489"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085153",
+   "addresses": [
+    "Gillis van Ledenberchstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000646496"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144128",
+   "addresses": [
+    "Gillis van Ledenberchstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000646503"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090065",
+   "addresses": [
+    "Gillis van Ledenberchstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000646510"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078028",
+   "addresses": [
+    "Gillis van Ledenberchstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gillis van Ledenberchstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000646517"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

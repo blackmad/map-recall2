@@ -1,0 +1,105 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185398",
+   "addresses": [
+    "Czaar Peterstraat 171",
+    "Czaar Peterstraat 171A",
+    "Czaar Peterstraat 171B",
+    "Czaar Peterstraat 171C",
+    "Czaar Peterstraat 171D",
+    "Czaar Peterstraat 171E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 171-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000612981"
+    },
+    {
+     "address": "Czaar Peterstraat 171A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965897"
+    },
+    {
+     "address": "Czaar Peterstraat 171B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010011211036"
+    },
+    {
+     "address": "Czaar Peterstraat 171C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010011211037"
+    },
+    {
+     "address": "Czaar Peterstraat 171D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011211039"
+    },
+    {
+     "address": "Czaar Peterstraat 171E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012061218"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185396",
+   "addresses": [
+    "Czaar Peterstraat 171A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 171A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010011211038"
+    },
+    {
+     "address": "Lijndenstraat 28",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012061217"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743194030,
+     "lngLat": [
+      4.9309585,
+      52.3711994
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "171E",
+      "addr:postcode": "1018PJ",
+      "addr:street": "Czaar Peterstraat",
+      "amenity": "restaurant",
+      "name": "Amsterdam City Farm",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.amsterdamcityfarm.com/restaurant"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

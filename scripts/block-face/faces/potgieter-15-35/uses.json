@@ -1,0 +1,254 @@
+{
+ "street": "Potgieterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153048",
+   "addresses": [
+    "Potgieterstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010003761289"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166078",
+   "addresses": [
+    "Potgieterstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000781013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089346",
+   "addresses": [
+    "Potgieterstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000781021"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166650",
+   "addresses": [
+    "Potgieterstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000947953"
+    },
+    {
+     "address": "Potgieterstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012158747"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159117",
+   "addresses": [
+    "Potgieterstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001029162"
+    },
+    {
+     "address": "Potgieterstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012075162"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154369",
+   "addresses": [
+    "Potgieterstraat 25",
+    "Potgieterstraat 25A",
+    "Potgieterstraat 25B",
+    "Potgieterstraat 25C",
+    "Potgieterstraat 25D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000781059"
+    },
+    {
+     "address": "Potgieterstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001976369"
+    },
+    {
+     "address": "Potgieterstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001976370"
+    },
+    {
+     "address": "Potgieterstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001976371"
+    },
+    {
+     "address": "Potgieterstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001976372"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160463",
+   "addresses": [
+    "Potgieterstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000781072"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163171",
+   "addresses": [
+    "Potgieterstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000781081"
+    },
+    {
+     "address": "Potgieterstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010011297074"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165670",
+   "addresses": [
+    "Potgieterstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001008297"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158178",
+   "addresses": [
+    "Potgieterstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000781096"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160622",
+   "addresses": [
+    "Potgieterstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 35-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012107591"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11618351869,
+     "lngLat": [
+      4.8738821,
+      52.3695307
+     ],
+     "tags": {
+      "addr:housenumber": "35-H",
+      "addr:postcode": "1053",
+      "addr:street": "Potgieterstraat",
+      "amenity": "bar",
+      "email": "mimi@barmomi.nl",
+      "name": "Bar MiMi",
+      "opening_hours": "Tu-Fr 14:00-01:00; Sa 12:00-01:00; Su 12:00-23:00",
+      "phone": "+31 20 770 2957",
+      "website": "https://barmimi.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

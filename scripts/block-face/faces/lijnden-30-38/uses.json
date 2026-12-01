@@ -1,0 +1,239 @@
+{
+ "street": "Lijndenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180801",
+   "addresses": [
+    "Lijndenstraat 38",
+    "Lijndenstraat 38A",
+    "Lijndenstraat 38B",
+    "Lijndenstraat 38C",
+    "Lijndenstraat 38D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000724588"
+    },
+    {
+     "address": "Lijndenstraat 38A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012080450"
+    },
+    {
+     "address": "Lijndenstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012080451"
+    },
+    {
+     "address": "Lijndenstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012080452"
+    },
+    {
+     "address": "Lijndenstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012080453"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180800",
+   "addresses": [
+    "Lijndenstraat 36",
+    "Lijndenstraat 36A",
+    "Lijndenstraat 36B",
+    "Lijndenstraat 36C",
+    "Lijndenstraat 36D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012080446"
+    },
+    {
+     "address": "Lijndenstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012080447"
+    },
+    {
+     "address": "Lijndenstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012080448"
+    },
+    {
+     "address": "Lijndenstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012080449"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180811",
+   "addresses": [
+    "Lijndenstraat 34",
+    "Lijndenstraat 34A",
+    "Lijndenstraat 34B",
+    "Lijndenstraat 34C",
+    "Lijndenstraat 34D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000724584"
+    },
+    {
+     "address": "Lijndenstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012080442"
+    },
+    {
+     "address": "Lijndenstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012080443"
+    },
+    {
+     "address": "Lijndenstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012080444"
+    },
+    {
+     "address": "Lijndenstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012080445"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170786",
+   "addresses": [
+    "Lijndenstraat 32",
+    "Lijndenstraat 32A",
+    "Lijndenstraat 32B",
+    "Lijndenstraat 32C",
+    "Lijndenstraat 32D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000724577"
+    },
+    {
+     "address": "Lijndenstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012080438"
+    },
+    {
+     "address": "Lijndenstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012080439"
+    },
+    {
+     "address": "Lijndenstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012080440"
+    },
+    {
+     "address": "Lijndenstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012080441"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170778",
+   "addresses": [
+    "Lijndenstraat 30",
+    "Lijndenstraat 30A",
+    "Lijndenstraat 30B",
+    "Lijndenstraat 30C",
+    "Lijndenstraat 30D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijndenstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000949686"
+    },
+    {
+     "address": "Lijndenstraat 30A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012080397"
+    },
+    {
+     "address": "Lijndenstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012080398"
+    },
+    {
+     "address": "Lijndenstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012080436"
+    },
+    {
+     "address": "Lijndenstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012080437"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855447716,
+     "lngLat": [
+      4.9312614,
+      52.3710625
+     ],
+     "tags": {
+      "name": "Lars Goossens Architect",
+      "office": "architect"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

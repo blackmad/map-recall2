@@ -1,0 +1,504 @@
+{
+ "street": "Allard Piersonstraat",
+ "seed": "0363100012162796",
+ "members": [
+  "0363100012158742",
+  "0363100012089614",
+  "0363100012156985",
+  "0363100012165269",
+  "0363100012162796"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012078225 65.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012162796 (face continues: 159530)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062980",
+   "reason": "frontage 33.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012067323",
+   "reason": "frontage 36.5 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012074481",
+   "reason": "frontage 31.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012074982",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012075947",
+   "reason": "frontage 62.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012076436",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012098532",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012104275",
+   "reason": "frontage 40.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012109707",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012117310",
+   "reason": "frontage 37.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012117447",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012109707"
+  },
+  {
+   "pandId": "0363100012117971",
+   "reason": "frontage 47.5 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012125327",
+   "reason": "frontage 50.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012127426",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012128480",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012138334",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012149984",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012152051",
+   "reason": "frontage 42.1 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012152484",
+   "reason": "frontage 47.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012152830",
+   "reason": "frontage 89.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012152977",
+   "reason": "frontage 75.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012153066",
+   "reason": "frontage 124.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012153093",
+   "reason": "frontage 43.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012154426",
+   "reason": "frontage 59.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012155377",
+   "reason": "frontage 62.1 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012156215",
+   "reason": "frontage 77.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012157068",
+   "reason": "frontage 85.8 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012157413",
+   "reason": "frontage 43.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012157536",
+   "reason": "frontage 69.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012157746",
+   "reason": "frontage 88.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012157989",
+   "reason": "frontage 89.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012158339",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012158889",
+   "reason": "frontage 41.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012158909",
+   "reason": "frontage 81.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012159037",
+   "reason": "frontage 50.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012160483",
+   "reason": "frontage 55.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012160568",
+   "reason": "frontage 62.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012160569",
+   "reason": "frontage 56.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012168904",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012169817",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012169818",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012169819",
+   "reason": "frontage 68.5 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012169820",
+   "reason": "no frontage on Allard Piersonstraat: No footprint edge faces Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012169821",
+   "reason": "frontage 89.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012160733",
+   "reason": "frontage 35.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012161400",
+   "reason": "frontage 53.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012162168",
+   "reason": "frontage 68.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012162190",
+   "reason": "frontage 85.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012162435",
+   "reason": "frontage 80.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012162614",
+   "reason": "frontage 75.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012163403",
+   "reason": "frontage 67.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012163545",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012153335"
+  },
+  {
+   "pandId": "0363100012163874",
+   "reason": "frontage 59.8 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012163983",
+   "reason": "frontage 49.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012164219",
+   "reason": "frontage 86.1 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012164247",
+   "reason": "frontage 73.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012164340",
+   "reason": "frontage 77.5 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012164475",
+   "reason": "frontage 38.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012164841",
+   "reason": "frontage 71.8 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012165180",
+   "reason": "frontage 32.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012165239",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012159530"
+  },
+  {
+   "pandId": "0363100012165242",
+   "reason": "frontage 77.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012165505",
+   "reason": "frontage 85.8 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012166189",
+   "reason": "frontage 87.8 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012166462",
+   "reason": "frontage 41.5 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012166499",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012158339"
+  },
+  {
+   "pandId": "0363100012167334",
+   "reason": "frontage 80.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012184271",
+   "reason": "frontage 37.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012184780",
+   "reason": "frontage 50.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012184865",
+   "reason": "frontage 50.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012192610",
+   "reason": "frontage 30.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012193938",
+   "reason": "frontage 37.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012194934",
+   "reason": "frontage 31.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012197182",
+   "reason": "frontage 60.2 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012201941",
+   "reason": "frontage 44.1 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012202690",
+   "reason": "frontage 73.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012203639",
+   "reason": "frontage 32.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012203675",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012165198"
+  },
+  {
+   "pandId": "0363100012221704",
+   "reason": "frontage 31.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012223494",
+   "reason": "frontage 34.8 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012223495",
+   "reason": "frontage 35.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012227008",
+   "reason": "frontage 44.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012234277",
+   "reason": "frontage 68.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012252153",
+   "reason": "frontage 57.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012235901",
+   "reason": "frontage 57.1 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012235971",
+   "reason": "frontage 37.0 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012236016",
+   "reason": "frontage 30.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012236122",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012153335"
+  },
+  {
+   "pandId": "0363100012236141",
+   "reason": "frontage 79.4 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012236191",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012153335"
+  },
+  {
+   "pandId": "0363100012236262",
+   "reason": "frontage 124.3 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012236458",
+   "reason": "sightline to Allard Piersonstraat crosses 0363100012159530"
+  },
+  {
+   "pandId": "0363100012236641",
+   "reason": "frontage 66.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012236815",
+   "reason": "frontage 83.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012237167",
+   "reason": "frontage 51.9 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012237300",
+   "reason": "frontage 44.7 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012571959",
+   "reason": "frontage 80.6 m from Allard Piersonstraat"
+  },
+  {
+   "pandId": "0363100012066589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134129",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153335",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153436",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165198",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012158742",
+   "alongM": -24.63,
+   "widthM": 7.27,
+   "eavesM": 11.89,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012089614",
+   "alongM": -18,
+   "widthM": 6,
+   "eavesM": 14.14,
+   "roofMaxM": 14.69,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156985",
+   "alongM": -12,
+   "widthM": 6,
+   "eavesM": 14.44,
+   "roofMaxM": 15.09,
+   "storeys3dbag": 0,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165269",
+   "alongM": -6,
+   "widthM": 6,
+   "eavesM": 14.05,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 4,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162796",
+   "alongM": 0,
+   "widthM": 6,
+   "eavesM": 14.66,
+   "roofMaxM": 14.81,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

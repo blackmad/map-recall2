@@ -1,0 +1,192 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180805",
+   "addresses": [
+    "Blankenstraat 376A",
+    "Blankenstraat 376D",
+    "Blankenstraat 376E",
+    "Blankenstraat 376F",
+    "Blankenstraat 376B",
+    "Blankenstraat 376C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 376A",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000969741"
+    },
+    {
+     "address": "Blankenstraat 376D",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000969742"
+    },
+    {
+     "address": "Blankenstraat 376E",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000969743"
+    },
+    {
+     "address": "Blankenstraat 376F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000963893"
+    },
+    {
+     "address": "Blankenstraat 376B",
+     "use": "woonfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000978419"
+    },
+    {
+     "address": "Blankenstraat 376C",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000963892"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170777",
+   "addresses": [
+    "Blankenstraat 368A",
+    "Blankenstraat 368B",
+    "Blankenstraat 370A",
+    "Blankenstraat 372B",
+    "Blankenstraat 372A",
+    "Blankenstraat 374B",
+    "Blankenstraat 374A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 370A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949870"
+    },
+    {
+     "address": "Blankenstraat 372B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949873"
+    },
+    {
+     "address": "Blankenstraat 372A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949874"
+    },
+    {
+     "address": "Blankenstraat 374B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949875"
+    },
+    {
+     "address": "Blankenstraat 374A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949876"
+    },
+    {
+     "address": "Blankenstraat 368A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949879"
+    },
+    {
+     "address": "Blankenstraat 368B",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000997049"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170773",
+   "addresses": [
+    "Blankenstraat 360",
+    "Blankenstraat 362A",
+    "Blankenstraat 362B",
+    "Blankenstraat 364A",
+    "Blankenstraat 364B",
+    "Blankenstraat 366B",
+    "Blankenstraat 366A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 360",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000949866"
+    },
+    {
+     "address": "Blankenstraat 362A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949867"
+    },
+    {
+     "address": "Blankenstraat 362B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949868"
+    },
+    {
+     "address": "Blankenstraat 364A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949871"
+    },
+    {
+     "address": "Blankenstraat 364B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949872"
+    },
+    {
+     "address": "Blankenstraat 366B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949877"
+    },
+    {
+     "address": "Blankenstraat 366A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000949878"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170649",
+   "addresses": [
+    "Blankenstraat 358"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 358",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010001007057"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,604 @@
+{
+ "street": "Kostverlorenstraat",
+ "seed": "0363100012090341",
+ "members": [
+  "0363100012090341",
+  "0363100012113514",
+  "0363100012087893",
+  "0363100012131677",
+  "0363100012096031"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012090341 (face continues: 110699 151641 140107)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012096031 (face continues: 097547 140167 065489 124329 113274)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063099",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012102163"
+  },
+  {
+   "pandId": "0363100012067635",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012067834",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012068431",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012069101",
+   "reason": "frontage 44.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012069991",
+   "reason": "frontage 53.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012071545",
+   "reason": "frontage 58.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012078535",
+   "reason": "frontage 62.3 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012079368",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012141769"
+  },
+  {
+   "pandId": "0363100012079642",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012080213",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012082828",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012084536",
+   "reason": "frontage 32.9 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012084788",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012084914",
+   "reason": "frontage 63.4 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012085716",
+   "reason": "frontage 52.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012086531",
+   "reason": "frontage 33.9 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012086734",
+   "reason": "frontage 68.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012087685",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012088003",
+   "reason": "frontage 62.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012089382",
+   "reason": "frontage 55.3 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012090215",
+   "reason": "frontage 74.9 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012090382",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012091441",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012091635",
+   "reason": "frontage 52.3 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012092090",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012095141",
+   "reason": "frontage 62.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012095444",
+   "reason": "frontage 55.3 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012096064",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012106021"
+  },
+  {
+   "pandId": "0363100012097096",
+   "reason": "frontage 42.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012097881",
+   "reason": "frontage 60.4 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012102161",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012102163",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012135507"
+  },
+  {
+   "pandId": "0363100012102596",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012103125",
+   "reason": "frontage 62.0 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012103818",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012104724",
+   "reason": "frontage 62.4 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012107382",
+   "reason": "frontage 38.4 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012107565",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012107729",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012110547",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012111892",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012110699"
+  },
+  {
+   "pandId": "0363100012112373",
+   "reason": "frontage 89.4 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012112375",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012112807",
+   "reason": "frontage 48.0 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012113188",
+   "reason": "frontage 40.9 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012114328",
+   "reason": "frontage 62.7 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012114393",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012115954",
+   "reason": "frontage 35.2 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012116797",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012116986",
+   "reason": "frontage 65.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012117470",
+   "reason": "frontage 48.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012117578",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012117755",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012120102",
+   "reason": "frontage 91.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012121711",
+   "reason": "frontage 90.3 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012122367",
+   "reason": "frontage 66.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012123032",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012124053",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012124185",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012113274"
+  },
+  {
+   "pandId": "0363100012128071",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012129737",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012130589",
+   "reason": "frontage 61.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012132718",
+   "reason": "frontage 54.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012133376",
+   "reason": "frontage 66.7 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012138749",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012138911",
+   "reason": "frontage 81.3 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012139108",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012140064",
+   "reason": "frontage 68.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012141822",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012113274"
+  },
+  {
+   "pandId": "0363100012142579",
+   "reason": "frontage 46.6 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012143425",
+   "reason": "frontage 61.8 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012143785",
+   "reason": "frontage 62.9 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012144827",
+   "reason": "frontage 40.8 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012145230",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012128414"
+  },
+  {
+   "pandId": "0363100012147242",
+   "reason": "frontage 43.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012147604",
+   "reason": "frontage 65.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012147741",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012149474",
+   "reason": "frontage 58.2 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012151922",
+   "reason": "frontage 38.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012154043",
+   "reason": "frontage 49.2 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012155057",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012155250",
+   "reason": "frontage 35.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012185000",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012187222",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012187276",
+   "reason": "frontage 30.2 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012191498",
+   "reason": "frontage 33.9 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012194930",
+   "reason": "frontage 86.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012199480",
+   "reason": "frontage 74.0 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012200346",
+   "reason": "frontage 76.7 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012200347",
+   "reason": "frontage 85.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012200380",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012201607",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012204545",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012124329"
+  },
+  {
+   "pandId": "0363100012206361",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012206884",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012124329"
+  },
+  {
+   "pandId": "0363100012207157",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012207158",
+   "reason": "frontage 65.2 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012207159",
+   "reason": "frontage 70.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012207161",
+   "reason": "frontage 70.8 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012208173",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012208646",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012211080",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012211081",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012212860",
+   "reason": "frontage 85.8 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012217959",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012065489"
+  },
+  {
+   "pandId": "0363100012221504",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012223836",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012225007",
+   "reason": "frontage 40.1 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012228694",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012228770",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012230419",
+   "reason": "sightline to Kostverlorenstraat crosses 0363100012124329"
+  },
+  {
+   "pandId": "0363100012230537",
+   "reason": "frontage 87.5 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "no frontage on Kostverlorenstraat: No footprint edge faces Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012571249",
+   "reason": "frontage 34.0 m from Kostverlorenstraat"
+  },
+  {
+   "pandId": "0363100012076592",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079743",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085653",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093244",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104580",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106021",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110423",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128414",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135507",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138917",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141769",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012090341",
+   "alongM": 0,
+   "widthM": 6.32,
+   "eavesM": 17.07,
+   "roofMaxM": 17.08,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012113514",
+   "alongM": 6.47,
+   "widthM": 6.63,
+   "eavesM": 17.19,
+   "roofMaxM": 17.27,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087893",
+   "alongM": 12.97,
+   "widthM": 6.35,
+   "eavesM": 17.19,
+   "roofMaxM": 17.42,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012131677",
+   "alongM": 19.52,
+   "widthM": 6.72,
+   "eavesM": 16.21,
+   "roofMaxM": 16.69,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012096031",
+   "alongM": 27,
+   "widthM": 8.24,
+   "eavesM": 13.64,
+   "roofMaxM": 17.2,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

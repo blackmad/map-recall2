@@ -1,0 +1,128 @@
+{
+ "street": "Hugo de Grootkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163177",
+   "addresses": [
+    "Hugo de Grootkade 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 3-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010003695378"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158555",
+   "addresses": [
+    "Hugo de Grootkade 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 5-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000674757"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166246",
+   "addresses": [
+    "Hugo de Grootkade 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 7-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000674765"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153239",
+   "addresses": [
+    "Hugo de Grootkade 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 9-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000674778"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237292",
+   "addresses": [
+    "Hugo de Grootkade 11",
+    "Hugo de Grootkade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 11-H",
+     "use": "industriefunctie",
+     "areaM2": 232,
+     "bagId": "0363010000674787"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157123",
+   "addresses": [
+    "Hugo de Grootkade 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 15-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000674804"
+    },
+    {
+     "address": "Hugo de Grootkade 15-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012113517"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9139871699,
+     "lngLat": [
+      4.8716899,
+      52.3724292
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "check_date": "2024-05-20"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1
+    }
+   ]
+  }
+ ]
+}

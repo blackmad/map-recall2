@@ -1,0 +1,132 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236603",
+   "addresses": [
+    "Da Costastraat 60",
+    "Da Costastraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 60",
+     "use": "onderwijsfunctie",
+     "areaM2": 4205,
+     "bagId": "0363010000614133"
+    },
+    {
+     "address": "Da Costastraat 64",
+     "use": "onderwijsfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000614140"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160755",
+   "addresses": [
+    "Da Costastraat 54A",
+    "Da Costastraat 54B",
+    "Da Costastraat 54C",
+    "Da Costastraat 54D",
+    "Da Costastraat 56A",
+    "Da Costastraat 56B",
+    "Da Costastraat 56C",
+    "Da Costastraat 56D",
+    "Da Costastraat 56E",
+    "Da Costastraat 58A",
+    "Da Costastraat 58B",
+    "Da Costastraat 58C",
+    "Da Costastraat 58D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614108"
+    },
+    {
+     "address": "Da Costastraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614109"
+    },
+    {
+     "address": "Da Costastraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614110"
+    },
+    {
+     "address": "Da Costastraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000614111"
+    },
+    {
+     "address": "Da Costastraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614116"
+    },
+    {
+     "address": "Da Costastraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614117"
+    },
+    {
+     "address": "Da Costastraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614118"
+    },
+    {
+     "address": "Da Costastraat 56D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000614119"
+    },
+    {
+     "address": "Da Costastraat 56E",
+     "use": "industriefunctie",
+     "areaM2": 25,
+     "bagId": "0363010000614120"
+    },
+    {
+     "address": "Da Costastraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614125"
+    },
+    {
+     "address": "Da Costastraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614126"
+    },
+    {
+     "address": "Da Costastraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614127"
+    },
+    {
+     "address": "Da Costastraat 58D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000614128"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

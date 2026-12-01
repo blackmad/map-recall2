@@ -1,0 +1,224 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159711",
+   "addresses": [
+    "Jacob van Lennepkade 58",
+    "Jacob van Lennepkade 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 60-H",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000680330"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 504265760,
+     "lngLat": [
+      4.8733926,
+      52.3658481
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "217",
+      "addr:postcode": "1053KT",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "cafe",
+      "check_date": "2023-08-13",
+      "indoor_seating": "yes",
+      "name": "Café Jacob",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161096",
+   "addresses": [
+    "Jacob van Lennepkade 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 56-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000680318"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167437",
+   "addresses": [
+    "Jacob van Lennepkade 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 54-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001975216"
+    },
+    {
+     "address": "Jacob van Lennepkade 54-H",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010011290880"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162821",
+   "addresses": [
+    "Jacob van Lennepkade 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 52-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000680304"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166910",
+   "addresses": [
+    "Jacob van Lennepkade 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 50-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000680296"
+    },
+    {
+     "address": "Jacob van Lennepkade 50-H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010003714313"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166985",
+   "addresses": [
+    "Jacob van Lennepkade 48",
+    "Jacob van Lennepkade 48A",
+    "Jacob van Lennepkade 48B",
+    "Jacob van Lennepkade 48C",
+    "Jacob van Lennepkade 48D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 48-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000680290"
+    },
+    {
+     "address": "Jacob van Lennepkade 48A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012109624"
+    },
+    {
+     "address": "Jacob van Lennepkade 48B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012109625"
+    },
+    {
+     "address": "Jacob van Lennepkade 48C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012109626"
+    },
+    {
+     "address": "Jacob van Lennepkade 48D",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012109627"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164088",
+   "addresses": [
+    "Jacob van Lennepkade 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 46-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000680284"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166967",
+   "addresses": [
+    "Jacob van Lennepkade 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 44-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000680280"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236457",
+   "addresses": [
+    "Jacob van Lennepkade 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 42-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680272"
+    },
+    {
+     "address": "Da Costakade 216-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001171806"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

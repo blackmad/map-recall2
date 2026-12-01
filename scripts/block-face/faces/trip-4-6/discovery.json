@@ -1,0 +1,371 @@
+{
+ "street": "Lodewijk Tripstraat",
+ "seed": "0363100012112093",
+ "members": [
+  "0363100012123273",
+  "0363100012112093"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012123273 (face continues: 140210)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068153",
+   "reason": "frontage 73.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012068608",
+   "reason": "frontage 121.8 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012088605",
+   "reason": "frontage 40.0 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012098354",
+   "reason": "frontage 105.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012098639",
+   "reason": "frontage 40.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012098941",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012140210"
+  },
+  {
+   "pandId": "0363100012102283",
+   "reason": "frontage 45.4 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012106140",
+   "reason": "frontage 53.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012110530",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012068498"
+  },
+  {
+   "pandId": "0363100012111433",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012112093"
+  },
+  {
+   "pandId": "0363100012113455",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012130729"
+  },
+  {
+   "pandId": "0363100012117411",
+   "reason": "frontage 38.5 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012124484",
+   "reason": "frontage 56.9 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012133347",
+   "reason": "frontage 89.4 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012138492",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012130729"
+  },
+  {
+   "pandId": "0363100012152385",
+   "reason": "frontage 46.0 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012152621",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012157017"
+  },
+  {
+   "pandId": "0363100012152745",
+   "reason": "frontage 94.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012152959",
+   "reason": "frontage 112.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012153363",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012165411"
+  },
+  {
+   "pandId": "0363100012153443",
+   "reason": "frontage 69.5 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012154154",
+   "reason": "frontage 42.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012155702",
+   "reason": "frontage 76.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012156076",
+   "reason": "frontage 89.7 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012156569",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012152473"
+  },
+  {
+   "pandId": "0363100012156627",
+   "reason": "frontage 80.7 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012156689",
+   "reason": "frontage 56.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012156808",
+   "reason": "frontage 52.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012157167",
+   "reason": "frontage 107.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012157408",
+   "reason": "frontage 125.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012158026",
+   "reason": "frontage 34.0 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012158076",
+   "reason": "frontage 59.3 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012158239",
+   "reason": "frontage 50.3 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012158561",
+   "reason": "frontage 116.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012158677",
+   "reason": "frontage 72.4 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012159029",
+   "reason": "frontage 40.0 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012160120",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012162125"
+  },
+  {
+   "pandId": "0363100012160908",
+   "reason": "frontage 121.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012160984",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012152473"
+  },
+  {
+   "pandId": "0363100012161258",
+   "reason": "frontage 85.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012161482",
+   "reason": "frontage 103.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162103",
+   "reason": "frontage 46.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162148",
+   "reason": "frontage 76.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162331",
+   "reason": "frontage 30.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162349",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012157017"
+  },
+  {
+   "pandId": "0363100012162412",
+   "reason": "frontage 134.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162427",
+   "reason": "frontage 98.7 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162604",
+   "reason": "frontage 67.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162720",
+   "reason": "frontage 34.0 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012162942",
+   "reason": "frontage 130.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012163627",
+   "reason": "frontage 54.9 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012165219",
+   "reason": "frontage 71.7 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012165283",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012160120"
+  },
+  {
+   "pandId": "0363100012166040",
+   "reason": "frontage 38.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012167028",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012157017"
+  },
+  {
+   "pandId": "0363100012167146",
+   "reason": "frontage 64.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012186020",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012165930"
+  },
+  {
+   "pandId": "0363100012195914",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012152440"
+  },
+  {
+   "pandId": "0363100012199197",
+   "reason": "frontage 56.8 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012200926",
+   "reason": "frontage 31.5 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012204903",
+   "reason": "frontage 40.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012212763",
+   "reason": "frontage 49.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012217666",
+   "reason": "frontage 34.1 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012226855",
+   "reason": "frontage 46.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012235416",
+   "reason": "frontage 50.0 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012236771",
+   "reason": "frontage 61.4 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012237028",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012155526"
+  },
+  {
+   "pandId": "0363100012237234",
+   "reason": "frontage 75.2 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012241621",
+   "reason": "sightline to Lodewijk Tripstraat crosses 0363100012153363"
+  },
+  {
+   "pandId": "0363100012241622",
+   "reason": "frontage 32.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012241623",
+   "reason": "frontage 55.6 m from Lodewijk Tripstraat"
+  },
+  {
+   "pandId": "0363100012068498",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086401",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130729",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152353",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155526",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157017",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158529",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012123273",
+   "alongM": -18.94,
+   "widthM": 13.5,
+   "eavesM": 11.67,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 5,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012112093",
+   "alongM": 0,
+   "widthM": 24.38,
+   "eavesM": 11.51,
+   "roofMaxM": 15.2,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

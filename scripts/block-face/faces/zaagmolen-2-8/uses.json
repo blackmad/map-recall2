@@ -1,0 +1,93 @@
+{
+ "street": "Zaagmolenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012119305",
+   "addresses": [
+    "Zaagmolenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000795983"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6111796249,
+     "lngLat": [
+      4.8740828,
+      52.3780392
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2026-04-18",
+      "cuisine": "caribbean",
+      "name": "Plato Loco",
+      "opening_hours": "We-Su 17:00-22:00",
+      "website": "https://platoloco.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012108167",
+   "addresses": [
+    "Zaagmolenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000876860"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088832",
+   "addresses": [
+    "Zaagmolenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000876852"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091519",
+   "addresses": [
+    "Zaagmolenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000876843"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

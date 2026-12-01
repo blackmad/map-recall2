@@ -1,0 +1,148 @@
+{
+ "face": "lijnden-11-25",
+ "image": "staging/block-face/lijnden-11-25/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 974,
+ "height": 795,
+ "groundNAP": 0.621,
+ "heightM": 19.87,
+ "frame": {
+  "midRD": [
+   123936.18650000001,
+   487153.276
+  ],
+  "uRD": [
+   0.7062430226451424,
+   -0.7079694858996768
+  ],
+  "nRD": [
+   -0.7079694858996768,
+   -0.7062430226451424
+  ]
+ },
+ "x0M": -12.2,
+ "x1M": 12.14,
+ "date": "2024-12-04",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012185405",
+   "x0M": -12.2,
+   "x1M": 0.03,
+   "px": [
+    0,
+    489
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track31_Sphere_00016",
+     "timestamp": "2024-12-04T10:57:38Z",
+     "distanceM": 5.7,
+     "obliquityDeg": 4.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track31_Sphere_00020",
+     "timestamp": "2024-12-04T10:57:47Z",
+     "distanceM": 21.1,
+     "obliquityDeg": 39.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track31_Sphere_00015",
+     "timestamp": "2024-12-04T10:57:36Z",
+     "distanceM": 7.8,
+     "obliquityDeg": 40.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170782",
+   "x0M": 0.03,
+   "x1M": 12.14,
+   "px": [
+    489,
+    973
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track31_Sphere_00014",
+     "timestamp": "2024-12-04T10:57:35Z",
+     "distanceM": 6.2,
+     "obliquityDeg": 15.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track31_Sphere_00013",
+     "timestamp": "2024-12-04T10:57:34Z",
+     "distanceM": 7,
+     "obliquityDeg": 30,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2016-05-24": 2,
+  "2019-11-29": 2,
+  "2024-12-04": 2,
+  "2019-01-14": 2,
+  "2022-06-23": 2,
+  "2019-05-21": 2,
+  "2021-03-19": 2,
+  "2021-12-31": 2,
+  "2018-05-17": 2,
+  "2020-04-22": 2,
+  "2017-04-06": 2,
+  "2025-06-19": 0,
+  "2025-01-30": 0,
+  "2017-04-05": 0,
+  "2020-09-07": 0,
+  "2016-05-19": 0,
+  "2020-01-07": 0,
+  "2021-03-18": 0,
+  "2020-02-14": 0,
+  "2025-10-01": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012185405": [
+    "TMX7316010203-001669_pano_0000_003563 2020-04-22 2/5",
+    "TMX7316010203-000739_pano_0000_002651 2018-05-17 2/5",
+    "TMX7315120208-000056_pano_0000_000247 2016-05-24 2/5",
+    "TMX7316010203-002049_pano_0000_001131 2021-03-19 2/5",
+    "TMX7316010203-001475_pano_0001_000703 2019-11-29 3/5",
+    "b_20241204_1003_Track31_Sphere_00022 2024-12-04 3/5",
+    "TMX7316010203-001669_pano_0000_003564 2020-04-22 3/5",
+    "TMX7316010203-000248_pano_0000_000670 2017-04-06 3/5",
+    "recording_2025-06-19_08-46-57_01907 2025-06-19 3/5",
+    "TMX7316010203-002624_pano_0009_000072 2022-06-23 3/5",
+    "TMX7315120208-000056_pano_0000_000246 2016-05-24 3/5",
+    "TMX7316010203-000739_pano_0000_002650 2018-05-17 3/5",
+    "TMX7316010203-002049_pano_0000_001130 2021-03-19 3/5"
+   ],
+   "0363100012170782": [
+    "TMX7316010203-002049_pano_0000_001798 2021-03-19 3/5",
+    "TMX7316010203-002624_pano_0008_000024 2022-06-23 3/5",
+    "TMX7316010203-001051_pano_0001_003194 2019-01-14 3/5",
+    "recording_2025-06-19_09-55-15_00018 2025-06-19 3/5",
+    "TMX7316010203-001908_pano_0000_003522 2020-09-07 3/5"
+   ]
+  },
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

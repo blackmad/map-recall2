@@ -1,0 +1,190 @@
+{
+ "street": "Ter Haarstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160399",
+   "addresses": [
+    "Ter Haarstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 225,
+     "bagId": "0363010001013698"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159766",
+   "addresses": [
+    "Ter Haarstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001167729"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153177",
+   "addresses": [
+    "Ter Haarstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000825683"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158303",
+   "addresses": [
+    "Ter Haarstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000825679"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11150165173,
+     "lngLat": [
+      4.8695074,
+      52.3701745
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "brand": "Little Free Library",
+      "brand:wikidata": "Q6650101",
+      "name": "Little Free library"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236209",
+   "addresses": [
+    "Ter Haarstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 115,
+     "bagId": "0363010000825675"
+    },
+    {
+     "address": "Ter Haarstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012093301"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162122",
+   "addresses": [
+    "Ter Haarstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001005908"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152711",
+   "addresses": [
+    "Ter Haarstraat 18",
+    "Ter Haarstraat 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 18-H",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000825668"
+    },
+    {
+     "address": "Ter Haarstraat 18-H",
+     "use": "kantoorfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012567715"
+    },
+    {
+     "address": "Ter Haarstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012567716"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236422",
+   "addresses": [
+    "Ter Haarstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000825666"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235950",
+   "addresses": [
+    "Ter Haarstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 14-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000825652"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

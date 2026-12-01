@@ -1,0 +1,144 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180854",
+   "addresses": [
+    "Blankenstraat 113A",
+    "Blankenstraat 113E",
+    "Blankenstraat 113C",
+    "Blankenstraat 115",
+    "Blankenstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 113A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012027501"
+    },
+    {
+     "address": "Blankenstraat 113E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012027503"
+    },
+    {
+     "address": "Blankenstraat 113C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012027505"
+    },
+    {
+     "address": "Blankenstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012027507"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180855",
+   "addresses": [
+    "Blankenstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000587411"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180849",
+   "addresses": [
+    "Blankenstraat 121",
+    "Blankenstraat 123A",
+    "Blankenstraat 123C",
+    "Blankenstraat 123E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000587415"
+    },
+    {
+     "address": "Blankenstraat 123A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012027510"
+    },
+    {
+     "address": "Blankenstraat 123C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012027512"
+    },
+    {
+     "address": "Blankenstraat 123E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012027511"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180850",
+   "addresses": [
+    "Blankenstraat 123",
+    "Blankenstraat 123B",
+    "Blankenstraat 123D",
+    "Blankenstraat 123F",
+    "Blankenstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587419"
+    },
+    {
+     "address": "Blankenstraat 123B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012027509"
+    },
+    {
+     "address": "Blankenstraat 123D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012027513"
+    },
+    {
+     "address": "Blankenstraat 123F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012027514"
+    },
+    {
+     "address": "Blankenstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012027515"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

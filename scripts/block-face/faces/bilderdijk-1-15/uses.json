@@ -1,0 +1,153 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157594",
+   "addresses": [
+    "Bilderdijkstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000585847"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158387",
+   "addresses": [
+    "Bilderdijkstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585851"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159895",
+   "addresses": [
+    "Bilderdijkstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000585855"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164917",
+   "addresses": [
+    "Bilderdijkstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001009981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161568",
+   "addresses": [
+    "Bilderdijkstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000585863"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159650",
+   "addresses": [
+    "Bilderdijkstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000585867"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061963",
+   "addresses": [
+    "Bilderdijkstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000585871"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166551",
+   "addresses": [
+    "Bilderdijkstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585875"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12299195850,
+     "lngLat": [
+      4.8712687,
+      52.3720082
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Janszen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "street": "Frederik Hendrikplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012113274",
+   "addresses": [
+    "Frederik Hendrikplantsoen 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 94-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000639299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124185",
+   "addresses": [
+    "Frederik Hendrikplantsoen 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 92-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000639295"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141822",
+   "addresses": [
+    "Frederik Hendrikplantsoen 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 90-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000639291"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12949717541,
+     "lngLat": [
+      4.8749521,
+      52.3792836
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  }
+ ]
+}

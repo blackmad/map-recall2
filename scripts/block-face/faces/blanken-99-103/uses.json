@@ -1,0 +1,90 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185673",
+   "addresses": [
+    "Blankenstraat 99",
+    "Blankenstraat 101",
+    "Blankenstraat 101D",
+    "Blankenstraat 101B",
+    "Blankenstraat 101F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001007148"
+    },
+    {
+     "address": "Blankenstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011909535"
+    },
+    {
+     "address": "Blankenstraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011909538"
+    },
+    {
+     "address": "Blankenstraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011909539"
+    },
+    {
+     "address": "Blankenstraat 101F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010011909541"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185674",
+   "addresses": [
+    "Blankenstraat 101A",
+    "Blankenstraat 101C",
+    "Blankenstraat 101E",
+    "Blankenstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000587372"
+    },
+    {
+     "address": "Blankenstraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011909536"
+    },
+    {
+     "address": "Blankenstraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011909537"
+    },
+    {
+     "address": "Blankenstraat 101E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010011909540"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

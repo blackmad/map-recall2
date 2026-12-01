@@ -1,0 +1,63 @@
+{
+ "street": "Nassaukade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165326",
+   "addresses": [
+    "Nassaukade 57A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nassaukade 57A-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000747985"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152876",
+   "addresses": [
+    "Nassaukade 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nassaukade 57-H",
+     "use": "woonfunctie",
+     "areaM2": 1071,
+     "bagId": "0363010010902448"
+    },
+    {
+     "address": "Nassaukade 57-H",
+     "use": "gezondheidszorgfunctie,woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010012094858"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12618025451,
+     "lngLat": [
+      4.8789327,
+      52.3810744
+     ],
+     "tags": {
+      "healthcare": "physiotherapist",
+      "name": "NK 57"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

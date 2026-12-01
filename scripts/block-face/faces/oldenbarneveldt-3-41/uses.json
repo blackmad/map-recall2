@@ -1,0 +1,315 @@
+{
+ "street": "Van Oldenbarneveldtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160026",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000843748"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13410991116,
+     "lngLat": [
+      4.8757603,
+      52.3772303
+     ],
+     "tags": {
+      "amenity": "car_rental",
+      "operator": "Greenwheels"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160052",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000843756"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165325",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000843765"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158372",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000843773"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158209",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001168010"
+    },
+    {
+     "address": "Van Oldenbarneveldtstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012072648"
+    },
+    {
+     "address": "Van Oldenbarneveldtstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012075448"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160633",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001000516"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166043",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 13A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 13A-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000843794"
+    },
+    {
+     "address": "Van Oldenbarneveldtstraat 13A-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010011872203"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163841",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 13B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 13B-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000843798"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161448",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000843806"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163400",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000843814"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159744",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001013654"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161629",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000843830"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160013",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000843838"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160028",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000843846"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163570",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000843854"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153697",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000843862"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156324",
+   "addresses": [
+    "Van Oldenbarneveldtstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000843870"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

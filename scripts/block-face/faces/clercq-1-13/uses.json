@@ -1,0 +1,204 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236815",
+   "addresses": [
+    "De Clercqstraat 1A",
+    "De Clercqstraat 1B",
+    "De Clercqstraat 1C",
+    "De Clercqstraat 1D",
+    "De Clercqstraat 1E",
+    "De Clercqstraat 1F",
+    "De Clercqstraat 3",
+    "De Clercqstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 1A",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000616755"
+    },
+    {
+     "address": "De Clercqstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000616756"
+    },
+    {
+     "address": "De Clercqstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000616757"
+    },
+    {
+     "address": "De Clercqstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000616758"
+    },
+    {
+     "address": "De Clercqstraat 1E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000616759"
+    },
+    {
+     "address": "De Clercqstraat 1F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000616760"
+    },
+    {
+     "address": "De Clercqstraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000616765"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1328355093,
+     "lngLat": [
+      4.8738348,
+      52.3715884
+     ],
+     "tags": {
+      "check_date": "2023-08-13",
+      "drink:club-mate": "yes",
+      "name": "Sterk",
+      "shop": "supermarket",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236141",
+   "addresses": [
+    "De Clercqstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000548056"
+    },
+    {
+     "address": "De Clercqstraat 7",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 533,
+     "bagId": "0363010012072642"
+    },
+    {
+     "address": "De Clercqstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 464,
+     "bagId": "0363010012098706"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1328355090,
+     "lngLat": [
+      4.8736969,
+      52.3715612
+     ],
+     "tags": {
+      "check_date": "2023-10-04",
+      "name": "Sterk",
+      "opening_hours": "Mo-Th,Su 09:00-01:00; Fr-Sa 09:00-02:00",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157068",
+   "addresses": [
+    "De Clercqstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000616784"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6471821090,
+     "lngLat": [
+      4.8736145,
+      52.3715517
+     ],
+     "tags": {
+      "addr:street": "De Clercqstraat",
+      "laundry_service": "no",
+      "name": "Wash-o-matic",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "phone": "+31 6 51325437",
+      "self_service": "yes",
+      "shop": "laundry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162190",
+   "addresses": [
+    "De Clercqstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000616790"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164219",
+   "addresses": [
+    "De Clercqstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 13-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000616797"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

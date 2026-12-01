@@ -1,0 +1,132 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152624",
+   "addresses": [
+    "Jacob van Lennepstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 7-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000681369"
+    },
+    {
+     "address": "Jacob van Lennepstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012077261"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161267",
+   "addresses": [
+    "Jacob van Lennepstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000681376"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165307",
+   "addresses": [
+    "Jacob van Lennepstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000681385"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160801",
+   "addresses": [
+    "Jacob van Lennepstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000681395"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152568",
+   "addresses": [
+    "Jacob van Lennepstraat 15"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159800",
+   "addresses": [
+    "Jacob van Lennepstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000681407"
+    },
+    {
+     "address": "Jacob van Lennepstraat 17-O",
+     "use": "winkelfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000681408"
+    },
+    {
+     "address": "Jacob van Lennepstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010011909888"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162115",
+   "addresses": [
+    "Jacob van Lennepstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000681414"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

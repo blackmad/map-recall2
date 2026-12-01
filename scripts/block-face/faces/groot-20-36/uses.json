@@ -1,0 +1,320 @@
+{
+ "street": "Eerste Hugo de Grootstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126724",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 22",
+    "Eerste Hugo de Grootstraat 24",
+    "Eerste Hugo de Grootstraat 26",
+    "Eerste Hugo de Grootstraat 28C",
+    "Eerste Hugo de Grootstraat 28B",
+    "Eerste Hugo de Grootstraat 28A",
+    "Eerste Hugo de Grootstraat 30A",
+    "Eerste Hugo de Grootstraat 30B",
+    "Eerste Hugo de Grootstraat 30C",
+    "Eerste Hugo de Grootstraat 30D",
+    "Eerste Hugo de Grootstraat 32D",
+    "Eerste Hugo de Grootstraat 32C",
+    "Eerste Hugo de Grootstraat 32B",
+    "Eerste Hugo de Grootstraat 32A",
+    "Eerste Hugo de Grootstraat 34B",
+    "Eerste Hugo de Grootstraat 34C",
+    "Eerste Hugo de Grootstraat 34D",
+    "Eerste Hugo de Grootstraat 34A",
+    "Eerste Hugo de Grootstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954893"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954894"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954895"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954896"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954897"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954898"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954899"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954900"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954901"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954902"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954903"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954904"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954905"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954908"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954909"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954910"
+    },
+    {
+     "address": "Frederik Hendrikstraat 47",
+     "use": "kantoorfunctie",
+     "areaM2": 730,
+     "bagId": "0363010000954912"
+    },
+    {
+     "address": "Frederik Hendrikstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954914"
+    },
+    {
+     "address": "Frederik Hendrikstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954915"
+    },
+    {
+     "address": "Frederik Hendrikstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000954916"
+    },
+    {
+     "address": "Frederik Hendrikstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000954917"
+    },
+    {
+     "address": "Frederik Hendrikstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954918"
+    },
+    {
+     "address": "Frederik Hendrikstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954919"
+    },
+    {
+     "address": "Frederik Hendrikstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000954920"
+    },
+    {
+     "address": "Frederik Hendrikstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954922"
+    },
+    {
+     "address": "Frederik Hendrikstraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954923"
+    },
+    {
+     "address": "Frederik Hendrikstraat 53D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000954924"
+    },
+    {
+     "address": "Frederik Hendrikstraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954925"
+    },
+    {
+     "address": "Frederik Hendrikstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954926"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000954907"
+    },
+    {
+     "address": "Frederik Hendrikstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000954913"
+    },
+    {
+     "address": "Frederik Hendrikstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000954921"
+    },
+    {
+     "address": "Frederik Hendrikstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000954927"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000954906"
+    },
+    {
+     "address": "Frederik Hendrikstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000954928"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000954911"
+    }
+   ],
+   "units": 36,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12041361327,
+     "lngLat": [
+      4.8741274,
+      52.3762974
+     ],
+     "tags": {
+      "amenity": "pharmacy",
+      "healthcare": "pharmacy",
+      "name": "Apotheek Frederik Hendrik"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12041361328,
+     "lngLat": [
+      4.8741403,
+      52.376319
+     ],
+     "tags": {
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Matijn Roest"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12041502538,
+     "lngLat": [
+      4.8741403,
+      52.376319
+     ],
+     "tags": {
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Kappeyne van de Coppello"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163815",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 20-H",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545463"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

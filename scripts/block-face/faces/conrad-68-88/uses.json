@@ -1,0 +1,477 @@
+{
+ "street": "Conradstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170703",
+   "addresses": [
+    "Conradstraat 78",
+    "Conradstraat 80A",
+    "Conradstraat 80B",
+    "Conradstraat 80C",
+    "Conradstraat 80D",
+    "Conradstraat 80E",
+    "Conradstraat 80F",
+    "Conradstraat 80G",
+    "Conradstraat 80H",
+    "Conradstraat 82A",
+    "Conradstraat 82B",
+    "Conradstraat 82C",
+    "Conradstraat 82D",
+    "Conradstraat 82E",
+    "Conradstraat 82F",
+    "Conradstraat 82G",
+    "Conradstraat 82H",
+    "Conradstraat 84",
+    "Conradstraat 86A",
+    "Conradstraat 86B",
+    "Conradstraat 86C",
+    "Conradstraat 86D",
+    "Conradstraat 86E",
+    "Conradstraat 86F",
+    "Conradstraat 86G",
+    "Conradstraat 86H",
+    "Conradstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001027702"
+    },
+    {
+     "address": "Conradstraat 80A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027703"
+    },
+    {
+     "address": "Conradstraat 80B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027704"
+    },
+    {
+     "address": "Conradstraat 80C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027705"
+    },
+    {
+     "address": "Conradstraat 80D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027706"
+    },
+    {
+     "address": "Conradstraat 80E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027707"
+    },
+    {
+     "address": "Conradstraat 80F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027708"
+    },
+    {
+     "address": "Conradstraat 80G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001027709"
+    },
+    {
+     "address": "Conradstraat 80H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001027710"
+    },
+    {
+     "address": "Conradstraat 82A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027711"
+    },
+    {
+     "address": "Conradstraat 82B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027712"
+    },
+    {
+     "address": "Conradstraat 82C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027713"
+    },
+    {
+     "address": "Conradstraat 82D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027714"
+    },
+    {
+     "address": "Conradstraat 82E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027715"
+    },
+    {
+     "address": "Conradstraat 82F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027729"
+    },
+    {
+     "address": "Conradstraat 82G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001027730"
+    },
+    {
+     "address": "Conradstraat 82H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001027731"
+    },
+    {
+     "address": "Conradstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001027732"
+    },
+    {
+     "address": "Conradstraat 86A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027733"
+    },
+    {
+     "address": "Conradstraat 86B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027735"
+    },
+    {
+     "address": "Conradstraat 86C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027736"
+    },
+    {
+     "address": "Conradstraat 86D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027737"
+    },
+    {
+     "address": "Conradstraat 86E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027738"
+    },
+    {
+     "address": "Conradstraat 86F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027739"
+    },
+    {
+     "address": "Conradstraat 86G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001027740"
+    },
+    {
+     "address": "Conradstraat 86H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001027741"
+    },
+    {
+     "address": "Conradstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001027742"
+    },
+    {
+     "address": "Czaar Peterstraat 107",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001027743"
+    },
+    {
+     "address": "Czaar Peterstraat 109",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001027744"
+    },
+    {
+     "address": "Czaar Peterstraat 111",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001027745"
+    },
+    {
+     "address": "Czaar Peterstraat 113",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001027746"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027753"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027754"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027748"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027751"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001027752"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027747"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027749"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001027750"
+    }
+   ],
+   "units": 39,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12504342526,
+     "lngLat": [
+      4.9298771,
+      52.3707073
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170702",
+   "addresses": [
+    "Conradstraat 72A",
+    "Conradstraat 72D",
+    "Conradstraat 72C",
+    "Conradstraat 72B",
+    "Conradstraat 74A",
+    "Conradstraat 74B",
+    "Conradstraat 76A",
+    "Conradstraat 76C",
+    "Conradstraat 76D",
+    "Conradstraat 76B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 76A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000608169"
+    },
+    {
+     "address": "Conradstraat 72A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000608152"
+    },
+    {
+     "address": "Conradstraat 72D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000608155"
+    },
+    {
+     "address": "Conradstraat 76C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000608171"
+    },
+    {
+     "address": "Conradstraat 74A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000608157"
+    },
+    {
+     "address": "Conradstraat 72C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000608154"
+    },
+    {
+     "address": "Conradstraat 76D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000608172"
+    },
+    {
+     "address": "Conradstraat 72B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000608153"
+    },
+    {
+     "address": "Conradstraat 74B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000608158"
+    },
+    {
+     "address": "Conradstraat 76B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000608170"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185589",
+   "addresses": [
+    "Conradstraat 70",
+    "Conradstraat 70A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608146"
+    },
+    {
+     "address": "Conradstraat 70-O",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010000608147"
+    },
+    {
+     "address": "Conradstraat 70A",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010012064368"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185582",
+   "addresses": [
+    "Conradstraat 68",
+    "Conradstraat 68B",
+    "Conradstraat 68G",
+    "Conradstraat 68A",
+    "Conradstraat 68D",
+    "Conradstraat 68E",
+    "Conradstraat 68C",
+    "Conradstraat 68F",
+    "Conradstraat 68K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000608142"
+    },
+    {
+     "address": "Conradstraat 68B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011211261"
+    },
+    {
+     "address": "Conradstraat 68G",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011211264"
+    },
+    {
+     "address": "Conradstraat 68A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010011211265"
+    },
+    {
+     "address": "Conradstraat 68D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011211266"
+    },
+    {
+     "address": "Conradstraat 68E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011211267"
+    },
+    {
+     "address": "Conradstraat 68C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011211262"
+    },
+    {
+     "address": "Conradstraat 68F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011211263"
+    },
+    {
+     "address": "Conradstraat 68K",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010011211268"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

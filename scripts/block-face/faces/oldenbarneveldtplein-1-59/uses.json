@@ -1,0 +1,156 @@
+{
+ "street": "Van Oldenbarneveldtplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158433",
+   "addresses": [
+    "Van Oldenbarneveldtplein 1",
+    "Van Oldenbarneveldtplein 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 1",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000748079"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158593",
+   "addresses": [
+    "Van Oldenbarneveldtplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000843672"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157326",
+   "addresses": [
+    "Van Oldenbarneveldtplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 5-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000843677"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158355",
+   "addresses": [
+    "Van Oldenbarneveldtplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 7-H",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000843686"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158160",
+   "addresses": [
+    "Van Oldenbarneveldtplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000843695"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010003721345"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124619",
+   "addresses": [
+    "Van Oldenbarneveldtplein 51",
+    "Van Oldenbarneveldtplein 53",
+    "Van Oldenbarneveldtplein 55",
+    "Van Oldenbarneveldtplein 57",
+    "Van Oldenbarneveldtplein 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Oldenbarneveldtplein 51",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000843739"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 53",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000843740"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 55",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000843741"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 57",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000843742"
+    },
+    {
+     "address": "Van Oldenbarneveldtplein 59",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000843743"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13410991116,
+     "lngLat": [
+      4.8757603,
+      52.3772303
+     ],
+     "tags": {
+      "amenity": "car_rental",
+      "operator": "Greenwheels"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  }
+ ]
+}

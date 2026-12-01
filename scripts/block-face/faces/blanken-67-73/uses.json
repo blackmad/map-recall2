@@ -1,0 +1,115 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185497",
+   "addresses": [
+    "Blankenstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000587288"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185495",
+   "addresses": [
+    "Blankenstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000587290"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185496",
+   "addresses": [
+    "Blankenstraat 71",
+    "Blankenstraat 71D",
+    "Blankenstraat 71B",
+    "Blankenstraat 71F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000587295"
+    },
+    {
+     "address": "Blankenstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011909559"
+    },
+    {
+     "address": "Blankenstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011909561"
+    },
+    {
+     "address": "Blankenstraat 71F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010011909564"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185494",
+   "addresses": [
+    "Blankenstraat 71C",
+    "Blankenstraat 71A",
+    "Blankenstraat 71E",
+    "Blankenstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000587299"
+    },
+    {
+     "address": "Blankenstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011909558"
+    },
+    {
+     "address": "Blankenstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011909560"
+    },
+    {
+     "address": "Blankenstraat 71E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010011909562"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

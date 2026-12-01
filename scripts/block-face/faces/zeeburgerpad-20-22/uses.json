@@ -1,0 +1,48 @@
+{
+ "street": "Zeeburgerpad",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180827",
+   "addresses": [
+    "Zeeburgerpad 20",
+    "Zeeburgerpad 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerpad 20",
+     "use": "industriefunctie",
+     "areaM2": 812,
+     "bagId": "0363010000879029"
+    },
+    {
+     "address": "Zeeburgerpad 21",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962685"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180828",
+   "addresses": [
+    "Zeeburgerpad 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerpad 22",
+     "use": "industriefunctie",
+     "areaM2": 643,
+     "bagId": "0363010000968010"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

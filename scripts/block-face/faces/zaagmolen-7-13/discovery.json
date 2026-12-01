@@ -1,0 +1,639 @@
+{
+ "street": "Zaagmolenstraat",
+ "seed": "0363100012233428",
+ "members": [
+  "0363100012233428",
+  "0363100012236972"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012233428 (face continues: 233552)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236972 (face continues: 236880)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063099",
+   "reason": "frontage 46.6 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012068431",
+   "reason": "no frontage on Zaagmolenstraat: No footprint edge faces Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012069101",
+   "reason": "frontage 35.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012071545",
+   "reason": "no frontage on Zaagmolenstraat: No footprint edge faces Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012076592",
+   "reason": "no frontage on Zaagmolenstraat: No footprint edge faces Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012076887",
+   "reason": "frontage 63.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012079368",
+   "reason": "frontage 52.6 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012079642",
+   "reason": "frontage 31.6 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012079743",
+   "reason": "frontage 94.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012080213",
+   "reason": "frontage 63.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012084536",
+   "reason": "frontage 60.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012084788",
+   "reason": "frontage 75.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012085653",
+   "reason": "frontage 89.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012085716",
+   "reason": "frontage 37.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012086531",
+   "reason": "frontage 47.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012091635",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012068431"
+  },
+  {
+   "pandId": "0363100012092090",
+   "reason": "frontage 66.6 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012093244",
+   "reason": "frontage 39.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012095444",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012097881"
+  },
+  {
+   "pandId": "0363100012097096",
+   "reason": "frontage 49.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012097881",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012133376"
+  },
+  {
+   "pandId": "0363100012097986",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012093357"
+  },
+  {
+   "pandId": "0363100012098016",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012068677"
+  },
+  {
+   "pandId": "0363100012098975",
+   "reason": "frontage 60.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012102163",
+   "reason": "frontage 52.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012077068",
+   "reason": "frontage 41.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012062230",
+   "reason": "frontage 93.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012064782",
+   "reason": "frontage 50.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012075408",
+   "reason": "frontage 62.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012076415",
+   "reason": "frontage 63.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012076846",
+   "reason": "frontage 81.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012077202",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012068677"
+  },
+  {
+   "pandId": "0363100012078028",
+   "reason": "frontage 112.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012079083",
+   "reason": "frontage 31.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012085153",
+   "reason": "frontage 94.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012087997",
+   "reason": "frontage 69.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012090065",
+   "reason": "frontage 106.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012090085",
+   "reason": "frontage 43.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012097760",
+   "reason": "frontage 105.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012098068",
+   "reason": "frontage 82.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012099234",
+   "reason": "frontage 63.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012100811",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012108781"
+  },
+  {
+   "pandId": "0363100012104326",
+   "reason": "frontage 60.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012104580",
+   "reason": "frontage 60.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012106424",
+   "reason": "frontage 59.7 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012107382",
+   "reason": "frontage 41.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012110423",
+   "reason": "frontage 59.7 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012110547",
+   "reason": "frontage 38.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012112807",
+   "reason": "frontage 43.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012113188",
+   "reason": "frontage 35.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012114393",
+   "reason": "frontage 72.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012116797",
+   "reason": "frontage 44.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012117578",
+   "reason": "frontage 50.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012123032",
+   "reason": "frontage 84.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012123584",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012093357"
+  },
+  {
+   "pandId": "0363100012128071",
+   "reason": "frontage 69.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012128414",
+   "reason": "frontage 63.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012129737",
+   "reason": "frontage 81.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012133243",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012119305"
+  },
+  {
+   "pandId": "0363100012135507",
+   "reason": "frontage 60.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012138917",
+   "reason": "no frontage on Zaagmolenstraat: No footprint edge faces Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012140064",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012119305"
+  },
+  {
+   "pandId": "0363100012141769",
+   "reason": "frontage 63.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012131801",
+   "reason": "frontage 31.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012103255",
+   "reason": "frontage 56.7 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012105947",
+   "reason": "frontage 74.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012108781",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012115212"
+  },
+  {
+   "pandId": "0363100012111830",
+   "reason": "frontage 86.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012112457",
+   "reason": "frontage 37.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012115240",
+   "reason": "frontage 76.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012115796",
+   "reason": "frontage 87.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "frontage 86.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012117517",
+   "reason": "frontage 92.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012119134",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012115212"
+  },
+  {
+   "pandId": "0363100012119618",
+   "reason": "frontage 85.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012121125",
+   "reason": "frontage 78.7 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012121813",
+   "reason": "frontage 56.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012124396",
+   "reason": "frontage 88.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012125014",
+   "reason": "frontage 68.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012125244",
+   "reason": "frontage 99.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012140894",
+   "reason": "frontage 71.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012142476",
+   "reason": "frontage 75.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012142579",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012068431"
+  },
+  {
+   "pandId": "0363100012143785",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012119305"
+  },
+  {
+   "pandId": "0363100012145230",
+   "reason": "frontage 58.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012147741",
+   "reason": "frontage 57.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012149474",
+   "reason": "frontage 31.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012151922",
+   "reason": "frontage 55.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012154043",
+   "reason": "frontage 30.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012155057",
+   "reason": "frontage 78.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012155250",
+   "reason": "frontage 40.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012201607",
+   "reason": "frontage 44.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012206361",
+   "reason": "frontage 73.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012207157",
+   "reason": "frontage 38.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012207158",
+   "reason": "frontage 31.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012207159",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012088832"
+  },
+  {
+   "pandId": "0363100012207160",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012088832"
+  },
+  {
+   "pandId": "0363100012208173",
+   "reason": "frontage 92.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012211080",
+   "reason": "frontage 63.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012211081",
+   "reason": "frontage 61.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012221504",
+   "reason": "frontage 92.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "no frontage on Zaagmolenstraat: No footprint edge faces Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012236990",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012236880"
+  },
+  {
+   "pandId": "0363100012236939",
+   "reason": "frontage 64.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012144128",
+   "reason": "frontage 100.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012145552",
+   "reason": "frontage 98.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012149176",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012068677"
+  },
+  {
+   "pandId": "0363100012151991",
+   "reason": "frontage 118.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012155170",
+   "reason": "frontage 80.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012185745",
+   "reason": "frontage 93.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012197130",
+   "reason": "frontage 80.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012197132",
+   "reason": "frontage 82.1 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012197546",
+   "reason": "frontage 79.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012203479",
+   "reason": "frontage 103.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012212782",
+   "reason": "frontage 100.6 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012212783",
+   "reason": "frontage 106.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012225286",
+   "reason": "frontage 81.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012233426",
+   "reason": "sightline to Zaagmolenstraat crosses 0363100012233428"
+  },
+  {
+   "pandId": "0363100012233498",
+   "reason": "frontage 63.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012233554",
+   "reason": "frontage 37.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012235285",
+   "reason": "frontage 69.2 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012235286",
+   "reason": "frontage 71.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012237119",
+   "reason": "frontage 45.0 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012237181",
+   "reason": "frontage 38.3 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012237260",
+   "reason": "frontage 50.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012237315",
+   "reason": "frontage 33.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012237319",
+   "reason": "frontage 50.5 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012238351",
+   "reason": "frontage 85.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012238387",
+   "reason": "frontage 71.4 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012243955",
+   "reason": "frontage 106.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012243960",
+   "reason": "frontage 112.9 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012243968",
+   "reason": "frontage 118.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012244015",
+   "reason": "frontage 124.8 m from Zaagmolenstraat"
+  },
+  {
+   "pandId": "0363100012078535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088003",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088832",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095141",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108167",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116986",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119305",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143425",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147604",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012233428",
+   "alongM": 0,
+   "widthM": 12.9,
+   "eavesM": 12.73,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236972",
+   "alongM": 12.89,
+   "widthM": 12.89,
+   "eavesM": 12.73,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  }
+ ]
+}

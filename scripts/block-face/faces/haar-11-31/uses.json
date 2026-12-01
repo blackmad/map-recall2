@@ -1,0 +1,360 @@
+{
+ "street": "Ter Haarstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163470",
+   "addresses": [
+    "Ter Haarstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001000111"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165569",
+   "addresses": [
+    "Ter Haarstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000825648"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157621",
+   "addresses": [
+    "Ter Haarstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 15-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 500,
+     "bagId": "0363010000825663"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236973",
+   "addresses": [
+    "Ter Haarstraat 17B",
+    "Ter Haarstraat 17C",
+    "Ter Haarstraat 17D",
+    "Ter Haarstraat 17E",
+    "Ter Haarstraat 19B",
+    "Ter Haarstraat 19C",
+    "Ter Haarstraat 19D",
+    "Ter Haarstraat 19E",
+    "Ter Haarstraat 21A",
+    "Ter Haarstraat 21B",
+    "Ter Haarstraat 21C",
+    "Ter Haarstraat 21D",
+    "Ter Haarstraat 21E",
+    "Ter Haarstraat 23A",
+    "Ter Haarstraat 23B",
+    "Ter Haarstraat 23C",
+    "Ter Haarstraat 23D",
+    "Ter Haarstraat 23E",
+    "Ter Haarstraat 23F",
+    "Ter Haarstraat 25A",
+    "Ter Haarstraat 25E",
+    "Ter Haarstraat 25F",
+    "Ter Haarstraat 25B",
+    "Ter Haarstraat 25D",
+    "Ter Haarstraat 25C",
+    "Ter Haarstraat 27A",
+    "Ter Haarstraat 27C",
+    "Ter Haarstraat 27D",
+    "Ter Haarstraat 27E",
+    "Ter Haarstraat 27F",
+    "Ter Haarstraat 27B",
+    "Ter Haarstraat 29A",
+    "Ter Haarstraat 29C",
+    "Ter Haarstraat 29D",
+    "Ter Haarstraat 29E",
+    "Ter Haarstraat 29F",
+    "Ter Haarstraat 29B",
+    "Ter Haarstraat 31A",
+    "Ter Haarstraat 31B",
+    "Ter Haarstraat 31C",
+    "Ter Haarstraat 31D",
+    "Ter Haarstraat 31E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ter Haarstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001010208"
+    },
+    {
+     "address": "Ter Haarstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001010209"
+    },
+    {
+     "address": "Ter Haarstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001010210"
+    },
+    {
+     "address": "Ter Haarstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001010211"
+    },
+    {
+     "address": "Ter Haarstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001010212"
+    },
+    {
+     "address": "Ter Haarstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001010213"
+    },
+    {
+     "address": "Ter Haarstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001010214"
+    },
+    {
+     "address": "Ter Haarstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001010215"
+    },
+    {
+     "address": "Ter Haarstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001010216"
+    },
+    {
+     "address": "Ter Haarstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001010217"
+    },
+    {
+     "address": "Ter Haarstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001010218"
+    },
+    {
+     "address": "Ter Haarstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001010219"
+    },
+    {
+     "address": "Ter Haarstraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001010220"
+    },
+    {
+     "address": "Ter Haarstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001010221"
+    },
+    {
+     "address": "Ter Haarstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001010222"
+    },
+    {
+     "address": "Ter Haarstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001010223"
+    },
+    {
+     "address": "Ter Haarstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001010224"
+    },
+    {
+     "address": "Ter Haarstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001010227"
+    },
+    {
+     "address": "Ter Haarstraat 25E",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001010231"
+    },
+    {
+     "address": "Ter Haarstraat 25F",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001010232"
+    },
+    {
+     "address": "Ter Haarstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010233"
+    },
+    {
+     "address": "Ter Haarstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010235"
+    },
+    {
+     "address": "Ter Haarstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010236"
+    },
+    {
+     "address": "Ter Haarstraat 27E",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001010237"
+    },
+    {
+     "address": "Ter Haarstraat 27F",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001010238"
+    },
+    {
+     "address": "Ter Haarstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001010239"
+    },
+    {
+     "address": "Ter Haarstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001010241"
+    },
+    {
+     "address": "Ter Haarstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001010242"
+    },
+    {
+     "address": "Ter Haarstraat 29E",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001010243"
+    },
+    {
+     "address": "Ter Haarstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001010245"
+    },
+    {
+     "address": "Ter Haarstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001010246"
+    },
+    {
+     "address": "Ter Haarstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001010247"
+    },
+    {
+     "address": "Ter Haarstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001010248"
+    },
+    {
+     "address": "Ter Haarstraat 31E",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001010249"
+    },
+    {
+     "address": "Ter Haarstraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001010225"
+    },
+    {
+     "address": "Ter Haarstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010228"
+    },
+    {
+     "address": "Ter Haarstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010230"
+    },
+    {
+     "address": "Ter Haarstraat 23F",
+     "use": "woonfunctie",
+     "areaM2": 216,
+     "bagId": "0363010001010226"
+    },
+    {
+     "address": "Ter Haarstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010234"
+    },
+    {
+     "address": "Ter Haarstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001010229"
+    },
+    {
+     "address": "Ter Haarstraat 29F",
+     "use": "woonfunctie",
+     "areaM2": 216,
+     "bagId": "0363010001010244"
+    },
+    {
+     "address": "Ter Haarstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001010240"
+    }
+   ],
+   "units": 42,
+   "osm": []
+  }
+ ]
+}

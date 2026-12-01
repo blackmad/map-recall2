@@ -1,0 +1,41 @@
+{
+ "street": "Nassaukade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158533",
+   "addresses": [
+    "Nassaukade 322"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nassaukade 322-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001043455"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161762",
+   "addresses": [
+    "Nassaukade 320"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nassaukade 320-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000748510"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

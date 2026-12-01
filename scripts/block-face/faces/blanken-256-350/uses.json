@@ -1,0 +1,447 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180867",
+   "addresses": [
+    "Blankenstraat 344",
+    "Blankenstraat 346",
+    "Blankenstraat 348",
+    "Blankenstraat 350"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 348",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000587651"
+    },
+    {
+     "address": "Blankenstraat 350",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000587652"
+    },
+    {
+     "address": "Blankenstraat 344",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587649"
+    },
+    {
+     "address": "Blankenstraat 346",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587650"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180851",
+   "addresses": [
+    "Blankenstraat 336",
+    "Blankenstraat 338",
+    "Blankenstraat 340",
+    "Blankenstraat 342"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 336",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000587645"
+    },
+    {
+     "address": "Blankenstraat 340",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587647"
+    },
+    {
+     "address": "Blankenstraat 342",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000587648"
+    },
+    {
+     "address": "Blankenstraat 338",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587646"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180853",
+   "addresses": [
+    "Blankenstraat 328",
+    "Blankenstraat 330",
+    "Blankenstraat 332",
+    "Blankenstraat 334"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 332",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000587643"
+    },
+    {
+     "address": "Blankenstraat 330",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587642"
+    },
+    {
+     "address": "Blankenstraat 334",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000587644"
+    },
+    {
+     "address": "Blankenstraat 328",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587641"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180852",
+   "addresses": [
+    "Blankenstraat 320",
+    "Blankenstraat 322",
+    "Blankenstraat 324",
+    "Blankenstraat 326"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 320",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000587637"
+    },
+    {
+     "address": "Blankenstraat 326",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000587640"
+    },
+    {
+     "address": "Blankenstraat 324",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587639"
+    },
+    {
+     "address": "Blankenstraat 322",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587638"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180856",
+   "addresses": [
+    "Blankenstraat 312",
+    "Blankenstraat 314",
+    "Blankenstraat 316",
+    "Blankenstraat 318"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 312",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587633"
+    },
+    {
+     "address": "Blankenstraat 318",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000587636"
+    },
+    {
+     "address": "Blankenstraat 314",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587634"
+    },
+    {
+     "address": "Blankenstraat 316",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000587635"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180864",
+   "addresses": [
+    "Blankenstraat 304",
+    "Blankenstraat 306",
+    "Blankenstraat 308",
+    "Blankenstraat 310"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 304",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000587629"
+    },
+    {
+     "address": "Blankenstraat 310",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000587632"
+    },
+    {
+     "address": "Blankenstraat 306",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587630"
+    },
+    {
+     "address": "Blankenstraat 308",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587631"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180858",
+   "addresses": [
+    "Blankenstraat 296",
+    "Blankenstraat 298",
+    "Blankenstraat 300",
+    "Blankenstraat 302"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 296",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587625"
+    },
+    {
+     "address": "Blankenstraat 302",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000587628"
+    },
+    {
+     "address": "Blankenstraat 300",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000587627"
+    },
+    {
+     "address": "Blankenstraat 298",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587626"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180857",
+   "addresses": [
+    "Blankenstraat 288",
+    "Blankenstraat 290",
+    "Blankenstraat 292",
+    "Blankenstraat 294"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 288",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000587621"
+    },
+    {
+     "address": "Blankenstraat 290",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587622"
+    },
+    {
+     "address": "Blankenstraat 292",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000587623"
+    },
+    {
+     "address": "Blankenstraat 294",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000587624"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180871",
+   "addresses": [
+    "Blankenstraat 280",
+    "Blankenstraat 282",
+    "Blankenstraat 284",
+    "Blankenstraat 286"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 286",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000587620"
+    },
+    {
+     "address": "Blankenstraat 282",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012089896"
+    },
+    {
+     "address": "Blankenstraat 284",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012089897"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180859",
+   "addresses": [
+    "Blankenstraat 272",
+    "Blankenstraat 274",
+    "Blankenstraat 276",
+    "Blankenstraat 278"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 272",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000587614"
+    },
+    {
+     "address": "Blankenstraat 274",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000587615"
+    },
+    {
+     "address": "Blankenstraat 276",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000587616"
+    },
+    {
+     "address": "Blankenstraat 278",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000587617"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180862",
+   "addresses": [
+    "Blankenstraat 264",
+    "Blankenstraat 266",
+    "Blankenstraat 268",
+    "Blankenstraat 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 268",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000587612"
+    },
+    {
+     "address": "Blankenstraat 270",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000587613"
+    },
+    {
+     "address": "Blankenstraat 266",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000587611"
+    },
+    {
+     "address": "Blankenstraat 264",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000587610"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180861",
+   "addresses": [
+    "Blankenstraat 256",
+    "Blankenstraat 258",
+    "Blankenstraat 260",
+    "Blankenstraat 262"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 256",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000587606"
+    },
+    {
+     "address": "Blankenstraat 258",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000587607"
+    },
+    {
+     "address": "Blankenstraat 262",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000587609"
+    },
+    {
+     "address": "Blankenstraat 260",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000587608"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

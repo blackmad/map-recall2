@@ -1,0 +1,130 @@
+{
+ "street": "Potgieterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164754",
+   "addresses": [
+    "Potgieterstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010003702170"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159787",
+   "addresses": [
+    "Potgieterstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000976589"
+    },
+    {
+     "address": "Potgieterstraat 39-O",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010001005587"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166453",
+   "addresses": [
+    "Potgieterstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000781115"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162468",
+   "addresses": [
+    "Potgieterstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 43-H",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010000781122"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163821",
+   "addresses": [
+    "Potgieterstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001017621"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159407",
+   "addresses": [
+    "Potgieterstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 47-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012085364"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13624885601,
+     "lngLat": [
+      4.87287,
+      52.36929
+     ],
+     "tags": {
+      "addr:housenumber": "47",
+      "addr:street": "Potgieterstraat",
+      "name": "Ikinari Coffee",
+      "opening_hours": "We-Su 08:00-15:00",
+      "shop": "coffee"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

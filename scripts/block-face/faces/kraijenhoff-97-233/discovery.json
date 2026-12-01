@@ -1,0 +1,921 @@
+{
+ "street": "Kraijenhoffstraat",
+ "seed": "0363100012185569",
+ "members": [
+  "0363100012185569",
+  "0363100012185489",
+  "0363100012185486",
+  "0363100012185485",
+  "0363100012185417",
+  "0363100012185484",
+  "0363100012170636",
+  "0363100012170704"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170574 34.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012180860 21.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169170",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169353",
+   "reason": "frontage 99.6 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169354",
+   "reason": "frontage 103.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169769",
+   "reason": "frontage 126.8 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170265",
+   "reason": "frontage 127.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170577",
+   "reason": "frontage 99.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170578",
+   "reason": "frontage 126.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170634",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012170704"
+  },
+  {
+   "pandId": "0363100012170635",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170637",
+   "reason": "frontage 42.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170638",
+   "reason": "frontage 57.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170639",
+   "reason": "frontage 126.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170640",
+   "reason": "frontage 64.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170641",
+   "reason": "frontage 44.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170642",
+   "reason": "frontage 42.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170648",
+   "reason": "frontage 89.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170649",
+   "reason": "frontage 107.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170650",
+   "reason": "frontage 58.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170651",
+   "reason": "frontage 59.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170701",
+   "reason": "frontage 86.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170702",
+   "reason": "frontage 105.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170703",
+   "reason": "frontage 103.6 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170705",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170706",
+   "reason": "frontage 69.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170707",
+   "reason": "frontage 66.6 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170708",
+   "reason": "frontage 45.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170709",
+   "reason": "frontage 47.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170712",
+   "reason": "frontage 88.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170772",
+   "reason": "frontage 104.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170773",
+   "reason": "frontage 120.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170774",
+   "reason": "frontage 82.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169352",
+   "reason": "frontage 72.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169762",
+   "reason": "frontage 105.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169764",
+   "reason": "frontage 86.8 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169765",
+   "reason": "frontage 105.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169766",
+   "reason": "frontage 105.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169767",
+   "reason": "frontage 105.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170569",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012180709"
+  },
+  {
+   "pandId": "0363100012170570",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012170574"
+  },
+  {
+   "pandId": "0363100012170571",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012170572"
+  },
+  {
+   "pandId": "0363100012170575",
+   "reason": "frontage 99.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170576",
+   "reason": "frontage 71.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170643",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170644",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012170777",
+   "reason": "frontage 135.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180714",
+   "reason": "frontage 105.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180715",
+   "reason": "frontage 105.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180716",
+   "reason": "frontage 105.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180717",
+   "reason": "frontage 105.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180718",
+   "reason": "frontage 105.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180719",
+   "reason": "frontage 105.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180720",
+   "reason": "frontage 105.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180721",
+   "reason": "frontage 105.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180722",
+   "reason": "frontage 86.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180723",
+   "reason": "frontage 105.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180724",
+   "reason": "frontage 105.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180725",
+   "reason": "frontage 105.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180726",
+   "reason": "frontage 105.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180727",
+   "reason": "frontage 105.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180728",
+   "reason": "frontage 86.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180730",
+   "reason": "frontage 105.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180734",
+   "reason": "frontage 96.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180735",
+   "reason": "frontage 99.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180736",
+   "reason": "frontage 127.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180737",
+   "reason": "frontage 131.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180738",
+   "reason": "frontage 126.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180751",
+   "reason": "frontage 127.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180752",
+   "reason": "frontage 127.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180837",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180838",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180839",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180840",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180841",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180708",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012180711"
+  },
+  {
+   "pandId": "0363100012180710",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012180706"
+  },
+  {
+   "pandId": "0363100012180712",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012180705"
+  },
+  {
+   "pandId": "0363100012180729",
+   "reason": "frontage 86.6 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180731",
+   "reason": "frontage 105.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180732",
+   "reason": "frontage 105.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180733",
+   "reason": "frontage 86.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180745",
+   "reason": "frontage 125.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180747",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180748",
+   "reason": "frontage 101.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180750",
+   "reason": "frontage 105.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180832",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180833",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180834",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180836",
+   "reason": "frontage 72.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180842",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180843",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180844",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180845",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180846",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180847",
+   "reason": "frontage 80.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180848",
+   "reason": "frontage 85.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180849",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180850",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180851",
+   "reason": "frontage 64.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180852",
+   "reason": "frontage 56.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180853",
+   "reason": "frontage 60.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180854",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180855",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180856",
+   "reason": "frontage 52.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180857",
+   "reason": "frontage 41.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180858",
+   "reason": "frontage 44.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180859",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180861",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012180860"
+  },
+  {
+   "pandId": "0363100012180862",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180863",
+   "reason": "frontage 50.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180864",
+   "reason": "frontage 48.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180865",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012180860"
+  },
+  {
+   "pandId": "0363100012180866",
+   "reason": "frontage 90.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180867",
+   "reason": "frontage 68.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180868",
+   "reason": "frontage 71.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180869",
+   "reason": "frontage 73.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180870",
+   "reason": "frontage 60.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180871",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180877",
+   "reason": "frontage 111.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012180878",
+   "reason": "frontage 107.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185410",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185411",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185412",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185413",
+   "reason": "frontage 54.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185414",
+   "reason": "frontage 54.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185415",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185416",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012184743",
+   "reason": "frontage 73.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185409",
+   "reason": "frontage 71.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185494",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185495",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185496",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185497",
+   "reason": "frontage 42.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185498",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012185489"
+  },
+  {
+   "pandId": "0363100012185499",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012185489"
+  },
+  {
+   "pandId": "0363100012185500",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012185489"
+  },
+  {
+   "pandId": "0363100012185502",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012185489"
+  },
+  {
+   "pandId": "0363100012185503",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012185489"
+  },
+  {
+   "pandId": "0363100012185570",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185571",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185572",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185573",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185574",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185575",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185576",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185577",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185578",
+   "reason": "frontage 55.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185579",
+   "reason": "frontage 42.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185580",
+   "reason": "frontage 42.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185581",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185582",
+   "reason": "frontage 102.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185583",
+   "reason": "frontage 57.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185584",
+   "reason": "frontage 42.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185585",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185586",
+   "reason": "frontage 57.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185587",
+   "reason": "frontage 57.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185588",
+   "reason": "frontage 99.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185589",
+   "reason": "frontage 102.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185590",
+   "reason": "frontage 87.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185591",
+   "reason": "frontage 60.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185592",
+   "reason": "frontage 62.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185593",
+   "reason": "frontage 86.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185665",
+   "reason": "frontage 87.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185666",
+   "reason": "frontage 59.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185667",
+   "reason": "frontage 99.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185668",
+   "reason": "frontage 57.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185669",
+   "reason": "frontage 54.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185670",
+   "reason": "frontage 57.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185671",
+   "reason": "frontage 43.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185672",
+   "reason": "frontage 42.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185673",
+   "reason": "frontage 42.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185674",
+   "reason": "frontage 42.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185675",
+   "reason": "frontage 57.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185676",
+   "reason": "frontage 42.1 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185677",
+   "reason": "frontage 98.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012185501",
+   "reason": "sightline to Kraijenhoffstraat crosses 0363100012185569"
+  },
+  {
+   "pandId": "0363100012185681",
+   "reason": "frontage 136.0 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012239630",
+   "reason": "frontage 91.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012252533",
+   "reason": "frontage 262.3 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012252752",
+   "reason": "frontage 226.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012252838",
+   "reason": "frontage 196.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012252839",
+   "reason": "frontage 196.9 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012253341",
+   "reason": "frontage 197.2 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012253350",
+   "reason": "frontage 226.6 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012253700",
+   "reason": "frontage 211.8 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012238656",
+   "reason": "frontage 42.4 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012243816",
+   "reason": "frontage 43.5 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012243817",
+   "reason": "frontage 89.8 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012243818",
+   "reason": "frontage 40.8 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012251566",
+   "reason": "frontage 59.7 m from Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012253664",
+   "reason": "no frontage on Kraijenhoffstraat: No footprint edge faces Kraijenhoffstraat"
+  },
+  {
+   "pandId": "0363100012169350",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180835",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180713",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185488",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185490",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185491",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185493",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012185569",
+   "alongM": 0,
+   "widthM": 17.2,
+   "eavesM": 13.87,
+   "roofMaxM": 13.87,
+   "storeys3dbag": 5,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185489",
+   "alongM": 19.1,
+   "widthM": 21.01,
+   "eavesM": 13.88,
+   "roofMaxM": 13.9,
+   "storeys3dbag": 5,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185486",
+   "alongM": 38.64,
+   "widthM": 18.08,
+   "eavesM": 9.47,
+   "roofMaxM": 16.61,
+   "storeys3dbag": 0,
+   "builtYear": 1961,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012185485",
+   "alongM": 53.63,
+   "widthM": 11.89,
+   "eavesM": 12.56,
+   "roofMaxM": 15.65,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012185417",
+   "alongM": 65.47,
+   "widthM": 11.8,
+   "eavesM": 12.59,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012185484",
+   "alongM": 77.27,
+   "widthM": 11.79,
+   "eavesM": 12.64,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170636",
+   "alongM": 89.06,
+   "widthM": 11.8,
+   "eavesM": 12.54,
+   "roofMaxM": 15.62,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170704",
+   "alongM": 100.95,
+   "widthM": 11.98,
+   "eavesM": 12.49,
+   "roofMaxM": 15.62,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

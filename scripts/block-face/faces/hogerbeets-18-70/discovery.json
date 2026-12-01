@@ -1,0 +1,1772 @@
+{
+ "street": "Rombout Hogerbeetsstraat",
+ "seed": "0363100012233552",
+ "members": [
+  "0363100012063655",
+  "0363100012097760",
+  "0363100012125244",
+  "0363100012062230",
+  "0363100012115796",
+  "0363100012076846",
+  "0363100012142476",
+  "0363100012087997",
+  "0363100012076415",
+  "0363100012237319",
+  "0363100012233554",
+  "0363100012233426",
+  "0363100012233552"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012063655 (face continues: 140191 096842 125419 095858 126612 079654 068143 063971 080591 080971)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012133376 30.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062013",
+   "reason": "frontage 139.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012063099",
+   "reason": "frontage 66.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012065489",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012067635",
+   "reason": "frontage 38.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012067834",
+   "reason": "frontage 74.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012068431",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012069991",
+   "reason": "frontage 124.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012071545",
+   "reason": "frontage 73.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012076592",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012076887",
+   "reason": "frontage 65.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012078535",
+   "reason": "frontage 56.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012079642",
+   "reason": "frontage 34.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012079743",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012080213",
+   "reason": "frontage 31.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "frontage 173.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "frontage 231.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012082828",
+   "reason": "frontage 86.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "frontage 236.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012077068",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012084058",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012063004",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012064782",
+   "reason": "frontage 32.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012066756",
+   "reason": "frontage 37.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012068118",
+   "reason": "frontage 88.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012068715",
+   "reason": "frontage 36.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012068981",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012070765",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012069106"
+  },
+  {
+   "pandId": "0363100012078028",
+   "reason": "frontage 33.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012078245",
+   "reason": "frontage 59.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012079083",
+   "reason": "frontage 32.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012082928",
+   "reason": "frontage 32.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012084788",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012114393"
+  },
+  {
+   "pandId": "0363100012084914",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012087685",
+   "reason": "frontage 43.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012087893",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012096031"
+  },
+  {
+   "pandId": "0363100012088003",
+   "reason": "frontage 50.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012088605",
+   "reason": "frontage 134.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012088832",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012108167"
+  },
+  {
+   "pandId": "0363100012089382",
+   "reason": "frontage 68.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012090341",
+   "reason": "frontage 37.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012090382",
+   "reason": "frontage 70.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012091519",
+   "reason": "frontage 32.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012091635",
+   "reason": "frontage 69.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012093244",
+   "reason": "frontage 33.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012093357",
+   "reason": "frontage 38.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012095141",
+   "reason": "frontage 39.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "frontage 212.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012096031",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012096064",
+   "reason": "frontage 41.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012097976",
+   "reason": "frontage 134.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012097986",
+   "reason": "frontage 34.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012097523",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012085153",
+   "reason": "frontage 37.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012089036",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012089574",
+   "reason": "frontage 36.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012090065",
+   "reason": "frontage 37.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012090085",
+   "reason": "frontage 32.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012090511",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012088686"
+  },
+  {
+   "pandId": "0363100012091744",
+   "reason": "frontage 57.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012092812",
+   "reason": "frontage 33.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012093320",
+   "reason": "frontage 37.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012094166",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012207146"
+  },
+  {
+   "pandId": "0363100012094680",
+   "reason": "frontage 36.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012095635",
+   "reason": "frontage 53.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012096930",
+   "reason": "frontage 36.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012097064",
+   "reason": "frontage 53.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012097369",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012069106"
+  },
+  {
+   "pandId": "0363100012098975",
+   "reason": "frontage 53.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "frontage 223.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012102161",
+   "reason": "frontage 78.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012102163",
+   "reason": "frontage 70.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "frontage 198.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012103125",
+   "reason": "frontage 44.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012103818",
+   "reason": "frontage 72.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012104326",
+   "reason": "frontage 48.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012104580",
+   "reason": "frontage 59.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012104724",
+   "reason": "frontage 61.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012105971",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012068677"
+  },
+  {
+   "pandId": "0363100012106021",
+   "reason": "frontage 35.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012106424",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012110423"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "frontage 144.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012107565",
+   "reason": "frontage 37.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012107729",
+   "reason": "frontage 44.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012108167",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012119305"
+  },
+  {
+   "pandId": "0363100012108995",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012076592"
+  },
+  {
+   "pandId": "0363100012110423",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012128414"
+  },
+  {
+   "pandId": "0363100012110547",
+   "reason": "frontage 34.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012110699",
+   "reason": "frontage 63.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012111892",
+   "reason": "frontage 59.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012112067",
+   "reason": "frontage 137.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012112373",
+   "reason": "frontage 64.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012112375",
+   "reason": "frontage 70.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012113188",
+   "reason": "frontage 67.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012113274",
+   "reason": "frontage 32.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012098068",
+   "reason": "frontage 37.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012099234",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012099406",
+   "reason": "frontage 55.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012100811",
+   "reason": "frontage 32.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012102459",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012063004"
+  },
+  {
+   "pandId": "0363100012102987",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012069106"
+  },
+  {
+   "pandId": "0363100012103255",
+   "reason": "frontage 36.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012106033",
+   "reason": "frontage 37.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012108123",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012108331",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012140191"
+  },
+  {
+   "pandId": "0363100012108781",
+   "reason": "frontage 32.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012109334",
+   "reason": "frontage 36.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012110842",
+   "reason": "frontage 31.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012112457",
+   "reason": "frontage 32.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012113514",
+   "reason": "frontage 31.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "frontage 202.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012114328",
+   "reason": "frontage 74.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012115954",
+   "reason": "frontage 62.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012116797",
+   "reason": "frontage 34.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012116986",
+   "reason": "frontage 67.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012117470",
+   "reason": "frontage 66.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012117578",
+   "reason": "frontage 36.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "frontage 150.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "frontage 239.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "frontage 224.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012122367",
+   "reason": "frontage 74.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012123584",
+   "reason": "frontage 34.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012124185",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012124329",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012128071",
+   "reason": "frontage 31.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012129737",
+   "reason": "frontage 31.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012130589",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012133376"
+  },
+  {
+   "pandId": "0363100012131677",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "frontage 200.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012124619",
+   "reason": "frontage 149.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012131801",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012113687",
+   "reason": "frontage 62.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012115212",
+   "reason": "frontage 35.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012115240",
+   "reason": "frontage 33.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012116800",
+   "reason": "frontage 37.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012117185",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012117087"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "frontage 53.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012119134",
+   "reason": "frontage 32.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012119296",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012069106"
+  },
+  {
+   "pandId": "0363100012119618",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012121125",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012122263",
+   "reason": "frontage 33.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012123870",
+   "reason": "frontage 37.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012124396",
+   "reason": "frontage 37.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012126724",
+   "reason": "frontage 78.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012127274",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012088686"
+  },
+  {
+   "pandId": "0363100012132718",
+   "reason": "frontage 33.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012135507",
+   "reason": "frontage 71.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "frontage 204.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012138917",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012139108",
+   "reason": "frontage 69.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012140107",
+   "reason": "frontage 43.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012140167",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012141769",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012128414"
+  },
+  {
+   "pandId": "0363100012141822",
+   "reason": "frontage 48.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012142579",
+   "reason": "frontage 69.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012143425",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012133376"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 206.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012144827",
+   "reason": "frontage 38.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012147242",
+   "reason": "frontage 70.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012147604",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012133376"
+  },
+  {
+   "pandId": "0363100012147741",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012084536"
+  },
+  {
+   "pandId": "0363100012151641",
+   "reason": "frontage 49.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012155250",
+   "reason": "frontage 67.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012155344",
+   "reason": "frontage 83.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012147221",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012152453",
+   "reason": "frontage 191.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012152460",
+   "reason": "frontage 192.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012153313",
+   "reason": "frontage 99.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012153697",
+   "reason": "frontage 152.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012154994",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012155766",
+   "reason": "frontage 189.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012138573",
+   "reason": "frontage 36.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012140894",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012143555",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012144128",
+   "reason": "frontage 37.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012144215",
+   "reason": "frontage 36.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012145455",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012063004"
+  },
+  {
+   "pandId": "0363100012149784",
+   "reason": "frontage 83.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012151991",
+   "reason": "frontage 33.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012156516",
+   "reason": "frontage 98.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158304",
+   "reason": "frontage 88.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159012",
+   "reason": "frontage 78.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161476",
+   "reason": "frontage 78.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163104",
+   "reason": "frontage 113.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163383",
+   "reason": "frontage 93.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012155947",
+   "reason": "frontage 122.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012156120",
+   "reason": "frontage 152.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012156140",
+   "reason": "frontage 153.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012156324",
+   "reason": "frontage 152.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012156798",
+   "reason": "frontage 109.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012157062",
+   "reason": "frontage 116.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012157113",
+   "reason": "frontage 122.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012157189",
+   "reason": "frontage 191.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012157326",
+   "reason": "frontage 175.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158160",
+   "reason": "frontage 163.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158209",
+   "reason": "frontage 150.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158247",
+   "reason": "frontage 122.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158355",
+   "reason": "frontage 169.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158372",
+   "reason": "frontage 150.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158593",
+   "reason": "frontage 180.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012158744",
+   "reason": "frontage 123.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159146",
+   "reason": "frontage 123.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159285",
+   "reason": "frontage 191.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159327",
+   "reason": "frontage 189.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159500",
+   "reason": "frontage 123.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159744",
+   "reason": "frontage 151.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159781",
+   "reason": "frontage 126.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012159880",
+   "reason": "frontage 123.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160013",
+   "reason": "frontage 151.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160026",
+   "reason": "frontage 149.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160028",
+   "reason": "frontage 152.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160052",
+   "reason": "frontage 149.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160428",
+   "reason": "frontage 123.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160633",
+   "reason": "frontage 150.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012160865",
+   "reason": "frontage 192.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161428",
+   "reason": "frontage 104.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161448",
+   "reason": "frontage 151.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161449",
+   "reason": "frontage 126.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161629",
+   "reason": "frontage 151.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161837",
+   "reason": "frontage 125.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012161891",
+   "reason": "frontage 127.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012162561",
+   "reason": "frontage 122.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163101",
+   "reason": "frontage 191.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163331",
+   "reason": "frontage 189.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163400",
+   "reason": "frontage 151.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163423",
+   "reason": "frontage 123.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163570",
+   "reason": "frontage 152.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163603",
+   "reason": "frontage 131.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163804",
+   "reason": "frontage 190.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012164762",
+   "reason": "frontage 108.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012167313",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012167388",
+   "reason": "frontage 103.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012187276",
+   "reason": "frontage 35.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012191498",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012201607",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012112807"
+  },
+  {
+   "pandId": "0363100012202887",
+   "reason": "frontage 99.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012204545",
+   "reason": "frontage 35.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "frontage 241.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "frontage 214.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "frontage 220.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "frontage 226.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "frontage 229.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "frontage 209.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "frontage 238.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012206361",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012114393"
+  },
+  {
+   "pandId": "0363100012206884",
+   "reason": "frontage 34.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012163841",
+   "reason": "frontage 150.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012164587",
+   "reason": "frontage 124.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012164853",
+   "reason": "frontage 192.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012165325",
+   "reason": "frontage 149.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012165649",
+   "reason": "frontage 192.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012165859",
+   "reason": "frontage 191.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012166043",
+   "reason": "frontage 150.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012166170",
+   "reason": "frontage 123.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012166629",
+   "reason": "frontage 122.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012166704",
+   "reason": "frontage 123.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012167111",
+   "reason": "frontage 122.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012167130",
+   "reason": "frontage 124.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012187087",
+   "reason": "frontage 175.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012202877",
+   "reason": "frontage 161.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012206926",
+   "reason": "frontage 176.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012167215",
+   "reason": "frontage 79.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012184487",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012126612"
+  },
+  {
+   "pandId": "0363100012184488",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012095858"
+  },
+  {
+   "pandId": "0363100012184489",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012125419"
+  },
+  {
+   "pandId": "0363100012184490",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012125419"
+  },
+  {
+   "pandId": "0363100012184491",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012068143"
+  },
+  {
+   "pandId": "0363100012184492",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012079654"
+  },
+  {
+   "pandId": "0363100012185745",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012062230"
+  },
+  {
+   "pandId": "0363100012189193",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012095858"
+  },
+  {
+   "pandId": "0363100012190731",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012095858"
+  },
+  {
+   "pandId": "0363100012193521",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012080971"
+  },
+  {
+   "pandId": "0363100012197130",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012142476"
+  },
+  {
+   "pandId": "0363100012197132",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012076846"
+  },
+  {
+   "pandId": "0363100012197546",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012142476"
+  },
+  {
+   "pandId": "0363100012203479",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012125244"
+  },
+  {
+   "pandId": "0363100012205076",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012080591"
+  },
+  {
+   "pandId": "0363100012205077",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012063971"
+  },
+  {
+   "pandId": "0363100012207157",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012085716"
+  },
+  {
+   "pandId": "0363100012207158",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012149474"
+  },
+  {
+   "pandId": "0363100012207159",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012143785"
+  },
+  {
+   "pandId": "0363100012207160",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012140064"
+  },
+  {
+   "pandId": "0363100012208173",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012079743"
+  },
+  {
+   "pandId": "0363100012211080",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012084536"
+  },
+  {
+   "pandId": "0363100012211081",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012084536"
+  },
+  {
+   "pandId": "0363100012217959",
+   "reason": "frontage 33.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012218919",
+   "reason": "frontage 147.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012218920",
+   "reason": "frontage 145.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012218921",
+   "reason": "frontage 146.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012221504",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012079743"
+  },
+  {
+   "pandId": "0363100012223836",
+   "reason": "frontage 93.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012225007",
+   "reason": "frontage 54.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012230419",
+   "reason": "frontage 36.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012233428",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012233552"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "frontage 127.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012236880",
+   "reason": "frontage 40.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012236972",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012233428"
+  },
+  {
+   "pandId": "0363100012236990",
+   "reason": "frontage 40.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012237093",
+   "reason": "frontage 113.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012211295",
+   "reason": "frontage 163.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012216064",
+   "reason": "frontage 169.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012216319",
+   "reason": "frontage 110.3 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012220044",
+   "reason": "frontage 175.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012227132",
+   "reason": "frontage 176.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012232186",
+   "reason": "frontage 114.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012235265",
+   "reason": "frontage 172.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012236939",
+   "reason": "frontage 78.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012212761",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012125419"
+  },
+  {
+   "pandId": "0363100012212782",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012125244"
+  },
+  {
+   "pandId": "0363100012212783",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012097760"
+  },
+  {
+   "pandId": "0363100012214302",
+   "reason": "frontage 84.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012214303",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012214474",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012063655"
+  },
+  {
+   "pandId": "0363100012220713",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012069106"
+  },
+  {
+   "pandId": "0363100012225158",
+   "reason": "no frontage on Rombout Hogerbeetsstraat: No footprint edge faces Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012225160",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012080971"
+  },
+  {
+   "pandId": "0363100012225161",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012080971"
+  },
+  {
+   "pandId": "0363100012225286",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012076846"
+  },
+  {
+   "pandId": "0363100012225947",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012125419"
+  },
+  {
+   "pandId": "0363100012233498",
+   "reason": "frontage 40.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012235285",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012087997"
+  },
+  {
+   "pandId": "0363100012235286",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012087997"
+  },
+  {
+   "pandId": "0363100012235700",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012079654"
+  },
+  {
+   "pandId": "0363100012236296",
+   "reason": "frontage 36.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012240951",
+   "reason": "frontage 193.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "frontage 173.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012240957",
+   "reason": "frontage 160.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "frontage 174.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012571249",
+   "reason": "frontage 52.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012237181",
+   "reason": "frontage 40.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012237260",
+   "reason": "frontage 40.1 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238351",
+   "reason": "frontage 64.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238382",
+   "reason": "frontage 96.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238383",
+   "reason": "frontage 86.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238384",
+   "reason": "frontage 96.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238385",
+   "reason": "frontage 96.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238386",
+   "reason": "frontage 94.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238387",
+   "reason": "frontage 63.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238388",
+   "reason": "frontage 96.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238389",
+   "reason": "frontage 96.4 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238390",
+   "reason": "frontage 96.5 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238391",
+   "reason": "frontage 94.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238392",
+   "reason": "frontage 94.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012238393",
+   "reason": "frontage 94.2 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "frontage 157.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "frontage 158.6 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012241753",
+   "reason": "sightline to Rombout Hogerbeetsstraat crosses 0363100012088686"
+  },
+  {
+   "pandId": "0363100012243844",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243845",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243846",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243953",
+   "reason": "frontage 53.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243955",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243960",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243962",
+   "reason": "frontage 53.0 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243965",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243968",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243971",
+   "reason": "frontage 52.9 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012243974",
+   "reason": "frontage 53.7 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012244015",
+   "reason": "frontage 63.8 m from Rombout Hogerbeetsstraat"
+  },
+  {
+   "pandId": "0363100012068677",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075408",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077202",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077276",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079409",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079609",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085653",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085716",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092090",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097547",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088686",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098016",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103415",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105947",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114393",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119305",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119164",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121813",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125014",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133243",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143785",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151922",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143287",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145552",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237394",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012063655",
+   "alongM": -97.61,
+   "widthM": 6,
+   "eavesM": 12.53,
+   "roofMaxM": 16.61,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012097760",
+   "alongM": -91.61,
+   "widthM": 6,
+   "eavesM": 12.61,
+   "roofMaxM": 16.7,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012125244",
+   "alongM": -85.61,
+   "widthM": 6,
+   "eavesM": 12.53,
+   "roofMaxM": 16.55,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012062230",
+   "alongM": -79.61,
+   "widthM": 6,
+   "eavesM": 12.54,
+   "roofMaxM": 16.55,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012115796",
+   "alongM": -73.61,
+   "widthM": 6,
+   "eavesM": 12.69,
+   "roofMaxM": 17.91,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076846",
+   "alongM": -67.61,
+   "widthM": 6,
+   "eavesM": 12.65,
+   "roofMaxM": 16.68,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142476",
+   "alongM": -61.61,
+   "widthM": 6,
+   "eavesM": 12.58,
+   "roofMaxM": 16.66,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087997",
+   "alongM": -55.61,
+   "widthM": 6,
+   "eavesM": 12.52,
+   "roofMaxM": 17.25,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076415",
+   "alongM": -49.61,
+   "widthM": 6,
+   "eavesM": 12.59,
+   "roofMaxM": 17.64,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237319",
+   "alongM": -40.31,
+   "widthM": 12.6,
+   "eavesM": 12.45,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233554",
+   "alongM": -27.71,
+   "widthM": 12.6,
+   "eavesM": 12.39,
+   "roofMaxM": 14.53,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233426",
+   "alongM": -15.11,
+   "widthM": 12.6,
+   "eavesM": 12.41,
+   "roofMaxM": 14.57,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233552",
+   "alongM": 0,
+   "widthM": 17.58,
+   "eavesM": 12.36,
+   "roofMaxM": 14.55,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  }
+ ]
+}

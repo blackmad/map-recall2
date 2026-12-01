@@ -1,0 +1,95 @@
+{
+ "street": "Eerste Hugo de Grootstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162957",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000545451"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167082",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001008208"
+    },
+    {
+     "address": "Eerste Hugo de Grootstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010012605058"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158369",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000545389"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155424",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000545381"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156801",
+   "addresses": [
+    "Eerste Hugo de Grootstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Hugo de Grootstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000545373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

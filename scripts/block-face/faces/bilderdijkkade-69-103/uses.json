@@ -1,0 +1,532 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156991",
+   "addresses": [
+    "Bilderdijkkade 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 69-H",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000944599"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 494157354,
+     "lngLat": [
+      4.8712673,
+      52.3668601
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1053DH",
+      "addr:street": "Kinkerstraat",
+      "amenity": "pub",
+      "check_date": "2024-09-02",
+      "contact:instagram": "https://www.instagram.com/barbillieamsterdam",
+      "indoor_seating": "yes",
+      "name": "Bar Billie",
+      "opening_hours": "Mo-We 14:00-24:00; Th 14:00-01:00; Fr 14:00-03:00; Sa 12:00-03:00; Su 12:00-24:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12160371749,
+     "lngLat": [
+      4.8713221,
+      52.3668736
+     ],
+     "tags": {
+      "addr:housenumber": "85",
+      "addr:street": "Kinkerstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-09-02",
+      "contact:instagram": "https://www.instagram.com/couscousbar.nl",
+      "cuisine": "moroccan",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Couscous Bar",
+      "opening_hours": "12:00-21:30",
+      "website": "https://couscousbar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012105917",
+   "addresses": [
+    "Bilderdijkkade 71A",
+    "Bilderdijkkade 71B",
+    "Bilderdijkkade 71C",
+    "Bilderdijkkade 71D",
+    "Bilderdijkkade 73A",
+    "Bilderdijkkade 73B",
+    "Bilderdijkkade 73C",
+    "Bilderdijkkade 73D",
+    "Bilderdijkkade 75A",
+    "Bilderdijkkade 75B",
+    "Bilderdijkkade 75C",
+    "Bilderdijkkade 75D",
+    "Bilderdijkkade 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 71A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000958191"
+    },
+    {
+     "address": "Bilderdijkkade 71B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958192"
+    },
+    {
+     "address": "Bilderdijkkade 71C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958193"
+    },
+    {
+     "address": "Bilderdijkkade 71D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958194"
+    },
+    {
+     "address": "Bilderdijkkade 73A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000958195"
+    },
+    {
+     "address": "Bilderdijkkade 73B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000958196"
+    },
+    {
+     "address": "Bilderdijkkade 73C",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000958197"
+    },
+    {
+     "address": "Bilderdijkkade 73D",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000958198"
+    },
+    {
+     "address": "Bilderdijkkade 75A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958199"
+    },
+    {
+     "address": "Bilderdijkkade 75B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958200"
+    },
+    {
+     "address": "Bilderdijkkade 75C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958203"
+    },
+    {
+     "address": "Bilderdijkkade 75D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958204"
+    },
+    {
+     "address": "Bilderdijkkade 77",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958242"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069469",
+   "addresses": [
+    "Bilderdijkkade 83H",
+    "Bilderdijkkade 83D",
+    "Bilderdijkkade 83C",
+    "Bilderdijkkade 83E",
+    "Bilderdijkkade 83F",
+    "Bilderdijkkade 83G",
+    "Bilderdijkkade 83A",
+    "Bilderdijkkade 83B",
+    "Bilderdijkkade 85A",
+    "Bilderdijkkade 85B",
+    "Bilderdijkkade 85C",
+    "Bilderdijkkade 85D",
+    "Bilderdijkkade 85G",
+    "Bilderdijkkade 85H",
+    "Bilderdijkkade 85E",
+    "Bilderdijkkade 85F",
+    "Bilderdijkkade 87A",
+    "Bilderdijkkade 87B",
+    "Bilderdijkkade 87C",
+    "Bilderdijkkade 87D",
+    "Bilderdijkkade 87E",
+    "Bilderdijkkade 87F",
+    "Bilderdijkkade 87H",
+    "Bilderdijkkade 87G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 83H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000651554"
+    },
+    {
+     "address": "Bilderdijkkade 85A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000745694"
+    },
+    {
+     "address": "Bilderdijkkade 83D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947341"
+    },
+    {
+     "address": "Bilderdijkkade 83C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947343"
+    },
+    {
+     "address": "Bilderdijkkade 83E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947344"
+    },
+    {
+     "address": "Bilderdijkkade 83F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947345"
+    },
+    {
+     "address": "Bilderdijkkade 83G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947346"
+    },
+    {
+     "address": "Bilderdijkkade 85B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947347"
+    },
+    {
+     "address": "Bilderdijkkade 85C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000947348"
+    },
+    {
+     "address": "Bilderdijkkade 85D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000947349"
+    },
+    {
+     "address": "Bilderdijkkade 85G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947352"
+    },
+    {
+     "address": "Bilderdijkkade 85H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947353"
+    },
+    {
+     "address": "Bilderdijkkade 87A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947356"
+    },
+    {
+     "address": "Bilderdijkkade 87B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947357"
+    },
+    {
+     "address": "Bilderdijkkade 87C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947359"
+    },
+    {
+     "address": "Bilderdijkkade 87D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947362"
+    },
+    {
+     "address": "Bilderdijkkade 87E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000947364"
+    },
+    {
+     "address": "Bilderdijkkade 87F",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000947367"
+    },
+    {
+     "address": "Bilderdijkkade 87H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000947370"
+    },
+    {
+     "address": "Bilderdijkkade 83A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000947376"
+    },
+    {
+     "address": "Bilderdijkkade 83B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000947377"
+    },
+    {
+     "address": "Bilderdijkkade 85E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000947378"
+    },
+    {
+     "address": "Bilderdijkkade 85F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000947380"
+    },
+    {
+     "address": "Bilderdijkkade 87G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000947368"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161597",
+   "addresses": [
+    "Bilderdijkkade 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 89-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000585610"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100554",
+   "addresses": [
+    "Bilderdijkkade 91A",
+    "Bilderdijkkade 91B",
+    "Bilderdijkkade 91C",
+    "Bilderdijkkade 91D",
+    "Bilderdijkkade 91E",
+    "Bilderdijkkade 93A",
+    "Bilderdijkkade 93B",
+    "Bilderdijkkade 93D",
+    "Bilderdijkkade 93C",
+    "Bilderdijkkade 95A",
+    "Bilderdijkkade 95B",
+    "Bilderdijkkade 95C",
+    "Bilderdijkkade 95D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 91A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958764"
+    },
+    {
+     "address": "Bilderdijkkade 91B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958766"
+    },
+    {
+     "address": "Bilderdijkkade 91C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958768"
+    },
+    {
+     "address": "Bilderdijkkade 91D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958770"
+    },
+    {
+     "address": "Bilderdijkkade 91E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000958772"
+    },
+    {
+     "address": "Bilderdijkkade 93A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000958774"
+    },
+    {
+     "address": "Bilderdijkkade 93B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000958776"
+    },
+    {
+     "address": "Bilderdijkkade 93D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000958779"
+    },
+    {
+     "address": "Bilderdijkkade 95A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000958782"
+    },
+    {
+     "address": "Bilderdijkkade 95B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000958784"
+    },
+    {
+     "address": "Bilderdijkkade 95C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000958785"
+    },
+    {
+     "address": "Bilderdijkkade 95D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000958787"
+    },
+    {
+     "address": "Bilderdijkkade 93C",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000958777"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164170",
+   "addresses": [
+    "Bilderdijkkade 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 97-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001029786"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157670",
+   "addresses": [
+    "Bilderdijkkade 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 99-H",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 281,
+     "bagId": "0363010000952581"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152671",
+   "addresses": [
+    "Bilderdijkkade 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 101-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001166936"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160598",
+   "addresses": [
+    "Bilderdijkkade 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 103-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000585669"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

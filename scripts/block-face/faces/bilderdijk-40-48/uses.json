@@ -1,0 +1,123 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159268",
+   "addresses": [
+    "Bilderdijkstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000585934"
+    },
+    {
+     "address": "De Clercqstraat 46",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000616899"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129802",
+   "addresses": [
+    "Bilderdijkstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000585927"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5651692839,
+     "lngLat": [
+      4.8701978,
+      52.3712133
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46",
+      "addr:postcode": "1052NB",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "cafe",
+      "check_date": "2026-04-26",
+      "contact:instagram": "monks_coffee_roasters",
+      "internet_access": "wlan",
+      "name": "Monks Coffee Roasters",
+      "opening_hours": "Mo-Su 08:00-17:00",
+      "outdoor_seating": "yes",
+      "website": "https://monkscoffee.nl/",
+      "website:menu": "https://monkscoffee.nl/pages/menu",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012065764",
+   "addresses": [
+    "Bilderdijkstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000585920"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236315",
+   "addresses": [
+    "Bilderdijkstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 42-4A",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012165301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081246",
+   "addresses": [
+    "Bilderdijkstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 40-H",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000585906"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

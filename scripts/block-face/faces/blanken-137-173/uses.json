@@ -1,0 +1,250 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169353",
+   "addresses": [
+    "Blankenstraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 137-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000587452"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170772",
+   "addresses": [
+    "Blankenstraat 139",
+    "Blankenstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 139",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000587457"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180877",
+   "addresses": [
+    "Blankenstraat 143",
+    "Blankenstraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000587463"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180876",
+   "addresses": [
+    "Blankenstraat 147",
+    "Blankenstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000587471"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180902",
+   "addresses": [
+    "Blankenstraat 151",
+    "Blankenstraat 153",
+    "Blankenstraat 153A",
+    "Blankenstraat 153B",
+    "Blankenstraat 153C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000587476"
+    },
+    {
+     "address": "Blankenstraat 153A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012080500"
+    },
+    {
+     "address": "Blankenstraat 153B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012080501"
+    },
+    {
+     "address": "Blankenstraat 153C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012080502"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185392",
+   "addresses": [
+    "Blankenstraat 155",
+    "Blankenstraat 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000992071"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185395",
+   "addresses": [
+    "Blankenstraat 159",
+    "Blankenstraat 161",
+    "Blankenstraat 161B",
+    "Blankenstraat 161C",
+    "Blankenstraat 161A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000587488"
+    },
+    {
+     "address": "Blankenstraat 161B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012080504"
+    },
+    {
+     "address": "Blankenstraat 161C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012080505"
+    },
+    {
+     "address": "Blankenstraat 161A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012080503"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180896",
+   "addresses": [
+    "Blankenstraat 163",
+    "Blankenstraat 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000587494"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170771",
+   "addresses": [
+    "Blankenstraat 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 167-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587500"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170776",
+   "addresses": [
+    "Blankenstraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 169-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000587505"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169355",
+   "addresses": [
+    "Blankenstraat 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 171-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000587510"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180802",
+   "addresses": [
+    "Blankenstraat 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 173-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011872258"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

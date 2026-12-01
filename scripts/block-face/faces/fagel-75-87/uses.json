@@ -1,0 +1,225 @@
+{
+ "street": "Fagelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012092478",
+   "addresses": [
+    "Fagelstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001002792"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052975642,
+     "lngLat": [
+      4.8749825,
+      52.3799999
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156528",
+   "addresses": [
+    "Fagelstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000634356"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157697",
+   "addresses": [
+    "Fagelstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000634364"
+    },
+    {
+     "address": "Fagelstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012578299"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160488",
+   "addresses": [
+    "Fagelstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000634372"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163724",
+   "addresses": [
+    "Fagelstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000634380"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120102",
+   "addresses": [
+    "Fagelstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 85",
+     "use": "industriefunctie",
+     "areaM2": 591,
+     "bagId": "0363010000634388"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052965882,
+     "lngLat": [
+      4.8744713,
+      52.3798389
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "Unikidz Staatslieden"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12052980019,
+     "lngLat": [
+      4.8744273,
+      52.3798458
+     ],
+     "tags": {
+      "name": "De Catamaran",
+      "office": "educational_institution"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12052988076,
+     "lngLat": [
+      4.874573,
+      52.3799216
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0520"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012121711",
+   "addresses": [
+    "Fagelstraat 87",
+    "Fagelstraat 87A",
+    "Fagelstraat 87B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Kostverlorenkade 4",
+     "use": "kantoorfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000789414"
+    },
+    {
+     "address": "Fagelstraat 87A",
+     "use": "logiesfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012115908"
+    },
+    {
+     "address": "Fagelstraat 87B",
+     "use": "logiesfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012115909"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052982608,
+     "lngLat": [
+      4.874167,
+      52.3798804
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16114",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  }
+ ]
+}

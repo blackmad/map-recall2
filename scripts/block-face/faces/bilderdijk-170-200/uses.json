@@ -1,0 +1,501 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154127",
+   "addresses": [
+    "Bilderdijkstraat 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 200-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000586433"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411962635,
+     "lngLat": [
+      4.8725169,
+      52.3663512
+     ],
+     "tags": {
+      "name": "WoodHouse",
+      "shop": "beauty",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165632",
+   "addresses": [
+    "Bilderdijkstraat 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 198-H",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001030045"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411958351,
+     "lngLat": [
+      4.8724844,
+      52.3663893
+     ],
+     "tags": {
+      "name": "Menspire",
+      "shop": "hairdresser",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165633",
+   "addresses": [
+    "Bilderdijkstraat 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 196-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000586398"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411981692,
+     "lngLat": [
+      4.8724541,
+      52.3664388
+     ],
+     "tags": {
+      "name": "Mooi Anders",
+      "opening_hours": "We-Sa 10:00-18:00; Su 13:00-18:00; Mo,Tu off",
+      "shop": "florist",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158049",
+   "addresses": [
+    "Bilderdijkstraat 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 194-H",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000586388"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411992894,
+     "lngLat": [
+      4.8724157,
+      52.3664841
+     ],
+     "tags": {
+      "name": "Jutka & Riska",
+      "opening_hours": "Mo-Sa 11:00-19:00; Su 12:00-18:30",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165507",
+   "addresses": [
+    "Bilderdijkstraat 192"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 192-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000586382"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809772081,
+     "lngLat": [
+      4.8723855,
+      52.3665244
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "192-H",
+      "addr:postcode": "1053LE",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Vicio",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162475",
+   "addresses": [
+    "Bilderdijkstraat 190"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 190-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979575"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411972663,
+     "lngLat": [
+      4.872365,
+      52.3665687
+     ],
+     "tags": {
+      "name": "Quality Cleaners",
+      "shop": "dry_cleaning",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160772",
+   "addresses": [
+    "Bilderdijkstraat 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 188-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000586360"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809772060,
+     "lngLat": [
+      4.8723325,
+      52.3666028
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "188-H",
+      "addr:postcode": "1053LE",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "restaurant",
+      "cuisine": "balkan",
+      "name": "Zest",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.zestamsterdam.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161849",
+   "addresses": [
+    "Bilderdijkstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 186-H",
+     "use": "winkelfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000956958"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411962652,
+     "lngLat": [
+      4.8723007,
+      52.3666466
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "186",
+      "addr:postcode": "1053LD",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "bar",
+      "contact:facebook": "bar.bario.amsterdam",
+      "contact:instagram": "bar.bario",
+      "email": "info@barbario.nl",
+      "level": "0",
+      "lgbtq": "primary",
+      "lgbtq:signed": "yes",
+      "name": "BAR BARIO",
+      "opening_hours": "We-Th 16:00-01:00; Fr-Sa 16:00-02:30; Su 16:00-01:00",
+      "website": "http://barbario.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152669",
+   "addresses": [
+    "Bilderdijkstraat 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 184-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000586337"
+    },
+    {
+     "address": "Bilderdijkstraat 184-O",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010000586338"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10736629543,
+     "lngLat": [
+      4.8722931,
+      52.3666898
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "184HS",
+      "addr:postcode": "1053LD",
+      "addr:street": "Bilderdijkstraat",
+      "description": "Laundry service for the homeless. Also clothing available.",
+      "name": "Homeless Laundry Colors Wasserette",
+      "opening_hours": "Mo-Th",
+      "operator": "de regenboog groep",
+      "payment:cash": "yes",
+      "phone": "+31 6 82594267",
+      "shop": "laundry",
+      "website": "https://www.deregenboog.org/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012079721",
+   "addresses": [
+    "Bilderdijkstraat 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 182-H",
+     "use": "winkelfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000979565"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163017",
+   "addresses": [
+    "Bilderdijkstraat 178",
+    "Bilderdijkstraat 180"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 178-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000586307"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411995698,
+     "lngLat": [
+      4.8721916,
+      52.3667938
+     ],
+     "tags": {
+      "name": "Salty",
+      "shop": "pet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163018",
+   "addresses": [
+    "Bilderdijkstraat 174",
+    "Bilderdijkstraat 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 174-H",
+     "use": "winkelfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000586288"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411993979,
+     "lngLat": [
+      4.8721316,
+      52.3668712
+     ],
+     "tags": {
+      "amenity": "post_office",
+      "name": "Postkantoor West",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165152",
+   "addresses": [
+    "Bilderdijkstraat 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 172-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000586280"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411991290,
+     "lngLat": [
+      4.8721016,
+      52.3669369
+     ],
+     "tags": {
+      "name": "Avondwinkel Hapje",
+      "shop": "convenience",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161120",
+   "addresses": [
+    "Bilderdijkstraat 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 170-H",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000586273"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411987968,
+     "lngLat": [
+      4.8720671,
+      52.3669738
+     ],
+     "tags": {
+      "name": "Discovery",
+      "shop": "electronics",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

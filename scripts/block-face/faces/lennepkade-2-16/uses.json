@@ -1,0 +1,129 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167031",
+   "addresses": [
+    "Jacob van Lennepkade 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 16-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000680183"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154317",
+   "addresses": [
+    "Jacob van Lennepkade 14"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166838",
+   "addresses": [
+    "Jacob van Lennepkade 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 12-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001015230"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157535",
+   "addresses": [
+    "Jacob van Lennepkade 10"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158255",
+   "addresses": [
+    "Jacob van Lennepkade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 245,
+     "bagId": "0363010001038702"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165590",
+   "addresses": [
+    "Jacob van Lennepkade 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680153"
+    },
+    {
+     "address": "Jacob van Lennepkade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012576671"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236389",
+   "addresses": [
+    "Jacob van Lennepkade 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 4-H",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010001016096"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165767",
+   "addresses": [
+    "Jacob van Lennepkade 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 2-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000680137"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

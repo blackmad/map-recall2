@@ -1,0 +1,171 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080331",
+   "addresses": [
+    "Da Costastraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000614013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145150",
+   "addresses": [
+    "Da Costastraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000614005"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065246",
+   "addresses": [
+    "Da Costastraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000613997"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129233",
+   "addresses": [
+    "Da Costastraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000613989"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117971",
+   "addresses": [
+    "Da Costastraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000613981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152051",
+   "addresses": [
+    "Da Costastraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000613973"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067323",
+   "addresses": [
+    "Da Costastraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000613965"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117447",
+   "addresses": [
+    "Da Costastraat 18",
+    "Da Costastraat 18D",
+    "Da Costastraat 18C",
+    "Da Costastraat 18B",
+    "Da Costastraat 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costaplein 20",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000613886"
+    },
+    {
+     "address": "Da Costastraat 18",
+     "use": "woonfunctie",
+     "areaM2": 398,
+     "bagId": "0363010001022221"
+    },
+    {
+     "address": "Da Costastraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012604255"
+    },
+    {
+     "address": "Da Costastraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012604254"
+    },
+    {
+     "address": "Da Costastraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012604253"
+    },
+    {
+     "address": "Da Costastraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012604252"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

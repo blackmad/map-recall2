@@ -1,0 +1,173 @@
+{
+ "street": "Gerard Schaepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154107",
+   "addresses": [
+    "Gerard Schaepstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000644300"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8367757941,
+     "lngLat": [
+      4.8754548,
+      52.3800578
+     ],
+     "tags": {
+      "addr:street": "Fagelstraat",
+      "amenity": "public_bookcase",
+      "check_date": "2023-09-05",
+      "indoor": "no",
+      "name": "Fagelstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12052985643,
+     "lngLat": [
+      4.8754106,
+      52.3800776
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155740",
+   "addresses": [
+    "Gerard Schaepstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000644296"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052991082,
+     "lngLat": [
+      4.8754046,
+      52.3799516
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010545"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237274",
+   "addresses": [
+    "Gerard Schaepstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000644288"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236771",
+   "addresses": [
+    "Gerard Schaepstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 8-H",
+     "use": "industriefunctie",
+     "areaM2": 255,
+     "bagId": "0363010000644280"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237028",
+   "addresses": [
+    "Gerard Schaepstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 6-H",
+     "use": "industriefunctie",
+     "areaM2": 624,
+     "bagId": "0363010000644272"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158677",
+   "addresses": [
+    "Gerard Schaepstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Schaepstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000644264"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162148",
+   "addresses": [
+    "Gerard Schaepstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 82",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000639278"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

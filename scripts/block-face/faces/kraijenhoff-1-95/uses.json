@@ -1,0 +1,399 @@
+{
+ "street": "Kraijenhoffstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180705",
+   "addresses": [
+    "Kraijenhoffstraat 1",
+    "Kraijenhoffstraat 3",
+    "Kraijenhoffstraat 5",
+    "Kraijenhoffstraat 7",
+    "Kraijenhoffstraat 9",
+    "Kraijenhoffstraat 11",
+    "Kraijenhoffstraat 13",
+    "Kraijenhoffstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712076"
+    },
+    {
+     "address": "Kraijenhoffstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712077"
+    },
+    {
+     "address": "Kraijenhoffstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712078"
+    },
+    {
+     "address": "Kraijenhoffstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712080"
+    },
+    {
+     "address": "Kraijenhoffstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712081"
+    },
+    {
+     "address": "Kraijenhoffstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712083"
+    },
+    {
+     "address": "Kraijenhoffstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712087"
+    },
+    {
+     "address": "Kraijenhoffstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712091"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180706",
+   "addresses": [
+    "Kraijenhoffstraat 17",
+    "Kraijenhoffstraat 19",
+    "Kraijenhoffstraat 21",
+    "Kraijenhoffstraat 23",
+    "Kraijenhoffstraat 25",
+    "Kraijenhoffstraat 27",
+    "Kraijenhoffstraat 29",
+    "Kraijenhoffstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712095"
+    },
+    {
+     "address": "Kraijenhoffstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712099"
+    },
+    {
+     "address": "Kraijenhoffstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712103"
+    },
+    {
+     "address": "Kraijenhoffstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712107"
+    },
+    {
+     "address": "Kraijenhoffstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712112"
+    },
+    {
+     "address": "Kraijenhoffstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712116"
+    },
+    {
+     "address": "Kraijenhoffstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712120"
+    },
+    {
+     "address": "Kraijenhoffstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712124"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180711",
+   "addresses": [
+    "Kraijenhoffstraat 33",
+    "Kraijenhoffstraat 35",
+    "Kraijenhoffstraat 37",
+    "Kraijenhoffstraat 39",
+    "Kraijenhoffstraat 41",
+    "Kraijenhoffstraat 43",
+    "Kraijenhoffstraat 45",
+    "Kraijenhoffstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712126"
+    },
+    {
+     "address": "Kraijenhoffstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712127"
+    },
+    {
+     "address": "Kraijenhoffstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712128"
+    },
+    {
+     "address": "Kraijenhoffstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712129"
+    },
+    {
+     "address": "Kraijenhoffstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712130"
+    },
+    {
+     "address": "Kraijenhoffstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712131"
+    },
+    {
+     "address": "Kraijenhoffstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712132"
+    },
+    {
+     "address": "Kraijenhoffstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712133"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180709",
+   "addresses": [
+    "Kraijenhoffstraat 49",
+    "Kraijenhoffstraat 51",
+    "Kraijenhoffstraat 53",
+    "Kraijenhoffstraat 55",
+    "Kraijenhoffstraat 57",
+    "Kraijenhoffstraat 59",
+    "Kraijenhoffstraat 61",
+    "Kraijenhoffstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712134"
+    },
+    {
+     "address": "Kraijenhoffstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712135"
+    },
+    {
+     "address": "Kraijenhoffstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712136"
+    },
+    {
+     "address": "Kraijenhoffstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712137"
+    },
+    {
+     "address": "Kraijenhoffstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712138"
+    },
+    {
+     "address": "Kraijenhoffstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712139"
+    },
+    {
+     "address": "Kraijenhoffstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712140"
+    },
+    {
+     "address": "Kraijenhoffstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712141"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170572",
+   "addresses": [
+    "Kraijenhoffstraat 65",
+    "Kraijenhoffstraat 67",
+    "Kraijenhoffstraat 69",
+    "Kraijenhoffstraat 71",
+    "Kraijenhoffstraat 73",
+    "Kraijenhoffstraat 75",
+    "Kraijenhoffstraat 77",
+    "Kraijenhoffstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712142"
+    },
+    {
+     "address": "Kraijenhoffstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712143"
+    },
+    {
+     "address": "Kraijenhoffstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712144"
+    },
+    {
+     "address": "Kraijenhoffstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712145"
+    },
+    {
+     "address": "Kraijenhoffstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712146"
+    },
+    {
+     "address": "Kraijenhoffstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712147"
+    },
+    {
+     "address": "Kraijenhoffstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712148"
+    },
+    {
+     "address": "Kraijenhoffstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712149"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170574",
+   "addresses": [
+    "Kraijenhoffstraat 81",
+    "Kraijenhoffstraat 83",
+    "Kraijenhoffstraat 85",
+    "Kraijenhoffstraat 87",
+    "Kraijenhoffstraat 89",
+    "Kraijenhoffstraat 91",
+    "Kraijenhoffstraat 93",
+    "Kraijenhoffstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kraijenhoffstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712150"
+    },
+    {
+     "address": "Kraijenhoffstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712151"
+    },
+    {
+     "address": "Kraijenhoffstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712152"
+    },
+    {
+     "address": "Kraijenhoffstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712153"
+    },
+    {
+     "address": "Kraijenhoffstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712154"
+    },
+    {
+     "address": "Kraijenhoffstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712155"
+    },
+    {
+     "address": "Kraijenhoffstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712156"
+    },
+    {
+     "address": "Kraijenhoffstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000712157"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

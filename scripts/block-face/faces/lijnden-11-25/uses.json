@@ -1,0 +1,154 @@
+{
+ "street": "Lijndenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185405",
+   "addresses": [
+    "Lijndenstraat 11",
+    "Lijndenstraat 13",
+    "Lijndenstraat 15",
+    "Lijndenstraat 17",
+    "Lijndenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000608276"
+    },
+    {
+     "address": "Lijndenstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000724554"
+    },
+    {
+     "address": "Lijndenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012094740"
+    },
+    {
+     "address": "Lijndenstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012094741"
+    },
+    {
+     "address": "Lijndenstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012094742"
+    },
+    {
+     "address": "Lijndenstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012094743"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4456923291,
+     "lngLat": [
+      4.9309982,
+      52.3714536
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "142",
+      "addr:postcode": "1018NM",
+      "addr:street": "Conradstraat",
+      "amenity": "restaurant",
+      "name": "Barlotta",
+      "source": "BAG",
+      "source:date": "2016-10-20",
+      "website": "https://barlotta.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170782",
+   "addresses": [
+    "Lijndenstraat 19",
+    "Lijndenstraat 21",
+    "Lijndenstraat 23",
+    "Lijndenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 173-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001007282"
+    },
+    {
+     "address": "Lijndenstraat 25-H",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010012086803"
+    },
+    {
+     "address": "Lijndenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012094744"
+    },
+    {
+     "address": "Lijndenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012094745"
+    },
+    {
+     "address": "Lijndenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012094746"
+    },
+    {
+     "address": "Czaar Peterstraat 173",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012094793"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4456923351,
+     "lngLat": [
+      4.9311812,
+      52.3713522
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "173",
+      "addr:postcode": "1018PK",
+      "addr:street": "Czaar Peterstraat",
+      "amenity": "restaurant",
+      "name": "Charcuteria",
+      "source": "BAG",
+      "source:date": "2016-10-20",
+      "website": "https://charcuteria-amsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

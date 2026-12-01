@@ -1,0 +1,548 @@
+{
+ "street": "Conradstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180825",
+   "addresses": [
+    "Conradstraat 168",
+    "Conradstraat 170",
+    "Conradstraat 172",
+    "Conradstraat 174",
+    "Conradstraat 176",
+    "Conradstraat 178",
+    "Conradstraat 180",
+    "Conradstraat 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 168-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000608349"
+    },
+    {
+     "address": "Conradstraat 172",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000608352"
+    },
+    {
+     "address": "Conradstraat 170-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000608355"
+    },
+    {
+     "address": "Conradstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000608356"
+    },
+    {
+     "address": "Conradstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000608357"
+    },
+    {
+     "address": "Conradstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000608358"
+    },
+    {
+     "address": "Czaar Peterstraat 265",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000613103"
+    },
+    {
+     "address": "Czaar Peterstraat 267",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000613104"
+    },
+    {
+     "address": "Czaar Peterstraat 269",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000613105"
+    },
+    {
+     "address": "Czaar Peterstraat 271",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000613106"
+    },
+    {
+     "address": "Czaar Peterstraat 273",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000613107"
+    },
+    {
+     "address": "Czaar Peterstraat 275",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000613108"
+    },
+    {
+     "address": "Czaar Peterstraat 277",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000613109"
+    },
+    {
+     "address": "Czaar Peterstraat 203",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000613110"
+    },
+    {
+     "address": "Czaar Peterstraat 205",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000613111"
+    },
+    {
+     "address": "Czaar Peterstraat 281",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 269,
+     "bagId": "0363010012094918"
+    },
+    {
+     "address": "Conradstraat 174",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000608353"
+    },
+    {
+     "address": "Conradstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000608359"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4931515186,
+     "lngLat": [
+      4.9317967,
+      52.3717175
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "263",
+      "addr:postcode": "1018PL",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Re-Bell",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5088397236,
+     "lngLat": [
+      4.9318027,
+      52.3718403
+     ],
+     "tags": {
+      "amenity": "pub",
+      "changing_table": "yes",
+      "check_date": "2026-08-12",
+      "check_date:opening_hours": "2026-08-12",
+      "email": "info@czaaramsterdam.nl",
+      "name": "Czaar",
+      "opening_hours": "Su-We 11:00-00:00; Th 11:00-01:00; Fr-Sa 11:00-02:00",
+      "outdoor_seating": "yes",
+      "toilets": "yes",
+      "toilets:menstrual_products": "no",
+      "toilets:wheelchair": "no",
+      "website": "https://www.czaaramsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180826",
+   "addresses": [
+    "Conradstraat 160B",
+    "Conradstraat 160C",
+    "Conradstraat 160A",
+    "Conradstraat 162A",
+    "Conradstraat 162C",
+    "Conradstraat 162B",
+    "Conradstraat 164A",
+    "Conradstraat 164B",
+    "Conradstraat 164C",
+    "Conradstraat 166C",
+    "Conradstraat 166B",
+    "Conradstraat 166A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 160B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608334"
+    },
+    {
+     "address": "Conradstraat 160C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000608335"
+    },
+    {
+     "address": "Conradstraat 164A",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000608341"
+    },
+    {
+     "address": "Conradstraat 166C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000608347"
+    },
+    {
+     "address": "Conradstraat 164B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608342"
+    },
+    {
+     "address": "Conradstraat 166B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608346"
+    },
+    {
+     "address": "Conradstraat 164C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608343"
+    },
+    {
+     "address": "Conradstraat 162A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000608337"
+    },
+    {
+     "address": "Conradstraat 162C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608339"
+    },
+    {
+     "address": "Conradstraat 166A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608345"
+    },
+    {
+     "address": "Conradstraat 162B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608338"
+    },
+    {
+     "address": "Conradstraat 160A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000608333"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180817",
+   "addresses": [
+    "Conradstraat 158",
+    "Conradstraat 158A",
+    "Conradstraat 158B",
+    "Conradstraat 158D",
+    "Conradstraat 158C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 158-H",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000608327"
+    },
+    {
+     "address": "Conradstraat 158A",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094736"
+    },
+    {
+     "address": "Conradstraat 158B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094737"
+    },
+    {
+     "address": "Conradstraat 158D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094739"
+    },
+    {
+     "address": "Conradstraat 158C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012094738"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180818",
+   "addresses": [
+    "Conradstraat 156",
+    "Conradstraat 156A",
+    "Conradstraat 156B",
+    "Conradstraat 156C",
+    "Conradstraat 156D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 156-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000608318"
+    },
+    {
+     "address": "Conradstraat 156A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094732"
+    },
+    {
+     "address": "Conradstraat 156B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094733"
+    },
+    {
+     "address": "Conradstraat 156C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094734"
+    },
+    {
+     "address": "Conradstraat 156D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094735"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170791",
+   "addresses": [
+    "Conradstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 154-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000608313"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170784",
+   "addresses": [
+    "Conradstraat 152",
+    "Conradstraat 152A",
+    "Conradstraat 152B",
+    "Conradstraat 152C",
+    "Conradstraat 152D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000608308"
+    },
+    {
+     "address": "Conradstraat 152A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094727"
+    },
+    {
+     "address": "Conradstraat 152B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094728"
+    },
+    {
+     "address": "Conradstraat 152C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094729"
+    },
+    {
+     "address": "Conradstraat 152D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094730"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170785",
+   "addresses": [
+    "Conradstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000608303"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185407",
+   "addresses": [
+    "Conradstraat 148",
+    "Conradstraat 148A",
+    "Conradstraat 148B",
+    "Conradstraat 148C",
+    "Conradstraat 148D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000608298"
+    },
+    {
+     "address": "Conradstraat 148A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094722"
+    },
+    {
+     "address": "Conradstraat 148B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094723"
+    },
+    {
+     "address": "Conradstraat 148C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094724"
+    },
+    {
+     "address": "Conradstraat 148D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094725"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185404",
+   "addresses": [
+    "Conradstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000608292"
+    },
+    {
+     "address": "Conradstraat 146-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000608293"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185406",
+   "addresses": [
+    "Conradstraat 144",
+    "Conradstraat 144A",
+    "Conradstraat 144B",
+    "Conradstraat 144C",
+    "Conradstraat 144D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000608281"
+    },
+    {
+     "address": "Conradstraat 144A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094717"
+    },
+    {
+     "address": "Conradstraat 144B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094718"
+    },
+    {
+     "address": "Conradstraat 144C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094719"
+    },
+    {
+     "address": "Conradstraat 144D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094720"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

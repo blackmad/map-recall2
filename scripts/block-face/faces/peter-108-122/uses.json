@@ -1,0 +1,305 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180838",
+   "addresses": [
+    "Czaar Peterstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 122-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000612820"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743100994,
+     "lngLat": [
+      4.9299005,
+      52.3702374
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "122-H",
+      "addr:postcode": "1018PV",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Nogal Wiedes",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170706",
+   "addresses": [
+    "Czaar Peterstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 120-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010003696149"
+    },
+    {
+     "address": "Czaar Peterstraat 120-H",
+     "use": "kantoorfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012578776"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170707",
+   "addresses": [
+    "Czaar Peterstraat 116D",
+    "Czaar Peterstraat 116F",
+    "Czaar Peterstraat 116B",
+    "Czaar Peterstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 118-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000994536"
+    },
+    {
+     "address": "Czaar Peterstraat 116D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012027913"
+    },
+    {
+     "address": "Czaar Peterstraat 116F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012027915"
+    },
+    {
+     "address": "Czaar Peterstraat 118",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012027917"
+    },
+    {
+     "address": "Czaar Peterstraat 116B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012027911"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170640",
+   "addresses": [
+    "Czaar Peterstraat 116",
+    "Czaar Peterstraat 116G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 116-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000612795"
+    },
+    {
+     "address": "Czaar Peterstraat 116G",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012027912"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185592",
+   "addresses": [
+    "Czaar Peterstraat 114",
+    "Czaar Peterstraat 116A",
+    "Czaar Peterstraat 116C",
+    "Czaar Peterstraat 116E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 114-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000612787"
+    },
+    {
+     "address": "Czaar Peterstraat 114",
+     "use": "winkelfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012027909"
+    },
+    {
+     "address": "Czaar Peterstraat 116A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012027910"
+    },
+    {
+     "address": "Czaar Peterstraat 116C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027916"
+    },
+    {
+     "address": "Czaar Peterstraat 116E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012027914"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185591",
+   "addresses": [
+    "Czaar Peterstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 112-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010000612776"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185666",
+   "addresses": [
+    "Czaar Peterstraat 108B",
+    "Czaar Peterstraat 108D",
+    "Czaar Peterstraat 108F",
+    "Czaar Peterstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987448"
+    },
+    {
+     "address": "Czaar Peterstraat 108B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027531"
+    },
+    {
+     "address": "Czaar Peterstraat 108D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027533"
+    },
+    {
+     "address": "Czaar Peterstraat 108F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027535"
+    },
+    {
+     "address": "Czaar Peterstraat 110",
+     "use": "winkelfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012027908"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185578",
+   "addresses": [
+    "Czaar Peterstraat 108",
+    "Czaar Peterstraat 108A",
+    "Czaar Peterstraat 108E",
+    "Czaar Peterstraat 108G",
+    "Czaar Peterstraat 108C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 108-H",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000612760"
+    },
+    {
+     "address": "Czaar Peterstraat 108A",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012027532"
+    },
+    {
+     "address": "Czaar Peterstraat 108E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027534"
+    },
+    {
+     "address": "Czaar Peterstraat 108G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012027536"
+    },
+    {
+     "address": "Czaar Peterstraat 108C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012027530"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220558021,
+     "lngLat": [
+      4.9295349,
+      52.369996
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108",
+      "addr:postcode": "1018PT",
+      "addr:street": "Czaar Peterstraat",
+      "email": "info@doctorfeelgood.nl",
+      "name": "Doctor Feelgood",
+      "opening_hours": "Tu-Fr 10:00:22:00; Sa-Sun 10:00:18:00",
+      "phone": "+31 20 770 5746",
+      "shop": "massage",
+      "website": "https://www.doctorfeelgood.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

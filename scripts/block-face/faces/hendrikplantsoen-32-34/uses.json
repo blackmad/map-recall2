@@ -1,0 +1,167 @@
+{
+ "street": "Frederik Hendrikplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111433",
+   "addresses": [
+    "Frederik Hendrikplantsoen 34A",
+    "Frederik Hendrikplantsoen 34D",
+    "Frederik Hendrikplantsoen 34F",
+    "Frederik Hendrikplantsoen 34G",
+    "Frederik Hendrikplantsoen 34H",
+    "Frederik Hendrikplantsoen 34K",
+    "Frederik Hendrikplantsoen 34L",
+    "Frederik Hendrikplantsoen 34C",
+    "Frederik Hendrikplantsoen 34B",
+    "Frederik Hendrikplantsoen 34E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 34A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000639212"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000639215"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000639217"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000639218"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000639219"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34K",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000639220"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34L",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000988536"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000639214"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000639213"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 34E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000639216"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117411",
+   "addresses": [
+    "Frederik Hendrikplantsoen 32A",
+    "Frederik Hendrikplantsoen 32D",
+    "Frederik Hendrikplantsoen 32F",
+    "Frederik Hendrikplantsoen 32G",
+    "Frederik Hendrikplantsoen 32H",
+    "Frederik Hendrikplantsoen 32K",
+    "Frederik Hendrikplantsoen 32L",
+    "Frederik Hendrikplantsoen 32C",
+    "Frederik Hendrikplantsoen 32E",
+    "Frederik Hendrikplantsoen 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frederik Hendrikplantsoen 32A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000639203"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000639206"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000639208"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000639209"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000639210"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32K",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000639211"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32L",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000988535"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000639205"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000639207"
+    },
+    {
+     "address": "Frederik Hendrikplantsoen 32B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000639204"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

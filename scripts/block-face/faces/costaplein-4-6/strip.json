@@ -1,0 +1,103 @@
+{
+ "face": "costaplein-4-6",
+ "image": "staging/block-face/costaplein-4-6/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 490,
+ "height": 736,
+ "groundNAP": 0.452,
+ "heightM": 18.4,
+ "frame": {
+  "midRD": [
+   119980.1319375,
+   487107.2385
+  ],
+  "uRD": [
+   0.6462023406683328,
+   0.7631661253716441
+  ],
+  "nRD": [
+   0.7631661253716441,
+   -0.6462023406683328
+  ]
+ },
+ "x0M": -6.12,
+ "x1M": 6.13,
+ "date": "2024-11-29",
+ "coverage": 0.5,
+ "spans": [
+  {
+   "pandId": "0363100012138334",
+   "x0M": -6.12,
+   "x1M": -0.01,
+   "px": [
+    0,
+    244
+   ],
+   "date": "2024-11-29",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241129_0829_Track31_Sphere_00018",
+     "timestamp": "2024-11-29T09:53:26Z",
+     "distanceM": 29.2,
+     "obliquityDeg": 37.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241129_0829_Track31_Sphere_00017",
+     "timestamp": "2024-11-29T09:53:25Z",
+     "distanceM": 25.5,
+     "obliquityDeg": 44.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012062980",
+   "x0M": -0.01,
+   "x1M": 6.13,
+   "px": [
+    244,
+    489
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002553_pano_0000_001523",
+     "timestamp": "2022-05-02T07:05:12.978150Z",
+     "distanceM": 30,
+     "obliquityDeg": 43.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-01-09": 0,
+  "2024-11-29": 0,
+  "2018-06-13": 0,
+  "2022-05-02": 0,
+  "2025-07-03": 0,
+  "2017-04-26": 0,
+  "2021-03-24": 0,
+  "2023-01-12": 0,
+  "2021-12-31": 0,
+  "2019-04-30": 0,
+  "2023-01-10": 0,
+  "2020-05-11": 0,
+  "2016-08-03": 0,
+  "2022-04-29": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

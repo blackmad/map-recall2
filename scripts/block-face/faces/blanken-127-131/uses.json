@@ -1,0 +1,90 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180844",
+   "addresses": [
+    "Blankenstraat 127",
+    "Blankenstraat 127B",
+    "Blankenstraat 127A",
+    "Blankenstraat 127C",
+    "Blankenstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 127-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000587427"
+    },
+    {
+     "address": "Blankenstraat 127B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027516"
+    },
+    {
+     "address": "Blankenstraat 127A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027517"
+    },
+    {
+     "address": "Blankenstraat 127C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027518"
+    },
+    {
+     "address": "Blankenstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012027519"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180845",
+   "addresses": [
+    "Blankenstraat 129",
+    "Blankenstraat 131A",
+    "Blankenstraat 131E",
+    "Blankenstraat 131C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 129-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000587431"
+    },
+    {
+     "address": "Blankenstraat 131A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027520"
+    },
+    {
+     "address": "Blankenstraat 131E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012027521"
+    },
+    {
+     "address": "Blankenstraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012027524"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

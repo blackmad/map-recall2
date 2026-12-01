@@ -1,0 +1,82 @@
+{
+ "street": "Blankenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180847",
+   "addresses": [
+    "Blankenstraat 131F",
+    "Blankenstraat 131B",
+    "Blankenstraat 131D",
+    "Blankenstraat 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 133-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000587440"
+    },
+    {
+     "address": "Blankenstraat 131F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012027522"
+    },
+    {
+     "address": "Blankenstraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012027523"
+    },
+    {
+     "address": "Blankenstraat 131D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012027525"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180848",
+   "addresses": [
+    "Blankenstraat 135",
+    "Blankenstraat 135A",
+    "Blankenstraat 135B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blankenstraat 135-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001170171"
+    },
+    {
+     "address": "Blankenstraat 135A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012027528"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012027529"
+    },
+    {
+     "address": "Blankenstraat 135B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012027527"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

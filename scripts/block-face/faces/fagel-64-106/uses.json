@@ -1,0 +1,343 @@
+{
+ "street": "Fagelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165888",
+   "addresses": [
+    "Fagelstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000634408"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161114",
+   "addresses": [
+    "Fagelstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000634404"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161474",
+   "addresses": [
+    "Fagelstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634400"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159891",
+   "addresses": [
+    "Fagelstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000634396"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052965402,
+     "lngLat": [
+      4.8752705,
+      52.38011
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163734",
+   "addresses": [
+    "Fagelstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000634389"
+    },
+    {
+     "address": "Fagelstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012155124"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157280",
+   "addresses": [
+    "Fagelstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000634384"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052982979,
+     "lngLat": [
+      4.8754844,
+      52.3801456
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160892",
+   "addresses": [
+    "Fagelstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000634376"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156169",
+   "addresses": [
+    "Fagelstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000634368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156808",
+   "addresses": [
+    "Fagelstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000634360"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152385",
+   "addresses": [
+    "Fagelstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000634352"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052980754,
+     "lngLat": [
+      4.8758037,
+      52.3802031
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159029",
+   "addresses": [
+    "Fagelstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000634345"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158026",
+   "addresses": [
+    "Fagelstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000634337"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152621",
+   "addresses": [
+    "Fagelstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000634329"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052965403,
+     "lngLat": [
+      4.8760717,
+      52.3802506
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162349",
+   "addresses": [
+    "Fagelstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000634320"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167028",
+   "addresses": [
+    "Fagelstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000634312"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157017",
+   "addresses": [
+    "Fagelstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fagelstraat 64-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634304"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

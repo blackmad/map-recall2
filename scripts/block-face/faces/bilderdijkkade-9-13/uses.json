@@ -1,0 +1,120 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012109388",
+   "addresses": [
+    "Bilderdijkkade 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 77",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000617007"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115483",
+   "addresses": [
+    "Bilderdijkkade 9A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 9A-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000585260"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093309",
+   "addresses": [
+    "Bilderdijkkade 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000585268"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132077",
+   "addresses": [
+    "Bilderdijkkade 11A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 11A-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000585272"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237142",
+   "addresses": [
+    "Bilderdijkkade 13",
+    "Bilderdijkkade 13A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 13-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000979928"
+    },
+    {
+     "address": "Bilderdijkkade 13A-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011943727"
+    },
+    {
+     "address": "Bilderdijkkade 13-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012122034"
+    },
+    {
+     "address": "Bilderdijkkade 13A-H",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012149266"
+    },
+    {
+     "address": "Ter Haarstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012568809"
+    },
+    {
+     "address": "Ter Haarstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010011943725"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

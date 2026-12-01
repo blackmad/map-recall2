@@ -1,0 +1,163 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159679",
+   "addresses": [
+    "Bilderdijkstraat 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010001040719"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160981",
+   "addresses": [
+    "Bilderdijkstraat 212",
+    "Bilderdijkstraat 212A",
+    "Bilderdijkstraat 212B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 212-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001030046"
+    },
+    {
+     "address": "Bilderdijkstraat 212A",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010002005733"
+    },
+    {
+     "address": "Bilderdijkstraat 212B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010002005734"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157564",
+   "addresses": [
+    "Bilderdijkstraat 208",
+    "Bilderdijkstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 208-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000586467"
+    },
+    {
+     "address": "Bilderdijkstraat 210-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012067047"
+    },
+    {
+     "address": "Bilderdijkstraat 208-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012080366"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11368129170,
+     "lngLat": [
+      4.8727607,
+      52.3659247
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Soenes Roti Bar & Grill",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161558",
+   "addresses": [
+    "Bilderdijkstraat 206"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 504265778,
+     "lngLat": [
+      4.8728348,
+      52.3659848
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Miss Saigon",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161557",
+   "addresses": [
+    "Bilderdijkstraat 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 204-H",
+     "use": "winkelfunctie",
+     "areaM2": 242,
+     "bagId": "0363010000586449"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10712241205,
+     "lngLat": [
+      4.8727311,
+      52.3660407
+     ],
+     "tags": {
+      "name": "De Stadsfiets",
+      "opening_hours": "Mo 09:00-18:00; Tu-Fr 08:00-18:00; Sa,Su 10:00-18:00",
+      "service:bicycle:pump": "yes",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

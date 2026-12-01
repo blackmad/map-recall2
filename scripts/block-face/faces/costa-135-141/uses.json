@@ -1,0 +1,65 @@
+{
+ "street": "Da Costastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164441",
+   "addresses": [
+    "Da Costastraat 135"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157834",
+   "addresses": [
+    "Da Costastraat 137"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156899",
+   "addresses": [
+    "Da Costastraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 139-O",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000614475"
+    },
+    {
+     "address": "Da Costastraat 139-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000614474"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157440",
+   "addresses": [
+    "Da Costastraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 141-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000614479"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

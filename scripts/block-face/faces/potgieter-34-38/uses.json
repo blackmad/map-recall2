@@ -1,0 +1,92 @@
+{
+ "street": "Potgieterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237171",
+   "addresses": [
+    "Potgieterstraat 36",
+    "Potgieterstraat 38A",
+    "Potgieterstraat 38B",
+    "Potgieterstraat 38C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 274,
+     "bagId": "0363010000781105"
+    },
+    {
+     "address": "Potgieterstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010002005409"
+    },
+    {
+     "address": "Potgieterstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010002005410"
+    },
+    {
+     "address": "Potgieterstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010002005411"
+    },
+    {
+     "address": "Bilderdijkstraat 99",
+     "use": "winkelfunctie,bijeenkomstfunctie",
+     "areaM2": 385,
+     "bagId": "0363010000586084"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809249744,
+     "lngLat": [
+      4.871137,
+      52.3691159
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "99",
+      "addr:postcode": "1053KM",
+      "addr:street": "Bilderdijkstraat",
+      "brand": "Gerstaecker",
+      "name": "Gerstaecker",
+      "shop": "paint",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.gerstaecker.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164650",
+   "addresses": [
+    "Potgieterstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 34",
+     "use": "bijeenkomstfunctie,onderwijsfunctie",
+     "areaM2": 1013,
+     "bagId": "0363010000781101"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

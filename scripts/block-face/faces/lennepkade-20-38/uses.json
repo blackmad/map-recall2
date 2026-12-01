@@ -1,0 +1,195 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160388",
+   "addresses": [
+    "Jacob van Lennepkade 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 211",
+     "use": "kantoorfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000613830"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156198",
+   "addresses": [
+    "Jacob van Lennepkade 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 36-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000948614"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160648",
+   "addresses": [
+    "Jacob van Lennepkade 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 34-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000680246"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125479",
+   "addresses": [
+    "Jacob van Lennepkade 32",
+    "Jacob van Lennepkade 32A",
+    "Jacob van Lennepkade 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 32A",
+     "use": "kantoorfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012094419"
+    },
+    {
+     "address": "Jacob van Lennepkade 32B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000615482"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237107",
+   "addresses": [
+    "Jacob van Lennepkade 28",
+    "Jacob van Lennepkade 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 28-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000988335"
+    },
+    {
+     "address": "Jacob van Lennepkade 30-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001009990"
+    },
+    {
+     "address": "Jacob van Lennepkade 28-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010011259017"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159399",
+   "addresses": [
+    "Jacob van Lennepkade 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 26-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000960597"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152705",
+   "addresses": [
+    "Jacob van Lennepkade 24",
+    "Jacob van Lennepkade 24A",
+    "Jacob van Lennepkade 24B",
+    "Jacob van Lennepkade 24C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 24-H",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010001042155"
+    },
+    {
+     "address": "Jacob van Lennepkade 24A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012118340"
+    },
+    {
+     "address": "Jacob van Lennepkade 24B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012118341"
+    },
+    {
+     "address": "Jacob van Lennepkade 24C",
+     "use": "woonfunctie",
+     "areaM2": 346,
+     "bagId": "0363010012571327"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160525",
+   "addresses": [
+    "Jacob van Lennepkade 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 22-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000680201"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157674",
+   "addresses": [
+    "Jacob van Lennepkade 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 20-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000680194"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

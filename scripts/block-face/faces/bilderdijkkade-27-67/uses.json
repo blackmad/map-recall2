@@ -1,0 +1,324 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236533",
+   "addresses": [
+    "Bilderdijkkade 27",
+    "Bilderdijkkade 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000585366"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3286281367,
+     "lngLat": [
+      4.8701496,
+      52.3684758
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1053VH",
+      "addr:street": "Bilderdijkkade",
+      "amenity": "cafe",
+      "contact:instagram": "berryamsterdam",
+      "name": "Berry",
+      "opening_hours": "Tu-Fr 08:00-17:00; Sa-Su 10:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.berryamsterdam.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11993552683,
+     "lngLat": [
+      4.8701024,
+      52.3684152
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP01188"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154315",
+   "addresses": [
+    "Bilderdijkkade 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 29-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000585381"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012216752",
+   "addresses": [
+    "Bilderdijkkade 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 31-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012067030"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162684",
+   "addresses": [
+    "Bilderdijkkade 33B",
+    "Bilderdijkkade 33C",
+    "Bilderdijkkade 33D",
+    "Bilderdijkkade 33E",
+    "Bilderdijkkade 33F",
+    "Bilderdijkkade 33G",
+    "Bilderdijkkade 33H",
+    "Bilderdijkkade 33A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 33B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011211083"
+    },
+    {
+     "address": "Bilderdijkkade 33C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211084"
+    },
+    {
+     "address": "Bilderdijkkade 33D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011211085"
+    },
+    {
+     "address": "Bilderdijkkade 33E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211086"
+    },
+    {
+     "address": "Bilderdijkkade 33F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011211087"
+    },
+    {
+     "address": "Bilderdijkkade 33G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211088"
+    },
+    {
+     "address": "Bilderdijkkade 33H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011211089"
+    },
+    {
+     "address": "Bilderdijkkade 33A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010011211082"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11993563674,
+     "lngLat": [
+      4.8702497,
+      52.3681771
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148207",
+   "addresses": [
+    "Bilderdijkkade 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 35-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000585410"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081675",
+   "addresses": [
+    "Bilderdijkkade 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 37-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000585418"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149727",
+   "addresses": [
+    "Bilderdijkkade 39"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11993534047,
+     "lngLat": [
+      4.8703414,
+      52.3680389
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "node",
+     "id": 11993556468,
+     "lngLat": [
+      4.8703457,
+      52.368027
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "node",
+     "id": 11993560582,
+     "lngLat": [
+      4.8703298,
+      52.3680548
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161150",
+   "addresses": [
+    "Bilderdijkkade 41",
+    "Bilderdijkkade 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 41-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000585441"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233629",
+   "addresses": [
+    "Bilderdijkkade 47",
+    "Bilderdijkkade 49",
+    "Bilderdijkkade 53"
+   ],
+   "groundUnits": [],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012572072",
+   "addresses": [
+    "Bilderdijkkade 55",
+    "Bilderdijkkade 57",
+    "Bilderdijkkade 59",
+    "Bilderdijkkade 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 57-H",
+     "use": "kantoorfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012084973"
+    },
+    {
+     "address": "Bilderdijkkade 59-H",
+     "use": "sportfunctie",
+     "areaM2": 449,
+     "bagId": "0363010012085004"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  }
+ ]
+}

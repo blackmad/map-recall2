@@ -1,0 +1,680 @@
+{
+ "street": "Czaar Peterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170783",
+   "addresses": [
+    "Czaar Peterstraat 175",
+    "Czaar Peterstraat 177",
+    "Czaar Peterstraat 179",
+    "Czaar Peterstraat 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 175-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000612997"
+    },
+    {
+     "address": "Czaar Peterstraat 175-O",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000612998"
+    },
+    {
+     "address": "Czaar Peterstraat 175",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010012094748"
+    },
+    {
+     "address": "Czaar Peterstraat 177",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094749"
+    },
+    {
+     "address": "Czaar Peterstraat 179",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094750"
+    },
+    {
+     "address": "Czaar Peterstraat 181",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094751"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855425778,
+     "lngLat": [
+      4.9312407,
+      52.3713835
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "175",
+      "addr:postcode": "1018PK",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Cacaomuseum",
+      "panoramax": "b18a7c9b-5cfc-460d-aa10-1406a85f476b",
+      "tourism": "museum",
+      "website": "https://cacaomuseum.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170790",
+   "addresses": [
+    "Czaar Peterstraat 177",
+    "Czaar Peterstraat 183",
+    "Czaar Peterstraat 185",
+    "Czaar Peterstraat 187",
+    "Czaar Peterstraat 189",
+    "Czaar Peterstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 177-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000613006"
+    },
+    {
+     "address": "Czaar Peterstraat 177-O",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000613007"
+    },
+    {
+     "address": "Czaar Peterstraat 183",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094752"
+    },
+    {
+     "address": "Czaar Peterstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094753"
+    },
+    {
+     "address": "Czaar Peterstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094754"
+    },
+    {
+     "address": "Czaar Peterstraat 191",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010012094756"
+    },
+    {
+     "address": "Czaar Peterstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094755"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855448213,
+     "lngLat": [
+      4.9312849,
+      52.3714094
+     ],
+     "tags": {
+      "name": "SLAA",
+      "office": "foundation",
+      "website": "https://slaa.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170789",
+   "addresses": [
+    "Czaar Peterstraat 179",
+    "Czaar Peterstraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 179-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000613015"
+    },
+    {
+     "address": "Czaar Peterstraat 179-O",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000613016"
+    },
+    {
+     "address": "Czaar Peterstraat 193",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010012094757"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855432120,
+     "lngLat": [
+      4.9313346,
+      52.3714368
+     ],
+     "tags": {
+      "name": "Onley Desirables",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180814",
+   "addresses": [
+    "Czaar Peterstraat 181",
+    "Czaar Peterstraat 195",
+    "Czaar Peterstraat 197",
+    "Czaar Peterstraat 199",
+    "Czaar Peterstraat 201",
+    "Czaar Peterstraat 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 181-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000613024"
+    },
+    {
+     "address": "Czaar Peterstraat 181-O",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000613025"
+    },
+    {
+     "address": "Czaar Peterstraat 195",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094758"
+    },
+    {
+     "address": "Czaar Peterstraat 197",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094759"
+    },
+    {
+     "address": "Czaar Peterstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012094760"
+    },
+    {
+     "address": "Czaar Peterstraat 203",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010012094762"
+    },
+    {
+     "address": "Czaar Peterstraat 201",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094761"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855438071,
+     "lngLat": [
+      4.9313768,
+      52.3714614
+     ],
+     "tags": {
+      "name": "Tattooshop 't Schoffie",
+      "shop": "tattoo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180815",
+   "addresses": [
+    "Czaar Peterstraat 183",
+    "Czaar Peterstraat 205"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 183-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000613033"
+    },
+    {
+     "address": "Czaar Peterstraat 183-O",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000613034"
+    },
+    {
+     "address": "Czaar Peterstraat 205",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010012094763"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855445265,
+     "lngLat": [
+      4.9314221,
+      52.3714902
+     ],
+     "tags": {
+      "name": "Casa Guitarra",
+      "shop": "musical_instrument"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180823",
+   "addresses": [
+    "Czaar Peterstraat 185",
+    "Czaar Peterstraat 207",
+    "Czaar Peterstraat 209",
+    "Czaar Peterstraat 211",
+    "Czaar Peterstraat 215"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 185-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000613043"
+    },
+    {
+     "address": "Czaar Peterstraat 185-O",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010000613044"
+    },
+    {
+     "address": "Czaar Peterstraat 207",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094764"
+    },
+    {
+     "address": "Czaar Peterstraat 209",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094765"
+    },
+    {
+     "address": "Czaar Peterstraat 211",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094766"
+    },
+    {
+     "address": "Czaar Peterstraat 215",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010012094767"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180824",
+   "addresses": [
+    "Czaar Peterstraat 187",
+    "Czaar Peterstraat 217",
+    "Czaar Peterstraat 219",
+    "Czaar Peterstraat 221",
+    "Czaar Peterstraat 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 187-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000613052"
+    },
+    {
+     "address": "Czaar Peterstraat 217",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012094768"
+    },
+    {
+     "address": "Czaar Peterstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094769"
+    },
+    {
+     "address": "Czaar Peterstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094770"
+    },
+    {
+     "address": "Czaar Peterstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012094771"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180819",
+   "addresses": [
+    "Czaar Peterstraat 189",
+    "Czaar Peterstraat 225",
+    "Czaar Peterstraat 227",
+    "Czaar Peterstraat 229",
+    "Czaar Peterstraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 189-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000613059"
+    },
+    {
+     "address": "Czaar Peterstraat 189-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000613060"
+    },
+    {
+     "address": "Czaar Peterstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094772"
+    },
+    {
+     "address": "Czaar Peterstraat 227",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012094773"
+    },
+    {
+     "address": "Czaar Peterstraat 231",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010012094775"
+    },
+    {
+     "address": "Czaar Peterstraat 229",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094774"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180820",
+   "addresses": [
+    "Czaar Peterstraat 191",
+    "Czaar Peterstraat 233",
+    "Czaar Peterstraat 235",
+    "Czaar Peterstraat 237",
+    "Czaar Peterstraat 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 191-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000613070"
+    },
+    {
+     "address": "Czaar Peterstraat 191-O",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000613071"
+    },
+    {
+     "address": "Czaar Peterstraat 233",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094776"
+    },
+    {
+     "address": "Czaar Peterstraat 235",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094777"
+    },
+    {
+     "address": "Czaar Peterstraat 237",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094778"
+    },
+    {
+     "address": "Czaar Peterstraat 239",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094779"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4456923489,
+     "lngLat": [
+      4.9316165,
+      52.3715842
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "233",
+      "addr:postcode": "1018PL",
+      "addr:street": "Czaar Peterstraat",
+      "name": "Black Magic Bottle Shop",
+      "shop": "alcohol",
+      "source": "BAG",
+      "source:date": "2016-10-20",
+      "website": "http://www.blackmagicbottleshop.com/new-page-1/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180821",
+   "addresses": [
+    "Czaar Peterstraat 193",
+    "Czaar Peterstraat 241",
+    "Czaar Peterstraat 243",
+    "Czaar Peterstraat 245",
+    "Czaar Peterstraat 247"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 193-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000613079"
+    },
+    {
+     "address": "Czaar Peterstraat 193-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000613080"
+    },
+    {
+     "address": "Czaar Peterstraat 241",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094780"
+    },
+    {
+     "address": "Czaar Peterstraat 243",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094781"
+    },
+    {
+     "address": "Czaar Peterstraat 245",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094782"
+    },
+    {
+     "address": "Czaar Peterstraat 247",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094783"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180822",
+   "addresses": [
+    "Czaar Peterstraat 195",
+    "Czaar Peterstraat 249",
+    "Czaar Peterstraat 251",
+    "Czaar Peterstraat 253",
+    "Czaar Peterstraat 255"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 195-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000613085"
+    },
+    {
+     "address": "Czaar Peterstraat 249",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094784"
+    },
+    {
+     "address": "Czaar Peterstraat 251",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094786"
+    },
+    {
+     "address": "Czaar Peterstraat 253",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094787"
+    },
+    {
+     "address": "Czaar Peterstraat 255",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012094788"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180816",
+   "addresses": [
+    "Czaar Peterstraat 197",
+    "Czaar Peterstraat 257",
+    "Czaar Peterstraat 259",
+    "Czaar Peterstraat 261",
+    "Czaar Peterstraat 263"
+   ],
+   "groundUnits": [
+    {
+     "address": "Czaar Peterstraat 197-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000613092"
+    },
+    {
+     "address": "Czaar Peterstraat 197-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000992372"
+    },
+    {
+     "address": "Czaar Peterstraat 263",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094785"
+    },
+    {
+     "address": "Czaar Peterstraat 257",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094789"
+    },
+    {
+     "address": "Czaar Peterstraat 259",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012094790"
+    },
+    {
+     "address": "Czaar Peterstraat 261",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012094791"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

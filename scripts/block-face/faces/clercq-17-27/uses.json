@@ -1,0 +1,120 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152830",
+   "addresses": [
+    "De Clercqstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000616810"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166189",
+   "addresses": [
+    "De Clercqstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 19-H",
+     "use": "kantoorfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000979576"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809211156,
+     "lngLat": [
+      4.872957,
+      52.3713983
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-H",
+      "addr:postcode": "1053AA",
+      "addr:street": "De Clercqstraat",
+      "amenity": "restaurant",
+      "name": "Thai Kitchen",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.thaionly.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157989",
+   "addresses": [
+    "De Clercqstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000616826"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571959",
+   "addresses": [
+    "De Clercqstraat 23"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158909",
+   "addresses": [
+    "De Clercqstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000616834"
+    },
+    {
+     "address": "De Clercqstraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 425,
+     "bagId": "0363010012073544"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157746",
+   "addresses": [
+    "De Clercqstraat 27"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

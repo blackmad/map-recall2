@@ -1,0 +1,162 @@
+{
+ "street": "Tweede Leeghwaterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180866",
+   "addresses": [
+    "Tweede Leeghwaterstraat 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Leeghwaterstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001007058"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170648",
+   "addresses": [
+    "Tweede Leeghwaterstraat 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Leeghwaterstraat 5B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 413,
+     "bagId": "0363010001007059"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170712",
+   "addresses": [
+    "Tweede Leeghwaterstraat 7A",
+    "Tweede Leeghwaterstraat 7B",
+    "Tweede Leeghwaterstraat 7C",
+    "Tweede Leeghwaterstraat 7D",
+    "Tweede Leeghwaterstraat 7E",
+    "Tweede Leeghwaterstraat 7F",
+    "Tweede Leeghwaterstraat 7G",
+    "Tweede Leeghwaterstraat 7K",
+    "Tweede Leeghwaterstraat 7L",
+    "Tweede Leeghwaterstraat 7M",
+    "Tweede Leeghwaterstraat 7N",
+    "Tweede Leeghwaterstraat 7P",
+    "Tweede Leeghwaterstraat 7R",
+    "Tweede Leeghwaterstraat 7S",
+    "Tweede Leeghwaterstraat 7T",
+    "Tweede Leeghwaterstraat 7W"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Leeghwaterstraat 7A",
+     "use": "industriefunctie",
+     "areaM2": 1974,
+     "bagId": "0363010003684240"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684254"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684270"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684271"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684272"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7F",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684273"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7G",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684274"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7K",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684287"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7L",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684288"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7M",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684289"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7N",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684290"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7P",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684291"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7R",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684292"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7S",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684293"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7T",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684294"
+    },
+    {
+     "address": "Tweede Leeghwaterstraat 7W",
+     "use": "industriefunctie",
+     "areaM2": 661,
+     "bagId": "0363010003684295"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  }
+ ]
+}

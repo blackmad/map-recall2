@@ -1,0 +1,224 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156732",
+   "addresses": [
+    "Jacob van Lennepstraat 66A",
+    "Jacob van Lennepstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 66A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000586445"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9207039660,
+     "lngLat": [
+      4.8730849,
+      52.3663172
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "203",
+      "addr:postcode": "1053KS",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "restaurant",
+      "branch": "West",
+      "cuisine": "japanese",
+      "name": "De Japanner",
+      "website": "https://dejapanner.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157300",
+   "addresses": [
+    "Jacob van Lennepstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 64-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000681657"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161744",
+   "addresses": [
+    "Jacob van Lennepstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000681652"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165807",
+   "addresses": [
+    "Jacob van Lennepstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 60-H",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000801487"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161092",
+   "addresses": [
+    "Jacob van Lennepstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 58-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000798986"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157404",
+   "addresses": [
+    "Jacob van Lennepstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000681624"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162635",
+   "addresses": [
+    "Jacob van Lennepstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000681612"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161582",
+   "addresses": [
+    "Jacob van Lennepstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000681600"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163703",
+   "addresses": [
+    "Jacob van Lennepstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000681582"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237141",
+   "addresses": [
+    "Jacob van Lennepstraat 46",
+    "Jacob van Lennepstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 46-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000795860"
+    },
+    {
+     "address": "Jacob van Lennepstraat 48-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000948756"
+    },
+    {
+     "address": "Da Costakade 204-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010003684586"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7613277812,
+     "lngLat": [
+      4.8738614,
+      52.3665406
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "check_date": "2023-08-13",
+      "public_bookcase:type": "wooden_cabinet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.3
+    }
+   ]
+  }
+ ]
+}

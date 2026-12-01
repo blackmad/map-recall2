@@ -1,0 +1,57 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155538",
+   "addresses": [
+    "De Clercqstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 40-H",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000616883"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166409",
+   "addresses": [
+    "De Clercqstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 38-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000616876"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166375",
+   "addresses": [
+    "De Clercqstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 36-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000616869"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,825 @@
+{
+ "street": "Eerste Hugo de Grootstraat",
+ "seed": "0363100012090511",
+ "members": [
+  "0363100012127274",
+  "0363100012090511"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012127274 (face continues: 088686)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012090511 (face continues: 241753)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012084058",
+   "reason": "frontage 108.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012097523",
+   "reason": "frontage 101.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012062099",
+   "reason": "frontage 92.8 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012062230",
+   "reason": "frontage 92.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012063655",
+   "reason": "frontage 74.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012063971",
+   "reason": "frontage 56.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012064071",
+   "reason": "frontage 33.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012064170",
+   "reason": "frontage 86.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012066756",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012082928"
+  },
+  {
+   "pandId": "0363100012068118",
+   "reason": "frontage 49.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012068143",
+   "reason": "frontage 50.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012068715",
+   "reason": "frontage 63.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012068923",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012117087"
+  },
+  {
+   "pandId": "0363100012068981",
+   "reason": "frontage 75.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012073234",
+   "reason": "frontage 73.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012074508",
+   "reason": "frontage 45.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012077276",
+   "reason": "frontage 63.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012078028",
+   "reason": "frontage 73.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012078245",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012091744"
+  },
+  {
+   "pandId": "0363100012079409",
+   "reason": "frontage 33.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012079609",
+   "reason": "frontage 51.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012079654",
+   "reason": "frontage 44.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012080591",
+   "reason": "frontage 62.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012080971",
+   "reason": "frontage 68.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012084063",
+   "reason": "frontage 69.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012089036",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012082928"
+  },
+  {
+   "pandId": "0363100012089574",
+   "reason": "frontage 49.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012090065",
+   "reason": "frontage 79.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012091744",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012099406"
+  },
+  {
+   "pandId": "0363100012092812",
+   "reason": "frontage 61.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012093249",
+   "reason": "frontage 39.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012093320",
+   "reason": "frontage 43.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012094166",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012102987"
+  },
+  {
+   "pandId": "0363100012094680",
+   "reason": "frontage 42.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012095858",
+   "reason": "frontage 32.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012096842",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012140191"
+  },
+  {
+   "pandId": "0363100012096930",
+   "reason": "frontage 56.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012097760",
+   "reason": "frontage 80.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012098122",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012088686"
+  },
+  {
+   "pandId": "0363100012099406",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012117498"
+  },
+  {
+   "pandId": "0363100012147221",
+   "reason": "frontage 87.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012102987",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012110842"
+  },
+  {
+   "pandId": "0363100012103415",
+   "reason": "frontage 45.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012103957",
+   "reason": "frontage 30.8 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012104430",
+   "reason": "frontage 57.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012106033",
+   "reason": "frontage 37.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012108123",
+   "reason": "frontage 92.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012109334",
+   "reason": "frontage 70.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012111830",
+   "reason": "frontage 99.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012113687",
+   "reason": "frontage 33.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012116763",
+   "reason": "frontage 69.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012116800",
+   "reason": "frontage 31.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012243971"
+  },
+  {
+   "pandId": "0363100012117517",
+   "reason": "frontage 93.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012117950",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012117087"
+  },
+  {
+   "pandId": "0363100012119164",
+   "reason": "frontage 75.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012119618",
+   "reason": "frontage 99.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012121125",
+   "reason": "frontage 106.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012122263",
+   "reason": "frontage 55.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012122740",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012153566"
+  },
+  {
+   "pandId": "0363100012123870",
+   "reason": "frontage 49.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012125244",
+   "reason": "frontage 86.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012125419",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012096842"
+  },
+  {
+   "pandId": "0363100012126612",
+   "reason": "frontage 38.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012135155",
+   "reason": "frontage 63.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012136928",
+   "reason": "frontage 75.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012137990",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012121169"
+  },
+  {
+   "pandId": "0363100012138573",
+   "reason": "frontage 34.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012140894",
+   "reason": "frontage 114.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012143287",
+   "reason": "frontage 81.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012143555",
+   "reason": "frontage 85.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012144128",
+   "reason": "frontage 85.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012144196",
+   "reason": "frontage 57.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012144215",
+   "reason": "frontage 78.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012145003",
+   "reason": "frontage 79.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012145552",
+   "reason": "frontage 87.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012146183",
+   "reason": "frontage 51.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012148890",
+   "reason": "frontage 39.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012149784",
+   "reason": "frontage 64.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012151991",
+   "reason": "frontage 67.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012154994",
+   "reason": "frontage 94.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012152378",
+   "reason": "frontage 96.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012152548",
+   "reason": "frontage 54.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012153139",
+   "reason": "frontage 48.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012153566",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012158145"
+  },
+  {
+   "pandId": "0363100012153637",
+   "reason": "frontage 82.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012154196",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012069106"
+  },
+  {
+   "pandId": "0363100012154357",
+   "reason": "frontage 52.8 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012155170",
+   "reason": "frontage 105.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012155661",
+   "reason": "frontage 31.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012155912",
+   "reason": "frontage 36.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012156465",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012155455"
+  },
+  {
+   "pandId": "0363100012156725",
+   "reason": "frontage 87.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012157231",
+   "reason": "frontage 31.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012159387",
+   "reason": "frontage 77.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012159572",
+   "reason": "frontage 42.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012159587",
+   "reason": "frontage 39.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012159921",
+   "reason": "frontage 59.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012160502",
+   "reason": "frontage 36.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012160979",
+   "reason": "frontage 48.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012161234",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012155455"
+  },
+  {
+   "pandId": "0363100012162154",
+   "reason": "frontage 101.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012162933",
+   "reason": "frontage 42.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012163170",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012155455"
+  },
+  {
+   "pandId": "0363100012163427",
+   "reason": "frontage 48.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012164206",
+   "reason": "frontage 53.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012164747",
+   "reason": "frontage 92.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012165258",
+   "reason": "frontage 57.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012165521",
+   "reason": "frontage 71.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012165875",
+   "reason": "frontage 65.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012166368",
+   "reason": "frontage 44.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012166575",
+   "reason": "frontage 35.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012167119",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012153566"
+  },
+  {
+   "pandId": "0363100012167241",
+   "reason": "frontage 59.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012184487",
+   "reason": "frontage 38.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012184488",
+   "reason": "frontage 36.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012184489",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012063004"
+  },
+  {
+   "pandId": "0363100012184490",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012063004"
+  },
+  {
+   "pandId": "0363100012184491",
+   "reason": "frontage 50.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012184492",
+   "reason": "frontage 48.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012189193",
+   "reason": "frontage 37.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012236939",
+   "reason": "frontage 114.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012190731",
+   "reason": "frontage 35.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012191494",
+   "reason": "frontage 31.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012193521",
+   "reason": "frontage 72.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012194914",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012098006"
+  },
+  {
+   "pandId": "0363100012197630",
+   "reason": "frontage 48.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012198997",
+   "reason": "frontage 39.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012202533",
+   "reason": "frontage 71.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012203479",
+   "reason": "frontage 86.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012204593",
+   "reason": "frontage 53.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012205076",
+   "reason": "frontage 62.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012205077",
+   "reason": "frontage 60.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012205580",
+   "reason": "frontage 71.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012206208",
+   "reason": "frontage 30.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012207146",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012070765"
+  },
+  {
+   "pandId": "0363100012207147",
+   "reason": "frontage 30.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012208025",
+   "reason": "frontage 57.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012208547",
+   "reason": "frontage 42.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012209560",
+   "reason": "frontage 33.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012209955",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012153241"
+  },
+  {
+   "pandId": "0363100012212761",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012145455"
+  },
+  {
+   "pandId": "0363100012212782",
+   "reason": "frontage 85.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012212783",
+   "reason": "frontage 79.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012214474",
+   "reason": "frontage 74.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012214601",
+   "reason": "frontage 63.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012216372",
+   "reason": "frontage 53.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012216967",
+   "reason": "frontage 36.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012218617",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012070765"
+  },
+  {
+   "pandId": "0363100012220713",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012070765"
+  },
+  {
+   "pandId": "0363100012222274",
+   "reason": "frontage 48.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012222617",
+   "reason": "frontage 75.3 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012223378",
+   "reason": "frontage 65.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012224098",
+   "reason": "frontage 59.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012225158",
+   "reason": "frontage 61.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012225160",
+   "reason": "frontage 73.1 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012225161",
+   "reason": "frontage 71.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012225245",
+   "reason": "frontage 36.7 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012225947",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012145455"
+  },
+  {
+   "pandId": "0363100012228860",
+   "reason": "frontage 42.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012231275",
+   "reason": "frontage 45.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012235700",
+   "reason": "frontage 49.2 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012235917",
+   "reason": "frontage 34.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012236296",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012241753"
+  },
+  {
+   "pandId": "0363100012237394",
+   "reason": "sightline to Eerste Hugo de Grootstraat crosses 0363100012088686"
+  },
+  {
+   "pandId": "0363100012243844",
+   "reason": "frontage 39.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243845",
+   "reason": "frontage 44.9 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243846",
+   "reason": "frontage 51.0 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243960",
+   "reason": "frontage 74.4 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243962",
+   "reason": "no frontage on Eerste Hugo de Grootstraat: No footprint edge faces Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243965",
+   "reason": "frontage 56.8 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243968",
+   "reason": "frontage 68.5 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012243974",
+   "reason": "no frontage on Eerste Hugo de Grootstraat: No footprint edge faces Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012244015",
+   "reason": "frontage 62.6 m from Eerste Hugo de Grootstraat"
+  },
+  {
+   "pandId": "0363100012069106",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097369",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098006",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117185",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121169",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153241",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153416",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155284",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158145",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243971",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012127274",
+   "alongM": -6.5,
+   "widthM": 6.5,
+   "eavesM": 12.53,
+   "roofMaxM": 15.89,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012090511",
+   "alongM": 0,
+   "widthM": 6.5,
+   "eavesM": 12.62,
+   "roofMaxM": 16.68,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

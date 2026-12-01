@@ -1,0 +1,90 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153203",
+   "addresses": [
+    "Bilderdijkstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 29-H",
+     "use": "winkelfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000585880"
+    },
+    {
+     "address": "De Clercqstraat 34-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 207,
+     "bagId": "0363010012068243"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5812407053,
+     "lngLat": [
+      4.8712891,
+      52.3712911
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:street": "De Clercqstraat",
+      "amenity": "cafe",
+      "name": "Mook pancakes",
+      "opening_hours": "Mo-Su 09:00-17:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237236",
+   "addresses": [
+    "Bilderdijkstraat 31",
+    "Bilderdijkstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 44",
+     "use": "winkelfunctie",
+     "areaM2": 390,
+     "bagId": "0363010000585891"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809233542,
+     "lngLat": [
+      4.8708777,
+      52.3712089
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44",
+      "addr:postcode": "1052NG",
+      "addr:street": "De Clercqstraat",
+      "name": "Bilder & de Clercq",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

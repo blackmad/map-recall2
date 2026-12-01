@@ -1,0 +1,611 @@
+{
+ "street": "Da Costakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237100",
+   "addresses": [
+    "Da Costakade 166A",
+    "Da Costakade 166B",
+    "Da Costakade 166C",
+    "Da Costakade 166D",
+    "Da Costakade 168A",
+    "Da Costakade 168B",
+    "Da Costakade 168C",
+    "Da Costakade 168D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 166A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000613580"
+    },
+    {
+     "address": "Da Costakade 166B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000613581"
+    },
+    {
+     "address": "Da Costakade 166C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000613582"
+    },
+    {
+     "address": "Da Costakade 166D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000613583"
+    },
+    {
+     "address": "Da Costakade 168A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000613588"
+    },
+    {
+     "address": "Da Costakade 168B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000613589"
+    },
+    {
+     "address": "Da Costakade 168C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000613590"
+    },
+    {
+     "address": "Da Costakade 168D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000613592"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236799",
+   "addresses": [
+    "Da Costakade 136",
+    "Da Costakade 138K",
+    "Da Costakade 138M",
+    "Da Costakade 138E",
+    "Da Costakade 138C",
+    "Da Costakade 138L",
+    "Da Costakade 138A",
+    "Da Costakade 138H",
+    "Da Costakade 138B",
+    "Da Costakade 138F",
+    "Da Costakade 138G",
+    "Da Costakade 138D",
+    "Da Costakade 140K",
+    "Da Costakade 140D",
+    "Da Costakade 140F",
+    "Da Costakade 140B",
+    "Da Costakade 140E",
+    "Da Costakade 140C",
+    "Da Costakade 140G",
+    "Da Costakade 140H",
+    "Da Costakade 140A",
+    "Da Costakade 146",
+    "Da Costakade 148",
+    "Da Costakade 150",
+    "Da Costakade 152",
+    "Da Costakade 154",
+    "Da Costakade 156",
+    "Da Costakade 158",
+    "Da Costakade 158A",
+    "Da Costakade 158B",
+    "Da Costakade 158C",
+    "Da Costakade 158D",
+    "Da Costakade 158E",
+    "Da Costakade 158F",
+    "Da Costakade 158G",
+    "Da Costakade 158H",
+    "Da Costakade 158K",
+    "Da Costakade 158L",
+    "Da Costakade 158M",
+    "Da Costakade 158N",
+    "Da Costakade 160",
+    "Da Costakade 162",
+    "Da Costakade 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 163",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000586261"
+    },
+    {
+     "address": "Da Costakade 146",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000947879"
+    },
+    {
+     "address": "Bilderdijkstraat 163A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 272,
+     "bagId": "0363010012576847"
+    },
+    {
+     "address": "Bilderdijkstraat 163B",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012576848"
+    },
+    {
+     "address": "Bilderdijkstraat 163C",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 372,
+     "bagId": "0363010012576849"
+    },
+    {
+     "address": "Bilderdijkstraat 163D",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 369,
+     "bagId": "0363010012576850"
+    },
+    {
+     "address": "Bilderdijkstraat 165A",
+     "use": "winkelfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012576851"
+    },
+    {
+     "address": "Bilderdijkstraat 165B",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012576852"
+    },
+    {
+     "address": "Bilderdijkstraat 165C",
+     "use": "winkelfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012576853"
+    },
+    {
+     "address": "Bilderdijkstraat 165D",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012576854"
+    },
+    {
+     "address": "Da Costakade 158",
+     "use": "industriefunctie",
+     "areaM2": 14,
+     "bagId": "0363010012578323"
+    },
+    {
+     "address": "Bilderdijkstraat 165E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012576855"
+    },
+    {
+     "address": "Bilderdijkstraat 165F",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012576856"
+    },
+    {
+     "address": "Da Costakade 164",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010012578324"
+    },
+    {
+     "address": "Bilderdijkstraat 167A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 359,
+     "bagId": "0363010012576857"
+    },
+    {
+     "address": "Bilderdijkstraat 167B",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 365,
+     "bagId": "0363010012576858"
+    },
+    {
+     "address": "Bilderdijkstraat 163",
+     "use": "industriefunctie",
+     "areaM2": 22,
+     "bagId": "0363010012578325"
+    },
+    {
+     "address": "Bilderdijkstraat 167C",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 372,
+     "bagId": "0363010012576859"
+    },
+    {
+     "address": "Bilderdijkstraat 167",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010012578326"
+    },
+    {
+     "address": "Da Costakade 148",
+     "use": "industriefunctie",
+     "areaM2": 319,
+     "bagId": "0363010012576861"
+    },
+    {
+     "address": "Da Costakade 150",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010012576862"
+    },
+    {
+     "address": "Da Costakade 152",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010012576863"
+    },
+    {
+     "address": "Da Costakade 154",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010012576864"
+    },
+    {
+     "address": "Da Costakade 156",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010012576865"
+    },
+    {
+     "address": "Da Costakade 158A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 359,
+     "bagId": "0363010012576866"
+    },
+    {
+     "address": "Da Costakade 158B",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 375,
+     "bagId": "0363010012576867"
+    },
+    {
+     "address": "Da Costakade 158C",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 375,
+     "bagId": "0363010012576868"
+    },
+    {
+     "address": "Da Costakade 158D",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 373,
+     "bagId": "0363010012576869"
+    },
+    {
+     "address": "Da Costakade 158E",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 391,
+     "bagId": "0363010012576870"
+    },
+    {
+     "address": "Da Costakade 158F",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010012576871"
+    },
+    {
+     "address": "Da Costakade 158G",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010012576872"
+    },
+    {
+     "address": "Da Costakade 158H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 366,
+     "bagId": "0363010012576873"
+    },
+    {
+     "address": "Da Costakade 158K",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 365,
+     "bagId": "0363010012576874"
+    },
+    {
+     "address": "Da Costakade 158L",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 370,
+     "bagId": "0363010012576875"
+    },
+    {
+     "address": "Da Costakade 158M",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 347,
+     "bagId": "0363010012576876"
+    },
+    {
+     "address": "Da Costakade 158N",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012576877"
+    },
+    {
+     "address": "Da Costakade 160",
+     "use": "kantoorfunctie",
+     "areaM2": 214,
+     "bagId": "0363010012576878"
+    },
+    {
+     "address": "Da Costakade 162",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010012576879"
+    },
+    {
+     "address": "Da Costakade 140K",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000946633"
+    },
+    {
+     "address": "Da Costakade 138K",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000944344"
+    },
+    {
+     "address": "Da Costakade 138M",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000945512"
+    },
+    {
+     "address": "Da Costakade 138E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000867337"
+    },
+    {
+     "address": "Da Costakade 138C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000867335"
+    },
+    {
+     "address": "Da Costakade 138L",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000944345"
+    },
+    {
+     "address": "Da Costakade 136",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000947950"
+    },
+    {
+     "address": "Da Costakade 140D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000945529"
+    },
+    {
+     "address": "Da Costakade 138A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000788455"
+    },
+    {
+     "address": "Da Costakade 140F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000945531"
+    },
+    {
+     "address": "Da Costakade 138H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000939388"
+    },
+    {
+     "address": "Da Costakade 138B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000860057"
+    },
+    {
+     "address": "Da Costakade 140B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945514"
+    },
+    {
+     "address": "Da Costakade 138F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000867338"
+    },
+    {
+     "address": "Da Costakade 138G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000939387"
+    },
+    {
+     "address": "Da Costakade 140E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000945530"
+    },
+    {
+     "address": "Da Costakade 140C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000945528"
+    },
+    {
+     "address": "Da Costakade 138D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000867336"
+    },
+    {
+     "address": "Da Costakade 140G",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000945532"
+    },
+    {
+     "address": "Da Costakade 140H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000945533"
+    },
+    {
+     "address": "Da Costakade 140A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000945513"
+    }
+   ],
+   "units": 72,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1759917596,
+     "lngLat": [
+      4.8721301,
+      52.3677493
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "165 E",
+      "addr:postcode": "1057KP",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "nightclub",
+      "contact:bluesky": "detrutamsterdam.bsky.social",
+      "contact:instagram": "detrutamsterdam",
+      "description": "Weekly party on Sunday, run by volunteers. Queue well before openingtime to get in and be prepared for a strict doorpolicy: policy is 'gay, lesbians and their friends only'. The entrance fee is modest. No cell phones!",
+      "lgbtq": "primary",
+      "name": "De Trut",
+      "opening_hours": "Su 22:00-03:00",
+      "website": "http://detrut.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4373247493,
+     "lngLat": [
+      4.8721159,
+      52.3676725
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "165F",
+      "addr:postcode": "1053KP",
+      "addr:street": "Bilderdijkstraat",
+      "name": "Wildernis",
+      "opening_hours": "Mo 13:00-18:00; Tu-Sa 11:00-18:00; Su 12:00-17:00",
+      "shop": "garden_centre",
+      "website": "https://wildernisamsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11381167111,
+     "lngLat": [
+      4.8718139,
+      52.3681574
+     ],
+     "tags": {
+      "name": "Petit Celler",
+      "shop": "wine"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11381175089,
+     "lngLat": [
+      4.8720994,
+      52.3677421
+     ],
+     "tags": {
+      "name": "Trekkemaan",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11381181002,
+     "lngLat": [
+      4.8720016,
+      52.3679093
+     ],
+     "tags": {
+      "name": "Barbiera",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13645616105,
+     "lngLat": [
+      4.8726739,
+      52.368134
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "152",
+      "addr:postcode": "1053XC",
+      "addr:street": "Da Costakade",
+      "craft": "shoemaker",
+      "name": "Robin van Houten Schoenontwerper",
+      "office": "company",
+      "opening_hours": "Mo-Fr 10:30-18:00",
+      "website": "https://www.wwpt.nl/kunstenaars-en-bedrijven/robin-van-houten/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012149258",
+   "addresses": [
+    "Da Costakade 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 134-H",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010000885839"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

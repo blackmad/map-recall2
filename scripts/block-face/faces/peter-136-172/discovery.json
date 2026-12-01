@@ -1,0 +1,589 @@
+{
+ "street": "Czaar Peterstraat",
+ "seed": "0363100012180878",
+ "members": [
+  "0363100012170779",
+  "0363100012180900",
+  "0363100012180898",
+  "0363100012180897",
+  "0363100012185394",
+  "0363100012185393",
+  "0363100012185397",
+  "0363100012180874",
+  "0363100012180873",
+  "0363100012180872",
+  "0363100012180879",
+  "0363100012180878"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012170779 (face continues: 170778)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170705 18.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169353",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012169354"
+  },
+  {
+   "pandId": "0363100012169354",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180878"
+  },
+  {
+   "pandId": "0363100012169355",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180900"
+  },
+  {
+   "pandId": "0363100012170641",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185666"
+  },
+  {
+   "pandId": "0363100012170648",
+   "reason": "frontage 57.8 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170649",
+   "reason": "frontage 49.2 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170702",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012239630"
+  },
+  {
+   "pandId": "0363100012170708",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185591"
+  },
+  {
+   "pandId": "0363100012170709",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185592"
+  },
+  {
+   "pandId": "0363100012170710",
+   "reason": "frontage 43.7 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170712",
+   "reason": "frontage 61.7 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170771",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180897"
+  },
+  {
+   "pandId": "0363100012170772",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180879"
+  },
+  {
+   "pandId": "0363100012170773",
+   "reason": "frontage 42.6 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170776",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180898"
+  },
+  {
+   "pandId": "0363100012170777",
+   "reason": "frontage 42.7 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170780",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180901"
+  },
+  {
+   "pandId": "0363100012170781",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170780"
+  },
+  {
+   "pandId": "0363100012170786",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170778"
+  },
+  {
+   "pandId": "0363100012180799",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170787"
+  },
+  {
+   "pandId": "0363100012180800",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170778"
+  },
+  {
+   "pandId": "0363100012180801",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170778"
+  },
+  {
+   "pandId": "0363100012180802",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170779"
+  },
+  {
+   "pandId": "0363100012180803",
+   "reason": "frontage 43.0 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180804",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170787"
+  },
+  {
+   "pandId": "0363100012180805",
+   "reason": "frontage 42.8 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180811",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170778"
+  },
+  {
+   "pandId": "0363100012180837",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180839"
+  },
+  {
+   "pandId": "0363100012180844",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180840"
+  },
+  {
+   "pandId": "0363100012180845",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180841"
+  },
+  {
+   "pandId": "0363100012180846",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180842"
+  },
+  {
+   "pandId": "0363100012180847",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180843"
+  },
+  {
+   "pandId": "0363100012180848",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170705"
+  },
+  {
+   "pandId": "0363100012180849",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170706"
+  },
+  {
+   "pandId": "0363100012180850",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180838"
+  },
+  {
+   "pandId": "0363100012180851",
+   "reason": "frontage 42.2 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180852",
+   "reason": "frontage 42.1 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180853",
+   "reason": "frontage 42.2 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180854",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170707"
+  },
+  {
+   "pandId": "0363100012180855",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170706"
+  },
+  {
+   "pandId": "0363100012180856",
+   "reason": "frontage 42.1 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180857",
+   "reason": "frontage 42.0 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180858",
+   "reason": "frontage 42.0 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180859",
+   "reason": "frontage 41.9 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180860",
+   "reason": "frontage 47.8 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180861",
+   "reason": "frontage 41.8 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180862",
+   "reason": "frontage 41.8 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180863",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012170640"
+  },
+  {
+   "pandId": "0363100012180864",
+   "reason": "frontage 42.0 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180865",
+   "reason": "frontage 41.7 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180866",
+   "reason": "frontage 50.9 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180867",
+   "reason": "frontage 42.2 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180868",
+   "reason": "frontage 48.3 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180869",
+   "reason": "frontage 42.3 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180870",
+   "reason": "frontage 54.4 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180871",
+   "reason": "frontage 41.9 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012180875",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185398"
+  },
+  {
+   "pandId": "0363100012180876",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180873"
+  },
+  {
+   "pandId": "0363100012180877",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180872"
+  },
+  {
+   "pandId": "0363100012180884",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180883"
+  },
+  {
+   "pandId": "0363100012180885",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180880"
+  },
+  {
+   "pandId": "0363100012180890",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180888"
+  },
+  {
+   "pandId": "0363100012180891",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180889"
+  },
+  {
+   "pandId": "0363100012180892",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180886"
+  },
+  {
+   "pandId": "0363100012180893",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180887"
+  },
+  {
+   "pandId": "0363100012180895",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180894"
+  },
+  {
+   "pandId": "0363100012180896",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185394"
+  },
+  {
+   "pandId": "0363100012180899",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180882"
+  },
+  {
+   "pandId": "0363100012180901",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185396"
+  },
+  {
+   "pandId": "0363100012180902",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180874"
+  },
+  {
+   "pandId": "0363100012185392",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185397"
+  },
+  {
+   "pandId": "0363100012185395",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185393"
+  },
+  {
+   "pandId": "0363100012185400",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180901"
+  },
+  {
+   "pandId": "0363100012185401",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185399"
+  },
+  {
+   "pandId": "0363100012185402",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012180881"
+  },
+  {
+   "pandId": "0363100012185582",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185665"
+  },
+  {
+   "pandId": "0363100012185584",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185669"
+  },
+  {
+   "pandId": "0363100012185589",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185590"
+  },
+  {
+   "pandId": "0363100012185671",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185578"
+  },
+  {
+   "pandId": "0363100012185673",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185670"
+  },
+  {
+   "pandId": "0363100012185674",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185668"
+  },
+  {
+   "pandId": "0363100012185677",
+   "reason": "sightline to Czaar Peterstraat crosses 0363100012185593"
+  },
+  {
+   "pandId": "0363100012185678",
+   "reason": "frontage 44.3 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012185679",
+   "reason": "frontage 44.3 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012185683",
+   "reason": "frontage 46.4 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012247362",
+   "reason": "frontage 69.5 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012247363",
+   "reason": "frontage 74.6 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012247364",
+   "reason": "frontage 69.4 m from Czaar Peterstraat"
+  },
+  {
+   "pandId": "0363100012170701",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170782",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180880",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180882",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180886",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180889",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180894",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185396",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185399",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185593",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185665",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239628",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239630",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170779",
+   "alongM": -76.4,
+   "widthM": 4.8,
+   "eavesM": 13.92,
+   "roofMaxM": 16.87,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180900",
+   "alongM": -71.6,
+   "widthM": 4.8,
+   "eavesM": 13.95,
+   "roofMaxM": 16.88,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180898",
+   "alongM": -66.8,
+   "widthM": 4.8,
+   "eavesM": 13.94,
+   "roofMaxM": 16.91,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180897",
+   "alongM": -62.01,
+   "widthM": 4.77,
+   "eavesM": 13.93,
+   "roofMaxM": 16.87,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185394",
+   "alongM": -55.43,
+   "widthM": 8.41,
+   "eavesM": 11.93,
+   "roofMaxM": 15.08,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185393",
+   "alongM": -47.15,
+   "widthM": 8.14,
+   "eavesM": 11.92,
+   "roofMaxM": 14.95,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185397",
+   "alongM": -39.02,
+   "widthM": 8.12,
+   "eavesM": 11.95,
+   "roofMaxM": 15.11,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180874",
+   "alongM": -30.89,
+   "widthM": 8.14,
+   "eavesM": 11.93,
+   "roofMaxM": 14.89,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180873",
+   "alongM": -22.76,
+   "widthM": 8.12,
+   "eavesM": 11.84,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180872",
+   "alongM": -14.62,
+   "widthM": 8.17,
+   "eavesM": 11.84,
+   "roofMaxM": 14.86,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180879",
+   "alongM": -6.52,
+   "widthM": 8.03,
+   "eavesM": 11.86,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180878",
+   "alongM": 0,
+   "widthM": 5.01,
+   "eavesM": 11.89,
+   "roofMaxM": 15.01,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  }
+ ]
+}

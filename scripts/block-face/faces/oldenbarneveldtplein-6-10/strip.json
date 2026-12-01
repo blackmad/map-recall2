@@ -1,0 +1,125 @@
+{
+ "face": "oldenbarneveldtplein-6-10",
+ "image": "staging/block-face/oldenbarneveldtplein-6-10/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 719,
+ "height": 848,
+ "groundNAP": 0.625,
+ "heightM": 21.21,
+ "frame": {
+  "midRD": [
+   120222.49666666666,
+   487871.8415833334
+  ],
+  "uRD": [
+   0.9283422680593258,
+   -0.3717265572090144
+  ],
+  "nRD": [
+   -0.3717265572090144,
+   -0.9283422680593258
+  ]
+ },
+ "x0M": -8.98,
+ "x1M": 8.99,
+ "date": "2024-09-11",
+ "coverage": 0.67,
+ "spans": [
+  {
+   "pandId": "0363100012158973",
+   "x0M": -8.98,
+   "x1M": -3,
+   "px": [
+    0,
+    239
+   ],
+   "date": "2024-09-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012160890",
+   "x0M": -3,
+   "x1M": 3,
+   "px": [
+    239,
+    479
+   ],
+   "date": "2024-09-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "recording_2024-09-11_11-32-11_00226",
+     "timestamp": "2024-09-11T11:37:40Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 38.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153301",
+   "x0M": 3,
+   "x1M": 8.99,
+   "px": [
+    479,
+    719
+   ],
+   "date": "2024-09-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "recording_2024-09-11_11-32-11_00227",
+     "timestamp": "2024-09-11T11:37:41Z",
+     "distanceM": 5.2,
+     "obliquityDeg": 28.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "recording_2024-09-11_11-32-11_00226",
+     "timestamp": "2024-09-11T11:37:40Z",
+     "distanceM": 5,
+     "obliquityDeg": 32.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2021-03-22": 0,
+  "2020-08-17": 0,
+  "2018-06-13": 0,
+  "2019-04-17": 0,
+  "2019-01-07": 0,
+  "2024-09-11": 1,
+  "2022-01-27": 0,
+  "2016-08-03": 0,
+  "2024-11-21": 0,
+  "2025-06-17": 0,
+  "2020-01-27": 0,
+  "2022-04-26": 0,
+  "2019-12-09": 0,
+  "2021-12-31": 0,
+  "2025-06-18": 0,
+  "2017-04-26": 0,
+  "2019-04-15": 0,
+  "2022-04-29": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012158973"
+  ],
+  "seen": 0.6666666666666666
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "1 plot(s) have no panorama with a clear sight line: 158973"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

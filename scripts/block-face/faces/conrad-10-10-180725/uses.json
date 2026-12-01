@@ -1,0 +1,120 @@
+{
+ "street": "Conradstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180726",
+   "addresses": [
+    "Conradstraat 10N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 10N",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608028"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180725",
+   "addresses": [
+    "Conradstraat 10C",
+    "Conradstraat 10D",
+    "Conradstraat 10E",
+    "Conradstraat 10F",
+    "Conradstraat 10G",
+    "Conradstraat 10H",
+    "Conradstraat 10K",
+    "Conradstraat 10L",
+    "Conradstraat 10M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 10C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608019"
+    },
+    {
+     "address": "Conradstraat 10D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608020"
+    },
+    {
+     "address": "Conradstraat 10E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608021"
+    },
+    {
+     "address": "Conradstraat 10F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608022"
+    },
+    {
+     "address": "Conradstraat 10G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608023"
+    },
+    {
+     "address": "Conradstraat 10H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608024"
+    },
+    {
+     "address": "Conradstraat 10K",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608025"
+    },
+    {
+     "address": "Conradstraat 10L",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608026"
+    },
+    {
+     "address": "Conradstraat 10M",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608027"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180730",
+   "addresses": [
+    "Conradstraat 10A",
+    "Conradstraat 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 10A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608017"
+    },
+    {
+     "address": "Conradstraat 10B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000608018"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

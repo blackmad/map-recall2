@@ -1,0 +1,217 @@
+{
+ "street": "Zaagmolenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012116986",
+   "addresses": [
+    "Zaagmolenstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000876924"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104724",
+   "addresses": [
+    "Zaagmolenstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000876920"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078535",
+   "addresses": [
+    "Zaagmolenstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000876916"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088003",
+   "addresses": [
+    "Zaagmolenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000876910"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103125",
+   "addresses": [
+    "Zaagmolenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000876906"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095141",
+   "addresses": [
+    "Zaagmolenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986629"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132718",
+   "addresses": [
+    "Zaagmolenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000986618"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130589",
+   "addresses": [
+    "Zaagmolenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000876895"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143425",
+   "addresses": [
+    "Zaagmolenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000876891"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13410991118,
+     "lngLat": [
+      4.8736601,
+      52.3780702
+     ],
+     "tags": {
+      "amenity": "car_rental",
+      "operator": "Greenwheels"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012147604",
+   "addresses": [
+    "Zaagmolenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876883"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13410991118,
+     "lngLat": [
+      4.8736601,
+      52.3780702
+     ],
+     "tags": {
+      "amenity": "car_rental",
+      "operator": "Greenwheels"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012133376",
+   "addresses": [
+    "Zaagmolenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaagmolenstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000876875"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

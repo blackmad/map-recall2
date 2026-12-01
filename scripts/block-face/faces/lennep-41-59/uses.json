@@ -1,0 +1,234 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163422",
+   "addresses": [
+    "Jacob van Lennepstraat 41",
+    "Jacob van Lennepstraat 41A",
+    "Jacob van Lennepstraat 41B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costakade 204A",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000613801"
+    },
+    {
+     "address": "Jacob van Lennepstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001983022"
+    },
+    {
+     "address": "Jacob van Lennepstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001983023"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155631",
+   "addresses": [
+    "Jacob van Lennepstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000681550"
+    },
+    {
+     "address": "Jacob van Lennepstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012157831"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155686",
+   "addresses": [
+    "Jacob van Lennepstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 45-O",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000681563"
+    },
+    {
+     "address": "Jacob van Lennepstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000681562"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156983",
+   "addresses": [
+    "Jacob van Lennepstraat 47"
+   ],
+   "groundUnits": [],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158696",
+   "addresses": [
+    "Jacob van Lennepstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681577"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153657",
+   "addresses": [
+    "Jacob van Lennepstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000681595"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161411",
+   "addresses": [
+    "Jacob van Lennepstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000681607"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163128",
+   "addresses": [
+    "Jacob van Lennepstraat 55",
+    "Jacob van Lennepstraat 55A",
+    "Jacob van Lennepstraat 55B",
+    "Jacob van Lennepstraat 55C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000681619"
+    },
+    {
+     "address": "Jacob van Lennepstraat 55-O",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000681620"
+    },
+    {
+     "address": "Jacob van Lennepstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001983854"
+    },
+    {
+     "address": "Jacob van Lennepstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001983855"
+    },
+    {
+     "address": "Jacob van Lennepstraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001983856"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164457",
+   "addresses": [
+    "Jacob van Lennepstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 57-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000681631"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167450",
+   "addresses": [
+    "Jacob van Lennepstraat 59"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5607562023,
+     "lngLat": [
+      4.8731855,
+      52.3661631
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "205",
+      "addr:postcode": "1053KT",
+      "addr:street": "Bilderdijkstraat",
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Café de Vos",
+      "opening_hours": "We-Th 12:00-01:00; Fr-Sa 12:00-03:00; Su 12:00-01:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 233 4256",
+      "website": "https://devosamsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

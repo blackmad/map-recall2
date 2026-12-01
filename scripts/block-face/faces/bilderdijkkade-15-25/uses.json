@@ -1,0 +1,235 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233688",
+   "addresses": [
+    "Bilderdijkkade 15A",
+    "Bilderdijkkade 15B",
+    "Bilderdijkkade 15C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 15A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001026753"
+    },
+    {
+     "address": "Bilderdijkkade 15B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001026754"
+    },
+    {
+     "address": "Bilderdijkkade 15C",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001026755"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120445",
+   "addresses": [
+    "Bilderdijkkade 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 17-H",
+     "use": "gezondheidszorgfunctie,kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012084969"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128758",
+   "addresses": [
+    "Bilderdijkkade 17A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 17A-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000585300"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132232",
+   "addresses": [
+    "Bilderdijkkade 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 19-H",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000585312"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084449",
+   "addresses": [
+    "Bilderdijkkade 19A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 19A-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000585316"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087766",
+   "addresses": [
+    "Bilderdijkkade 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 21-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001027622"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150226",
+   "addresses": [
+    "Bilderdijkkade 21A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 21A-H",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000982530"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063298",
+   "addresses": [
+    "Bilderdijkkade 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 23-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000585338"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102062",
+   "addresses": [
+    "Bilderdijkkade 23A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 23A-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000585342"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140662",
+   "addresses": [
+    "Bilderdijkkade 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 25-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000585354"
+    },
+    {
+     "address": "Bilderdijkkade 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012102226"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809216576,
+     "lngLat": [
+      4.869803,
+      52.3689303
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1053VB",
+      "addr:street": "Bilderdijkkade",
+      "amenity": "restaurant",
+      "cuisine": "empanada;argentinian",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Baires",
+      "opening_hours": "Mo-Su 11:00-19:00",
+      "phone": "+31 20 223 7538",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.bairesempanadas.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11993534049,
+     "lngLat": [
+      4.8697896,
+      52.3688812
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-4075"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  }
+ ]
+}

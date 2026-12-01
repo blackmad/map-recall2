@@ -1,0 +1,263 @@
+{
+ "street": "Amaliastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124053",
+   "addresses": [
+    "Amaliastraat 20",
+    "Amaliastraat 20A",
+    "Amaliastraat 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 20-H",
+     "use": "industriefunctie",
+     "areaM2": 110,
+     "bagId": "0363010000565553"
+    },
+    {
+     "address": "Amaliastraat 20A",
+     "use": "logiesfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012115906"
+    },
+    {
+     "address": "Amaliastraat 20B",
+     "use": "logiesfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012115907"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102596",
+   "addresses": [
+    "Amaliastraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000565549"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052982772,
+     "lngLat": [
+      4.8742165,
+      52.3795203
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012091441",
+   "addresses": [
+    "Amaliastraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000565545"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117755",
+   "addresses": [
+    "Amaliastraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000565541"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052982607,
+     "lngLat": [
+      4.8744324,
+      52.3794658
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067834",
+   "addresses": [
+    "Amaliastraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000565537"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103818",
+   "addresses": [
+    "Amaliastraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000565533"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112375",
+   "addresses": [
+    "Amaliastraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000565525"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090382",
+   "addresses": [
+    "Amaliastraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000565517"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12052983069,
+     "lngLat": [
+      4.8747589,
+      52.3793936
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012139108",
+   "addresses": [
+    "Amaliastraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000565512"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147242",
+   "addresses": [
+    "Amaliastraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amaliastraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000565504"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12949717540,
+     "lngLat": [
+      4.8750054,
+      52.379348
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

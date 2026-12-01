@@ -1,0 +1,143 @@
+{
+ "street": "Rombout Hogerbeetsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097881",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000795931"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095444",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001030606"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154043",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000795915"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069101",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000795907"
+    },
+    {
+     "address": "Rombout Hogerbeetsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012073257"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107382",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000795899"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086531",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000795888"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079368",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000795880"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145230",
+   "addresses": [
+    "Rombout Hogerbeetsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rombout Hogerbeetsstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000795872"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

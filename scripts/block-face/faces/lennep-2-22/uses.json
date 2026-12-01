@@ -1,0 +1,228 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233509",
+   "addresses": [
+    "Jacob van Lennepstraat 16A",
+    "Jacob van Lennepstraat 16B",
+    "Jacob van Lennepstraat 16C",
+    "Jacob van Lennepstraat 16D",
+    "Jacob van Lennepstraat 16E",
+    "Jacob van Lennepstraat 18A",
+    "Jacob van Lennepstraat 18B",
+    "Jacob van Lennepstraat 18C",
+    "Jacob van Lennepstraat 20A",
+    "Jacob van Lennepstraat 20B",
+    "Jacob van Lennepstraat 20C",
+    "Jacob van Lennepstraat 20D",
+    "Jacob van Lennepstraat 20E",
+    "Jacob van Lennepstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001033733"
+    },
+    {
+     "address": "Jacob van Lennepstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001033734"
+    },
+    {
+     "address": "Jacob van Lennepstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001033736"
+    },
+    {
+     "address": "Jacob van Lennepstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001033738"
+    },
+    {
+     "address": "Jacob van Lennepstraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001033739"
+    },
+    {
+     "address": "Jacob van Lennepstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001033742"
+    },
+    {
+     "address": "Jacob van Lennepstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001033743"
+    },
+    {
+     "address": "Jacob van Lennepstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001033745"
+    },
+    {
+     "address": "Jacob van Lennepstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001033746"
+    },
+    {
+     "address": "Jacob van Lennepstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001033748"
+    },
+    {
+     "address": "Jacob van Lennepstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001033749"
+    },
+    {
+     "address": "Jacob van Lennepstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001033763"
+    },
+    {
+     "address": "Jacob van Lennepstraat 20E",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001033764"
+    },
+    {
+     "address": "Jacob van Lennepstraat 22",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001033767"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165932",
+   "addresses": [
+    "Jacob van Lennepstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000681398"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166867",
+   "addresses": [
+    "Jacob van Lennepstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000681388"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158587",
+   "addresses": [
+    "Jacob van Lennepstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000681381"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166180",
+   "addresses": [
+    "Jacob van Lennepstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000681372"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164836",
+   "addresses": [
+    "Jacob van Lennepstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000681365"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164283",
+   "addresses": [
+    "Jacob van Lennepstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000681361"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157638",
+   "addresses": [
+    "Jacob van Lennepstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 2A-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000681357"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

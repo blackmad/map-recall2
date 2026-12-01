@@ -1,0 +1,1821 @@
+{
+ "street": "Gillis van Ledenberchstraat",
+ "seed": "0363100012236880",
+ "members": [
+  "0363100012236880",
+  "0363100012236990",
+  "0363100012237181",
+  "0363100012237260",
+  "0363100012233498",
+  "0363100012115240",
+  "0363100012098068",
+  "0363100012124396",
+  "0363100012085153",
+  "0363100012144128",
+  "0363100012090065",
+  "0363100012078028"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012078028 (face continues: 151991 092812 122263 123870 093320 106033 116800 066756 089036 082928)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062013",
+   "reason": "frontage 81.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012063099",
+   "reason": "frontage 49.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012065489",
+   "reason": "frontage 134.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012067635",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012067834",
+   "reason": "frontage 175.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012068431",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012116986"
+  },
+  {
+   "pandId": "0363100012068677",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "frontage 197.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012069101",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012069991",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012071545",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012068431"
+  },
+  {
+   "pandId": "0363100012076592",
+   "reason": "frontage 132.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012076887",
+   "reason": "frontage 64.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079368",
+   "reason": "frontage 67.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079642",
+   "reason": "frontage 99.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079743",
+   "reason": "frontage 120.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012080213",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012081629",
+   "reason": "frontage 115.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "frontage 181.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012082828",
+   "reason": "frontage 201.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "frontage 162.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012077068",
+   "reason": "frontage 136.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012084058",
+   "reason": "frontage 136.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012062230",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012063004",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012082928"
+  },
+  {
+   "pandId": "0363100012063655",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012063971",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012064782",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012068118",
+   "reason": "frontage 146.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012068143",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012068715",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012068981",
+   "reason": "frontage 136.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012069106",
+   "reason": "frontage 31.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012070765",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012097369"
+  },
+  {
+   "pandId": "0363100012075408",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012076415",
+   "reason": "frontage 32.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012076846",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012077202",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012077276",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079083",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079409",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079609",
+   "reason": "frontage 64.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012079654",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012080591",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012080971",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012084426",
+   "reason": "frontage 197.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012084536",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012084788",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012084914",
+   "reason": "frontage 146.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012085653",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012085716",
+   "reason": "frontage 76.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012086531",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012086734",
+   "reason": "frontage 217.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 172.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012087685",
+   "reason": "frontage 156.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012087893",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012088832",
+   "reason": "frontage 85.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012089382",
+   "reason": "frontage 137.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012090341",
+   "reason": "frontage 98.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012090382",
+   "reason": "frontage 180.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012091441",
+   "reason": "frontage 173.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012091519",
+   "reason": "frontage 92.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012091635",
+   "reason": "frontage 30.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012092090",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012093244",
+   "reason": "frontage 42.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012093357",
+   "reason": "frontage 98.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012095141",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012095444",
+   "reason": "frontage 44.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012095566",
+   "reason": "frontage 173.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012096031",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012096064",
+   "reason": "frontage 149.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097096",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097547",
+   "reason": "frontage 122.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097523",
+   "reason": "frontage 136.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012084063",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012086087",
+   "reason": "frontage 111.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012087997",
+   "reason": "frontage 38.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012088686",
+   "reason": "frontage 64.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012089574",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012090085",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012090511",
+   "reason": "frontage 81.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012094680",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012095858",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012096842",
+   "reason": "frontage 39.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012096930",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097369",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012110842"
+  },
+  {
+   "pandId": "0363100012097881",
+   "reason": "frontage 44.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097976",
+   "reason": "frontage 76.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097986",
+   "reason": "frontage 95.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012098016",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012098975",
+   "reason": "frontage 60.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012099658",
+   "reason": "frontage 174.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012102161",
+   "reason": "frontage 193.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012102163",
+   "reason": "frontage 54.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "frontage 208.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012102596",
+   "reason": "frontage 172.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "frontage 140.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012103125",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012103818",
+   "reason": "frontage 177.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012104326",
+   "reason": "frontage 61.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012104580",
+   "reason": "frontage 60.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012104724",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012105971",
+   "reason": "frontage 83.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012106021",
+   "reason": "frontage 148.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012106424",
+   "reason": "frontage 66.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012107047",
+   "reason": "frontage 85.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012107382",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012107565",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012107729",
+   "reason": "frontage 154.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012108167",
+   "reason": "frontage 79.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012108995",
+   "reason": "frontage 140.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012110423",
+   "reason": "frontage 67.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012110547",
+   "reason": "frontage 100.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012110699",
+   "reason": "frontage 92.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012111892",
+   "reason": "frontage 104.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012112067",
+   "reason": "frontage 79.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012097760",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012098122",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012099234",
+   "reason": "frontage 95.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012100811",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012102459",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012082928"
+  },
+  {
+   "pandId": "0363100012103255",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012103415",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012104430",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012105947",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012108123",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012108331",
+   "reason": "frontage 35.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012108781",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012109334",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012110905",
+   "reason": "frontage 101.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012111830",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012112375",
+   "reason": "frontage 178.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012112807",
+   "reason": "frontage 79.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012113188",
+   "reason": "frontage 39.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012113274",
+   "reason": "frontage 150.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012113514",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "frontage 143.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012114328",
+   "reason": "frontage 144.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012114393",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012115954",
+   "reason": "frontage 117.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "frontage 156.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012116797",
+   "reason": "frontage 104.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012116986",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012117470",
+   "reason": "frontage 130.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012117578",
+   "reason": "frontage 108.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012117755",
+   "reason": "frontage 174.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012119305",
+   "reason": "frontage 65.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012119559",
+   "reason": "frontage 100.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "frontage 189.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012121764",
+   "reason": "frontage 185.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012122367",
+   "reason": "frontage 148.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012123032",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012123584",
+   "reason": "frontage 96.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012124053",
+   "reason": "frontage 172.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012124185",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012124329",
+   "reason": "frontage 143.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012124619",
+   "reason": "frontage 207.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012112457",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012115212",
+   "reason": "frontage 93.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012115796",
+   "reason": "frontage 37.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012117517",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012119134",
+   "reason": "frontage 90.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012119164",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012119296",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012070765"
+  },
+  {
+   "pandId": "0363100012119618",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012121125",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012121813",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012125014",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012125244",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012125419",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012126612",
+   "reason": "frontage 38.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012126724",
+   "reason": "frontage 136.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012127274",
+   "reason": "frontage 74.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012128071",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012128414",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012129737",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "frontage 168.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012130589",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012095141"
+  },
+  {
+   "pandId": "0363100012131677",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012132053",
+   "reason": "frontage 161.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012132718",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012095141"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "frontage 220.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012133243",
+   "reason": "frontage 66.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012133376",
+   "reason": "frontage 45.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012135507",
+   "reason": "frontage 62.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "frontage 146.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012138749",
+   "reason": "frontage 208.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012138917",
+   "reason": "frontage 126.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012139108",
+   "reason": "frontage 182.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012140064",
+   "reason": "frontage 68.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012140107",
+   "reason": "frontage 94.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012140167",
+   "reason": "frontage 129.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "frontage 215.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012141769",
+   "reason": "frontage 75.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012141822",
+   "reason": "frontage 162.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012142579",
+   "reason": "frontage 34.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012143425",
+   "reason": "frontage 34.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012143785",
+   "reason": "frontage 70.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 150.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012144827",
+   "reason": "frontage 141.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012145230",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012147242",
+   "reason": "frontage 186.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012147604",
+   "reason": "frontage 39.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012147741",
+   "reason": "frontage 110.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012149474",
+   "reason": "frontage 73.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012151641",
+   "reason": "frontage 91.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012151922",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012131801",
+   "reason": "frontage 136.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012147221",
+   "reason": "frontage 136.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012138573",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012140191",
+   "reason": "frontage 39.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012140894",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012142476",
+   "reason": "frontage 38.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012143287",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012143555",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012144215",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012145455",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012082928"
+  },
+  {
+   "pandId": "0363100012145552",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012148890",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012149176",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012149784",
+   "reason": "frontage 141.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012154043",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012155057",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012155250",
+   "reason": "frontage 44.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012155344",
+   "reason": "frontage 154.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012156516",
+   "reason": "frontage 168.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012158304",
+   "reason": "frontage 158.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159012",
+   "reason": "frontage 145.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161476",
+   "reason": "frontage 149.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163104",
+   "reason": "frontage 178.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163383",
+   "reason": "frontage 163.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012164762",
+   "reason": "frontage 177.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012153313",
+   "reason": "frontage 157.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012153697",
+   "reason": "frontage 210.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012154994",
+   "reason": "frontage 136.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012155947",
+   "reason": "frontage 180.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012156324",
+   "reason": "frontage 210.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012156798",
+   "reason": "frontage 167.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012157062",
+   "reason": "frontage 174.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012157113",
+   "reason": "frontage 180.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012158209",
+   "reason": "frontage 208.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012158247",
+   "reason": "frontage 180.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012158372",
+   "reason": "frontage 208.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012158744",
+   "reason": "frontage 181.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159146",
+   "reason": "frontage 181.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159500",
+   "reason": "frontage 181.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159744",
+   "reason": "frontage 209.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159781",
+   "reason": "frontage 184.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012159880",
+   "reason": "frontage 181.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012160013",
+   "reason": "frontage 210.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012160026",
+   "reason": "frontage 207.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012160028",
+   "reason": "frontage 210.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012160052",
+   "reason": "frontage 208.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012160428",
+   "reason": "frontage 181.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012160633",
+   "reason": "frontage 208.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161428",
+   "reason": "frontage 162.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161448",
+   "reason": "frontage 209.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161449",
+   "reason": "frontage 184.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161629",
+   "reason": "frontage 209.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161837",
+   "reason": "frontage 183.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012161891",
+   "reason": "frontage 185.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012162561",
+   "reason": "frontage 181.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163400",
+   "reason": "frontage 209.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163423",
+   "reason": "frontage 182.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163570",
+   "reason": "frontage 210.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163603",
+   "reason": "frontage 189.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012163841",
+   "reason": "frontage 209.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012164587",
+   "reason": "frontage 182.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012165325",
+   "reason": "frontage 208.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012155170",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012167146",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012167313",
+   "reason": "frontage 140.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012167388",
+   "reason": "frontage 172.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012187276",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "frontage 159.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012191498",
+   "reason": "frontage 117.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "frontage 168.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "frontage 165.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012201607",
+   "reason": "frontage 97.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "frontage 216.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012202887",
+   "reason": "frontage 165.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012204545",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205289",
+   "reason": "frontage 195.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "frontage 211.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "frontage 204.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205292",
+   "reason": "frontage 169.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205293",
+   "reason": "frontage 174.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205294",
+   "reason": "frontage 180.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205295",
+   "reason": "frontage 184.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205296",
+   "reason": "frontage 164.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012205297",
+   "reason": "frontage 192.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012206361",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012206884",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012207157",
+   "reason": "frontage 94.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012207158",
+   "reason": "frontage 91.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012207159",
+   "reason": "frontage 89.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012166043",
+   "reason": "frontage 209.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012166170",
+   "reason": "frontage 181.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012166629",
+   "reason": "frontage 180.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012166704",
+   "reason": "frontage 181.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012167111",
+   "reason": "frontage 180.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012167130",
+   "reason": "frontage 182.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012206926",
+   "reason": "frontage 234.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012167215",
+   "reason": "frontage 32.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012184487",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012106033"
+  },
+  {
+   "pandId": "0363100012184488",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012106033"
+  },
+  {
+   "pandId": "0363100012184489",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012066756"
+  },
+  {
+   "pandId": "0363100012184490",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012066756"
+  },
+  {
+   "pandId": "0363100012184491",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012123870"
+  },
+  {
+   "pandId": "0363100012184492",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012123870"
+  },
+  {
+   "pandId": "0363100012185745",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012124396"
+  },
+  {
+   "pandId": "0363100012189193",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012106033"
+  },
+  {
+   "pandId": "0363100012190731",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012116800"
+  },
+  {
+   "pandId": "0363100012193521",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012078028"
+  },
+  {
+   "pandId": "0363100012197130",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012115240"
+  },
+  {
+   "pandId": "0363100012197132",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012098068"
+  },
+  {
+   "pandId": "0363100012197546",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012115240"
+  },
+  {
+   "pandId": "0363100012203479",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012144128"
+  },
+  {
+   "pandId": "0363100012205076",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012092812"
+  },
+  {
+   "pandId": "0363100012205077",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012092812"
+  },
+  {
+   "pandId": "0363100012207160",
+   "reason": "frontage 87.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012208173",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012211080",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012211081",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "frontage 162.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "frontage 157.2 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012217959",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012218919",
+   "reason": "frontage 114.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012218920",
+   "reason": "frontage 113.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012218921",
+   "reason": "frontage 111.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012221504",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012223836",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "frontage 151.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012225007",
+   "reason": "frontage 122.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012228694",
+   "reason": "frontage 200.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "frontage 154.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012230419",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012233428",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012236880"
+  },
+  {
+   "pandId": "0363100012233552",
+   "reason": "frontage 40.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012236306",
+   "reason": "frontage 85.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012236972",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012236880"
+  },
+  {
+   "pandId": "0363100012237093",
+   "reason": "frontage 182.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012211295",
+   "reason": "frontage 222.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012216319",
+   "reason": "frontage 169.1 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012227132",
+   "reason": "frontage 234.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012232186",
+   "reason": "frontage 173.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012235265",
+   "reason": "frontage 231.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012236939",
+   "reason": "frontage 136.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012212761",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012066756"
+  },
+  {
+   "pandId": "0363100012212782",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012144128"
+  },
+  {
+   "pandId": "0363100012212783",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012090065"
+  },
+  {
+   "pandId": "0363100012214302",
+   "reason": "frontage 37.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012214303",
+   "reason": "no frontage on Gillis van Ledenberchstraat: No footprint edge faces Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012214474",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012078028"
+  },
+  {
+   "pandId": "0363100012225158",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012092812"
+  },
+  {
+   "pandId": "0363100012225160",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012078028"
+  },
+  {
+   "pandId": "0363100012225161",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012151991"
+  },
+  {
+   "pandId": "0363100012225286",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012098068"
+  },
+  {
+   "pandId": "0363100012225947",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012066756"
+  },
+  {
+   "pandId": "0363100012233426",
+   "reason": "frontage 40.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012233554",
+   "reason": "frontage 40.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012235285",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012233498"
+  },
+  {
+   "pandId": "0363100012235286",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012233498"
+  },
+  {
+   "pandId": "0363100012235700",
+   "reason": "sightline to Gillis van Ledenberchstraat crosses 0363100012123870"
+  },
+  {
+   "pandId": "0363100012236296",
+   "reason": "frontage 94.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012237119",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240951",
+   "reason": "frontage 134.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240952",
+   "reason": "frontage 153.9 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "frontage 151.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "frontage 140.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "frontage 114.7 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240957",
+   "reason": "frontage 102.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "frontage 116.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012571249",
+   "reason": "frontage 115.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012237315",
+   "reason": "frontage 64.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012237319",
+   "reason": "frontage 40.6 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012237394",
+   "reason": "frontage 64.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238382",
+   "reason": "frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238383",
+   "reason": "frontage 38.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238384",
+   "reason": "frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238385",
+   "reason": "frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238386",
+   "reason": "frontage 36.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238388",
+   "reason": "frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238389",
+   "reason": "frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238390",
+   "reason": "frontage 38.3 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238391",
+   "reason": "frontage 36.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238392",
+   "reason": "frontage 36.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012238393",
+   "reason": "frontage 36.0 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "frontage 99.4 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "frontage 100.5 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012241753",
+   "reason": "frontage 87.8 m from Gillis van Ledenberchstraat"
+  },
+  {
+   "pandId": "0363100012078535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088003",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095635",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113687",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117498",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238351",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243953",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243974",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012244015",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012236880",
+   "alongM": 0,
+   "widthM": 17.54,
+   "eavesM": 12.57,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236990",
+   "alongM": 15.07,
+   "widthM": 12.6,
+   "eavesM": 12.76,
+   "roofMaxM": 15.42,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237181",
+   "alongM": 27.69,
+   "widthM": 12.6,
+   "eavesM": 12.61,
+   "roofMaxM": 15.05,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237260",
+   "alongM": 40.29,
+   "widthM": 12.6,
+   "eavesM": 12.67,
+   "roofMaxM": 14.61,
+   "storeys3dbag": 5,
+   "builtYear": 1916,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233498",
+   "alongM": 52.89,
+   "widthM": 12.6,
+   "eavesM": 12.59,
+   "roofMaxM": 14.53,
+   "storeys3dbag": 5,
+   "builtYear": 1916,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012115240",
+   "alongM": 62.21,
+   "widthM": 6.04,
+   "eavesM": 12.86,
+   "roofMaxM": 17.2,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012098068",
+   "alongM": 68.25,
+   "widthM": 6.04,
+   "eavesM": 12.75,
+   "roofMaxM": 16.54,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124396",
+   "alongM": 74.29,
+   "widthM": 6.04,
+   "eavesM": 12.72,
+   "roofMaxM": 16.5,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012085153",
+   "alongM": 80.31,
+   "widthM": 6.01,
+   "eavesM": 12.71,
+   "roofMaxM": 16.58,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144128",
+   "alongM": 86.32,
+   "widthM": 6.01,
+   "eavesM": 12.67,
+   "roofMaxM": 16.43,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090065",
+   "alongM": 92.34,
+   "widthM": 6.03,
+   "eavesM": 12.62,
+   "roofMaxM": 16.49,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012078028",
+   "alongM": 98.36,
+   "widthM": 6,
+   "eavesM": 12.73,
+   "roofMaxM": 16.69,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  }
+ ]
+}

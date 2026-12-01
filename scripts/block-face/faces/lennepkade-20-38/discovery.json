@@ -1,0 +1,580 @@
+{
+ "street": "Jacob van Lennepkade",
+ "seed": "0363100012157674",
+ "members": [
+  "0363100012160388",
+  "0363100012156198",
+  "0363100012160648",
+  "0363100012125479",
+  "0363100012237107",
+  "0363100012159399",
+  "0363100012152705",
+  "0363100012160525",
+  "0363100012157674"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012167031 22.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071900",
+   "reason": "frontage 59.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012086276",
+   "reason": "frontage 34.6 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012088841",
+   "reason": "frontage 83.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012104946",
+   "reason": "frontage 112.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012110245",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012090216"
+  },
+  {
+   "pandId": "0363100012138462",
+   "reason": "frontage 35.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012152568",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012157535"
+  },
+  {
+   "pandId": "0363100012152589",
+   "reason": "frontage 62.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012152624",
+   "reason": "frontage 33.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012152681",
+   "reason": "frontage 36.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012153628",
+   "reason": "frontage 61.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012154112",
+   "reason": "frontage 69.8 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012154136",
+   "reason": "frontage 37.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012154262",
+   "reason": "frontage 36.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012155382",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012159537"
+  },
+  {
+   "pandId": "0363100012155664",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012152848"
+  },
+  {
+   "pandId": "0363100012155675",
+   "reason": "frontage 36.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012155731",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012157674"
+  },
+  {
+   "pandId": "0363100012155799",
+   "reason": "frontage 62.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012156458",
+   "reason": "frontage 86.8 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012156899",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012157440"
+  },
+  {
+   "pandId": "0363100012156934",
+   "reason": "frontage 62.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012157004",
+   "reason": "frontage 69.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012157022",
+   "reason": "frontage 32.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012157126",
+   "reason": "frontage 62.7 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012157440",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012167031"
+  },
+  {
+   "pandId": "0363100012157638",
+   "reason": "frontage 60.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012157767",
+   "reason": "frontage 37.0 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012131737",
+   "reason": "frontage 81.6 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012152933",
+   "reason": "frontage 62.6 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012157834",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012156899"
+  },
+  {
+   "pandId": "0363100012157835",
+   "reason": "frontage 32.6 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012158587",
+   "reason": "frontage 61.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012158611",
+   "reason": "frontage 34.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012158787",
+   "reason": "frontage 36.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012159047",
+   "reason": "frontage 35.7 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012159537",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012160388"
+  },
+  {
+   "pandId": "0363100012159621",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012152848"
+  },
+  {
+   "pandId": "0363100012159799",
+   "reason": "frontage 63.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012159800",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012157535"
+  },
+  {
+   "pandId": "0363100012160107",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012236701"
+  },
+  {
+   "pandId": "0363100012160137",
+   "reason": "frontage 34.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012160285",
+   "reason": "frontage 36.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012160678",
+   "reason": "frontage 81.0 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012160679",
+   "reason": "frontage 74.8 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012160801",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012165590"
+  },
+  {
+   "pandId": "0363100012161166",
+   "reason": "frontage 36.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012161267",
+   "reason": "frontage 33.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012161286",
+   "reason": "frontage 31.6 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012161668",
+   "reason": "frontage 69.7 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012161724",
+   "reason": "frontage 71.6 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162072",
+   "reason": "frontage 62.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162115",
+   "reason": "frontage 31.7 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162201",
+   "reason": "frontage 40.0 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162236",
+   "reason": "frontage 63.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162285",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012157674"
+  },
+  {
+   "pandId": "0363100012162375",
+   "reason": "frontage 37.8 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162495",
+   "reason": "frontage 69.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012162794",
+   "reason": "frontage 102.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012163215",
+   "reason": "frontage 33.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012164283",
+   "reason": "frontage 60.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012164441",
+   "reason": "frontage 37.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012164638",
+   "reason": "frontage 36.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012160351",
+   "reason": "frontage 70.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012161388",
+   "reason": "frontage 38.0 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012161818",
+   "reason": "frontage 76.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012164836",
+   "reason": "frontage 61.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012165169",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012157674"
+  },
+  {
+   "pandId": "0363100012165307",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012165590"
+  },
+  {
+   "pandId": "0363100012165530",
+   "reason": "frontage 36.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012165701",
+   "reason": "frontage 34.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012165932",
+   "reason": "frontage 61.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166073",
+   "reason": "frontage 62.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166180",
+   "reason": "frontage 61.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166311",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012155382"
+  },
+  {
+   "pandId": "0363100012166379",
+   "reason": "frontage 107.2 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166447",
+   "reason": "frontage 37.8 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166486",
+   "reason": "frontage 96.8 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166556",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012090216"
+  },
+  {
+   "pandId": "0363100012166814",
+   "reason": "frontage 35.1 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012166867",
+   "reason": "frontage 61.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012167043",
+   "reason": "frontage 32.0 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012167190",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012160107"
+  },
+  {
+   "pandId": "0363100012189809",
+   "reason": "frontage 97.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012233509",
+   "reason": "frontage 61.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012236345",
+   "reason": "sightline to Jacob van Lennepkade crosses 0363100012152848"
+  },
+  {
+   "pandId": "0363100012236846",
+   "reason": "frontage 32.4 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012237159",
+   "reason": "frontage 39.5 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012237268",
+   "reason": "frontage 63.9 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012237355",
+   "reason": "frontage 33.3 m from Jacob van Lennepkade"
+  },
+  {
+   "pandId": "0363100012080345",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090216",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152833",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153662",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153816",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155824",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156086",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156512",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157308",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159235",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161673",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163088",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163172",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163701",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163778",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162927",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236045",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236701",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012160388",
+   "alongM": -53.55,
+   "widthM": 6.95,
+   "eavesM": 14.6,
+   "roofMaxM": 16.85,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156198",
+   "alongM": -47.11,
+   "widthM": 5.94,
+   "eavesM": 15.57,
+   "roofMaxM": 17.44,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160648",
+   "alongM": -41.18,
+   "widthM": 5.91,
+   "eavesM": 15.36,
+   "roofMaxM": 17.49,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012125479",
+   "alongM": -35.11,
+   "widthM": 6.24,
+   "eavesM": 15.32,
+   "roofMaxM": 17.64,
+   "storeys3dbag": 5,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237107",
+   "alongM": -26.26,
+   "widthM": 11.45,
+   "eavesM": 15.02,
+   "roofMaxM": 20.26,
+   "storeys3dbag": 5,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159399",
+   "alongM": -17.43,
+   "widthM": 6.22,
+   "eavesM": 17.15,
+   "roofMaxM": 17.53,
+   "storeys3dbag": 0,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152705",
+   "alongM": -11.31,
+   "widthM": 6.02,
+   "eavesM": 15.14,
+   "roofMaxM": 18.45,
+   "storeys3dbag": 5,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160525",
+   "alongM": -5.35,
+   "widthM": 5.9,
+   "eavesM": 14.66,
+   "roofMaxM": 16.93,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157674",
+   "alongM": 0,
+   "widthM": 4.8,
+   "eavesM": 15.55,
+   "roofMaxM": 16.5,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  }
+ ]
+}

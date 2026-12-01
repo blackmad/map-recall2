@@ -1,0 +1,168 @@
+{
+ "street": "Potgieterstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164023",
+   "addresses": [
+    "Potgieterstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000781086"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094907",
+   "addresses": [
+    "Potgieterstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000781077"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100222",
+   "addresses": [
+    "Potgieterstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000781068"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132160",
+   "addresses": [
+    "Potgieterstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000781055"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143088",
+   "addresses": [
+    "Potgieterstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000781031"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083574",
+   "addresses": [
+    "Potgieterstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Potgieterstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000781026"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236993",
+   "addresses": [
+    "Potgieterstraat 16",
+    "Potgieterstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Da Costastraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000614021"
+    },
+    {
+     "address": "Potgieterstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000781017"
+    },
+    {
+     "address": "Potgieterstraat 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001005586"
+    },
+    {
+     "address": "Potgieterstraat 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012105990"
+    },
+    {
+     "address": "Potgieterstraat 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012115075"
+    },
+    {
+     "address": "Potgieterstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012115076"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12299085270,
+     "lngLat": [
+      4.8734932,
+      52.3696998
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Juana La Dama"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

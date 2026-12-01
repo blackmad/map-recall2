@@ -1,0 +1,654 @@
+{
+ "street": "Bilderdijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153782",
+   "addresses": [
+    "Bilderdijkstraat 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 173-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000586284"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411933553,
+     "lngLat": [
+      4.8725411,
+      52.3671133
+     ],
+     "tags": {
+      "name": "Musscher",
+      "shop": "lighting"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159649",
+   "addresses": [
+    "Bilderdijkstraat 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 175-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000586294"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411962826,
+     "lngLat": [
+      4.8725888,
+      52.3670497
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Gallery 3",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153173",
+   "addresses": [
+    "Bilderdijkstraat 177",
+    "Bilderdijkstraat 179",
+    "Bilderdijkstraat 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 177-H",
+     "use": "winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000586300"
+    },
+    {
+     "address": "Bilderdijkstraat 181-H",
+     "use": "winkelfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001955294"
+    },
+    {
+     "address": "Bilderdijkstraat 179-H",
+     "use": "winkelfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001955295"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411961768,
+     "lngLat": [
+      4.8726765,
+      52.3669033
+     ],
+     "tags": {
+      "craft": "caterer",
+      "name": "Peruvian Cuisine NL"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11411962634,
+     "lngLat": [
+      4.8726124,
+      52.3670018
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "brand": "New York Pizza",
+      "brand:wikidata": "Q2639128",
+      "cuisine": "pizza",
+      "name": "New York Pizza",
+      "takeaway": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11411962827,
+     "lngLat": [
+      4.8726415,
+      52.36695
+     ],
+     "tags": {
+      "name": "De Oost",
+      "shop": "tailor",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164390",
+   "addresses": [
+    "Bilderdijkstraat 183",
+    "Bilderdijkstraat 183B",
+    "Bilderdijkstraat 183A",
+    "Bilderdijkstraat 183C",
+    "Bilderdijkstraat 183D",
+    "Bilderdijkstraat 183E",
+    "Bilderdijkstraat 183F",
+    "Bilderdijkstraat 185A",
+    "Bilderdijkstraat 185B",
+    "Bilderdijkstraat 185C",
+    "Bilderdijkstraat 185D",
+    "Bilderdijkstraat 185E",
+    "Bilderdijkstraat 185F",
+    "Bilderdijkstraat 185G",
+    "Bilderdijkstraat 185H",
+    "Bilderdijkstraat 187A",
+    "Bilderdijkstraat 187B",
+    "Bilderdijkstraat 187C",
+    "Bilderdijkstraat 187D",
+    "Bilderdijkstraat 187E",
+    "Bilderdijkstraat 187F",
+    "Bilderdijkstraat 187G",
+    "Bilderdijkstraat 187",
+    "Bilderdijkstraat 187H",
+    "Bilderdijkstraat 189",
+    "Bilderdijkstraat 189A",
+    "Bilderdijkstraat 189B",
+    "Bilderdijkstraat 189C",
+    "Bilderdijkstraat 189D",
+    "Bilderdijkstraat 189E",
+    "Bilderdijkstraat 189F",
+    "Bilderdijkstraat 189G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 189-H",
+     "use": "winkelfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000566765"
+    },
+    {
+     "address": "Bilderdijkstraat 183",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001032778"
+    },
+    {
+     "address": "Bilderdijkstraat 183B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166439"
+    },
+    {
+     "address": "Bilderdijkstraat 183A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001166440"
+    },
+    {
+     "address": "Bilderdijkstraat 183C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166441"
+    },
+    {
+     "address": "Bilderdijkstraat 183D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166442"
+    },
+    {
+     "address": "Bilderdijkstraat 183E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166443"
+    },
+    {
+     "address": "Bilderdijkstraat 183F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001166444"
+    },
+    {
+     "address": "Bilderdijkstraat 185A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166445"
+    },
+    {
+     "address": "Bilderdijkstraat 185B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166446"
+    },
+    {
+     "address": "Bilderdijkstraat 185C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166447"
+    },
+    {
+     "address": "Bilderdijkstraat 185D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166448"
+    },
+    {
+     "address": "Bilderdijkstraat 185E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001166449"
+    },
+    {
+     "address": "Bilderdijkstraat 185F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166451"
+    },
+    {
+     "address": "Bilderdijkstraat 185G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001166452"
+    },
+    {
+     "address": "Bilderdijkstraat 187A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166453"
+    },
+    {
+     "address": "Bilderdijkstraat 187B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166454"
+    },
+    {
+     "address": "Bilderdijkstraat 187C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166455"
+    },
+    {
+     "address": "Bilderdijkstraat 187D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166456"
+    },
+    {
+     "address": "Bilderdijkstraat 187E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166457"
+    },
+    {
+     "address": "Bilderdijkstraat 187F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166458"
+    },
+    {
+     "address": "Bilderdijkstraat 187G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001166459"
+    },
+    {
+     "address": "Bilderdijkstraat 189A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166460"
+    },
+    {
+     "address": "Bilderdijkstraat 189B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166461"
+    },
+    {
+     "address": "Bilderdijkstraat 189C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166462"
+    },
+    {
+     "address": "Bilderdijkstraat 189D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166463"
+    },
+    {
+     "address": "Bilderdijkstraat 189E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166464"
+    },
+    {
+     "address": "Bilderdijkstraat 189F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001166465"
+    },
+    {
+     "address": "Bilderdijkstraat 189G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001166466"
+    },
+    {
+     "address": "Bilderdijkstraat 187",
+     "use": "winkelfunctie",
+     "areaM2": 656,
+     "bagId": "0363010012076972"
+    },
+    {
+     "address": "Bilderdijkstraat 185H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012566193"
+    },
+    {
+     "address": "Bilderdijkstraat 187H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012566194"
+    },
+    {
+     "address": "Bilderdijkstraat 183",
+     "use": "winkelfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012574209"
+    },
+    {
+     "address": "Bilderdijkstraat 187",
+     "use": "winkelfunctie",
+     "areaM2": 481,
+     "bagId": "0363010012574210"
+    }
+   ],
+   "units": 34,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809428649,
+     "lngLat": [
+      4.8727621,
+      52.3667696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "187",
+      "addr:postcode": "1053KR",
+      "addr:street": "Bilderdijkstraat",
+      "brand": "Dille & Kamille",
+      "brand:website": "https://www.dille-kamille.nl/",
+      "brand:wikidata": "Q65154379",
+      "brand:wikipedia": "nl:Dille & Kamille",
+      "name": "Dille & Kamille",
+      "opening_hours": "Mo-Sa 10:00-19:00; Su 11:00-18:00",
+      "phone": "+31 20 303 0662",
+      "shop": "houseware",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.dille-kamille.nl/winkels/amsterdam-bilderdijk/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11411949862,
+     "lngLat": [
+      4.8727062,
+      52.3668452
+     ],
+     "tags": {
+      "name": "Reshare Store",
+      "second_hand": "only",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165634",
+   "addresses": [
+    "Bilderdijkstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 191-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000586374"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411952625,
+     "lngLat": [
+      4.8728251,
+      52.3666722
+     ],
+     "tags": {
+      "name": "Laset Beauty Lab",
+      "shop": "beauty",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236720",
+   "addresses": [
+    "Bilderdijkstraat 193",
+    "Bilderdijkstraat 193B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 193-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000586387"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11367975174,
+     "lngLat": [
+      4.8728861,
+      52.3666422
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "description": "closed until further notice",
+      "name": "Riaz",
+      "opening_hours": "Mo-Su closed",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167429",
+   "addresses": [
+    "Bilderdijkstraat 195"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 195-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000586391"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411960783,
+     "lngLat": [
+      4.872897,
+      52.3665751
+     ],
+     "tags": {
+      "name": "Salon Bella Brasil",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236058",
+   "addresses": [
+    "Bilderdijkstraat 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 197-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000586401"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411948412,
+     "lngLat": [
+      4.872948,
+      52.3665203
+     ],
+     "tags": {
+      "name": "Alex Bikes",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153622",
+   "addresses": [
+    "Bilderdijkstraat 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 199-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000586424"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411974200,
+     "lngLat": [
+      4.8729748,
+      52.3664941
+     ],
+     "tags": {
+      "name": "RA travel",
+      "shop": "travel_agency"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161613",
+   "addresses": [
+    "Bilderdijkstraat 201"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkstraat 201-H",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000586436"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11411961406,
+     "lngLat": [
+      4.8730059,
+      52.366439
+     ],
+     "tags": {
+      "shop": "hairdresser",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152363",
+   "addresses": [
+    "Bilderdijkstraat 203"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}
