@@ -1,0 +1,377 @@
+{
+ "face": "eeghen-59-67",
+ "startedAt": "2026-12-01T19:38:15.899Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012157657",
+     "address": "Van Eeghenstraat 59",
+     "year": 1895,
+     "widthM": 3.99,
+     "eaves": {
+      "bagM": 15.37,
+      "skylineM": 15.35,
+      "useM": 15.35,
+      "why": "strip skyline 15.35 m (3DBAG 15.37)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#3d3f3b",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158126",
+     "address": "Van Eeghenstraat 61",
+     "year": 1895,
+     "widthM": 7.01,
+     "eaves": {
+      "bagM": 16.97,
+      "skylineM": 14.93,
+      "useM": 14.93,
+      "why": "strip skyline 14.93 m (3DBAG 16.97)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#40433f",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164226",
+     "address": "Van Eeghenstraat 63",
+     "year": 1895,
+     "widthM": 7.35,
+     "eaves": {
+      "bagM": 14.28,
+      "skylineM": null,
+      "useM": 14.28,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#303e30",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158878",
+     "address": "Van Eeghenstraat 65",
+     "year": 1899,
+     "widthM": 6.65,
+     "eaves": {
+      "bagM": 15.11,
+      "skylineM": null,
+      "useM": 15.11,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#354435",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163681",
+     "address": "Van Eeghenstraat 67",
+     "year": 1899,
+     "widthM": 7.29,
+     "eaves": {
+      "bagM": 14.69,
+      "skylineM": null,
+      "useM": 14.69,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#283b2c",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      15.35,
+      13
+     ],
+     "wall": [
+      "#3d3f3b",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.93,
+      13
+     ],
+     "wall": [
+      "#40433f",
+      "#5b3933"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.28,
+      12.5
+     ],
+     "wall": [
+      "#303e30",
+      "#5b3a32"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      15.11,
+      14.4
+     ],
+     "wall": [
+      "#354435",
+      "#2e3f33"
+     ],
+     "family": "painted"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      14.69,
+      13.5
+     ],
+     "wall": [
+      "#283b2c",
+      "#283b2c"
+     ],
+     "family": "painted"
+    }
+   ],
+   "notes": [
+    "1: Dark red-brown brick; cornice/band under the mansard at about 13.0 m. Mansard roof and dormer above ignored. Read is approximate.",
+    "2: Stucco cornice under the mansard at about 13.0 m. The mansard, dormer, tower and spire above are ignored. Glazed bay on the right.",
+    "3: Cornice below the mansard at about 12.5 m. Heavy tree cover makes the read uncertain.",
+    "4: Front covered by scaffolding sheeting and trees. The top edge of the wall is at about 14.4 m. Colour and details are hidden.",
+    "5: Covered by scaffold sheeting and a large tree. Only a rough top edge is visible at the right, at about 13.5 m. Uncertain."
+   ]
+  },
+  "corniceBands": [
+   "#6f7270",
+   "#97adaa",
+   "#23372b",
+   "#35483b",
+   "#2a423c"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012157657"
+     ],
+     "crowns": [
+      [
+       "0363100012157657"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012158126"
+     ],
+     "crowns": [
+      [
+       "0363100012158126"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012164226"
+     ],
+     "crowns": [
+      [
+       "0363100012164226"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012158878",
+      "0363100012163681"
+     ],
+     "crowns": [
+      [
+       "0363100012158878",
+       "0363100012163681"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 25595,
+     "cacheRead": 21175,
+     "output": 6183,
+     "total": 52957
+    },
+    "ms": 53618,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 15323,
+     "cacheRead": 2028,
+     "output": 3032,
+     "total": 20385
+    },
+    "ms": 21264,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 13491,
+     "cacheRead": 2028,
+     "output": 1167,
+     "total": 16688
+    },
+    "ms": 8874,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "relieving",
+     "fix": "plot 2's upper windows read flat heads: windowHead.kind flat"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "relieving",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face eeghen-59-67-d1:",
+     "Invalid intent eeghen-157657:",
+     "front front0.groundFront: a ground front stands on the street; use basement \"none\""
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2
+    ],
+    "firstErrors": [
+     "Invalid block face eeghen-59-67-d2:",
+     "Invalid intent eeghen-158126:",
+     "front front0.windowHead: a relieving arch needs archRing {colour}",
+     "front front0.groundFront: a ground front stands on the street; use basement \"none\"",
+     "front front0.dormerSize: not on a mansard (its dormers stand on the roof face)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     3
+    ],
+    "firstErrors": [
+     "Invalid block face eeghen-59-67-d3:",
+     "Invalid intent eeghen-164226:",
+     "front front0.dormerSize: not on a mansard (its dormers stand on the roof face)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
+     4,
+     5
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ]
+ },
+ "status": "failed",
+ "why": "compile: 0363100012163681: Grouped frontage is not a straight surveyed wall",
+ "tokens": 117948,
+ "seconds": 103
+}

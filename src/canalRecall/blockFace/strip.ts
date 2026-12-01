@@ -144,6 +144,45 @@ export function stripHold(sight: StripSight | undefined): string | null {
   return `${sight.unseen.length} plot(s) have no panorama with a clear sight line: ${sight.unseen.map(p => p.slice(-6)).join(', ')}`;
 }
 
+/**
+ * The same hold on a strip already recorded (strip.json), for the strips planned before the sight test or without its
+ * record: laurierdwars-19-97 (2026-12-02) reached the author with two of seven plots grey (no panorama on any day) and two
+ * more seen only from 41-45 degrees off square on a fallback day, drawn as magnified close-ups; the author read nothing
+ * usable and the face was staged anyway. A plot is unseen when its span lists no panorama or the strip draws at least
+ * `greyShare` of it as the no-data grey; it is oblique when every panorama of it looks at least `obliqueDeg` off square.
+ * Held: any unseen plot (STRIP_SEEN_MIN), or unseen and oblique plots together at least `poorShare` of the plots.
+ */
+export const RECORDED_STRIP = {greyShare: 0.5, obliqueDeg: 40, poorShare: 0.5, greyTolerance: 4} as const;
+export interface RecordedSpan { pandId: string; panoramas?: {obliquityDeg?: number | null}[] }
+export function recordedStripHold(spans: RecordedSpan[], greyShares: (number | null)[] = [], r = RECORDED_STRIP): {hold: string | null; unseen: string[]; oblique: string[]} {
+  const unseen: string[] = [], oblique: string[] = [];
+  spans.forEach((s, i) => {
+    const panos = s.panoramas ?? [];
+    if (!panos.length || (greyShares[i] ?? 0) >= r.greyShare) unseen.push(s.pandId);
+    else if (panos.every(p => (p.obliquityDeg ?? 0) >= r.obliqueDeg)) oblique.push(s.pandId);
+  });
+  const six = (ids: string[]) => ids.map(p => p.slice(-6)).join(', ');
+  const poor = unseen.length + oblique.length;
+  const hold = unseen.length >= STRIP_SEEN_MIN
+    ? `${unseen.length} of ${spans.length} plot(s) unseen on the recorded strip (no panorama, or at least ${r.greyShare * 100}% no-data grey): ${six(unseen)}${oblique.length ? `; ${oblique.length} more seen only ${r.obliqueDeg}+ degrees off square: ${six(oblique)}` : ''}`
+    : spans.length && poor / spans.length >= r.poorShare
+    ? `${oblique.length} of ${spans.length} plot(s) seen only ${r.obliqueDeg}+ degrees off square on the recorded strip: ${six(oblique)}`
+    : null;
+  return {hold, unseen, oblique};
+}
+
+/** Share of a span's strip pixels (RGB rows, `width` wide) drawn as the no-data grey (128, 128, 128) give or take JPEG noise. */
+export function spanGreyShare(rgb: ArrayLike<number>, width: number, height: number, px: [number, number], tol: number = RECORDED_STRIP.greyTolerance): number {
+  const x0 = Math.max(0, Math.round(px[0])), x1 = Math.min(width, Math.round(px[1]));
+  let n = 0, g = 0;
+  for (let y = 0; y < height; y++) for (let x = x0; x < x1; x++) {
+    const o = (y * width + x) * 3;
+    n++;
+    if (Math.abs(rgb[o] - 128) <= tol && Math.abs(rgb[o + 1] - 128) <= tol && Math.abs(rgb[o + 2] - 128) <= tol) g++;
+  }
+  return n ? g / n : 0;
+}
+
 /** Per-channel median of RGBA crops (alpha 255 = valid sample); alpha 0 where no crop saw the pixel. */
 export function medianFuse(crops: Uint8ClampedArray[], width: number, height: number): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4), s: number[][] = [[], [], []];

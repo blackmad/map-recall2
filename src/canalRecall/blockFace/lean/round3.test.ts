@@ -116,7 +116,7 @@ test('patches the model writes without front/plot keys, coupled fields kept cons
     loose({op: 'set', plot: 3, scope: 'front', field: 'balconies', valueJson: JSON.stringify({storeys: [1, 2], bays: [1], style: 'guard', projecting: true}), why: 'a'}),
     loose({op: 'set', plot: 3, scope: 'front', field: 'balconies.style', valueJson: '"stone-console"', why: 'consoles'}),
     loose({op: 'split', plot: 4, houses: 2, why: 'two houses'}),
-    loose({op: 'set', plot: 5, scope: 'front', field: 'storeys', valueJson: '5', why: 'one storey more'}),
+    loose({op: 'set', plot: 5, scope: 'front', field: 'storeys', valueJson: '5', why: 'one storey more', newEvidence: 'a fifth window row over the cornice the eaves read missed'}),
   ];
   const {fd: out, outcomes} = applyPatches(fd, patches);
   assert.deepEqual(outcomes.map(o => o.applied), [true, true, true, true], JSON.stringify(outcomes.filter(o => !o.applied)));

@@ -34,8 +34,10 @@ export interface FieldPatch {
   valueJson: string;
   /** What in the photo shows it (plot, storey, element). */
   why: string;
+  /** Needed to change a MEASURED field (front split, bayWidths, eaves): what the strip shows that the measurement missed. */
+  newEvidence?: string | null;
 }
-export interface SplitPatch { op: 'split'; plot: number; houses: number; why: string }
+export interface SplitPatch { op: 'split'; plot: number; houses: number; why: string; newEvidence?: string | null }
 export type Patch = FieldPatch | SplitPatch;
 export interface PatchAnswer { patches: Patch[]; note: string }
 
@@ -47,7 +49,7 @@ export const PATCH_SCHEMA = {
         op: {type: 'string', enum: ['set', 'split']},
         plot: {type: ['integer', 'null']}, design: {type: ['string', 'null']}, front: {type: ['integer', 'null']},
         scope: {type: 'string', enum: ['front', 'roof', 'palette']}, field: {type: 'string'}, valueJson: {type: 'string'},
-        houses: {type: 'integer', minimum: 2, maximum: 4}, why: {type: 'string'},
+        houses: {type: 'integer', minimum: 2, maximum: 4}, why: {type: 'string'}, newEvidence: {type: ['string', 'null']},
       }}},
     note: {type: 'string'},
   },
@@ -67,6 +69,7 @@ Rules:
 - A shared design's named crown or ground variant: plot null, design set, field "crowns.<variant>.<field>" or "grounds.<variant>.<field>" (e.g. crowns.big-gable.crownShoulder). A bare crown field (crownRise) changes every crown variant of the design.
 - A plot the description draws without the shop the photo shows: if its ground is listed as residential, first a set patch with field "groundUse" and valueJson "\"shop\"" (scope front, that plot), then set shopfront (or groundFront) on that plot.
 - Patch a whole design (plot null, design id) when every plot of it shows the miss; patch one plot when only it does.
+- MEASURED fields (listed under the description) were read off the strip by measurement: a plot's front split (its fronts and their shares), a front's bayWidths, a plot's eaves line. Leave them; a patch that changes one is refused unless its newEvidence says what the strip shows that the measurement missed.
 - Every patch says in why what in the photo shows it. If nothing structural is wrong, return an empty patch list.
 Answer only with JSON matching the schema.`;
 
@@ -109,7 +112,65 @@ export function describeForPatch(fd: FaceDesigns): string {
     ? {id: d.id, kind: 'shared type', body: strip(d.type.body), crowns: strip(d.type.crowns), grounds: strip(d.type.grounds ?? {}), roof: strip(d.type.roof), palette: strip(Object.values(d.type.palettes)[0])}
     : {id: d.id, kind: 'own design', design: strip(d.design)});
   const plots = fd.plots.map((p, i) => ({n: i + 1, address: p.address, design: p.design, ground: p.groundFloor.use, ...(p.placement && Object.keys(p.placement).length ? {placement: strip(p.placement)} : {})}));
-  return JSON.stringify({designs, plots});
+  const measured = [...measuredOf(fd)].map(([i, m]) => `plot ${i + 1}: ${[m.split ? `front split (${m.split} fronts, shares as written)` : '', m.bayWidthFronts.length ? `bayWidths on front(s) ${m.bayWidthFronts.join(', ')}` : '', m.eaves ? 'eaves line' : ''].filter(Boolean).join('; ')}`);
+  return JSON.stringify({designs, plots}) + (measured.length ? `\nMEASURED (refused without newEvidence): ${measured.join(' | ')}` : '');
+}
+
+/**
+ * What the window lane measured on the strip, per plot (0-based): the front split (windowSize.ts fitFrontSplit, a receipt
+ * in the design's notes), the fronts whose `bayWidths` were set from the strip's openings, and the eaves line
+ * (continuity.measuredEaves). schuyt-18-34 restage 2026-12-02: a revision pass split plot 1 into four equal fronts and
+ * redrew their bays over the window lane's measured 0.22/0.247/0.178/0.355 split.
+ */
+export interface MeasuredPlot { split: number | null; bayWidthFronts: number[]; eaves: boolean }
+export function measuredOf(fd: FaceDesigns): Map<number, MeasuredPlot> {
+  const out = new Map<number, MeasuredPlot>(), eaves = new Set((fd.continuity?.measuredEaves ?? []).map(m => m.pand));
+  fd.plots.forEach((p, i) => {
+    const d = fd.designs.find(x => x.id === p.design);
+    const notes: string[] = (d?.design?.notes ?? (d?.type as {notes?: string[]} | undefined)?.notes ?? []) as string[];
+    const fronts = d?.design?.fronts ?? [];
+    const split = fronts.length > 1 && notes.some(n => n.startsWith('lean front split (windowSize.ts fitFrontSplit)')) ? fronts.length : null;
+    const bw = new Set<number>();
+    for (const n of notes) { const m = /^lean window size(?:, front (\d+))? \(strip openings[^)]*\): bayWidths /.exec(n); if (m) bw.add(m[1] ? +m[1] : 0); }
+    const m: MeasuredPlot = {split, bayWidthFronts: [...bw].filter(k => (fronts[k] as {bayWidths?: unknown} | undefined)?.bayWidths || !d?.design).sort(), eaves: eaves.has(p.pandId)};
+    if (m.split || m.bayWidthFronts.length || m.eaves) out.set(i, m);
+  });
+  return out;
+}
+
+/** The new evidence a patch must cite to change a measured field. */
+const citesEvidence = (p: Patch) => typeof p.newEvidence === 'string' && p.newEvidence.trim().length >= 20;
+/** Body height change (m) on a plot with a measured eaves line that is a change of the eaves, not a rounding. */
+export const MEASURED_EAVES_TOLERANCE_M = 0.4;
+
+/** Refuses a patch that changes a measured split or bayWidths without new evidence (throws with the reason). */
+export function guardMeasured(fd: FaceDesigns, raw: Patch): void {
+  const p = normalisePatch(raw);
+  if (citesEvidence(p)) return;
+  const at = (plot: number | null) => plot === null ? [] : [plot - 1];
+  const plots = p.op === 'split' ? at(p.plot) : p.plot !== null ? at(p.plot) : fd.plots.map((x, i) => x.design === p.design ? i : -1).filter(i => i >= 0);
+  const measured = measuredOf(fd);
+  for (const i of plots) {
+    const m = measured.get(i);
+    if (!m) continue;
+    if (p.op === 'split') { if (m.split) throw Error(`plot ${i + 1}: its front split (${m.split} fronts) is measured on the strip; give newEvidence to change it`); continue; }
+    if (p.scope !== 'front') continue;
+    const top = p.field.split('.')[0];
+    if (m.split && (top === 'share' || top === 'fronts')) throw Error(`plot ${i + 1}: the front shares are measured on the strip; give newEvidence to change them`);
+    const fr = p.front === null ? (m.split ? [] : [0]) : [p.front];
+    if (/^(bayWidths|bayFill|bays)$/.test(top) && (p.front === null ? m.bayWidthFronts.length > 0 : fr.some(k => m.bayWidthFronts.includes(k)))) {
+      throw Error(`plot ${i + 1}: ${top} on a front whose bayWidths are measured on the strip; give newEvidence to change them`);
+    }
+  }
+}
+
+/** Body height of each front of each plot (its storey heights summed; null where the description gives none). */
+export function bodyHeights(fd: FaceDesigns): (number | null)[][] {
+  return fd.plots.map((_, i) => {
+    try {
+      return plotDesign(fd, i).fronts.map(f => { const h = (f as {storeyHeights?: number[]}).storeyHeights; return Array.isArray(h) ? h.reduce((a, b) => a + b, 0) : null; });
+    } catch { return []; }
+  });
 }
 
 const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o));
@@ -183,7 +244,10 @@ function applyToFront(front: Record<string, unknown>, field: string, value: unkn
 /** A model leaves optional keys out where the schema says null: plot/design/front absent means null. */
 export function normalisePatch(p: Patch): Patch {
   if (p.op !== 'set') return p;
-  return {...p, plot: p.plot ?? null, design: p.design ?? null, front: p.front ?? null, scope: p.scope ?? 'front', valueJson: p.valueJson ?? 'null'};
+  // A field written with its front in the path (`fronts[0].dormerWindow`, hals-69-79 restage 2026-12-02) landed as a
+  // literal `fronts[0]` key inside the front, which the kit ignores: the index moves to `front`, the path keeps the rest.
+  const m = /^fronts\[(\d+)\]\.(.+)$/.exec(p.field ?? '');
+  return {...p, ...(m ? {field: m[2]} : {}), plot: p.plot ?? null, design: p.design ?? null, front: p.front ?? (m ? +m[1] : null), scope: p.scope ?? 'front', valueJson: p.valueJson ?? 'null'};
 }
 
 /** Placement fields of a plot on a shared type (a named crown or ground variant, the mirror). */
@@ -192,6 +256,7 @@ const PLACEMENT_FIELDS = new Set(['crown', 'ground', 'mirror']);
 /** Applies one patch to the designs in place. Throws with the reason when it cannot apply. */
 export function applyPatch(fd: FaceDesigns, raw: Patch): void {
   const patch = normalisePatch(raw), n = fd.plots.length;
+  guardMeasured(fd, patch);
   if (patch.op === 'split') {
     const i = patch.plot - 1;
     if (!(i >= 0 && i < n)) throw Error(`no plot ${patch.plot}`);
@@ -306,9 +371,25 @@ export function applyPatches(fd: FaceDesigns, patches: Patch[], validate: (i: Bl
   for (const p of patches) if (p.op === 'split') { units.push([p]); used.add(p); }
   for (const p of patches) if (isUse(p) && p.plot !== null) { const u = [p, ...patches.filter(shopOf(p.plot))]; u.forEach(x => used.add(x)); units.push(u); }
   for (const p of patches) if (!used.has(p)) units.push([p]);
+  const eaves = measuredOf(fd);
   const tryUnit = (unit: Patch[]): string | null => {
     const next = clone(cur);
-    try { for (const patch of unit) applyPatch(next, patch); validate(expandToIntent(next)); cur = next; return null; }
+    try {
+      for (const patch of unit) applyPatch(next, patch);
+      // A measured eaves line (continuity.measuredEaves) is not moved by storeys or storey heights without new evidence.
+      if (!unit.some(citesEvidence)) {
+        const h0 = bodyHeights(cur), h1 = bodyHeights(next);
+        h1.forEach((fronts, i) => {
+          // A split changes the front count: compare like for like only.
+          if (!eaves.get(i)?.eaves || fronts.length !== h0[i].length) return;
+          fronts.forEach((h, k) => {
+            const was = h0[i][k];
+            if (h !== null && was !== null && Math.abs(h - was) > MEASURED_EAVES_TOLERANCE_M) throw Error(`plot ${i + 1}${fronts.length > 1 ? ` front ${k}` : ''}: body ${was.toFixed(1)} -> ${h.toFixed(1)} m moves its measured eaves line; give newEvidence to change it`);
+          });
+        });
+      }
+      validate(expandToIntent(next)); cur = next; return null;
+    }
     catch (e) { return String((e as Error).message).split('\n').slice(0, 3).join(' | ').slice(0, 300); }
   };
   const refused: {unit: Patch[]; why: string}[] = [];

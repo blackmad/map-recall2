@@ -1,0 +1,513 @@
+{
+ "face": "helmers-14-26",
+ "startedAt": "2026-12-01T19:24:44.196Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012164923",
+     "address": "Tweede Helmersstraat 26",
+     "year": 1900,
+     "widthM": 4.9,
+     "eaves": {
+      "bagM": 13.47,
+      "skylineM": null,
+      "useM": 13.47,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#3e3632",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157994",
+     "address": "Tweede Helmersstraat 24",
+     "year": 1900,
+     "widthM": 6.28,
+     "eaves": {
+      "bagM": 13.24,
+      "skylineM": 14.2,
+      "useM": 14.2,
+      "why": "strip skyline 14.2 m (3DBAG 13.24)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#3a3531",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161817",
+     "address": "Tweede Helmersstraat 22",
+     "year": 1900,
+     "widthM": 3.49,
+     "eaves": {
+      "bagM": 15.58,
+      "skylineM": 14.6,
+      "useM": 14.6,
+      "why": "strip skyline 14.6 m (3DBAG 15.58)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#403b38",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155585",
+     "address": "Tweede Helmersstraat 20",
+     "year": 1900,
+     "widthM": 6.6,
+     "eaves": {
+      "bagM": 15.62,
+      "skylineM": 15.7,
+      "useM": 15.7,
+      "why": "strip skyline 15.7 m (3DBAG 15.62)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#35312e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159936",
+     "address": "Tweede Helmersstraat 18",
+     "year": 1900,
+     "widthM": 5.2,
+     "eaves": {
+      "bagM": 15.6,
+      "skylineM": 14.15,
+      "useM": 14.15,
+      "why": "strip skyline 14.15 m (3DBAG 15.60)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 5
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#403b37",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166950",
+     "address": "Tweede Helmersstraat 16B",
+     "year": 1989,
+     "widthM": 6.17,
+     "eaves": {
+      "bagM": 13.47,
+      "skylineM": 13.95,
+      "useM": 13.95,
+      "why": "strip skyline 13.95 m (3DBAG 13.47)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#3f3835",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156749",
+     "address": "Tweede Helmersstraat 14",
+     "year": 1900,
+     "widthM": 5.82,
+     "eaves": {
+      "bagM": 15.66,
+      "skylineM": 18.13,
+      "useM": 18.13,
+      "why": "strip skyline 18.13 m (3DBAG 15.66)"
+     },
+     "storeys": {
+      "bag": null,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#46413d",
+     "ground": "other",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      13.47,
+      14.5
+     ],
+     "wall": [
+      "#3e3632",
+      "#593b2f"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.2,
+      13.8
+     ],
+     "wall": [
+      "#3a3531",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.6,
+      14
+     ],
+     "wall": [
+      "#403b38",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      15.7,
+      14
+     ],
+     "wall": [
+      "#35312e",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      14.15,
+      13.8
+     ],
+     "wall": [
+      "#403b37",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 6,
+     "eaves": [
+      13.95,
+      13.8
+     ],
+     "wall": [
+      "#3f3835",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 7,
+     "eaves": [
+      18.13,
+      13.5
+     ],
+     "wall": [
+      "#46413d",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Cornice/gutter around 14.5 m; bare tree hides the top, uncertain.",
+    "2: Projecting stucco cornice at about 13.8 m; a dormer rises above it.",
+    "3: Cornice slopes in the rectification; about 14.0 m at the left and 13.9 m at the right. A dormer sits above.",
+    "4: Cornice around 14.0 m. It slopes in the rectification, and a tree hides part of it.",
+    "5: Stucco cornice at about 13.8 m, with a dormer above.",
+    "6: Stucco cornice at about 13.8 m, with a dormer above.",
+    "7: The cornice is hard to read through the tree. It is about 13.5 m, with an attic or set-back storey above."
+   ]
+  },
+  "corniceBands": [
+   "#4b4745",
+   "#4a4440",
+   "#493f3d",
+   "#332c2b",
+   "#54514d",
+   "#524e4a",
+   "#54514c"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012164923"
+     ],
+     "crowns": [
+      [
+       "0363100012164923"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012157994",
+      "0363100012159936",
+      "0363100012166950",
+      "0363100012156749"
+     ],
+     "crowns": [
+      [
+       "0363100012157994",
+       "0363100012159936",
+       "0363100012166950",
+       "0363100012156749"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012161817",
+      "0363100012155585"
+     ],
+     "crowns": [
+      [
+       "0363100012161817",
+       "0363100012155585"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 25011,
+     "cacheRead": 21813,
+     "output": 5153,
+     "total": 51981
+    },
+    "ms": 44207,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 14317,
+     "cacheRead": 2028,
+     "output": 2359,
+     "total": 18706
+    },
+    "ms": 17419,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 14740,
+     "cacheRead": 2028,
+     "output": 2611,
+     "total": 19381
+    },
+    "ms": 18989,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "fix": "plot 2's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d2",
+     "n": 5,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "fix": "plot 5's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d2",
+     "n": 6,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "fix": "plot 6's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d2",
+     "n": 7,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "fix": "plot 7's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "fix": "plot 3's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d3",
+     "n": 4,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "fix": "plot 4's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 5,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 6,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 7,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "how": "repair"
+    },
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "how": "repair"
+    },
+    {
+     "design": "d3",
+     "n": 4,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "round",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face helmers-14-26-d1:",
+     "Invalid intent helmers-164923:",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (4)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2,
+     5,
+     6,
+     7
+    ],
+    "firstErrors": [
+     "Invalid block face helmers-14-26-d2:",
+     "Invalid intent helmers-156749:",
+     "front front0.dormerBody: a box dormer is brick (or zinc, or stone)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     3,
+     4
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ]
+ },
+ "status": "failed",
+ "why": "compile: 0363100012155585: Grouped frontage is not a straight surveyed wall",
+ "tokens": 120082,
+ "seconds": 105
+}

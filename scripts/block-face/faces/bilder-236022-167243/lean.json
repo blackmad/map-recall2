@@ -1,8 +1,8 @@
 {
  "face": "bilder-236022-167243",
- "startedAt": "2026-11-30T19:27:16.758Z",
+ "startedAt": "2026-12-01T19:02:27.091Z",
  "models": {
-  "author": "claude-sonnet-5-5",
+  "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
   "partition": "claude-haiku-5-5"
  },
@@ -164,7 +164,7 @@
      "n": 1,
      "eaves": [
       15.65,
-      14
+      13.9
      ],
      "wall": [
       "#342d2a",
@@ -177,24 +177,24 @@
      "n": 2,
      "eaves": [
       15.68,
-      13.1
+      13.9
      ],
      "wall": [
       "#3f2d29",
-      "#945f48"
+      "#5b3933"
      ],
-     "family": "red-orange",
+     "family": "red-brown",
      "how": "clamped"
     },
     {
      "n": 3,
      "eaves": [
       14.93,
-      13.1
+      13.9
      ],
      "wall": [
       "#372f2c",
-      "#593b2f"
+      "#593b2e"
      ],
      "family": "red-brown",
      "how": "clamped"
@@ -203,11 +203,11 @@
      "n": 4,
      "eaves": [
       16.15,
-      13.6
+      13.9
      ],
      "wall": [
       "#342f2c",
-      "#593b2e"
+      "#6a493e"
      ],
      "family": "red-brown",
      "how": "clamped"
@@ -216,7 +216,7 @@
      "n": 5,
      "eaves": [
       17.85,
-      13.6
+      13.9
      ],
      "wall": [
       "#3e3128",
@@ -229,7 +229,7 @@
      "n": 6,
      "eaves": [
       13.05,
-      14.2
+      14.3
      ],
      "wall": [
       "#4b3a26",
@@ -242,7 +242,7 @@
      "n": 7,
      "eaves": [
       16.13,
-      13.6
+      13.9
      ],
      "wall": [
       "#4e4236",
@@ -253,23 +253,23 @@
     }
    ],
    "notes": [
-    "1: wide block; brick front ends in a fascia frieze ('ANNO 1893') under a tiled mansard; dormers and a small gable dormer above are ignored",
-    "2: dark cornice line at about 13.1; triangular point gable over the middle with tiled roof at the sides",
-    "3: cornice at about 13.1; stepped gable over the middle with a small flat top block; tree in front",
-    "4: brick corbel-arch frieze cornice; wide brick dormer gable with sloped flanks and a flat top",
-    "5: corbel frieze cornice; pointed gable over the middle mostly hidden by a tree",
-    "6: double front with a white-trimmed cornice band; two dormer gables with curved shoulders under chimneys",
-    "7: corbel frieze cornice; pointed dormer gable over the middle; left edge cropped"
+    "1: brick frieze with ANNO plaques under tiled mansard; dormers and small point gable on right part; plot seems to span three houses",
+    "2: eaves under tiled roof; point gable over middle part",
+    "3: eaves under roof; step gable over centre; tree in front",
+    "4: corbelled brick frieze under roof; shouldered dormer gable over part",
+    "5: corbel frieze under roof; point gable over centre behind tree",
+    "6: two houses; cornice band under roof; neck-like gables with chimneys over part",
+    "7: corbel frieze under roof; point gable over centre; cropped at right"
    ]
   },
   "corniceBands": [
-   "#2e2725",
-   "#3d312e",
-   "#342c28",
-   "#2a2422",
-   "#302822",
-   "#483e2e",
-   "#4d4036"
+   "#2e2726",
+   "#45302d",
+   "#3b302c",
+   "#2a2423",
+   "#3b322c",
+   "#493f2f",
+   "#4b4238"
   ],
   "partition": {
    "method": "code+model",
@@ -289,11 +289,15 @@
     {
      "id": "d2",
      "plots": [
-      "0363100012159868"
+      "0363100012159868",
+      "0363100012162572"
      ],
      "crowns": [
       [
        "0363100012159868"
+      ],
+      [
+       "0363100012162572"
       ]
      ],
      "mirrored": []
@@ -313,18 +317,6 @@
     {
      "id": "d4",
      "plots": [
-      "0363100012162572"
-     ],
-     "crowns": [
-      [
-       "0363100012162572"
-      ]
-     ],
-     "mirrored": []
-    },
-    {
-     "id": "d5",
-     "plots": [
       "0363100012237294",
       "0363100012167243"
      ],
@@ -337,7 +329,7 @@
      "mirrored": []
     },
     {
-     "id": "d6",
+     "id": "d5",
      "plots": [
       "0363100012236474"
      ],
@@ -357,10 +349,10 @@
     "cached": true,
     "usage": {
      "input": 4,
-     "cacheCreation": 31125,
-     "cacheRead": 20930,
-     "output": 9878,
-     "total": 61937
+     "cacheCreation": 30930,
+     "cacheRead": 21853,
+     "output": 10155,
+     "total": 62942
     },
     "ms": 1,
     "repair": false
@@ -370,57 +362,18 @@
     "cached": true,
     "usage": {
      "input": 2,
-     "cacheCreation": 14724,
+     "cacheCreation": 17542,
      "cacheRead": 2028,
-     "output": 3598,
-     "total": 20352
+     "output": 5331,
+     "total": 24903
     },
-    "ms": 0,
-    "repair": true
-   },
-   {
-    "ok": true,
-    "cached": true,
-    "usage": {
-     "input": 2,
-     "cacheCreation": 12143,
-     "cacheRead": 2028,
-     "output": 1358,
-     "total": 15531
-    },
-    "ms": 0,
+    "ms": 1,
     "repair": true
    }
   ],
   "reconcile": {
-   "mismatches": [
-    {
-     "design": "d4",
-     "n": 4,
-     "field": "bays",
-     "read": "3 (1 wide)",
-     "drawn": "2",
-     "fix": "plot 4 shows 3 window openings per upper storey (1 of them wide: 3-4 bays); the design draws 2"
-    }
-   ],
-   "receipts": [
-    {
-     "design": "d4",
-     "n": 4,
-     "field": "bays",
-     "read": "3 (1 wide)",
-     "drawn": "2",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 1,
-     "field": "roof",
-     "read": "dormers stand 2.45 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 4.76 m (median roof max - eaves): roof.rise 1.49 (4.77 m) and dormerFloor",
-     "drawn": "roof.rise 0.6 (1.92 m)",
-     "how": "code"
-    }
-   ]
+   "mismatches": [],
+   "receipts": []
   },
   "author": [
    {
@@ -428,19 +381,25 @@
     "plots": [
      1
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face bilder-236022-167243-d1:",
+     "Invalid intent bilder-236022:",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (4)",
+     "front front0.crownAt: {from, to} fractions with 0 <= from < to <= 1 covering at least 0.2"
+    ],
     "errors": [],
     "settled": []
    },
    {
     "design": "d2",
     "plots": [
-     2
+     2,
+     4
     ],
     "firstErrors": [
      "Invalid block face bilder-236022-167243-d2:",
      "Invalid intent bilder-159868:",
-     "front front0.crownFinial: needs a step, neck or bell gable (a flat top to stand on)"
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (4)"
     ],
     "errors": [],
     "settled": []
@@ -454,6 +413,7 @@
      "Invalid block face bilder-236022-167243-d3:",
      "Invalid intent bilder-236711:",
      "front front0.windowHead: a relieving arch needs archRing {colour}",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (4)",
      "front front0.crownStepCap: \"flat\" not in point"
     ],
     "errors": [],
@@ -462,12 +422,14 @@
    {
     "design": "d4",
     "plots": [
-     4
+     5,
+     7
     ],
     "firstErrors": [
      "Invalid block face bilder-236022-167243-d4:",
-     "Invalid intent bilder-162572:",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "Invalid intent bilder-237294:",
+     "front front0.windowHead: a relieving arch needs archRing {colour}",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (4)"
     ],
     "errors": [],
     "settled": []
@@ -475,29 +437,252 @@
    {
     "design": "d5",
     "plots": [
-     5,
-     7
-    ],
-    "firstErrors": [],
-    "errors": [],
-    "settled": []
-   },
-   {
-    "design": "d6",
-    "plots": [
      6
     ],
     "firstErrors": [
-     "Invalid block face bilder-236022-167243-d6:",
+     "Invalid block face bilder-236022-167243-d5:",
      "Invalid intent bilder-236474:",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "front front0.windowHead: a relieving arch needs archRing {colour}",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (4)"
     ],
     "errors": [],
     "settled": []
    }
   ],
-  "projectingDropped": [
-   "d4"
+  "windows": [
+   {
+    "design": "d3",
+    "front": 0,
+    "where": "design front 0",
+    "changes": {
+     "windowHeights": [
+      0.7,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "headLines": [
+      0.86,
+      0.86,
+      0.86,
+      0.65
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 1 m vs drawn 1.02 m (median over 1 plot(s): 236711), within 12 % or no consensus; kept; storey 1: strip window 0.6 of the storey (head 0.62) vs drawn 0.61 (1 plot(s): 236711); kept; storey 3: strip window 0.7 of the storey (head 0.65) vs drawn 0.61 (1 plot(s): 236711)",
+    "unsettled": []
+   },
+   {
+    "design": "d4",
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "windowHeights": [
+      0.7,
+      0.6,
+      0.6,
+      0.57
+     ],
+     "headLines": [
+      0.86,
+      0.86,
+      0.86,
+      0.62
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 1 m vs drawn 1.02 m (median over 1 plot(s): 167243), within 12 % or no consensus; kept; storey 3: strip window 0.7 of the storey (head 0.62) vs drawn 0.61 (1 plot(s): 167243)",
+    "unsettled": []
+   }
+  ],
+  "revise": [
+   {
+    "pass": 2,
+    "tokens": 54481,
+    "note": "I split plot 6 into its two gabled houses, changed the gables on plots 3, 5 and 7, and made the oversized glass dormers on plot 1 into small-windowed brick dormers.",
+    "applied": [
+     {
+      "op": "split",
+      "plot": 6,
+      "houses": 2,
+      "why": "Photo plot 6 shows two separate fronts (Rafael Hairstudio left, dark café right), each with its own curved gable and chimney top; render draws one wide house with one gable."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 0,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "4",
+      "why": "Left house in photo has four window axes: wide, narrow, centre balcony window, narrow."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 0,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[1.4,0.7,1.3,0.7]",
+      "why": "Left house in photo: a wide window, then narrow side light, centre window, narrow light."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 0,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[2,3],\"bays\":[2],\"style\":\"guard\",\"projecting\":true}",
+      "why": "Left house in photo has balcony rails on its centre window on the upper storeys."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 0,
+      "scope": "front",
+      "field": "crownAt",
+      "valueJson": "{\"from\":0.3,\"to\":0.8}",
+      "why": "Left house gable in photo stands over its centre axes."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 0,
+      "scope": "front",
+      "field": "atticShape",
+      "valueJson": "\"arched\"",
+      "why": "Gable window in photo is round-headed, not a round oculus."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 1,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "4",
+      "why": "Right house in photo has four window axes: narrow, centre balcony window, narrow, wide."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 1,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[0.7,1.3,0.7,1.4]",
+      "why": "Right house mirrors the left: narrow, centre, narrow, wide window."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 1,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[2,3],\"bays\":[1],\"style\":\"guard\",\"projecting\":true}",
+      "why": "Right house in photo has balcony rails on its centre window."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 1,
+      "scope": "front",
+      "field": "crownAt",
+      "valueJson": "{\"from\":0.2,\"to\":0.7}",
+      "why": "Right house gable in photo stands over its centre axes."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 1,
+      "scope": "front",
+      "field": "atticShape",
+      "valueJson": "\"arched\"",
+      "why": "Gable window in photo is round-headed."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 1,
+      "scope": "front",
+      "field": "shopfront",
+      "valueJson": "{\"colour\":\"#2a201a\",\"fascia\":true,\"fasciaColour\":\"#2a201a\",\"entrance\":\"right\",\"glazing\":\"single\",\"displayWindows\":2,\"stallriser\":\"low\",\"stallriserColour\":\"#2a201a\"}",
+      "why": "Right house ground in photo is a dark brown café front with its own fascia, not the grey hairstudio front."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "front": 0,
+      "scope": "front",
+      "field": "shopfront.sign.span",
+      "valueJson": "0.9",
+      "why": "RAFAEL HAIRSTUDIO lettering spans nearly the full fascia of the left house in the photo."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "scope": "front",
+      "field": "crownRise",
+      "valueJson": "1.05",
+      "why": "Photo stepped gable rises about one storey over the eaves; render's tall chimney-like neck shoots far above it."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "scope": "front",
+      "field": "atticShape",
+      "valueJson": "\"arched\"",
+      "why": "Photo gable has a round-headed window, not a round oculus."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "crowns.main.gable",
+      "valueJson": "\"bell\"",
+      "why": "Plots 5 and 7 photos show a curved-flank gable over the centre, not a sharp triangle."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "crowns.main.atticShape",
+      "valueJson": "\"arched\"",
+      "why": "Plots 5 and 7 gables carry a round-headed window, not a small oculus."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "scope": "front",
+      "field": "dormerWindow",
+      "valueJson": "{\"light\":0.8,\"apron\":0.35,\"tall\":1.1}",
+      "why": "Photo dormers are brick bodies with one small window; render shows huge glass panels."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "scope": "front",
+      "field": "dormerSize",
+      "valueJson": "{\"sill\":0.3,\"rise\":2.2,\"setback\":0.3}",
+      "why": "Photo dormers stand tall over the cornice, nearly a storey high, against the sky."
+     }
+    ],
+    "refused": []
+   },
+   {
+    "pass": 3,
+    "tokens": 52847,
+    "note": "The render already reads close to the photo, so the only change is removing the white stone lintels and sills from the shared design used by plots 2 and 4, because the photo doesn't show them.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d2",
+      "scope": "front",
+      "field": "windowSurround",
+      "valueJson": "\"none\"",
+      "why": "Plots 2 and 4 in the photo show plain brick window heads, and plot 4 has brick relieving arches. The render's bright white stone lintels and sills over every window are not in the photo."
+     }
+    ],
+    "refused": []
+   }
   ],
   "selfCheck": [
    {
@@ -523,19 +708,19 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip unread or no consensus ([1,3]); not gated",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 159868 read 3-4 vs model 3",
+      "detail": "window columns: 159868 read 3-4 vs model 3; 162572 read 3-4 vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d3"
      },
      {
@@ -547,43 +732,61 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
       "design": "d4"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 162572 read 3-4 vs model 3",
+      "detail": "window columns: strip 3 (100 %) vs model 3",
       "design": "d4"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
-      "design": "d5"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 167243 read 3-4 vs model 3; too few plots read, not gated",
-      "design": "d5"
      },
      {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
-      "design": "d6"
+      "design": "d5"
      },
      {
       "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 236474 strip-wide 5-6 vs model 8",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
       "pass": true,
-      "detail": "window columns: 236474 strip-wide 5-6 vs model 4",
-      "design": "d6"
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.489 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.493 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -601,17 +804,237 @@
       "detail": "every plot drawn (cover >= 60 %)"
      },
      {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: windows not read on the strip; not gated",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.09 (2 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.09 (1 storey reading(s))",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: windows not read on the strip; not gated",
+      "design": "d5"
+     },
+     {
       "id": "budget-simplified",
       "pass": true,
-      "detail": "236022: stone-console balconies drawn without their consoles; 236474: jack-block / eared / dentil window surrounds drawn as keystones"
+      "detail": "236474: jack-block / eared / dentil window surrounds drawn as keystones"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "236022 hue +23 deg, too saturated (+0.24), too light (+0.36); 159868 too saturated (+0.17), too light (+0.28); 236711 too saturated (+0.15); 162572 too saturated (+0.12); 237294 too light (+0.14); 236474 hue -19 deg, too light (+0.12); 167243 ok"
+      "detail": "236022 too saturated (+0.16); 159868 too saturated (+0.11), too light (+0.16); 236711 too saturated (+0.17); 162572 too saturated (+0.15), too light (+0.15); 237294 too light (+0.13); 236474 hue -18 deg, too light (+0.11); 167243 ok"
      }
     ],
-    "triangles": 19132,
+    "triangles": 20487,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/bilder-236022-167243/r0w",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "236022/triangle-budget, 236474/triangle-budget"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 9 (100 %) vs model 9",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([1,3]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159868 read 3-4 vs model 3; 162572 read 3-4 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 236474 strip-wide 5-6 vs model 8",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.493 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "1 dormered pands, every dormer under its roof's top"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: windows not read on the strip; not gated",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.09 (2 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.15 (1 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: windows not read on the strip; not gated",
+      "design": "d5"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "236022 too saturated (+0.16); 159868 too saturated (+0.11), too light (+0.16); 236711 too saturated (+0.17); 162572 too saturated (+0.15), too light (+0.15); 237294 too light (+0.14); 236474 hue -18 deg, too light (+0.11); 167243 ok"
+     }
+    ],
+    "triangles": 20487,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -640,19 +1063,19 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip unread or no consensus ([1,3]); not gated",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 159868 read 3-4 vs model 3",
+      "detail": "window columns: 159868 read 3-4 vs model 3; 162572 read 3-4 vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d3"
      },
      {
@@ -664,43 +1087,61 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
       "design": "d4"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 162572 read 3-4 vs model 3",
+      "detail": "window columns: strip 3 (100 %) vs model 3",
       "design": "d4"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
-      "design": "d5"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 167243 read 3-4 vs model 3; too few plots read, not gated",
-      "design": "d5"
      },
      {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
-      "design": "d6"
+      "design": "d5"
      },
      {
       "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 236474 strip-wide 5-6 vs model 8",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
       "pass": true,
-      "detail": "window columns: 236474 strip-wide 5-6 vs model 4",
-      "design": "d6"
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.489 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.534 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -718,12 +1159,57 @@
       "detail": "every plot drawn (cover >= 60 %)"
      },
      {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: windows not read on the strip; not gated",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.09 (2 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.15 (1 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: windows not read on the strip; not gated",
+      "design": "d5"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "236022 hue +23 deg, too saturated (+0.24), too light (+0.36); 159868 too saturated (+0.17), too light (+0.27); 236711 too saturated (+0.15); 162572 too saturated (+0.12); 237294 too light (+0.15); 236474 hue -19 deg, too light (+0.12); 167243 ok"
+      "detail": "236022 too saturated (+0.16); 159868 too saturated (+0.14); 236711 too saturated (+0.17); 162572 too saturated (+0.19); 237294 too light (+0.14); 236474 hue -18 deg, too light (+0.11); 167243 ok"
      }
     ],
-    "triangles": 19132,
+    "triangles": 20487,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -752,19 +1238,19 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip unread or no consensus ([1,3]); not gated",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 159868 read 3-4 vs model 3",
+      "detail": "window columns: 159868 read 3-4 vs model 3; 162572 read 3-4 vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d3"
      },
      {
@@ -776,43 +1262,61 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
       "design": "d4"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 162572 read 3-4 vs model 3",
+      "detail": "window columns: strip 3 (100 %) vs model 3",
       "design": "d4"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
-      "design": "d5"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 167243 read 3-4 vs model 3; too few plots read, not gated",
-      "design": "d5"
      },
      {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
-      "design": "d6"
+      "design": "d5"
      },
      {
       "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 236474 strip-wide 5-6 vs model 8",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
       "pass": true,
-      "detail": "window columns: 236474 strip-wide 5-6 vs model 4",
-      "design": "d6"
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.489 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.502 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -830,19 +1334,64 @@
       "detail": "every plot drawn (cover >= 60 %)"
      },
      {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: windows not read on the strip; not gated",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.09 (2 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.15 (1 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: windows not read on the strip; not gated",
+      "design": "d5"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "236022 hue +23 deg, too saturated (+0.24), too light (+0.36); 159868 too saturated (+0.17), too light (+0.27); 236711 too saturated (+0.15); 162572 too saturated (+0.12); 237294 too light (+0.15); 236474 hue -19 deg, too light (+0.12); 167243 ok"
+      "detail": "236022 too saturated (+0.16), too light (+0.10); 159868 too saturated (+0.15), too light (+0.10); 236711 too saturated (+0.17); 162572 too saturated (+0.19); 237294 too light (+0.14); 236474 hue -18 deg, too light (+0.11); 167243 ok"
      }
     ],
-    "triangles": 19132,
+    "triangles": 20487,
     "instancing": {
      "groups": [],
      "savedPercent": 0
     }
    },
    {
-    "dir": "artifacts/lean-faces/bilder-236022-167243/c1",
+    "dir": "artifacts/lean-faces/bilder-236022-167243/p2",
     "checks": [
      {
       "id": "compile-gates",
@@ -864,19 +1413,19 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip unread or no consensus ([1,3]); not gated",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 159868 read 3-4 vs model 3",
+      "detail": "window columns: 159868 read 3-4 vs model 3; 162572 read 3-4 vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d3"
      },
      {
@@ -888,43 +1437,61 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
       "design": "d4"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 162572 read 3-4 vs model 3",
+      "detail": "window columns: strip 3 (100 %) vs model 3",
       "design": "d4"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
-      "design": "d5"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 167243 read 3-4 vs model 3; too few plots read, not gated",
-      "design": "d5"
      },
      {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
-      "design": "d6"
+      "design": "d5"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 236474 strip-wide 5-6 vs model 6 (intent 3)",
-      "design": "d6"
+      "detail": "window columns: 236474 strip-wide 5-6 vs model 8 (intent 4)",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.489 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.502 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -942,24 +1509,75 @@
       "detail": "every plot drawn (cover >= 60 %)"
      },
      {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: windows not read on the strip; not gated",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.12 (2 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.15 (1 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: windows not read on the strip (one of 2 fronts cut by the design's shares, not the photo's); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5 front 1: windows not read on the strip (one of 2 fronts cut by the design's shares, not the photo's); not gated",
+      "design": "d5 front 1"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "236022 hue +23 deg, too saturated (+0.24), too light (+0.36); 159868 too saturated (+0.17), too light (+0.27); 236711 too saturated (+0.15); 162572 too saturated (+0.12); 237294 too light (+0.15); 236474 hue -21 deg, too light (+0.12); 167243 ok"
+      "detail": "236022 too saturated (+0.16), too light (+0.10); 159868 too saturated (+0.15), too light (+0.10); 236711 too saturated (+0.17); 162572 too saturated (+0.19); 237294 too light (+0.14); 236474 hue -19 deg, too light (+0.11); 167243 ok"
      }
     ],
-    "triangles": 22202,
+    "triangles": 21409,
     "instancing": {
      "groups": [],
      "savedPercent": 0
     }
    },
    {
-    "dir": "artifacts/lean-faces/bilder-236022-167243/c2",
+    "dir": "artifacts/lean-faces/bilder-236022-167243/p3",
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "236022/triangle-budget"
      },
      {
       "id": "opening-rows",
@@ -976,19 +1594,19 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip unread or no consensus ([1,3]); not gated",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 159868 read 3-4 vs model 3",
+      "detail": "window columns: 159868 read 3-4 vs model 3; 162572 read 3-4 vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d3"
      },
      {
@@ -1000,43 +1618,61 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
       "design": "d4"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 162572 read 3-4 vs model 3",
+      "detail": "window columns: strip 3 (100 %) vs model 3",
       "design": "d4"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
-      "design": "d5"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 167243 read 3-4 vs model 3; too few plots read, not gated",
-      "design": "d5"
      },
      {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
-      "design": "d6"
+      "design": "d5"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 236474 strip-wide 5-6 vs model 6 (intent 3)",
-      "design": "d6"
+      "detail": "window columns: 236474 strip-wide 5-6 vs model 8 (intent 4)",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.507 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.502 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1054,548 +1690,69 @@
       "detail": "every plot drawn (cover >= 60 %)"
      },
      {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: windows not read on the strip; not gated",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.12 (2 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.15 (1 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: windows not read on the strip (one of 2 fronts cut by the design's shares, not the photo's); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5 front 1: windows not read on the strip (one of 2 fronts cut by the design's shares, not the photo's); not gated",
+      "design": "d5 front 1"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "236022 hue +23 deg, too saturated (+0.24), too light (+0.36); 159868 too saturated (+0.17), too light (+0.27); 236711 too saturated (+0.15); 162572 ok; 237294 too light (+0.15); 236474 hue -21 deg, too light (+0.12); 167243 ok"
+      "detail": "236022 too saturated (+0.16), too light (+0.10); 159868 too saturated (+0.15), too light (+0.10); 236711 too saturated (+0.17); 162572 too saturated (+0.19); 237294 too light (+0.14); 236474 hue -19 deg, too light (+0.11); 167243 ok"
      }
     ],
-    "triangles": 24879,
+    "triangles": 20977,
     "instancing": {
      "groups": [],
      "savedPercent": 0
     }
    }
-  ],
-  "judge": {
-   "verdict": "hold",
-   "tags": [
-    "gable"
-   ],
-   "holds": [
-    6
-   ],
-   "note": "Plot 6's two pointed, shouldered Neo-Renaissance gables with chimneys are drawn as smooth neck gables; plot 1's dark red-brown brick block is drawn yellow-buff and its three windowed dormers are drawn as windowless brown chimney shapes.",
-   "identicalPlots": "drawn-identical",
-   "plots": [
-    {
-     "n": 1,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
-     "modelWall": "yellow-buff-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 2,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
-     "modelWall": "red-orange-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 3,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "red-brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 4,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "red-brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 5,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 6,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
-     "modelWall": "red-brown-brick",
-     "whiteDetail": "white",
-     "verdict": "hold",
-     "tags": [
-      "gable"
-     ]
-    },
-    {
-     "n": 7,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    }
-   ]
-  },
-  "compare": [
-   {
-    "round": 1,
-    "tokens": 51704,
-    "note": "Split plot 6 into two gabled three-bay houses (one hairstudio, one café). Brought plot 3's stepped gable down to a broad, low crown. Gave plots 5 and 7 curved gables, and added first-floor balconies to plot 1. Plot 1's yellow brick is a measured colour, so I can't change it.",
-    "applied": [
-     {
-      "op": "split",
-      "plot": 6,
-      "houses": 2,
-      "why": "Photo of plot 6 shows two separate house fronts side by side, each with its own curved gable and arched attic window, each three windows wide; the model draws one wide front with a single central neck"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "gable",
-      "valueJson": "\"bell\"",
-      "why": "Left house of plot 6 ends in its own curved-flank gable with an arched attic light"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "crownAt",
-      "valueJson": "{\"from\":0.2,\"to\":0.8}",
-      "why": "Left gable sits centred over the middle of its own front"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.9",
-      "why": "Gable top stands about one storey above the cornice"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "3",
-      "why": "Left house shows three windows per storey"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1,1.4,1]",
-      "why": "Centre window group is wider than the side windows"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "Centre axis has a window with side lights; side axes plain casements"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 0,
-      "scope": "front",
-      "field": "balconies",
-      "valueJson": "{\"storeys\":[2,3],\"bays\":[1],\"style\":\"guard\",\"projecting\":true}",
-      "why": "Balcony rails only on the centre axis of the left house"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "gable",
-      "valueJson": "\"bell\"",
-      "why": "Right house of plot 6 has its own curved gable with an arched attic window"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "crownAt",
-      "valueJson": "{\"from\":0.2,\"to\":0.8}",
-      "why": "Right gable centred over its own front"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.9",
-      "why": "Gable top about one storey above the cornice"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "3",
-      "why": "Right house shows three windows per storey"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1,1.4,1]",
-      "why": "Wider centre window group"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "Centre axis window with side lights"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "balconies",
-      "valueJson": "{\"storeys\":[2,3],\"bays\":[1],\"style\":\"guard\",\"projecting\":true}",
-      "why": "Balcony rails on the centre axis of the right house"
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "front": 1,
-      "scope": "front",
-      "field": "shopfront",
-      "valueJson": "{\"colour\":\"#2a2420\",\"fascia\":true,\"fasciaColour\":\"#2a2420\",\"display\":\"#3a2a22\",\"entrance\":\"right\",\"glazing\":\"single\",\"displayWindows\":2,\"stallriser\":\"low\",\"stallriserColour\":\"#2a2420\"}",
-      "why": "Right house ground floor is a separate dark-brown café front, not part of the grey hairstudio shopfront"
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.9",
-      "why": "Plot 3's stepped gable rises only about one storey above the eaves, not a tall tower"
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "scope": "front",
-      "field": "crownAt",
-      "valueJson": "{\"from\":0.1,\"to\":0.9}",
-      "why": "The stepped gable is broad, its lowest steps nearly reaching the party walls"
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d5",
-      "scope": "front",
-      "field": "crowns.main.gable",
-      "valueJson": "\"bell\"",
-      "why": "Plots 5 and 7 have gables with curved flanks rising to an arched attic window, not a straight triangle"
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "scope": "front",
-      "field": "balconies.storeys",
-      "valueJson": "[1,2,3]",
-      "why": "Plot 1 photo shows balconies on all three upper storeys of axes 1, 4 and 7"
-     }
-    ],
-    "refused": []
-   },
-   {
-    "round": 2,
-    "tokens": 52555,
-    "note": "Plot 1 split into three houses with small dormer gables and a low roof; plot 3's stepped gable made taller; plot 4's attic made rectangular and its white bands removed.",
-    "applied": [
-     {
-      "op": "split",
-      "plot": 1,
-      "houses": 3,
-      "why": "Photo of plot 1 shows three house fronts of 3 bays each, each with its own small gable (two flat-topped dormer gables and a pointed gable on the right); the model draws them as one house under a big slate roof."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "gable",
-      "valueJson": "\"neck\"",
-      "why": "Left house has a narrow brick dormer gable with a flat cornice cap over its middle axis, standing on the cornice."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "crownAt",
-      "valueJson": "{\"from\":0.33,\"to\":0.67}",
-      "why": "The left house's dormer gable sits over the middle window axis only."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.7",
-      "why": "The dormer gable rises about two-thirds of a storey above the cornice."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "crownCap",
-      "valueJson": "\"flat\"",
-      "why": "The left dormer gable ends in a flat moulded cap."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 1,
-      "scope": "front",
-      "field": "gable",
-      "valueJson": "\"neck\"",
-      "why": "The middle house has the same flat-capped brick dormer gable over its middle axis."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 1,
-      "scope": "front",
-      "field": "crownAt",
-      "valueJson": "{\"from\":0.33,\"to\":0.67}",
-      "why": "The middle house's dormer gable is over the centre axis."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 1,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.7",
-      "why": "The dormer gable rises about two-thirds of a storey above the cornice."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 1,
-      "scope": "front",
-      "field": "crownCap",
-      "valueJson": "\"flat\"",
-      "why": "The middle dormer gable has a flat cap."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 2,
-      "scope": "front",
-      "field": "gable",
-      "valueJson": "\"point\"",
-      "why": "The right house of plot 1 has a pointed (triangular) dormer gable over its middle axis."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 2,
-      "scope": "front",
-      "field": "crownAt",
-      "valueJson": "{\"from\":0.3,\"to\":0.7}",
-      "why": "The pointed gable covers only the middle axis."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 2,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.9",
-      "why": "The pointed gable's top stands about one storey above the cornice."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "design": "d1",
-      "scope": "roof",
-      "field": "rise",
-      "valueJson": "0.5",
-      "why": "Only a low strip of tiled roof shows over the cornice in the photo, not the tall slate roof the render draws."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "1.5",
-      "why": "The stepped gable's top in the photo stands well above the rendered one, about one and a half storeys over the cornice."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "scope": "front",
-      "field": "crownSteps",
-      "valueJson": "4",
-      "why": "The photo's stepped gable climbs in more, smaller steps up to a narrow top."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "scope": "front",
-      "field": "shouldered",
-      "valueJson": "{\"shoulder\":2.2,\"rise\":0.5,\"flatTop\":3.6}",
-      "why": "Plot 4's attic front in the photo is almost rectangular, with plumb sides and only small chamfers at the top, not the long raked flanks in the render."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "scope": "front",
-      "field": "bands",
-      "valueJson": "\"none\"",
-      "why": "The photo shows no white string courses across plot 4's facade at the floor lines."
-     }
-    ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "design": "d1",
-       "scope": "front",
-       "field": "dormers",
-       "valueJson": "0",
-       "why": "The photo shows no separate roof dormers; the lights are in the brick dormer gables."
-      },
-      "why": "Invalid block face bilder-236022-167243: |  - Invalid intent bilder-236022: |  - front h0.dormerStyle: needs dormers >= 1"
-     }
-    ]
-   }
-  ],
-  "judgeBeforeCompare": {
-   "verdict": "hold",
-   "tags": [
-    "roofline",
-    "gable",
-    "house-count",
-    "window-count"
-   ],
-   "holds": [
-    3,
-    6
-   ],
-   "note": "Plot 6 shows two separate house fronts, each with its own gable and three windows per storey, but the model draws them as one wide front with a single central neck gable; plot 3's wide stepped gable is drawn as a much taller, narrow tower, and plot 1's dark brick is drawn yellow.",
-   "identicalPlots": "none-identical",
-   "plots": [
-    {
-     "n": 1,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
-     "modelWall": "yellow-buff-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 2,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
-     "modelWall": "red-orange-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 3,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "red-brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "hold",
-     "tags": [
-      "roofline",
-      "gable"
-     ]
-    },
-    {
-     "n": 4,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "red-brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 5,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 6,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
-     "modelWall": "red-brown-brick",
-     "whiteDetail": "white",
-     "verdict": "hold",
-     "tags": [
-      "house-count",
-      "roofline",
-      "window-count"
-     ]
-    },
-    {
-     "n": 7,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "brown-brick",
-     "modelWall": "brown-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
-    }
-   ]
-  }
+  ]
  },
  "designs": [
   {
@@ -1607,9 +1764,10 @@
   },
   {
    "id": "d2",
-   "kind": "own",
+   "kind": "shared",
    "plots": [
-    2
+    2,
+    4
    ]
   },
   {
@@ -1621,13 +1779,6 @@
   },
   {
    "id": "d4",
-   "kind": "own",
-   "plots": [
-    4
-   ]
-  },
-  {
-   "id": "d5",
    "kind": "shared",
    "plots": [
     5,
@@ -1635,7 +1786,7 @@
    ]
   },
   {
-   "id": "d6",
+   "id": "d5",
    "kind": "own",
    "plots": [
     6
@@ -1644,60 +1795,44 @@
  ],
  "schemaLimits": [
   {
-   "component": "dormerStyle per dormer",
-   "what": "right dormer on plot 1 has a pointed gable top, the other two flat brick lids (plots 1)"
+   "component": "frieze",
+   "what": "brick panel frieze with ANNO 1903 date tablets under the cornice, plot 1 (plots 1)"
   },
   {
-   "component": "balconies.styleStoreys",
-   "what": "storey 1 on plot 1 has only low French railings at bays 1,4,7, not console balconies (plots 1)"
+   "component": "dormer variants",
+   "what": "third dormer is a pointed gable while the other two have flat cornice lids, plot 1 (plots 1)"
   },
   {
-   "component": "cornice frieze tablets",
-   "what": "ANNO / 1903 stone tablets and brick dentil panels in the frieze on plot 1 (plots 1)"
+   "component": "crownAt minimum width",
+   "what": "the pointed dormer gable spans only about one axis (about 0.13 of the width); drawn at the 0.2 minimum, plot 1 (plots 1)"
   },
   {
-   "component": "point gable finial",
-   "what": "stone apex block / finial on top of the pointed gable of plot 2 (plots 2)"
+   "component": "corbel table",
+   "what": "brick arched corbel frieze under the top storey, plot 4 (plots 2, 4)"
   },
   {
-   "component": "crownStepCap flat",
-   "what": "stepped gable of plot 3 ends in a flat top step, not a point (plots 3)"
+   "component": "window grouping",
+   "what": "wide three-light window group (narrow-wide-narrow) on the right axis, plot 4 (plots 2, 4)"
   },
   {
-   "component": "windowHead per bay",
-   "what": "brick relieving arches only over the left axis on storeys 1-2 of plot 4; the wide windows are flat-headed (plots 4)"
+   "component": "crownStepCap",
+   "what": "stepped gable ends in a flat top step (no point), plot 3 (plots 3)"
   },
   {
-   "component": "blind arcade frieze",
-   "what": "row of small brick blind arches under the top-storey band on plot 4 (plots 4)"
+   "component": "corbel table",
+   "what": "arched brick corbel frieze under the cornice, plots 5 and 7 (plots 5, 7)"
   },
   {
-   "component": "roof skylight",
-   "what": "roof light behind the parapet over the left axis of plot 4 (plots 4)"
+   "component": "per-plot wall material",
+   "what": "plot 7 is a painted beige front while plot 5 is bare brick (plots 5, 7)"
   },
   {
-   "component": "blind arcade frieze",
-   "what": "small brick blind arches under the cornice on plots 5 and 7 (plots 5, 7)"
+   "component": "second gable",
+   "what": "a second identical neck gable over the right half, plot 6 (plots 6)"
   },
   {
-   "component": "pilaster blocks",
-   "what": "banded brick pilaster blocks flanking the centre windows on storeys 1-2 of plot 7 (plots 5, 7)"
-  },
-  {
-   "component": "second crown",
-   "what": "plot 6 has two neck gables, one over each three-light axis; only one drawn (plots 6)"
-  },
-  {
-   "component": "per-half ground",
-   "what": "plot 6 has two different shops (grey Rafael Hairstudio and dark brown café) (plots 6)"
-  },
-  {
-   "component": "windowHead per bay",
-   "what": "relieving arches only over the single outer axes on plot 6; the three-light axes are flat-headed (plots 6)"
-  },
-  {
-   "component": "balconies.projecting",
-   "what": "read, not drawn: the kit refused the projecting balcony platform on d4 (plot 4); drawn flush"
+   "component": "second shopfront",
+   "what": "dark brown café shopfront with nameboard on the right half, plot 6 (plots 6)"
   }
  ],
  "staged": {
@@ -1706,13 +1841,11 @@
   "sheet": "artifacts/lean-faces/bilder-236022-167243/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "judge": 23354,
-  "compare-r1": 51704,
-  "compare-r2": 52555,
-  "judge-after-compare": 23027
+  "revise-p2": 54481,
+  "revise-p3": 52847
  },
- "status": "held:judge",
- "why": "judge holds plots 6: gable; self-check fails too",
- "tokens": 150640,
- "seconds": 136
+ "status": "held:self-check",
+ "why": "compile-gates: 236022/triangle-budget; opening-rows/d1: upper window storeys: strip 2 (100 % of 1 plots) vs model 3; opening-rows/d5: upper window storeys: strip 2 (100 % of 1 plots) vs model 3; colour: strip over drawn (linear) median 0.502 (7 plots), bar 0.8-1.25; window-size/d4: d4: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.15 (1 storey reading(s)); drawn windows shorter than the photo's",
+ "tokens": 107328,
+ "seconds": 137
 }

@@ -61,3 +61,26 @@ test('Tweede Leliedwarsstraat 18-24 (2026-11-30): the cross-street panoramas of 
   const plan = planStrip(fx.spans, fx.panos.map(p => ({...p, record: {}})), {footprints: fx.footprints});
   assert.deepEqual(plan.spans.map(s => s.panos.map(p => p.panoId.slice(-6))), [['000278'], ['003070'], ['000680'], ['002261']]);
 });
+
+test('a recorded strip with grey or only far-oblique plots is held (laurierdwars-19-97, 2026-12-02)', async () => {
+  const {recordedStripHold, spanGreyShare} = await import('./strip.ts');
+  const fs = await import('node:fs');
+  const strip = JSON.parse(fs.readFileSync(new URL('../../../scripts/block-face/faces/laurierdwars-19-97/strip.json', import.meta.url), 'utf8'));
+  const r = recordedStripHold(strip.spans);
+  assert.deepEqual(r.unseen.map((p: string) => p.slice(-6)), ['169954', '169596']);
+  assert.deepEqual(r.oblique.map((p: string) => p.slice(-6)), ['169602', '169597']);
+  assert.match(r.hold!, /2 of 7 plot\(s\) unseen.*2 more seen only 40\+ degrees/);
+  // Every plot with a square panorama and no grey: not held; a span drawn mostly grey is unseen though it lists panoramas.
+  const ok = strip.spans.map((s: any) => ({pandId: s.pandId, panoramas: [{obliquityDeg: 20}]}));
+  assert.equal(recordedStripHold(ok).hold, null);
+  assert.deepEqual(recordedStripHold(ok, [0, 0, 0.7]).unseen, [ok[2].pandId]);
+  // Four of seven far off square and none unseen: held as oblique; two of seven: not held.
+  const obl = ok.map((s: any, i: number) => i < 4 ? {...s, panoramas: [{obliquityDeg: 44}]} : s);
+  assert.match(recordedStripHold(obl).hold!, /4 of 7 plot\(s\) seen only/);
+  assert.equal(recordedStripHold(ok.map((s: any, i: number) => i < 2 ? {...s, panoramas: [{obliquityDeg: 44}]} : s)).hold, null);
+  // Grey share: a 4x2 strip, the left half no-data grey (JPEG noise within the tolerance).
+  const rgb = new Uint8Array(4 * 2 * 3);
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) rgb.set(x < 2 ? [127, 129, 128] : [150, 90, 70], (y * 4 + x) * 3);
+  assert.equal(spanGreyShare(rgb, 4, 2, [0, 4]), 0.5);
+  assert.equal(spanGreyShare(rgb, 4, 2, [0, 2]), 1);
+});
