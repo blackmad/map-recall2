@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Face pipeline guards and the eaves datum (2026-12-02)
+
+- **Koninginneweg kit gates (lane kon-kit-gates, f1246f10fc, 1a72b0184a):**
+  - Chord-squared attics: a lead corner more than 5 mm in front of the chord extends its own roof plane instead of clamping to the eaves. This cleared roof-under-crown on 162397 and on hooft-80-112 158320.
+  - The detail-overhang gate measures from a closed-slit corner where `closeFrontSlits` moved it. Only the report changes.
+  - Shared-street eaves datum: a pand not shifted to the street converts its strip eaves from the street level, not from its own 3DBAG ground. 162397 now draws at 9.9 m. baerle-32-50 157788/162838 and hooft-101-105 152413 move about 1 m back onto their row lines on the next recompile (accepted).
+  - Koninginneweg 5–13 now holds only on window-size against the corrected storeys; re-settling the windows needs a judge pass.
+- **Face restage (lane face-restage, 980f91a6f3 … ac4c465909):**
+  - Revise patches can no longer re-split a measured front, change measured bay widths, or move a measured eaves line more than 0.4 m without citing new evidence (schuyt plot 1 regression).
+  - Recorded-strip hold: unseen or mostly far-oblique strips hold as `held:strip` before any model call (laurierdwars-19-97).
+  - Author settlement: crown clamped to kit ranges; refused skylines skipped; shop ground capped at 8 bays.
+  - WIDE WINDOWS digest line: bilder 236474 now draws 3 axes per house with a wide centre, not 0.7 m slits.
+  - `fronts[k].field` revise patches reach front k (hals plot 1 lost its dormer window before).
+- **Result:** all 7 restaged first-batch faces read closer to their photos. Unaided runs on new ring faces: lennepkade-19-43 good; ruysdaelkade-3-13, hooch-8-22, helmers-2-10 and lairesse-7-19 fair to good. 3 of 7 ring faces failed at compile on non-straight frontages after spending tokens; a pre-author frontage probe is next.
+
 ## Face kit learns from the landmark builders: Lennepkade 1–17 (2026-12-01)
 
 - **David** rejected the first batch of 8 faces ("not really capturing the feel"). The diagnosis: the lean intents already named the console cornices, stone dormers, stone banding and stucco grounds, but the kit drew each thin and generic. The author ran one pass and never compared its render to the photo.
