@@ -214,7 +214,10 @@ const KEEP = new Set(['storeys', 'bays', 'storeyHeights', 'windows', 'gable', 'i
  * as a schema limit ("read, not drawn"), never silent. Validator lines look like `front front0.<path>: <why>` or
  * `<path>: <why>` for roof/palette.
  */
-export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPand?: (pand6: string) => number | undefined): {answer: AuthorAnswer; limits: {component: string; what: string}[]} {
+export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPand?: (pand6: string) => number | undefined, o: {drop?: boolean} = {}): {answer: AuthorAnswer; limits: {component: string; what: string}[]} {
+  // `drop: false` (face round 7, before the repair call): only the exact fixes (ground fronts, required fills, projecting,
+  // timber box, basement); a refusal whose only settlement is dropping the read field is left for the repair.
+  const drop = o.drop !== false;
   const a: AuthorAnswer = JSON.parse(JSON.stringify(answer)), limits: {component: string; what: string}[] = [];
   // A trading ground (BAG use other than housing) the author gave no shop or ground front: a plain wall ground front, its
   // bays the front's ground axes with the plot's door (round 2, item 4: never refuse a non-residential ground).
@@ -256,13 +259,23 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
         continue;
       }
       if (KEEP.has(path[0])) continue;
+      // Face round 7 (the repair call saved): two refusals with one exact fix, kept to the author's read.
+      if (/already projects; drop projecting/.test(why)) { for (const h of holders) if (h?.balconies?.projecting) delete h.balconies.projecting; limits.push({component: 'balconies.projecting', what: `the platform balcony already projects: projecting dropped (${why})`}); continue; }
+      if (/a box dormer is brick/.test(why)) {
+        // A white timber roof box (heije-40-56, honthorst-42-50) is the flat dormer with a timber body; a box of another
+        // body is the brick box.
+        for (const h of holders) if (h?.dormerStyle === 'box' && h.dormerBody !== undefined && !['zinc', 'zinc-band', 'stone'].includes(h.dormerBody)) { if (h.dormerBody === 'timber') h.dormerStyle = 'flat'; else delete h.dormerBody; }
+        limits.push({component: 'dormerBody', what: `a box dormer is brick, zinc or stone: a timber box is drawn as the flat timber dormer (${why})`});
+        continue;
+      }
       if (/use basement "none"/.test(why)) { for (const h of holders) if (h && h.groundFront) h.basement = 'none'; limits.push({component: 'basement', what: `a ground front stands on the street: basement none (${why})`}); continue; }
+      if (!drop) continue;
       let dropped = false;
       for (const h of holders) dropped = del(h, path) || dropped;
       // Round 5 (schuyt-18-34 d3): an empty sign text, dropped, leaves a sign the kit still refuses for want of its
       // text; when the leaf is already gone the part that needs it goes (`shopfront.sign`).
       if (!dropped && path.length > 1) for (const h of holders) dropped = del(h, path.slice(0, -1)) || dropped;
-      if (dropped) limits.push({component: raw, what: `read but refused by the kit after repair, not drawn: ${why}`});
+      if (dropped) limits.push({component: raw, what: `read but refused by the kit, not drawn: ${why}`});
       continue;
     }
     m = /^(roof|palette)\.([A-Za-z0-9_]+): (.*)$/.exec(e);
@@ -270,7 +283,7 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
       const [, where, key, why] = m, o = (a.design as any)[where];
       if (!o) continue;
       if (where === 'roof' && key in ROOF_FILL && /undefined not in/.test(why)) { o[key] = ROOF_FILL[key]; limits.push({component: `roof.${key}`, what: `not stated by the author; plain ${String(ROOF_FILL[key])}`}); }
-      else if (where === 'palette' && key in o) { delete o[key]; limits.push({component: `palette.${key}`, what: `refused by the kit, not drawn: ${why}`}); }
+      else if (drop && where === 'palette' && key in o) { delete o[key]; limits.push({component: `palette.${key}`, what: `refused by the kit, not drawn: ${why}`}); }
     }
   }
   return {answer: a, limits};
@@ -282,6 +295,24 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
  * design's cornice line (median eaves of its plots), in top-storey heights, replaces the author's value when they differ
  * by more than 30 %. A `shouldered` gable scales its shoulder and rise together. Returns the corrected crown and a note.
  */
+/**
+ * Front read eaves on a gable over part of the front (face round 7, heije-40-56 plots 4-8, 2026-12-02): the read gave the
+ * gable's shoulders (13.9 m) as the cornice and said the gable stands over the whole width, while the author drew it over
+ * the right two of three axes (`crownAt` 0.24-0.88) with the gutter and a roof box beside it at 13.0 m on the strip
+ * (3DBAG 13.27). The row line went to the shoulders, the storeys stretched and the gables were measured 1.8 m tall over it
+ * (the strip: 2.6 m). A plot whose eaves are the front read's line, read as a full-width gable, drawn as one gable over
+ * part of the front (crownAt off its edges by more than `edge`) and standing at least `overBagM` over 3DBAG's eaves takes
+ * 3DBAG's eaves; every other plot is unchanged.
+ */
+export const PARTIAL_GABLE_EAVES = {overBagM: 0.4, edge: 0.05} as const;
+export function partialGableEaves(p: Pick<PlotFacts, 'eaves' | 'gableOverFullWidth'>, crown: Record<string, unknown>, r = PARTIAL_GABLE_EAVES): PlotFacts['eaves'] | null {
+  const e = p.eaves as PlotFacts['eaves'] & {readM?: number}, gable = crown.gable as string | undefined, at = crown.crownAt as {from: number; to: number} | undefined;
+  if (!p.gableOverFullWidth || !gable || gable === 'cornice' || gable === 'flat' || crown.crownGroups || !at) return null;
+  if (!(at.from > r.edge || at.to < 1 - r.edge)) return null;
+  if (e.readM === undefined || e.useM !== +e.readM.toFixed(2) || !(e.useM - e.bagM >= r.overBagM)) return null;
+  return {...e, useM: +e.bagM.toFixed(2), why: `${e.why}; the read line is the shoulders of a gable over part of the front (crownAt ${at.from}-${at.to}): 3DBAG eaves ${+e.bagM.toFixed(2)} m`};
+}
+
 export const CROWN_RISE_TOL = 0.3;
 /**
  * A skyline crown reading the kit can believe: no taller than 4.5 m, nor than 1.25 x its width + 0.6 m. Branches over
@@ -322,6 +353,13 @@ export function assembleDesign(a: {face: string; street: string; stripDate: stri
   if (roof.rise === undefined && !roof.hip && (f0.gable === 'cornice' || f0.gable === 'flat') && f0.dormers) {
     const dz = (f0.dormerSize as {sill?: number; rise?: number} | undefined) ?? {};
     roof.rise = +Math.max(0.3, Math.min(1, ((dz.sill ?? 0.3) + (dz.rise ?? 1.5) + 0.25) / topStorey)).toFixed(2);
+  }
+  // A gable over part of the front read as full width (partialGableEaves): the eaves go back to 3DBAG's.
+  for (const p of plots) {
+    const v = answer.plots.find(x => x.n === a.number(p.pandId))?.crown ?? 'main';
+    const c = v === 'main' ? front : (answer.crowns as Record<string, Record<string, unknown>> | undefined)?.[v] ?? front;
+    const e = partialGableEaves(p, c);
+    if (e) p.eaves = e;
   }
   // The crown proportions from the strip (measuredCrown): the main crown and every gabled crown variant.
   const atRow = (p: PlotFacts) => a.rowLineM !== undefined && answer.plots.find(x => x.n === a.number(p.pandId))?.eaves === 'row';

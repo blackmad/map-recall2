@@ -17,6 +17,7 @@ import type {BlockFaceIntent, GroundFloorUse, HouseDesign} from '../intent.ts';
 import {GROUND_USES, validateBlockFace} from '../intent.ts';
 import {CROWN_BODY_KEYS, CROWN_KEYS, GROUND_KEYS, resizePerStorey, resolvePlacement, type HouseTypeIntent} from '../houseType.ts';
 import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from './designs.ts';
+import {guardRailFronts} from './guardRails.ts';
 
 export type PatchScope = 'front' | 'roof' | 'palette';
 export interface FieldPatch {
@@ -127,7 +128,7 @@ export function describeForPatch(fd: FaceDesigns): string {
     ? {id: d.id, kind: 'shared type', body: strip(d.type.body), crowns: strip(d.type.crowns), grounds: strip(d.type.grounds ?? {}), roof: strip(d.type.roof), palette: strip(Object.values(d.type.palettes)[0])}
     : {id: d.id, kind: 'own design', design: strip(d.design)});
   const plots = fd.plots.map((p, i) => ({n: i + 1, address: p.address, design: p.design, ground: p.groundFloor.use, ...(p.placement && Object.keys(p.placement).length ? {placement: strip(p.placement)} : {})}));
-  const measured = [...measuredOf(fd)].map(([i, m]) => `plot ${i + 1}: ${[m.split ? `front split (${m.split} fronts, shares as written)` : '', m.bayWidthFronts.length ? `bayWidths on front(s) ${m.bayWidthFronts.join(', ')}` : '', m.eaves ? 'eaves line' : ''].filter(Boolean).join('; ')}`);
+  const measured = [...measuredOf(fd)].map(([i, m]) => `plot ${i + 1}: ${[m.split ? `front split (${m.split} fronts, shares as written)` : '', m.bayWidthFronts.length ? `bayWidths on front(s) ${m.bayWidthFronts.join(', ')}` : '', m.eaves ? 'eaves line' : '', m.guardRails ? `no balconies on front(s) ${m.guardRails.join(', ')} (the strip's windows stand on a sill: a window guard, not a French window)` : ''].filter(Boolean).join('; ')}`);
   return JSON.stringify({designs, plots}) + (measured.length ? `\nMEASURED (refused without newEvidence): ${measured.join(' | ')}` : '');
 }
 
@@ -137,7 +138,9 @@ export function describeForPatch(fd: FaceDesigns): string {
  * (continuity.measuredEaves). schuyt-18-34 restage 2026-12-02: a revision pass split plot 1 into four equal fronts and
  * redrew their bays over the window lane's measured 0.22/0.247/0.178/0.355 split.
  */
-export interface MeasuredPlot { split: number | null; bayWidthFronts: number[]; eaves: boolean }
+export interface MeasuredPlot { split: number | null; bayWidthFronts: number[]; eaves: boolean;
+  /** Fronts whose guard balconies were dropped on the strip's sills (guardRails.ts); absent when none. */
+  guardRails?: number[] }
 export function measuredOf(fd: FaceDesigns): Map<number, MeasuredPlot> {
   const out = new Map<number, MeasuredPlot>(), eaves = new Set((fd.continuity?.measuredEaves ?? []).map(m => m.pand));
   fd.plots.forEach((p, i) => {
@@ -147,8 +150,9 @@ export function measuredOf(fd: FaceDesigns): Map<number, MeasuredPlot> {
     const split = fronts.length > 1 && notes.some(n => n.startsWith('lean front split (windowSize.ts fitFrontSplit)')) ? fronts.length : null;
     const bw = new Set<number>();
     for (const n of notes) { const m = /^lean window size(?:, front (\d+))? \(strip openings[^)]*\): bayWidths /.exec(n); if (m) bw.add(m[1] ? +m[1] : 0); }
-    const m: MeasuredPlot = {split, bayWidthFronts: [...bw].filter(k => (fronts[k] as {bayWidths?: unknown} | undefined)?.bayWidths || !d?.design).sort(), eaves: eaves.has(p.pandId)};
-    if (m.split || m.bayWidthFronts.length || m.eaves) out.set(i, m);
+    const guard = guardRailFronts(notes);
+    const m: MeasuredPlot = {split, bayWidthFronts: [...bw].filter(k => (fronts[k] as {bayWidths?: unknown} | undefined)?.bayWidths || !d?.design).sort(), eaves: eaves.has(p.pandId), ...(guard.length ? {guardRails: guard} : {})};
+    if (m.split || m.bayWidthFronts.length || m.eaves || guard.length) out.set(i, m);
   });
   return out;
 }
@@ -175,6 +179,9 @@ export function guardMeasured(fd: FaceDesigns, raw: Patch): void {
     const fr = p.front === null ? (m.split ? [] : [0]) : [p.front];
     if (/^(bayWidths|bayFill|bays)$/.test(top) && (p.front === null ? m.bayWidthFronts.length > 0 : fr.some(k => m.bayWidthFronts.includes(k)))) {
       throw Error(`plot ${i + 1}: ${top} on a front whose bayWidths are measured on the strip; give newEvidence to change them`);
+    }
+    if (top === 'balconies' && m.guardRails && (p.front === null ? m.guardRails.length > 0 : fr.some(k => m.guardRails!.includes(k)))) {
+      throw Error(`plot ${i + 1}: balconies on a front whose windows the strip shows on a sill (a window guard, guardRails.ts); give newEvidence to add them`);
     }
   }
 }

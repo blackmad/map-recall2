@@ -18,3 +18,20 @@ export function compareRoundFits(a: {spent: number; cap: number; lastRound?: num
 
 /** The final judge runs whenever the face is under its cap (the reserve exists so that it is). */
 export const judgeMayRun = (spent: number, cap: number) => spent < cap;
+
+/**
+ * The plots a revise pass looks at up close (face round 7 budget, 2026-12-02): a revise sent photo | render | overlay
+ * crops of every plot two to an image (4-5 images on a 9-plot face, about 1.6k tokens each and counted twice on the Read
+ * turn). The failing self-check checks name their plots: a check with a design flags that design's plots, a 6-digit pand
+ * suffix in the detail flags that plot. At most `maxPlots` (two crop images); none flagged returns [] (the overview only).
+ * Pure.
+ */
+export const REVISE_FOCUS = {maxPlots: 4} as const;
+export function flaggedPlots(checks: readonly {pass: boolean; design?: string; detail?: string}[], plots: readonly {pandId: string; design: string}[], r = REVISE_FOCUS): number[] {
+  const out = new Set<number>();
+  for (const c of checks) {
+    if (c.pass) continue;
+    plots.forEach((p, i) => { if ((c.design && p.design === c.design) || (c.detail && c.detail.includes(p.pandId.slice(-6)))) out.add(i + 1); });
+  }
+  return [...out].sort((a, b) => a - b).slice(0, r.maxPlots);
+}

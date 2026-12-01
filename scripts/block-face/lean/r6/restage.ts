@@ -4,6 +4,7 @@
  *
  *   node --import tsx scripts/block-face/lean/r6/restage.ts --face=<id> --from=<staged round dir> [--round=kit]
  *        [--judge-from=<lean.json of the run that staged it>] (its judge samples, reused because the intent is unchanged)
+ *        [--guard] drop guard balconies the strip shows on a sill (guardRails.ts) and recompile, before --windows
  *        [--windows] settle window size on this render (windowSize.ts) and recompile when it changes anything: the intent
  *        then differs from the staged one, so the judge samples are not reused ("not judged")
  *        [--judge=<model>] when no samples are reused, judge this render once (one sample; stageVerdict rule 7 then
@@ -20,6 +21,7 @@ import {faceFacts} from '../facts.ts';
 import {applyFrontRead, frontRead} from '../front-read.ts';
 import {selfCheck} from '../selfCheck.ts';
 import {designsFromIntent, expandToIntent} from '../../../../src/canalRecall/blockFace/lean/designs.ts';
+import {settleGuardRails} from '../../../../src/canalRecall/blockFace/lean/guardRails.ts';
 import {settleFaceWindows} from '../../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/blockFace/intent.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
@@ -45,12 +47,27 @@ let run = await selfCheck(ff, intent, designOf, round);
 line(run, round);
 let changed = false;
 const windows: {design: string; changes: Record<string, unknown>; receipt: string}[] = [];
-if (process.argv.includes('--windows')) {
-  const applied = settleFaceWindows(fd, houseIntents(intent), run.windows);
-  for (const a of applied) if (Object.keys(a.changes).length) windows.push({design: `${a.design}${a.front ? '#' + a.front : ''}`, changes: a.changes, receipt: a.receipt});
-  if (windows.length) {
+// `--guard`: guard balconies the strip shows on a sill are dropped (guardRails.ts) and the face recompiled first.
+if (process.argv.includes('--guard')) {
+  const g = settleGuardRails(fd, run.windows);
+  if (g.length) {
     changed = true;
-    for (const w of windows) console.log(`  windows ${w.design}: ${w.receipt}`);
+    for (const a of g) { console.log(`  guard ${a.design}${a.front ? '#' + a.front : ''}: ${a.receipt}`); windows.push({design: `${a.design}${a.front ? '#' + a.front : ''}`, changes: {balconies: null}, receipt: a.receipt}); }
+    const continuity = intent.continuity;
+    intent = expandToIntent(fd);
+    intent.continuity = continuity;
+    intent.schemaLimits = [...(intent.schemaLimits ?? []), ...g.map(a => ({component: 'balconies', what: `read, not drawn: ${a.design}${a.front ? ' front ' + a.front : ''}: a low iron window guard across the sash at sill height on storeys ${a.storeys.join(',')} (the kit's balcony is a French window to the floor; strip sill ${a.sillShare} up the storey)`}))];
+    run = await selfCheck(ff, intent, designOf, `${round}-g`);
+    line(run, `${round}-g`);
+  }
+}
+if (process.argv.includes('--windows')) {
+  const applied = settleFaceWindows(fd, houseIntents(intent), run.windows), settled: typeof windows = [];
+  for (const a of applied) if (Object.keys(a.changes).length) settled.push({design: `${a.design}${a.front ? '#' + a.front : ''}`, changes: a.changes, receipt: a.receipt});
+  windows.push(...settled);
+  if (settled.length) {
+    changed = true;
+    for (const w of settled) console.log(`  windows ${w.design}: ${w.receipt}`);
     const continuity = intent.continuity;
     intent = expandToIntent(fd);
     intent.continuity = continuity;

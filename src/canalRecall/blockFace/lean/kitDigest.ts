@@ -139,7 +139,7 @@ export const KIT_GLOSSARY = [
   'a small curved gable over one axis, standing on the cornice (a dormer gable): gable bell or neck with crownAt over that axis and crownRise about 0.4-0.7, cornice kept.',
   'a broad roof front over the whole width whose flanks slope or curve in from the cornice to a short flat top, with a dormer or window in it (late-19th c.): gable shouldered (shoulder 0.2-0.5, rise to the top, flatTop the top width, curve "convex" when the flanks bulge) with its lights as attic windows, and that plot eaves: "row"; a plain mansard (roofFront mansard) only when its outline is a rectangle.',
   'dormers: dormerStyle plain|pediment|pointed|box|flat|arched; dormerSize {sill, rise, setback} in metres.',
-  'balconies.style: guard (a rail at the window; projecting: true adds a thin slab) | timber-bracketed (white timber platform on carved brackets) | stone-console (stone slab on two stone consoles; iron rail) | slab-hood. rail (iron|turned) only with timber-bracketed or stone-console.',
+  'balconies.style: every balcony draws a French window, its opening down to the storey floor; guard (a rail across a window that reaches the floor; projecting: true adds a thin slab; a low rail over a sash on a sill is no balcony: leave it out and say it in schemaLimits) | timber-bracketed (white timber platform on carved brackets) | stone-console (stone slab on two stone consoles; iron rail) | slab-hood. rail (iron|turned) only with timber-bracketed or stone-console.',
   'groundFront {kind: wall|pui|arcade, bays: [door|glazed-door|window|shutter|panel|blank, ...]}: a ground storey of separate openings (offices, a closed shop); not with shopfront; basement none.',
   'roof.source: code sets front (the roof the street front implies); leave it out.',
   'roof.rise: the roof face you SEE over the cornice, in top-storey heights; a dormer standing on a low roof is not a rise. Leave it out when the photo shows only a sliver of roof behind the cornice.',
@@ -165,3 +165,24 @@ export const KIT_GLOSSARY = [
   'STONE DORMER (a cream aedicule round a small window, pilasters and a pediment): dormerStyle pediment, dormerBody stone, dormerWindow {"light": 0.8, "apron": 0.35, "tall": 1.1} (window width, apron under it, window height, m), dormerSize.rise the body height (about 2 m).',
   'ROOF OVER DORMERS: when the photo shows sky beside the dormers just over the cornice (no slate face), the roof is low and out of sight: roof.pitchDeg 25-35 with roof.rise 0.3 and no dormerFloor; the dormers then stand proud against the sky as in the photo.',
 ];
+
+/**
+ * A shorter digest for the calls that patch an existing description (face round 7 budget, 2026-12-02): the revise pass
+ * and the validator repair sent all 24.9k characters of the digest again (about 6.5k tokens, counted twice on an image
+ * call: written to the prompt cache and read back after the Read turn). Keeps the header line, the field lines whose
+ * path names one of `names` (any segment, `[]` dropped: `balconies` keeps `fronts[].balconies.style`), and the prose
+ * after the field table (the meanings and rules), whole. Pure.
+ */
+export function compactDigest(digest: string, names: Iterable<string>): string {
+  const keep = new Set(names), lines = digest.split('\n'), blank = lines.indexOf('');
+  const table = blank < 0 ? lines : lines.slice(0, blank), prose = blank < 0 ? [] : lines.slice(blank);
+  const kept = table.slice(1).filter(l => { const path = l.split(':')[0]; return path.split('.').some(seg => keep.has(seg.replace(/\[\]$/, ''))); });
+  return [table[0], ...kept, ...prose].join('\n');
+}
+
+/** Every object key in a JSON value (the field names a description uses). */
+export function keysOf(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) for (const x of v) keysOf(x, out);
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { out.add(k); keysOf(x, out); }
+  return out;
+}
