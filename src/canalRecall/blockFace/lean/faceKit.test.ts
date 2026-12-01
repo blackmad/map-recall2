@@ -84,3 +84,23 @@ test('a dormer proud over a stated low roof passes within the 3DBAG max; unstate
   assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3, dormerFloor: true})).pass, false);
   assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3}, 15.5)).pass, false, 'over the measured building: air');
 });
+
+test('cornice heavy over an entablature with consoles: scrolled console blocks under a deeper corona; other styles unchanged', async () => {
+  const {entablatureCornice, HEAVY_ENTABLATURE, ENTABLATURE} = await import('../../buildingRecipe/entablature.ts');
+  // lennepkade-1-17 d3: rise 1.6, cap 0.35, architrave 0.12, five consoles across a 6.2 m front.
+  const e = {rise: 1.6, cap: 0.35, frieze: 'trim' as const, architrave: 0.12, consoles: 5};
+  assert.deepEqual(entablatureCornice(e, 14, 6.2, false), entablatureCornice(e, 14, 6.2), 'the plain entablature is the default');
+  const plain = entablatureCornice(e, 14, 6.2), heavy = entablatureCornice(e, 14, 6.2, true);
+  assert.equal(plain.layers[0].depthM, ENTABLATURE.capDepthM);
+  assert.equal(heavy.layers[0].depthM, HEAVY_ENTABLATURE.capDepthM);
+  const consoles = heavy.accents!.filter(a => a.profile === 'console'), plates = heavy.accents!.filter(a => a.id.startsWith('entablature-plate'));
+  assert.equal(consoles.length, 5); assert.equal(plates.length, 5);
+  for (const c of consoles) {
+    assert.equal(c.widthM, HEAVY_ENTABLATURE.consoleM);
+    assert.ok(Math.abs(c.bottomM + c.heightM - (14 - e.cap)) < 1e-6, 'hangs from the corona');
+    assert.ok(c.depthM > plain.accents![0].depthM, 'projects further than the plain console');
+  }
+  for (const p of plates) assert.ok(p.bottomM >= 14 - e.rise - 1e-6 && p.depthM === HEAVY_ENTABLATURE.plateDepthM);
+  // Every accent stays inside the cornice band (the recipe throws otherwise).
+  for (const a of heavy.accents!) assert.ok(a.bottomM >= heavy.bottomM - 1e-6 && a.bottomM + a.heightM <= heavy.bottomM + heavy.heightM + 1e-6 && a.leftM >= 0 && a.leftM + a.widthM <= 6.2 + 1e-6, a.id);
+});

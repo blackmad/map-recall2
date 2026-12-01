@@ -977,7 +977,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       });
       lintelBands = courses;
     }
-    if (corniceH > 0 && front.entablature) elevation.cornice = seen(entablatureCornice(front.entablature, eaves, width));
+    if (corniceH > 0 && front.entablature) elevation.cornice = seen(entablatureCornice(front.entablature, eaves, width, front.cornice === 'heavy'));
     else if (corniceH > 0) elevation.cornice = seen({bottomM: round(eaves - corniceH), heightM: corniceH, depthM: front.cornice === 'frieze' ? 0.25 : round(corniceH * 0.5), brackets: front.cornice === 'bracketed' ? Math.max(2, Math.round(width / 1.6)) : 0});
     // The parapet's thin coping, drawn as a shallow cornice slab on the wall top (cornice colour).
     else if (parapetM !== null && front.parapet!.coping) elevation.cornice = seen({bottomM: round(eaves - DE_BAARSJES.copingM), heightM: DE_BAARSJES.copingM, depthM: DE_BAARSJES.copingDepthM, brackets: 0});
