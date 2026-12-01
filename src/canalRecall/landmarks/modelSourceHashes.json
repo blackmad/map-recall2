@@ -1,5 +1,5 @@
 {
-  "toolchain": "251a2f345a3c0d127f38e498554abba8502a2d36e480be4ba2a01a9de3046de4",
+  "toolchain": "c9692f7ca33b9683e0d3c09799b425d49b7438b6e83809010c68ed425a3480b6",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -224,6 +224,7 @@
     "henrick-de-keijser-buurtgebouw": "b5f768b9150c9fbf908208921c1525b1ff78313d827ef856575fcf8992f9db9a",
     "herengracht-179": "d9685c9289906e412a9454acbafc3c88fde95c774d568cbb3fe19953f5b01134",
     "herengracht-475": "178ec325709f48d713ee98fd22c2135f056d503b3cc2570c9263a93a7582c790",
+    "herengracht-476": "86fb2d0b1b26cc6f45f5f70747bef5ea912a55c334a66f675752e7feeda9cd82",
     "herepoort-bergpoort": "c4f3722a9a678c28dad02071480e8f26ed4e51c13a4319c451a9cd0248c41896",
     "het-nieuwe-huis": "3e0db2467e0a149ee7970d34e936497250bd4b9b11eec22bdcd38d1b39731e7f",
     "het-schip": "d6f8ab26bae6ba001ec7c1ce1f666f73d18ea0d60bea7f2c7ab32bdfb3f720d6",
