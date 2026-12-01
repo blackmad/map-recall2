@@ -1,5 +1,42 @@
 # Canal Recall — what is built
 
+## Munttoren, Westerkerk nave and Nieuwe Kerk colours (2026-12-02)
+
+Each tag rests on at least two dated frames that agree within about ±10 % on lightness. The ratios inside each frame are trusted over absolute hue, because the 2025 frames have a cyan cast.
+
+**Munttoren.** `munttoren-builder.ts` splits off two palette names:
+- `stageStone` (`greyBrick`): the 13–24 m stone stage, its bands and its window surrounds (`window()` gained a `surround` parameter). Measured `#8a8a87`, now drawn `#9a9a97`; before, pale cream `#cfc5ae`. In all six Muntplein frames the stage is 0.96–1.16× as light as the tower brick.
+- `towerBrick` (`ochre`): the round tower. Measured `#968579`, now drawn `#aa9789`; before, orange `#b5614d`.
+
+The Muntgebouw brick, which shares the `brick` slot, measured `#87655c` on two dates and is tagged too.
+
+**Westerkerk nave.** The brick measured `#735f55` and is now drawn `#826c60`. It was read against the restored tower brick in the same Prinsengracht frames (0.61–0.79× it), since the north-face crops are hidden and hazy. Medium trust.
+
+**Nieuwe Kerk** (169079, the south chapels). The brick measured `#7b6a5b` against the museum shop's white frames, from 2021-03-08 and 2025-01-08, and is now drawn `#8b7867`; before, `#b5614d`. It is the band-averaged tone, because the builder draws the banded walls as one `brick`.
+
+## Faces round 7: the big-glass habit (2026-12-02)
+
+**Big glass.** Every new brick row drew big dark floor-length panes with railings. The cause was not the front read. The kit draws every `balconies` as a French window (the opening goes to the floor and is 15 % wider), and the digest's wording led the author to call the low iron rail across an ordinary sash a guard balcony. Three fixes:
+- **`settleGuardRails`** (`guardRails.ts`): when non-projecting guard balconies cover at least half a front's bays and the strip's pooled median sill is at least 0.12 of the storey, the balconies are dropped. It leaves a receipt that the revise guard protects, and a schemaLimit. It is byte-identical where nothing qualifies.
+- **`readingDeltas`**: window heights now settle even when sash bars split the strip's columns.
+- **Digest:** it now says a rail over a sash is not a balcony.
+
+heije d4 went from 1.42 m × 0.84 of the storey to 1.02 m × 0.60–0.63, against a strip of 0.9–1.0 × 0.42–0.44. Real stone-console balconies are kept.
+
+**Budget.**
+- Exact settlements run before the repair call, so repair runs only for designs still refused.
+- Repair and revise get a `compactDigest` with only the field lines they use.
+- Revise sees crops of the flagged plots only.
+- `modelCall` refuses a call whose estimate would carry the face past the cap.
+
+One revise pass now fits on every face: 168–198k tokens all-in, against about 135k with no revise in round 6.
+
+**Gable eaves.** `partialGableEaves` puts a plot's eaves back to 3DBAG's when the front read took a partial gable's shoulders for the cornice and stands at least 0.4 m over 3DBAG.
+
+**Reruns.**
+- heije-40-56 went from fair to good and stages: tall gables with white roof boxes, near-photo window sizes, no rails.
+- baerle-136-146, honthorst-42-50 and ruysdaelkade-75-85 hold at fair to fair-good.
+
 ## Faces round 5 and seven new rows (2026-12-02)
 
 The author kept missing things the kit could already draw, so the kit digest and the revise prompt now name them: several gables on one front (`crownGroups`), a wide/narrow bay rhythm (`bayWidths`), a dark base or light ground floor (`paintedStoreys`, `groundFront`), and an arched gateway (`doorArch`). `faceR4.test.ts` checks that both prompts name them.
