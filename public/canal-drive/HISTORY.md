@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Tuschinski rebuilt from the panoramas (2026-12-01)
+
+- **Found by:** the stone-tone lane's frame showed Tuschinski as a flat box with a red door box and garbled letters.
+- **Lane tuschinski (a63156cfe3):** a measured bespoke builder, `scripts/landmarks/tuschinski-builder.ts`.
+  - Measured from the 2022 rectified front (49 px/m, checked against the 14.57 m BAG front), 2025 tower cuts and 3DBAG tower points.
+  - Towers to 21.4 m, with fin crowns, copper helmet domes and gilt spires to about 31 m.
+  - Between the towers: a copper fan railing, a scale frieze, the lunette arch, a 4-facet bow oriel, tusk corbels, the lettering band, the PATHE canopy and lamp standards.
+  - Stone #766560 as measured.
+  - New kit: `src/canalRecall/landmarks/expressionistFront.ts` (bow oriel, fan railing, fin crown, tusk corbel), tested in test:landmark-kits.
+  - 15k triangles, 194 KB.
+- **The kit can't yet draw:** the sculpted lamp-standard figures, leaded glass, the real typeface, and the auditorium body behind the front.
+
 ## Faces read souterrains, stoops and street doors (2026-12-01)
 
 - **David:** Koninginneweg 5–13 "doesn't look great". The model drew three storeys where the photo has a half-height souterrain, a raised floor on a stoop and two upper floors. The `opening-rows` check had reported "strip unread", so the missing storey never counted.

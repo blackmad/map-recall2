@@ -3,6 +3,28 @@
   "notes": [
     {
       "date": "2026-12-01",
+      "title": "Tuschinski gets its towers",
+      "text": "The Tuschinski cinema on the Reguliersbreestraat was a plain brown box with a red door. It is now built from the city's street photos: two towers with copper domes and gilt spires, the openwork copper fan railing between them, the bow window and arch in the middle, and the THEATER TUSCHINSKI and PATHE signs over the entrance, in the dark brown-grey stone of the real building.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-01-tuschinski.jpg",
+          "alt": "Tuschinski on the Reguliersbreestraat, before and after: a plain box, then the towered cinema front",
+          "caption": "Before and after, from the street",
+          "guard": {
+            "panels": 2,
+            "gutter": 0,
+            "target": [
+              0.3,
+              0.0,
+              0.4,
+              0.85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
       "title": "Stone fronts lose their whitewash",
       "text": "Herengracht 475 and 476, the Kleine Trippenhuis, Felix Meritis, the Royal Palace, the Bungehuis, the Blauwbrug and a few other stone landmarks were drawn near-white. Their stone is now the weathered grey-buff of the street photos, measured against the white window frames in the same picture. 476's brick panels are a dull brown, as in the photo, not red.",
       "images": [
