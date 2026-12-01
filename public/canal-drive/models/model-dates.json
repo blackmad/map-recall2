@@ -9040,6 +9040,21 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "herengracht-475": {
+      "updatedAt": "2026-12-01T07:36:35.956Z",
+      "version": "d87447cc88d3af35",
+      "dateSource": "asset-update"
+    },
+    "herengracht-476": {
+      "updatedAt": "2026-12-01T07:22:52.178Z",
+      "version": "cca519f15af8e210",
+      "dateSource": "asset-update"
+    },
+    "kleine-trippenhuis": {
+      "updatedAt": "2026-12-01T07:38:27.389Z",
+      "version": "7043e5b0b0e7bf34",
+      "dateSource": "asset-update"
     }
   }
 }

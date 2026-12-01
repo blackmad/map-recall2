@@ -1,0 +1,29 @@
+{
+ "id": "kleine-trippenhuis",
+ "name": "Kleine Trippenhuis",
+ "heightMetres": 13,
+ "bagYear": 1696,
+ "galleryView": {
+  "theta": 1.1,
+  "phi": 1.2
+ },
+ "measuredOverrides": true,
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012171633 (3DBAG CC BY 4.0, BAG CC0: Kloveniersburgwal 26) in native east/south metres (scripts/landmarks/kleine-trippenhuis-footprints.json, bag-shell-prepare.ts); the front read from the Gemeente Amsterdam panoramas TMX7316010203-002973_pano_0000_000115 (2023-02-20, across the canal) and TMX7316010203-002987_pano_0001_000081 (2023-03-06, near), rectified onto the BAG front (CC BY 4.0), heights from the pavement. Rijksmonument 3026. Per wall in scripts/landmarks/kleine-trippenhuis-inventory.json.",
+ "materialOverrides": {
+  "stone": "#e9e6dc",
+  "white": "#e9e6dc",
+  "brick": "#7a4a3c",
+  "glass": "#2f3a44",
+  "dark": "#2a2d30",
+  "slate": "#55595b",
+  "concrete": "#7d7975"
+ },
+ "attribution": {
+  "title": "Kleine Trippenhuis, Kloveniersburgwal 26, Amsterdam: very narrow pilaster front under a sculpted curved crown (1696; rijksmonument 3026)",
+  "author": "Map Recall",
+  "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/3026",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012171633 (CC0): the white-painted 2.4 m front with pilaster strips and acanthus drops, two sash windows of small panes, the shop front, the ledge and the curved crown with the arch, year tablet, oculus, garland, sphinxes and crowning group. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion only. No photo pixels or imported meshes."
+ }
+}

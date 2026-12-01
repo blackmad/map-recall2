@@ -144345,6 +144345,491 @@
         "bytes": 20916,
         "triangles": 632
       }
+    },
+    "herengracht-475": {
+      "id": "herengracht-475",
+      "name": "Herengracht 475 (with 473)",
+      "modelUrl": "./models/herengracht-475.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167962"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89008608,
+          52.36616949
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 29.3,
+        "widthMetres": 33.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.89008608,
+          52.36616949
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012167962 (3DBAG CC BY 4.0, BAG CC0: Herengracht 473 and 475) in native east/south metres (scripts/landmarks/herengracht-475-footprints.json, bag-shell-prepare.ts); the Herengracht front read from the Gemeente Amsterdam panoramas TMX7316010203-002984_pano_0009_000146 (2023-02-27) and b_20241203_0939_Track01_Sphere_00895 (2024-12-03), rectified onto the BAG front 42 m across the canal (CC BY 4.0), heights from the pavement. Rijksmonumenten 1651 (475) and 1650 (473). Per wall in scripts/landmarks/herengracht-475-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 22,
+      "galleryView": {
+        "theta": -0.55,
+        "phi": 1.2
+      },
+      "bagYear": 1670,
+      "materialOverrides": {
+        "stone": "#cbc2a8",
+        "brick": "#8a5a45",
+        "white": "#ece8dc",
+        "glass": "#2f3a44",
+        "dark": "#2a2d30",
+        "slate": "#55595b",
+        "concrete": "#7d7975",
+        "bronze": "#2c302e",
+        "ochre": "#e6e1d4"
+      },
+      "attribution": {
+        "title": "Herengracht 475, Amsterdam: sandstone double house with risalit, attic and sculpted crest (XVIII a/b; rijksmonument 1651), with Herengracht 473 (rijksmonument 1650) in the same pand",
+        "author": "Map Recall",
+        "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/1651",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012167962 (CC0): the sandstone front of 475 with its risalit, rusticated corner strips, sash windows of small panes, sculpted entrance bay (door pilasters on consoles, cartouche, hanging trophies), triglyph frieze with frieze windows and consoles, crowning cornice, balustraded attic with urns and the crest with the arms cartouche, the double stoop; 473's brick front with its white rosette frieze, cornice and dormer. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8898035,
+              52.3661756
+            ],
+            [
+              4.8898168,
+              52.3661679
+            ],
+            [
+              4.8898944,
+              52.3661234
+            ],
+            [
+              4.8899266,
+              52.3661049
+            ],
+            [
+              4.8899556,
+              52.3660884
+            ],
+            [
+              4.8899974,
+              52.3660644
+            ],
+            [
+              4.8900263,
+              52.3660479
+            ],
+            [
+              4.8900569,
+              52.3660304
+            ],
+            [
+              4.8902699,
+              52.3661733
+            ],
+            [
+              4.8902923,
+              52.3661882
+            ],
+            [
+              4.8902762,
+              52.3661974
+            ],
+            [
+              4.8902165,
+              52.3661577
+            ],
+            [
+              4.8901763,
+              52.3661807
+            ],
+            [
+              4.8901912,
+              52.3661907
+            ],
+            [
+              4.8901805,
+              52.3661968
+            ],
+            [
+              4.8902054,
+              52.3662133
+            ],
+            [
+              4.8901866,
+              52.3662241
+            ],
+            [
+              4.8901617,
+              52.3662075
+            ],
+            [
+              4.890151,
+              52.3662137
+            ],
+            [
+              4.890136,
+              52.3662038
+            ],
+            [
+              4.8899927,
+              52.3662857
+            ],
+            [
+              4.8899802,
+              52.3662929
+            ],
+            [
+              4.8898035,
+              52.3661756
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -19.51757049560547,
+          -2.3841858265427618e-8,
+          -13.788999557495117
+        ],
+        "max": [
+          9.925999641418457,
+          22.077999114990234,
+          15.889097213745117
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89008608,
+          52.36616949
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.678096771240234,
+        "heightMetres": 22.07799913883209,
+        "depthMetres": 29.443570137023926,
+        "depthCoverage": 0.884191295406124
+      },
+      "triangles": 14470,
+      "bytes": 182280,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "herengracht-476": {
+      "id": "herengracht-476",
+      "name": "Herengracht 476",
+      "modelUrl": "./models/herengracht-476.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167903"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89160283,
+          52.36503876
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 25.9,
+        "widthMetres": 18.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.89160283,
+          52.36503876
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012167903 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/herengracht-476-footprints.json, bag-shell-prepare.ts); the Herengracht front read from the Gemeente Amsterdam panorama b_20241203_0939_Track01_Sphere_00152 (2024-12-03), rectified onto the BAG front from across the canal (CC BY 4.0), heights from the pavement; colours checked on TMX7316010203-002984_pano_0008_000017 (2023-02-27). Rijksmonument 1866. Per wall in scripts/landmarks/herengracht-476-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 20,
+      "galleryView": {
+        "theta": 3.4,
+        "phi": 1.2
+      },
+      "bagYear": 1670,
+      "materialOverrides": {
+        "stone": "#b9b5a6",
+        "brick": "#6e4238",
+        "white": "#ece8dc",
+        "glass": "#2f3a44",
+        "dark": "#2a2d30",
+        "slate": "#55595b",
+        "concrete": "#7d7975",
+        "bronze": "#2c302e"
+      },
+      "attribution": {
+        "title": "Herengracht 476, Amsterdam: double house with giant Corinthian pilasters (1670) and a sculpted attic (XVIIIb; rijksmonument 1866)",
+        "author": "Map Recall",
+        "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/1866",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012167903 (CC0): the sandstone front with six giant Corinthian pilasters, brick bay panels with carved festoons, sash windows in white frames, the round-headed door in a white surround, the entablature and cornice, the attic with relief panels, balustrade bays, urns and the eagle, the double stoop and the chimneys. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8916716,
+              52.3650322
+            ],
+            [
+              4.8916813,
+              52.3650585
+            ],
+            [
+              4.8917029,
+              52.3651177
+            ],
+            [
+              4.891667,
+              52.3651224
+            ],
+            [
+              4.8916491,
+              52.3651248
+            ],
+            [
+              4.8916175,
+              52.365129
+            ],
+            [
+              4.8915724,
+              52.365135
+            ],
+            [
+              4.8915394,
+              52.3651394
+            ],
+            [
+              4.8915221,
+              52.3651417
+            ],
+            [
+              4.891488,
+              52.3651462
+            ],
+            [
+              4.8914317,
+              52.3649905
+            ],
+            [
+              4.8916245,
+              52.3649649
+            ],
+            [
+              4.8916224,
+              52.3649592
+            ],
+            [
+              4.8916152,
+              52.3649601
+            ],
+            [
+              4.8916017,
+              52.3649233
+            ],
+            [
+              4.8916089,
+              52.3649223
+            ],
+            [
+              4.8916068,
+              52.3649166
+            ],
+            [
+              4.8916283,
+              52.3649138
+            ],
+            [
+              4.8916716,
+              52.3650322
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.690999984741211,
+          -3.814697180359872e-8,
+          -12.68726921081543
+        ],
+        "max": [
+          6.990191459655762,
+          20.200000762939453,
+          13.913000106811523
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89160283,
+          52.36503876
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.600269317626953,
+        "heightMetres": 20.200000801086425,
+        "depthMetres": 18.681191444396973,
+        "depthCoverage": 1.004365131419192
+      },
+      "triangles": 8830,
+      "bytes": 98228,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "kleine-trippenhuis": {
+      "id": "kleine-trippenhuis",
+      "name": "Kleine Trippenhuis",
+      "modelUrl": "./models/kleine-trippenhuis.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012171633"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89889224,
+          52.37166452
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 11.5,
+        "widthMetres": 11.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.89889224,
+          52.37166452
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012171633 (3DBAG CC BY 4.0, BAG CC0: Kloveniersburgwal 26) in native east/south metres (scripts/landmarks/kleine-trippenhuis-footprints.json, bag-shell-prepare.ts); the front read from the Gemeente Amsterdam panoramas TMX7316010203-002973_pano_0000_000115 (2023-02-20, across the canal) and TMX7316010203-002987_pano_0001_000081 (2023-03-06, near), rectified onto the BAG front (CC BY 4.0), heights from the pavement. Rijksmonument 3026. Per wall in scripts/landmarks/kleine-trippenhuis-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13,
+      "galleryView": {
+        "theta": 1.1,
+        "phi": 1.2
+      },
+      "bagYear": 1696,
+      "materialOverrides": {
+        "stone": "#e9e6dc",
+        "white": "#e9e6dc",
+        "brick": "#7a4a3c",
+        "glass": "#2f3a44",
+        "dark": "#2a2d30",
+        "slate": "#55595b",
+        "concrete": "#7d7975"
+      },
+      "attribution": {
+        "title": "Kleine Trippenhuis, Kloveniersburgwal 26, Amsterdam: very narrow pilaster front under a sculpted curved crown (1696; rijksmonument 3026)",
+        "author": "Map Recall",
+        "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/3026",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012171633 (CC0): the white-painted 2.4 m front with pilaster strips and acanthus drops, two sash windows of small panes, the shop front, the ledge and the curved crown with the arch, year tablet, oculus, garland, sphinxes and crowning group. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8989262,
+              52.3716909
+            ],
+            [
+              4.898865,
+              52.3717125
+            ],
+            [
+              4.8988598,
+              52.3717068
+            ],
+            [
+              4.8988558,
+              52.3717081
+            ],
+            [
+              4.8988112,
+              52.3716613
+            ],
+            [
+              4.8988161,
+              52.3716595
+            ],
+            [
+              4.8989581,
+              52.3716101
+            ],
+            [
+              4.8989592,
+              52.3716097
+            ],
+            [
+              4.8989764,
+              52.3716289
+            ],
+            [
+              4.8988946,
+              52.3716574
+            ],
+            [
+              4.8989262,
+              52.3716909
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.525000095367432,
+          -5.9604645663569045e-9,
+          -5.3480000495910645
+        ],
+        "max": [
+          5.973775863647461,
+          12.149999618530273,
+          6.287573337554932
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89889224,
+          52.37166452
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 11.635573387145996,
+        "heightMetres": 12.149999624490738,
+        "depthMetres": 11.498775959014893,
+        "depthCoverage": 1.0266764249120441
+      },
+      "triangles": 2560,
+      "bytes": 41648,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
