@@ -1,0 +1,239 @@
+{
+ "street": "Jacob Burggraafstraat",
+ "seed": "0363100012180560",
+ "members": [
+  "0363100012180560",
+  "0363100012180559",
+  "0363100012170597",
+  "0363100012170654"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170653 24.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164930",
+   "reason": "frontage 103.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012164931",
+   "reason": "frontage 106.0 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012164932",
+   "reason": "frontage 102.0 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012169288",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012169343",
+   "reason": "frontage 47.8 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012169751",
+   "reason": "frontage 130.9 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170383",
+   "reason": "frontage 90.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170385",
+   "reason": "frontage 90.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170386",
+   "reason": "frontage 90.3 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170387",
+   "reason": "frontage 90.3 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170388",
+   "reason": "frontage 53.6 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170389",
+   "reason": "frontage 98.9 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170390",
+   "reason": "frontage 97.9 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170391",
+   "reason": "frontage 55.2 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170392",
+   "reason": "frontage 71.6 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170599",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170655",
+   "reason": "frontage 91.6 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170656",
+   "reason": "frontage 64.1 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180549",
+   "reason": "frontage 52.0 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180554",
+   "reason": "frontage 90.3 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180555",
+   "reason": "frontage 53.8 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180561",
+   "reason": "frontage 63.5 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180575",
+   "reason": "frontage 90.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180577",
+   "reason": "frontage 90.7 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180578",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180582",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180583",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180591",
+   "reason": "frontage 97.2 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012180592",
+   "reason": "frontage 96.5 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181437",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181491",
+   "reason": "no frontage on Jacob Burggraafstraat: No footprint edge faces Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181600",
+   "reason": "frontage 92.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181601",
+   "reason": "frontage 91.7 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181602",
+   "reason": "frontage 64.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181603",
+   "reason": "frontage 63.0 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181663",
+   "reason": "frontage 64.4 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012181664",
+   "reason": "frontage 91.6 m from Jacob Burggraafstraat"
+  },
+  {
+   "pandId": "0363100012170595",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170596",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170598",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181433",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181434",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180560",
+   "alongM": 0,
+   "widthM": 17.18,
+   "eavesM": 11.67,
+   "roofMaxM": 11.69,
+   "storeys3dbag": 4,
+   "builtYear": 1990,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180559",
+   "alongM": 16.84,
+   "widthM": 16.5,
+   "eavesM": 11.38,
+   "roofMaxM": 14.08,
+   "storeys3dbag": 4,
+   "builtYear": 1990,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170597",
+   "alongM": 33.34,
+   "widthM": 16.5,
+   "eavesM": 11.28,
+   "roofMaxM": 14.04,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170654",
+   "alongM": 51.36,
+   "widthM": 6.16,
+   "eavesM": 11.3,
+   "roofMaxM": 14.06,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

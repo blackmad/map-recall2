@@ -1,0 +1,323 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170720",
+   "addresses": [
+    "Sarphatistraat 586",
+    "Sarphatistraat 588",
+    "Sarphatistraat 590A",
+    "Sarphatistraat 590B",
+    "Sarphatistraat 592",
+    "Sarphatistraat 594"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 592",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000804771"
+    },
+    {
+     "address": "Sarphatistraat 594",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000804772"
+    },
+    {
+     "address": "Sarphatistraat 586",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000804773"
+    },
+    {
+     "address": "Sarphatistraat 588",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000804774"
+    },
+    {
+     "address": "Sarphatistraat 590A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000970666"
+    },
+    {
+     "address": "Sarphatistraat 590B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000970667"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180678",
+   "addresses": [
+    "Sarphatistraat 578",
+    "Sarphatistraat 580",
+    "Sarphatistraat 582"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 578",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000804769"
+    },
+    {
+     "address": "Sarphatistraat 582",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001017741"
+    },
+    {
+     "address": "Sarphatistraat 580",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000804770"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180672",
+   "addresses": [
+    "Sarphatistraat 570",
+    "Sarphatistraat 572A",
+    "Sarphatistraat 572",
+    "Sarphatistraat 574",
+    "Sarphatistraat 576"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 574",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000804763"
+    },
+    {
+     "address": "Sarphatistraat 576",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000804764"
+    },
+    {
+     "address": "Sarphatistraat 572A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012566721"
+    },
+    {
+     "address": "Sarphatistraat 570",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001020232"
+    },
+    {
+     "address": "Sarphatistraat 572",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000804766"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180671",
+   "addresses": [
+    "Sarphatistraat 562",
+    "Sarphatistraat 564",
+    "Sarphatistraat 566",
+    "Sarphatistraat 568"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 562",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000804758"
+    },
+    {
+     "address": "Sarphatistraat 564",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000804759"
+    },
+    {
+     "address": "Sarphatistraat 566",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000804760"
+    },
+    {
+     "address": "Sarphatistraat 568",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000804761"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180670",
+   "addresses": [
+    "Sarphatistraat 554",
+    "Sarphatistraat 556",
+    "Sarphatistraat 558",
+    "Sarphatistraat 560"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 560",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000804754"
+    },
+    {
+     "address": "Sarphatistraat 558",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000804755"
+    },
+    {
+     "address": "Sarphatistraat 554",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000804756"
+    },
+    {
+     "address": "Sarphatistraat 556",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000804757"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2467871998,
+     "lngLat": [
+      4.9206718,
+      52.3643552
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "54",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180677",
+   "addresses": [
+    "Sarphatistraat 546",
+    "Sarphatistraat 548",
+    "Sarphatistraat 550",
+    "Sarphatistraat 552"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 548",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000804750"
+    },
+    {
+     "address": "Sarphatistraat 550",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000804751"
+    },
+    {
+     "address": "Sarphatistraat 552",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000804752"
+    },
+    {
+     "address": "Sarphatistraat 546",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000996328"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180669",
+   "addresses": [
+    "Sarphatistraat 540",
+    "Sarphatistraat 542",
+    "Sarphatistraat 544"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 540",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000804746"
+    },
+    {
+     "address": "Sarphatistraat 542",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000804747"
+    },
+    {
+     "address": "Sarphatistraat 544",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000968614"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170718",
+   "addresses": [
+    "Sarphatistraat 534",
+    "Sarphatistraat 536",
+    "Sarphatistraat 538"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 536",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000804742"
+    },
+    {
+     "address": "Sarphatistraat 538",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000804743"
+    },
+    {
+     "address": "Sarphatistraat 534",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000996987"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

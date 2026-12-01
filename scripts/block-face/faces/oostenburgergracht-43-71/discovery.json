@@ -1,0 +1,189 @@
+{
+ "street": "Oostenburgergracht",
+ "seed": "0363100012170525",
+ "members": [
+  "0363100012170525",
+  "0363100012181505",
+  "0363100012170532",
+  "0363100012170529",
+  "0363100012170531",
+  "0363100012170526"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012245785 39.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012253740 44.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169286",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012170525"
+  },
+  {
+   "pandId": "0363100012170271",
+   "reason": "frontage 98.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170527",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012170526"
+  },
+  {
+   "pandId": "0363100012170528",
+   "reason": "frontage 34.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181504",
+   "reason": "frontage 58.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181510",
+   "reason": "frontage 43.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170537",
+   "reason": "frontage 99.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170582",
+   "reason": "frontage 132.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180532",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012180537"
+  },
+  {
+   "pandId": "0363100012181506",
+   "reason": "frontage 104.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181507",
+   "reason": "frontage 88.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181508",
+   "reason": "frontage 67.7 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181509",
+   "reason": "frontage 74.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245784",
+   "reason": "frontage 65.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245786",
+   "reason": "frontage 35.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245787",
+   "reason": "frontage 43.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245788",
+   "reason": "frontage 48.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245789",
+   "reason": "frontage 53.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245791",
+   "reason": "frontage 57.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245792",
+   "reason": "frontage 58.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245793",
+   "reason": "frontage 75.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245794",
+   "reason": "frontage 80.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245795",
+   "reason": "frontage 86.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245808",
+   "reason": "frontage 58.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245810",
+   "reason": "frontage 43.3 m from Oostenburgergracht"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170525",
+   "alongM": 0,
+   "widthM": 5.49,
+   "eavesM": 12.97,
+   "roofMaxM": 13.04,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181505",
+   "alongM": 9.53,
+   "widthM": 13.57,
+   "eavesM": 13.02,
+   "roofMaxM": 13.03,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170532",
+   "alongM": 22.18,
+   "widthM": 11.73,
+   "eavesM": 13.06,
+   "roofMaxM": 13.08,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170529",
+   "alongM": 30,
+   "widthM": 4.14,
+   "eavesM": 12.56,
+   "roofMaxM": 12.75,
+   "storeys3dbag": 4,
+   "builtYear": 1927,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170531",
+   "alongM": 35.08,
+   "widthM": 6.01,
+   "eavesM": 11.7,
+   "roofMaxM": 15.45,
+   "storeys3dbag": 4,
+   "builtYear": 1878,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170526",
+   "alongM": 47.16,
+   "widthM": 18.14,
+   "eavesM": 12.11,
+   "roofMaxM": 14.94,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

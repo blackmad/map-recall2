@@ -1,0 +1,133 @@
+{
+ "street": "Compagniestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170587",
+   "addresses": [
+    "Compagniestraat 25",
+    "Compagniestraat 27",
+    "Compagniestraat 29",
+    "Compagniestraat 31",
+    "Compagniestraat 33",
+    "Compagniestraat 35",
+    "Compagniestraat 37",
+    "Compagniestraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Compagniestraat 29",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923531"
+    },
+    {
+     "address": "Compagniestraat 31",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923533"
+    },
+    {
+     "address": "Compagniestraat 33",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923535"
+    },
+    {
+     "address": "Compagniestraat 35",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923537"
+    },
+    {
+     "address": "Compagniestraat 37",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923539"
+    },
+    {
+     "address": "Compagniestraat 39",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923541"
+    },
+    {
+     "address": "Compagniestraat 25",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923527"
+    },
+    {
+     "address": "Compagniestraat 27",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923529"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180783",
+   "addresses": [
+    "Compagniestraat 41",
+    "Compagniestraat 43",
+    "Compagniestraat 45",
+    "Compagniestraat 47",
+    "Compagniestraat 49",
+    "Compagniestraat 51",
+    "Compagniestraat 53",
+    "Compagniestraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Compagniestraat 41",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923543"
+    },
+    {
+     "address": "Compagniestraat 43",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923545"
+    },
+    {
+     "address": "Compagniestraat 45",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923547"
+    },
+    {
+     "address": "Compagniestraat 47",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923549"
+    },
+    {
+     "address": "Compagniestraat 51",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923553"
+    },
+    {
+     "address": "Compagniestraat 53",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923555"
+    },
+    {
+     "address": "Compagniestraat 55",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923557"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

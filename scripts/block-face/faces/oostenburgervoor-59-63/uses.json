@@ -1,0 +1,252 @@
+{
+ "street": "Oostenburgervoorstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181586",
+   "addresses": [
+    "Oostenburgervoorstraat 59",
+    "Oostenburgervoorstraat 59A",
+    "Oostenburgervoorstraat 59C",
+    "Oostenburgervoorstraat 59B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000618766"
+    },
+    {
+     "address": "Oostenburgervoorstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010011259001"
+    },
+    {
+     "address": "Oostenburgervoorstraat 59C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010011259003"
+    },
+    {
+     "address": "Oostenburgervoorstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011259002"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181595",
+   "addresses": [
+    "Oostenburgervoorstraat 61",
+    "Oostenburgervoorstraat 61A",
+    "Oostenburgervoorstraat 61B",
+    "Oostenburgervoorstraat 61C",
+    "Oostenburgervoorstraat 61D",
+    "Oostenburgervoorstraat 61E",
+    "Oostenburgervoorstraat 61F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011259004"
+    },
+    {
+     "address": "Oostenburgervoorstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011259005"
+    },
+    {
+     "address": "Oostenburgervoorstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011259006"
+    },
+    {
+     "address": "Oostenburgervoorstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010011259007"
+    },
+    {
+     "address": "Oostenburgervoorstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011259008"
+    },
+    {
+     "address": "Oostenburgervoorstraat 61F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011259009"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012246527",
+   "addresses": [
+    "Oostenburgervoorstraat 63",
+    "Oostenburgervoorstraat 63A",
+    "Oostenburgervoorstraat 63B",
+    "Oostenburgervoorstraat 63C",
+    "Oostenburgervoorstraat 63D",
+    "Oostenburgervoorstraat 63E",
+    "Oostenburgervoorstraat 63F",
+    "Oostenburgervoorstraat 63G",
+    "Oostenburgervoorstraat 63H",
+    "Oostenburgervoorstraat 63K",
+    "Oostenburgervoorstraat 65A",
+    "Oostenburgervoorstraat 65B",
+    "Oostenburgervoorstraat 65C",
+    "Oostenburgervoorstraat 65D",
+    "Oostenburgervoorstraat 65E",
+    "Oostenburgervoorstraat 65F",
+    "Oostenburgervoorstraat 65G",
+    "Oostenburgervoorstraat 67",
+    "Oostenburgervoorstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 63",
+     "use": "industriefunctie",
+     "areaM2": 236,
+     "bagId": "0363010000762693"
+    },
+    {
+     "address": "Oostenburgervoorstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000762694"
+    },
+    {
+     "address": "Oostenburgervoorstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000762697"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012098809"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012098810"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012098811"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012098812"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012098813"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012098814"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65F",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012098815"
+    },
+    {
+     "address": "Oostenburgervoorstraat 65G",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012098816"
+    },
+    {
+     "address": "Oostenburgervoorstraat 67",
+     "use": "industriefunctie",
+     "areaM2": 125,
+     "bagId": "0363010012098817"
+    },
+    {
+     "address": "Oostenburgervoorstraat 69",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012098818"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012101424"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012101425"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012101426"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012101428"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012101429"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63G",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012101430"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012101431"
+    },
+    {
+     "address": "Oostenburgervoorstraat 63K",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012101432"
+    }
+   ],
+   "units": 29,
+   "osm": []
+  }
+ ]
+}

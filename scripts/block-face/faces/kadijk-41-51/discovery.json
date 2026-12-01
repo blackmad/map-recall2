@@ -1,0 +1,368 @@
+{
+ "street": "Laagte Kadijk",
+ "seed": "0363100012181551",
+ "members": [
+  "0363100012181551",
+  "0363100012181558",
+  "0363100012239313"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181551 (face continues: 181550)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012239313 (face continues: 239314 239315 239316 239317 239318 239319 239320)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165550",
+   "reason": "frontage 54.7 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169719",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012186193"
+  },
+  {
+   "pandId": "0363100012169720",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012186193"
+  },
+  {
+   "pandId": "0363100012170839",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012186193"
+  },
+  {
+   "pandId": "0363100012181166",
+   "reason": "frontage 30.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181169",
+   "reason": "frontage 32.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181170",
+   "reason": "frontage 35.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181171",
+   "reason": "frontage 34.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181172",
+   "reason": "frontage 34.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181261",
+   "reason": "no frontage on Laagte Kadijk: No footprint edge faces Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181540",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181546"
+  },
+  {
+   "pandId": "0363100012181541",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181544"
+  },
+  {
+   "pandId": "0363100012181542",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181549"
+  },
+  {
+   "pandId": "0363100012181543",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181559"
+  },
+  {
+   "pandId": "0363100012181545",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012186193"
+  },
+  {
+   "pandId": "0363100012181547",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181548"
+  },
+  {
+   "pandId": "0363100012164983",
+   "reason": "frontage 77.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169721",
+   "reason": "frontage 31.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169722",
+   "reason": "frontage 36.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169723",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012169724"
+  },
+  {
+   "pandId": "0363100012169725",
+   "reason": "frontage 56.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169727",
+   "reason": "frontage 32.1 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169728",
+   "reason": "frontage 59.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012169729",
+   "reason": "frontage 99.7 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012170233",
+   "reason": "frontage 63.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012170234",
+   "reason": "frontage 31.0 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012170235",
+   "reason": "frontage 56.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181224",
+   "reason": "frontage 32.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181226",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181150"
+  },
+  {
+   "pandId": "0363100012181227",
+   "reason": "frontage 31.1 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181228",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181150"
+  },
+  {
+   "pandId": "0363100012181252",
+   "reason": "frontage 50.1 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181253",
+   "reason": "frontage 46.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181255",
+   "reason": "frontage 30.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181256",
+   "reason": "frontage 55.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181257",
+   "reason": "frontage 30.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181258",
+   "reason": "frontage 31.0 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181259",
+   "reason": "frontage 30.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181262",
+   "reason": "frontage 92.0 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181552",
+   "reason": "frontage 50.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012185600",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012185688"
+  },
+  {
+   "pandId": "0363100012185601",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012185600"
+  },
+  {
+   "pandId": "0363100012185688",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012186193"
+  },
+  {
+   "pandId": "0363100012181553",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181550"
+  },
+  {
+   "pandId": "0363100012181554",
+   "reason": "sightline to Laagte Kadijk crosses 0363100012181550"
+  },
+  {
+   "pandId": "0363100012181555",
+   "reason": "frontage 32.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181556",
+   "reason": "frontage 36.7 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181557",
+   "reason": "frontage 31.0 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181623",
+   "reason": "frontage 100.9 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181624",
+   "reason": "frontage 59.7 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181625",
+   "reason": "frontage 59.9 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181626",
+   "reason": "frontage 84.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181627",
+   "reason": "frontage 32.4 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181628",
+   "reason": "frontage 32.4 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181629",
+   "reason": "frontage 32.7 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181630",
+   "reason": "frontage 32.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181631",
+   "reason": "frontage 33.7 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181632",
+   "reason": "frontage 33.4 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181633",
+   "reason": "frontage 33.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181634",
+   "reason": "frontage 35.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181635",
+   "reason": "frontage 33.8 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181636",
+   "reason": "frontage 32.1 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181637",
+   "reason": "frontage 33.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181638",
+   "reason": "frontage 59.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181639",
+   "reason": "frontage 59.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181640",
+   "reason": "frontage 59.6 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181641",
+   "reason": "frontage 59.4 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181714",
+   "reason": "frontage 57.3 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181715",
+   "reason": "frontage 36.5 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181716",
+   "reason": "frontage 57.0 m from Laagte Kadijk"
+  },
+  {
+   "pandId": "0363100012181544",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181548",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181549",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181559",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012186193",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241780",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181551",
+   "alongM": 0,
+   "widthM": 12.49,
+   "eavesM": 7.33,
+   "roofMaxM": 7.44,
+   "storeys3dbag": 3,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181558",
+   "alongM": 9.93,
+   "widthM": 7.38,
+   "eavesM": 7.25,
+   "roofMaxM": 7.32,
+   "storeys3dbag": 3,
+   "builtYear": 2001,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012239313",
+   "alongM": 24.05,
+   "widthM": 4.96,
+   "eavesM": 7.14,
+   "roofMaxM": 7.2,
+   "storeys3dbag": 3,
+   "builtYear": 2011,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

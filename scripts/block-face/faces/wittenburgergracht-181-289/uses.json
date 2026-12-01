@@ -1,0 +1,452 @@
+{
+ "street": "Wittenburgergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180570",
+   "addresses": [
+    "Wittenburgergracht 181",
+    "Wittenburgergracht 183",
+    "Wittenburgergracht 185A",
+    "Wittenburgergracht 185",
+    "Wittenburgergracht 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 187",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000875128"
+    },
+    {
+     "address": "Wittenburgergracht 181",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000875125"
+    },
+    {
+     "address": "Wittenburgergracht 185A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012167898"
+    },
+    {
+     "address": "Wittenburgergracht 185",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000875127"
+    },
+    {
+     "address": "Wittenburgergracht 183",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000875126"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12725806112,
+     "lngLat": [
+      4.9196393,
+      52.3697142
+     ],
+     "tags": {
+      "name": "Fantastic Frank",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180569",
+   "addresses": [
+    "Wittenburgergracht 189",
+    "Wittenburgergracht 191",
+    "Wittenburgergracht 195"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 189",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000875129"
+    },
+    {
+     "address": "Wittenburgergracht 191",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000962661"
+    },
+    {
+     "address": "Wittenburgergracht 195",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000977400"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12070318556,
+     "lngLat": [
+      4.9197093,
+      52.3696928
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "healthcare": "counselling",
+      "name": "Black Rabbit"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180567",
+   "addresses": [
+    "Wittenburgergracht 197",
+    "Wittenburgergracht 199",
+    "Wittenburgergracht 201",
+    "Wittenburgergracht 205",
+    "Wittenburgergracht 207",
+    "Wittenburgergracht 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 199",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000875130"
+    },
+    {
+     "address": "Wittenburgergracht 201",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000875131"
+    },
+    {
+     "address": "Wittenburgergracht 197",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010000941728"
+    },
+    {
+     "address": "Wittenburgergracht 207",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001004557"
+    },
+    {
+     "address": "Wittenburgergracht 205",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000875132"
+    },
+    {
+     "address": "Wittenburgergracht 209",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875133"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180568",
+   "addresses": [
+    "Wittenburgergracht 213",
+    "Wittenburgergracht 215",
+    "Wittenburgergracht 217",
+    "Wittenburgergracht 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 213",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875134"
+    },
+    {
+     "address": "Wittenburgergracht 219",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000875137"
+    },
+    {
+     "address": "Wittenburgergracht 215",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000875135"
+    },
+    {
+     "address": "Wittenburgergracht 217",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000875136"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180565",
+   "addresses": [
+    "Wittenburgergracht 221",
+    "Wittenburgergracht 223",
+    "Wittenburgergracht 225",
+    "Wittenburgergracht 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 227",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875140"
+    },
+    {
+     "address": "Wittenburgergracht 225",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945404"
+    },
+    {
+     "address": "Wittenburgergracht 221",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875138"
+    },
+    {
+     "address": "Wittenburgergracht 223",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000875139"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180566",
+   "addresses": [
+    "Wittenburgergracht 233",
+    "Wittenburgergracht 235",
+    "Wittenburgergracht 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 233",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000875141"
+    },
+    {
+     "address": "Wittenburgergracht 235",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000990837"
+    },
+    {
+     "address": "Wittenburgergracht 237",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000990838"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180564",
+   "addresses": [
+    "Wittenburgergracht 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 239",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 396,
+     "bagId": "0363010000962662"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170326",
+   "addresses": [
+    "Wittenburgergracht 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 251",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000875143"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170325",
+   "addresses": [
+    "Wittenburgergracht 253",
+    "Wittenburgergracht 255",
+    "Wittenburgergracht 257",
+    "Wittenburgergracht 259",
+    "Wittenburgergracht 265",
+    "Wittenburgergracht 267",
+    "Wittenburgergracht 269",
+    "Wittenburgergracht 271"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 257",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000875149"
+    },
+    {
+     "address": "Wittenburgergracht 259",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000875150"
+    },
+    {
+     "address": "Wittenburgergracht 269",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001001739"
+    },
+    {
+     "address": "Wittenburgergracht 267",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010001001740"
+    },
+    {
+     "address": "Wittenburgergracht 271",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010001001743"
+    },
+    {
+     "address": "Wittenburgergracht 265-OV",
+     "use": "industriefunctie",
+     "areaM2": 36,
+     "bagId": "0363010001014474"
+    },
+    {
+     "address": "Wittenburgergracht 253",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000875144"
+    },
+    {
+     "address": "Wittenburgergracht 255",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000875145"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170323",
+   "addresses": [
+    "Wittenburgergracht 273",
+    "Wittenburgergracht 275",
+    "Wittenburgergracht 277",
+    "Wittenburgergracht 279"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 277",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000875153"
+    },
+    {
+     "address": "Wittenburgergracht 279",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000875154"
+    },
+    {
+     "address": "Wittenburgergracht 275",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000875152"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170278",
+   "addresses": [
+    "Wittenburgergracht 283",
+    "Wittenburgergracht 285",
+    "Wittenburgergracht 287",
+    "Wittenburgergracht 289"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 283",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000875155"
+    },
+    {
+     "address": "Wittenburgergracht 285",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875156"
+    },
+    {
+     "address": "Wittenburgergracht 287",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875157"
+    },
+    {
+     "address": "Wittenburgergracht 289",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000875158"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12725715045,
+     "lngLat": [
+      4.9204366,
+      52.3694486
+     ],
+     "tags": {
+      "name": "Lampen en Bollen",
+      "shop": "lighting"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  }
+ ]
+}

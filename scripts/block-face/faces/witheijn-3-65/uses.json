@@ -1,0 +1,269 @@
+{
+ "street": "Jan Witheijnstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181664",
+   "addresses": [
+    "Jan Witheijnstraat 3",
+    "Jan Witheijnstraat 5",
+    "Jan Witheijnstraat 7",
+    "Jan Witheijnstraat 9",
+    "Jan Witheijnstraat 11",
+    "Jan Witheijnstraat 13",
+    "Jan Witheijnstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Witheijnstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000934036"
+    },
+    {
+     "address": "Jan Witheijnstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000934038"
+    },
+    {
+     "address": "Jan Witheijnstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934040"
+    },
+    {
+     "address": "Jan Witheijnstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000934042"
+    },
+    {
+     "address": "Jan Witheijnstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934044"
+    },
+    {
+     "address": "Jan Witheijnstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000934046"
+    },
+    {
+     "address": "Jan Witheijnstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934048"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170655",
+   "addresses": [
+    "Jan Witheijnstraat 17",
+    "Jan Witheijnstraat 19",
+    "Jan Witheijnstraat 21",
+    "Jan Witheijnstraat 23",
+    "Jan Witheijnstraat 25",
+    "Jan Witheijnstraat 27",
+    "Jan Witheijnstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Witheijnstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000934050"
+    },
+    {
+     "address": "Jan Witheijnstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934052"
+    },
+    {
+     "address": "Jan Witheijnstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934054"
+    },
+    {
+     "address": "Jan Witheijnstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934056"
+    },
+    {
+     "address": "Jan Witheijnstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934058"
+    },
+    {
+     "address": "Jan Witheijnstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934060"
+    },
+    {
+     "address": "Jan Witheijnstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934062"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181601",
+   "addresses": [
+    "Jan Witheijnstraat 31",
+    "Jan Witheijnstraat 33",
+    "Jan Witheijnstraat 35",
+    "Jan Witheijnstraat 37",
+    "Jan Witheijnstraat 39",
+    "Jan Witheijnstraat 41",
+    "Jan Witheijnstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Witheijnstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000934064"
+    },
+    {
+     "address": "Jan Witheijnstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934066"
+    },
+    {
+     "address": "Jan Witheijnstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934068"
+    },
+    {
+     "address": "Jan Witheijnstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934070"
+    },
+    {
+     "address": "Jan Witheijnstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934072"
+    },
+    {
+     "address": "Jan Witheijnstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934074"
+    },
+    {
+     "address": "Jan Witheijnstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934076"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181600",
+   "addresses": [
+    "Jan Witheijnstraat 45",
+    "Jan Witheijnstraat 47",
+    "Jan Witheijnstraat 49",
+    "Jan Witheijnstraat 51",
+    "Jan Witheijnstraat 53",
+    "Jan Witheijnstraat 55",
+    "Jan Witheijnstraat 57",
+    "Jan Witheijnstraat 59",
+    "Jan Witheijnstraat 61",
+    "Jan Witheijnstraat 63",
+    "Jan Witheijnstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Witheijnstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934078"
+    },
+    {
+     "address": "Jan Witheijnstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934080"
+    },
+    {
+     "address": "Jan Witheijnstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934084"
+    },
+    {
+     "address": "Jan Witheijnstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934086"
+    },
+    {
+     "address": "Jan Witheijnstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934088"
+    },
+    {
+     "address": "Jan Witheijnstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934090"
+    },
+    {
+     "address": "Jan Witheijnstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000934092"
+    },
+    {
+     "address": "Jan Witheijnstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000934094"
+    },
+    {
+     "address": "Jan Witheijnstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000934096"
+    },
+    {
+     "address": "Jan Witheijnstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000934098"
+    },
+    {
+     "address": "Jan Witheijnstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000934082"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

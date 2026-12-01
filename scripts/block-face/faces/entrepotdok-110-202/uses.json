@@ -1,0 +1,696 @@
+{
+ "street": "Entrepotdok",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170868",
+   "addresses": [
+    "Entrepotdok 110",
+    "Entrepotdok 111",
+    "Entrepotdok 112",
+    "Entrepotdok 113",
+    "Entrepotdok 114",
+    "Entrepotdok 115",
+    "Entrepotdok 116",
+    "Entrepotdok 117",
+    "Entrepotdok 118",
+    "Entrepotdok 119",
+    "Entrepotdok 120",
+    "Entrepotdok 121",
+    "Entrepotdok 122",
+    "Entrepotdok 123",
+    "Entrepotdok 124",
+    "Entrepotdok 125",
+    "Entrepotdok 126",
+    "Entrepotdok 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Entrepotdok 110",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001004926"
+    },
+    {
+     "address": "Entrepotdok 111",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001004933"
+    },
+    {
+     "address": "Entrepotdok 112",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001004937"
+    },
+    {
+     "address": "Entrepotdok 113",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004940"
+    },
+    {
+     "address": "Entrepotdok 114",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001004943"
+    },
+    {
+     "address": "Entrepotdok 115",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004945"
+    },
+    {
+     "address": "Entrepotdok 116",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004946"
+    },
+    {
+     "address": "Entrepotdok 117",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004948"
+    },
+    {
+     "address": "Entrepotdok 118",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004949"
+    },
+    {
+     "address": "Entrepotdok 119",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004951"
+    },
+    {
+     "address": "Entrepotdok 120",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004953"
+    },
+    {
+     "address": "Entrepotdok 121",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001004955"
+    },
+    {
+     "address": "Entrepotdok 122",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001004957"
+    },
+    {
+     "address": "Entrepotdok 123",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001004959"
+    },
+    {
+     "address": "Entrepotdok 124",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001004961"
+    },
+    {
+     "address": "Entrepotdok 125",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001004963"
+    },
+    {
+     "address": "Entrepotdok 126",
+     "use": "woonfunctie",
+     "areaM2": 211,
+     "bagId": "0363010001004965"
+    },
+    {
+     "address": "Entrepotdok 127",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001004968"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180530",
+   "addresses": [
+    "Entrepotdok 128",
+    "Entrepotdok 129",
+    "Entrepotdok 130",
+    "Entrepotdok 131",
+    "Entrepotdok 132",
+    "Entrepotdok 133",
+    "Entrepotdok 134",
+    "Entrepotdok 135",
+    "Entrepotdok 136",
+    "Entrepotdok 137",
+    "Entrepotdok 138",
+    "Entrepotdok 139",
+    "Entrepotdok 140",
+    "Entrepotdok 141",
+    "Entrepotdok 142",
+    "Entrepotdok 143",
+    "Entrepotdok 144",
+    "Entrepotdok 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Entrepotdok 134",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005017"
+    },
+    {
+     "address": "Entrepotdok 135",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005018"
+    },
+    {
+     "address": "Entrepotdok 136",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005019"
+    },
+    {
+     "address": "Entrepotdok 137",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005021"
+    },
+    {
+     "address": "Entrepotdok 138",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005022"
+    },
+    {
+     "address": "Entrepotdok 139",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005023"
+    },
+    {
+     "address": "Entrepotdok 140",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001005024"
+    },
+    {
+     "address": "Entrepotdok 141",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001005025"
+    },
+    {
+     "address": "Entrepotdok 142",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001005026"
+    },
+    {
+     "address": "Entrepotdok 143",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001005027"
+    },
+    {
+     "address": "Entrepotdok 144",
+     "use": "woonfunctie",
+     "areaM2": 211,
+     "bagId": "0363010001005028"
+    },
+    {
+     "address": "Entrepotdok 145",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001005029"
+    },
+    {
+     "address": "Entrepotdok 128",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001004973"
+    },
+    {
+     "address": "Entrepotdok 130",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001004977"
+    },
+    {
+     "address": "Entrepotdok 129",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001004980"
+    },
+    {
+     "address": "Entrepotdok 131",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001004994"
+    },
+    {
+     "address": "Entrepotdok 132",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001004995"
+    },
+    {
+     "address": "Entrepotdok 133",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005016"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180528",
+   "addresses": [
+    "Entrepotdok 146",
+    "Entrepotdok 147",
+    "Entrepotdok 148",
+    "Entrepotdok 149",
+    "Entrepotdok 150",
+    "Entrepotdok 151",
+    "Entrepotdok 152",
+    "Entrepotdok 153",
+    "Entrepotdok 154",
+    "Entrepotdok 155",
+    "Entrepotdok 156",
+    "Entrepotdok 157",
+    "Entrepotdok 158",
+    "Entrepotdok 159",
+    "Entrepotdok 160",
+    "Entrepotdok 161",
+    "Entrepotdok 162",
+    "Entrepotdok 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Entrepotdok 146",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001005030"
+    },
+    {
+     "address": "Entrepotdok 147",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001005031"
+    },
+    {
+     "address": "Entrepotdok 148",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001005032"
+    },
+    {
+     "address": "Entrepotdok 149",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005033"
+    },
+    {
+     "address": "Entrepotdok 150",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001005034"
+    },
+    {
+     "address": "Entrepotdok 151",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005035"
+    },
+    {
+     "address": "Entrepotdok 152",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005038"
+    },
+    {
+     "address": "Entrepotdok 153",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001005041"
+    },
+    {
+     "address": "Entrepotdok 154",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005043"
+    },
+    {
+     "address": "Entrepotdok 155",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005047"
+    },
+    {
+     "address": "Entrepotdok 156",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005050"
+    },
+    {
+     "address": "Entrepotdok 157",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001005051"
+    },
+    {
+     "address": "Entrepotdok 158",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001005052"
+    },
+    {
+     "address": "Entrepotdok 159",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001005053"
+    },
+    {
+     "address": "Entrepotdok 160",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001005054"
+    },
+    {
+     "address": "Entrepotdok 161",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001005055"
+    },
+    {
+     "address": "Entrepotdok 162",
+     "use": "woonfunctie",
+     "areaM2": 211,
+     "bagId": "0363010001005056"
+    },
+    {
+     "address": "Entrepotdok 163",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001005058"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180529",
+   "addresses": [
+    "Entrepotdok 164",
+    "Entrepotdok 165",
+    "Entrepotdok 166",
+    "Entrepotdok 167",
+    "Entrepotdok 168",
+    "Entrepotdok 169",
+    "Entrepotdok 170",
+    "Entrepotdok 171",
+    "Entrepotdok 172",
+    "Entrepotdok 173",
+    "Entrepotdok 174",
+    "Entrepotdok 175",
+    "Entrepotdok 176",
+    "Entrepotdok 177",
+    "Entrepotdok 178",
+    "Entrepotdok 179",
+    "Entrepotdok 180",
+    "Entrepotdok 181",
+    "Entrepotdok 182",
+    "Entrepotdok 183",
+    "Entrepotdok 184",
+    "Entrepotdok 185",
+    "Entrepotdok 186",
+    "Entrepotdok 187",
+    "Entrepotdok 188",
+    "Entrepotdok 189",
+    "Entrepotdok 190",
+    "Entrepotdok 191",
+    "Entrepotdok 192",
+    "Entrepotdok 193",
+    "Entrepotdok 194",
+    "Entrepotdok 195",
+    "Entrepotdok 196",
+    "Entrepotdok 197",
+    "Entrepotdok 198",
+    "Entrepotdok 199",
+    "Entrepotdok 200",
+    "Entrepotdok 201",
+    "Entrepotdok 202"
+   ],
+   "groundUnits": [
+    {
+     "address": "Entrepotdok 164",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 300,
+     "bagId": "0363010001005059"
+    },
+    {
+     "address": "Entrepotdok 165",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010001005060"
+    },
+    {
+     "address": "Entrepotdok 166",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010001005061"
+    },
+    {
+     "address": "Entrepotdok 167",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001005062"
+    },
+    {
+     "address": "Entrepotdok 168",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001005063"
+    },
+    {
+     "address": "Entrepotdok 169",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010001005064"
+    },
+    {
+     "address": "Entrepotdok 170",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010001005065"
+    },
+    {
+     "address": "Entrepotdok 172",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001005067"
+    },
+    {
+     "address": "Entrepotdok 173",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010001005068"
+    },
+    {
+     "address": "Entrepotdok 174",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001005069"
+    },
+    {
+     "address": "Entrepotdok 175",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005070"
+    },
+    {
+     "address": "Entrepotdok 176",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005071"
+    },
+    {
+     "address": "Entrepotdok 177",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001005072"
+    },
+    {
+     "address": "Entrepotdok 178",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001005073"
+    },
+    {
+     "address": "Entrepotdok 179",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005074"
+    },
+    {
+     "address": "Entrepotdok 180",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005075"
+    },
+    {
+     "address": "Entrepotdok 181",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001005076"
+    },
+    {
+     "address": "Entrepotdok 182",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001005078"
+    },
+    {
+     "address": "Entrepotdok 183",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001005079"
+    },
+    {
+     "address": "Entrepotdok 184",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001005080"
+    },
+    {
+     "address": "Entrepotdok 185",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001005081"
+    },
+    {
+     "address": "Entrepotdok 186",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001005082"
+    },
+    {
+     "address": "Entrepotdok 187",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001005083"
+    },
+    {
+     "address": "Entrepotdok 188",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001005084"
+    },
+    {
+     "address": "Entrepotdok 189",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001005085"
+    },
+    {
+     "address": "Entrepotdok 191",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001005087"
+    },
+    {
+     "address": "Entrepotdok 192",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001005088"
+    },
+    {
+     "address": "Entrepotdok 195",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001005091"
+    },
+    {
+     "address": "Entrepotdok 196",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001005093"
+    },
+    {
+     "address": "Entrepotdok 198",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001005095"
+    },
+    {
+     "address": "Entrepotdok 199",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001005096"
+    },
+    {
+     "address": "Entrepotdok 202",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001005102"
+    },
+    {
+     "address": "Entrepotdok 200",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001005097"
+    },
+    {
+     "address": "Entrepotdok 201",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001005098"
+    },
+    {
+     "address": "Entrepotdok 190",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001005086"
+    },
+    {
+     "address": "Entrepotdok 193",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001005089"
+    },
+    {
+     "address": "Entrepotdok 194",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001005090"
+    },
+    {
+     "address": "Entrepotdok 197",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001005094"
+    },
+    {
+     "address": "Entrepotdok 171",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001005066"
+    }
+   ],
+   "units": 39,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "street": "Oostenburgerpark",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180744",
+   "addresses": [
+    "Oostenburgerpark 136",
+    "Oostenburgerpark 138",
+    "Oostenburgerpark 140",
+    "Oostenburgerpark 142",
+    "Oostenburgerpark 144",
+    "Oostenburgerpark 146",
+    "Oostenburgerpark 148",
+    "Oostenburgerpark 150",
+    "Oostenburgerpark 152",
+    "Oostenburgerpark 154A",
+    "Oostenburgerpark 154B",
+    "Oostenburgerpark 156",
+    "Oostenburgerpark 162",
+    "Oostenburgerpark 164",
+    "Oostenburgerpark 166",
+    "Oostenburgerpark 168",
+    "Oostenburgerpark 170",
+    "Oostenburgerpark 172",
+    "Oostenburgerpark 174",
+    "Oostenburgerpark 176",
+    "Oostenburgerpark 178"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgerpark 136",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000932897"
+    },
+    {
+     "address": "Oostenburgerpark 138",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000932898"
+    },
+    {
+     "address": "Oostenburgerpark 140",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000932899"
+    },
+    {
+     "address": "Oostenburgerpark 142",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000932900"
+    },
+    {
+     "address": "Oostenburgerpark 144",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000932901"
+    },
+    {
+     "address": "Oostenburgerpark 146",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000932902"
+    },
+    {
+     "address": "Oostenburgerpark 150",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000932904"
+    },
+    {
+     "address": "Oostenburgerpark 152",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000932905"
+    },
+    {
+     "address": "Oostenburgerpark 156",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000932907"
+    },
+    {
+     "address": "Oostenburgerpark 162",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000932908"
+    },
+    {
+     "address": "Oostenburgerpark 164",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000932909"
+    },
+    {
+     "address": "Oostenburgerpark 166",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000932910"
+    },
+    {
+     "address": "Oostenburgerpark 168",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000932911"
+    },
+    {
+     "address": "Oostenburgerpark 170",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000932912"
+    },
+    {
+     "address": "Oostenburgerpark 172",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000932913"
+    },
+    {
+     "address": "Oostenburgerpark 174",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000932914"
+    },
+    {
+     "address": "Oostenburgerpark 176",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000932915"
+    },
+    {
+     "address": "Oostenburgerpark 178",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000932916"
+    },
+    {
+     "address": "Oostenburgerpark 154A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010002005408"
+    },
+    {
+     "address": "Oostenburgerpark 154B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010003763934"
+    },
+    {
+     "address": "Oostenburgerpark 148",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000932903"
+    }
+   ],
+   "units": 21,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169763",
+   "addresses": [
+    "Oostenburgerpark 114",
+    "Oostenburgerpark 116",
+    "Oostenburgerpark 118",
+    "Oostenburgerpark 120",
+    "Oostenburgerpark 122",
+    "Oostenburgerpark 124",
+    "Oostenburgerpark 126",
+    "Oostenburgerpark 128",
+    "Oostenburgerpark 130",
+    "Oostenburgerpark 132A",
+    "Oostenburgerpark 132B",
+    "Oostenburgerpark 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgerpark 114",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000932880"
+    },
+    {
+     "address": "Oostenburgerpark 116",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932881"
+    },
+    {
+     "address": "Oostenburgerpark 118",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000932882"
+    },
+    {
+     "address": "Oostenburgerpark 120",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000932883"
+    },
+    {
+     "address": "Oostenburgerpark 122",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000932884"
+    },
+    {
+     "address": "Oostenburgerpark 124",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000932885"
+    },
+    {
+     "address": "Oostenburgerpark 126",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000932886"
+    },
+    {
+     "address": "Oostenburgerpark 128",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000932887"
+    },
+    {
+     "address": "Oostenburgerpark 130",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000932888"
+    },
+    {
+     "address": "Oostenburgerpark 134",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000932896"
+    },
+    {
+     "address": "Oostenburgerpark 132A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010002005407"
+    },
+    {
+     "address": "Oostenburgerpark 132B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003763933"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

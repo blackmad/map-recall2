@@ -1,0 +1,161 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170660",
+   "addresses": [
+    "Sarphatistraat 528",
+    "Sarphatistraat 530",
+    "Sarphatistraat 532"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 532",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000804737"
+    },
+    {
+     "address": "Sarphatistraat 530",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000804739"
+    },
+    {
+     "address": "Sarphatistraat 528",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000804738"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180657",
+   "addresses": [
+    "Sarphatistraat 522",
+    "Sarphatistraat 524",
+    "Sarphatistraat 526"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 522",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000804733"
+    },
+    {
+     "address": "Sarphatistraat 524",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000804734"
+    },
+    {
+     "address": "Sarphatistraat 526",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000804735"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180656",
+   "addresses": [
+    "Sarphatistraat 516",
+    "Sarphatistraat 518",
+    "Sarphatistraat 520"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 520",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000804730"
+    },
+    {
+     "address": "Sarphatistraat 516",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000804731"
+    },
+    {
+     "address": "Sarphatistraat 518",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000804732"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180658",
+   "addresses": [
+    "Sarphatistraat 510",
+    "Sarphatistraat 512",
+    "Sarphatistraat 514"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 510",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000804727"
+    },
+    {
+     "address": "Sarphatistraat 512",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000804728"
+    },
+    {
+     "address": "Sarphatistraat 514",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000804729"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251156412,
+     "lngLat": [
+      4.9200038,
+      52.3640109
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "510",
+      "addr:postcode": "1018AV",
+      "addr:street": "Sarphatistraat",
+      "amenity": "pub",
+      "check_date": "2026-06-19",
+      "contact:facebook": "https://www.facebook.com/degroeneolifantamsterdam/",
+      "contact:instagram": "https://www.instagram.com/degroeneolifantamsterdam/",
+      "food": "yes",
+      "name": "De Groene Olifant",
+      "opening_hours": "Mo-Th 15:00-01:00; Fr 15:00-02:00; Sa 11:00-02:00; Su 11:00-01:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 620 4904;+31 20 776 9596",
+      "toilets": "yes",
+      "toilets:menstrual_products": "no",
+      "toilets:wheelchair": "no",
+      "website": "https://www.degroeneolifant.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "street": "Buiten Kadijken",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170341",
+   "addresses": [
+    "Buiten Kadijken 3",
+    "Buiten Kadijken 5",
+    "Buiten Kadijken 7",
+    "Buiten Kadijken 9",
+    "Buiten Kadijken 11",
+    "Buiten Kadijken 13",
+    "Buiten Kadijken 15",
+    "Buiten Kadijken 17",
+    "Buiten Kadijken 19",
+    "Buiten Kadijken 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Kadijken 3",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000930722"
+    },
+    {
+     "address": "Buiten Kadijken 5",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000930723"
+    },
+    {
+     "address": "Buiten Kadijken 7",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000930724"
+    },
+    {
+     "address": "Buiten Kadijken 9",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930725"
+    },
+    {
+     "address": "Buiten Kadijken 11",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000930726"
+    },
+    {
+     "address": "Buiten Kadijken 13",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930727"
+    },
+    {
+     "address": "Buiten Kadijken 15",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000930728"
+    },
+    {
+     "address": "Buiten Kadijken 17",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930729"
+    },
+    {
+     "address": "Buiten Kadijken 19",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000930730"
+    },
+    {
+     "address": "Buiten Kadijken 21",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000930731"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170343",
+   "addresses": [
+    "Buiten Kadijken 23",
+    "Buiten Kadijken 25",
+    "Buiten Kadijken 27",
+    "Buiten Kadijken 29",
+    "Buiten Kadijken 31",
+    "Buiten Kadijken 33",
+    "Buiten Kadijken 35",
+    "Buiten Kadijken 37",
+    "Buiten Kadijken 39",
+    "Buiten Kadijken 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Kadijken 23",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000930732"
+    },
+    {
+     "address": "Buiten Kadijken 25",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000930733"
+    },
+    {
+     "address": "Buiten Kadijken 27",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000930734"
+    },
+    {
+     "address": "Buiten Kadijken 29",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930735"
+    },
+    {
+     "address": "Buiten Kadijken 31",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000930736"
+    },
+    {
+     "address": "Buiten Kadijken 33",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930737"
+    },
+    {
+     "address": "Buiten Kadijken 35",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000930738"
+    },
+    {
+     "address": "Buiten Kadijken 37",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930739"
+    },
+    {
+     "address": "Buiten Kadijken 39",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000930740"
+    },
+    {
+     "address": "Buiten Kadijken 41",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000930741"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180974",
+   "addresses": [
+    "Buiten Kadijken 43",
+    "Buiten Kadijken 45",
+    "Buiten Kadijken 47",
+    "Buiten Kadijken 49",
+    "Buiten Kadijken 51",
+    "Buiten Kadijken 53",
+    "Buiten Kadijken 55",
+    "Buiten Kadijken 57",
+    "Buiten Kadijken 59",
+    "Buiten Kadijken 61",
+    "Buiten Kadijken 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Kadijken 43",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000930742"
+    },
+    {
+     "address": "Buiten Kadijken 45",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000930743"
+    },
+    {
+     "address": "Buiten Kadijken 47",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000930744"
+    },
+    {
+     "address": "Buiten Kadijken 49",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930745"
+    },
+    {
+     "address": "Buiten Kadijken 51",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000930746"
+    },
+    {
+     "address": "Buiten Kadijken 53",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930747"
+    },
+    {
+     "address": "Buiten Kadijken 55",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000930748"
+    },
+    {
+     "address": "Buiten Kadijken 57",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930749"
+    },
+    {
+     "address": "Buiten Kadijken 59",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000930750"
+    },
+    {
+     "address": "Buiten Kadijken 61",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000930751"
+    },
+    {
+     "address": "Buiten Kadijken 63",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000930752"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170344",
+   "addresses": [
+    "Buiten Kadijken 65",
+    "Buiten Kadijken 67",
+    "Buiten Kadijken 69",
+    "Buiten Kadijken 71",
+    "Buiten Kadijken 73",
+    "Buiten Kadijken 75",
+    "Buiten Kadijken 77",
+    "Buiten Kadijken 79",
+    "Buiten Kadijken 81",
+    "Buiten Kadijken 83",
+    "Buiten Kadijken 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Kadijken 65",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000930753"
+    },
+    {
+     "address": "Buiten Kadijken 67",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930754"
+    },
+    {
+     "address": "Buiten Kadijken 69",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000930755"
+    },
+    {
+     "address": "Buiten Kadijken 71",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000930756"
+    },
+    {
+     "address": "Buiten Kadijken 73",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930757"
+    },
+    {
+     "address": "Buiten Kadijken 75",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000930758"
+    },
+    {
+     "address": "Buiten Kadijken 77",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930759"
+    },
+    {
+     "address": "Buiten Kadijken 79",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000930760"
+    },
+    {
+     "address": "Buiten Kadijken 81",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000930761"
+    },
+    {
+     "address": "Buiten Kadijken 83",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000930762"
+    },
+    {
+     "address": "Buiten Kadijken 85",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000930763"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

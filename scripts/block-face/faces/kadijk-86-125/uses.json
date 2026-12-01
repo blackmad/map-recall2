@@ -1,0 +1,313 @@
+{
+ "street": "Laagte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170339",
+   "addresses": [
+    "Laagte Kadijk 86",
+    "Laagte Kadijk 87",
+    "Laagte Kadijk 88",
+    "Laagte Kadijk 89",
+    "Laagte Kadijk 90",
+    "Laagte Kadijk 91",
+    "Laagte Kadijk 92",
+    "Laagte Kadijk 93",
+    "Laagte Kadijk 94",
+    "Laagte Kadijk 95",
+    "Laagte Kadijk 96",
+    "Laagte Kadijk 97",
+    "Laagte Kadijk 98",
+    "Laagte Kadijk 99",
+    "Laagte Kadijk 100",
+    "Laagte Kadijk 101",
+    "Laagte Kadijk 102",
+    "Laagte Kadijk 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 86",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716734"
+    },
+    {
+     "address": "Laagte Kadijk 87",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716735"
+    },
+    {
+     "address": "Laagte Kadijk 88",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716736"
+    },
+    {
+     "address": "Laagte Kadijk 89",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716744"
+    },
+    {
+     "address": "Laagte Kadijk 91",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000716746"
+    },
+    {
+     "address": "Laagte Kadijk 93",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000716748"
+    },
+    {
+     "address": "Laagte Kadijk 94",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000716749"
+    },
+    {
+     "address": "Laagte Kadijk 95",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716750"
+    },
+    {
+     "address": "Laagte Kadijk 96",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716751"
+    },
+    {
+     "address": "Laagte Kadijk 97",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716752"
+    },
+    {
+     "address": "Laagte Kadijk 98",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716753"
+    },
+    {
+     "address": "Laagte Kadijk 99",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716754"
+    },
+    {
+     "address": "Laagte Kadijk 100",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716755"
+    },
+    {
+     "address": "Laagte Kadijk 101",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716756"
+    },
+    {
+     "address": "Laagte Kadijk 102",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000716757"
+    },
+    {
+     "address": "Laagte Kadijk 103",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000716758"
+    },
+    {
+     "address": "Laagte Kadijk 90",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716745"
+    },
+    {
+     "address": "Laagte Kadijk 92",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716747"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170338",
+   "addresses": [
+    "Laagte Kadijk 104",
+    "Laagte Kadijk 105",
+    "Laagte Kadijk 106",
+    "Laagte Kadijk 107",
+    "Laagte Kadijk 108",
+    "Laagte Kadijk 109",
+    "Laagte Kadijk 110",
+    "Laagte Kadijk 111",
+    "Laagte Kadijk 112",
+    "Laagte Kadijk 113",
+    "Laagte Kadijk 114",
+    "Laagte Kadijk 115",
+    "Laagte Kadijk 116",
+    "Laagte Kadijk 117",
+    "Laagte Kadijk 118",
+    "Laagte Kadijk 119",
+    "Laagte Kadijk 120",
+    "Laagte Kadijk 121",
+    "Laagte Kadijk 122",
+    "Laagte Kadijk 123",
+    "Laagte Kadijk 124",
+    "Laagte Kadijk 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 104",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000716759"
+    },
+    {
+     "address": "Laagte Kadijk 105",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000716760"
+    },
+    {
+     "address": "Laagte Kadijk 106",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000716761"
+    },
+    {
+     "address": "Laagte Kadijk 107",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716762"
+    },
+    {
+     "address": "Laagte Kadijk 108",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000716763"
+    },
+    {
+     "address": "Laagte Kadijk 109",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000716764"
+    },
+    {
+     "address": "Laagte Kadijk 110",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000716765"
+    },
+    {
+     "address": "Laagte Kadijk 111",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000716766"
+    },
+    {
+     "address": "Laagte Kadijk 112",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000716767"
+    },
+    {
+     "address": "Laagte Kadijk 113",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000716768"
+    },
+    {
+     "address": "Laagte Kadijk 114",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000716769"
+    },
+    {
+     "address": "Laagte Kadijk 115",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000716775"
+    },
+    {
+     "address": "Laagte Kadijk 116",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000716776"
+    },
+    {
+     "address": "Laagte Kadijk 117",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000716777"
+    },
+    {
+     "address": "Laagte Kadijk 118",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716778"
+    },
+    {
+     "address": "Laagte Kadijk 119",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000716779"
+    },
+    {
+     "address": "Laagte Kadijk 120",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000716780"
+    },
+    {
+     "address": "Laagte Kadijk 121",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000716781"
+    },
+    {
+     "address": "Laagte Kadijk 122",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000716782"
+    },
+    {
+     "address": "Laagte Kadijk 123",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000716783"
+    },
+    {
+     "address": "Laagte Kadijk 124",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000716784"
+    },
+    {
+     "address": "Entrepotdoksluis 4",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000918413"
+    },
+    {
+     "address": "Laagte Kadijk 125",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000716785"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  }
+ ]
+}

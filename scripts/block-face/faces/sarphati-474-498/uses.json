@@ -1,0 +1,141 @@
+{
+ "street": "Sarphatistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180599",
+   "addresses": [
+    "Sarphatistraat 496",
+    "Sarphatistraat 498"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 498",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000804719"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180600",
+   "addresses": [
+    "Sarphatistraat 490",
+    "Sarphatistraat 492A",
+    "Sarphatistraat 492",
+    "Sarphatistraat 494"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 494",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000804714"
+    },
+    {
+     "address": "Sarphatistraat 490",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000804715"
+    },
+    {
+     "address": "Sarphatistraat 492A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001042103"
+    },
+    {
+     "address": "Sarphatistraat 492",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001042104"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180601",
+   "addresses": [
+    "Sarphatistraat 484",
+    "Sarphatistraat 486",
+    "Sarphatistraat 488"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 484",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000804708"
+    },
+    {
+     "address": "Sarphatistraat 486",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000804709"
+    },
+    {
+     "address": "Sarphatistraat 488",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000804710"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169097",
+   "addresses": [
+    "Sarphatistraat 478",
+    "Sarphatistraat 478A",
+    "Sarphatistraat 480",
+    "Sarphatistraat 482"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 480",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000804704"
+    },
+    {
+     "address": "Sarphatistraat 482",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000804705"
+    },
+    {
+     "address": "Sarphatistraat 478A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011290834"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169096",
+   "addresses": [
+    "Sarphatistraat 474",
+    "Sarphatistraat 476"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 476",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000804697"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

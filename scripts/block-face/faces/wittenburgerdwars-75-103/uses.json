@@ -1,0 +1,127 @@
+{
+ "street": "Derde Wittenburgerdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169752",
+   "addresses": [
+    "Derde Wittenburgerdwarsstraat 75",
+    "Derde Wittenburgerdwarsstraat 77",
+    "Derde Wittenburgerdwarsstraat 79",
+    "Derde Wittenburgerdwarsstraat 81",
+    "Derde Wittenburgerdwarsstraat 83",
+    "Derde Wittenburgerdwarsstraat 85",
+    "Derde Wittenburgerdwarsstraat 87",
+    "Derde Wittenburgerdwarsstraat 89",
+    "Derde Wittenburgerdwarsstraat 91",
+    "Derde Wittenburgerdwarsstraat 93",
+    "Derde Wittenburgerdwarsstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Wittenburgerdwarsstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000556788"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000556789"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000556791"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989832"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989833"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000556793"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000556790"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000556787"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000556792"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000556795"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180793",
+   "addresses": [
+    "Derde Wittenburgerdwarsstraat 97",
+    "Derde Wittenburgerdwarsstraat 99",
+    "Derde Wittenburgerdwarsstraat 101",
+    "Derde Wittenburgerdwarsstraat 103",
+    "Derde Wittenburgerdwarsstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Wittenburgerdwarsstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000556799"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989834"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000556798"
+    },
+    {
+     "address": "Derde Wittenburgerdwarsstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000556797"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

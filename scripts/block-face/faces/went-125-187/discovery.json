@@ -1,0 +1,132 @@
+{
+ "street": "Louise Wentstraat",
+ "seed": "0363100012181498",
+ "members": [
+  "0363100012181498",
+  "0363100012181499",
+  "0363100012181497",
+  "0363100012170462"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012169164 85.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012170462 (face continues: 170463 170464 181501 181500)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165818",
+   "reason": "frontage 94.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012169165",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170399",
+   "reason": "frontage 37.4 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170400",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170401",
+   "reason": "frontage 31.1 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170461",
+   "reason": "frontage 71.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170524",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180527",
+   "reason": "frontage 62.9 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180528",
+   "reason": "frontage 126.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180529",
+   "reason": "frontage 96.3 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180530",
+   "reason": "frontage 150.8 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012181496",
+   "reason": "frontage 65.1 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012181502",
+   "reason": "frontage 73.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012165821",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170402",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181498",
+   "alongM": 0,
+   "widthM": 15.01,
+   "eavesM": 13.35,
+   "roofMaxM": 18.65,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012181499",
+   "alongM": 20.15,
+   "widthM": 25.31,
+   "eavesM": 13.38,
+   "roofMaxM": 18.69,
+   "storeys3dbag": 4,
+   "builtYear": 1813,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181497",
+   "alongM": 37.03,
+   "widthM": 8.43,
+   "eavesM": 13.38,
+   "roofMaxM": 18.7,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170462",
+   "alongM": 49.67,
+   "widthM": 16.86,
+   "eavesM": 13.38,
+   "roofMaxM": 18.77,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": []
+  }
+ ]
+}

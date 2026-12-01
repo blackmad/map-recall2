@@ -1,0 +1,391 @@
+{
+ "street": "Tussen Kadijken",
+ "seed": "0363100012169723",
+ "members": [
+  "0363100012169723",
+  "0363100012181715"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012169723 (face continues: 169724)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169719",
+   "reason": "frontage 72.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181261",
+   "reason": "frontage 87.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181540",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181541",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181542",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181543",
+   "reason": "frontage 60.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181544",
+   "reason": "frontage 41.4 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181545",
+   "reason": "frontage 66.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181546",
+   "reason": "frontage 47.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181547",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181548",
+   "reason": "frontage 31.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181549",
+   "reason": "frontage 35.6 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181552",
+   "reason": "frontage 58.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012164983",
+   "reason": "frontage 71.1 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012164985",
+   "reason": "frontage 104.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012169721",
+   "reason": "frontage 70.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012169725",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181716"
+  },
+  {
+   "pandId": "0363100012169726",
+   "reason": "frontage 30.1 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012169727",
+   "reason": "frontage 66.3 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012169728",
+   "reason": "frontage 78.4 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012169729",
+   "reason": "frontage 49.4 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012169730",
+   "reason": "frontage 70.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012170233",
+   "reason": "frontage 65.1 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012170234",
+   "reason": "frontage 39.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012170235",
+   "reason": "frontage 42.4 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181146",
+   "reason": "frontage 91.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181147",
+   "reason": "frontage 108.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181150",
+   "reason": "frontage 71.7 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181224",
+   "reason": "frontage 75.3 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181225",
+   "reason": "frontage 95.6 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181226",
+   "reason": "frontage 79.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181227",
+   "reason": "frontage 83.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181228",
+   "reason": "frontage 87.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181229",
+   "reason": "frontage 103.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181230",
+   "reason": "frontage 103.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181231",
+   "reason": "frontage 107.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181232",
+   "reason": "frontage 115.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181255",
+   "reason": "frontage 77.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181256",
+   "reason": "frontage 62.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181257",
+   "reason": "frontage 68.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181258",
+   "reason": "frontage 49.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181259",
+   "reason": "frontage 58.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181551",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181550"
+  },
+  {
+   "pandId": "0363100012181559",
+   "reason": "frontage 53.7 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012185688",
+   "reason": "frontage 85.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012186193",
+   "reason": "frontage 58.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239320",
+   "reason": "frontage 77.6 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181556",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012169722"
+  },
+  {
+   "pandId": "0363100012181557",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012169722"
+  },
+  {
+   "pandId": "0363100012181558",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181550"
+  },
+  {
+   "pandId": "0363100012181623",
+   "reason": "frontage 51.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181624",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181625",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181624"
+  },
+  {
+   "pandId": "0363100012181626",
+   "reason": "frontage 56.4 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181627",
+   "reason": "frontage 40.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181628",
+   "reason": "frontage 36.6 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181629",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181630"
+  },
+  {
+   "pandId": "0363100012181630",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181631"
+  },
+  {
+   "pandId": "0363100012181631",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181634"
+  },
+  {
+   "pandId": "0363100012181632",
+   "reason": "frontage 43.9 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181633",
+   "reason": "frontage 48.3 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181634",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181715"
+  },
+  {
+   "pandId": "0363100012181635",
+   "reason": "sightline to Tussen Kadijken crosses 0363100012181634"
+  },
+  {
+   "pandId": "0363100012181636",
+   "reason": "frontage 61.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181637",
+   "reason": "frontage 52.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181638",
+   "reason": "frontage 63.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181639",
+   "reason": "frontage 58.1 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181640",
+   "reason": "frontage 49.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181641",
+   "reason": "frontage 70.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181642",
+   "reason": "frontage 46.2 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181712",
+   "reason": "frontage 61.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181713",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012181716",
+   "reason": "no frontage on Tussen Kadijken: No footprint edge faces Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239313",
+   "reason": "frontage 44.3 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239314",
+   "reason": "frontage 49.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239315",
+   "reason": "frontage 53.7 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239316",
+   "reason": "frontage 58.5 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239317",
+   "reason": "frontage 63.3 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239318",
+   "reason": "frontage 68.0 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012239319",
+   "reason": "frontage 72.8 m from Tussen Kadijken"
+  },
+  {
+   "pandId": "0363100012164981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169722",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181550",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181553",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181554",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181555",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181714",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169723",
+   "alongM": 0,
+   "widthM": 9.12,
+   "eavesM": 10.43,
+   "roofMaxM": 12.41,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181715",
+   "alongM": 14.35,
+   "widthM": 8.59,
+   "eavesM": 11.82,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

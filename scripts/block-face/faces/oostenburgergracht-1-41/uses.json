@@ -1,0 +1,617 @@
+{
+ "street": "Oostenburgergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170321",
+   "addresses": [
+    "Oostenburgergracht 1A",
+    "Oostenburgergracht 1D",
+    "Oostenburgergracht 1E",
+    "Oostenburgergracht 1F",
+    "Oostenburgergracht 1B",
+    "Oostenburgergracht 1C",
+    "Oostenburgergracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 1A",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000762527"
+    },
+    {
+     "address": "Oostenburgergracht 1D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000762530"
+    },
+    {
+     "address": "Oostenburgergracht 1E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000762531"
+    },
+    {
+     "address": "Oostenburgergracht 1F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762532"
+    },
+    {
+     "address": "Oostenburgergracht 3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000762534"
+    },
+    {
+     "address": "Oostenburgergracht 1B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000762528"
+    },
+    {
+     "address": "Oostenburgergracht 1C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000762529"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 565691104,
+     "lngLat": [
+      4.9208574,
+      52.3693002
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "name": "Washpool",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "self_service": "yes",
+      "shop": "laundry",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8734925796,
+     "lngLat": [
+      4.9209098,
+      52.3692774
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1018NA",
+      "addr:street": "Oostenburgergracht",
+      "amenity": "pub",
+      "check_date": "2024-07-23",
+      "diet:vegetarian": "yes",
+      "food": "yes",
+      "name": "Café de Oude Werf",
+      "old_name": "Eetcafe de Werf",
+      "opening_hours": "Mo-Su 12:00-20:00",
+      "outdoor_seating": "yes",
+      "website": "https://www.cafedeoudewerf.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170327",
+   "addresses": [
+    "Oostenburgergracht 5",
+    "Oostenburgergracht 7",
+    "Oostenburgergracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000762536"
+    },
+    {
+     "address": "Oostenburgergracht 7",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000762542"
+    },
+    {
+     "address": "Oostenburgergracht 9",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 296,
+     "bagId": "0363010000762544"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12725798287,
+     "lngLat": [
+      4.9209596,
+      52.3692624
+     ],
+     "tags": {
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "name": "Gebitscentrum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180536",
+   "addresses": [
+    "Oostenburgergracht 11A",
+    "Oostenburgergracht 11C",
+    "Oostenburgergracht 11D",
+    "Oostenburgergracht 11E",
+    "Oostenburgergracht 11B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 11A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000762546"
+    },
+    {
+     "address": "Oostenburgergracht 11C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000762548"
+    },
+    {
+     "address": "Oostenburgergracht 11D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762549"
+    },
+    {
+     "address": "Oostenburgergracht 11E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000762550"
+    },
+    {
+     "address": "Oostenburgergracht 11B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000762547"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180539",
+   "addresses": [
+    "Oostenburgergracht 15",
+    "Oostenburgergracht 17E",
+    "Oostenburgergracht 17D",
+    "Oostenburgergracht 17G",
+    "Oostenburgergracht 17F",
+    "Oostenburgergracht 17A",
+    "Oostenburgergracht 17C",
+    "Oostenburgergracht 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 17E",
+     "use": "industriefunctie",
+     "areaM2": 25,
+     "bagId": "0363010012064248"
+    },
+    {
+     "address": "Oostenburgergracht 17D",
+     "use": "kantoorfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012064249"
+    },
+    {
+     "address": "Oostenburgergracht 17G",
+     "use": "industriefunctie",
+     "areaM2": 22,
+     "bagId": "0363010012064250"
+    },
+    {
+     "address": "Oostenburgergracht 17F",
+     "use": "industriefunctie",
+     "areaM2": 20,
+     "bagId": "0363010012064251"
+    },
+    {
+     "address": "Oostenburgergracht 17A",
+     "use": "kantoorfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012064252"
+    },
+    {
+     "address": "Oostenburgergracht 15",
+     "use": "gezondheidszorgfunctie,woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010012064253"
+    },
+    {
+     "address": "Oostenburgergracht 17C",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010012064254"
+    },
+    {
+     "address": "Oostenburgergracht 17B",
+     "use": "industriefunctie",
+     "areaM2": 25,
+     "bagId": "0363010012064255"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12725759657,
+     "lngLat": [
+      4.9212554,
+      52.3691686
+     ],
+     "tags": {
+      "healthcare": "physiotherapist",
+      "name": "Richard Smith Fysioterapie"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180533",
+   "addresses": [
+    "Oostenburgergracht 23",
+    "Oostenburgergracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 25",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001034752"
+    },
+    {
+     "address": "Oostenburgergracht 23",
+     "use": "woonfunctie",
+     "areaM2": 211,
+     "bagId": "0363010001034751"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180534",
+   "addresses": [
+    "Oostenburgergracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 27-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001006712"
+    },
+    {
+     "address": "Oostenburgergracht 27-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012165156"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10742031439,
+     "lngLat": [
+      4.9215216,
+      52.3690211
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "capacity": "60",
+      "noname": "yes",
+      "panoramax": "914bfc79-dc78-4304-b51e-82710fb89fe8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180535",
+   "addresses": [
+    "Oostenburgergracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 29-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000762563"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180537",
+   "addresses": [
+    "Oostenburgergracht 31",
+    "Oostenburgergracht 33D",
+    "Oostenburgergracht 33F",
+    "Oostenburgergracht 33G",
+    "Oostenburgergracht 33H",
+    "Oostenburgergracht 33A",
+    "Oostenburgergracht 33B",
+    "Oostenburgergracht 33C",
+    "Oostenburgergracht 33E",
+    "Oostenburgergracht 35A",
+    "Oostenburgergracht 35B",
+    "Oostenburgergracht 35C",
+    "Oostenburgergracht 35D",
+    "Oostenburgergracht 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 31",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000762568"
+    },
+    {
+     "address": "Oostenburgergracht 33D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000762573"
+    },
+    {
+     "address": "Oostenburgergracht 33F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000762575"
+    },
+    {
+     "address": "Oostenburgergracht 33G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000762576"
+    },
+    {
+     "address": "Oostenburgergracht 33H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000762582"
+    },
+    {
+     "address": "Oostenburgergracht 37",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000762589"
+    },
+    {
+     "address": "Oostenburgergracht 33A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762570"
+    },
+    {
+     "address": "Oostenburgergracht 33B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000762571"
+    },
+    {
+     "address": "Oostenburgergracht 33C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762572"
+    },
+    {
+     "address": "Oostenburgergracht 33E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762574"
+    },
+    {
+     "address": "Oostenburgergracht 35A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762584"
+    },
+    {
+     "address": "Oostenburgergracht 35B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762585"
+    },
+    {
+     "address": "Oostenburgergracht 35C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000762586"
+    },
+    {
+     "address": "Oostenburgergracht 35D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000762587"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 304076330,
+     "lngLat": [
+      4.9217898,
+      52.3689909
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-07-23",
+      "name": "Il Forno",
+      "opening_hours": "Mo-Su 16:30-23:30",
+      "source": "Openstreetbugs ticket WindRider",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 565677299,
+     "lngLat": [
+      4.9217091,
+      52.3690154
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-07-23",
+      "cuisine": "thai",
+      "name": "Tom Yum Kung",
+      "opening_hours": "Mo-Su 17:00-22:00",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180538",
+   "addresses": [
+    "Oostenburgergracht 39",
+    "Oostenburgergracht 41L",
+    "Oostenburgergracht 41A",
+    "Oostenburgergracht 41B",
+    "Oostenburgergracht 41C",
+    "Oostenburgergracht 41D",
+    "Oostenburgergracht 41E",
+    "Oostenburgergracht 41F",
+    "Oostenburgergracht 41G",
+    "Oostenburgergracht 41H",
+    "Oostenburgergracht 41K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 41L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000547394"
+    },
+    {
+     "address": "Oostenburgergracht 39",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000762590"
+    },
+    {
+     "address": "Oostenburgergracht 41A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762591"
+    },
+    {
+     "address": "Oostenburgergracht 41B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762592"
+    },
+    {
+     "address": "Oostenburgergracht 41C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762593"
+    },
+    {
+     "address": "Oostenburgergracht 41D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762594"
+    },
+    {
+     "address": "Oostenburgergracht 41E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762595"
+    },
+    {
+     "address": "Oostenburgergracht 41F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762596"
+    },
+    {
+     "address": "Oostenburgergracht 41G",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762597"
+    },
+    {
+     "address": "Oostenburgergracht 41H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000762598"
+    },
+    {
+     "address": "Oostenburgergracht 41K",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000547393"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7251705125,
+     "lngLat": [
+      4.9219053,
+      52.3689478
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "female": "yes",
+      "male": "yes",
+      "name": "Tanja's Haarmode",
+      "opening_hours": "Tu,We 08:30-17:00; Th 08:30-20:30; Fr 08:30-19:00; Sa 08:30-17:00",
+      "shop": "hairdresser",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

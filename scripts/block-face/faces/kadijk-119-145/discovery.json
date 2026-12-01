@@ -1,0 +1,599 @@
+{
+ "street": "Hoogte Kadijk",
+ "seed": "0363100012170283",
+ "members": [
+  "0363100012170283",
+  "0363100012180504",
+  "0363100012170285",
+  "0363100012170340",
+  "0363100012180615",
+  "0363100012180616",
+  "0363100012180617",
+  "0363100012180620",
+  "0363100012180621",
+  "0363100012180622",
+  "0363100012180623",
+  "0363100012180614",
+  "0363100012169227"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170334 11.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012570014 26.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164982",
+   "reason": "frontage 201.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012164984",
+   "reason": "frontage 201.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169167",
+   "reason": "frontage 42.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169282",
+   "reason": "frontage 43.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170282",
+   "reason": "frontage 44.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170338",
+   "reason": "frontage 51.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170339",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012180618"
+  },
+  {
+   "pandId": "0363100012180500",
+   "reason": "frontage 96.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012164983",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012170233"
+  },
+  {
+   "pandId": "0363100012169166",
+   "reason": "frontage 44.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170233",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012181256"
+  },
+  {
+   "pandId": "0363100012170273",
+   "reason": "frontage 197.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170274",
+   "reason": "frontage 178.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170276",
+   "reason": "frontage 179.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170277",
+   "reason": "frontage 179.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170278",
+   "reason": "frontage 179.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170323",
+   "reason": "frontage 179.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170324",
+   "reason": "frontage 178.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170325",
+   "reason": "frontage 179.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170326",
+   "reason": "frontage 179.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170342",
+   "reason": "frontage 67.3 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170343",
+   "reason": "frontage 31.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170344",
+   "reason": "frontage 60.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170347",
+   "reason": "frontage 176.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180507",
+   "reason": "frontage 61.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180629",
+   "reason": "frontage 36.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180630",
+   "reason": "frontage 50.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180631",
+   "reason": "frontage 44.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180688",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012180686"
+  },
+  {
+   "pandId": "0363100012180690",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012180689"
+  },
+  {
+   "pandId": "0363100012180509",
+   "reason": "frontage 51.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180562",
+   "reason": "frontage 207.3 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180563",
+   "reason": "frontage 194.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180564",
+   "reason": "frontage 178.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180565",
+   "reason": "frontage 178.7 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180566",
+   "reason": "frontage 178.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180567",
+   "reason": "frontage 178.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180568",
+   "reason": "frontage 178.7 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180569",
+   "reason": "frontage 178.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180570",
+   "reason": "frontage 178.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180632",
+   "reason": "frontage 176.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180633",
+   "reason": "frontage 176.7 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180634",
+   "reason": "frontage 176.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180635",
+   "reason": "frontage 189.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180638",
+   "reason": "frontage 177.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180639",
+   "reason": "frontage 176.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180691",
+   "reason": "frontage 179.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180692",
+   "reason": "frontage 239.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180693",
+   "reason": "frontage 256.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180695",
+   "reason": "frontage 223.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180697",
+   "reason": "frontage 211.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180698",
+   "reason": "frontage 203.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180699",
+   "reason": "frontage 193.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180700",
+   "reason": "frontage 197.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180978",
+   "reason": "frontage 36.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181162",
+   "reason": "frontage 200.3 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181163",
+   "reason": "frontage 61.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181164",
+   "reason": "frontage 78.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181165",
+   "reason": "frontage 74.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181166",
+   "reason": "frontage 78.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181167",
+   "reason": "frontage 76.3 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181168",
+   "reason": "frontage 74.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181169",
+   "reason": "frontage 78.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181170",
+   "reason": "frontage 78.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181171",
+   "reason": "frontage 75.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181172",
+   "reason": "frontage 75.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181247",
+   "reason": "frontage 78.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181248",
+   "reason": "frontage 74.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181249",
+   "reason": "frontage 74.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012185600",
+   "reason": "frontage 73.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012185688",
+   "reason": "frontage 66.7 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012186193",
+   "reason": "frontage 45.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012239320",
+   "reason": "frontage 30.3 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012241780",
+   "reason": "frontage 45.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012241781",
+   "reason": "frontage 44.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180973",
+   "reason": "frontage 54.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180974",
+   "reason": "frontage 45.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180977",
+   "reason": "frontage 68.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180984",
+   "reason": "frontage 67.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181262",
+   "reason": "frontage 42.7 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181263",
+   "reason": "frontage 64.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012239317",
+   "reason": "frontage 30.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012239318",
+   "reason": "frontage 30.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012239319",
+   "reason": "frontage 30.2 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170284",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170336",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170337",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180501",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180503",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180505",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180619",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180626",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181250",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181251",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181260",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181257",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181258",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181259",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012170283",
+   "alongM": 0,
+   "widthM": 3.96,
+   "eavesM": 16.19,
+   "roofMaxM": 16.33,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180504",
+   "alongM": 4.7,
+   "widthM": 5.44,
+   "eavesM": 15.97,
+   "roofMaxM": 16.09,
+   "storeys3dbag": 0,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170285",
+   "alongM": 10.05,
+   "widthM": 5.26,
+   "eavesM": 13.39,
+   "roofMaxM": 16.15,
+   "storeys3dbag": 5,
+   "builtYear": 1863,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170340",
+   "alongM": 15.44,
+   "widthM": 5.52,
+   "eavesM": 14,
+   "roofMaxM": 16.08,
+   "storeys3dbag": 5,
+   "builtYear": 1883,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180615",
+   "alongM": 20.9,
+   "widthM": 5.39,
+   "eavesM": 12.94,
+   "roofMaxM": 15.99,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180616",
+   "alongM": 26.29,
+   "widthM": 5.4,
+   "eavesM": 13.38,
+   "roofMaxM": 15.95,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180617",
+   "alongM": 31.64,
+   "widthM": 5.3,
+   "eavesM": 13.13,
+   "roofMaxM": 16.08,
+   "storeys3dbag": 5,
+   "builtYear": 1865,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180620",
+   "alongM": 36.48,
+   "widthM": 4.37,
+   "eavesM": 14.89,
+   "roofMaxM": 16.69,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180621",
+   "alongM": 40.95,
+   "widthM": 4.58,
+   "eavesM": 14.93,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180622",
+   "alongM": 45.65,
+   "widthM": 4.26,
+   "eavesM": 14.95,
+   "roofMaxM": 17.39,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012180623",
+   "alongM": 50.03,
+   "widthM": 4.52,
+   "eavesM": 14.97,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180614",
+   "alongM": 55.05,
+   "widthM": 5.6,
+   "eavesM": 14.87,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169227",
+   "alongM": 66.57,
+   "widthM": 19.52,
+   "eavesM": 15.87,
+   "roofMaxM": 23.4,
+   "storeys3dbag": 0,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

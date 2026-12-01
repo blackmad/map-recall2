@@ -1,0 +1,127 @@
+{
+ "street": "Laagte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181551",
+   "addresses": [
+    "Laagte Kadijk 40",
+    "Laagte Kadijk 41",
+    "Laagte Kadijk 41B",
+    "Laagte Kadijk 41C",
+    "Laagte Kadijk 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 40",
+     "use": "kantoorfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000701621"
+    },
+    {
+     "address": "Laagte Kadijk 41",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012081646"
+    },
+    {
+     "address": "Laagte Kadijk 41B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012599633"
+    },
+    {
+     "address": "Laagte Kadijk 41C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012601206"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181558",
+   "addresses": [
+    "Laagte Kadijk 43",
+    "Laagte Kadijk 44",
+    "Laagte Kadijk 45",
+    "Laagte Kadijk 46",
+    "Laagte Kadijk 46A",
+    "Laagte Kadijk 46B",
+    "Laagte Kadijk 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 43",
+     "use": "kantoorfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000995488"
+    },
+    {
+     "address": "Laagte Kadijk 43",
+     "use": "kantoorfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012599630"
+    },
+    {
+     "address": "Laagte Kadijk 44",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012601207"
+    },
+    {
+     "address": "Laagte Kadijk 45",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012599629"
+    },
+    {
+     "address": "Laagte Kadijk 46",
+     "use": "kantoorfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012599628"
+    },
+    {
+     "address": "Laagte Kadijk 46A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012601208"
+    },
+    {
+     "address": "Laagte Kadijk 47",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012601210"
+    },
+    {
+     "address": "Laagte Kadijk 46B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012601209"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239313",
+   "addresses": [
+    "Laagte Kadijk 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 51",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010010953726"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

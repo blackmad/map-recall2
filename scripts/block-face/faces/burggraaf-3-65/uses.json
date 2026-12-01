@@ -1,0 +1,269 @@
+{
+ "street": "Jacob Burggraafstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180560",
+   "addresses": [
+    "Jacob Burggraafstraat 3",
+    "Jacob Burggraafstraat 5",
+    "Jacob Burggraafstraat 7",
+    "Jacob Burggraafstraat 9",
+    "Jacob Burggraafstraat 11",
+    "Jacob Burggraafstraat 13",
+    "Jacob Burggraafstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Burggraafstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000933972"
+    },
+    {
+     "address": "Jacob Burggraafstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000933974"
+    },
+    {
+     "address": "Jacob Burggraafstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933976"
+    },
+    {
+     "address": "Jacob Burggraafstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000933978"
+    },
+    {
+     "address": "Jacob Burggraafstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933980"
+    },
+    {
+     "address": "Jacob Burggraafstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000933982"
+    },
+    {
+     "address": "Jacob Burggraafstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933984"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180559",
+   "addresses": [
+    "Jacob Burggraafstraat 17",
+    "Jacob Burggraafstraat 19",
+    "Jacob Burggraafstraat 21",
+    "Jacob Burggraafstraat 23",
+    "Jacob Burggraafstraat 25",
+    "Jacob Burggraafstraat 27",
+    "Jacob Burggraafstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Burggraafstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000933986"
+    },
+    {
+     "address": "Jacob Burggraafstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000933988"
+    },
+    {
+     "address": "Jacob Burggraafstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000933990"
+    },
+    {
+     "address": "Jacob Burggraafstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000933992"
+    },
+    {
+     "address": "Jacob Burggraafstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000933994"
+    },
+    {
+     "address": "Jacob Burggraafstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000933996"
+    },
+    {
+     "address": "Jacob Burggraafstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000933998"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170597",
+   "addresses": [
+    "Jacob Burggraafstraat 31",
+    "Jacob Burggraafstraat 33",
+    "Jacob Burggraafstraat 35",
+    "Jacob Burggraafstraat 37",
+    "Jacob Burggraafstraat 39",
+    "Jacob Burggraafstraat 41",
+    "Jacob Burggraafstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Burggraafstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000934000"
+    },
+    {
+     "address": "Jacob Burggraafstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934002"
+    },
+    {
+     "address": "Jacob Burggraafstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934004"
+    },
+    {
+     "address": "Jacob Burggraafstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934006"
+    },
+    {
+     "address": "Jacob Burggraafstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934008"
+    },
+    {
+     "address": "Jacob Burggraafstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934010"
+    },
+    {
+     "address": "Jacob Burggraafstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000934012"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170654",
+   "addresses": [
+    "Jacob Burggraafstraat 45",
+    "Jacob Burggraafstraat 47",
+    "Jacob Burggraafstraat 49",
+    "Jacob Burggraafstraat 51",
+    "Jacob Burggraafstraat 53",
+    "Jacob Burggraafstraat 55",
+    "Jacob Burggraafstraat 57",
+    "Jacob Burggraafstraat 59",
+    "Jacob Burggraafstraat 61",
+    "Jacob Burggraafstraat 63",
+    "Jacob Burggraafstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Burggraafstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934014"
+    },
+    {
+     "address": "Jacob Burggraafstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934016"
+    },
+    {
+     "address": "Jacob Burggraafstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934018"
+    },
+    {
+     "address": "Jacob Burggraafstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934020"
+    },
+    {
+     "address": "Jacob Burggraafstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934022"
+    },
+    {
+     "address": "Jacob Burggraafstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000934024"
+    },
+    {
+     "address": "Jacob Burggraafstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000934026"
+    },
+    {
+     "address": "Jacob Burggraafstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000934028"
+    },
+    {
+     "address": "Jacob Burggraafstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000934030"
+    },
+    {
+     "address": "Jacob Burggraafstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000934032"
+    },
+    {
+     "address": "Jacob Burggraafstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000934034"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

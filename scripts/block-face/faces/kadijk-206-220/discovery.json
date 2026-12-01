@@ -1,0 +1,185 @@
+{
+ "street": "Hoogte Kadijk",
+ "seed": "0363100012180626",
+ "members": [
+  "0363100012180619",
+  "0363100012180626"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180619 (face continues: 180618)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012180502 24.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169167",
+   "reason": "frontage 42.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170282",
+   "reason": "frontage 44.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170338",
+   "reason": "frontage 51.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170339",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012180618"
+  },
+  {
+   "pandId": "0363100012180500",
+   "reason": "frontage 96.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180629",
+   "reason": "frontage 36.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180630",
+   "reason": "frontage 50.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180631",
+   "reason": "frontage 44.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180978",
+   "reason": "frontage 36.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012241781",
+   "reason": "frontage 44.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169166",
+   "reason": "frontage 44.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170285",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170335",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170340",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180508",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180511",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180620",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180621",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180623",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180979",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180980",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180982",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012570014",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180619",
+   "alongM": -11.09,
+   "widthM": 11.08,
+   "eavesM": 11.53,
+   "roofMaxM": 11.54,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180626",
+   "alongM": 0,
+   "widthM": 11.11,
+   "eavesM": 11.48,
+   "roofMaxM": 11.49,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "street": "Nieuwe Oostenburgerdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170591",
+   "addresses": [
+    "Nieuwe Oostenburgerdwarsstraat 1",
+    "Nieuwe Oostenburgerdwarsstraat 1C",
+    "Nieuwe Oostenburgerdwarsstraat 1D",
+    "Nieuwe Oostenburgerdwarsstraat 1A",
+    "Nieuwe Oostenburgerdwarsstraat 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011258955"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011258956"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011258957"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011258958"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180786",
+   "addresses": [
+    "Nieuwe Oostenburgerdwarsstraat 3",
+    "Nieuwe Oostenburgerdwarsstraat 3C",
+    "Nieuwe Oostenburgerdwarsstraat 3D",
+    "Nieuwe Oostenburgerdwarsstraat 3A",
+    "Nieuwe Oostenburgerdwarsstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011258959"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011258960"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011258961"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011258962"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180787",
+   "addresses": [
+    "Nieuwe Oostenburgerdwarsstraat 5",
+    "Nieuwe Oostenburgerdwarsstraat 5B",
+    "Nieuwe Oostenburgerdwarsstraat 5A",
+    "Nieuwe Oostenburgerdwarsstraat 5E",
+    "Nieuwe Oostenburgerdwarsstraat 5C",
+    "Nieuwe Oostenburgerdwarsstraat 5D",
+    "Nieuwe Oostenburgerdwarsstraat 5F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011258963"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011258964"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011258965"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011258966"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011258967"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011258968"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180788",
+   "addresses": [
+    "Nieuwe Oostenburgerdwarsstraat 7",
+    "Nieuwe Oostenburgerdwarsstraat 7A",
+    "Nieuwe Oostenburgerdwarsstraat 7E",
+    "Nieuwe Oostenburgerdwarsstraat 7C",
+    "Nieuwe Oostenburgerdwarsstraat 7D",
+    "Nieuwe Oostenburgerdwarsstraat 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011258969"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011258970"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011258971"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011258972"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011258973"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180785",
+   "addresses": [
+    "Nieuwe Oostenburgerdwarsstraat 9",
+    "Nieuwe Oostenburgerdwarsstraat 9A",
+    "Nieuwe Oostenburgerdwarsstraat 9B",
+    "Nieuwe Oostenburgerdwarsstraat 9E",
+    "Nieuwe Oostenburgerdwarsstraat 9D",
+    "Nieuwe Oostenburgerdwarsstraat 9F",
+    "Nieuwe Oostenburgerdwarsstraat 9G",
+    "Nieuwe Oostenburgerdwarsstraat 9C",
+    "Nieuwe Oostenburgerdwarsstraat 9K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258974"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258975"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258976"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011258977"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011258978"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9G",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258979"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258980"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 9K",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011258981"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170590",
+   "addresses": [
+    "Nieuwe Oostenburgerdwarsstraat 11",
+    "Nieuwe Oostenburgerdwarsstraat 11B",
+    "Nieuwe Oostenburgerdwarsstraat 11F",
+    "Nieuwe Oostenburgerdwarsstraat 11G",
+    "Nieuwe Oostenburgerdwarsstraat 11K",
+    "Nieuwe Oostenburgerdwarsstraat 11A",
+    "Nieuwe Oostenburgerdwarsstraat 11C",
+    "Nieuwe Oostenburgerdwarsstraat 11D",
+    "Nieuwe Oostenburgerdwarsstraat 11E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258982"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011258983"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11G",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258984"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11K",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011258985"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258986"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258987"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011258988"
+    },
+    {
+     "address": "Nieuwe Oostenburgerdwarsstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011258989"
+    }
+   ],
+   "units": 21,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "street": "Nieuwevaart",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169729",
+   "addresses": [
+    "Nieuwevaart 108",
+    "Nieuwevaart 109",
+    "Nieuwevaart 110",
+    "Nieuwevaart 111",
+    "Nieuwevaart 112",
+    "Nieuwevaart 113",
+    "Nieuwevaart 114",
+    "Nieuwevaart 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwevaart 108",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000752598"
+    },
+    {
+     "address": "Nieuwevaart 109",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000752599"
+    },
+    {
+     "address": "Nieuwevaart 110",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000752600"
+    },
+    {
+     "address": "Nieuwevaart 111",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000752601"
+    },
+    {
+     "address": "Nieuwevaart 112",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000752602"
+    },
+    {
+     "address": "Nieuwevaart 113",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000752603"
+    },
+    {
+     "address": "Nieuwevaart 114",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000752604"
+    },
+    {
+     "address": "Nieuwevaart 115",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000752605"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181623",
+   "addresses": [
+    "Nieuwevaart 100",
+    "Nieuwevaart 101",
+    "Nieuwevaart 102",
+    "Nieuwevaart 103",
+    "Nieuwevaart 104",
+    "Nieuwevaart 105",
+    "Nieuwevaart 106",
+    "Nieuwevaart 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwevaart 100",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000752590"
+    },
+    {
+     "address": "Nieuwevaart 101",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000752591"
+    },
+    {
+     "address": "Nieuwevaart 102",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000752592"
+    },
+    {
+     "address": "Nieuwevaart 103",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000752593"
+    },
+    {
+     "address": "Nieuwevaart 104",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000752594"
+    },
+    {
+     "address": "Nieuwevaart 105",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000752595"
+    },
+    {
+     "address": "Nieuwevaart 106",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000752596"
+    },
+    {
+     "address": "Nieuwevaart 107",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000752597"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "street": "Boulevardpad",
+ "seed": "0363100012181510",
+ "members": [
+  "0363100012170528",
+  "0363100012181510"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012181510 (face continues: 169286)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170525",
+   "reason": "frontage 51.8 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170526",
+   "reason": "frontage 35.2 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170527",
+   "reason": "sightline to Boulevardpad crosses 0363100012170528"
+  },
+  {
+   "pandId": "0363100012170529",
+   "reason": "frontage 42.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170530",
+   "reason": "sightline to Boulevardpad crosses 0363100012181504"
+  },
+  {
+   "pandId": "0363100012170531",
+   "reason": "frontage 34.2 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170532",
+   "reason": "frontage 45.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170533",
+   "reason": "frontage 61.2 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170534",
+   "reason": "sightline to Boulevardpad crosses 0363100012170536"
+  },
+  {
+   "pandId": "0363100012170535",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170536",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180771",
+   "reason": "frontage 58.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180772",
+   "reason": "frontage 87.7 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180776",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180780",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012181505",
+   "reason": "frontage 47.2 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170537",
+   "reason": "sightline to Boulevardpad crosses 0363100012181509"
+  },
+  {
+   "pandId": "0363100012170582",
+   "reason": "frontage 64.9 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170585",
+   "reason": "frontage 64.6 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012170587",
+   "reason": "frontage 87.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180532",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180537",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180538",
+   "reason": "frontage 62.6 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180777",
+   "reason": "frontage 45.8 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180782",
+   "reason": "frontage 34.9 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012180783",
+   "reason": "frontage 100.9 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012181506",
+   "reason": "frontage 38.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012181507",
+   "reason": "sightline to Boulevardpad crosses 0363100012181508"
+  },
+  {
+   "pandId": "0363100012181594",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245785",
+   "reason": "sightline to Boulevardpad crosses 0363100012245784"
+  },
+  {
+   "pandId": "0363100012245788",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245789",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245791",
+   "reason": "frontage 50.5 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245792",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245793",
+   "reason": "frontage 42.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245794",
+   "reason": "frontage 48.5 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245795",
+   "reason": "frontage 48.8 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245796",
+   "reason": "frontage 50.1 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245797",
+   "reason": "frontage 51.8 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245798",
+   "reason": "frontage 54.0 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245800",
+   "reason": "frontage 46.2 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245808",
+   "reason": "frontage 57.6 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012245810",
+   "reason": "no frontage on Boulevardpad: No footprint edge faces Boulevardpad"
+  },
+  {
+   "pandId": "0363100012253740",
+   "reason": "frontage 30.2 m from Boulevardpad"
+  },
+  {
+   "pandId": "0363100012181504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181508",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012245784",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170528",
+   "alongM": -31.45,
+   "widthM": 16.19,
+   "eavesM": 11.7,
+   "roofMaxM": 11.73,
+   "storeys3dbag": 4,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181510",
+   "alongM": 0,
+   "widthM": 46.72,
+   "eavesM": 11.6,
+   "roofMaxM": 13.06,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": []
+  }
+ ]
+}

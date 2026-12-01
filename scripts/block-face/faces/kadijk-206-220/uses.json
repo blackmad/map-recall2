@@ -1,0 +1,83 @@
+{
+ "street": "Hoogte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180619",
+   "addresses": [
+    "Hoogte Kadijk 214",
+    "Hoogte Kadijk 216",
+    "Hoogte Kadijk 218",
+    "Hoogte Kadijk 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 214",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000673177"
+    },
+    {
+     "address": "Hoogte Kadijk 216",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000673178"
+    },
+    {
+     "address": "Hoogte Kadijk 218",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000673179"
+    },
+    {
+     "address": "Hoogte Kadijk 220",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000673180"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180626",
+   "addresses": [
+    "Hoogte Kadijk 206",
+    "Hoogte Kadijk 208",
+    "Hoogte Kadijk 210",
+    "Hoogte Kadijk 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 206",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000673173"
+    },
+    {
+     "address": "Hoogte Kadijk 208",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000673174"
+    },
+    {
+     "address": "Hoogte Kadijk 210",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000673175"
+    },
+    {
+     "address": "Hoogte Kadijk 212",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000673176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

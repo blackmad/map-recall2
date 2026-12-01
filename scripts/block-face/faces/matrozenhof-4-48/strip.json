@@ -1,0 +1,99 @@
+{
+ "face": "matrozenhof-4-48",
+ "image": "staging/block-face/matrozenhof-4-48/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1137,
+ "height": 747,
+ "groundNAP": 1.776,
+ "heightM": 18.67,
+ "frame": {
+  "midRD": [
+   122885.83681250001,
+   486954.2255
+  ],
+  "uRD": [
+   -0.5100035666037376,
+   -0.8601722862609948
+  ],
+  "nRD": [
+   -0.8601722862609948,
+   0.5100035666037376
+  ]
+ },
+ "x0M": -14.28,
+ "x1M": 14.15,
+ "date": "2024-12-10",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012164983",
+   "x0M": -14.28,
+   "x1M": 0.06,
+   "px": [
+    0,
+    574
+   ],
+   "date": "2017-03-23",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000220_pano_0001_000753",
+     "timestamp": "2017-03-23T09:09:37.442730Z",
+     "distanceM": 22.1,
+     "obliquityDeg": 35.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000220_pano_0001_000754",
+     "timestamp": "2017-03-23T09:09:40.147700Z",
+     "distanceM": 14.1,
+     "obliquityDeg": 35.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170233",
+   "x0M": 0.06,
+   "x1M": 14.15,
+   "px": [
+    574,
+    1137
+   ],
+   "date": "2024-12-10",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2017-03-23": 0,
+  "2021-03-18": 0,
+  "2020-04-22": 0,
+  "2018-05-14": 0,
+  "2024-12-10": 0,
+  "2019-05-14": 0,
+  "2016-06-07": 0,
+  "2023-01-13": 0,
+  "2022-04-25": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012170233": [
+    "TMX7316010203-001665_pano_0000_001446 2020-04-22 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012170233"
+  ],
+  "seen": 0.5
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "1 plot(s) have no panorama with a clear sight line: 170233"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

@@ -1,0 +1,119 @@
+{
+ "face": "overhaalsgang-4-32",
+ "image": "staging/block-face/overhaalsgang-4-32/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 592,
+ "height": 699,
+ "groundNAP": 1.603,
+ "heightM": 17.49,
+ "frame": {
+  "midRD": [
+   123055.27875,
+   486872.84075
+  ],
+  "uRD": [
+   -0.5215704434373797,
+   -0.8532082234323197
+  ],
+  "nRD": [
+   -0.8532082234323197,
+   0.5215704434373797
+  ]
+ },
+ "x0M": -7.49,
+ "x1M": 7.32,
+ "date": "2021-03-18",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012180631",
+   "x0M": -7.49,
+   "x1M": 0.08,
+   "px": [
+    0,
+    303
+   ],
+   "date": "2021-03-18",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002047_pano_0000_002528",
+     "timestamp": "2021-03-18T10:32:09.933260Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 2.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002047_pano_0000_002529",
+     "timestamp": "2021-03-18T10:32:11.423250Z",
+     "distanceM": 7.1,
+     "obliquityDeg": 41.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002047_pano_0000_002527",
+     "timestamp": "2021-03-18T10:32:08.523270Z",
+     "distanceM": 7.5,
+     "obliquityDeg": 43.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180629",
+   "x0M": 0.08,
+   "x1M": 7.32,
+   "px": [
+    303,
+    593
+   ],
+   "date": "2021-03-18",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002047_pano_0000_002530",
+     "timestamp": "2021-03-18T10:32:13.138280Z",
+     "distanceM": 5.6,
+     "obliquityDeg": 22.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002047_pano_0000_002529",
+     "timestamp": "2021-03-18T10:32:11.423250Z",
+     "distanceM": 5.9,
+     "obliquityDeg": 27.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2022-06-24": 1,
+  "2016-06-07": 2,
+  "2021-03-18": 2,
+  "2025-06-19": 2,
+  "2017-03-23": 1,
+  "2019-01-14": 0,
+  "2022-04-25": 0,
+  "2024-12-10": 0,
+  "2019-05-14": 0,
+  "2020-04-22": 0,
+  "2018-05-14": 0,
+  "2021-12-31": 0,
+  "2023-01-13": 0,
+  "2020-02-14": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

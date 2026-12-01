@@ -1,0 +1,167 @@
+{
+ "street": "Admiraliteitstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170536",
+   "addresses": [
+    "Admiraliteitstraat 3",
+    "Admiraliteitstraat 5",
+    "Admiraliteitstraat 7",
+    "Admiraliteitstraat 9",
+    "Admiraliteitstraat 11",
+    "Admiraliteitstraat 13",
+    "Admiraliteitstraat 15",
+    "Admiraliteitstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraliteitstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932917"
+    },
+    {
+     "address": "Admiraliteitstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000932918"
+    },
+    {
+     "address": "Admiraliteitstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932919"
+    },
+    {
+     "address": "Admiraliteitstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000932920"
+    },
+    {
+     "address": "Admiraliteitstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000932921"
+    },
+    {
+     "address": "Admiraliteitstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000932922"
+    },
+    {
+     "address": "Admiraliteitstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932923"
+    },
+    {
+     "address": "Admiraliteitstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000932924"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170534",
+   "addresses": [
+    "Admiraliteitstraat 19",
+    "Admiraliteitstraat 21",
+    "Admiraliteitstraat 23",
+    "Admiraliteitstraat 25",
+    "Admiraliteitstraat 27",
+    "Admiraliteitstraat 29",
+    "Admiraliteitstraat 31",
+    "Admiraliteitstraat 33",
+    "Admiraliteitstraat 35",
+    "Admiraliteitstraat 37",
+    "Admiraliteitstraat 39",
+    "Admiraliteitstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraliteitstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000932927"
+    },
+    {
+     "address": "Admiraliteitstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000932928"
+    },
+    {
+     "address": "Admiraliteitstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932929"
+    },
+    {
+     "address": "Admiraliteitstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000932930"
+    },
+    {
+     "address": "Admiraliteitstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000932932"
+    },
+    {
+     "address": "Admiraliteitstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000932934"
+    },
+    {
+     "address": "Admiraliteitstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000932936"
+    },
+    {
+     "address": "Admiraliteitstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000932938"
+    },
+    {
+     "address": "Admiraliteitstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932940"
+    },
+    {
+     "address": "Admiraliteitstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000932942"
+    },
+    {
+     "address": "Admiraliteitstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000932944"
+    },
+    {
+     "address": "Admiraliteitstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000932946"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

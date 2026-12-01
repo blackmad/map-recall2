@@ -1,0 +1,328 @@
+{
+ "street": "Entrepotdok",
+ "seed": "0363100012170868",
+ "members": [
+  "0363100012170868",
+  "0363100012180530",
+  "0363100012180528",
+  "0363100012180529"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012169282 84.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180529 (face continues: 170461)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165818",
+   "reason": "frontage 40.5 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012165821",
+   "reason": "frontage 126.5 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169098",
+   "reason": "frontage 107.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169099",
+   "reason": "frontage 118.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169162",
+   "reason": "frontage 66.2 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169164",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169165",
+   "reason": "frontage 42.0 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169227",
+   "reason": "frontage 81.5 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169283",
+   "reason": "frontage 59.3 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169284",
+   "reason": "frontage 103.5 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170232",
+   "reason": "frontage 200.0 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170267",
+   "reason": "frontage 97.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170268",
+   "reason": "frontage 94.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170269",
+   "reason": "frontage 91.6 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170270",
+   "reason": "frontage 79.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170271",
+   "reason": "frontage 102.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170272",
+   "reason": "frontage 102.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170280",
+   "reason": "frontage 112.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170339",
+   "reason": "sightline to Entrepotdok crosses 0363100012170338"
+  },
+  {
+   "pandId": "0363100012170398",
+   "reason": "frontage 86.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170399",
+   "reason": "frontage 51.3 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170400",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170401",
+   "reason": "frontage 77.7 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170402",
+   "reason": "frontage 91.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170462",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170463",
+   "reason": "frontage 89.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170464",
+   "reason": "frontage 96.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170465",
+   "reason": "frontage 104.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170466",
+   "reason": "frontage 143.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170717",
+   "reason": "frontage 146.6 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170864",
+   "reason": "frontage 104.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170865",
+   "reason": "frontage 60.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170867",
+   "reason": "frontage 37.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170869",
+   "reason": "frontage 37.0 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170870",
+   "reason": "frontage 36.7 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170871",
+   "reason": "frontage 101.7 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012170872",
+   "reason": "frontage 98.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180521",
+   "reason": "frontage 96.0 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180525",
+   "reason": "frontage 45.7 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180526",
+   "reason": "frontage 49.3 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180527",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180608",
+   "reason": "frontage 177.2 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180609",
+   "reason": "frontage 40.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180610",
+   "reason": "frontage 106.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180612",
+   "reason": "frontage 105.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180618",
+   "reason": "frontage 43.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180619",
+   "reason": "frontage 63.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180626",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180681",
+   "reason": "frontage 84.1 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180682",
+   "reason": "frontage 43.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180683",
+   "reason": "frontage 102.0 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180684",
+   "reason": "frontage 86.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180686",
+   "reason": "frontage 81.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180688",
+   "reason": "frontage 96.0 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180689",
+   "reason": "frontage 80.4 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012180690",
+   "reason": "frontage 84.2 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012181497",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012181498",
+   "reason": "frontage 45.2 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012181499",
+   "reason": "no frontage on Entrepotdok: No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012181501",
+   "reason": "frontage 104.2 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012181502",
+   "reason": "frontage 76.9 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012181503",
+   "reason": "frontage 144.8 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012251313",
+   "reason": "frontage 53.2 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012570014",
+   "reason": "frontage 78.3 m from Entrepotdok"
+  },
+  {
+   "pandId": "0363100012570147",
+   "reason": "frontage 49.9 m from Entrepotdok"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012170868",
+   "alongM": 0,
+   "widthM": 16.6,
+   "eavesM": 15.44,
+   "roofMaxM": 23.61,
+   "storeys3dbag": 0,
+   "builtYear": 2001,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180530",
+   "alongM": 35.51,
+   "widthM": 4.54,
+   "eavesM": 13.43,
+   "roofMaxM": 23.62,
+   "storeys3dbag": 0,
+   "builtYear": 2001,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180528",
+   "alongM": 61.44,
+   "widthM": 4.41,
+   "eavesM": 15.68,
+   "roofMaxM": 23.62,
+   "storeys3dbag": 0,
+   "builtYear": 2001,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180529",
+   "alongM": 71.72,
+   "widthM": 4.41,
+   "eavesM": 16.25,
+   "roofMaxM": 34.66,
+   "storeys3dbag": 0,
+   "builtYear": 2001,
+   "uncertainty": []
+  }
+ ]
+}

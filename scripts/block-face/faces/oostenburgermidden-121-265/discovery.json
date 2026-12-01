@@ -1,0 +1,82 @@
+{
+ "street": "Oostenburgermiddenstraat",
+ "seed": "0363100012252823",
+ "members": [
+  "0363100012252823",
+  "0363100012252824",
+  "0363100012252825"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012252823 (face continues: 252819)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012253353 41.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012180753",
+   "reason": "frontage 45.0 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012252534",
+   "reason": "sightline to Oostenburgermiddenstraat crosses 0363100012252728"
+  },
+  {
+   "pandId": "0363100012252734",
+   "reason": "frontage 55.8 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012253352",
+   "reason": "frontage 45.4 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012165819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012252728",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253389",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012252823",
+   "alongM": 0,
+   "widthM": 6.02,
+   "eavesM": 14.35,
+   "roofMaxM": 47.43,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012252824",
+   "alongM": 12.86,
+   "widthM": 19.69,
+   "eavesM": 21.97,
+   "roofMaxM": 23.06,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012252825",
+   "alongM": 33.9,
+   "widthM": 22.4,
+   "eavesM": 25.96,
+   "roofMaxM": 28.2,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  }
+ ]
+}

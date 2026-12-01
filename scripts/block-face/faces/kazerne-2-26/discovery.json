@@ -1,0 +1,433 @@
+{
+ "street": "Kazernestraat",
+ "seed": "0363100012170863",
+ "members": [
+  "0363100012181678",
+  "0363100012181677",
+  "0363100012181676",
+  "0363100012180518",
+  "0363100012180517",
+  "0363100012170792",
+  "0363100012170793",
+  "0363100012170861",
+  "0363100012170862",
+  "0363100012180520",
+  "0363100012180522",
+  "0363100012170863"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170720 14.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169162",
+   "reason": "frontage 50.9 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012169164",
+   "reason": "frontage 63.1 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170398",
+   "reason": "frontage 86.3 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170399",
+   "reason": "frontage 95.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170400",
+   "reason": "frontage 87.6 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170401",
+   "reason": "frontage 104.7 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170402",
+   "reason": "sightline to Kazernestraat crosses 0363100012169163"
+  },
+  {
+   "pandId": "0363100012170659",
+   "reason": "frontage 49.9 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170660",
+   "reason": "frontage 71.3 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170713",
+   "reason": "frontage 62.1 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170717",
+   "reason": "frontage 48.9 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170718",
+   "reason": "frontage 52.2 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012170794",
+   "reason": "frontage 56.0 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180513",
+   "reason": "frontage 50.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180514",
+   "reason": "frontage 45.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180521",
+   "reason": "frontage 38.1 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180524",
+   "reason": "sightline to Kazernestraat crosses 0363100012180523"
+  },
+  {
+   "pandId": "0363100012180650",
+   "reason": "frontage 59.9 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180651",
+   "reason": "frontage 58.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180652",
+   "reason": "frontage 57.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180653",
+   "reason": "frontage 51.1 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180654",
+   "reason": "frontage 53.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180655",
+   "reason": "frontage 52.5 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180656",
+   "reason": "frontage 82.7 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180657",
+   "reason": "frontage 77.2 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180658",
+   "reason": "frontage 88.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180659",
+   "reason": "frontage 86.7 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180660",
+   "reason": "frontage 80.3 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180662",
+   "reason": "frontage 85.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180663",
+   "reason": "frontage 84.7 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180664",
+   "reason": "frontage 87.4 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180665",
+   "reason": "frontage 87.0 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180666",
+   "reason": "frontage 87.9 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180667",
+   "reason": "frontage 88.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180668",
+   "reason": "frontage 92.3 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180669",
+   "reason": "frontage 44.6 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180670",
+   "reason": "frontage 32.5 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180671",
+   "reason": "sightline to Kazernestraat crosses 0363100012170720"
+  },
+  {
+   "pandId": "0363100012180672",
+   "reason": "sightline to Kazernestraat crosses 0363100012170720"
+  },
+  {
+   "pandId": "0363100012180673",
+   "reason": "frontage 35.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180674",
+   "reason": "frontage 30.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180675",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180677",
+   "reason": "frontage 37.9 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012180678",
+   "reason": "sightline to Kazernestraat crosses 0363100012170720"
+  },
+  {
+   "pandId": "0363100012180681",
+   "reason": "frontage 69.4 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012181675",
+   "reason": "sightline to Kazernestraat crosses 0363100012181678"
+  },
+  {
+   "pandId": "0363100012181680",
+   "reason": "frontage 33.6 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012181681",
+   "reason": "frontage 40.8 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012242035",
+   "reason": "sightline to Kazernestraat crosses 0363100012170861"
+  },
+  {
+   "pandId": "0363100012244352",
+   "reason": "frontage 35.5 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244353",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244354",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244355",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244356",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244357",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244358",
+   "reason": "no frontage on Kazernestraat: No footprint edge faces Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244359",
+   "reason": "frontage 46.0 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244360",
+   "reason": "frontage 42.1 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244361",
+   "reason": "frontage 39.2 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244362",
+   "reason": "frontage 36.4 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012244363",
+   "reason": "sightline to Kazernestraat crosses 0363100012170793"
+  },
+  {
+   "pandId": "0363100012244364",
+   "reason": "sightline to Kazernestraat crosses 0363100012170792"
+  },
+  {
+   "pandId": "0363100012244365",
+   "reason": "sightline to Kazernestraat crosses 0363100012170792"
+  },
+  {
+   "pandId": "0363100012244366",
+   "reason": "sightline to Kazernestraat crosses 0363100012180517"
+  },
+  {
+   "pandId": "0363100012244367",
+   "reason": "sightline to Kazernestraat crosses 0363100012180517"
+  },
+  {
+   "pandId": "0363100012244368",
+   "reason": "sightline to Kazernestraat crosses 0363100012180518"
+  },
+  {
+   "pandId": "0363100012244369",
+   "reason": "sightline to Kazernestraat crosses 0363100012181676"
+  },
+  {
+   "pandId": "0363100012248809",
+   "reason": "frontage 31.0 m from Kazernestraat"
+  },
+  {
+   "pandId": "0363100012169163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180523",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181678",
+   "alongM": -67.53,
+   "widthM": 2.84,
+   "eavesM": 14.94,
+   "roofMaxM": 20.05,
+   "storeys3dbag": 5,
+   "builtYear": 1884,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181677",
+   "alongM": -63.23,
+   "widthM": 5.75,
+   "eavesM": 13.17,
+   "roofMaxM": 16.08,
+   "storeys3dbag": 5,
+   "builtYear": 1883,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181676",
+   "alongM": -57.48,
+   "widthM": 5.75,
+   "eavesM": 12.99,
+   "roofMaxM": 16.22,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180518",
+   "alongM": -51.73,
+   "widthM": 5.75,
+   "eavesM": 13,
+   "roofMaxM": 16.16,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180517",
+   "alongM": -45.98,
+   "widthM": 5.75,
+   "eavesM": 13.15,
+   "roofMaxM": 16.74,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170792",
+   "alongM": -40.22,
+   "widthM": 5.76,
+   "eavesM": 13.99,
+   "roofMaxM": 18.46,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170793",
+   "alongM": -34.46,
+   "widthM": 5.76,
+   "eavesM": 14.02,
+   "roofMaxM": 18.08,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170861",
+   "alongM": -28.7,
+   "widthM": 5.76,
+   "eavesM": 13.99,
+   "roofMaxM": 17.97,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170862",
+   "alongM": -22.9,
+   "widthM": 5.85,
+   "eavesM": 13.13,
+   "roofMaxM": 16.6,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180520",
+   "alongM": -14.29,
+   "widthM": 11.36,
+   "eavesM": 13.17,
+   "roofMaxM": 16.44,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180522",
+   "alongM": -5.73,
+   "widthM": 5.76,
+   "eavesM": 13.13,
+   "roofMaxM": 16.32,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170863",
+   "alongM": 0,
+   "widthM": 5.71,
+   "eavesM": 13.22,
+   "roofMaxM": 16.63,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  }
+ ]
+}

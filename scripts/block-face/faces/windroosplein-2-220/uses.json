@@ -1,0 +1,783 @@
+{
+ "street": "Windroosplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169223",
+   "addresses": [
+    "Windroosplein 70",
+    "Windroosplein 72",
+    "Windroosplein 74",
+    "Windroosplein 76",
+    "Windroosplein 78",
+    "Windroosplein 80",
+    "Windroosplein 82",
+    "Windroosplein 84",
+    "Windroosplein 86",
+    "Windroosplein 88",
+    "Windroosplein 90",
+    "Windroosplein 92",
+    "Windroosplein 94",
+    "Windroosplein 96",
+    "Windroosplein 98",
+    "Windroosplein 100",
+    "Windroosplein 102",
+    "Windroosplein 104",
+    "Windroosplein 106",
+    "Windroosplein 108",
+    "Windroosplein 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Windroosplein 70",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000933022"
+    },
+    {
+     "address": "Windroosplein 72",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933023"
+    },
+    {
+     "address": "Windroosplein 74",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000933025"
+    },
+    {
+     "address": "Windroosplein 76",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000933027"
+    },
+    {
+     "address": "Windroosplein 78",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000933028"
+    },
+    {
+     "address": "Windroosplein 80",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000933029"
+    },
+    {
+     "address": "Windroosplein 82",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000933030"
+    },
+    {
+     "address": "Windroosplein 84",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000933031"
+    },
+    {
+     "address": "Windroosplein 86",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000933032"
+    },
+    {
+     "address": "Windroosplein 88",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000933033"
+    },
+    {
+     "address": "Windroosplein 90",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000933034"
+    },
+    {
+     "address": "Windroosplein 92",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933035"
+    },
+    {
+     "address": "Windroosplein 94",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000933036"
+    },
+    {
+     "address": "Windroosplein 96",
+     "use": "sportfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000933037"
+    },
+    {
+     "address": "Windroosplein 98",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933038"
+    },
+    {
+     "address": "Windroosplein 100",
+     "use": "kantoorfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000933039"
+    },
+    {
+     "address": "Windroosplein 102",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933040"
+    },
+    {
+     "address": "Windroosplein 104",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933041"
+    },
+    {
+     "address": "Windroosplein 106",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933042"
+    },
+    {
+     "address": "Windroosplein 110",
+     "use": "industriefunctie",
+     "areaM2": 26,
+     "bagId": "0363010000933044"
+    },
+    {
+     "address": "Windroosplein 108",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009237"
+    }
+   ],
+   "units": 21,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169221",
+   "addresses": [
+    "Windroosplein 2",
+    "Windroosplein 4",
+    "Windroosplein 6",
+    "Windroosplein 8",
+    "Windroosplein 10",
+    "Windroosplein 14",
+    "Windroosplein 16",
+    "Windroosplein 18",
+    "Windroosplein 20",
+    "Windroosplein 22",
+    "Windroosplein 24",
+    "Windroosplein 26",
+    "Windroosplein 28",
+    "Windroosplein 30",
+    "Windroosplein 32",
+    "Windroosplein 34",
+    "Windroosplein 36",
+    "Windroosplein 38",
+    "Windroosplein 40",
+    "Windroosplein 42",
+    "Windroosplein 44",
+    "Windroosplein 48",
+    "Windroosplein 50",
+    "Windroosplein 52",
+    "Windroosplein 54",
+    "Windroosplein 58",
+    "Windroosplein 60",
+    "Windroosplein 62",
+    "Windroosplein 64",
+    "Windroosplein 66",
+    "Windroosplein 68A",
+    "Windroosplein 68B",
+    "Windroosplein 112",
+    "Windroosplein 114",
+    "Windroosplein 116",
+    "Windroosplein 118",
+    "Windroosplein 120",
+    "Windroosplein 122",
+    "Windroosplein 124",
+    "Windroosplein 126",
+    "Windroosplein 128",
+    "Windroosplein 130",
+    "Windroosplein 132",
+    "Windroosplein 134",
+    "Windroosplein 136",
+    "Windroosplein 138",
+    "Windroosplein 140",
+    "Windroosplein 142",
+    "Windroosplein 144",
+    "Windroosplein 146",
+    "Windroosplein 148",
+    "Windroosplein 150",
+    "Windroosplein 152",
+    "Windroosplein 154",
+    "Windroosplein 156",
+    "Windroosplein 158",
+    "Windroosplein 160",
+    "Windroosplein 162",
+    "Windroosplein 164",
+    "Windroosplein 166",
+    "Windroosplein 168",
+    "Windroosplein 170",
+    "Windroosplein 172",
+    "Windroosplein 174",
+    "Windroosplein 176",
+    "Windroosplein 178",
+    "Windroosplein 180",
+    "Windroosplein 182",
+    "Windroosplein 184",
+    "Windroosplein 186",
+    "Windroosplein 188",
+    "Windroosplein 190",
+    "Windroosplein 192",
+    "Windroosplein 194",
+    "Windroosplein 196",
+    "Windroosplein 198",
+    "Windroosplein 200",
+    "Windroosplein 202",
+    "Windroosplein 204",
+    "Windroosplein 206",
+    "Windroosplein 208",
+    "Windroosplein 210",
+    "Windroosplein 212",
+    "Windroosplein 214",
+    "Windroosplein 216",
+    "Windroosplein 218",
+    "Windroosplein 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Windroosplein 2",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000932985"
+    },
+    {
+     "address": "Windroosplein 4",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000932986"
+    },
+    {
+     "address": "Windroosplein 6",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000932987"
+    },
+    {
+     "address": "Windroosplein 8",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000932988"
+    },
+    {
+     "address": "Windroosplein 14",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000932991"
+    },
+    {
+     "address": "Windroosplein 16",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000932992"
+    },
+    {
+     "address": "Windroosplein 18",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000932993"
+    },
+    {
+     "address": "Windroosplein 20",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000932994"
+    },
+    {
+     "address": "Windroosplein 22",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000932995"
+    },
+    {
+     "address": "Windroosplein 24",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000932996"
+    },
+    {
+     "address": "Windroosplein 26",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000932997"
+    },
+    {
+     "address": "Windroosplein 28",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000932998"
+    },
+    {
+     "address": "Windroosplein 30",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000932999"
+    },
+    {
+     "address": "Windroosplein 32",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000933000"
+    },
+    {
+     "address": "Windroosplein 34",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000933001"
+    },
+    {
+     "address": "Windroosplein 36",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933002"
+    },
+    {
+     "address": "Windroosplein 38",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933003"
+    },
+    {
+     "address": "Windroosplein 40",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000933004"
+    },
+    {
+     "address": "Windroosplein 42",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000933005"
+    },
+    {
+     "address": "Windroosplein 44",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000933006"
+    },
+    {
+     "address": "Windroosplein 48",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000933008"
+    },
+    {
+     "address": "Windroosplein 50",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933009"
+    },
+    {
+     "address": "Windroosplein 52",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933010"
+    },
+    {
+     "address": "Windroosplein 54",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000933011"
+    },
+    {
+     "address": "Windroosplein 58",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000933013"
+    },
+    {
+     "address": "Windroosplein 60",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000933014"
+    },
+    {
+     "address": "Windroosplein 62",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000933015"
+    },
+    {
+     "address": "Windroosplein 64",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000933016"
+    },
+    {
+     "address": "Windroosplein 66",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000933020"
+    },
+    {
+     "address": "Windroosplein 112",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933045"
+    },
+    {
+     "address": "Windroosplein 114",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933046"
+    },
+    {
+     "address": "Windroosplein 116",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933047"
+    },
+    {
+     "address": "Windroosplein 118",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933048"
+    },
+    {
+     "address": "Windroosplein 120",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933051"
+    },
+    {
+     "address": "Windroosplein 122",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000933052"
+    },
+    {
+     "address": "Windroosplein 124",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000933053"
+    },
+    {
+     "address": "Windroosplein 126",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000933054"
+    },
+    {
+     "address": "Windroosplein 128",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000933055"
+    },
+    {
+     "address": "Windroosplein 130",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000933056"
+    },
+    {
+     "address": "Windroosplein 132",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000933057"
+    },
+    {
+     "address": "Windroosplein 134",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000933058"
+    },
+    {
+     "address": "Windroosplein 138",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000933060"
+    },
+    {
+     "address": "Windroosplein 140",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000933061"
+    },
+    {
+     "address": "Windroosplein 142",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933062"
+    },
+    {
+     "address": "Windroosplein 144",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000933063"
+    },
+    {
+     "address": "Windroosplein 146",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000933064"
+    },
+    {
+     "address": "Windroosplein 148",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000933065"
+    },
+    {
+     "address": "Windroosplein 150",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933066"
+    },
+    {
+     "address": "Windroosplein 152",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000933067"
+    },
+    {
+     "address": "Windroosplein 154",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000933068"
+    },
+    {
+     "address": "Windroosplein 156",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933069"
+    },
+    {
+     "address": "Windroosplein 158",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933070"
+    },
+    {
+     "address": "Windroosplein 160",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000933071"
+    },
+    {
+     "address": "Windroosplein 162",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000933072"
+    },
+    {
+     "address": "Windroosplein 164",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933073"
+    },
+    {
+     "address": "Windroosplein 166",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000933074"
+    },
+    {
+     "address": "Windroosplein 168",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000933075"
+    },
+    {
+     "address": "Windroosplein 170",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000933076"
+    },
+    {
+     "address": "Windroosplein 172",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000933077"
+    },
+    {
+     "address": "Windroosplein 174",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000933078"
+    },
+    {
+     "address": "Windroosplein 178",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000933080"
+    },
+    {
+     "address": "Windroosplein 180",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000933081"
+    },
+    {
+     "address": "Windroosplein 184",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933083"
+    },
+    {
+     "address": "Windroosplein 186",
+     "use": "sportfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000933084"
+    },
+    {
+     "address": "Windroosplein 188",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933085"
+    },
+    {
+     "address": "Windroosplein 190",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000933086"
+    },
+    {
+     "address": "Windroosplein 192",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000933087"
+    },
+    {
+     "address": "Windroosplein 194",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000933088"
+    },
+    {
+     "address": "Windroosplein 196",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000933089"
+    },
+    {
+     "address": "Windroosplein 198",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000933090"
+    },
+    {
+     "address": "Windroosplein 200",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000933091"
+    },
+    {
+     "address": "Windroosplein 202",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000933092"
+    },
+    {
+     "address": "Windroosplein 204",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000933093"
+    },
+    {
+     "address": "Windroosplein 206",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000933094"
+    },
+    {
+     "address": "Windroosplein 208",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000933095"
+    },
+    {
+     "address": "Windroosplein 210",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000933096"
+    },
+    {
+     "address": "Windroosplein 212",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000933097"
+    },
+    {
+     "address": "Windroosplein 214",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000933098"
+    },
+    {
+     "address": "Windroosplein 218",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000933100"
+    },
+    {
+     "address": "Windroosplein 220",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000933101"
+    },
+    {
+     "address": "Windroosplein 216",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000956626"
+    },
+    {
+     "address": "Windroosplein 68A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000995835"
+    },
+    {
+     "address": "Windroosplein 68B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000995836"
+    },
+    {
+     "address": "Windroosplein 182",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001001771"
+    },
+    {
+     "address": "Windroosplein 10",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010001009169"
+    },
+    {
+     "address": "Windroosplein 176",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000933079"
+    },
+    {
+     "address": "Windroosplein 136",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000933059"
+    }
+   ],
+   "units": 87,
+   "osm": []
+  }
+ ]
+}

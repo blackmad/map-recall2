@@ -1,0 +1,272 @@
+{
+ "street": "Touwbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170582",
+   "addresses": [
+    "Touwbaan 1",
+    "Touwbaan 3",
+    "Touwbaan 5",
+    "Touwbaan 7",
+    "Touwbaan 9",
+    "Touwbaan 11",
+    "Touwbaan 13",
+    "Touwbaan 15",
+    "Touwbaan 17",
+    "Touwbaan 19",
+    "Touwbaan 21",
+    "Touwbaan 23",
+    "Touwbaan 25",
+    "Touwbaan 27",
+    "Touwbaan 29",
+    "Touwbaan 31",
+    "Touwbaan 33",
+    "Touwbaan 35",
+    "Touwbaan 37",
+    "Touwbaan 39",
+    "Touwbaan 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Touwbaan 1",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000923441"
+    },
+    {
+     "address": "Touwbaan 3",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923443"
+    },
+    {
+     "address": "Touwbaan 5",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923445"
+    },
+    {
+     "address": "Touwbaan 9",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000923449"
+    },
+    {
+     "address": "Touwbaan 11",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923451"
+    },
+    {
+     "address": "Touwbaan 13",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000923453"
+    },
+    {
+     "address": "Touwbaan 15",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000923455"
+    },
+    {
+     "address": "Touwbaan 17",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923457"
+    },
+    {
+     "address": "Touwbaan 19",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000923459"
+    },
+    {
+     "address": "Touwbaan 21",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000923461"
+    },
+    {
+     "address": "Touwbaan 23",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000923463"
+    },
+    {
+     "address": "Touwbaan 27",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923467"
+    },
+    {
+     "address": "Touwbaan 29",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000923469"
+    },
+    {
+     "address": "Touwbaan 33",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923473"
+    },
+    {
+     "address": "Touwbaan 37",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923477"
+    },
+    {
+     "address": "Touwbaan 41",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923481"
+    },
+    {
+     "address": "Touwbaan 31",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923471"
+    },
+    {
+     "address": "Touwbaan 35",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923475"
+    },
+    {
+     "address": "Touwbaan 39",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923479"
+    },
+    {
+     "address": "Touwbaan 25",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000923465"
+    },
+    {
+     "address": "Touwbaan 7",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923447"
+    }
+   ],
+   "units": 21,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170585",
+   "addresses": [
+    "Touwbaan 43",
+    "Touwbaan 45",
+    "Touwbaan 47",
+    "Touwbaan 49",
+    "Touwbaan 51",
+    "Touwbaan 53",
+    "Touwbaan 55",
+    "Touwbaan 57",
+    "Touwbaan 59",
+    "Touwbaan 61",
+    "Touwbaan 63",
+    "Touwbaan 65",
+    "Touwbaan 67",
+    "Touwbaan 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Touwbaan 45",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000923485"
+    },
+    {
+     "address": "Touwbaan 47",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923487"
+    },
+    {
+     "address": "Touwbaan 53",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923493"
+    },
+    {
+     "address": "Touwbaan 55",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923495"
+    },
+    {
+     "address": "Touwbaan 57",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000923497"
+    },
+    {
+     "address": "Touwbaan 59",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000923499"
+    },
+    {
+     "address": "Touwbaan 61",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923501"
+    },
+    {
+     "address": "Touwbaan 63",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923503"
+    },
+    {
+     "address": "Touwbaan 65",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000923505"
+    },
+    {
+     "address": "Touwbaan 67",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000923507"
+    },
+    {
+     "address": "Touwbaan 69",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923509"
+    },
+    {
+     "address": "Touwbaan 49",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000923489"
+    },
+    {
+     "address": "Touwbaan 51",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923491"
+    },
+    {
+     "address": "Touwbaan 43",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000923483"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

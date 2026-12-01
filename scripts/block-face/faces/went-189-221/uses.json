@@ -1,0 +1,216 @@
+{
+ "street": "Louise Wentstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170464",
+   "addresses": [
+    "Louise Wentstraat 191",
+    "Louise Wentstraat 193",
+    "Louise Wentstraat 199",
+    "Louise Wentstraat 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 654",
+     "use": "kantoorfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000804971"
+    },
+    {
+     "address": "Louise Wentstraat 191",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933720"
+    },
+    {
+     "address": "Louise Wentstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933724"
+    },
+    {
+     "address": "Louise Wentstraat 207",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933738"
+    },
+    {
+     "address": "Louise Wentstraat 193",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000933721"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743284450,
+     "lngLat": [
+      4.9234418,
+      52.3660159
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "654",
+      "addr:postcode": "1018AV",
+      "addr:street": "Sarphatistraat",
+      "name": "Wakker Dier",
+      "office": "ngo",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.wakkerdier.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012181501",
+   "addresses": [
+    "Louise Wentstraat 189",
+    "Louise Wentstraat 195",
+    "Louise Wentstraat 197",
+    "Louise Wentstraat 201",
+    "Louise Wentstraat 203",
+    "Louise Wentstraat 205",
+    "Louise Wentstraat 209",
+    "Louise Wentstraat 211A",
+    "Louise Wentstraat 211B",
+    "Louise Wentstraat 211C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 656",
+     "use": "kantoorfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000804972"
+    },
+    {
+     "address": "Sarphatistraat 658",
+     "use": "kantoorfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000804973"
+    },
+    {
+     "address": "Louise Wentstraat 195",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933722"
+    },
+    {
+     "address": "Louise Wentstraat 197",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000933723"
+    },
+    {
+     "address": "Louise Wentstraat 201",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000933726"
+    },
+    {
+     "address": "Louise Wentstraat 203",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933734"
+    },
+    {
+     "address": "Louise Wentstraat 205",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000933736"
+    },
+    {
+     "address": "Louise Wentstraat 209",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933740"
+    },
+    {
+     "address": "Louise Wentstraat 211A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016551"
+    },
+    {
+     "address": "Louise Wentstraat 211B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016552"
+    },
+    {
+     "address": "Louise Wentstraat 211C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016553"
+    },
+    {
+     "address": "Louise Wentstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000933719"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181500",
+   "addresses": [
+    "Louise Wentstraat 213",
+    "Louise Wentstraat 215",
+    "Louise Wentstraat 217",
+    "Louise Wentstraat 219",
+    "Louise Wentstraat 221"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 660",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000804974"
+    },
+    {
+     "address": "Louise Wentstraat 213",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933744"
+    },
+    {
+     "address": "Louise Wentstraat 217",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933748"
+    },
+    {
+     "address": "Louise Wentstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933750"
+    },
+    {
+     "address": "Louise Wentstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000933752"
+    },
+    {
+     "address": "Louise Wentstraat 215",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000933746"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

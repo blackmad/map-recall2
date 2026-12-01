@@ -1,0 +1,131 @@
+{
+ "street": "Derde Wittenburgerdwarsstraat",
+ "seed": "0363100012169752",
+ "members": [
+  "0363100012169752",
+  "0363100012180793"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012169750 12.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164932",
+   "reason": "frontage 63.7 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169221",
+   "reason": "frontage 66.5 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169223",
+   "reason": "frontage 51.3 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170653",
+   "reason": "frontage 78.8 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170655",
+   "reason": "frontage 47.5 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170656",
+   "reason": "frontage 74.5 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180755",
+   "reason": "sightline to Derde Wittenburgerdwarsstraat crosses 0363100012180793"
+  },
+  {
+   "pandId": "0363100012180756",
+   "reason": "sightline to Derde Wittenburgerdwarsstraat crosses 0363100012169750"
+  },
+  {
+   "pandId": "0363100012180757",
+   "reason": "frontage 49.1 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180758",
+   "reason": "frontage 67.6 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180759",
+   "reason": "frontage 37.2 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180760",
+   "reason": "frontage 36.9 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180791",
+   "reason": "frontage 44.3 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180792",
+   "reason": "frontage 31.6 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181600",
+   "reason": "frontage 46.5 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181601",
+   "reason": "frontage 47.9 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181602",
+   "reason": "frontage 75.2 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181603",
+   "reason": "frontage 75.6 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181663",
+   "reason": "frontage 74.8 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181664",
+   "reason": "frontage 46.9 m from Derde Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169222",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169751",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169752",
+   "alongM": 0,
+   "widthM": 12.11,
+   "eavesM": 14.47,
+   "roofMaxM": 14.49,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180793",
+   "alongM": 12.05,
+   "widthM": 11.99,
+   "eavesM": 14.42,
+   "roofMaxM": 14.46,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": []
+  }
+ ]
+}

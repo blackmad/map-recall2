@@ -1,0 +1,180 @@
+{
+ "street": "Tussen Kadijken",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181555",
+   "addresses": [
+    "Tussen Kadijken 24",
+    "Tussen Kadijken 26",
+    "Tussen Kadijken 28",
+    "Tussen Kadijken 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tussen Kadijken 24",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000832433"
+    },
+    {
+     "address": "Tussen Kadijken 26",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000832434"
+    },
+    {
+     "address": "Tussen Kadijken 28",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000832435"
+    },
+    {
+     "address": "Tussen Kadijken 30",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000832436"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181554",
+   "addresses": [
+    "Tussen Kadijken 16",
+    "Tussen Kadijken 18",
+    "Tussen Kadijken 20",
+    "Tussen Kadijken 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tussen Kadijken 16",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000832429"
+    },
+    {
+     "address": "Tussen Kadijken 18",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000832430"
+    },
+    {
+     "address": "Tussen Kadijken 20",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000832431"
+    },
+    {
+     "address": "Tussen Kadijken 22",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000832432"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181553",
+   "addresses": [
+    "Tussen Kadijken 8A",
+    "Tussen Kadijken 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tussen Kadijken 8A",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000832427"
+    },
+    {
+     "address": "Tussen Kadijken 8B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000832428"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181550",
+   "addresses": [
+    "Tussen Kadijken 2",
+    "Tussen Kadijken 4",
+    "Tussen Kadijken 4B",
+    "Tussen Kadijken 4A",
+    "Tussen Kadijken 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tussen Kadijken 2",
+     "use": "kantoorfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000832418"
+    },
+    {
+     "address": "Tussen Kadijken 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000832426"
+    },
+    {
+     "address": "Tussen Kadijken 4B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012601205"
+    },
+    {
+     "address": "Tussen Kadijken 4A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012601204"
+    },
+    {
+     "address": "Tussen Kadijken 6",
+     "use": "kantoorfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012599635"
+    },
+    {
+     "address": "Tussen Kadijken 2",
+     "use": "kantoorfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012599637"
+    },
+    {
+     "address": "Laagte Kadijk 39C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012599638"
+    },
+    {
+     "address": "Laagte Kadijk 39A",
+     "use": "kantoorfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012599634"
+    },
+    {
+     "address": "Laagte Kadijk 39B",
+     "use": "kantoorfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012599636"
+    },
+    {
+     "address": "Laagte Kadijk 41A",
+     "use": "kantoorfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012599631"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

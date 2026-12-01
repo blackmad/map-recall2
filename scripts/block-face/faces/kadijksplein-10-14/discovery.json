@@ -1,0 +1,299 @@
+{
+ "street": "Kadijksplein",
+ "seed": "0363100012181734",
+ "members": [
+  "0363100012181732",
+  "0363100012181734"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181732 (face continues: 181733)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012181488 29.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170739",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181487",
+   "reason": "frontage 63.6 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181564",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181566",
+   "reason": "sightline to Kadijksplein crosses 0363100012181567"
+  },
+  {
+   "pandId": "0363100012164981",
+   "reason": "frontage 83.2 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012169721",
+   "reason": "frontage 84.0 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012169727",
+   "reason": "frontage 88.4 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012169728",
+   "reason": "frontage 64.3 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012169730",
+   "reason": "frontage 55.4 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012170738",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012170745",
+   "reason": "sightline to Kadijksplein crosses 0363100012170744"
+  },
+  {
+   "pandId": "0363100012170746",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181146",
+   "reason": "frontage 57.0 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181147",
+   "reason": "frontage 56.4 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181148",
+   "reason": "sightline to Kadijksplein crosses 0363100012181733"
+  },
+  {
+   "pandId": "0363100012181150",
+   "reason": "frontage 74.0 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181224",
+   "reason": "frontage 79.7 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181225",
+   "reason": "frontage 55.8 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181226",
+   "reason": "frontage 76.2 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181227",
+   "reason": "frontage 72.1 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181228",
+   "reason": "frontage 68.3 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181229",
+   "reason": "frontage 57.2 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181230",
+   "reason": "frontage 52.0 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181231",
+   "reason": "frontage 44.2 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181232",
+   "reason": "frontage 40.5 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181233",
+   "reason": "frontage 35.8 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181234",
+   "reason": "frontage 51.8 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181235",
+   "reason": "sightline to Kadijksplein crosses 0363100012181733"
+  },
+  {
+   "pandId": "0363100012181236",
+   "reason": "sightline to Kadijksplein crosses 0363100012181731"
+  },
+  {
+   "pandId": "0363100012181237",
+   "reason": "sightline to Kadijksplein crosses 0363100012181731"
+  },
+  {
+   "pandId": "0363100012181238",
+   "reason": "sightline to Kadijksplein crosses 0363100012181729"
+  },
+  {
+   "pandId": "0363100012181239",
+   "reason": "sightline to Kadijksplein crosses 0363100012181238"
+  },
+  {
+   "pandId": "0363100012181489",
+   "reason": "frontage 31.2 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181560",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181561",
+   "reason": "sightline to Kadijksplein crosses 0363100012181490"
+  },
+  {
+   "pandId": "0363100012181563",
+   "reason": "frontage 52.6 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181568",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181569",
+   "reason": "sightline to Kadijksplein crosses 0363100012181567"
+  },
+  {
+   "pandId": "0363100012181570",
+   "reason": "sightline to Kadijksplein crosses 0363100012181568"
+  },
+  {
+   "pandId": "0363100012181571",
+   "reason": "sightline to Kadijksplein crosses 0363100012181568"
+  },
+  {
+   "pandId": "0363100012181572",
+   "reason": "sightline to Kadijksplein crosses 0363100012181569"
+  },
+  {
+   "pandId": "0363100012181573",
+   "reason": "frontage 31.6 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012251322",
+   "reason": "frontage 56.1 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181574",
+   "reason": "frontage 48.7 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181575",
+   "reason": "frontage 53.3 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181577",
+   "reason": "frontage 38.9 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181578",
+   "reason": "frontage 43.8 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181636",
+   "reason": "frontage 93.2 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181725",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181726",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181727",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181728",
+   "reason": "frontage 32.3 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181729",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181730",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181731",
+   "reason": "no frontage on Kadijksplein: No footprint edge faces Kadijksplein"
+  },
+  {
+   "pandId": "0363100012252469",
+   "reason": "frontage 74.1 m from Kadijksplein"
+  },
+  {
+   "pandId": "0363100012181562",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181565",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164985",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170737",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181149",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181490",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181567",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181732",
+   "alongM": -6.34,
+   "widthM": 4.51,
+   "eavesM": 15.17,
+   "roofMaxM": 15.24,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181734",
+   "alongM": 0,
+   "widthM": 8.18,
+   "eavesM": 14.82,
+   "roofMaxM": 16.84,
+   "storeys3dbag": 5,
+   "builtYear": 1725,
+   "uncertainty": []
+  }
+ ]
+}

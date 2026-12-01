@@ -1,0 +1,146 @@
+{
+ "street": "Grote Wittenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180574",
+   "addresses": [
+    "Grote Wittenburgerstraat 43",
+    "Grote Wittenburgerstraat 45A",
+    "Grote Wittenburgerstraat 45C",
+    "Grote Wittenburgerstraat 45D",
+    "Grote Wittenburgerstraat 45B",
+    "Grote Wittenburgerstraat 47A",
+    "Grote Wittenburgerstraat 47B",
+    "Grote Wittenburgerstraat 47C",
+    "Grote Wittenburgerstraat 47D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Wittenburgerstraat 43",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000653144"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000653145"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000653147"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 45D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000653148"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000653149"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000653150"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000653151"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000653152"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000653146"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170332",
+   "addresses": [
+    "Grote Wittenburgerstraat 49A",
+    "Grote Wittenburgerstraat 49B",
+    "Grote Wittenburgerstraat 49C",
+    "Grote Wittenburgerstraat 49D",
+    "Grote Wittenburgerstraat 51A",
+    "Grote Wittenburgerstraat 51B",
+    "Grote Wittenburgerstraat 51C",
+    "Grote Wittenburgerstraat 51D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grote Wittenburgerstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000653153"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000653154"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000653155"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000653156"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000653157"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000653158"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000653159"
+    },
+    {
+     "address": "Grote Wittenburgerstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000653160"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

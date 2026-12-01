@@ -1,0 +1,98 @@
+{
+ "street": "Kadijksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181732",
+   "addresses": [
+    "Kadijksplein 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kadijksplein 14-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000950616"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181734",
+   "addresses": [
+    "Kadijksplein 10",
+    "Kadijksplein 11",
+    "Kadijksplein 12A",
+    "Kadijksplein 12B",
+    "Kadijksplein 12C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kadijksplein 10",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000980661"
+    },
+    {
+     "address": "Kadijksplein 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000980665"
+    },
+    {
+     "address": "Kadijksplein 12A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000980671"
+    },
+    {
+     "address": "Kadijksplein 12B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000980672"
+    },
+    {
+     "address": "Kadijksplein 12C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000980673"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2296970879,
+     "lngLat": [
+      4.9123395,
+      52.3702812
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1018AC",
+      "addr:street": "Kadijksplein",
+      "alt_name": "Café Orloff Amsterdam",
+      "amenity": "cafe",
+      "cuisine": "Regional;breakfast;lunch;dinner",
+      "internet_access": "wlan",
+      "name": "Café Orloff",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 320 3347",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://orloffamsterdam.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

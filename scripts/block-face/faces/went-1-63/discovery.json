@@ -1,0 +1,302 @@
+{
+ "street": "Louise Wentstraat",
+ "seed": "0363100012180524",
+ "members": [
+  "0363100012180524",
+  "0363100012180521",
+  "0363100012169164"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180524 (face continues: 180523)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012181498 85.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169162",
+   "reason": "frontage 87.4 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012169165",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170399",
+   "reason": "frontage 37.4 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170400",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170401",
+   "reason": "frontage 31.1 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170659",
+   "reason": "frontage 52.9 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170660",
+   "reason": "frontage 78.1 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170717",
+   "reason": "frontage 88.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170718",
+   "reason": "frontage 59.3 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170720",
+   "reason": "sightline to Louise Wentstraat crosses 0363100012170863"
+  },
+  {
+   "pandId": "0363100012170792",
+   "reason": "frontage 30.9 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170793",
+   "reason": "sightline to Louise Wentstraat crosses 0363100012170861"
+  },
+  {
+   "pandId": "0363100012170861",
+   "reason": "sightline to Louise Wentstraat crosses 0363100012170862"
+  },
+  {
+   "pandId": "0363100012170862",
+   "reason": "sightline to Louise Wentstraat crosses 0363100012180520"
+  },
+  {
+   "pandId": "0363100012170863",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180517",
+   "reason": "frontage 36.5 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180518",
+   "reason": "frontage 41.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180520",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180653",
+   "reason": "frontage 51.8 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180654",
+   "reason": "frontage 54.1 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180655",
+   "reason": "frontage 53.8 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180656",
+   "reason": "frontage 90.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180657",
+   "reason": "frontage 84.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180662",
+   "reason": "frontage 86.8 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180663",
+   "reason": "frontage 86.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180664",
+   "reason": "frontage 91.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180669",
+   "reason": "frontage 52.5 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180670",
+   "reason": "frontage 40.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180671",
+   "reason": "frontage 34.5 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180672",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180673",
+   "reason": "frontage 36.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180674",
+   "reason": "frontage 31.5 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180675",
+   "reason": "frontage 50.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180677",
+   "reason": "frontage 44.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180678",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012180681",
+   "reason": "frontage 107.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012181676",
+   "reason": "frontage 47.4 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012181677",
+   "reason": "frontage 53.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012181678",
+   "reason": "frontage 58.4 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012242035",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244353",
+   "reason": "frontage 50.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244354",
+   "reason": "frontage 49.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244355",
+   "reason": "frontage 49.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244356",
+   "reason": "frontage 49.7 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244357",
+   "reason": "frontage 50.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244358",
+   "reason": "frontage 51.5 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244359",
+   "reason": "frontage 50.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244360",
+   "reason": "frontage 46.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244361",
+   "reason": "frontage 44.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244362",
+   "reason": "frontage 41.6 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244363",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244364",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244365",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244366",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244367",
+   "reason": "no frontage on Louise Wentstraat: No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244368",
+   "reason": "frontage 49.1 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012244369",
+   "reason": "frontage 50.9 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012248809",
+   "reason": "frontage 31.0 m from Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012169163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170402",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180522",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180524",
+   "alongM": 0,
+   "widthM": 10.9,
+   "eavesM": 13.55,
+   "roofMaxM": 18.91,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180521",
+   "alongM": 17.91,
+   "widthM": 24.93,
+   "eavesM": 13.53,
+   "roofMaxM": 18.92,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169164",
+   "alongM": 42.65,
+   "widthM": 24.54,
+   "eavesM": 13.6,
+   "roofMaxM": 18.91,
+   "storeys3dbag": 5,
+   "builtYear": 1813,
+   "uncertainty": []
+  }
+ ]
+}

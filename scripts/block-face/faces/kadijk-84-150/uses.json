@@ -1,0 +1,552 @@
+{
+ "street": "Hoogte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181250",
+   "addresses": [
+    "Hoogte Kadijk 116C",
+    "Hoogte Kadijk 116B",
+    "Hoogte Kadijk 116A",
+    "Hoogte Kadijk 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 116C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000673027"
+    },
+    {
+     "address": "Hoogte Kadijk 116B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673026"
+    },
+    {
+     "address": "Hoogte Kadijk 118",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000673029"
+    },
+    {
+     "address": "Hoogte Kadijk 116A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000673025"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181251",
+   "addresses": [
+    "Hoogte Kadijk 112B",
+    "Hoogte Kadijk 112A",
+    "Hoogte Kadijk 112C",
+    "Hoogte Kadijk 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 112B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000673020"
+    },
+    {
+     "address": "Hoogte Kadijk 112A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000673019"
+    },
+    {
+     "address": "Hoogte Kadijk 112C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000673021"
+    },
+    {
+     "address": "Hoogte Kadijk 114",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000673023"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181261",
+   "addresses": [
+    "Hoogte Kadijk 108C",
+    "Hoogte Kadijk 108D",
+    "Hoogte Kadijk 108F",
+    "Hoogte Kadijk 108G",
+    "Hoogte Kadijk 108A",
+    "Hoogte Kadijk 108B",
+    "Hoogte Kadijk 108H",
+    "Hoogte Kadijk 108K",
+    "Hoogte Kadijk 108L",
+    "Hoogte Kadijk 108M",
+    "Hoogte Kadijk 108N",
+    "Hoogte Kadijk 108P",
+    "Hoogte Kadijk 108R",
+    "Hoogte Kadijk 108S",
+    "Hoogte Kadijk 108E",
+    "Hoogte Kadijk 110A",
+    "Hoogte Kadijk 110B",
+    "Hoogte Kadijk 110C",
+    "Hoogte Kadijk 110D",
+    "Hoogte Kadijk 110E",
+    "Hoogte Kadijk 110F",
+    "Hoogte Kadijk 110G",
+    "Hoogte Kadijk 110H",
+    "Hoogte Kadijk 110K",
+    "Hoogte Kadijk 110L",
+    "Hoogte Kadijk 110M",
+    "Hoogte Kadijk 110N",
+    "Hoogte Kadijk 110P",
+    "Hoogte Kadijk 110R",
+    "Hoogte Kadijk 110S",
+    "Hoogte Kadijk 110U",
+    "Hoogte Kadijk 110V",
+    "Hoogte Kadijk 110T",
+    "Hoogte Kadijk 110W"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 108C",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000665198"
+    },
+    {
+     "address": "Hoogte Kadijk 108D",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000702988"
+    },
+    {
+     "address": "Hoogte Kadijk 108F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000867464"
+    },
+    {
+     "address": "Hoogte Kadijk 108G",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000908250"
+    },
+    {
+     "address": "Hoogte Kadijk 108A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000954183"
+    },
+    {
+     "address": "Hoogte Kadijk 108B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000954184"
+    },
+    {
+     "address": "Hoogte Kadijk 108H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000954189"
+    },
+    {
+     "address": "Hoogte Kadijk 108K",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954190"
+    },
+    {
+     "address": "Hoogte Kadijk 108L",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954191"
+    },
+    {
+     "address": "Hoogte Kadijk 108M",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954192"
+    },
+    {
+     "address": "Hoogte Kadijk 108N",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954193"
+    },
+    {
+     "address": "Hoogte Kadijk 108P",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954194"
+    },
+    {
+     "address": "Hoogte Kadijk 108R",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000954195"
+    },
+    {
+     "address": "Hoogte Kadijk 108S",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954196"
+    },
+    {
+     "address": "Hoogte Kadijk 110A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000954197"
+    },
+    {
+     "address": "Hoogte Kadijk 110B",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000954198"
+    },
+    {
+     "address": "Hoogte Kadijk 110C",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000954199"
+    },
+    {
+     "address": "Hoogte Kadijk 110D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000954200"
+    },
+    {
+     "address": "Hoogte Kadijk 110E",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000954201"
+    },
+    {
+     "address": "Hoogte Kadijk 110F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000954202"
+    },
+    {
+     "address": "Hoogte Kadijk 110G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954203"
+    },
+    {
+     "address": "Hoogte Kadijk 110H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954204"
+    },
+    {
+     "address": "Hoogte Kadijk 110K",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954205"
+    },
+    {
+     "address": "Hoogte Kadijk 110L",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954206"
+    },
+    {
+     "address": "Hoogte Kadijk 110M",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954207"
+    },
+    {
+     "address": "Hoogte Kadijk 110N",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954208"
+    },
+    {
+     "address": "Hoogte Kadijk 110P",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000954209"
+    },
+    {
+     "address": "Hoogte Kadijk 110R",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000954210"
+    },
+    {
+     "address": "Hoogte Kadijk 110S",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000954211"
+    },
+    {
+     "address": "Hoogte Kadijk 110U",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000954212"
+    },
+    {
+     "address": "Hoogte Kadijk 110V",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000954213"
+    },
+    {
+     "address": "Hoogte Kadijk 110T",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000954214"
+    },
+    {
+     "address": "Hoogte Kadijk 110W",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000954215"
+    },
+    {
+     "address": "Hoogte Kadijk 108E",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000867463"
+    }
+   ],
+   "units": 34,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181255",
+   "addresses": [
+    "Hoogte Kadijk 104A",
+    "Hoogte Kadijk 104B",
+    "Hoogte Kadijk 106B",
+    "Hoogte Kadijk 106A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 104A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000586009"
+    },
+    {
+     "address": "Hoogte Kadijk 106B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000586010"
+    },
+    {
+     "address": "Hoogte Kadijk 104B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000750404"
+    },
+    {
+     "address": "Hoogte Kadijk 106A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000939019"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181257",
+   "addresses": [
+    "Hoogte Kadijk 100A",
+    "Hoogte Kadijk 100B",
+    "Hoogte Kadijk 102B",
+    "Hoogte Kadijk 102A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 100A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000586007"
+    },
+    {
+     "address": "Hoogte Kadijk 102B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000586008"
+    },
+    {
+     "address": "Hoogte Kadijk 100B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604567"
+    },
+    {
+     "address": "Hoogte Kadijk 102A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000604568"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181259",
+   "addresses": [
+    "Hoogte Kadijk 96A",
+    "Hoogte Kadijk 96B",
+    "Hoogte Kadijk 98B",
+    "Hoogte Kadijk 98A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 96A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585978"
+    },
+    {
+     "address": "Hoogte Kadijk 98B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585979"
+    },
+    {
+     "address": "Hoogte Kadijk 96B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604565"
+    },
+    {
+     "address": "Hoogte Kadijk 98A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604566"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181258",
+   "addresses": [
+    "Hoogte Kadijk 92A",
+    "Hoogte Kadijk 92B",
+    "Hoogte Kadijk 94B",
+    "Hoogte Kadijk 94A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 92A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000585976"
+    },
+    {
+     "address": "Hoogte Kadijk 94B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000585977"
+    },
+    {
+     "address": "Hoogte Kadijk 92B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604563"
+    },
+    {
+     "address": "Hoogte Kadijk 94A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604564"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170234",
+   "addresses": [
+    "Hoogte Kadijk 88A",
+    "Hoogte Kadijk 88B",
+    "Hoogte Kadijk 90B",
+    "Hoogte Kadijk 90A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 88A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000585974"
+    },
+    {
+     "address": "Hoogte Kadijk 90B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000585975"
+    },
+    {
+     "address": "Hoogte Kadijk 88B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604561"
+    },
+    {
+     "address": "Hoogte Kadijk 90A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000604562"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181557",
+   "addresses": [
+    "Hoogte Kadijk 84A",
+    "Hoogte Kadijk 84B",
+    "Hoogte Kadijk 86B",
+    "Hoogte Kadijk 86A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 84A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000585972"
+    },
+    {
+     "address": "Hoogte Kadijk 86B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000585973"
+    },
+    {
+     "address": "Hoogte Kadijk 86A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000588763"
+    },
+    {
+     "address": "Hoogte Kadijk 84B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000586011"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

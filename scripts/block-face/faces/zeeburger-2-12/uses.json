@@ -1,0 +1,241 @@
+{
+ "street": "Zeeburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169754",
+   "addresses": [
+    "Zeeburgerstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerstraat 12-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000879089"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743276497,
+     "lngLat": [
+      4.9254026,
+      52.3666346
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1018AG",
+      "addr:street": "Zeeburgerstraat",
+      "name": "Barbershop",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180763",
+   "addresses": [
+    "Zeeburgerstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000879088"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180765",
+   "addresses": [
+    "Zeeburgerstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000879087"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180767",
+   "addresses": [
+    "Zeeburgerstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerstraat 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000879086"
+    },
+    {
+     "address": "Zeeburgerstraat 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 731,
+     "bagId": "0363010012085673"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4506911890,
+     "lngLat": [
+      4.9249828,
+      52.3667318
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "name": "Gideon Italiaander",
+      "shop": "variety_store"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180764",
+   "addresses": [
+    "Zeeburgerstraat 2A",
+    "Zeeburgerstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000879085"
+    },
+    {
+     "address": "Zeeburgerstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012085672"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6950727501,
+     "lngLat": [
+      4.925208,
+      52.3667641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1018AG",
+      "addr:street": "Zeeburgerstraat",
+      "amenity": "restaurant",
+      "check_date:currency:XBT": "2023-05-24",
+      "name": "Burritos Anonymous",
+      "opening_hours": "Mo-Su 12:00-21:30",
+      "phone": "+31 20 233 4902",
+      "website": "https://www.burritos-anonymous.nl/home-2/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169756",
+   "addresses": [
+    "Zeeburgerstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeeburgerstraat 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012607772"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 33057063,
+     "lngLat": [
+      4.9250164,
+      52.3668452
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "collection_times": "Mo-Fr 17:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "node",
+     "id": 1894993996,
+     "lngLat": [
+      4.9250778,
+      52.3668803
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "hiking": "yes",
+      "information": "guidepost",
+      "name": "De Molen",
+      "note": "Information sign displays a QR code and short URL for this location on the IJdijken cycle & hiking route",
+      "note:url": "URL requires mobile User-Agent",
+      "tourism": "information"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 2743279705,
+     "lngLat": [
+      4.9251367,
+      52.3667954
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2-2",
+      "addr:postcode": "1018AG",
+      "addr:street": "Zeeburgerstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-23",
+      "name": "Al Dente Pasta Lab",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

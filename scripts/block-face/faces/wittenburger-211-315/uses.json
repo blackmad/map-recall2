@@ -1,0 +1,398 @@
+{
+ "street": "Kleine Wittenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180558",
+   "addresses": [
+    "Kleine Wittenburgerstraat 211",
+    "Kleine Wittenburgerstraat 213",
+    "Kleine Wittenburgerstraat 215",
+    "Kleine Wittenburgerstraat 217",
+    "Kleine Wittenburgerstraat 219",
+    "Kleine Wittenburgerstraat 221",
+    "Kleine Wittenburgerstraat 223",
+    "Kleine Wittenburgerstraat 225",
+    "Kleine Wittenburgerstraat 227",
+    "Kleine Wittenburgerstraat 229",
+    "Kleine Wittenburgerstraat 231",
+    "Kleine Wittenburgerstraat 233",
+    "Kleine Wittenburgerstraat 235",
+    "Kleine Wittenburgerstraat 237",
+    "Kleine Wittenburgerstraat 239",
+    "Kleine Wittenburgerstraat 241",
+    "Kleine Wittenburgerstraat 243",
+    "Kleine Wittenburgerstraat 245",
+    "Kleine Wittenburgerstraat 247",
+    "Kleine Wittenburgerstraat 249",
+    "Kleine Wittenburgerstraat 251",
+    "Kleine Wittenburgerstraat 253",
+    "Kleine Wittenburgerstraat 255",
+    "Kleine Wittenburgerstraat 257",
+    "Kleine Wittenburgerstraat 259",
+    "Kleine Wittenburgerstraat 261",
+    "Kleine Wittenburgerstraat 263"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine Wittenburgerstraat 259",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000759026"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 263",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000759028"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 211",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758795"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 213",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758861"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 215",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758862"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 217",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758863"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758864"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758865"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759001"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759002"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 227",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759003"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 229",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759004"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 231",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759005"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 233",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759006"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 235",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759007"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 237",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759008"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 239",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759009"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 241",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759010"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 243",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759011"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 245",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759012"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 247",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759013"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 249",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759014"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 251",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759015"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 253",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759016"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 255",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759017"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 257",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759018"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 261",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000759027"
+    }
+   ],
+   "units": 27,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170596",
+   "addresses": [
+    "Kleine Wittenburgerstraat 265",
+    "Kleine Wittenburgerstraat 267",
+    "Kleine Wittenburgerstraat 269",
+    "Kleine Wittenburgerstraat 271",
+    "Kleine Wittenburgerstraat 273",
+    "Kleine Wittenburgerstraat 275",
+    "Kleine Wittenburgerstraat 277",
+    "Kleine Wittenburgerstraat 279",
+    "Kleine Wittenburgerstraat 281",
+    "Kleine Wittenburgerstraat 283",
+    "Kleine Wittenburgerstraat 285",
+    "Kleine Wittenburgerstraat 287",
+    "Kleine Wittenburgerstraat 289",
+    "Kleine Wittenburgerstraat 291",
+    "Kleine Wittenburgerstraat 293",
+    "Kleine Wittenburgerstraat 295",
+    "Kleine Wittenburgerstraat 297",
+    "Kleine Wittenburgerstraat 299",
+    "Kleine Wittenburgerstraat 301",
+    "Kleine Wittenburgerstraat 303",
+    "Kleine Wittenburgerstraat 305",
+    "Kleine Wittenburgerstraat 307",
+    "Kleine Wittenburgerstraat 309",
+    "Kleine Wittenburgerstraat 311",
+    "Kleine Wittenburgerstraat 313",
+    "Kleine Wittenburgerstraat 315"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine Wittenburgerstraat 265",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759029"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 271",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759030"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 273",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759031"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 279",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759032"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 281",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759033"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 287",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000759034"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 289",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000759035"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 291",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000759036"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 305",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000759037"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 267",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759038"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 269",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759039"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 275",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759040"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 277",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759041"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 283",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759042"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 285",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759043"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 307",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000759355"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 309",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988680"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 311",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988681"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 313",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988682"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 315",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988683"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 295",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759045"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 301",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759353"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 303",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759354"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 297",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759046"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 299",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759047"
+    },
+    {
+     "address": "Kleine Wittenburgerstraat 293",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759044"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "street": "Kazernestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181678",
+   "addresses": [
+    "Kazernestraat 26",
+    "Kazernestraat 26A",
+    "Kazernestraat 26B",
+    "Kazernestraat 26C",
+    "Kazernestraat 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011323805"
+    },
+    {
+     "address": "Kazernestraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011323806"
+    },
+    {
+     "address": "Kazernestraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011323807"
+    },
+    {
+     "address": "Kazernestraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011323808"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181677",
+   "addresses": [
+    "Kazernestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000700246"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181676",
+   "addresses": [
+    "Kazernestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000700241"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180518",
+   "addresses": [
+    "Kazernestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000700236"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180517",
+   "addresses": [
+    "Kazernestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000700227"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170792",
+   "addresses": [
+    "Kazernestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000700222"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170793",
+   "addresses": [
+    "Kazernestraat 14",
+    "Kazernestraat 14A",
+    "Kazernestraat 14B",
+    "Kazernestraat 14E",
+    "Kazernestraat 14D",
+    "Kazernestraat 14C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000700217"
+    },
+    {
+     "address": "Kazernestraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012075653"
+    },
+    {
+     "address": "Kazernestraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012075654"
+    },
+    {
+     "address": "Kazernestraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012075655"
+    },
+    {
+     "address": "Kazernestraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012075656"
+    },
+    {
+     "address": "Kazernestraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012075657"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170861",
+   "addresses": [
+    "Kazernestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000700213"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170862",
+   "addresses": [
+    "Kazernestraat 10A",
+    "Kazernestraat 10B",
+    "Kazernestraat 10C",
+    "Kazernestraat 10F",
+    "Kazernestraat 10E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000700208"
+    },
+    {
+     "address": "Kazernestraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000700209"
+    },
+    {
+     "address": "Kazernestraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000700210"
+    },
+    {
+     "address": "Kazernestraat 10F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001045808"
+    },
+    {
+     "address": "Kazernestraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001026099"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180520",
+   "addresses": [
+    "Kazernestraat 6",
+    "Kazernestraat 8A",
+    "Kazernestraat 8B",
+    "Kazernestraat 8C",
+    "Kazernestraat 8N",
+    "Kazernestraat 8P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000700204"
+    },
+    {
+     "address": "Kazernestraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000700205"
+    },
+    {
+     "address": "Kazernestraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000700206"
+    },
+    {
+     "address": "Kazernestraat 8N",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001026096"
+    },
+    {
+     "address": "Kazernestraat 8P",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001026097"
+    },
+    {
+     "address": "Kazernestraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000700199"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180522",
+   "addresses": [
+    "Kazernestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000700195"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170863",
+   "addresses": [
+    "Kazernestraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kazernestraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000700191"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

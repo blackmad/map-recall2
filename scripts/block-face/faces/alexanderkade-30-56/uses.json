@@ -1,0 +1,201 @@
+{
+ "street": "Alexanderkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180668",
+   "addresses": [
+    "Alexanderkade 30",
+    "Alexanderkade 31",
+    "Alexanderkade 32",
+    "Alexanderkade 33",
+    "Alexanderkade 34",
+    "Alexanderkade 35",
+    "Alexanderkade 36",
+    "Alexanderkade 37",
+    "Alexanderkade 38",
+    "Alexanderkade 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderkade 31",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000564946"
+    },
+    {
+     "address": "Alexanderkade 35",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000564949"
+    },
+    {
+     "address": "Alexanderkade 37",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000564951"
+    },
+    {
+     "address": "Alexanderkade 33",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989844"
+    },
+    {
+     "address": "Alexanderkade 30",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000564945"
+    },
+    {
+     "address": "Alexanderkade 36",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000564950"
+    },
+    {
+     "address": "Alexanderkade 38",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000564952"
+    },
+    {
+     "address": "Alexanderkade 39",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000564953"
+    },
+    {
+     "address": "Alexanderkade 34",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000564948"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180659",
+   "addresses": [
+    "Alexanderkade 40",
+    "Alexanderkade 41",
+    "Alexanderkade 42",
+    "Alexanderkade 43",
+    "Alexanderkade 44",
+    "Alexanderkade 45",
+    "Alexanderkade 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderkade 41",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989845"
+    },
+    {
+     "address": "Alexanderkade 42",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989846"
+    },
+    {
+     "address": "Alexanderkade 43",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989847"
+    },
+    {
+     "address": "Alexanderkade 44",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989848"
+    },
+    {
+     "address": "Alexanderkade 45",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989849"
+    },
+    {
+     "address": "Alexanderkade 46",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989850"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180660",
+   "addresses": [
+    "Alexanderkade 47",
+    "Alexanderkade 48",
+    "Alexanderkade 49",
+    "Alexanderkade 50",
+    "Alexanderkade 51",
+    "Alexanderkade 52",
+    "Alexanderkade 53",
+    "Alexanderkade 54",
+    "Alexanderkade 55",
+    "Alexanderkade 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderkade 47",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000564955"
+    },
+    {
+     "address": "Alexanderkade 49",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000564956"
+    },
+    {
+     "address": "Alexanderkade 53",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000564959"
+    },
+    {
+     "address": "Alexanderkade 55",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000564970"
+    },
+    {
+     "address": "Alexanderkade 56",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000564971"
+    },
+    {
+     "address": "Alexanderkade 51",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000564957"
+    },
+    {
+     "address": "Alexanderkade 52",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000564958"
+    },
+    {
+     "address": "Alexanderkade 54",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000564969"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

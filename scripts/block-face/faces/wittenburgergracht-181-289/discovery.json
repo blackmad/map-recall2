@@ -1,0 +1,226 @@
+{
+ "street": "Wittenburgergracht",
+ "seed": "0363100012180570",
+ "members": [
+  "0363100012180570",
+  "0363100012180569",
+  "0363100012180567",
+  "0363100012180568",
+  "0363100012180565",
+  "0363100012180566",
+  "0363100012180564",
+  "0363100012170326",
+  "0363100012170325",
+  "0363100012170323",
+  "0363100012170278"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180570 (face continues: 170324)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170277 5.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170273",
+   "reason": "sightline to Wittenburgergracht crosses 0363100012180635"
+  },
+  {
+   "pandId": "0363100012170321",
+   "reason": "no frontage on Wittenburgergracht: No footprint edge faces Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012170322",
+   "reason": "frontage 78.1 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012170327",
+   "reason": "sightline to Wittenburgergracht crosses 0363100012170321"
+  },
+  {
+   "pandId": "0363100012170328",
+   "reason": "frontage 119.5 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180562",
+   "reason": "frontage 37.2 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180563",
+   "reason": "sightline to Wittenburgergracht crosses 0363100012180566"
+  },
+  {
+   "pandId": "0363100012180635",
+   "reason": "sightline to Wittenburgergracht crosses 0363100012180638"
+  },
+  {
+   "pandId": "0363100012180640",
+   "reason": "frontage 49.0 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180641",
+   "reason": "frontage 47.1 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180692",
+   "reason": "frontage 68.5 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180693",
+   "reason": "frontage 86.3 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180694",
+   "reason": "frontage 83.3 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180695",
+   "reason": "frontage 52.7 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180696",
+   "reason": "frontage 57.4 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180697",
+   "reason": "frontage 40.8 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180698",
+   "reason": "frontage 32.4 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180699",
+   "reason": "sightline to Wittenburgergracht crosses 0363100012170324"
+  },
+  {
+   "pandId": "0363100012180700",
+   "reason": "sightline to Wittenburgergracht crosses 0363100012180570"
+  },
+  {
+   "pandId": "0363100012180701",
+   "reason": "frontage 108.9 m from Wittenburgergracht"
+  },
+  {
+   "pandId": "0363100012180702",
+   "reason": "frontage 112.7 m from Wittenburgergracht"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180570",
+   "alongM": 0,
+   "widthM": 6.12,
+   "eavesM": 15.02,
+   "roofMaxM": 18.87,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180569",
+   "alongM": 5.28,
+   "widthM": 4.45,
+   "eavesM": 14.55,
+   "roofMaxM": 15.06,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180567",
+   "alongM": 12.06,
+   "widthM": 9.11,
+   "eavesM": 9.58,
+   "roofMaxM": 12.95,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180568",
+   "alongM": 18.37,
+   "widthM": 3.3,
+   "eavesM": 12.23,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180565",
+   "alongM": 21.67,
+   "widthM": 3.3,
+   "eavesM": 11.82,
+   "roofMaxM": 14.19,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180566",
+   "alongM": 25.22,
+   "widthM": 3.8,
+   "eavesM": 13.38,
+   "roofMaxM": 13.43,
+   "storeys3dbag": 5,
+   "builtYear": 1992,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180564",
+   "alongM": 31.87,
+   "widthM": 9.49,
+   "eavesM": 10.09,
+   "roofMaxM": 14.21,
+   "storeys3dbag": 4,
+   "builtYear": 1847,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170326",
+   "alongM": 38.6,
+   "widthM": 3.97,
+   "eavesM": 8.86,
+   "roofMaxM": 11.86,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170325",
+   "alongM": 45.28,
+   "widthM": 9.37,
+   "eavesM": 14.04,
+   "roofMaxM": 16.89,
+   "storeys3dbag": 5,
+   "builtYear": 1986,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170323",
+   "alongM": 52.13,
+   "widthM": 4.33,
+   "eavesM": 12.94,
+   "roofMaxM": 16.23,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170278",
+   "alongM": 56.56,
+   "widthM": 4.54,
+   "eavesM": 12.18,
+   "roofMaxM": 15.43,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "street": "Windroosplein",
+ "seed": "0363100012169221",
+ "members": [
+  "0363100012169223",
+  "0363100012169221"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012180757 46.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012180753",
+   "reason": "frontage 89.1 m from Windroosplein"
+  },
+  {
+   "pandId": "0363100012252734",
+   "reason": "frontage 108.3 m from Windroosplein"
+  },
+  {
+   "pandId": "0363100012169752",
+   "reason": "sightline to Windroosplein crosses 0363100012180793"
+  },
+  {
+   "pandId": "0363100012170652",
+   "reason": "frontage 76.3 m from Windroosplein"
+  },
+  {
+   "pandId": "0363100012170873",
+   "reason": "frontage 46.6 m from Windroosplein"
+  },
+  {
+   "pandId": "0363100012180756",
+   "reason": "frontage 30.6 m from Windroosplein"
+  },
+  {
+   "pandId": "0363100012180758",
+   "reason": "no frontage on Windroosplein: No footprint edge faces Windroosplein"
+  },
+  {
+   "pandId": "0363100012180759",
+   "reason": "sightline to Windroosplein crosses 0363100012180760"
+  },
+  {
+   "pandId": "0363100012180760",
+   "reason": "sightline to Windroosplein crosses 0363100012180757"
+  },
+  {
+   "pandId": "0363100012169222",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180755",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180792",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180793",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169223",
+   "alongM": -25.94,
+   "widthM": 19.14,
+   "eavesM": 4.42,
+   "roofMaxM": 23.19,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169221",
+   "alongM": 0,
+   "widthM": 32.77,
+   "eavesM": 2.87,
+   "roofMaxM": 24.23,
+   "storeys3dbag": 0,
+   "builtYear": 1989,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

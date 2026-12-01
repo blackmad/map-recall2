@@ -1,0 +1,90 @@
+{
+ "street": "Laagte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181725",
+   "addresses": [
+    "Laagte Kadijk 13A",
+    "Laagte Kadijk 13B",
+    "Laagte Kadijk 13C",
+    "Laagte Kadijk 13D",
+    "Laagte Kadijk 13E",
+    "Laagte Kadijk 13F",
+    "Laagte Kadijk 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 13A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000960029"
+    },
+    {
+     "address": "Laagte Kadijk 13B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000960033"
+    },
+    {
+     "address": "Laagte Kadijk 13C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000960038"
+    },
+    {
+     "address": "Laagte Kadijk 13D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000960040"
+    },
+    {
+     "address": "Laagte Kadijk 13E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000960043"
+    },
+    {
+     "address": "Laagte Kadijk 13F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000960045"
+    },
+    {
+     "address": "Laagte Kadijk 14",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000960048"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181234",
+   "addresses": [
+    "Laagte Kadijk 15B",
+    "Laagte Kadijk 15A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Laagte Kadijk 15B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000716676"
+    },
+    {
+     "address": "Laagte Kadijk 15A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001970151"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

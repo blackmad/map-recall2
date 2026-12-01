@@ -1,0 +1,92 @@
+{
+ "face": "nieuwevaart-100-115",
+ "image": "staging/block-face/nieuwevaart-100-115/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1074,
+ "height": 637,
+ "groundNAP": 0.644,
+ "heightM": 15.94,
+ "frame": {
+  "midRD": [
+   122846.3878125,
+   487016.83574999997
+  ],
+  "uRD": [
+   -0.8407330136231119,
+   0.541449905165935
+  ],
+  "nRD": [
+   0.541449905165935,
+   0.8407330136231119
+  ]
+ },
+ "x0M": -15.58,
+ "x1M": 11.27,
+ "date": "2022-04-25",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012169729",
+   "x0M": -15.58,
+   "x1M": -1.79,
+   "px": [
+    0,
+    552
+   ],
+   "date": "2022-04-25",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002541_pano_0001_001300",
+     "timestamp": "2022-04-25T07:41:37.662710Z",
+     "distanceM": 7.5,
+     "obliquityDeg": 26.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012181623",
+   "x0M": 6.1,
+   "x1M": 11.27,
+   "px": [
+    867,
+    1074
+   ],
+   "date": "2022-04-25",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002541_pano_0001_001302",
+     "timestamp": "2022-04-25T07:41:45.397610Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 29,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-22": 1,
+  "2018-05-08": 1,
+  "2021-03-18": 0,
+  "2024-12-10": 1,
+  "2022-04-25": 2,
+  "2017-03-23": 1,
+  "2016-06-07": 1,
+  "2025-06-19": 1,
+  "2019-05-14": 0,
+  "2021-01-26": 1,
+  "2017-07-05": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

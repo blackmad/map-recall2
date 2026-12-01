@@ -1,0 +1,125 @@
+{
+ "street": "Conradstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185681",
+   "addresses": [
+    "Conradstraat 261",
+    "Conradstraat 263",
+    "Conradstraat 265",
+    "Conradstraat 267",
+    "Conradstraat 269",
+    "Conradstraat 271",
+    "Conradstraat 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 263",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608404"
+    },
+    {
+     "address": "Conradstraat 265",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608405"
+    },
+    {
+     "address": "Conradstraat 267",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608406"
+    },
+    {
+     "address": "Conradstraat 269",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608407"
+    },
+    {
+     "address": "Conradstraat 271",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608408"
+    },
+    {
+     "address": "Conradstraat 273",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608409"
+    },
+    {
+     "address": "Conradstraat 261",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000608403"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185683",
+   "addresses": [
+    "Conradstraat 275",
+    "Conradstraat 277",
+    "Conradstraat 279",
+    "Conradstraat 281",
+    "Conradstraat 283",
+    "Conradstraat 285",
+    "Conradstraat 287"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 275",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000608410"
+    },
+    {
+     "address": "Conradstraat 277",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608411"
+    },
+    {
+     "address": "Conradstraat 279",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608412"
+    },
+    {
+     "address": "Conradstraat 281",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608413"
+    },
+    {
+     "address": "Conradstraat 283",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608414"
+    },
+    {
+     "address": "Conradstraat 285",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608415"
+    },
+    {
+     "address": "Conradstraat 287",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000608416"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

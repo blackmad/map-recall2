@@ -1,0 +1,158 @@
+{
+ "street": "Willem Parelstraat",
+ "seed": "0363100012252839",
+ "members": [
+  "0363100012252757",
+  "0363100012252836",
+  "0363100012252837",
+  "0363100012252838",
+  "0363100012252839"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012253341 40.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169769",
+   "reason": "frontage 62.4 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012170578",
+   "reason": "frontage 60.8 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012170639",
+   "reason": "frontage 60.5 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012170701",
+   "reason": "frontage 122.3 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012180735",
+   "reason": "frontage 110.1 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012180736",
+   "reason": "frontage 61.4 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012180737",
+   "reason": "frontage 85.1 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012180738",
+   "reason": "frontage 61.6 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012185588",
+   "reason": "frontage 109.8 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012185682",
+   "reason": "frontage 61.4 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012252534",
+   "reason": "sightline to Willem Parelstraat crosses 0363100012253350"
+  },
+  {
+   "pandId": "0363100012252728",
+   "reason": "frontage 47.6 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012169224",
+   "reason": "no frontage on Willem Parelstraat: No footprint edge faces Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012254087",
+   "reason": "frontage 51.3 m from Willem Parelstraat"
+  },
+  {
+   "pandId": "0363100012165819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012252533",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012252752",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253350",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253700",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012252757",
+   "alongM": -53.13,
+   "widthM": 17.97,
+   "eavesM": 19.85,
+   "roofMaxM": 20.73,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012252836",
+   "alongM": -37.35,
+   "widthM": 13.59,
+   "eavesM": 16.43,
+   "roofMaxM": 17.66,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012252837",
+   "alongM": -27.66,
+   "widthM": 5.79,
+   "eavesM": 13.97,
+   "roofMaxM": 13.99,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012252838",
+   "alongM": -17.65,
+   "widthM": 14.23,
+   "eavesM": 19.08,
+   "roofMaxM": 20.11,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012252839",
+   "alongM": 0,
+   "widthM": 21.08,
+   "eavesM": 18.1,
+   "roofMaxM": 21.12,
+   "storeys3dbag": 0,
+   "builtYear": 2022,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

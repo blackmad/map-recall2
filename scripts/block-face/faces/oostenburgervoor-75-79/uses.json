@@ -1,0 +1,105 @@
+{
+ "street": "Oostenburgervoorstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180784",
+   "addresses": [
+    "Oostenburgervoorstraat 75A",
+    "Oostenburgervoorstraat 75B",
+    "Oostenburgervoorstraat 75C",
+    "Oostenburgervoorstraat 77A",
+    "Oostenburgervoorstraat 77B",
+    "Oostenburgervoorstraat 77C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 75A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000589853"
+    },
+    {
+     "address": "Oostenburgervoorstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000589854"
+    },
+    {
+     "address": "Oostenburgervoorstraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000589912"
+    },
+    {
+     "address": "Oostenburgervoorstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000589913"
+    },
+    {
+     "address": "Oostenburgervoorstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000589914"
+    },
+    {
+     "address": "Oostenburgervoorstraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000589915"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170594",
+   "addresses": [
+    "Oostenburgervoorstraat 79",
+    "Oostenburgervoorstraat 79A",
+    "Oostenburgervoorstraat 79B",
+    "Oostenburgervoorstraat 79C",
+    "Oostenburgervoorstraat 79E",
+    "Oostenburgervoorstraat 79D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 79A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010011258990"
+    },
+    {
+     "address": "Oostenburgervoorstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010011258991"
+    },
+    {
+     "address": "Oostenburgervoorstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010011258995"
+    },
+    {
+     "address": "Oostenburgervoorstraat 79E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010011258996"
+    },
+    {
+     "address": "Oostenburgervoorstraat 79D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010011258997"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

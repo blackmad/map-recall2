@@ -1,0 +1,302 @@
+{
+ "street": "Louise Wentstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180524",
+   "addresses": [
+    "Louise Wentstraat 1",
+    "Louise Wentstraat 3",
+    "Louise Wentstraat 5",
+    "Louise Wentstraat 7",
+    "Louise Wentstraat 9",
+    "Louise Wentstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 600",
+     "use": "kantoorfunctie",
+     "areaM2": 401,
+     "bagId": "0363010000804943"
+    },
+    {
+     "address": "Louise Wentstraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000933538"
+    },
+    {
+     "address": "Louise Wentstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933539"
+    },
+    {
+     "address": "Louise Wentstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000933540"
+    },
+    {
+     "address": "Louise Wentstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000933541"
+    },
+    {
+     "address": "Louise Wentstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000933542"
+    },
+    {
+     "address": "Louise Wentstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000938049"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180521",
+   "addresses": [
+    "Louise Wentstraat 13",
+    "Louise Wentstraat 15",
+    "Louise Wentstraat 17",
+    "Louise Wentstraat 19",
+    "Louise Wentstraat 21",
+    "Louise Wentstraat 23",
+    "Louise Wentstraat 25",
+    "Louise Wentstraat 27",
+    "Louise Wentstraat 29A",
+    "Louise Wentstraat 29B",
+    "Louise Wentstraat 29C",
+    "Louise Wentstraat 31",
+    "Louise Wentstraat 33",
+    "Louise Wentstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 602",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000804944"
+    },
+    {
+     "address": "Sarphatistraat 604",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000804945"
+    },
+    {
+     "address": "Sarphatistraat 606",
+     "use": "kantoorfunctie",
+     "areaM2": 669,
+     "bagId": "0363010000804946"
+    },
+    {
+     "address": "Louise Wentstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933543"
+    },
+    {
+     "address": "Louise Wentstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000933544"
+    },
+    {
+     "address": "Louise Wentstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933548"
+    },
+    {
+     "address": "Louise Wentstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000933549"
+    },
+    {
+     "address": "Louise Wentstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000933550"
+    },
+    {
+     "address": "Louise Wentstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000933551"
+    },
+    {
+     "address": "Louise Wentstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000933554"
+    },
+    {
+     "address": "Louise Wentstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016522"
+    },
+    {
+     "address": "Louise Wentstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016523"
+    },
+    {
+     "address": "Louise Wentstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016524"
+    },
+    {
+     "address": "Louise Wentstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000933547"
+    },
+    {
+     "address": "Louise Wentstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000933553"
+    },
+    {
+     "address": "Louise Wentstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000933555"
+    },
+    {
+     "address": "Louise Wentstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000933545"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169164",
+   "addresses": [
+    "Louise Wentstraat 37",
+    "Louise Wentstraat 39",
+    "Louise Wentstraat 41",
+    "Louise Wentstraat 45",
+    "Louise Wentstraat 47",
+    "Louise Wentstraat 51",
+    "Louise Wentstraat 55",
+    "Louise Wentstraat 57A",
+    "Louise Wentstraat 57B",
+    "Louise Wentstraat 57C",
+    "Louise Wentstraat 59",
+    "Louise Wentstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatistraat 608",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000804947"
+    },
+    {
+     "address": "Sarphatistraat 610",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 351,
+     "bagId": "0363010000804948"
+    },
+    {
+     "address": "Sarphatistraat 612",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000804949"
+    },
+    {
+     "address": "Louise Wentstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000933556"
+    },
+    {
+     "address": "Louise Wentstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000933557"
+    },
+    {
+     "address": "Louise Wentstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000933558"
+    },
+    {
+     "address": "Louise Wentstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000933560"
+    },
+    {
+     "address": "Louise Wentstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000933561"
+    },
+    {
+     "address": "Louise Wentstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000933564"
+    },
+    {
+     "address": "Louise Wentstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000933568"
+    },
+    {
+     "address": "Louise Wentstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000933578"
+    },
+    {
+     "address": "Louise Wentstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000933582"
+    },
+    {
+     "address": "Louise Wentstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016525"
+    },
+    {
+     "address": "Louise Wentstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016526"
+    },
+    {
+     "address": "Louise Wentstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001016527"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  }
+ ]
+}

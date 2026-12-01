@@ -1,0 +1,178 @@
+{
+ "street": "Wittenburgergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170277",
+   "addresses": [
+    "Wittenburgergracht 291",
+    "Wittenburgergracht 293",
+    "Wittenburgergracht 295"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 291",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000875159"
+    },
+    {
+     "address": "Wittenburgergracht 293",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000875160"
+    },
+    {
+     "address": "Wittenburgergracht 295",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000875161"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12725715045,
+     "lngLat": [
+      4.9204366,
+      52.3694486
+     ],
+     "tags": {
+      "name": "Lampen en Bollen",
+      "shop": "lighting"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180691",
+   "addresses": [
+    "Wittenburgergracht 297",
+    "Wittenburgergracht 299",
+    "Wittenburgergracht 301"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 297",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000875162"
+    },
+    {
+     "address": "Wittenburgergracht 301",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000875164"
+    },
+    {
+     "address": "Wittenburgergracht 299",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000875163"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170276",
+   "addresses": [
+    "Wittenburgergracht 303",
+    "Wittenburgergracht 305",
+    "Wittenburgergracht 307",
+    "Wittenburgergracht 309",
+    "Wittenburgergracht 311"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 305",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000962664"
+    },
+    {
+     "address": "Wittenburgergracht 309",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000962665"
+    },
+    {
+     "address": "Wittenburgergracht 311",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000962666"
+    },
+    {
+     "address": "Wittenburgergracht 307",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000977397"
+    },
+    {
+     "address": "Wittenburgergracht 303",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000977398"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743481707,
+     "lngLat": [
+      4.9205667,
+      52.3694054
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "303",
+      "addr:postcode": "1018ZL",
+      "addr:street": "Wittenburgergracht",
+      "check_date": "2024-07-23",
+      "description": "Restaurant en winkel voor gerookte vis",
+      "name": "Frank's Smoke House",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 10:00-18:00; Su 11:00-17:00",
+      "shop": "deli",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.smokehouse.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170275",
+   "addresses": [
+    "Wittenburgergracht 313",
+    "Wittenburgergracht 315"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wittenburgergracht 313",
+     "use": "woonfunctie",
+     "areaM2": 480,
+     "bagId": "0363010000875165"
+    },
+    {
+     "address": "Wittenburgergracht 315",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000875166"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

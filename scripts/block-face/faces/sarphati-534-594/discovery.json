@@ -1,0 +1,371 @@
+{
+ "street": "Sarphatistraat",
+ "seed": "0363100012170718",
+ "members": [
+  "0363100012170720",
+  "0363100012180678",
+  "0363100012180672",
+  "0363100012180671",
+  "0363100012180670",
+  "0363100012180677",
+  "0363100012180669",
+  "0363100012170718"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012180523 24.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170660 19.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169162",
+   "reason": "frontage 51.5 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012169163",
+   "reason": "frontage 50.1 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170659",
+   "reason": "sightline to Sarphatistraat crosses 0363100012170718"
+  },
+  {
+   "pandId": "0363100012170713",
+   "reason": "frontage 70.9 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170717",
+   "reason": "frontage 54.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170792",
+   "reason": "frontage 64.9 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170793",
+   "reason": "frontage 59.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170794",
+   "reason": "frontage 68.8 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170861",
+   "reason": "frontage 53.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170862",
+   "reason": "frontage 47.6 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012170863",
+   "reason": "sightline to Sarphatistraat crosses 0363100012170720"
+  },
+  {
+   "pandId": "0363100012180513",
+   "reason": "frontage 71.3 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180514",
+   "reason": "frontage 74.0 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180517",
+   "reason": "frontage 70.7 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180518",
+   "reason": "frontage 76.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180520",
+   "reason": "frontage 36.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180522",
+   "reason": "frontage 30.5 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180602",
+   "reason": "sightline to Sarphatistraat crosses 0363100012180599"
+  },
+  {
+   "pandId": "0363100012180603",
+   "reason": "frontage 39.0 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180606",
+   "reason": "frontage 41.6 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180607",
+   "reason": "frontage 39.9 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180650",
+   "reason": "frontage 64.8 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180651",
+   "reason": "frontage 59.1 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180652",
+   "reason": "frontage 53.6 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180653",
+   "reason": "frontage 36.9 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180654",
+   "reason": "frontage 30.3 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180655",
+   "reason": "sightline to Sarphatistraat crosses 0363100012170659"
+  },
+  {
+   "pandId": "0363100012180659",
+   "reason": "frontage 55.5 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180660",
+   "reason": "frontage 53.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180662",
+   "reason": "sightline to Sarphatistraat crosses 0363100012180656"
+  },
+  {
+   "pandId": "0363100012180663",
+   "reason": "sightline to Sarphatistraat crosses 0363100012180656"
+  },
+  {
+   "pandId": "0363100012180664",
+   "reason": "sightline to Sarphatistraat crosses 0363100012180658"
+  },
+  {
+   "pandId": "0363100012180665",
+   "reason": "frontage 35.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180666",
+   "reason": "frontage 41.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180667",
+   "reason": "frontage 47.3 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180668",
+   "reason": "frontage 53.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180673",
+   "reason": "sightline to Sarphatistraat crosses 0363100012180670"
+  },
+  {
+   "pandId": "0363100012180674",
+   "reason": "sightline to Sarphatistraat crosses 0363100012180670"
+  },
+  {
+   "pandId": "0363100012181675",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012181676",
+   "reason": "frontage 82.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012181677",
+   "reason": "frontage 87.9 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012181678",
+   "reason": "frontage 93.6 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012181680",
+   "reason": "frontage 83.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012181681",
+   "reason": "frontage 77.0 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012242035",
+   "reason": "frontage 54.3 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244352",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244353",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244354",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244355",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244356",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244357",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244358",
+   "reason": "no frontage on Sarphatistraat: No footprint edge faces Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244359",
+   "reason": "frontage 54.7 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244360",
+   "reason": "frontage 54.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244361",
+   "reason": "frontage 54.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244362",
+   "reason": "frontage 54.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244363",
+   "reason": "frontage 63.6 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244364",
+   "reason": "frontage 66.4 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244365",
+   "reason": "frontage 69.3 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244366",
+   "reason": "frontage 72.2 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244367",
+   "reason": "frontage 75.1 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244368",
+   "reason": "frontage 78.0 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012244369",
+   "reason": "frontage 80.9 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012248809",
+   "reason": "frontage 32.3 m from Sarphatistraat"
+  },
+  {
+   "pandId": "0363100012180675",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170720",
+   "alongM": -44.69,
+   "widthM": 6.33,
+   "eavesM": 13.62,
+   "roofMaxM": 16.12,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180678",
+   "alongM": -38.49,
+   "widthM": 6.33,
+   "eavesM": 13.58,
+   "roofMaxM": 16.35,
+   "storeys3dbag": 5,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180672",
+   "alongM": -32.29,
+   "widthM": 6.33,
+   "eavesM": 13.57,
+   "roofMaxM": 17.28,
+   "storeys3dbag": 5,
+   "builtYear": 1876,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180671",
+   "alongM": -26.3,
+   "widthM": 5.78,
+   "eavesM": 13.79,
+   "roofMaxM": 16.68,
+   "storeys3dbag": 5,
+   "builtYear": 1858,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180670",
+   "alongM": -20.52,
+   "widthM": 5.78,
+   "eavesM": 13.03,
+   "roofMaxM": 15.99,
+   "storeys3dbag": 5,
+   "builtYear": 1856,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180677",
+   "alongM": -14.22,
+   "widthM": 6.83,
+   "eavesM": 14.41,
+   "roofMaxM": 16.3,
+   "storeys3dbag": 4,
+   "builtYear": 1876,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180669",
+   "alongM": -7.05,
+   "widthM": 7.51,
+   "eavesM": 12.13,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 5,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170718",
+   "alongM": 0,
+   "widthM": 6.59,
+   "eavesM": 12.1,
+   "roofMaxM": 15.28,
+   "storeys3dbag": 5,
+   "builtYear": 1855,
+   "uncertainty": []
+  }
+ ]
+}

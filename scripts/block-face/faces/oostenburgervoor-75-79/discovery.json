@@ -1,0 +1,207 @@
+{
+ "street": "Oostenburgervoorstraat",
+ "seed": "0363100012180784",
+ "members": [
+  "0363100012180784",
+  "0363100012170594"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012246527 30.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169224",
+   "reason": "frontage 47.7 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012169344",
+   "reason": "frontage 118.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170579",
+   "reason": "frontage 35.1 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170580",
+   "reason": "frontage 50.2 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170583",
+   "reason": "frontage 50.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170584",
+   "reason": "frontage 51.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170585",
+   "reason": "frontage 43.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170587",
+   "reason": "frontage 49.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170588",
+   "reason": "no frontage on Oostenburgervoorstraat: No footprint edge faces Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170589",
+   "reason": "frontage 46.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170590",
+   "reason": "frontage 37.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170591",
+   "reason": "frontage 79.9 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170593",
+   "reason": "no frontage on Oostenburgervoorstraat: No footprint edge faces Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180783",
+   "reason": "frontage 44.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180785",
+   "reason": "frontage 48.1 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180786",
+   "reason": "frontage 73.0 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180787",
+   "reason": "frontage 65.7 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180788",
+   "reason": "frontage 58.6 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181581",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012246527"
+  },
+  {
+   "pandId": "0363100012181582",
+   "reason": "frontage 50.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181583",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012170593"
+  },
+  {
+   "pandId": "0363100012181584",
+   "reason": "frontage 30.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181585",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181591"
+  },
+  {
+   "pandId": "0363100012181587",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181586"
+  },
+  {
+   "pandId": "0363100012181588",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181595"
+  },
+  {
+   "pandId": "0363100012181589",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012246527"
+  },
+  {
+   "pandId": "0363100012181592",
+   "reason": "frontage 50.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181593",
+   "reason": "frontage 50.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181597",
+   "reason": "frontage 54.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181598",
+   "reason": "frontage 58.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181599",
+   "reason": "frontage 63.0 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012252351",
+   "reason": "frontage 50.6 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012252352",
+   "reason": "frontage 30.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012252353",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181585"
+  },
+  {
+   "pandId": "0363100012164933",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170582",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253603",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012254087",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180784",
+   "alongM": 0,
+   "widthM": 2.49,
+   "eavesM": 11.75,
+   "roofMaxM": 14.61,
+   "storeys3dbag": 5,
+   "builtYear": 1992,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170594",
+   "alongM": 14.27,
+   "widthM": 9.56,
+   "eavesM": 13.66,
+   "roofMaxM": 18.52,
+   "storeys3dbag": 5,
+   "builtYear": 1874,
+   "uncertainty": []
+  }
+ ]
+}

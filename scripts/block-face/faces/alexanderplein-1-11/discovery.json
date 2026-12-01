@@ -1,0 +1,363 @@
+{
+ "street": "Alexanderplein",
+ "seed": "0363100012180664",
+ "members": [
+  "0363100012180664",
+  "0363100012180663",
+  "0363100012180662",
+  "0363100012180665",
+  "0363100012180666",
+  "0363100012180667"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180664 (face continues: 180658)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180667 (face continues: 180668)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169096",
+   "reason": "sightline to Alexanderplein crosses 0363100012169097"
+  },
+  {
+   "pandId": "0363100012169097",
+   "reason": "sightline to Alexanderplein crosses 0363100012180600"
+  },
+  {
+   "pandId": "0363100012170657",
+   "reason": "sightline to Alexanderplein crosses 0363100012170658"
+  },
+  {
+   "pandId": "0363100012170658",
+   "reason": "no frontage on Alexanderplein: No footprint edge faces Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170659",
+   "reason": "frontage 48.8 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170660",
+   "reason": "frontage 30.7 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170713",
+   "reason": "frontage 50.8 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170717",
+   "reason": "frontage 69.5 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170718",
+   "reason": "frontage 48.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170720",
+   "reason": "frontage 95.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170793",
+   "reason": "frontage 97.9 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170794",
+   "reason": "frontage 60.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170861",
+   "reason": "frontage 97.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170862",
+   "reason": "frontage 96.1 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012170863",
+   "reason": "frontage 91.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180513",
+   "reason": "frontage 66.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180514",
+   "reason": "frontage 72.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180520",
+   "reason": "frontage 93.8 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180522",
+   "reason": "frontage 91.0 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180523",
+   "reason": "frontage 114.3 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180524",
+   "reason": "frontage 134.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180595",
+   "reason": "frontage 33.7 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180596",
+   "reason": "frontage 38.2 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180597",
+   "reason": "sightline to Alexanderplein crosses 0363100012170657"
+  },
+  {
+   "pandId": "0363100012180600",
+   "reason": "no frontage on Alexanderplein: No footprint edge faces Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180601",
+   "reason": "sightline to Alexanderplein crosses 0363100012180600"
+  },
+  {
+   "pandId": "0363100012180602",
+   "reason": "no frontage on Alexanderplein: No footprint edge faces Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180603",
+   "reason": "frontage 48.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180606",
+   "reason": "frontage 50.9 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180607",
+   "reason": "frontage 50.3 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180650",
+   "reason": "frontage 49.3 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180651",
+   "reason": "frontage 48.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180652",
+   "reason": "frontage 48.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180653",
+   "reason": "frontage 49.0 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180654",
+   "reason": "frontage 48.9 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180655",
+   "reason": "frontage 48.8 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180656",
+   "reason": "sightline to Alexanderplein crosses 0363100012180658"
+  },
+  {
+   "pandId": "0363100012180657",
+   "reason": "sightline to Alexanderplein crosses 0363100012180656"
+  },
+  {
+   "pandId": "0363100012180659",
+   "reason": "sightline to Alexanderplein crosses 0363100012180668"
+  },
+  {
+   "pandId": "0363100012180660",
+   "reason": "frontage 30.5 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180669",
+   "reason": "frontage 56.1 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180670",
+   "reason": "frontage 70.5 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180671",
+   "reason": "frontage 76.2 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180672",
+   "reason": "frontage 82.0 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180673",
+   "reason": "frontage 70.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180674",
+   "reason": "frontage 76.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180677",
+   "reason": "frontage 63.7 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180678",
+   "reason": "frontage 89.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012181680",
+   "reason": "frontage 84.1 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012181681",
+   "reason": "frontage 78.3 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012242035",
+   "reason": "frontage 82.9 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244352",
+   "reason": "frontage 85.5 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244353",
+   "reason": "frontage 83.5 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244354",
+   "reason": "frontage 81.0 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244355",
+   "reason": "frontage 78.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244356",
+   "reason": "frontage 76.2 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244357",
+   "reason": "no frontage on Alexanderplein: No footprint edge faces Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244358",
+   "reason": "no frontage on Alexanderplein: No footprint edge faces Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244359",
+   "reason": "frontage 64.1 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244360",
+   "reason": "frontage 71.0 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244361",
+   "reason": "frontage 74.8 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244362",
+   "reason": "frontage 77.7 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244363",
+   "reason": "frontage 88.9 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244364",
+   "reason": "frontage 89.6 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244365",
+   "reason": "frontage 90.4 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244366",
+   "reason": "frontage 91.3 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012244367",
+   "reason": "frontage 92.3 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012248809",
+   "reason": "frontage 65.1 m from Alexanderplein"
+  },
+  {
+   "pandId": "0363100012180599",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180664",
+   "alongM": 0,
+   "widthM": 6.34,
+   "eavesM": 15.13,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 5,
+   "builtYear": 1869,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180663",
+   "alongM": 6.19,
+   "widthM": 6.03,
+   "eavesM": 13.7,
+   "roofMaxM": 17.12,
+   "storeys3dbag": 5,
+   "builtYear": 1868,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180662",
+   "alongM": 12.21,
+   "widthM": 6.03,
+   "eavesM": 13.44,
+   "roofMaxM": 17.08,
+   "storeys3dbag": 5,
+   "builtYear": 1876,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180665",
+   "alongM": 18.23,
+   "widthM": 6,
+   "eavesM": 13.47,
+   "roofMaxM": 17.36,
+   "storeys3dbag": 5,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180666",
+   "alongM": 24.2,
+   "widthM": 5.94,
+   "eavesM": 13.34,
+   "roofMaxM": 17.23,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180667",
+   "alongM": 30.21,
+   "widthM": 6.08,
+   "eavesM": 13.34,
+   "roofMaxM": 17.79,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  }
+ ]
+}

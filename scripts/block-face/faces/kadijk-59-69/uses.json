@@ -1,0 +1,199 @@
+{
+ "street": "Hoogte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181252",
+   "addresses": [
+    "Hoogte Kadijk 59",
+    "Hoogte Kadijk 61",
+    "Hoogte Kadijk 63",
+    "Hoogte Kadijk 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 65",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965384"
+    },
+    {
+     "address": "Hoogte Kadijk 61-H",
+     "use": "kantoorfunctie",
+     "areaM2": 378,
+     "bagId": "0363010001005591"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181253",
+   "addresses": [
+    "Hoogte Kadijk 67A",
+    "Hoogte Kadijk 67B",
+    "Hoogte Kadijk 67C",
+    "Hoogte Kadijk 67D",
+    "Hoogte Kadijk 67E",
+    "Hoogte Kadijk 67F",
+    "Hoogte Kadijk 67G",
+    "Hoogte Kadijk 67H",
+    "Hoogte Kadijk 67K",
+    "Hoogte Kadijk 67L",
+    "Hoogte Kadijk 67M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 67A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000672900"
+    },
+    {
+     "address": "Hoogte Kadijk 67B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000672901"
+    },
+    {
+     "address": "Hoogte Kadijk 67C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000672902"
+    },
+    {
+     "address": "Hoogte Kadijk 67D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000672903"
+    },
+    {
+     "address": "Hoogte Kadijk 67E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000672904"
+    },
+    {
+     "address": "Hoogte Kadijk 67F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000672905"
+    },
+    {
+     "address": "Hoogte Kadijk 67G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000672906"
+    },
+    {
+     "address": "Hoogte Kadijk 67H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000672907"
+    },
+    {
+     "address": "Hoogte Kadijk 67K",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000672908"
+    },
+    {
+     "address": "Hoogte Kadijk 67L",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000672915"
+    },
+    {
+     "address": "Hoogte Kadijk 67M",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000672916"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181254",
+   "addresses": [
+    "Hoogte Kadijk 69A",
+    "Hoogte Kadijk 69C",
+    "Hoogte Kadijk 69D",
+    "Hoogte Kadijk 69E",
+    "Hoogte Kadijk 69F",
+    "Hoogte Kadijk 69G",
+    "Hoogte Kadijk 69H",
+    "Hoogte Kadijk 69K",
+    "Hoogte Kadijk 69L",
+    "Hoogte Kadijk 69B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 69A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000672921"
+    },
+    {
+     "address": "Hoogte Kadijk 69C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000672923"
+    },
+    {
+     "address": "Hoogte Kadijk 69D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000672924"
+    },
+    {
+     "address": "Hoogte Kadijk 69E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000672925"
+    },
+    {
+     "address": "Hoogte Kadijk 69F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000672926"
+    },
+    {
+     "address": "Hoogte Kadijk 69G",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000672927"
+    },
+    {
+     "address": "Hoogte Kadijk 69H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000672928"
+    },
+    {
+     "address": "Hoogte Kadijk 69K",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000672929"
+    },
+    {
+     "address": "Hoogte Kadijk 69L",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000672930"
+    },
+    {
+     "address": "Hoogte Kadijk 69B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000672922"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

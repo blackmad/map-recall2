@@ -1,0 +1,132 @@
+{
+ "street": "Overhaalsgang",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180978",
+   "addresses": [
+    "Overhaalsgang 3",
+    "Overhaalsgang 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overhaalsgang 3",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000927397"
+    },
+    {
+     "address": "Overhaalsgang 5",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000927399"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169166",
+   "addresses": [
+    "Overhaalsgang 7",
+    "Overhaalsgang 9",
+    "Overhaalsgang 11",
+    "Overhaalsgang 13",
+    "Overhaalsgang 15",
+    "Overhaalsgang 17",
+    "Overhaalsgang 19",
+    "Overhaalsgang 21",
+    "Overhaalsgang 23",
+    "Overhaalsgang 25",
+    "Overhaalsgang 27",
+    "Overhaalsgang 29",
+    "Overhaalsgang 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overhaalsgang 7",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000927401"
+    },
+    {
+     "address": "Overhaalsgang 9",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000927403"
+    },
+    {
+     "address": "Overhaalsgang 11",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000927405"
+    },
+    {
+     "address": "Overhaalsgang 13",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000927407"
+    },
+    {
+     "address": "Overhaalsgang 15",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000927409"
+    },
+    {
+     "address": "Overhaalsgang 17",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000927411"
+    },
+    {
+     "address": "Overhaalsgang 19",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000927413"
+    },
+    {
+     "address": "Overhaalsgang 21",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000927415"
+    },
+    {
+     "address": "Overhaalsgang 23",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000927417"
+    },
+    {
+     "address": "Overhaalsgang 25",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000927419"
+    },
+    {
+     "address": "Overhaalsgang 27",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000927421"
+    },
+    {
+     "address": "Overhaalsgang 29",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000927423"
+    },
+    {
+     "address": "Overhaalsgang 31",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000927425"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

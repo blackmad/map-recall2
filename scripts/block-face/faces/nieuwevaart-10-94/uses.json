@@ -1,0 +1,69 @@
+{
+ "street": "Nieuwevaart",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181713",
+   "addresses": [
+    "Nieuwevaart 90",
+    "Nieuwevaart 91",
+    "Nieuwevaart 92",
+    "Nieuwevaart 93",
+    "Nieuwevaart 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwevaart 90",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000990991"
+    },
+    {
+     "address": "Nieuwevaart 91",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000990992"
+    },
+    {
+     "address": "Nieuwevaart 92",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000990993"
+    },
+    {
+     "address": "Nieuwevaart 93",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000990994"
+    },
+    {
+     "address": "Nieuwevaart 94",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000990995"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181712",
+   "addresses": [
+    "Nieuwevaart 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwevaart 10-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001001673"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

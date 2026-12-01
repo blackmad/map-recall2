@@ -1,0 +1,41 @@
+{
+ "street": "Conradstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185679",
+   "addresses": [
+    "Conradstraat 419"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 419",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000608417"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185678",
+   "addresses": [
+    "Conradstraat 421"
+   ],
+   "groundUnits": [
+    {
+     "address": "Conradstraat 421",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000608418"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "street": "Oostenburgermiddenstraat",
+ "seed": "0363100012253353",
+ "members": [
+  "0363100012253353",
+  "0363100012253622",
+  "0363100012253354"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012252825 40.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012252537 56.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012180753",
+   "reason": "frontage 45.0 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012252518",
+   "reason": "frontage 48.3 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012252734",
+   "reason": "frontage 55.8 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012253352",
+   "reason": "frontage 45.4 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012253355",
+   "reason": "frontage 54.5 m from Oostenburgermiddenstraat"
+  },
+  {
+   "pandId": "0363100012165819",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012253353",
+   "alongM": 0,
+   "widthM": 12.67,
+   "eavesM": 20.03,
+   "roofMaxM": 28.92,
+   "storeys3dbag": 0,
+   "builtYear": 2023,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012253622",
+   "alongM": 20.66,
+   "widthM": 27.2,
+   "eavesM": 20.84,
+   "roofMaxM": 26.7,
+   "storeys3dbag": 0,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012253354",
+   "alongM": 46.92,
+   "widthM": 25.33,
+   "eavesM": 47.92,
+   "roofMaxM": 48.69,
+   "storeys3dbag": 0,
+   "builtYear": 2023,
+   "uncertainty": []
+  }
+ ]
+}

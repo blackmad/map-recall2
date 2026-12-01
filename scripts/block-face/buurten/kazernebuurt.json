@@ -1,0 +1,1985 @@
+{
+ "buurt": "Kazernebuurt",
+ "code": "AK08",
+ "identificatie": "03630980000087",
+ "slug": "kazernebuurt",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   123654.537,
+   486603.881
+  ],
+  [
+   123645.315,
+   486599.254
+  ],
+  [
+   123636.629,
+   486593.683
+  ],
+  [
+   123628.124,
+   486586.825
+  ],
+  [
+   123559.584,
+   486520.032
+  ],
+  [
+   123503.159,
+   486473.877
+  ],
+  [
+   123334.155,
+   486309.202
+  ],
+  [
+   123214.992,
+   486428.098
+  ],
+  [
+   123264.05,
+   486478.508
+  ],
+  [
+   123288.467,
+   486511.665
+  ],
+  [
+   123316.832,
+   486483.218
+  ],
+  [
+   123448.102,
+   486613.389
+  ],
+  [
+   123522.457,
+   486667.998
+  ],
+  [
+   123528.324,
+   486674.493
+  ],
+  [
+   123540.102,
+   486692.903
+  ],
+  [
+   123560.164,
+   486683.764
+  ],
+  [
+   123635.888,
+   486679.755
+  ],
+  [
+   123664.711,
+   486607.676
+  ],
+  [
+   123654.537,
+   486603.881
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "alexanderkade-64-64",
+   "street": "Alexanderkade",
+   "side": "even",
+   "seed": "0363100012169163",
+   "members": [
+    "0363100012169163"
+   ],
+   "numbers": [
+    64,
+    64
+   ],
+   "lengthM": 2.5
+  },
+  {
+   "id": "alexanderkade-182-187",
+   "street": "Alexanderkade",
+   "side": "even",
+   "seed": "0363100012169755",
+   "members": [
+    "0363100012169755"
+   ],
+   "numbers": [
+    182,
+    187
+   ],
+   "lengthM": 18
+  },
+  {
+   "id": "alexanderkade-153-177",
+   "street": "Alexanderkade",
+   "side": "odd",
+   "seed": "0363100012169094",
+   "members": [
+    "0363100012169094"
+   ],
+   "numbers": [
+    153,
+    177
+   ],
+   "lengthM": 10.8
+  },
+  {
+   "id": "funenkade-5-5",
+   "street": "Funenkade",
+   "side": "odd",
+   "seed": "0363100012169758",
+   "members": [
+    "0363100012169758"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 11
+  },
+  {
+   "id": "funenkade-7-7",
+   "street": "Funenkade",
+   "side": "odd",
+   "seed": "0363100012169757",
+   "members": [
+    "0363100012169757"
+   ],
+   "numbers": [
+    7,
+    7
+   ],
+   "lengthM": 16.1
+  },
+  {
+   "id": "mulderplein-2-36",
+   "street": "Ir. Jakoba Mulderplein",
+   "side": "even",
+   "seed": "0363100012170524",
+   "members": [
+    "0363100012170524"
+   ],
+   "numbers": [
+    2,
+    36
+   ],
+   "lengthM": 22
+  },
+  {
+   "id": "mulderplein-40-138",
+   "street": "Ir. Jakoba Mulderplein",
+   "side": "even",
+   "seed": "0363100012165821",
+   "members": [
+    "0363100012165821"
+   ],
+   "numbers": [
+    40,
+    138
+   ],
+   "lengthM": 44.6
+  },
+  {
+   "id": "mulderplein-140-198",
+   "street": "Ir. Jakoba Mulderplein",
+   "side": "even",
+   "seed": "0363100012180761",
+   "members": [
+    "0363100012180761"
+   ],
+   "numbers": [
+    140,
+    198
+   ],
+   "lengthM": 21.9
+  },
+  {
+   "id": "kazerne-1-35",
+   "street": "Kazernestraat",
+   "side": "odd",
+   "seed": "0363100012180523",
+   "members": [
+    "0363100012180523"
+   ],
+   "numbers": [
+    1,
+    35
+   ],
+   "lengthM": 27.1
+  },
+  {
+   "id": "went-50-184",
+   "street": "Louise Wentstraat",
+   "side": "even",
+   "seed": "0363100012170402",
+   "members": [
+    "0363100012170402"
+   ],
+   "numbers": [
+    50,
+    184
+   ],
+   "lengthM": 31.5
+  },
+  {
+   "id": "went-186-188",
+   "street": "Louise Wentstraat",
+   "side": "even",
+   "seed": "0363100012170398",
+   "members": [
+    "0363100012170401",
+    "0363100012170398"
+   ],
+   "numbers": [
+    186,
+    188
+   ],
+   "lengthM": 16.8,
+   "intakeError": "--from/--to not on the face (170398)"
+  },
+  {
+   "id": "went-1-63",
+   "street": "Louise Wentstraat",
+   "side": "odd",
+   "seed": "0363100012180524",
+   "members": [
+    "0363100012180524",
+    "0363100012180521",
+    "0363100012169164"
+   ],
+   "numbers": [
+    1,
+    63
+   ],
+   "lengthM": 60.3
+  },
+  {
+   "id": "went-65-103",
+   "street": "Louise Wentstraat",
+   "side": "odd",
+   "seed": "0363100012170399",
+   "members": [
+    "0363100012170399"
+   ],
+   "numbers": [
+    65,
+    103
+   ],
+   "lengthM": 16.6
+  },
+  {
+   "id": "went-125-187",
+   "street": "Louise Wentstraat",
+   "side": "odd",
+   "seed": "0363100012181498",
+   "members": [
+    "0363100012181498",
+    "0363100012181499",
+    "0363100012181497",
+    "0363100012170462"
+   ],
+   "numbers": [
+    125,
+    187
+   ],
+   "lengthM": 65.6
+  },
+  {
+   "id": "went-189-221",
+   "street": "Louise Wentstraat",
+   "side": "odd",
+   "seed": "0363100012181501",
+   "members": [
+    "0363100012170464",
+    "0363100012181501",
+    "0363100012181500"
+   ],
+   "numbers": [
+    189,
+    221
+   ],
+   "lengthM": 35.3
+  },
+  {
+   "id": "sarphati-652-652",
+   "street": "Sarphatistraat",
+   "side": "even",
+   "seed": "0363100012170463",
+   "members": [
+    "0363100012170463"
+   ],
+   "numbers": [
+    652,
+    652
+   ],
+   "lengthM": 15.7
+  },
+  {
+   "id": "sarphati-670-710",
+   "street": "Sarphatistraat",
+   "side": "even",
+   "seed": "0363100012180762",
+   "members": [
+    "0363100012180762"
+   ],
+   "numbers": [
+    670,
+    710
+   ],
+   "lengthM": 33.2
+  },
+  {
+   "id": "sarphati-720-730",
+   "street": "Sarphatistraat",
+   "side": "even",
+   "seed": "0363100012180766",
+   "members": [
+    "0363100012180766"
+   ],
+   "numbers": [
+    720,
+    730
+   ],
+   "lengthM": 18
+  },
+  {
+   "id": "zeeburger-2-12",
+   "street": "Zeeburgerstraat",
+   "side": "even",
+   "seed": "0363100012169756",
+   "members": [
+    "0363100012169754",
+    "0363100012180763",
+    "0363100012180765",
+    "0363100012180767",
+    "0363100012180764",
+    "0363100012169756"
+   ],
+   "numbers": [
+    2,
+    12
+   ],
+   "lengthM": 31.6
+  },
+  {
+   "id": "zeeburger-50-130",
+   "street": "Zeeburgerstraat",
+   "side": "even",
+   "seed": "0363100012186293",
+   "members": [
+    "0363100012186293"
+   ],
+   "numbers": [
+    50,
+    130
+   ],
+   "lengthM": 6.7
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012169163",
+   "street": "Alexanderkade",
+   "numbers": [
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1991,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "gezondheidszorgfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.5,
+   "eavesM": 14.8,
+   "ridgeM": 18,
+   "roofMaxM": 18,
+   "normal": [
+    0.707,
+    -0.707
+   ],
+   "frontMidRD": [
+    123326.75,
+    486335.67
+   ]
+  },
+  {
+   "pandId": "0363100012169094",
+   "street": "Alexanderkade",
+   "numbers": [
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177
+   ],
+   "otherStreets": {
+    "Ir. Jakoba Mulderplein": [
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     75,
+     77
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 37,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 20.1,
+   "ridgeM": 22.7,
+   "roofMaxM": 23.4,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123538.74,
+    486547.4
+   ]
+  },
+  {
+   "pandId": "0363100012169755",
+   "street": "Alexanderkade",
+   "numbers": [
+    182,
+    183,
+    184,
+    185,
+    186,
+    187
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1992,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 18,
+   "eavesM": 3.8,
+   "ridgeM": 9.2,
+   "roofMaxM": 9,
+   "normal": [
+    0.628,
+    -0.779
+   ],
+   "frontMidRD": [
+    123549.09,
+    486558.69
+   ]
+  },
+  {
+   "pandId": "0363100012169758",
+   "street": "Funenkade",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1725,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 18.1,
+   "ridgeM": 34,
+   "roofMaxM": 35.1,
+   "normal": [
+    0.097,
+    0.995
+   ],
+   "frontMidRD": [
+    123600.1,
+    486652.37
+   ]
+  },
+  {
+   "pandId": "0363100012169757",
+   "street": "Funenkade",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.1,
+   "eavesM": 3.9,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.707,
+    0.707
+   ],
+   "frontMidRD": [
+    123620.58,
+    486646.05
+   ]
+  },
+  {
+   "pandId": "0363100012170524",
+   "street": "Ir. Jakoba Mulderplein",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 26,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 22,
+   "eavesM": 13.7,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.2,
+   "normal": [
+    0.708,
+    -0.706
+   ],
+   "frontMidRD": [
+    123460,
+    486571.97
+   ]
+  },
+  {
+   "pandId": "0363100012165821",
+   "street": "Ir. Jakoba Mulderplein",
+   "numbers": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138
+   ],
+   "otherStreets": {
+    "Louise Wentstraat": [
+     200,
+     202,
+     204,
+     206,
+     208,
+     210,
+     212,
+     214,
+     216,
+     218,
+     220,
+     222,
+     224,
+     226,
+     228,
+     230,
+     232,
+     234,
+     236,
+     238,
+     240,
+     242,
+     244,
+     246,
+     248,
+     250,
+     252,
+     254,
+     256,
+     258,
+     260,
+     262,
+     264,
+     266,
+     268,
+     270,
+     272,
+     274,
+     276,
+     278
+    ],
+    "Wilhelmina Blombergplein": [
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     61,
+     63,
+     65,
+     67,
+     69,
+     71
+    ],
+    "Alexanderkade": [
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151
+    ]
+   },
+   "side": "even",
+   "builtYear": 1992,
+   "storeys3dbag": 0,
+   "units": 156,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 44.6,
+   "eavesM": 12.8,
+   "ridgeM": 27.2,
+   "roofMaxM": 27,
+   "normal": [
+    0.71,
+    0.704
+   ],
+   "frontMidRD": [
+    123471.53,
+    486527.6
+   ]
+  },
+  {
+   "pandId": "0363100012180761",
+   "street": "Ir. Jakoba Mulderplein",
+   "numbers": [
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    172,
+    174,
+    176,
+    180,
+    182,
+    184,
+    186,
+    188,
+    190,
+    192,
+    194,
+    196,
+    198
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1992,
+   "storeys3dbag": 0,
+   "units": 28,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 21.9,
+   "eavesM": 2.8,
+   "ridgeM": 31.2,
+   "roofMaxM": 31.1,
+   "normal": [
+    -0.709,
+    -0.705
+   ],
+   "frontMidRD": [
+    123497.14,
+    486519.08
+   ]
+  },
+  {
+   "pandId": "0363100012181496",
+   "street": "Johanna ter Meulenplein",
+   "numbers": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Johanna ter Meulenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012180523",
+   "street": "Kazernestraat",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 26,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 27.1,
+   "eavesM": 13.7,
+   "ridgeM": 20.3,
+   "roofMaxM": 20.3,
+   "normal": [
+    -0.708,
+    -0.706
+   ],
+   "frontMidRD": [
+    123259.82,
+    486392.31
+   ]
+  },
+  {
+   "pandId": "0363100012180524",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     600
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "kantoorfunctie",
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.9,
+   "eavesM": 13.6,
+   "ridgeM": 18.9,
+   "roofMaxM": 18.9,
+   "normal": [
+    0.705,
+    -0.709
+   ],
+   "frontMidRD": [
+    123280.97,
+    486409.92
+   ]
+  },
+  {
+   "pandId": "0363100012180521",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     602,
+     604,
+     606
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 24.9,
+   "eavesM": 13.5,
+   "ridgeM": 19.7,
+   "roofMaxM": 18.9,
+   "normal": [
+    0.705,
+    -0.709
+   ],
+   "frontMidRD": [
+    123293.68,
+    486422.55
+   ]
+  },
+  {
+   "pandId": "0363100012169164",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    37,
+    39,
+    41,
+    45,
+    47,
+    51,
+    55,
+    57,
+    59,
+    63
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     608,
+     610,
+     612
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 24.5,
+   "eavesM": 13.6,
+   "ridgeM": 18.9,
+   "roofMaxM": 18.9,
+   "normal": [
+    0.705,
+    -0.709
+   ],
+   "frontMidRD": [
+    123311.22,
+    486439.99
+   ]
+  },
+  {
+   "pandId": "0363100012170400",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    43,
+    49,
+    53,
+    61
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     614
+    ]
+   },
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012170402",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    178,
+    180,
+    182,
+    184
+   ],
+   "otherStreets": {
+    "Johanna ter Meulenplein": [
+     3,
+     5,
+     7,
+     9,
+     11,
+     13
+    ]
+   },
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 74,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 31.5,
+   "eavesM": 12.4,
+   "ridgeM": 15.3,
+   "roofMaxM": 16,
+   "normal": [
+    -0.871,
+    0.491
+   ],
+   "frontMidRD": [
+    123337.76,
+    486420.9
+   ]
+  },
+  {
+   "pandId": "0363100012170399",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     618,
+     620,
+     622,
+     624
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 28,
+   "groundUses": [
+    "kantoorfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 14.8,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.8,
+   "normal": [
+    0.71,
+    0.705
+   ],
+   "frontMidRD": [
+    123348.45,
+    486488.02
+   ]
+  },
+  {
+   "pandId": "0363100012169165",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     626,
+     628,
+     630,
+     632,
+     634
+    ]
+   },
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 17,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "factsError": "No footprint edge faces Louise Wentstraat"
+  },
+  {
+   "pandId": "0363100012181498",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     636,
+     638
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "kantoorfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 13.3,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123372.25,
+    486500.32
+   ]
+  },
+  {
+   "pandId": "0363100012181499",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     640,
+     642,
+     644
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 4,
+   "units": 16,
+   "groundUses": [
+    "winkelfunctie",
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 25.3,
+   "eavesM": 13.4,
+   "ridgeM": 19.4,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123386.39,
+    486514.67
+   ]
+  },
+  {
+   "pandId": "0363100012170462",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    161,
+    165,
+    167,
+    169,
+    171,
+    175,
+    177,
+    179,
+    181,
+    187
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     648,
+     650
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "kantoorfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.9,
+   "eavesM": 13.4,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.8,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123407.36,
+    486535.45
+   ]
+  },
+  {
+   "pandId": "0363100012181497",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    163,
+    173,
+    183
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     646
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 13.4,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123398.38,
+    486526.55
+   ]
+  },
+  {
+   "pandId": "0363100012170398",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    186
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 9.4,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.1,
+   "normal": [
+    -0.71,
+    -0.704
+   ],
+   "frontMidRD": [
+    123331.1,
+    486435.38
+   ]
+  },
+  {
+   "pandId": "0363100012170401",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    188
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 9.5,
+   "ridgeM": 12.2,
+   "roofMaxM": 12.2,
+   "normal": [
+    -0.71,
+    -0.704
+   ],
+   "frontMidRD": [
+    123344.14,
+    486448.37
+   ]
+  },
+  {
+   "pandId": "0363100012181501",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    189,
+    195,
+    197,
+    201,
+    203,
+    205,
+    209,
+    211
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     656,
+     658
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.9,
+   "eavesM": 13.4,
+   "ridgeM": 19.4,
+   "roofMaxM": 18.8,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123431.31,
+    486559.18
+   ]
+  },
+  {
+   "pandId": "0363100012170464",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    191,
+    193,
+    199,
+    207
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     654
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 13.4,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.8,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123422.33,
+    486550.28
+   ]
+  },
+  {
+   "pandId": "0363100012181500",
+   "street": "Louise Wentstraat",
+   "numbers": [
+    213,
+    215,
+    217,
+    219,
+    221
+   ],
+   "otherStreets": {
+    "Sarphatistraat": [
+     660
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1813,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 13.3,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.704,
+    -0.71
+   ],
+   "frontMidRD": [
+    123440.85,
+    486568.63
+   ]
+  },
+  {
+   "pandId": "0363100012170463",
+   "street": "Sarphatistraat",
+   "numbers": [
+    652
+   ],
+   "otherStreets": {
+    "Louise Wentstraat": [
+     185
+    ]
+   },
+   "side": "even",
+   "builtYear": 1813,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.7,
+   "eavesM": 14,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.8,
+   "normal": [
+    0.71,
+    0.704
+   ],
+   "frontMidRD": [
+    123413.81,
+    486552.89
+   ]
+  },
+  {
+   "pandId": "0363100012180762",
+   "street": "Sarphatistraat",
+   "numbers": [
+    670,
+    672,
+    674,
+    676,
+    678,
+    680,
+    682,
+    684,
+    686,
+    688,
+    690,
+    692,
+    694,
+    696,
+    698,
+    700,
+    702,
+    704,
+    706,
+    708,
+    710
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1995,
+   "storeys3dbag": 5,
+   "units": 21,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "overige gebruiksfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 33.2,
+   "eavesM": 14.7,
+   "ridgeM": 18.4,
+   "roofMaxM": 19.2,
+   "normal": [
+    -0.627,
+    0.779
+   ],
+   "frontMidRD": [
+    123478.83,
+    486612.01
+   ]
+  },
+  {
+   "pandId": "0363100012180766",
+   "street": "Sarphatistraat",
+   "numbers": [
+    720,
+    722,
+    724,
+    726,
+    728,
+    730
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1981,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 18,
+   "eavesM": 11.1,
+   "ridgeM": 11.4,
+   "roofMaxM": 11.6,
+   "normal": [
+    -0.624,
+    0.781
+   ],
+   "frontMidRD": [
+    123502.8,
+    486631.17
+   ]
+  },
+  {
+   "pandId": "0363100012169759",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "No footprint edge faces Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012169756",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 3,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 10,
+   "ridgeM": 12.9,
+   "roofMaxM": 13.1,
+   "normal": [
+    0.708,
+    0.707
+   ],
+   "frontMidRD": [
+    123530.75,
+    486648.8
+   ]
+  },
+  {
+   "pandId": "0363100012180764",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 8.3,
+   "ridgeM": 12.8,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.708,
+    0.707
+   ],
+   "frontMidRD": [
+    123534.84,
+    486644.69
+   ]
+  },
+  {
+   "pandId": "0363100012180767",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 8.5,
+   "ridgeM": 13.1,
+   "roofMaxM": 13.1,
+   "normal": [
+    0.708,
+    0.706
+   ],
+   "frontMidRD": [
+    123538.37,
+    486641.15
+   ]
+  },
+  {
+   "pandId": "0363100012180765",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 8.3,
+   "ridgeM": 12.9,
+   "roofMaxM": 12.9,
+   "normal": [
+    0.708,
+    0.706
+   ],
+   "frontMidRD": [
+    123541.9,
+    486637.61
+   ]
+  },
+  {
+   "pandId": "0363100012180763",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 8.3,
+   "ridgeM": 12.9,
+   "roofMaxM": 12.9,
+   "normal": [
+    0.708,
+    0.707
+   ],
+   "frontMidRD": [
+    123545.43,
+    486634.07
+   ]
+  },
+  {
+   "pandId": "0363100012169754",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 8.3,
+   "ridgeM": 12.9,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.708,
+    0.706
+   ],
+   "frontMidRD": [
+    123548.97,
+    486630.53
+   ]
+  },
+  {
+   "pandId": "0363100012186293",
+   "street": "Zeeburgerstraat",
+   "numbers": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130
+   ],
+   "otherStreets": {
+    "Alexanderkade": [
+     188,
+     189,
+     190,
+     191,
+     192
+    ]
+   },
+   "side": "even",
+   "builtYear": 1977,
+   "storeys3dbag": 5,
+   "units": 47,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 6.7,
+   "eavesM": 14.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 20.8,
+   "normal": [
+    0.706,
+    -0.708
+   ],
+   "frontMidRD": [
+    123576.81,
+    486577.5
+   ]
+  }
+ ]
+}

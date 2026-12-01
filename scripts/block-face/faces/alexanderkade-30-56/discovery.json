@@ -1,0 +1,344 @@
+{
+ "street": "Alexanderkade",
+ "seed": "0363100012180668",
+ "members": [
+  "0363100012180668",
+  "0363100012180659",
+  "0363100012180660"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170713 21.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169095",
+   "reason": "frontage 32.7 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170659",
+   "reason": "frontage 54.4 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170660",
+   "reason": "frontage 52.6 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170718",
+   "reason": "frontage 59.5 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170720",
+   "reason": "frontage 80.5 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170792",
+   "reason": "frontage 34.4 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170793",
+   "reason": "frontage 40.0 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170861",
+   "reason": "frontage 45.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170862",
+   "reason": "frontage 50.5 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012170863",
+   "reason": "frontage 69.9 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180517",
+   "reason": "sightline to Alexanderkade crosses 0363100012180518"
+  },
+  {
+   "pandId": "0363100012180518",
+   "reason": "sightline to Alexanderkade crosses 0363100012181676"
+  },
+  {
+   "pandId": "0363100012180520",
+   "reason": "frontage 55.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180522",
+   "reason": "frontage 64.2 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180523",
+   "reason": "no frontage on Alexanderkade: No footprint edge faces Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180599",
+   "reason": "sightline to Alexanderkade crosses 0363100012170658"
+  },
+  {
+   "pandId": "0363100012180602",
+   "reason": "sightline to Alexanderkade crosses 0363100012170658"
+  },
+  {
+   "pandId": "0363100012180603",
+   "reason": "frontage 110.0 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180606",
+   "reason": "frontage 111.6 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180607",
+   "reason": "frontage 111.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180650",
+   "reason": "sightline to Alexanderkade crosses 0363100012170713"
+  },
+  {
+   "pandId": "0363100012180651",
+   "reason": "sightline to Alexanderkade crosses 0363100012170713"
+  },
+  {
+   "pandId": "0363100012180652",
+   "reason": "sightline to Alexanderkade crosses 0363100012170713"
+  },
+  {
+   "pandId": "0363100012180653",
+   "reason": "sightline to Alexanderkade crosses 0363100012180650"
+  },
+  {
+   "pandId": "0363100012180654",
+   "reason": "frontage 42.2 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180655",
+   "reason": "frontage 48.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180656",
+   "reason": "frontage 46.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180657",
+   "reason": "frontage 49.5 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180658",
+   "reason": "frontage 44.2 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180662",
+   "reason": "sightline to Alexanderkade crosses 0363100012180665"
+  },
+  {
+   "pandId": "0363100012180663",
+   "reason": "frontage 34.7 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180664",
+   "reason": "frontage 39.0 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180665",
+   "reason": "sightline to Alexanderkade crosses 0363100012180666"
+  },
+  {
+   "pandId": "0363100012180666",
+   "reason": "sightline to Alexanderkade crosses 0363100012180667"
+  },
+  {
+   "pandId": "0363100012180667",
+   "reason": "sightline to Alexanderkade crosses 0363100012180668"
+  },
+  {
+   "pandId": "0363100012180669",
+   "reason": "frontage 64.3 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180670",
+   "reason": "frontage 65.8 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180671",
+   "reason": "frontage 66.6 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180672",
+   "reason": "frontage 73.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180673",
+   "reason": "frontage 56.3 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180674",
+   "reason": "frontage 58.2 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180677",
+   "reason": "frontage 58.9 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012180678",
+   "reason": "frontage 77.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012181676",
+   "reason": "sightline to Alexanderkade crosses 0363100012181677"
+  },
+  {
+   "pandId": "0363100012237251",
+   "reason": "frontage 84.2 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012242035",
+   "reason": "frontage 34.3 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012244352",
+   "reason": "sightline to Alexanderkade crosses 0363100012181680"
+  },
+  {
+   "pandId": "0363100012244353",
+   "reason": "sightline to Alexanderkade crosses 0363100012181681"
+  },
+  {
+   "pandId": "0363100012244354",
+   "reason": "sightline to Alexanderkade crosses 0363100012181681"
+  },
+  {
+   "pandId": "0363100012244355",
+   "reason": "sightline to Alexanderkade crosses 0363100012180514"
+  },
+  {
+   "pandId": "0363100012244356",
+   "reason": "sightline to Alexanderkade crosses 0363100012180514"
+  },
+  {
+   "pandId": "0363100012244357",
+   "reason": "sightline to Alexanderkade crosses 0363100012180513"
+  },
+  {
+   "pandId": "0363100012244358",
+   "reason": "sightline to Alexanderkade crosses 0363100012180513"
+  },
+  {
+   "pandId": "0363100012244359",
+   "reason": "sightline to Alexanderkade crosses 0363100012170794"
+  },
+  {
+   "pandId": "0363100012244360",
+   "reason": "sightline to Alexanderkade crosses 0363100012180513"
+  },
+  {
+   "pandId": "0363100012244361",
+   "reason": "frontage 30.9 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012244362",
+   "reason": "frontage 32.5 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012244363",
+   "reason": "frontage 32.1 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012244364",
+   "reason": "sightline to Alexanderkade crosses 0363100012181680"
+  },
+  {
+   "pandId": "0363100012244365",
+   "reason": "sightline to Alexanderkade crosses 0363100012181680"
+  },
+  {
+   "pandId": "0363100012244366",
+   "reason": "sightline to Alexanderkade crosses 0363100012181680"
+  },
+  {
+   "pandId": "0363100012244367",
+   "reason": "sightline to Alexanderkade crosses 0363100012181675"
+  },
+  {
+   "pandId": "0363100012244368",
+   "reason": "sightline to Alexanderkade crosses 0363100012181675"
+  },
+  {
+   "pandId": "0363100012244369",
+   "reason": "sightline to Alexanderkade crosses 0363100012181675"
+  },
+  {
+   "pandId": "0363100012248809",
+   "reason": "frontage 31.8 m from Alexanderkade"
+  },
+  {
+   "pandId": "0363100012169163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170657",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170658",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180595",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180597",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181677",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180668",
+   "alongM": 0,
+   "widthM": 12,
+   "eavesM": 13.49,
+   "roofMaxM": 17.44,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180659",
+   "alongM": 9.21,
+   "widthM": 6.42,
+   "eavesM": 13.51,
+   "roofMaxM": 16.98,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180660",
+   "alongM": 14.87,
+   "widthM": 4.9,
+   "eavesM": 13.8,
+   "roofMaxM": 17.14,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

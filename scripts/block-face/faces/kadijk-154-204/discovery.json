@@ -1,0 +1,237 @@
+{
+ "street": "Hoogte Kadijk",
+ "seed": "0363100012180506",
+ "members": [
+  "0363100012180502",
+  "0363100012180503",
+  "0363100012180501",
+  "0363100012180506"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012180626 24.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012180505 16.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170282",
+   "reason": "frontage 44.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170338",
+   "reason": "frontage 51.4 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170339",
+   "reason": "sightline to Hoogte Kadijk crosses 0363100012180618"
+  },
+  {
+   "pandId": "0363100012180507",
+   "reason": "frontage 61.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180629",
+   "reason": "frontage 36.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180630",
+   "reason": "frontage 50.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180631",
+   "reason": "frontage 44.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180978",
+   "reason": "frontage 36.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169166",
+   "reason": "frontage 44.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012170343",
+   "reason": "frontage 31.1 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180509",
+   "reason": "frontage 51.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012180973",
+   "reason": "frontage 54.0 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181163",
+   "reason": "frontage 61.6 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012181168",
+   "reason": "frontage 74.5 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012186193",
+   "reason": "frontage 45.9 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012241780",
+   "reason": "frontage 45.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012241781",
+   "reason": "frontage 44.8 m from Hoogte Kadijk"
+  },
+  {
+   "pandId": "0363100012169227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170285",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170335",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170340",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180508",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180511",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180620",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180621",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180623",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180979",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180980",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180982",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170341",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181254",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180502",
+   "alongM": -37.23,
+   "widthM": 11.08,
+   "eavesM": 11.61,
+   "roofMaxM": 11.63,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180503",
+   "alongM": -26.16,
+   "widthM": 11.07,
+   "eavesM": 11.63,
+   "roofMaxM": 11.63,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180501",
+   "alongM": -13.58,
+   "widthM": 7,
+   "eavesM": 11.67,
+   "roofMaxM": 11.67,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180506",
+   "alongM": 0,
+   "widthM": 12.44,
+   "eavesM": 8.71,
+   "roofMaxM": 11.65,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  }
+ ]
+}

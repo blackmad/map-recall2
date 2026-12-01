@@ -1,0 +1,111 @@
+{
+ "street": "Hoogte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181556",
+   "addresses": [
+    "Hoogte Kadijk 80A",
+    "Hoogte Kadijk 80B",
+    "Hoogte Kadijk 80C",
+    "Hoogte Kadijk 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 80A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000672947"
+    },
+    {
+     "address": "Hoogte Kadijk 80B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000672948"
+    },
+    {
+     "address": "Hoogte Kadijk 80C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000672949"
+    },
+    {
+     "address": "Hoogte Kadijk 82",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000672950"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169722",
+   "addresses": [
+    "Hoogte Kadijk 78A",
+    "Hoogte Kadijk 78B",
+    "Hoogte Kadijk 78C",
+    "Hoogte Kadijk 78D",
+    "Hoogte Kadijk 78E",
+    "Hoogte Kadijk 78F",
+    "Hoogte Kadijk 78G",
+    "Hoogte Kadijk 78H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 78A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000672939"
+    },
+    {
+     "address": "Hoogte Kadijk 78B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988606"
+    },
+    {
+     "address": "Hoogte Kadijk 78C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988607"
+    },
+    {
+     "address": "Hoogte Kadijk 78D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988608"
+    },
+    {
+     "address": "Hoogte Kadijk 78E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988609"
+    },
+    {
+     "address": "Hoogte Kadijk 78F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988610"
+    },
+    {
+     "address": "Hoogte Kadijk 78G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988611"
+    },
+    {
+     "address": "Hoogte Kadijk 78H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000988612"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

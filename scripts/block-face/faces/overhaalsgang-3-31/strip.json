@@ -1,0 +1,84 @@
+{
+ "face": "overhaalsgang-3-31",
+ "image": "staging/block-face/overhaalsgang-3-31/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 601,
+ "height": 698,
+ "groundNAP": 1.575,
+ "heightM": 17.45,
+ "frame": {
+  "midRD": [
+   123047.90349999999,
+   486877.19275000005
+  ],
+  "uRD": [
+   0.5111405202277493,
+   0.8594971603102046
+  ],
+  "nRD": [
+   0.8594971603102046,
+   -0.5111405202277493
+  ]
+ },
+ "x0M": -7.51,
+ "x1M": 7.51,
+ "date": "2024-12-10",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012180978",
+   "x0M": -7.51,
+   "x1M": -0.01,
+   "px": [
+    0,
+    300
+   ],
+   "date": "2024-12-10",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012169166",
+   "x0M": 0,
+   "x1M": 7.51,
+   "px": [
+    300,
+    600
+   ],
+   "date": "2024-12-10",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2025-06-19": 0,
+  "2021-03-18": 0,
+  "2016-06-07": 0,
+  "2017-03-23": 0,
+  "2022-06-24": 0,
+  "2022-04-25": 0,
+  "2019-01-14": 0,
+  "2024-12-10": 0,
+  "2019-05-14": 0,
+  "2020-04-22": 0,
+  "2021-12-31": 0,
+  "2018-05-14": 0,
+  "2023-01-13": 0,
+  "2020-02-14": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012180978",
+   "0363100012169166"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 180978, 169166"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

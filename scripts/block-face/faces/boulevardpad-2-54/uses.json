@@ -1,0 +1,216 @@
+{
+ "street": "Boulevardpad",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170528",
+   "addresses": [
+    "Boulevardpad 42",
+    "Boulevardpad 44",
+    "Boulevardpad 46",
+    "Boulevardpad 48",
+    "Boulevardpad 50",
+    "Boulevardpad 52",
+    "Boulevardpad 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boulevardpad 42",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000923421"
+    },
+    {
+     "address": "Boulevardpad 44",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923423"
+    },
+    {
+     "address": "Boulevardpad 46",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923425"
+    },
+    {
+     "address": "Boulevardpad 48",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000923427"
+    },
+    {
+     "address": "Boulevardpad 50",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000923429"
+    },
+    {
+     "address": "Boulevardpad 52",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000923431"
+    },
+    {
+     "address": "Boulevardpad 54",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000923433"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181510",
+   "addresses": [
+    "Boulevardpad 2",
+    "Boulevardpad 4",
+    "Boulevardpad 6",
+    "Boulevardpad 8",
+    "Boulevardpad 10",
+    "Boulevardpad 12",
+    "Boulevardpad 14",
+    "Boulevardpad 16",
+    "Boulevardpad 18",
+    "Boulevardpad 20",
+    "Boulevardpad 22",
+    "Boulevardpad 24",
+    "Boulevardpad 26",
+    "Boulevardpad 28",
+    "Boulevardpad 30",
+    "Boulevardpad 32",
+    "Boulevardpad 34",
+    "Boulevardpad 36",
+    "Boulevardpad 38",
+    "Boulevardpad 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boulevardpad 2",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000923379"
+    },
+    {
+     "address": "Boulevardpad 4",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923381"
+    },
+    {
+     "address": "Boulevardpad 6",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923383"
+    },
+    {
+     "address": "Boulevardpad 8",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923385"
+    },
+    {
+     "address": "Boulevardpad 10",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000923387"
+    },
+    {
+     "address": "Boulevardpad 12",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923389"
+    },
+    {
+     "address": "Boulevardpad 14",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923391"
+    },
+    {
+     "address": "Boulevardpad 16",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923393"
+    },
+    {
+     "address": "Boulevardpad 18",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923395"
+    },
+    {
+     "address": "Boulevardpad 20",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923397"
+    },
+    {
+     "address": "Boulevardpad 22",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000923399"
+    },
+    {
+     "address": "Boulevardpad 24",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000923401"
+    },
+    {
+     "address": "Boulevardpad 26",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000923403"
+    },
+    {
+     "address": "Boulevardpad 28",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923405"
+    },
+    {
+     "address": "Boulevardpad 30",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000923407"
+    },
+    {
+     "address": "Boulevardpad 32",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923411"
+    },
+    {
+     "address": "Boulevardpad 34",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923413"
+    },
+    {
+     "address": "Boulevardpad 36",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923415"
+    },
+    {
+     "address": "Boulevardpad 38",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923417"
+    },
+    {
+     "address": "Boulevardpad 40",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000923419"
+    }
+   ],
+   "units": 20,
+   "osm": []
+  }
+ ]
+}

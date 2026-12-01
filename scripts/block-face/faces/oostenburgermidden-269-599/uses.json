@@ -1,0 +1,1243 @@
+{
+ "street": "Oostenburgermiddenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253353",
+   "addresses": [
+    "Oostenburgermiddenstraat 269B",
+    "Oostenburgermiddenstraat 269C",
+    "Oostenburgermiddenstraat 269A",
+    "Oostenburgermiddenstraat 271",
+    "Oostenburgermiddenstraat 273",
+    "Oostenburgermiddenstraat 275",
+    "Oostenburgermiddenstraat 277",
+    "Oostenburgermiddenstraat 279",
+    "Oostenburgermiddenstraat 281",
+    "Oostenburgermiddenstraat 283",
+    "Oostenburgermiddenstraat 285",
+    "Oostenburgermiddenstraat 287",
+    "Oostenburgermiddenstraat 289",
+    "Oostenburgermiddenstraat 291",
+    "Oostenburgermiddenstraat 293",
+    "Oostenburgermiddenstraat 295",
+    "Oostenburgermiddenstraat 297",
+    "Oostenburgermiddenstraat 299",
+    "Oostenburgermiddenstraat 301",
+    "Oostenburgermiddenstraat 303",
+    "Oostenburgermiddenstraat 305",
+    "Oostenburgermiddenstraat 307",
+    "Oostenburgermiddenstraat 309",
+    "Oostenburgermiddenstraat 311",
+    "Oostenburgermiddenstraat 313",
+    "Oostenburgermiddenstraat 315",
+    "Oostenburgermiddenstraat 317",
+    "Oostenburgermiddenstraat 319",
+    "Oostenburgermiddenstraat 321",
+    "Oostenburgermiddenstraat 323",
+    "Oostenburgermiddenstraat 325",
+    "Oostenburgermiddenstraat 327",
+    "Oostenburgermiddenstraat 329",
+    "Oostenburgermiddenstraat 331",
+    "Oostenburgermiddenstraat 333",
+    "Oostenburgermiddenstraat 335",
+    "Oostenburgermiddenstraat 337",
+    "Oostenburgermiddenstraat 339",
+    "Oostenburgermiddenstraat 341",
+    "Oostenburgermiddenstraat 343",
+    "Oostenburgermiddenstraat 345",
+    "Oostenburgermiddenstraat 347",
+    "Oostenburgermiddenstraat 349",
+    "Oostenburgermiddenstraat 351"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgermiddenstraat 311",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012152386"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 269B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152347"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 287",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152365"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 305",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012152380"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 315",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012152388"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 319",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012152390"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 335",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012152369"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 303",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012152379"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 301",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152375"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 295",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152372"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 321",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012152349"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 289",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152366"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 341",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012152376"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 271",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152351"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 313",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012152387"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 269C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152348"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 293",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152368"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 297",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152373"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 347",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012152382"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 307",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012152381"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 323",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012152355"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 309",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012152385"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 329",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012152362"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 277",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152354"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 279",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152358"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 281",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152359"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 285",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012152361"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 317",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012152389"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 273",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152352"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 299",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012152374"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 275",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012152353"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 345",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012152378"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 343",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012152377"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 349",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012152383"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 331",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012152363"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 351",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012152384"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 333",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012152364"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 339",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012152371"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 327",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012152357"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 291",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012152367"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 283",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012152360"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 325",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012152356"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 269A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012152346"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 337",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012152370"
+    }
+   ],
+   "units": 44,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253622",
+   "addresses": [
+    "Oostenburgermiddenstraat 353"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgermiddenstraat 353",
+     "use": "sportfunctie,bijeenkomstfunctie",
+     "areaM2": 1971,
+     "bagId": "0363010012153372"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253354",
+   "addresses": [
+    "Oostenburgermiddenstraat 355",
+    "Oostenburgermiddenstraat 357",
+    "Oostenburgermiddenstraat 359",
+    "Oostenburgermiddenstraat 361",
+    "Oostenburgermiddenstraat 363",
+    "Oostenburgermiddenstraat 365A",
+    "Oostenburgermiddenstraat 365",
+    "Oostenburgermiddenstraat 367",
+    "Oostenburgermiddenstraat 369",
+    "Oostenburgermiddenstraat 371",
+    "Oostenburgermiddenstraat 373",
+    "Oostenburgermiddenstraat 375",
+    "Oostenburgermiddenstraat 377",
+    "Oostenburgermiddenstraat 379",
+    "Oostenburgermiddenstraat 381",
+    "Oostenburgermiddenstraat 383",
+    "Oostenburgermiddenstraat 385",
+    "Oostenburgermiddenstraat 387",
+    "Oostenburgermiddenstraat 389",
+    "Oostenburgermiddenstraat 391",
+    "Oostenburgermiddenstraat 393",
+    "Oostenburgermiddenstraat 395",
+    "Oostenburgermiddenstraat 397",
+    "Oostenburgermiddenstraat 399",
+    "Oostenburgermiddenstraat 401",
+    "Oostenburgermiddenstraat 403",
+    "Oostenburgermiddenstraat 405",
+    "Oostenburgermiddenstraat 407",
+    "Oostenburgermiddenstraat 409",
+    "Oostenburgermiddenstraat 411",
+    "Oostenburgermiddenstraat 413",
+    "Oostenburgermiddenstraat 415",
+    "Oostenburgermiddenstraat 417",
+    "Oostenburgermiddenstraat 419",
+    "Oostenburgermiddenstraat 421",
+    "Oostenburgermiddenstraat 423",
+    "Oostenburgermiddenstraat 425",
+    "Oostenburgermiddenstraat 427",
+    "Oostenburgermiddenstraat 429",
+    "Oostenburgermiddenstraat 431",
+    "Oostenburgermiddenstraat 433",
+    "Oostenburgermiddenstraat 435",
+    "Oostenburgermiddenstraat 437",
+    "Oostenburgermiddenstraat 439",
+    "Oostenburgermiddenstraat 441",
+    "Oostenburgermiddenstraat 443",
+    "Oostenburgermiddenstraat 445",
+    "Oostenburgermiddenstraat 447",
+    "Oostenburgermiddenstraat 449",
+    "Oostenburgermiddenstraat 451",
+    "Oostenburgermiddenstraat 453",
+    "Oostenburgermiddenstraat 455",
+    "Oostenburgermiddenstraat 457",
+    "Oostenburgermiddenstraat 459",
+    "Oostenburgermiddenstraat 461",
+    "Oostenburgermiddenstraat 463",
+    "Oostenburgermiddenstraat 465",
+    "Oostenburgermiddenstraat 467",
+    "Oostenburgermiddenstraat 469",
+    "Oostenburgermiddenstraat 471",
+    "Oostenburgermiddenstraat 473",
+    "Oostenburgermiddenstraat 475",
+    "Oostenburgermiddenstraat 477",
+    "Oostenburgermiddenstraat 479",
+    "Oostenburgermiddenstraat 481",
+    "Oostenburgermiddenstraat 483",
+    "Oostenburgermiddenstraat 485",
+    "Oostenburgermiddenstraat 487",
+    "Oostenburgermiddenstraat 489",
+    "Oostenburgermiddenstraat 491",
+    "Oostenburgermiddenstraat 493",
+    "Oostenburgermiddenstraat 495",
+    "Oostenburgermiddenstraat 497",
+    "Oostenburgermiddenstraat 499",
+    "Oostenburgermiddenstraat 501",
+    "Oostenburgermiddenstraat 503",
+    "Oostenburgermiddenstraat 505",
+    "Oostenburgermiddenstraat 507",
+    "Oostenburgermiddenstraat 509",
+    "Oostenburgermiddenstraat 511",
+    "Oostenburgermiddenstraat 513",
+    "Oostenburgermiddenstraat 515",
+    "Oostenburgermiddenstraat 517",
+    "Oostenburgermiddenstraat 519",
+    "Oostenburgermiddenstraat 521",
+    "Oostenburgermiddenstraat 523",
+    "Oostenburgermiddenstraat 525",
+    "Oostenburgermiddenstraat 527",
+    "Oostenburgermiddenstraat 529",
+    "Oostenburgermiddenstraat 531",
+    "Oostenburgermiddenstraat 533",
+    "Oostenburgermiddenstraat 535",
+    "Oostenburgermiddenstraat 537",
+    "Oostenburgermiddenstraat 539",
+    "Oostenburgermiddenstraat 541",
+    "Oostenburgermiddenstraat 543",
+    "Oostenburgermiddenstraat 545",
+    "Oostenburgermiddenstraat 547",
+    "Oostenburgermiddenstraat 549",
+    "Oostenburgermiddenstraat 551",
+    "Oostenburgermiddenstraat 553",
+    "Oostenburgermiddenstraat 555",
+    "Oostenburgermiddenstraat 557",
+    "Oostenburgermiddenstraat 559",
+    "Oostenburgermiddenstraat 561",
+    "Oostenburgermiddenstraat 563",
+    "Oostenburgermiddenstraat 565",
+    "Oostenburgermiddenstraat 567",
+    "Oostenburgermiddenstraat 569",
+    "Oostenburgermiddenstraat 571",
+    "Oostenburgermiddenstraat 573",
+    "Oostenburgermiddenstraat 575",
+    "Oostenburgermiddenstraat 577",
+    "Oostenburgermiddenstraat 579",
+    "Oostenburgermiddenstraat 581",
+    "Oostenburgermiddenstraat 583",
+    "Oostenburgermiddenstraat 585",
+    "Oostenburgermiddenstraat 587",
+    "Oostenburgermiddenstraat 589",
+    "Oostenburgermiddenstraat 591",
+    "Oostenburgermiddenstraat 593",
+    "Oostenburgermiddenstraat 595",
+    "Oostenburgermiddenstraat 597",
+    "Oostenburgermiddenstraat 599"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgermiddenstraat 549",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152492"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 551",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152493"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 553",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152494"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 555",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152495"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 565",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152500"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 567",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152501"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 569",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152502"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 571",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152503"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 581",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152508"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 583",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152509"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 585",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152510"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 587",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152511"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 597",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152516"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 599",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152517"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 365A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012161612"
+    },
+    {
+     "address": "Pieter Goosstraat 86",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012152391"
+    },
+    {
+     "address": "Pieter Goosstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012152392"
+    },
+    {
+     "address": "Pieter Goosstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012152393"
+    },
+    {
+     "address": "Pieter Goosstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012152394"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 355",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012152395"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 357",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152396"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 361",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012152398"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 365",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152400"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 367",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152401"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 375",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152405"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 377",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152406"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 385",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152410"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 387",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152411"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 395",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152415"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 397",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152416"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 405",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152420"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 407",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152421"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 415",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152425"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 417",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152426"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 425",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152430"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 427",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152431"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 435",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152435"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 437",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152436"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 445",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152440"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 447",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012152441"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 455",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152445"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 457",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152446"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 459",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152447"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 469",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152452"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 471",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152453"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 473",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152454"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 475",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152455"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 485",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152460"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 487",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152461"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 489",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152462"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 491",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152463"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 501",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152468"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 503",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152469"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 505",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152470"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 507",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152471"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 517",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152476"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 519",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152477"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 521",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152478"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 523",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152479"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 533",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152484"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 535",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152485"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 537",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012152486"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 539",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012152487"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 579",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152507"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 429",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152432"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 439",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152437"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 449",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152442"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 531",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152483"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 463",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152449"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 421",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152428"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 465",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152450"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 479",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152457"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 481",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152458"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 453",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152444"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 391",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152413"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 461",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152448"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 467",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152451"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 575",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152505"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 451",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152443"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 497",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152466"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 509",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152472"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 573",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152504"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 591",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152513"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 433",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152434"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 511",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152473"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 543",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152489"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 527",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152481"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 525",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152480"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 477",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152456"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 373",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152404"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 383",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152409"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 559",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152497"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 413",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152424"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 401",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152418"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 541",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152488"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 393",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152414"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 431",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152433"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 499",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152467"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 577",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152506"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 557",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152496"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 443",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152439"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 483",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152459"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 529",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152482"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 441",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152438"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 359",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152397"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 563",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152499"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 547",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152491"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 495",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152465"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 399",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152417"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 403",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152419"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 513",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152474"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 493",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152464"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 409",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152422"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 423",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152429"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 545",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152490"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 411",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152423"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 589",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152512"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 363",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152399"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 419",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152427"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 593",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152514"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 371",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152403"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 561",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012152498"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 381",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012152408"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 379",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012152407"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 515",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152475"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 595",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012152515"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 389",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152412"
+    },
+    {
+     "address": "Oostenburgermiddenstraat 369",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012152402"
+    }
+   ],
+   "units": 128,
+   "osm": []
+  }
+ ]
+}

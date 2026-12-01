@@ -1,0 +1,182 @@
+{
+ "street": "Oostenburgerpark",
+ "seed": "0363100012180777",
+ "members": [
+  "0363100012180781",
+  "0363100012180776",
+  "0363100012180777"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012180778 27.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180777 (face continues: 180782)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169168",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012180778"
+  },
+  {
+   "pandId": "0363100012169169",
+   "reason": "frontage 44.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170526",
+   "reason": "frontage 92.0 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170527",
+   "reason": "frontage 81.0 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170528",
+   "reason": "frontage 68.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170530",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012180782"
+  },
+  {
+   "pandId": "0363100012170531",
+   "reason": "frontage 91.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170533",
+   "reason": "frontage 77.0 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170534",
+   "reason": "frontage 50.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170535",
+   "reason": "frontage 37.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170536",
+   "reason": "frontage 47.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180770",
+   "reason": "frontage 39.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180771",
+   "reason": "frontage 53.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180772",
+   "reason": "frontage 75.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180780",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012180781"
+  },
+  {
+   "pandId": "0363100012181504",
+   "reason": "frontage 43.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012181510",
+   "reason": "frontage 73.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012253740",
+   "reason": "frontage 82.3 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012164933",
+   "reason": "frontage 56.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170537",
+   "reason": "frontage 42.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170581",
+   "reason": "no frontage on Oostenburgerpark: No footprint edge faces Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170582",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012170585"
+  },
+  {
+   "pandId": "0363100012170586",
+   "reason": "no frontage on Oostenburgerpark: No footprint edge faces Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170587",
+   "reason": "frontage 32.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180783",
+   "reason": "frontage 45.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012181506",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012181507"
+  },
+  {
+   "pandId": "0363100012181508",
+   "reason": "frontage 31.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012181509",
+   "reason": "frontage 59.2 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012245784",
+   "reason": "frontage 89.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012245810",
+   "reason": "frontage 90.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012254087",
+   "reason": "frontage 70.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170585",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180781",
+   "alongM": -29.97,
+   "widthM": 13.09,
+   "eavesM": 12.53,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180776",
+   "alongM": -15.25,
+   "widthM": 16.34,
+   "eavesM": 15.09,
+   "roofMaxM": 15.11,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180777",
+   "alongM": 0,
+   "widthM": 14.16,
+   "eavesM": 15.01,
+   "roofMaxM": 15.02,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

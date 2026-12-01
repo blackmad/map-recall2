@@ -1,0 +1,223 @@
+{
+ "street": "Oostenburgerpark",
+ "seed": "0363100012180744",
+ "members": [
+  "0363100012180744",
+  "0363100012169763"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012169763 (face continues: 169761 180779 180778)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170265",
+   "reason": "frontage 101.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180715",
+   "reason": "frontage 104.2 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180716",
+   "reason": "frontage 107.0 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180719",
+   "reason": "frontage 98.6 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180720",
+   "reason": "frontage 101.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180723",
+   "reason": "frontage 92.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180724",
+   "reason": "frontage 95.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180725",
+   "reason": "frontage 84.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180726",
+   "reason": "frontage 87.3 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180727",
+   "reason": "frontage 90.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180730",
+   "reason": "frontage 81.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180751",
+   "reason": "frontage 69.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180752",
+   "reason": "frontage 49.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012169168",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012180778"
+  },
+  {
+   "pandId": "0363100012169169",
+   "reason": "frontage 44.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012169760",
+   "reason": "frontage 68.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012170533",
+   "reason": "frontage 77.0 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180741",
+   "reason": "no frontage on Oostenburgerpark: No footprint edge faces Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180742",
+   "reason": "frontage 44.2 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180743",
+   "reason": "frontage 56.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180769",
+   "reason": "frontage 89.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180770",
+   "reason": "frontage 39.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180771",
+   "reason": "frontage 53.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180772",
+   "reason": "frontage 75.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180773",
+   "reason": "frontage 92.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180774",
+   "reason": "frontage 92.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180780",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012180781"
+  },
+  {
+   "pandId": "0363100012169762",
+   "reason": "no frontage on Oostenburgerpark: No footprint edge faces Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012169764",
+   "reason": "frontage 53.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012169765",
+   "reason": "frontage 67.7 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012169766",
+   "reason": "frontage 70.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012169767",
+   "reason": "frontage 73.3 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180729",
+   "reason": "frontage 86.0 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180731",
+   "reason": "frontage 76.1 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180732",
+   "reason": "frontage 78.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180733",
+   "reason": "frontage 70.8 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180747",
+   "reason": "sightline to Oostenburgerpark crosses 0363100012180745"
+  },
+  {
+   "pandId": "0363100012180748",
+   "reason": "frontage 49.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180750",
+   "reason": "frontage 64.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012238656",
+   "reason": "frontage 49.4 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012243816",
+   "reason": "frontage 64.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012243817",
+   "reason": "frontage 64.9 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012253666",
+   "reason": "frontage 98.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012243818",
+   "reason": "frontage 88.5 m from Oostenburgerpark"
+  },
+  {
+   "pandId": "0363100012180745",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180744",
+   "alongM": 0,
+   "widthM": 5.78,
+   "eavesM": 15.67,
+   "roofMaxM": 15.69,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169763",
+   "alongM": 20.02,
+   "widthM": 14.52,
+   "eavesM": 15.21,
+   "roofMaxM": 15.22,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

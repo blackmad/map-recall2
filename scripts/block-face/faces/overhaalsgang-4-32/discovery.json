@@ -1,0 +1,231 @@
+{
+ "street": "Overhaalsgang",
+ "seed": "0363100012180629",
+ "members": [
+  "0363100012180631",
+  "0363100012180629"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170283 25.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169227",
+   "reason": "frontage 33.3 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170270",
+   "reason": "frontage 130.9 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170282",
+   "reason": "frontage 49.6 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170284",
+   "reason": "frontage 34.8 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170285",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170283"
+  },
+  {
+   "pandId": "0363100012170335",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170334"
+  },
+  {
+   "pandId": "0363100012170336",
+   "reason": "frontage 53.2 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170337",
+   "reason": "frontage 43.9 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170340",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170283"
+  },
+  {
+   "pandId": "0363100012180502",
+   "reason": "no frontage on Overhaalsgang: No footprint edge faces Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180503",
+   "reason": "no frontage on Overhaalsgang: No footprint edge faces Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180504",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170283"
+  },
+  {
+   "pandId": "0363100012180505",
+   "reason": "sightline to Overhaalsgang crosses 0363100012180506"
+  },
+  {
+   "pandId": "0363100012180507",
+   "reason": "frontage 70.3 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180508",
+   "reason": "frontage 34.3 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180510",
+   "reason": "frontage 56.0 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180511",
+   "reason": "frontage 51.4 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180614",
+   "reason": "frontage 58.2 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180615",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170283"
+  },
+  {
+   "pandId": "0363100012180616",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170283"
+  },
+  {
+   "pandId": "0363100012180617",
+   "reason": "frontage 34.9 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180618",
+   "reason": "frontage 67.1 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180619",
+   "reason": "frontage 56.6 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180620",
+   "reason": "frontage 40.2 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180621",
+   "reason": "frontage 44.6 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180622",
+   "reason": "frontage 49.3 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180623",
+   "reason": "frontage 53.7 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180626",
+   "reason": "frontage 46.0 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180630",
+   "reason": "no frontage on Overhaalsgang: No footprint edge faces Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180976",
+   "reason": "frontage 62.5 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180979",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170334"
+  },
+  {
+   "pandId": "0363100012180980",
+   "reason": "frontage 43.7 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180981",
+   "reason": "frontage 39.0 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180982",
+   "reason": "sightline to Overhaalsgang crosses 0363100012170334"
+  },
+  {
+   "pandId": "0363100012241781",
+   "reason": "frontage 45.9 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012570014",
+   "reason": "frontage 94.0 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170344",
+   "reason": "frontage 103.3 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180509",
+   "reason": "sightline to Overhaalsgang crosses 0363100012169166"
+  },
+  {
+   "pandId": "0363100012180972",
+   "reason": "frontage 43.4 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180973",
+   "reason": "frontage 37.8 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012180977",
+   "reason": "frontage 88.3 m from Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012170334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180501",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180978",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169166",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180631",
+   "alongM": -7.4,
+   "widthM": 7.57,
+   "eavesM": 11.41,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180629",
+   "alongM": 0,
+   "widthM": 7.24,
+   "eavesM": 5.75,
+   "roofMaxM": 5.87,
+   "storeys3dbag": 2,
+   "builtYear": 1988,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

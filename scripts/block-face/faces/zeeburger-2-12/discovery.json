@@ -1,0 +1,151 @@
+{
+ "street": "Zeeburgerstraat",
+ "seed": "0363100012169756",
+ "members": [
+  "0363100012169754",
+  "0363100012180763",
+  "0363100012180765",
+  "0363100012180767",
+  "0363100012180764",
+  "0363100012169756"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169094",
+   "reason": "frontage 40.1 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012169755",
+   "reason": "sightline to Zeeburgerstraat crosses 0363100012186293"
+  },
+  {
+   "pandId": "0363100012169759",
+   "reason": "no frontage on Zeeburgerstraat: No footprint edge faces Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012170466",
+   "reason": "no frontage on Zeeburgerstraat: No footprint edge faces Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012170467",
+   "reason": "frontage 65.7 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012170524",
+   "reason": "frontage 106.3 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012180762",
+   "reason": "frontage 55.5 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012180766",
+   "reason": "frontage 36.5 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012181500",
+   "reason": "frontage 128.2 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012181501",
+   "reason": "frontage 138.2 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012169758",
+   "reason": "no frontage on Zeeburgerstraat: No footprint edge faces Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012243816",
+   "reason": "frontage 80.1 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012243817",
+   "reason": "frontage 80.2 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012243818",
+   "reason": "frontage 102.2 m from Zeeburgerstraat"
+  },
+  {
+   "pandId": "0363100012186293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169757",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169754",
+   "alongM": -25.8,
+   "widthM": 5.01,
+   "eavesM": 8.33,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 3,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180763",
+   "alongM": -20.8,
+   "widthM": 5,
+   "eavesM": 8.28,
+   "roofMaxM": 12.89,
+   "storeys3dbag": 3,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180765",
+   "alongM": -15.8,
+   "widthM": 5,
+   "eavesM": 8.32,
+   "roofMaxM": 12.88,
+   "storeys3dbag": 4,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180767",
+   "alongM": -10.8,
+   "widthM": 5,
+   "eavesM": 8.53,
+   "roofMaxM": 13.07,
+   "storeys3dbag": 3,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180764",
+   "alongM": -5.8,
+   "widthM": 5,
+   "eavesM": 8.3,
+   "roofMaxM": 13.41,
+   "storeys3dbag": 4,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169756",
+   "alongM": 0,
+   "widthM": 6.6,
+   "eavesM": 9.96,
+   "roofMaxM": 13.1,
+   "storeys3dbag": 3,
+   "builtYear": 1927,
+   "uncertainty": []
+  }
+ ]
+}

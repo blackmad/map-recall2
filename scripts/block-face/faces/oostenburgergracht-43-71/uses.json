@@ -1,0 +1,418 @@
+{
+ "street": "Oostenburgergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170525",
+   "addresses": [
+    "Oostenburgergracht 43",
+    "Oostenburgergracht 45A",
+    "Oostenburgergracht 45B",
+    "Oostenburgergracht 45C",
+    "Oostenburgergracht 45D",
+    "Oostenburgergracht 47A",
+    "Oostenburgergracht 47B",
+    "Oostenburgergracht 47C",
+    "Oostenburgergracht 47D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 43",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000762599"
+    },
+    {
+     "address": "Oostenburgergracht 45A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762600"
+    },
+    {
+     "address": "Oostenburgergracht 45B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762601"
+    },
+    {
+     "address": "Oostenburgergracht 45C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762602"
+    },
+    {
+     "address": "Oostenburgergracht 45D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762603"
+    },
+    {
+     "address": "Oostenburgergracht 47A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762604"
+    },
+    {
+     "address": "Oostenburgergracht 47B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762605"
+    },
+    {
+     "address": "Oostenburgergracht 47C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762606"
+    },
+    {
+     "address": "Oostenburgergracht 47D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762607"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181505",
+   "addresses": [
+    "Oostenburgergracht 49A",
+    "Oostenburgergracht 49B",
+    "Oostenburgergracht 49C",
+    "Oostenburgergracht 49D",
+    "Oostenburgergracht 51",
+    "Oostenburgergracht 53A",
+    "Oostenburgergracht 53B",
+    "Oostenburgergracht 53C",
+    "Oostenburgergracht 53D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 49A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762608"
+    },
+    {
+     "address": "Oostenburgergracht 49B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762609"
+    },
+    {
+     "address": "Oostenburgergracht 49C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762610"
+    },
+    {
+     "address": "Oostenburgergracht 49D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762611"
+    },
+    {
+     "address": "Oostenburgergracht 51",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000762612"
+    },
+    {
+     "address": "Oostenburgergracht 53A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762613"
+    },
+    {
+     "address": "Oostenburgergracht 53B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762614"
+    },
+    {
+     "address": "Oostenburgergracht 53C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762615"
+    },
+    {
+     "address": "Oostenburgergracht 53D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762616"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170532",
+   "addresses": [
+    "Oostenburgergracht 55A",
+    "Oostenburgergracht 55B",
+    "Oostenburgergracht 55C",
+    "Oostenburgergracht 55D",
+    "Oostenburgergracht 57A",
+    "Oostenburgergracht 57B",
+    "Oostenburgergracht 57C",
+    "Oostenburgergracht 57D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 55A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762617"
+    },
+    {
+     "address": "Oostenburgergracht 55B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762618"
+    },
+    {
+     "address": "Oostenburgergracht 55C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762619"
+    },
+    {
+     "address": "Oostenburgergracht 55D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762620"
+    },
+    {
+     "address": "Oostenburgergracht 57A",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000762621"
+    },
+    {
+     "address": "Oostenburgergracht 57B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762622"
+    },
+    {
+     "address": "Oostenburgergracht 57C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000762623"
+    },
+    {
+     "address": "Oostenburgergracht 57D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000762624"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170529",
+   "addresses": [
+    "Oostenburgergracht 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 61-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000991948"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12070318547,
+     "lngLat": [
+      4.9228639,
+      52.3686025
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "female": "yes",
+      "male": "yes",
+      "name": "Meester Cut",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170531",
+   "addresses": [
+    "Oostenburgergracht 63A",
+    "Oostenburgergracht 63B",
+    "Oostenburgergracht 63C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 63A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001994335"
+    },
+    {
+     "address": "Oostenburgergracht 63B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001994336"
+    },
+    {
+     "address": "Oostenburgergracht 63C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001994337"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170526",
+   "addresses": [
+    "Oostenburgergracht 65",
+    "Oostenburgergracht 67A",
+    "Oostenburgergracht 67B",
+    "Oostenburgergracht 67C",
+    "Oostenburgergracht 67D",
+    "Oostenburgergracht 69A",
+    "Oostenburgergracht 69B",
+    "Oostenburgergracht 69C",
+    "Oostenburgergracht 69D",
+    "Oostenburgergracht 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgergracht 65",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000762630"
+    },
+    {
+     "address": "Oostenburgergracht 67A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000762631"
+    },
+    {
+     "address": "Oostenburgergracht 67B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000762632"
+    },
+    {
+     "address": "Oostenburgergracht 67C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000762633"
+    },
+    {
+     "address": "Oostenburgergracht 67D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000762634"
+    },
+    {
+     "address": "Oostenburgergracht 69A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000762635"
+    },
+    {
+     "address": "Oostenburgergracht 69B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000762636"
+    },
+    {
+     "address": "Oostenburgergracht 69C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000762637"
+    },
+    {
+     "address": "Oostenburgergracht 69D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000762638"
+    },
+    {
+     "address": "Oostenburgergracht 71",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000762639"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 304075550,
+     "lngLat": [
+      4.9231512,
+      52.3685202
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2024-07-23",
+      "cuisine": "grill;kebab",
+      "name": "Sphinx",
+      "opening_hours": "Mo-Su 11:00-01:00",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4839923809,
+     "lngLat": [
+      4.9229028,
+      52.3684761
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 12070318550,
+     "lngLat": [
+      4.9230273,
+      52.3685611
+     ],
+     "tags": {
+      "beauty": "nails;massage;facial",
+      "check_date": "2024-07-23",
+      "name": "Balans",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

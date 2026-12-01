@@ -1,0 +1,192 @@
+{
+ "street": "Kadijksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181149",
+   "addresses": [
+    "Kadijksplein 8C",
+    "Kadijksplein 8A",
+    "Kadijksplein 8B",
+    "Kadijksplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kadijksplein 8C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000980649"
+    },
+    {
+     "address": "Kadijksplein 9",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000980653"
+    },
+    {
+     "address": "Kadijksplein 8A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000980633"
+    },
+    {
+     "address": "Kadijksplein 8B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000980647"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2296970879,
+     "lngLat": [
+      4.9123395,
+      52.3702812
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1018AC",
+      "addr:street": "Kadijksplein",
+      "alt_name": "Café Orloff Amsterdam",
+      "amenity": "cafe",
+      "cuisine": "Regional;breakfast;lunch;dinner",
+      "internet_access": "wlan",
+      "name": "Café Orloff",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 320 3347",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://orloffamsterdam.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "node",
+     "id": 2743549685,
+     "lngLat": [
+      4.9122719,
+      52.3702271
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1018AC",
+      "addr:street": "Kadijksplein",
+      "amenity": "restaurant",
+      "check_date": "2026-03-31",
+      "cuisine": "italian",
+      "name": "A Tavola",
+      "opening_hours": "Tu-Sa 12:00-20:00",
+      "phone": "+31 20 625 4994",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.atavolarestaurant.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170744",
+   "addresses": [
+    "Kadijksplein 6",
+    "Kadijksplein 7A",
+    "Kadijksplein 7C",
+    "Kadijksplein 7B",
+    "Kadijksplein 7D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kadijksplein 6",
+     "use": "industriefunctie",
+     "areaM2": 156,
+     "bagId": "0363010000980599"
+    },
+    {
+     "address": "Kadijksplein 7A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000980606"
+    },
+    {
+     "address": "Kadijksplein 7C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000980610"
+    },
+    {
+     "address": "Kadijksplein 7B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000980608"
+    },
+    {
+     "address": "Kadijksplein 7D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000980615"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743546984,
+     "lngLat": [
+      4.9121612,
+      52.3701447
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1018AB",
+      "addr:street": "Kadijksplein",
+      "name": "De Bakker van Oost",
+      "opening_hours": "Tu-Sa 07:00-16:00",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8315113926,
+     "lngLat": [
+      4.9122003,
+      52.3701854
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1018AB",
+      "addr:street": "Kadijksplein",
+      "check_date": "2026-03-31",
+      "name": "Lijstenmakerij Alulijst",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa 11:00-16:00",
+      "phone": "+31 20 622 4167",
+      "shop": "frame",
+      "website": "https://www.alulijst.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

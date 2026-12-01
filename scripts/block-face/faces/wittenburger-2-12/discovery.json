@@ -1,0 +1,195 @@
+{
+ "street": "Kleine Wittenburgerstraat",
+ "seed": "0363100012170324",
+ "members": [
+  "0363100012180700",
+  "0363100012180699",
+  "0363100012170324"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012180698 14.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170273",
+   "reason": "frontage 43.6 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170275",
+   "reason": "frontage 86.2 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170276",
+   "reason": "frontage 81.7 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170277",
+   "reason": "frontage 72.8 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170278",
+   "reason": "frontage 69.3 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170321",
+   "reason": "frontage 106.3 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170322",
+   "reason": "frontage 46.9 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170323",
+   "reason": "frontage 65.0 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170325",
+   "reason": "frontage 49.7 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170326",
+   "reason": "frontage 52.4 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170347",
+   "reason": "frontage 84.6 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180562",
+   "reason": "no frontage on Kleine Wittenburgerstraat: No footprint edge faces Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180563",
+   "reason": "frontage 35.9 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180564",
+   "reason": "frontage 42.8 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180565",
+   "reason": "frontage 35.7 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180566",
+   "reason": "frontage 39.2 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180567",
+   "reason": "sightline to Kleine Wittenburgerstraat crosses 0363100012170324"
+  },
+  {
+   "pandId": "0363100012180568",
+   "reason": "frontage 32.9 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180569",
+   "reason": "sightline to Kleine Wittenburgerstraat crosses 0363100012170324"
+  },
+  {
+   "pandId": "0363100012180570",
+   "reason": "sightline to Kleine Wittenburgerstraat crosses 0363100012170324"
+  },
+  {
+   "pandId": "0363100012180632",
+   "reason": "frontage 78.0 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180633",
+   "reason": "frontage 73.2 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180634",
+   "reason": "frontage 64.5 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180635",
+   "reason": "frontage 44.1 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180638",
+   "reason": "frontage 44.4 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180639",
+   "reason": "frontage 58.0 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180640",
+   "reason": "frontage 82.3 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180641",
+   "reason": "frontage 83.3 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180691",
+   "reason": "frontage 78.7 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180693",
+   "reason": "sightline to Kleine Wittenburgerstraat crosses 0363100012180692"
+  },
+  {
+   "pandId": "0363100012180694",
+   "reason": "frontage 33.4 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180696",
+   "reason": "frontage 51.7 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012180697",
+   "reason": "frontage 51.5 m from Kleine Wittenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170274",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180700",
+   "alongM": -15.56,
+   "widthM": 4.93,
+   "eavesM": 10.46,
+   "roofMaxM": 13.32,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180699",
+   "alongM": -10.63,
+   "widthM": 4.93,
+   "eavesM": 10.5,
+   "roofMaxM": 13.27,
+   "storeys3dbag": 4,
+   "builtYear": 1862,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170324",
+   "alongM": 0,
+   "widthM": 16.33,
+   "eavesM": 14.49,
+   "roofMaxM": 14.64,
+   "storeys3dbag": 5,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

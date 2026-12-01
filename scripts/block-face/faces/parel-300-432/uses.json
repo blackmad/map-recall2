@@ -1,0 +1,517 @@
+{
+ "street": "Willem Parelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012252757",
+   "addresses": [
+    "Willem Parelstraat 396",
+    "Willem Parelstraat 398",
+    "Willem Parelstraat 400",
+    "Willem Parelstraat 402",
+    "Willem Parelstraat 404",
+    "Willem Parelstraat 406",
+    "Willem Parelstraat 408",
+    "Willem Parelstraat 410",
+    "Willem Parelstraat 412",
+    "Willem Parelstraat 414",
+    "Willem Parelstraat 416",
+    "Willem Parelstraat 418",
+    "Willem Parelstraat 420",
+    "Willem Parelstraat 422",
+    "Willem Parelstraat 424",
+    "Willem Parelstraat 426",
+    "Willem Parelstraat 428",
+    "Willem Parelstraat 430",
+    "Willem Parelstraat 432"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Parelstraat 412",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146935"
+    },
+    {
+     "address": "Willem Parelstraat 414",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012146936"
+    },
+    {
+     "address": "Willem Parelstraat 424",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146941"
+    },
+    {
+     "address": "Willem Parelstraat 402",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012146930"
+    },
+    {
+     "address": "Willem Parelstraat 408",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012146933"
+    },
+    {
+     "address": "Willem Parelstraat 432",
+     "use": "kantoorfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012146927"
+    },
+    {
+     "address": "Willem Parelstraat 428",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012146943"
+    },
+    {
+     "address": "Willem Parelstraat 404",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012146931"
+    },
+    {
+     "address": "Willem Parelstraat 426",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012146942"
+    },
+    {
+     "address": "Willem Parelstraat 398",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012146928"
+    },
+    {
+     "address": "Willem Parelstraat 416",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012146937"
+    },
+    {
+     "address": "Willem Parelstraat 422",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012146940"
+    },
+    {
+     "address": "Willem Parelstraat 418",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146938"
+    },
+    {
+     "address": "Willem Parelstraat 396",
+     "use": "kantoorfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012146926"
+    },
+    {
+     "address": "Willem Parelstraat 410",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012146934"
+    },
+    {
+     "address": "Willem Parelstraat 400",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012146929"
+    },
+    {
+     "address": "Willem Parelstraat 420",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012146939"
+    },
+    {
+     "address": "Willem Parelstraat 406",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146932"
+    },
+    {
+     "address": "Willem Parelstraat 430",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146944"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012252836",
+   "addresses": [
+    "Willem Parelstraat 372",
+    "Willem Parelstraat 374",
+    "Willem Parelstraat 376",
+    "Willem Parelstraat 378",
+    "Willem Parelstraat 380",
+    "Willem Parelstraat 382",
+    "Willem Parelstraat 384",
+    "Willem Parelstraat 386",
+    "Willem Parelstraat 388",
+    "Willem Parelstraat 390",
+    "Willem Parelstraat 392",
+    "Willem Parelstraat 394"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Parelstraat 372",
+     "use": "kantoorfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012146914"
+    },
+    {
+     "address": "Willem Parelstraat 394",
+     "use": "kantoorfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012146915"
+    },
+    {
+     "address": "Willem Parelstraat 374",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012146916"
+    },
+    {
+     "address": "Willem Parelstraat 376",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012146917"
+    },
+    {
+     "address": "Willem Parelstraat 378",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012146918"
+    },
+    {
+     "address": "Willem Parelstraat 380",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012146919"
+    },
+    {
+     "address": "Willem Parelstraat 382",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012146920"
+    },
+    {
+     "address": "Willem Parelstraat 384",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146921"
+    },
+    {
+     "address": "Willem Parelstraat 386",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012146922"
+    },
+    {
+     "address": "Willem Parelstraat 388",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146923"
+    },
+    {
+     "address": "Willem Parelstraat 390",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012146924"
+    },
+    {
+     "address": "Willem Parelstraat 392",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012146925"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012252837",
+   "addresses": [
+    "Willem Parelstraat 362",
+    "Willem Parelstraat 364",
+    "Willem Parelstraat 366",
+    "Willem Parelstraat 368",
+    "Willem Parelstraat 370"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Parelstraat 362",
+     "use": "kantoorfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012146909"
+    },
+    {
+     "address": "Willem Parelstraat 364",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012146910"
+    },
+    {
+     "address": "Willem Parelstraat 366",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012146911"
+    },
+    {
+     "address": "Willem Parelstraat 368",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012146912"
+    },
+    {
+     "address": "Willem Parelstraat 370",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012146913"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012252838",
+   "addresses": [
+    "Willem Parelstraat 334",
+    "Willem Parelstraat 336",
+    "Willem Parelstraat 338",
+    "Willem Parelstraat 340",
+    "Willem Parelstraat 342",
+    "Willem Parelstraat 344",
+    "Willem Parelstraat 346",
+    "Willem Parelstraat 348",
+    "Willem Parelstraat 350",
+    "Willem Parelstraat 352",
+    "Willem Parelstraat 354",
+    "Willem Parelstraat 356",
+    "Willem Parelstraat 358",
+    "Willem Parelstraat 360"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Parelstraat 334",
+     "use": "kantoorfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012146891"
+    },
+    {
+     "address": "Willem Parelstraat 336",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012146895"
+    },
+    {
+     "address": "Willem Parelstraat 360",
+     "use": "kantoorfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012146897"
+    },
+    {
+     "address": "Willem Parelstraat 340",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012146899"
+    },
+    {
+     "address": "Willem Parelstraat 342",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012146900"
+    },
+    {
+     "address": "Willem Parelstraat 344",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012146901"
+    },
+    {
+     "address": "Willem Parelstraat 346",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012146902"
+    },
+    {
+     "address": "Willem Parelstraat 348",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012146903"
+    },
+    {
+     "address": "Willem Parelstraat 350",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012146904"
+    },
+    {
+     "address": "Willem Parelstraat 352",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012146905"
+    },
+    {
+     "address": "Willem Parelstraat 354",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012146906"
+    },
+    {
+     "address": "Willem Parelstraat 356",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012146907"
+    },
+    {
+     "address": "Willem Parelstraat 358",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012146908"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012252839",
+   "addresses": [
+    "Willem Parelstraat 300",
+    "Willem Parelstraat 302",
+    "Willem Parelstraat 304",
+    "Willem Parelstraat 306",
+    "Willem Parelstraat 308",
+    "Willem Parelstraat 310",
+    "Willem Parelstraat 312",
+    "Willem Parelstraat 314",
+    "Willem Parelstraat 316",
+    "Willem Parelstraat 318",
+    "Willem Parelstraat 320",
+    "Willem Parelstraat 322",
+    "Willem Parelstraat 324",
+    "Willem Parelstraat 326",
+    "Willem Parelstraat 328",
+    "Willem Parelstraat 330",
+    "Willem Parelstraat 332"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Parelstraat 300",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012146874"
+    },
+    {
+     "address": "Willem Parelstraat 302",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012146875"
+    },
+    {
+     "address": "Willem Parelstraat 304",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012146876"
+    },
+    {
+     "address": "Willem Parelstraat 306",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012146877"
+    },
+    {
+     "address": "Willem Parelstraat 308",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012146878"
+    },
+    {
+     "address": "Willem Parelstraat 310",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012146879"
+    },
+    {
+     "address": "Willem Parelstraat 312",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012146880"
+    },
+    {
+     "address": "Willem Parelstraat 314",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012146881"
+    },
+    {
+     "address": "Willem Parelstraat 316",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012146882"
+    },
+    {
+     "address": "Willem Parelstraat 318",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012146883"
+    },
+    {
+     "address": "Willem Parelstraat 320",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012146884"
+    },
+    {
+     "address": "Willem Parelstraat 322",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012146885"
+    },
+    {
+     "address": "Willem Parelstraat 324",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012146886"
+    },
+    {
+     "address": "Willem Parelstraat 326",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012146887"
+    },
+    {
+     "address": "Willem Parelstraat 328",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012146888"
+    },
+    {
+     "address": "Willem Parelstraat 330",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012146889"
+    },
+    {
+     "address": "Willem Parelstraat 332",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012146890"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  }
+ ]
+}

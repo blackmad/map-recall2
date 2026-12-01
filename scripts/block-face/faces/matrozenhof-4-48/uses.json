@@ -1,0 +1,188 @@
+{
+ "street": "Matrozenhof",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164983",
+   "addresses": [
+    "Matrozenhof 26",
+    "Matrozenhof 28",
+    "Matrozenhof 30",
+    "Matrozenhof 32",
+    "Matrozenhof 34",
+    "Matrozenhof 36",
+    "Matrozenhof 38",
+    "Matrozenhof 40",
+    "Matrozenhof 42",
+    "Matrozenhof 44",
+    "Matrozenhof 46",
+    "Matrozenhof 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Matrozenhof 26",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000930634"
+    },
+    {
+     "address": "Matrozenhof 28",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000930636"
+    },
+    {
+     "address": "Matrozenhof 30",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930638"
+    },
+    {
+     "address": "Matrozenhof 32",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000930640"
+    },
+    {
+     "address": "Matrozenhof 34",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000930642"
+    },
+    {
+     "address": "Matrozenhof 36",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000930644"
+    },
+    {
+     "address": "Matrozenhof 38",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930646"
+    },
+    {
+     "address": "Matrozenhof 40",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000930648"
+    },
+    {
+     "address": "Matrozenhof 42",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000930650"
+    },
+    {
+     "address": "Matrozenhof 44",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000930652"
+    },
+    {
+     "address": "Matrozenhof 46",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000930654"
+    },
+    {
+     "address": "Matrozenhof 48",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930656"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170233",
+   "addresses": [
+    "Matrozenhof 4",
+    "Matrozenhof 6",
+    "Matrozenhof 8",
+    "Matrozenhof 10",
+    "Matrozenhof 12",
+    "Matrozenhof 14",
+    "Matrozenhof 16",
+    "Matrozenhof 18",
+    "Matrozenhof 20",
+    "Matrozenhof 22",
+    "Matrozenhof 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Matrozenhof 4",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000930612"
+    },
+    {
+     "address": "Matrozenhof 6",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000930614"
+    },
+    {
+     "address": "Matrozenhof 8",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000930616"
+    },
+    {
+     "address": "Matrozenhof 10",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000930618"
+    },
+    {
+     "address": "Matrozenhof 12",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000930620"
+    },
+    {
+     "address": "Matrozenhof 14",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000930622"
+    },
+    {
+     "address": "Matrozenhof 16",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000930624"
+    },
+    {
+     "address": "Matrozenhof 18",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000930626"
+    },
+    {
+     "address": "Matrozenhof 20",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000930628"
+    },
+    {
+     "address": "Matrozenhof 24",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000930632"
+    },
+    {
+     "address": "Matrozenhof 22",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000930630"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

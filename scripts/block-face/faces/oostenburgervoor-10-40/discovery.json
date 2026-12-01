@@ -1,0 +1,245 @@
+{
+ "street": "Oostenburgervoorstraat",
+ "seed": "0363100012170581",
+ "members": [
+  "0363100012170586",
+  "0363100012170581"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012254087 53.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012170581 (face continues: 170582)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170530",
+   "reason": "frontage 79.0 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180776",
+   "reason": "frontage 88.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181510",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012169286"
+  },
+  {
+   "pandId": "0363100012169224",
+   "reason": "frontage 47.7 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170579",
+   "reason": "frontage 35.1 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170580",
+   "reason": "frontage 50.2 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170583",
+   "reason": "frontage 50.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170584",
+   "reason": "frontage 51.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170585",
+   "reason": "frontage 43.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170587",
+   "reason": "frontage 49.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170588",
+   "reason": "no frontage on Oostenburgervoorstraat: No footprint edge faces Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170589",
+   "reason": "frontage 46.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170590",
+   "reason": "frontage 37.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012170593",
+   "reason": "no frontage on Oostenburgervoorstraat: No footprint edge faces Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180777",
+   "reason": "frontage 90.0 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180782",
+   "reason": "frontage 79.1 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180783",
+   "reason": "frontage 44.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180785",
+   "reason": "frontage 48.1 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012180788",
+   "reason": "frontage 58.6 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181506",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012170537"
+  },
+  {
+   "pandId": "0363100012181507",
+   "reason": "frontage 43.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181508",
+   "reason": "frontage 43.7 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181581",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012246527"
+  },
+  {
+   "pandId": "0363100012181582",
+   "reason": "frontage 50.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181583",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012170593"
+  },
+  {
+   "pandId": "0363100012181584",
+   "reason": "frontage 30.8 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181585",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181591"
+  },
+  {
+   "pandId": "0363100012181587",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181586"
+  },
+  {
+   "pandId": "0363100012181588",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181595"
+  },
+  {
+   "pandId": "0363100012181589",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012246527"
+  },
+  {
+   "pandId": "0363100012181592",
+   "reason": "frontage 50.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181593",
+   "reason": "frontage 50.4 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181594",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012245784"
+  },
+  {
+   "pandId": "0363100012181597",
+   "reason": "frontage 54.5 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181598",
+   "reason": "frontage 58.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012181599",
+   "reason": "frontage 63.0 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012245800",
+   "reason": "frontage 37.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012252351",
+   "reason": "frontage 50.6 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012252352",
+   "reason": "frontage 30.3 m from Oostenburgervoorstraat"
+  },
+  {
+   "pandId": "0363100012252353",
+   "reason": "sightline to Oostenburgervoorstraat crosses 0363100012181585"
+  },
+  {
+   "pandId": "0363100012164933",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170594",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181591",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181595",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012245784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012245810",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246527",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170586",
+   "alongM": -13.89,
+   "widthM": 13.67,
+   "eavesM": 11.66,
+   "roofMaxM": 11.76,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170581",
+   "alongM": 0,
+   "widthM": 13.96,
+   "eavesM": 13.07,
+   "roofMaxM": 13.14,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

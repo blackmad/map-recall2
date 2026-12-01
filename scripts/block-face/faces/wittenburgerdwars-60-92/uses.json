@@ -1,0 +1,97 @@
+{
+ "street": "Tweede Wittenburgerdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180547",
+   "addresses": [
+    "Tweede Wittenburgerdwarsstraat 88",
+    "Tweede Wittenburgerdwarsstraat 90",
+    "Tweede Wittenburgerdwarsstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000554948"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000554949"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000554950"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180546",
+   "addresses": [
+    "Tweede Wittenburgerdwarsstraat 60",
+    "Tweede Wittenburgerdwarsstraat 62",
+    "Tweede Wittenburgerdwarsstraat 64",
+    "Tweede Wittenburgerdwarsstraat 66",
+    "Tweede Wittenburgerdwarsstraat 68",
+    "Tweede Wittenburgerdwarsstraat 70",
+    "Tweede Wittenburgerdwarsstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000554931"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000554933"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000554935"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000554937"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000554938"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000554939"
+    },
+    {
+     "address": "Tweede Wittenburgerdwarsstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000554940"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

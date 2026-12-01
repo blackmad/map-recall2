@@ -1,0 +1,387 @@
+{
+ "street": "Conradstraat",
+ "seed": "0363100012185679",
+ "members": [
+  "0363100012185679",
+  "0363100012185678"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012185683 55.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170710 31.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165819",
+   "reason": "frontage 90.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012169353",
+   "reason": "frontage 66.7 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012169354",
+   "reason": "frontage 58.8 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170640",
+   "reason": "frontage 50.0 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170648",
+   "reason": "frontage 102.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170705",
+   "reason": "frontage 50.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170706",
+   "reason": "frontage 50.1 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170707",
+   "reason": "frontage 50.0 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170772",
+   "reason": "frontage 68.9 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170780",
+   "reason": "sightline to Conradstraat crosses 0363100012170781"
+  },
+  {
+   "pandId": "0363100012180837",
+   "reason": "frontage 66.1 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180838",
+   "reason": "frontage 50.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180839",
+   "reason": "frontage 50.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180840",
+   "reason": "frontage 50.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180841",
+   "reason": "frontage 50.4 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180842",
+   "reason": "frontage 50.4 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180843",
+   "reason": "frontage 50.5 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180844",
+   "reason": "frontage 66.1 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180845",
+   "reason": "frontage 66.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180846",
+   "reason": "frontage 66.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180847",
+   "reason": "frontage 66.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180848",
+   "reason": "frontage 62.7 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180849",
+   "reason": "frontage 65.9 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180850",
+   "reason": "frontage 66.0 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180851",
+   "reason": "frontage 86.5 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180866",
+   "reason": "frontage 95.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180867",
+   "reason": "frontage 86.5 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180868",
+   "reason": "frontage 92.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180869",
+   "reason": "frontage 86.5 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180870",
+   "reason": "frontage 98.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180872",
+   "reason": "frontage 50.9 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180873",
+   "reason": "frontage 51.1 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180874",
+   "reason": "frontage 51.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180876",
+   "reason": "frontage 69.1 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180877",
+   "reason": "frontage 69.0 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180878",
+   "reason": "frontage 50.7 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180879",
+   "reason": "frontage 50.8 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012180880",
+   "reason": "sightline to Conradstraat crosses 0363100012180885"
+  },
+  {
+   "pandId": "0363100012180881",
+   "reason": "sightline to Conradstraat crosses 0363100012185402"
+  },
+  {
+   "pandId": "0363100012180882",
+   "reason": "sightline to Conradstraat crosses 0363100012180899"
+  },
+  {
+   "pandId": "0363100012180883",
+   "reason": "sightline to Conradstraat crosses 0363100012180884"
+  },
+  {
+   "pandId": "0363100012180886",
+   "reason": "sightline to Conradstraat crosses 0363100012180892"
+  },
+  {
+   "pandId": "0363100012180887",
+   "reason": "sightline to Conradstraat crosses 0363100012180893"
+  },
+  {
+   "pandId": "0363100012180888",
+   "reason": "sightline to Conradstraat crosses 0363100012180890"
+  },
+  {
+   "pandId": "0363100012180889",
+   "reason": "sightline to Conradstraat crosses 0363100012180891"
+  },
+  {
+   "pandId": "0363100012180894",
+   "reason": "sightline to Conradstraat crosses 0363100012180895"
+  },
+  {
+   "pandId": "0363100012180901",
+   "reason": "sightline to Conradstraat crosses 0363100012170780"
+  },
+  {
+   "pandId": "0363100012180902",
+   "reason": "frontage 69.2 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012185392",
+   "reason": "frontage 69.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012185393",
+   "reason": "frontage 51.5 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012185394",
+   "reason": "frontage 51.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012185396",
+   "reason": "sightline to Conradstraat crosses 0363100012170780"
+  },
+  {
+   "pandId": "0363100012185397",
+   "reason": "frontage 51.3 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012185398",
+   "reason": "sightline to Conradstraat crosses 0363100012180875"
+  },
+  {
+   "pandId": "0363100012185399",
+   "reason": "sightline to Conradstraat crosses 0363100012185401"
+  },
+  {
+   "pandId": "0363100012185400",
+   "reason": "sightline to Conradstraat crosses 0363100012170780"
+  },
+  {
+   "pandId": "0363100012185590",
+   "reason": "sightline to Conradstraat crosses 0363100012185589"
+  },
+  {
+   "pandId": "0363100012185592",
+   "reason": "frontage 49.9 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012185593",
+   "reason": "sightline to Conradstraat crosses 0363100012185677"
+  },
+  {
+   "pandId": "0363100012185665",
+   "reason": "sightline to Conradstraat crosses 0363100012185582"
+  },
+  {
+   "pandId": "0363100012185682",
+   "reason": "sightline to Conradstraat crosses 0363100012185681"
+  },
+  {
+   "pandId": "0363100012239630",
+   "reason": "sightline to Conradstraat crosses 0363100012170702"
+  },
+  {
+   "pandId": "0363100012254469",
+   "reason": "frontage 49.6 m from Conradstraat"
+  },
+  {
+   "pandId": "0363100012170701",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170702",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170781",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180875",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180884",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180885",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180892",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180893",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180895",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185401",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185402",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185405",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185582",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185667",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185677",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185681",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239628",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012185679",
+   "alongM": 0,
+   "widthM": 6.77,
+   "eavesM": 5.97,
+   "roofMaxM": 8.55,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185678",
+   "alongM": 6.77,
+   "widthM": 6.77,
+   "eavesM": 5.87,
+   "roofMaxM": 8.47,
+   "storeys3dbag": 2,
+   "builtYear": 1911,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "street": "Tweede Wittenburgerdwarsstraat",
+ "seed": "0363100012180577",
+ "members": [
+  "0363100012180551",
+  "0363100012180552",
+  "0363100012180553",
+  "0363100012180554",
+  "0363100012170387",
+  "0363100012170386",
+  "0363100012170385",
+  "0363100012170383",
+  "0363100012180575",
+  "0363100012180577"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180551 (face continues: 180550)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164930",
+   "reason": "frontage 95.9 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169288",
+   "reason": "no frontage on Tweede Wittenburgerdwarsstraat: No footprint edge faces Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170329",
+   "reason": "frontage 102.1 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170332",
+   "reason": "frontage 67.5 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170333",
+   "reason": "frontage 112.1 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170382",
+   "reason": "no frontage on Tweede Wittenburgerdwarsstraat: No footprint edge faces Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170384",
+   "reason": "frontage 50.8 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170391",
+   "reason": "no frontage on Tweede Wittenburgerdwarsstraat: No footprint edge faces Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170595",
+   "reason": "frontage 54.9 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170596",
+   "reason": "sightline to Tweede Wittenburgerdwarsstraat crosses 0363100012180558"
+  },
+  {
+   "pandId": "0363100012170598",
+   "reason": "frontage 56.6 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180559",
+   "reason": "frontage 84.2 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180560",
+   "reason": "frontage 84.5 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180574",
+   "reason": "frontage 84.0 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180576",
+   "reason": "frontage 50.5 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180578",
+   "reason": "frontage 38.6 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180582",
+   "reason": "no frontage on Tweede Wittenburgerdwarsstraat: No footprint edge faces Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180583",
+   "reason": "frontage 44.5 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180587",
+   "reason": "frontage 88.2 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180588",
+   "reason": "frontage 89.0 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180589",
+   "reason": "frontage 90.0 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180590",
+   "reason": "frontage 87.6 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181433",
+   "reason": "frontage 56.9 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012181434",
+   "reason": "frontage 56.9 m from Tweede Wittenburgerdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169344",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180549",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180555",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180558",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180551",
+   "alongM": -46.1,
+   "widthM": 5.34,
+   "eavesM": 8.24,
+   "roofMaxM": 13.79,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180552",
+   "alongM": -40.91,
+   "widthM": 5.05,
+   "eavesM": 8.33,
+   "roofMaxM": 13.84,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180553",
+   "alongM": -35.85,
+   "widthM": 5.05,
+   "eavesM": 8.45,
+   "roofMaxM": 13.92,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180554",
+   "alongM": -30.65,
+   "widthM": 5.36,
+   "eavesM": 8.46,
+   "roofMaxM": 14.02,
+   "storeys3dbag": 3,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170387",
+   "alongM": -25.5,
+   "widthM": 4.95,
+   "eavesM": 8.41,
+   "roofMaxM": 11.24,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170386",
+   "alongM": -20.55,
+   "widthM": 4.95,
+   "eavesM": 8.41,
+   "roofMaxM": 11.21,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170385",
+   "alongM": -15.41,
+   "widthM": 5.32,
+   "eavesM": 8.54,
+   "roofMaxM": 11.2,
+   "storeys3dbag": 3,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170383",
+   "alongM": -10.27,
+   "widthM": 4.96,
+   "eavesM": 8.57,
+   "roofMaxM": 8.6,
+   "storeys3dbag": 3,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180575",
+   "alongM": -5.31,
+   "widthM": 4.96,
+   "eavesM": 8.54,
+   "roofMaxM": 8.58,
+   "storeys3dbag": 3,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180577",
+   "alongM": 0,
+   "widthM": 5.66,
+   "eavesM": 8.54,
+   "roofMaxM": 9.31,
+   "storeys3dbag": 3,
+   "builtYear": 1984,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "street": "Oostenburgergracht",
+ "seed": "0363100012253740",
+ "members": [
+  "0363100012253740",
+  "0363100012170533",
+  "0363100012180772",
+  "0363100012180773"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170526 44.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012180769 15.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165818",
+   "reason": "frontage 203.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169168",
+   "reason": "frontage 69.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169169",
+   "reason": "frontage 33.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169284",
+   "reason": "frontage 89.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169286",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012170525"
+  },
+  {
+   "pandId": "0363100012169756",
+   "reason": "frontage 74.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169759",
+   "reason": "frontage 66.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169760",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012253666"
+  },
+  {
+   "pandId": "0363100012169761",
+   "reason": "frontage 92.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169763",
+   "reason": "frontage 92.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170271",
+   "reason": "frontage 98.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170272",
+   "reason": "frontage 98.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170465",
+   "reason": "frontage 120.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170466",
+   "reason": "frontage 100.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170467",
+   "reason": "frontage 100.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170527",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012170526"
+  },
+  {
+   "pandId": "0363100012170528",
+   "reason": "frontage 34.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170530",
+   "reason": "frontage 70.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170534",
+   "reason": "frontage 48.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170535",
+   "reason": "frontage 61.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170536",
+   "reason": "frontage 54.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180741",
+   "reason": "frontage 64.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180742",
+   "reason": "frontage 50.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180743",
+   "reason": "frontage 37.7 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169757",
+   "reason": "frontage 84.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169758",
+   "reason": "frontage 79.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012169762",
+   "reason": "frontage 109.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012164933",
+   "reason": "frontage 169.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170537",
+   "reason": "frontage 99.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170581",
+   "reason": "frontage 156.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170582",
+   "reason": "frontage 132.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170585",
+   "reason": "frontage 125.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170586",
+   "reason": "frontage 170.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012170587",
+   "reason": "frontage 145.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180532",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012180537"
+  },
+  {
+   "pandId": "0363100012180544",
+   "reason": "frontage 66.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180751",
+   "reason": "frontage 177.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180752",
+   "reason": "frontage 160.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180744",
+   "reason": "frontage 90.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180764",
+   "reason": "frontage 77.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180765",
+   "reason": "no frontage on Oostenburgergracht: No footprint edge faces Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180766",
+   "reason": "frontage 98.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180767",
+   "reason": "frontage 83.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180770",
+   "reason": "frontage 55.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180771",
+   "reason": "frontage 38.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180774",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012180772"
+  },
+  {
+   "pandId": "0363100012180776",
+   "reason": "frontage 91.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180778",
+   "reason": "frontage 86.0 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180779",
+   "reason": "frontage 92.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180780",
+   "reason": "frontage 75.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180781",
+   "reason": "frontage 88.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181503",
+   "reason": "frontage 98.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181504",
+   "reason": "frontage 58.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181510",
+   "reason": "frontage 43.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180745",
+   "reason": "frontage 87.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180747",
+   "reason": "frontage 77.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012243817",
+   "reason": "sightline to Oostenburgergracht crosses 0363100012243816"
+  },
+  {
+   "pandId": "0363100012243818",
+   "reason": "frontage 51.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180777",
+   "reason": "frontage 92.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180782",
+   "reason": "frontage 87.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012180783",
+   "reason": "frontage 159.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181506",
+   "reason": "frontage 104.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181507",
+   "reason": "frontage 88.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181508",
+   "reason": "frontage 67.7 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181509",
+   "reason": "frontage 74.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181585",
+   "reason": "frontage 155.7 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181586",
+   "reason": "frontage 162.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181590",
+   "reason": "frontage 146.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181591",
+   "reason": "frontage 153.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181594",
+   "reason": "frontage 114.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012181595",
+   "reason": "frontage 167.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245784",
+   "reason": "frontage 65.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245786",
+   "reason": "frontage 35.8 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245787",
+   "reason": "frontage 43.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245788",
+   "reason": "frontage 48.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245789",
+   "reason": "frontage 53.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245791",
+   "reason": "frontage 57.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245792",
+   "reason": "frontage 58.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245793",
+   "reason": "frontage 75.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245794",
+   "reason": "frontage 80.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012253700",
+   "reason": "frontage 247.1 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012251313",
+   "reason": "frontage 170.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245795",
+   "reason": "frontage 86.6 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245796",
+   "reason": "frontage 91.9 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245797",
+   "reason": "frontage 97.4 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245798",
+   "reason": "frontage 103.2 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245799",
+   "reason": "frontage 108.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245800",
+   "reason": "frontage 112.5 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245808",
+   "reason": "frontage 58.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012245810",
+   "reason": "frontage 43.3 m from Oostenburgergracht"
+  },
+  {
+   "pandId": "0363100012254087",
+   "reason": "frontage 181.7 m from Oostenburgergracht"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012253740",
+   "alongM": 0,
+   "widthM": 48.91,
+   "eavesM": 11.02,
+   "roofMaxM": 19.62,
+   "storeys3dbag": 0,
+   "builtYear": 1867,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170533",
+   "alongM": 49.39,
+   "widthM": 17.61,
+   "eavesM": 11.23,
+   "roofMaxM": 15.64,
+   "storeys3dbag": 0,
+   "builtYear": 1952,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180772",
+   "alongM": 68.81,
+   "widthM": 21.22,
+   "eavesM": 11.45,
+   "roofMaxM": 15.04,
+   "storeys3dbag": 0,
+   "builtYear": 1928,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180773",
+   "alongM": 86.87,
+   "widthM": 14.9,
+   "eavesM": 6.14,
+   "roofMaxM": 10.97,
+   "storeys3dbag": 3,
+   "builtYear": 1900,
+   "uncertainty": []
+  }
+ ]
+}

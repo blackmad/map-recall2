@@ -1,0 +1,249 @@
+{
+ "street": "Touwbaan",
+ "seed": "0363100012170582",
+ "members": [
+  "0363100012170582",
+  "0363100012170585"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012181591 38.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169286",
+   "reason": "frontage 68.8 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170530",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012180776",
+   "reason": "frontage 36.5 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012180780",
+   "reason": "frontage 52.5 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012180781",
+   "reason": "frontage 49.7 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181504",
+   "reason": "frontage 44.0 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181510",
+   "reason": "frontage 68.6 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012164933",
+   "reason": "frontage 57.9 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170579",
+   "reason": "frontage 84.3 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170580",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012170581",
+   "reason": "sightline to Touwbaan crosses 0363100012170582"
+  },
+  {
+   "pandId": "0363100012170583",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012170584",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012170586",
+   "reason": "frontage 43.7 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170587",
+   "reason": "sightline to Touwbaan crosses 0363100012170585"
+  },
+  {
+   "pandId": "0363100012170588",
+   "reason": "frontage 92.0 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170589",
+   "reason": "frontage 99.8 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170590",
+   "reason": "frontage 111.4 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170593",
+   "reason": "frontage 63.5 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012170594",
+   "reason": "frontage 93.2 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012180777",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012180782",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012180783",
+   "reason": "frontage 43.8 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012180784",
+   "reason": "frontage 82.3 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181508",
+   "reason": "sightline to Touwbaan crosses 0363100012181507"
+  },
+  {
+   "pandId": "0363100012181509",
+   "reason": "frontage 30.1 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181581",
+   "reason": "frontage 62.5 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181582",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012181583",
+   "reason": "frontage 69.6 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181584",
+   "reason": "frontage 77.0 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181585",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012181586",
+   "reason": "frontage 30.3 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181587",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012181588",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012181589",
+   "reason": "frontage 54.2 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181592",
+   "reason": "frontage 58.9 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012181593",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012181594",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012181595",
+   "reason": "frontage 34.6 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012245785",
+   "reason": "frontage 82.7 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012245800",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012245810",
+   "reason": "frontage 30.2 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012246527",
+   "reason": "frontage 43.7 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012252351",
+   "reason": "frontage 55.1 m from Touwbaan"
+  },
+  {
+   "pandId": "0363100012252352",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012252353",
+   "reason": "no frontage on Touwbaan: No footprint edge faces Touwbaan"
+  },
+  {
+   "pandId": "0363100012170537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181507",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012245784",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170582",
+   "alongM": 0,
+   "widthM": 32.78,
+   "eavesM": 11.72,
+   "roofMaxM": 13.14,
+   "storeys3dbag": 4,
+   "builtYear": 1985,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170585",
+   "alongM": 24.58,
+   "widthM": 16.38,
+   "eavesM": 11.62,
+   "roofMaxM": 13.02,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": []
+  }
+ ]
+}

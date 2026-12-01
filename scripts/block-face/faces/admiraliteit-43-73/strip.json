@@ -1,0 +1,107 @@
+{
+ "face": "admiraliteit-43-73",
+ "image": "staging/block-face/admiraliteit-43-73/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1132,
+ "height": 693,
+ "groundNAP": 1.519,
+ "heightM": 17.33,
+ "frame": {
+  "midRD": [
+   123487.264,
+   486856.74450000003
+  ],
+  "uRD": [
+   0.709558265805671,
+   0.704646767839638
+  ],
+  "nRD": [
+   0.704646767839638,
+   -0.709558265805671
+  ]
+ },
+ "x0M": -14.15,
+ "x1M": 14.15,
+ "date": "2024-12-04",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012170535",
+   "x0M": -14.15,
+   "x1M": 0,
+   "px": [
+    0,
+    566
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track43_Sphere_00035",
+     "timestamp": "2024-12-04T11:21:05Z",
+     "distanceM": 7.2,
+     "obliquityDeg": 18.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track43_Sphere_00036",
+     "timestamp": "2024-12-04T11:21:07Z",
+     "distanceM": 7.5,
+     "obliquityDeg": 23.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180780",
+   "x0M": 0,
+   "x1M": 14.15,
+   "px": [
+    566,
+    1132
+   ],
+   "date": "2024-12-04",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241204_1003_Track43_Sphere_00033",
+     "timestamp": "2024-12-04T11:21:04Z",
+     "distanceM": 7.1,
+     "obliquityDeg": 16.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241204_1003_Track43_Sphere_00032",
+     "timestamp": "2024-12-04T11:21:03Z",
+     "distanceM": 7.3,
+     "obliquityDeg": 23.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2016-05-24": 2,
+  "2024-12-04": 2,
+  "2019-05-21": 2,
+  "2016-05-19": 2,
+  "2020-04-22": 2,
+  "2022-04-26": 2,
+  "2025-06-19": 2,
+  "2021-03-19": 2,
+  "2017-04-05": 2,
+  "2019-01-14": 2
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

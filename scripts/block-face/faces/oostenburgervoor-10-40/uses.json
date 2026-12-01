@@ -1,0 +1,159 @@
+{
+ "street": "Oostenburgervoorstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170586",
+   "addresses": [
+    "Oostenburgervoorstraat 26",
+    "Oostenburgervoorstraat 28",
+    "Oostenburgervoorstraat 30",
+    "Oostenburgervoorstraat 32",
+    "Oostenburgervoorstraat 34",
+    "Oostenburgervoorstraat 36",
+    "Oostenburgervoorstraat 38",
+    "Oostenburgervoorstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762671"
+    },
+    {
+     "address": "Oostenburgervoorstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762672"
+    },
+    {
+     "address": "Oostenburgervoorstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762673"
+    },
+    {
+     "address": "Oostenburgervoorstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762675"
+    },
+    {
+     "address": "Oostenburgervoorstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762677"
+    },
+    {
+     "address": "Oostenburgervoorstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762679"
+    },
+    {
+     "address": "Oostenburgervoorstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000762676"
+    },
+    {
+     "address": "Oostenburgervoorstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000762678"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170581",
+   "addresses": [
+    "Oostenburgervoorstraat 10",
+    "Oostenburgervoorstraat 12",
+    "Oostenburgervoorstraat 14",
+    "Oostenburgervoorstraat 16",
+    "Oostenburgervoorstraat 18",
+    "Oostenburgervoorstraat 20",
+    "Oostenburgervoorstraat 22",
+    "Oostenburgervoorstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oostenburgervoorstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762665"
+    },
+    {
+     "address": "Oostenburgervoorstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000762666"
+    },
+    {
+     "address": "Oostenburgervoorstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762668"
+    },
+    {
+     "address": "Oostenburgervoorstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762669"
+    },
+    {
+     "address": "Oostenburgervoorstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000762670"
+    },
+    {
+     "address": "Oostenburgervoorstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000762664"
+    },
+    {
+     "address": "Oostenburgervoorstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000762667"
+    },
+    {
+     "address": "Oostenburgervoorstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000762663"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4839923810,
+     "lngLat": [
+      4.923806,
+      52.3699095
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  }
+ ]
+}

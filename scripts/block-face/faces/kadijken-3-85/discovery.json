@@ -1,0 +1,313 @@
+{
+ "street": "Buiten Kadijken",
+ "seed": "0363100012170341",
+ "members": [
+  "0363100012170341",
+  "0363100012170343",
+  "0363100012180974",
+  "0363100012170344"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012181254 14.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170281",
+   "reason": "no frontage on Buiten Kadijken: No footprint edge faces Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170282",
+   "reason": "frontage 82.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170283",
+   "reason": "frontage 98.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170284",
+   "reason": "frontage 54.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170334",
+   "reason": "frontage 83.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170335",
+   "reason": "frontage 73.4 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170336",
+   "reason": "frontage 36.4 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170337",
+   "reason": "frontage 45.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180501",
+   "reason": "frontage 95.7 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180504",
+   "reason": "frontage 103.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180505",
+   "reason": "frontage 64.2 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180506",
+   "reason": "frontage 79.0 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180508",
+   "reason": "frontage 56.9 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180510",
+   "reason": "sightline to Buiten Kadijken crosses 0363100012180972"
+  },
+  {
+   "pandId": "0363100012180511",
+   "reason": "frontage 39.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180975",
+   "reason": "sightline to Buiten Kadijken crosses 0363100012170281"
+  },
+  {
+   "pandId": "0363100012180976",
+   "reason": "sightline to Buiten Kadijken crosses 0363100012170281"
+  },
+  {
+   "pandId": "0363100012180978",
+   "reason": "frontage 79.7 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180979",
+   "reason": "frontage 68.4 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180980",
+   "reason": "frontage 44.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180981",
+   "reason": "frontage 52.2 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180982",
+   "reason": "frontage 61.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181163",
+   "reason": "frontage 65.3 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181166",
+   "reason": "frontage 87.1 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181169",
+   "reason": "frontage 84.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181170",
+   "reason": "frontage 82.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181171",
+   "reason": "frontage 77.9 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181172",
+   "reason": "frontage 76.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181247",
+   "reason": "frontage 78.7 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181248",
+   "reason": "frontage 75.1 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181250",
+   "reason": "no frontage on Buiten Kadijken: No footprint edge faces Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181251",
+   "reason": "sightline to Buiten Kadijken crosses 0363100012181250"
+  },
+  {
+   "pandId": "0363100012164983",
+   "reason": "frontage 74.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012169166",
+   "reason": "frontage 74.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012169725",
+   "reason": "frontage 108.9 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170233",
+   "reason": "frontage 74.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170235",
+   "reason": "frontage 94.1 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012170342",
+   "reason": "frontage 36.2 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180509",
+   "reason": "frontage 56.9 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180973",
+   "reason": "frontage 51.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180984",
+   "reason": "sightline to Buiten Kadijken crosses 0363100012170344"
+  },
+  {
+   "pandId": "0363100012181252",
+   "reason": "frontage 44.7 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181253",
+   "reason": "frontage 30.4 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181261",
+   "reason": "no frontage on Buiten Kadijken: No footprint edge faces Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012185600",
+   "reason": "no frontage on Buiten Kadijken: No footprint edge faces Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012185688",
+   "reason": "no frontage on Buiten Kadijken: No footprint edge faces Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012186193",
+   "reason": "frontage 45.9 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012239320",
+   "reason": "frontage 69.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012241780",
+   "reason": "frontage 45.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181255",
+   "reason": "frontage 61.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181256",
+   "reason": "frontage 65.5 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181257",
+   "reason": "frontage 71.0 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181258",
+   "reason": "frontage 89.8 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181259",
+   "reason": "frontage 80.4 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181262",
+   "reason": "frontage 72.3 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012181263",
+   "reason": "frontage 50.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012239317",
+   "reason": "frontage 86.6 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012239318",
+   "reason": "frontage 82.2 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012239319",
+   "reason": "frontage 77.9 m from Buiten Kadijken"
+  },
+  {
+   "pandId": "0363100012180972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180977",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181260",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170341",
+   "alongM": 0,
+   "widthM": 18.1,
+   "eavesM": 14.6,
+   "roofMaxM": 17.03,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170343",
+   "alongM": 15.92,
+   "widthM": 14.43,
+   "eavesM": 16.29,
+   "roofMaxM": 16.38,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180974",
+   "alongM": 30.33,
+   "widthM": 14.4,
+   "eavesM": 16.34,
+   "roofMaxM": 16.51,
+   "storeys3dbag": 0,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170344",
+   "alongM": 44.89,
+   "widthM": 14.72,
+   "eavesM": 16.35,
+   "roofMaxM": 16.48,
+   "storeys3dbag": 0,
+   "builtYear": 1989,
+   "uncertainty": []
+  }
+ ]
+}

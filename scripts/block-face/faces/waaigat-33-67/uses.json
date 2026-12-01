@@ -1,0 +1,153 @@
+{
+ "street": "Waaigat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180696",
+   "addresses": [
+    "Waaigat 33",
+    "Waaigat 35",
+    "Waaigat 37",
+    "Waaigat 39",
+    "Waaigat 41",
+    "Waaigat 43",
+    "Waaigat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waaigat 33",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915809"
+    },
+    {
+     "address": "Waaigat 35",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915811"
+    },
+    {
+     "address": "Waaigat 37",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000915813"
+    },
+    {
+     "address": "Waaigat 39",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915815"
+    },
+    {
+     "address": "Waaigat 41",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000915817"
+    },
+    {
+     "address": "Waaigat 45",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000915821"
+    },
+    {
+     "address": "Waaigat 43",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000915819"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170322",
+   "addresses": [
+    "Waaigat 47",
+    "Waaigat 49",
+    "Waaigat 51",
+    "Waaigat 53",
+    "Waaigat 55",
+    "Waaigat 57",
+    "Waaigat 59",
+    "Waaigat 61",
+    "Waaigat 63",
+    "Waaigat 65",
+    "Waaigat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waaigat 47",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000915823"
+    },
+    {
+     "address": "Waaigat 49",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915825"
+    },
+    {
+     "address": "Waaigat 51",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915827"
+    },
+    {
+     "address": "Waaigat 53",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000915829"
+    },
+    {
+     "address": "Waaigat 55",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915831"
+    },
+    {
+     "address": "Waaigat 57",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915833"
+    },
+    {
+     "address": "Waaigat 59",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000915835"
+    },
+    {
+     "address": "Waaigat 61",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915837"
+    },
+    {
+     "address": "Waaigat 63",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915839"
+    },
+    {
+     "address": "Waaigat 65",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000915841"
+    },
+    {
+     "address": "Waaigat 67",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915843"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

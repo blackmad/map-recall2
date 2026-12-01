@@ -1,0 +1,157 @@
+{
+ "street": "Hoogte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180686",
+   "addresses": [
+    "Hoogte Kadijk 147A",
+    "Hoogte Kadijk 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 147A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000673109"
+    },
+    {
+     "address": "Hoogte Kadijk 149",
+     "use": "woonfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000673113"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180684",
+   "addresses": [
+    "Hoogte Kadijk 151E",
+    "Hoogte Kadijk 151D",
+    "Hoogte Kadijk 151F",
+    "Hoogte Kadijk 151A",
+    "Hoogte Kadijk 151B",
+    "Hoogte Kadijk 151C",
+    "Hoogte Kadijk 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 155",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000673120"
+    },
+    {
+     "address": "Hoogte Kadijk 151E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000964721"
+    },
+    {
+     "address": "Hoogte Kadijk 151D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000978587"
+    },
+    {
+     "address": "Hoogte Kadijk 151F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000978588"
+    },
+    {
+     "address": "Hoogte Kadijk 151A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000970857"
+    },
+    {
+     "address": "Hoogte Kadijk 151B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000970858"
+    },
+    {
+     "address": "Hoogte Kadijk 151C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000970859"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170269",
+   "addresses": [
+    "Hoogte Kadijk 157",
+    "Hoogte Kadijk 157D",
+    "Hoogte Kadijk 157E",
+    "Hoogte Kadijk 157A",
+    "Hoogte Kadijk 157B",
+    "Hoogte Kadijk 157C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 157-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000673122"
+    },
+    {
+     "address": "Hoogte Kadijk 157D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012151187"
+    },
+    {
+     "address": "Hoogte Kadijk 157E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012151188"
+    },
+    {
+     "address": "Hoogte Kadijk 157A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012151774"
+    },
+    {
+     "address": "Hoogte Kadijk 157B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012151775"
+    },
+    {
+     "address": "Hoogte Kadijk 157C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012151186"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170268",
+   "addresses": [
+    "Hoogte Kadijk 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 159-H",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000673124"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

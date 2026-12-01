@@ -1,0 +1,121 @@
+{
+ "street": "Tussen Kadijken",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169723",
+   "addresses": [
+    "Tussen Kadijken 3",
+    "Tussen Kadijken 5",
+    "Tussen Kadijken 7",
+    "Tussen Kadijken 9",
+    "Tussen Kadijken 11",
+    "Tussen Kadijken 13",
+    "Tussen Kadijken 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tussen Kadijken 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000840593"
+    },
+    {
+     "address": "Tussen Kadijken 9",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000840594"
+    },
+    {
+     "address": "Tussen Kadijken 7",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000851258"
+    },
+    {
+     "address": "Tussen Kadijken 11",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000851259"
+    },
+    {
+     "address": "Tussen Kadijken 13",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000854727"
+    },
+    {
+     "address": "Tussen Kadijken 3",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010000854728"
+    },
+    {
+     "address": "Tussen Kadijken 15",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000854729"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181715",
+   "addresses": [
+    "Tussen Kadijken 17",
+    "Tussen Kadijken 19",
+    "Tussen Kadijken 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 74",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000725434"
+    },
+    {
+     "address": "Tussen Kadijken 17",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000940874"
+    },
+    {
+     "address": "Tussen Kadijken 19",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000940875"
+    },
+    {
+     "address": "Tussen Kadijken 21",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000940876"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12878870084,
+     "lngLat": [
+      4.9145505,
+      52.3695817
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  }
+ ]
+}

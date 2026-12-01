@@ -1,0 +1,9202 @@
+{
+ "buurt": "Kadijken",
+ "code": "AK07",
+ "identificatie": "03630980000086",
+ "slug": "kadijken",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   123148.902,
+   486890.459
+  ],
+  [
+   123193.792,
+   486865.638
+  ],
+  [
+   123336.273,
+   486786.856
+  ],
+  [
+   123435.495,
+   486731.012
+  ],
+  [
+   123453.099,
+   486723.742
+  ],
+  [
+   123471.906,
+   486718.262
+  ],
+  [
+   123485.382,
+   486715.666
+  ],
+  [
+   123540.102,
+   486692.903
+  ],
+  [
+   123528.324,
+   486674.493
+  ],
+  [
+   123522.457,
+   486667.998
+  ],
+  [
+   123448.102,
+   486613.389
+  ],
+  [
+   123316.832,
+   486483.218
+  ],
+  [
+   123288.467,
+   486511.665
+  ],
+  [
+   123262.963,
+   486570.38
+  ],
+  [
+   122546.485,
+   486975.377
+  ],
+  [
+   122576.77,
+   487004.994
+  ],
+  [
+   122733.552,
+   487170.766
+  ],
+  [
+   122804,
+   487108.011
+  ],
+  [
+   122828.967,
+   487086.692
+  ],
+  [
+   122850.183,
+   487071.637
+  ],
+  [
+   122977.849,
+   486996.763
+  ],
+  [
+   123148.902,
+   486890.459
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "binnenkadijk-276-278",
+   "street": "Binnenkadijk",
+   "side": "even",
+   "seed": "0363100012185601",
+   "members": [
+    "0363100012185601"
+   ],
+   "numbers": [
+    276,
+    278
+   ],
+   "lengthM": 14.5
+  },
+  {
+   "id": "binnenkadijk-308-312",
+   "street": "Binnenkadijk",
+   "side": "even",
+   "seed": "0363100012181171",
+   "members": [
+    "0363100012181171"
+   ],
+   "numbers": [
+    308,
+    312
+   ],
+   "lengthM": 13.8
+  },
+  {
+   "id": "binnenkadijk-324-334",
+   "street": "Binnenkadijk",
+   "side": "even",
+   "seed": "0363100012181248",
+   "members": [
+    "0363100012181248",
+    "0363100012181249"
+   ],
+   "numbers": [
+    324,
+    334
+   ],
+   "lengthM": 27.9,
+   "intakeError": "Seed 0363100012181248 has no frontage on Binnenkadijk: frontage 124.4 m from Binnenkadijk"
+  },
+  {
+   "id": "binnenkadijk-113-232",
+   "street": "Binnenkadijk",
+   "side": "odd",
+   "seed": "0363100012164981",
+   "members": [
+    "0363100012164981"
+   ],
+   "numbers": [
+    113,
+    232
+   ],
+   "lengthM": 1.8
+  },
+  {
+   "id": "binnenkadijk-233-478",
+   "street": "Binnenkadijk",
+   "side": "odd",
+   "seed": "0363100012186193",
+   "members": [
+    "0363100012170282",
+    "0363100012186193",
+    "0363100012241780",
+    "0363100012241781",
+    "0363100012181165",
+    "0363100012181172",
+    "0363100012181167",
+    "0363100012181170",
+    "0363100012181168",
+    "0363100012181247",
+    "0363100012181164"
+   ],
+   "numbers": [
+    233,
+    478
+   ],
+   "lengthM": 193.3,
+   "intakeError": "Seed 0363100012186193 has no frontage on Binnenkadijk: frontage 41.5 m from Binnenkadijk"
+  },
+  {
+   "id": "kadijken-2-58",
+   "street": "Buiten Kadijken",
+   "side": "even",
+   "seed": "0363100012180972",
+   "members": [
+    "0363100012180972"
+   ],
+   "numbers": [
+    2,
+    58
+   ],
+   "lengthM": 17.5
+  },
+  {
+   "id": "kadijken-3-85",
+   "street": "Buiten Kadijken",
+   "side": "odd",
+   "seed": "0363100012170341",
+   "members": [
+    "0363100012170341",
+    "0363100012170343",
+    "0363100012180974",
+    "0363100012170344"
+   ],
+   "numbers": [
+    3,
+    85
+   ],
+   "lengthM": 61.6
+  },
+  {
+   "id": "entrepotdok-4-6",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012181561",
+   "members": [
+    "0363100012181561",
+    "0363100012181560"
+   ],
+   "numbers": [
+    4,
+    6
+   ],
+   "lengthM": 22.1
+  },
+  {
+   "id": "entrepotdok-10-10",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012170746",
+   "members": [
+    "0363100012170746"
+   ],
+   "numbers": [
+    10,
+    10
+   ],
+   "lengthM": 24.8
+  },
+  {
+   "id": "entrepotdok-38-38",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012181547",
+   "members": [
+    "0363100012181547"
+   ],
+   "numbers": [
+    38,
+    38
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "entrepotdok-40-40",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012181541",
+   "members": [
+    "0363100012181541"
+   ],
+   "numbers": [
+    40,
+    40
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "entrepotdok-42-42",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012181543",
+   "members": [
+    "0363100012181543"
+   ],
+   "numbers": [
+    42,
+    42
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "entrepotdok-44-44",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012169719",
+   "members": [
+    "0363100012169719"
+   ],
+   "numbers": [
+    44,
+    44
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "entrepotdok-46-46",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012170839",
+   "members": [
+    "0363100012170839"
+   ],
+   "numbers": [
+    46,
+    46
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "entrepotdok-52-52",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012181169",
+   "members": [
+    "0363100012181169"
+   ],
+   "numbers": [
+    52,
+    52
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "entrepotdok-86-86",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012169167",
+   "members": [
+    "0363100012169167"
+   ],
+   "numbers": [
+    86,
+    86
+   ],
+   "lengthM": 33.6
+  },
+  {
+   "id": "entrepotdok-110-202",
+   "street": "Entrepotdok",
+   "side": "even",
+   "seed": "0363100012170868",
+   "members": [
+    "0363100012170868",
+    "0363100012180530",
+    "0363100012180528",
+    "0363100012180529"
+   ],
+   "numbers": [
+    110,
+    202
+   ],
+   "lengthM": 29.9
+  },
+  {
+   "id": "entrepotdok-1-1",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012181487",
+   "members": [
+    "0363100012181487"
+   ],
+   "numbers": [
+    1,
+    1
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "entrepotdok-7-7",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012170738",
+   "members": [
+    "0363100012170738"
+   ],
+   "numbers": [
+    7,
+    7
+   ],
+   "lengthM": 12.1
+  },
+  {
+   "id": "entrepotdok-39-39",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012181542",
+   "members": [
+    "0363100012181542"
+   ],
+   "numbers": [
+    39,
+    39
+   ],
+   "lengthM": 6.2
+  },
+  {
+   "id": "entrepotdok-41-41",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012181540",
+   "members": [
+    "0363100012181540"
+   ],
+   "numbers": [
+    41,
+    41
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "entrepotdok-43-43",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012181545",
+   "members": [
+    "0363100012181545"
+   ],
+   "numbers": [
+    43,
+    43
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "entrepotdok-45-45",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012169720",
+   "members": [
+    "0363100012169720"
+   ],
+   "numbers": [
+    45,
+    45
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "entrepotdok-49-49",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012185600",
+   "members": [
+    "0363100012185688",
+    "0363100012185600"
+   ],
+   "numbers": [
+    49,
+    49
+   ],
+   "lengthM": 18.9,
+   "intakeError": "Seed 0363100012185600 has no frontage on Entrepotdok: sightline to Entrepotdok crosses 0363100012186193"
+  },
+  {
+   "id": "entrepotdok-51-51",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012181166",
+   "members": [
+    "0363100012181166"
+   ],
+   "numbers": [
+    51,
+    51
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "entrepotdok-203-220",
+   "street": "Entrepotdok",
+   "side": "odd",
+   "seed": "0363100012170461",
+   "members": [
+    "0363100012170461"
+   ],
+   "numbers": [
+    203,
+    220
+   ],
+   "lengthM": 25.1
+  },
+  {
+   "id": "geschutswerf-14-26",
+   "street": "Geschutswerf",
+   "side": "even",
+   "seed": "0363100012165818",
+   "members": [
+    "0363100012165818"
+   ],
+   "numbers": [
+    14,
+    26
+   ],
+   "lengthM": 12.5
+  },
+  {
+   "id": "geschutswerf-1-95",
+   "street": "Geschutswerf",
+   "side": "odd",
+   "seed": "0363100012169282",
+   "members": [
+    "0363100012169282"
+   ],
+   "numbers": [
+    1,
+    95
+   ],
+   "lengthM": 31.8
+  },
+  {
+   "id": "kadijk-8-28",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012181731",
+   "members": [
+    "0363100012181230",
+    "0363100012181231",
+    "0363100012181232",
+    "0363100012181233",
+    "0363100012181239",
+    "0363100012181238",
+    "0363100012181729",
+    "0363100012181730",
+    "0363100012181731"
+   ],
+   "numbers": [
+    8,
+    28
+   ],
+   "lengthM": 48.1
+  },
+  {
+   "id": "kadijk-36-72",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012181228",
+   "members": [
+    "0363100012181634",
+    "0363100012181635",
+    "0363100012181631",
+    "0363100012181630",
+    "0363100012181629",
+    "0363100012181628",
+    "0363100012181627",
+    "0363100012181632",
+    "0363100012181633",
+    "0363100012181637",
+    "0363100012181636",
+    "0363100012169727",
+    "0363100012169721",
+    "0363100012181224",
+    "0363100012181226",
+    "0363100012181227",
+    "0363100012181228"
+   ],
+   "numbers": [
+    36,
+    72
+   ],
+   "lengthM": 78.5
+  },
+  {
+   "id": "kadijk-78-82",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012169722",
+   "members": [
+    "0363100012181556",
+    "0363100012169722"
+   ],
+   "numbers": [
+    78,
+    82
+   ],
+   "lengthM": 21.7
+  },
+  {
+   "id": "kadijk-84-150",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012181557",
+   "members": [
+    "0363100012180505",
+    "0363100012170284",
+    "0363100012170337",
+    "0363100012170336",
+    "0363100012180976",
+    "0363100012180975",
+    "0363100012170281",
+    "0363100012181260",
+    "0363100012181250",
+    "0363100012181251",
+    "0363100012181261",
+    "0363100012181255",
+    "0363100012181257",
+    "0363100012181259",
+    "0363100012181258",
+    "0363100012170234",
+    "0363100012181557"
+   ],
+   "numbers": [
+    84,
+    150
+   ],
+   "lengthM": 190.9,
+   "dropped": [
+    "0363100012180505",
+    "0363100012170284",
+    "0363100012170337",
+    "0363100012170336",
+    "0363100012180976",
+    "0363100012180975",
+    "0363100012170281",
+    "0363100012181260"
+   ]
+  },
+  {
+   "id": "kadijk-154-204",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012180506",
+   "members": [
+    "0363100012180502",
+    "0363100012180503",
+    "0363100012180501",
+    "0363100012180506"
+   ],
+   "numbers": [
+    154,
+    204
+   ],
+   "lengthM": 41.6
+  },
+  {
+   "id": "kadijk-206-220",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012180626",
+   "members": [
+    "0363100012180619",
+    "0363100012180626"
+   ],
+   "numbers": [
+    206,
+    220
+   ],
+   "lengthM": 22.2
+  },
+  {
+   "id": "kadijk-400-400",
+   "street": "Hoogte Kadijk",
+   "side": "even",
+   "seed": "0363100012251313",
+   "members": [
+    "0363100012251313"
+   ],
+   "numbers": [
+    400,
+    400
+   ],
+   "lengthM": 47.7
+  },
+  {
+   "id": "kadijk-9-49",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181225",
+   "members": [
+    "0363100012181225",
+    "0363100012169728",
+    "0363100012181641",
+    "0363100012181638",
+    "0363100012181639",
+    "0363100012181640",
+    "0363100012181625",
+    "0363100012181624",
+    "0363100012181714",
+    "0363100012181716"
+   ],
+   "numbers": [
+    9,
+    49
+   ],
+   "lengthM": 110.9
+  },
+  {
+   "id": "kadijk-55-55",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181256",
+   "members": [
+    "0363100012181256"
+   ],
+   "numbers": [
+    55,
+    55
+   ],
+   "lengthM": 21
+  },
+  {
+   "id": "kadijk-59-69",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181252",
+   "members": [
+    "0363100012181252",
+    "0363100012181253",
+    "0363100012181254"
+   ],
+   "numbers": [
+    59,
+    69
+   ],
+   "lengthM": 53.1
+  },
+  {
+   "id": "kadijk-71-117",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012180510",
+   "members": [
+    "0363100012180510",
+    "0363100012180511",
+    "0363100012180980",
+    "0363100012180981",
+    "0363100012180508",
+    "0363100012180982",
+    "0363100012180979",
+    "0363100012170335",
+    "0363100012170334"
+   ],
+   "numbers": [
+    71,
+    117
+   ],
+   "lengthM": 68.2
+  },
+  {
+   "id": "kadijk-119-145",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012170283",
+   "members": [
+    "0363100012170283",
+    "0363100012180504",
+    "0363100012170285",
+    "0363100012170340",
+    "0363100012180615",
+    "0363100012180616",
+    "0363100012180617",
+    "0363100012180620",
+    "0363100012180621",
+    "0363100012180622",
+    "0363100012180623",
+    "0363100012180614",
+    "0363100012169227"
+   ],
+   "numbers": [
+    119,
+    145
+   ],
+   "lengthM": 79.2
+  },
+  {
+   "id": "kadijk-145-145",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012570014",
+   "members": [
+    "0363100012570014"
+   ],
+   "numbers": [
+    145,
+    145
+   ],
+   "lengthM": 9.6
+  },
+  {
+   "id": "kadijk-147-147",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012170270",
+   "members": [
+    "0363100012170270"
+   ],
+   "numbers": [
+    147,
+    147
+   ],
+   "lengthM": 9
+  },
+  {
+   "id": "kadijk-147-159",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012180686",
+   "members": [
+    "0363100012180686",
+    "0363100012180684",
+    "0363100012170269",
+    "0363100012170268"
+   ],
+   "numbers": [
+    147,
+    159
+   ],
+   "lengthM": 44.1
+  },
+  {
+   "id": "kadijk-161-189",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012170267",
+   "members": [
+    "0363100012170267",
+    "0363100012170872",
+    "0363100012170871",
+    "0363100012180683",
+    "0363100012170271",
+    "0363100012170272"
+   ],
+   "numbers": [
+    161,
+    189
+   ],
+   "lengthM": 61.7
+  },
+  {
+   "id": "kadijk-401-401",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012170465",
+   "members": [
+    "0363100012170465"
+   ],
+   "numbers": [
+    401,
+    401
+   ],
+   "lengthM": 10.6
+  },
+  {
+   "id": "kadijk-405-405",
+   "street": "Hoogte Kadijk",
+   "side": "odd",
+   "seed": "0363100012170466",
+   "members": [
+    "0363100012170466"
+   ],
+   "numbers": [
+    405,
+    405
+   ],
+   "lengthM": 2.3
+  },
+  {
+   "id": "kadijksplein-4-4",
+   "street": "Kadijksplein",
+   "side": "even",
+   "seed": "0363100012181490",
+   "members": [
+    "0363100012181490"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 2.9
+  },
+  {
+   "id": "kadijksplein-6-9",
+   "street": "Kadijksplein",
+   "side": "even",
+   "seed": "0363100012170744",
+   "members": [
+    "0363100012181149",
+    "0363100012170744"
+   ],
+   "numbers": [
+    6,
+    9
+   ],
+   "lengthM": 17.2
+  },
+  {
+   "id": "kadijksplein-10-14",
+   "street": "Kadijksplein",
+   "side": "even",
+   "seed": "0363100012181734",
+   "members": [
+    "0363100012181732",
+    "0363100012181734"
+   ],
+   "numbers": [
+    10,
+    14
+   ],
+   "lengthM": 12.7
+  },
+  {
+   "id": "kadijksplein-1-3",
+   "street": "Kadijksplein",
+   "side": "odd",
+   "seed": "0363100012181488",
+   "members": [
+    "0363100012181488"
+   ],
+   "numbers": [
+    1,
+    3
+   ],
+   "lengthM": 18.6
+  },
+  {
+   "id": "kadijksplein-5-5",
+   "street": "Kadijksplein",
+   "side": "odd",
+   "seed": "0363100012170737",
+   "members": [
+    "0363100012170737"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 5.5
+  },
+  {
+   "id": "kadijksplein-15-16",
+   "street": "Kadijksplein",
+   "side": "odd",
+   "seed": "0363100012181733",
+   "members": [
+    "0363100012181733"
+   ],
+   "numbers": [
+    15,
+    16
+   ],
+   "lengthM": 12
+  },
+  {
+   "id": "kadijksplein-17-18",
+   "street": "Kadijksplein",
+   "side": "odd",
+   "seed": "0363100012164985",
+   "members": [
+    "0363100012164985"
+   ],
+   "numbers": [
+    17,
+    18
+   ],
+   "lengthM": 36.9
+  },
+  {
+   "id": "kruithuis-2-156",
+   "street": "Kruithuisstraat",
+   "side": "even",
+   "seed": "0363100012169284",
+   "members": [
+    "0363100012169284"
+   ],
+   "numbers": [
+    2,
+    156
+   ],
+   "lengthM": 32.9
+  },
+  {
+   "id": "kruithuis-25-25",
+   "street": "Kruithuisstraat",
+   "side": "odd",
+   "seed": "0363100012180688",
+   "members": [
+    "0363100012180688"
+   ],
+   "numbers": [
+    25,
+    25
+   ],
+   "lengthM": 25
+  },
+  {
+   "id": "kadijk-6-6",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181236",
+   "members": [
+    "0363100012181236"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 3.9
+  },
+  {
+   "id": "kadijk-8-8",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181728",
+   "members": [
+    "0363100012181728"
+   ],
+   "numbers": [
+    8,
+    8
+   ],
+   "lengthM": 4
+  },
+  {
+   "id": "kadijk-10-12",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181726",
+   "members": [
+    "0363100012181726"
+   ],
+   "numbers": [
+    10,
+    12
+   ],
+   "lengthM": 10.2
+  },
+  {
+   "id": "kadijk-16-16",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181147",
+   "members": [
+    "0363100012181147"
+   ],
+   "numbers": [
+    16,
+    16
+   ],
+   "lengthM": 4
+  },
+  {
+   "id": "kadijk-20-21",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181150",
+   "members": [
+    "0363100012181150"
+   ],
+   "numbers": [
+    20,
+    21
+   ],
+   "lengthM": 9.1
+  },
+  {
+   "id": "kadijk-32-34",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012169726",
+   "members": [
+    "0363100012169726"
+   ],
+   "numbers": [
+    32,
+    34
+   ],
+   "lengthM": 16.2
+  },
+  {
+   "id": "kadijk-52-52",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012239314",
+   "members": [
+    "0363100012239314"
+   ],
+   "numbers": [
+    52,
+    52
+   ],
+   "lengthM": 4.8
+  },
+  {
+   "id": "kadijk-54-54",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012239316",
+   "members": [
+    "0363100012239316"
+   ],
+   "numbers": [
+    54,
+    54
+   ],
+   "lengthM": 4.8
+  },
+  {
+   "id": "kadijk-56-56",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012239318",
+   "members": [
+    "0363100012239318"
+   ],
+   "numbers": [
+    56,
+    56
+   ],
+   "lengthM": 4.8
+  },
+  {
+   "id": "kadijk-58-58",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012239320",
+   "members": [
+    "0363100012239320"
+   ],
+   "numbers": [
+    58,
+    58
+   ],
+   "lengthM": 9.5
+  },
+  {
+   "id": "kadijk-86-125",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012170339",
+   "members": [
+    "0363100012170339",
+    "0363100012170338"
+   ],
+   "numbers": [
+    86,
+    125
+   ],
+   "lengthM": 35.1
+  },
+  {
+   "id": "kadijk-142-142",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181559",
+   "members": [
+    "0363100012181559"
+   ],
+   "numbers": [
+    142,
+    142
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "kadijk-144-144",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181544",
+   "members": [
+    "0363100012181544"
+   ],
+   "numbers": [
+    144,
+    144
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "kadijk-146-146",
+   "street": "Laagte Kadijk",
+   "side": "even",
+   "seed": "0363100012181548",
+   "members": [
+    "0363100012181548"
+   ],
+   "numbers": [
+    146,
+    146
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "kadijk-1-5",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012170745",
+   "members": [
+    "0363100012170745",
+    "0363100012181148",
+    "0363100012181235"
+   ],
+   "numbers": [
+    1,
+    5
+   ],
+   "lengthM": 21.3
+  },
+  {
+   "id": "kadijk-7-7",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181237",
+   "members": [
+    "0363100012181237"
+   ],
+   "numbers": [
+    7,
+    7
+   ],
+   "lengthM": 4.1
+  },
+  {
+   "id": "kadijk-9-9",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181727",
+   "members": [
+    "0363100012181727"
+   ],
+   "numbers": [
+    9,
+    9
+   ],
+   "lengthM": 4
+  },
+  {
+   "id": "kadijk-13-15",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181725",
+   "members": [
+    "0363100012181725",
+    "0363100012181234"
+   ],
+   "numbers": [
+    13,
+    15
+   ],
+   "lengthM": 13.8
+  },
+  {
+   "id": "kadijk-17-17",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181146",
+   "members": [
+    "0363100012181146"
+   ],
+   "numbers": [
+    17,
+    17
+   ],
+   "lengthM": 5
+  },
+  {
+   "id": "kadijk-29-29",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181642",
+   "members": [
+    "0363100012181642"
+   ],
+   "numbers": [
+    29,
+    29
+   ],
+   "lengthM": 4
+  },
+  {
+   "id": "kadijk-35-37",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012169724",
+   "members": [
+    "0363100012169724"
+   ],
+   "numbers": [
+    35,
+    37
+   ],
+   "lengthM": 9.2
+  },
+  {
+   "id": "kadijk-41-51",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181551",
+   "members": [
+    "0363100012181551",
+    "0363100012181558",
+    "0363100012239313"
+   ],
+   "numbers": [
+    41,
+    51
+   ],
+   "lengthM": 24.9
+  },
+  {
+   "id": "kadijk-53-53",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012239315",
+   "members": [
+    "0363100012239315"
+   ],
+   "numbers": [
+    53,
+    53
+   ],
+   "lengthM": 4.8
+  },
+  {
+   "id": "kadijk-55-55-239317",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012239317",
+   "members": [
+    "0363100012239317"
+   ],
+   "numbers": [
+    55,
+    55
+   ],
+   "lengthM": 4.8
+  },
+  {
+   "id": "kadijk-57-57",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012239319",
+   "members": [
+    "0363100012239319"
+   ],
+   "numbers": [
+    57,
+    57
+   ],
+   "lengthM": 4.8
+  },
+  {
+   "id": "kadijk-63-85",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012180618",
+   "members": [
+    "0363100012180618"
+   ],
+   "numbers": [
+    63,
+    85
+   ],
+   "lengthM": 10.3
+  },
+  {
+   "id": "kadijk-143-143",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181546",
+   "members": [
+    "0363100012181546"
+   ],
+   "numbers": [
+    143,
+    143
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "kadijk-145-145-181549",
+   "street": "Laagte Kadijk",
+   "side": "odd",
+   "seed": "0363100012181549",
+   "members": [
+    "0363100012181549"
+   ],
+   "numbers": [
+    145,
+    145
+   ],
+   "lengthM": 6.2
+  },
+  {
+   "id": "matrozenhof-4-48",
+   "street": "Matrozenhof",
+   "side": "even",
+   "seed": "0363100012170233",
+   "members": [
+    "0363100012164983",
+    "0363100012170233"
+   ],
+   "numbers": [
+    4,
+    48
+   ],
+   "lengthM": 28.4
+  },
+  {
+   "id": "matrozenhof-50-74",
+   "street": "Matrozenhof",
+   "side": "even",
+   "seed": "0363100012181262",
+   "members": [
+    "0363100012181262"
+   ],
+   "numbers": [
+    50,
+    74
+   ],
+   "lengthM": 7.9
+  },
+  {
+   "id": "matrozenhof-1-9",
+   "street": "Matrozenhof",
+   "side": "odd",
+   "seed": "0363100012170235",
+   "members": [
+    "0363100012170235"
+   ],
+   "numbers": [
+    1,
+    9
+   ],
+   "lengthM": 10.7
+  },
+  {
+   "id": "matrozenhof-11-147",
+   "street": "Matrozenhof",
+   "side": "odd",
+   "seed": "0363100012169725",
+   "members": [
+    "0363100012169725"
+   ],
+   "numbers": [
+    11,
+    147
+   ],
+   "lengthM": 61.5
+  },
+  {
+   "id": "nieuwevaart-10-94",
+   "street": "Nieuwevaart",
+   "side": "even",
+   "seed": "0363100012181712",
+   "members": [
+    "0363100012181713",
+    "0363100012181712"
+   ],
+   "numbers": [
+    10,
+    94
+   ],
+   "lengthM": 11.8
+  },
+  {
+   "id": "nieuwevaart-100-115",
+   "street": "Nieuwevaart",
+   "side": "even",
+   "seed": "0363100012181623",
+   "members": [
+    "0363100012169729",
+    "0363100012181623"
+   ],
+   "numbers": [
+    100,
+    115
+   ],
+   "lengthM": 19
+  },
+  {
+   "id": "nieuwevaart-120-144",
+   "street": "Nieuwevaart",
+   "side": "even",
+   "seed": "0363100012181263",
+   "members": [
+    "0363100012170342",
+    "0363100012181263"
+   ],
+   "numbers": [
+    120,
+    144
+   ],
+   "lengthM": 25.7
+  },
+  {
+   "id": "nieuwevaart-200-200",
+   "street": "Nieuwevaart",
+   "side": "even",
+   "seed": "0363100012180973",
+   "members": [
+    "0363100012180973"
+   ],
+   "numbers": [
+    200,
+    200
+   ],
+   "lengthM": 5.5
+  },
+  {
+   "id": "nieuwevaart-5-5",
+   "street": "Nieuwevaart",
+   "side": "odd",
+   "seed": "0363100012169730",
+   "members": [
+    "0363100012169730"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 47.6
+  },
+  {
+   "id": "nieuwevaart-95-96",
+   "street": "Nieuwevaart",
+   "side": "odd",
+   "seed": "0363100012181626",
+   "members": [
+    "0363100012181626"
+   ],
+   "numbers": [
+    95,
+    96
+   ],
+   "lengthM": 3.3
+  },
+  {
+   "id": "nieuwevaart-145-155",
+   "street": "Nieuwevaart",
+   "side": "odd",
+   "seed": "0363100012180984",
+   "members": [
+    "0363100012180984"
+   ],
+   "numbers": [
+    145,
+    155
+   ],
+   "lengthM": 14.7
+  },
+  {
+   "id": "nieuwevaart-201-210",
+   "street": "Nieuwevaart",
+   "side": "odd",
+   "seed": "0363100012180509",
+   "members": [
+    "0363100012180509"
+   ],
+   "numbers": [
+    201,
+    210
+   ],
+   "lengthM": 17.7
+  },
+  {
+   "id": "overhaalsgang-4-32",
+   "street": "Overhaalsgang",
+   "side": "even",
+   "seed": "0363100012180629",
+   "members": [
+    "0363100012180631",
+    "0363100012180629"
+   ],
+   "numbers": [
+    4,
+    32
+   ],
+   "lengthM": 14.8
+  },
+  {
+   "id": "overhaalsgang-3-31",
+   "street": "Overhaalsgang",
+   "side": "odd",
+   "seed": "0363100012180978",
+   "members": [
+    "0363100012180978",
+    "0363100012169166"
+   ],
+   "numbers": [
+    3,
+    31
+   ],
+   "lengthM": 15
+  },
+  {
+   "id": "sarphati-221-223",
+   "street": "Sarphatistraat",
+   "side": "odd",
+   "seed": "0363100012181502",
+   "members": [
+    "0363100012181502"
+   ],
+   "numbers": [
+    221,
+    223
+   ],
+   "lengthM": 12.6
+  },
+  {
+   "id": "sarphati-225-225",
+   "street": "Sarphatistraat",
+   "side": "odd",
+   "seed": "0363100012170467",
+   "members": [
+    "0363100012170467"
+   ],
+   "numbers": [
+    225,
+    225
+   ],
+   "lengthM": 20.8
+  },
+  {
+   "id": "kadijken-2-30",
+   "street": "Tussen Kadijken",
+   "side": "even",
+   "seed": "0363100012181550",
+   "members": [
+    "0363100012181555",
+    "0363100012181554",
+    "0363100012181553",
+    "0363100012181550"
+   ],
+   "numbers": [
+    2,
+    30
+   ],
+   "lengthM": 24.2
+  },
+  {
+   "id": "kadijken-3-21",
+   "street": "Tussen Kadijken",
+   "side": "odd",
+   "seed": "0363100012169723",
+   "members": [
+    "0363100012169723",
+    "0363100012181715"
+   ],
+   "numbers": [
+    3,
+    21
+   ],
+   "lengthM": 17.7
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012164981",
+   "street": "Binnenkadijk",
+   "numbers": [
+    113,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37
+    ],
+    "Laagte Kadijk": [
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1750,
+   "storeys3dbag": 0,
+   "units": 185,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "kantoorfunctie,woonfunctie",
+    "industriefunctie",
+    "woonfunctie",
+    "kantoorfunctie",
+    "winkelfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 1.8,
+   "eavesM": 17.1,
+   "ridgeM": 18.9,
+   "roofMaxM": 18.6,
+   "normal": [
+    0.866,
+    -0.5
+   ],
+   "frontMidRD": [
+    122794.27,
+    486889.8
+   ]
+  },
+  {
+   "pandId": "0363100012186193",
+   "street": "Binnenkadijk",
+   "numbers": [
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    255,
+    257,
+    259,
+    261,
+    263,
+    265,
+    267,
+    269,
+    271,
+    273,
+    275,
+    277,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    299
+   ],
+   "otherStreets": {
+    "Laagte Kadijk": [
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141
+    ],
+    "Entrepotdok": [
+     48,
+     50
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 66,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie,woonfunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 11.5,
+   "ridgeM": 21.2,
+   "roofMaxM": 21.2,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122837.28,
+    486878.43
+   ]
+  },
+  {
+   "pandId": "0363100012185601",
+   "street": "Binnenkadijk",
+   "numbers": [
+    276,
+    278
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     47
+    ]
+   },
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.5,
+   "eavesM": 12.7,
+   "ridgeM": 17,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122848.09,
+    486848.75
+   ]
+  },
+  {
+   "pandId": "0363100012181170",
+   "street": "Binnenkadijk",
+   "numbers": [
+    303,
+    304,
+    305,
+    306,
+    307
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     53
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1970,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "kantoorfunctie",
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 19,
+   "ridgeM": 21.5,
+   "roofMaxM": 21.4,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122878.6,
+    486829.03
+   ]
+  },
+  {
+   "pandId": "0363100012241780",
+   "street": "Binnenkadijk",
+   "numbers": [
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62
+    ]
+   },
+   "side": "odd",
+   "builtYear": 2010,
+   "storeys3dbag": 0,
+   "units": 71,
+   "groundUses": [
+    "kantoorfunctie",
+    "industriefunctie",
+    "winkelfunctie",
+    "woonfunctie",
+    "kantoorfunctie,woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 42.9,
+   "eavesM": 12,
+   "ridgeM": 21.2,
+   "roofMaxM": 21.3,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122886.68,
+    486843.01
+   ]
+  },
+  {
+   "pandId": "0363100012181171",
+   "street": "Binnenkadijk",
+   "numbers": [
+    308,
+    309,
+    310,
+    311,
+    312
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     54
+    ]
+   },
+   "side": "even",
+   "builtYear": 1844,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.8,
+   "eavesM": 15,
+   "ridgeM": 21.3,
+   "roofMaxM": 21.3,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122884.26,
+    486827.58
+   ]
+  },
+  {
+   "pandId": "0363100012181172",
+   "street": "Binnenkadijk",
+   "numbers": [
+    313,
+    314,
+    315,
+    316,
+    317,
+    318
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     55
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1970,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "winkelfunctie",
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 15,
+   "ridgeM": 21.3,
+   "roofMaxM": 21.3,
+   "normal": [
+    -0.866,
+    0.501
+   ],
+   "frontMidRD": [
+    122889.11,
+    486824.72
+   ]
+  },
+  {
+   "pandId": "0363100012181247",
+   "street": "Binnenkadijk",
+   "numbers": [
+    319,
+    320,
+    322,
+    323
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     56
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1859,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 18.8,
+   "ridgeM": 21.6,
+   "roofMaxM": 21.6,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122893.21,
+    486820.57
+   ]
+  },
+  {
+   "pandId": "0363100012181248",
+   "street": "Binnenkadijk",
+   "numbers": [
+    324,
+    325,
+    326,
+    327,
+    328,
+    329
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     57
+    ]
+   },
+   "side": "even",
+   "builtYear": 1970,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "kantoorfunctie",
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 14.7,
+   "ridgeM": 21.3,
+   "roofMaxM": 21.6,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122898.87,
+    486819.13
+   ]
+  },
+  {
+   "pandId": "0363100012181249",
+   "street": "Binnenkadijk",
+   "numbers": [
+    330,
+    331,
+    332,
+    334
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     58
+    ]
+   },
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "kantoorfunctie",
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 14,
+   "eavesM": 13.7,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122903.71,
+    486816.27
+   ]
+  },
+  {
+   "pandId": "0363100012170282",
+   "street": "Binnenkadijk",
+   "numbers": [
+    333,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    468,
+    470,
+    472,
+    474,
+    476,
+    478
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     64,
+     65,
+     66,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 168,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie",
+    "kantoorfunctie",
+    "woonfunctie",
+    "industriefunctie",
+    "kantoorfunctie,woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 14.8,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122947.57,
+    486824.66
+   ]
+  },
+  {
+   "pandId": "0363100012241781",
+   "street": "Binnenkadijk",
+   "numbers": [
+    333,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    447,
+    460,
+    465,
+    478
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77
+    ]
+   },
+   "side": "odd",
+   "builtYear": 2010,
+   "storeys3dbag": 0,
+   "units": 89,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "industriefunctie",
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 43,
+   "eavesM": 11.8,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    -0.87,
+    0.493
+   ],
+   "frontMidRD": [
+    122959.74,
+    486800.81
+   ]
+  },
+  {
+   "pandId": "0363100012181164",
+   "street": "Binnenkadijk",
+   "numbers": [
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     59
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1970,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 15,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122907.83,
+    486812.12
+   ]
+  },
+  {
+   "pandId": "0363100012181165",
+   "street": "Binnenkadijk",
+   "numbers": [
+    341,
+    342,
+    343,
+    344,
+    345,
+    346
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     60
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1970,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie",
+    "kantoorfunctie,woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 15,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122913.51,
+    486810.68
+   ]
+  },
+  {
+   "pandId": "0363100012181167",
+   "street": "Binnenkadijk",
+   "numbers": [
+    347,
+    348,
+    349,
+    350
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     61
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1970,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.4,
+   "eavesM": 14.7,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122917.97,
+    486807.14
+   ]
+  },
+  {
+   "pandId": "0363100012181168",
+   "street": "Binnenkadijk",
+   "numbers": [
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     62,
+     63
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1970,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie",
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 15.2,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    -0.866,
+    0.5
+   ],
+   "frontMidRD": [
+    122922.47,
+    486803.69
+   ]
+  },
+  {
+   "pandId": "0363100012180972",
+   "street": "Buiten Kadijken",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58
+   ],
+   "otherStreets": {
+    "Nieuwevaart": [
+     197,
+     198,
+     199
+    ]
+   },
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 32,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 17.5,
+   "eavesM": 13,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.858,
+    0.513
+   ],
+   "frontMidRD": [
+    122967.55,
+    486900.17
+   ]
+  },
+  {
+   "pandId": "0363100012170341",
+   "street": "Buiten Kadijken",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.1,
+   "eavesM": 14.6,
+   "ridgeM": 17.3,
+   "roofMaxM": 17,
+   "normal": [
+    0.86,
+    -0.51
+   ],
+   "frontMidRD": [
+    122952.79,
+    486908.41
+   ]
+  },
+  {
+   "pandId": "0363100012170343",
+   "street": "Buiten Kadijken",
+   "numbers": [
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.4,
+   "eavesM": 16.3,
+   "ridgeM": 17.5,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.859,
+    -0.512
+   ],
+   "frontMidRD": [
+    122958.85,
+    486923.32
+   ]
+  },
+  {
+   "pandId": "0363100012180974",
+   "street": "Buiten Kadijken",
+   "numbers": [
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.4,
+   "eavesM": 16.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.859,
+    -0.512
+   ],
+   "frontMidRD": [
+    122966.22,
+    486935.71
+   ]
+  },
+  {
+   "pandId": "0363100012170344",
+   "street": "Buiten Kadijken",
+   "numbers": [
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.7,
+   "eavesM": 16.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.859,
+    -0.511
+   ],
+   "frontMidRD": [
+    122973.67,
+    486948.21
+   ]
+  },
+  {
+   "pandId": "0363100012181487",
+   "street": "Entrepotdok",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1908,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 7.4,
+   "ridgeM": 7.6,
+   "roofMaxM": 7.5,
+   "normal": [
+    0.501,
+    0.866
+   ],
+   "frontMidRD": [
+    122592.31,
+    486975.05
+   ]
+  },
+  {
+   "pandId": "0363100012181561",
+   "street": "Entrepotdok",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "sportfunctie"
+   ],
+   "frontWidthM": 11.3,
+   "eavesM": 3.4,
+   "ridgeM": 7.6,
+   "roofMaxM": 7,
+   "normal": [
+    -0.498,
+    -0.867
+   ],
+   "frontMidRD": [
+    122611.52,
+    486976.89
+   ]
+  },
+  {
+   "pandId": "0363100012181560",
+   "street": "Entrepotdok",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1842,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 3.9,
+   "ridgeM": 7,
+   "roofMaxM": 9.5,
+   "normal": [
+    -0.498,
+    -0.867
+   ],
+   "frontMidRD": [
+    122621.18,
+    486971.46
+   ]
+  },
+  {
+   "pandId": "0363100012170738",
+   "street": "Entrepotdok",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 3.7,
+   "ridgeM": 6.9,
+   "roofMaxM": 6.9,
+   "normal": [
+    -0.499,
+    -0.867
+   ],
+   "frontMidRD": [
+    122631.07,
+    486965.71
+   ]
+  },
+  {
+   "pandId": "0363100012170746",
+   "street": "Entrepotdok",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 24.8,
+   "eavesM": 3.6,
+   "ridgeM": 7.1,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122647.01,
+    486956.47
+   ]
+  },
+  {
+   "pandId": "0363100012181547",
+   "street": "Entrepotdok",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 16.9,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122800.12,
+    486868.09
+   ]
+  },
+  {
+   "pandId": "0363100012181542",
+   "street": "Entrepotdok",
+   "numbers": [
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.8,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.508,
+    -0.861
+   ],
+   "frontMidRD": [
+    122805.28,
+    486865.12
+   ]
+  },
+  {
+   "pandId": "0363100012181541",
+   "street": "Entrepotdok",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     244
+    ]
+   },
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 15.8,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122810.52,
+    486862.09
+   ]
+  },
+  {
+   "pandId": "0363100012181540",
+   "street": "Entrepotdok",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 15.7,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122815.72,
+    486859.09
+   ]
+  },
+  {
+   "pandId": "0363100012181543",
+   "street": "Entrepotdok",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     256
+    ]
+   },
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12.8,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122820.93,
+    486856.07
+   ]
+  },
+  {
+   "pandId": "0363100012181545",
+   "street": "Entrepotdok",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     258,
+     260
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.9,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122826.12,
+    486853.08
+   ]
+  },
+  {
+   "pandId": "0363100012169719",
+   "street": "Entrepotdok",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     262,
+     264
+    ]
+   },
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 11.5,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122831.38,
+    486850.04
+   ]
+  },
+  {
+   "pandId": "0363100012169720",
+   "street": "Entrepotdok",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     266,
+     268,
+     270
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.6,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122836.65,
+    486847
+   ]
+  },
+  {
+   "pandId": "0363100012170839",
+   "street": "Entrepotdok",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     272,
+     274
+    ]
+   },
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.5,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122841.87,
+    486843.98
+   ]
+  },
+  {
+   "pandId": "0363100012185600",
+   "street": "Entrepotdok",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1986,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 12.5,
+   "ridgeM": 12.6,
+   "roofMaxM": 12.6,
+   "normal": [
+    -0.499,
+    -0.867
+   ],
+   "frontMidRD": [
+    122857.88,
+    486847.1
+   ]
+  },
+  {
+   "pandId": "0363100012185688",
+   "street": "Entrepotdok",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1986,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 2.8,
+   "ridgeM": 13.3,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    122857.87,
+    486853.19
+   ]
+  },
+  {
+   "pandId": "0363100012181166",
+   "street": "Entrepotdok",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     298
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.2,
+   "ridgeM": 16.9,
+   "roofMaxM": 17,
+   "normal": [
+    -0.496,
+    -0.868
+   ],
+   "frontMidRD": [
+    122868.19,
+    486828.83
+   ]
+  },
+  {
+   "pandId": "0363100012181169",
+   "street": "Entrepotdok",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {
+    "Binnenkadijk": [
+     300,
+     301,
+     302
+    ]
+   },
+   "side": "even",
+   "builtYear": 1970,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 18.9,
+   "ridgeM": 21.4,
+   "roofMaxM": 21.9,
+   "normal": [
+    -0.502,
+    -0.865
+   ],
+   "frontMidRD": [
+    122873.35,
+    486825.86
+   ]
+  },
+  {
+   "pandId": "0363100012169167",
+   "street": "Entrepotdok",
+   "numbers": [
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 33.6,
+   "eavesM": 4.7,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.7,
+   "normal": [
+    -0.833,
+    -0.554
+   ],
+   "frontMidRD": [
+    123125.34,
+    486690.82
+   ]
+  },
+  {
+   "pandId": "0363100012170868",
+   "street": "Entrepotdok",
+   "numbers": [
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 15.4,
+   "ridgeM": 23.6,
+   "roofMaxM": 23.6,
+   "normal": [
+    -0.517,
+    -0.856
+   ],
+   "frontMidRD": [
+    123238.16,
+    486614.79
+   ]
+  },
+  {
+   "pandId": "0363100012180530",
+   "street": "Entrepotdok",
+   "numbers": [
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 13.4,
+   "ridgeM": 23.6,
+   "roofMaxM": 23.6,
+   "normal": [
+    -0.513,
+    -0.859
+   ],
+   "frontMidRD": [
+    123268.94,
+    486597.07
+   ]
+  },
+  {
+   "pandId": "0363100012180528",
+   "street": "Entrepotdok",
+   "numbers": [
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 15.7,
+   "ridgeM": 23.6,
+   "roofMaxM": 23.6,
+   "normal": [
+    -0.511,
+    -0.86
+   ],
+   "frontMidRD": [
+    123291.22,
+    486583.79
+   ]
+  },
+  {
+   "pandId": "0363100012180529",
+   "street": "Entrepotdok",
+   "numbers": [
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 39,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 16.3,
+   "ridgeM": 34.7,
+   "roofMaxM": 34.7,
+   "normal": [
+    -0.51,
+    -0.86
+   ],
+   "frontMidRD": [
+    123300.06,
+    486578.55
+   ]
+  },
+  {
+   "pandId": "0363100012170461",
+   "street": "Entrepotdok",
+   "numbers": [
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 25.1,
+   "eavesM": 13.2,
+   "ridgeM": 23.6,
+   "roofMaxM": 23.6,
+   "normal": [
+    -0.524,
+    -0.852
+   ],
+   "frontMidRD": [
+    123335.69,
+    486557.49
+   ]
+  },
+  {
+   "pandId": "0363100012180527",
+   "street": "Entrepotdok",
+   "numbers": [
+    221
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "No footprint edge faces Entrepotdok"
+  },
+  {
+   "pandId": "0363100012169282",
+   "street": "Geschutswerf",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95
+   ],
+   "otherStreets": {
+    "Entrepotdok": [
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     96
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1840,
+   "storeys3dbag": 4,
+   "units": 54,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 31.8,
+   "eavesM": 13.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 16,
+   "normal": [
+    0.859,
+    -0.512
+   ],
+   "frontMidRD": [
+    123207.19,
+    486652.41
+   ]
+  },
+  {
+   "pandId": "0363100012165818",
+   "street": "Geschutswerf",
+   "numbers": [
+    14,
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 5.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.859,
+    0.512
+   ],
+   "frontMidRD": [
+    123249.58,
+    486653.73
+   ]
+  },
+  {
+   "pandId": "0363100012181731",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 11.3,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.504,
+    0.864
+   ],
+   "frontMidRD": [
+    122685.39,
+    487030.05
+   ]
+  },
+  {
+   "pandId": "0363100012181225",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1725,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.3,
+   "eavesM": 5.5,
+   "ridgeM": 10.9,
+   "roofMaxM": 10.9,
+   "normal": [
+    -0.503,
+    -0.864
+   ],
+   "frontMidRD": [
+    122735.17,
+    487016.47
+   ]
+  },
+  {
+   "pandId": "0363100012181730",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 11.3,
+   "ridgeM": 14.6,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.5,
+    0.866
+   ],
+   "frontMidRD": [
+    122689.29,
+    487027.79
+   ]
+  },
+  {
+   "pandId": "0363100012169728",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    11,
+    13,
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1992,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 17.4,
+   "eavesM": 10.6,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.4,
+   "normal": [
+    -0.499,
+    -0.867
+   ],
+   "frontMidRD": [
+    122746.34,
+    487010.13
+   ]
+  },
+  {
+   "pandId": "0363100012181729",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 11.4,
+   "ridgeM": 14.6,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.493,
+    0.87
+   ],
+   "frontMidRD": [
+    122693.2,
+    487025.56
+   ]
+  },
+  {
+   "pandId": "0363100012181238",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1750,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 12,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.499,
+    0.866
+   ],
+   "frontMidRD": [
+    122697.11,
+    487023.32
+   ]
+  },
+  {
+   "pandId": "0363100012181239",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    16,
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1750,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9,
+   "eavesM": 12.9,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.502,
+    0.865
+   ],
+   "frontMidRD": [
+    122702.97,
+    487019.93
+   ]
+  },
+  {
+   "pandId": "0363100012181641",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 14.1,
+   "ridgeM": 14.2,
+   "roofMaxM": 18,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    122757.51,
+    487003.68
+   ]
+  },
+  {
+   "pandId": "0363100012181638",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 14.1,
+   "ridgeM": 14.6,
+   "roofMaxM": 16,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122764.26,
+    486999.83
+   ]
+  },
+  {
+   "pandId": "0363100012181233",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1750,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 12.8,
+   "ridgeM": 15.7,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.493,
+    0.87
+   ],
+   "frontMidRD": [
+    122708.84,
+    487016.55
+   ]
+  },
+  {
+   "pandId": "0363100012181639",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.8,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.492,
+    -0.87
+   ],
+   "frontMidRD": [
+    122769.48,
+    486996.78
+   ]
+  },
+  {
+   "pandId": "0363100012181232",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.486,
+    0.874
+   ],
+   "frontMidRD": [
+    122712.76,
+    487014.35
+   ]
+  },
+  {
+   "pandId": "0363100012181231",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1980,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 10.9,
+   "ridgeM": 13.9,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.493,
+    0.87
+   ],
+   "frontMidRD": [
+    122718.22,
+    487011.27
+   ]
+  },
+  {
+   "pandId": "0363100012181640",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.1,
+   "eavesM": 16.5,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.49,
+    -0.872
+   ],
+   "frontMidRD": [
+    122775.54,
+    486993.26
+   ]
+  },
+  {
+   "pandId": "0363100012181230",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    26,
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 14.7,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.496,
+    0.868
+   ],
+   "frontMidRD": [
+    122723.46,
+    487008.19
+   ]
+  },
+  {
+   "pandId": "0363100012181625",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ],
+   "otherStreets": {
+    "Nieuwevaart": [
+     99
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 21,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 24.4,
+   "eavesM": 17.5,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.2,
+   "normal": [
+    -0.493,
+    -0.87
+   ],
+   "frontMidRD": [
+    122790.11,
+    486985.03
+   ]
+  },
+  {
+   "pandId": "0363100012181228",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1865,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 10.2,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.49,
+    0.872
+   ],
+   "frontMidRD": [
+    122737.25,
+    487000.19
+   ]
+  },
+  {
+   "pandId": "0363100012181227",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 12.3,
+   "ridgeM": 15.7,
+   "roofMaxM": 16,
+   "normal": [
+    0.508,
+    0.862
+   ],
+   "frontMidRD": [
+    122740.7,
+    486998.12
+   ]
+  },
+  {
+   "pandId": "0363100012181226",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 13.4,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.497,
+    0.868
+   ],
+   "frontMidRD": [
+    122744.15,
+    486996.12
+   ]
+  },
+  {
+   "pandId": "0363100012181624",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    41,
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.1,
+   "eavesM": 10.3,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.7,
+   "normal": [
+    -0.516,
+    -0.856
+   ],
+   "frontMidRD": [
+    122806.4,
+    486975.73
+   ]
+  },
+  {
+   "pandId": "0363100012181224",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1877,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 13.3,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.493,
+    0.87
+   ],
+   "frontMidRD": [
+    122747.85,
+    486993.99
+   ]
+  },
+  {
+   "pandId": "0363100012169721",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1875,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 13.2,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.504,
+    0.864
+   ],
+   "frontMidRD": [
+    122751.76,
+    486991.73
+   ]
+  },
+  {
+   "pandId": "0363100012181714",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    45,
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 10.2,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.8,
+   "normal": [
+    -0.516,
+    -0.856
+   ],
+   "frontMidRD": [
+    122817.22,
+    486969.21
+   ]
+  },
+  {
+   "pandId": "0363100012169727",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1875,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.5,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.494,
+    0.869
+   ],
+   "frontMidRD": [
+    122755.66,
+    486989.44
+   ]
+  },
+  {
+   "pandId": "0363100012181636",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1881,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.489,
+    0.872
+   ],
+   "frontMidRD": [
+    122759.6,
+    486987.21
+   ]
+  },
+  {
+   "pandId": "0363100012181716",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 8.1,
+   "ridgeM": 11.1,
+   "roofMaxM": 11.1,
+   "normal": [
+    -0.51,
+    -0.86
+   ],
+   "frontMidRD": [
+    122825.95,
+    486964.19
+   ]
+  },
+  {
+   "pandId": "0363100012181637",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    50,
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9,
+   "eavesM": 11.7,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.504,
+    0.864
+   ],
+   "frontMidRD": [
+    122765.44,
+    486983.8
+   ]
+  },
+  {
+   "pandId": "0363100012181633",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 11.3,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.522,
+    0.853
+   ],
+   "frontMidRD": [
+    122771.24,
+    486980.39
+   ]
+  },
+  {
+   "pandId": "0363100012181256",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    55
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 21,
+   "eavesM": 7.3,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.51,
+    -0.86
+   ],
+   "frontMidRD": [
+    122883.76,
+    486930.12
+   ]
+  },
+  {
+   "pandId": "0363100012181632",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 11.5,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.49,
+    0.872
+   ],
+   "frontMidRD": [
+    122775.04,
+    486978.08
+   ]
+  },
+  {
+   "pandId": "0363100012181627",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 11.2,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.491,
+    0.871
+   ],
+   "frontMidRD": [
+    122778.57,
+    486976.15
+   ]
+  },
+  {
+   "pandId": "0363100012181252",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    59,
+    61,
+    63,
+    65
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1847,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 19.3,
+   "eavesM": 14.4,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    -0.511,
+    -0.859
+   ],
+   "frontMidRD": [
+    122902.02,
+    486919.24
+   ]
+  },
+  {
+   "pandId": "0363100012181628",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 11.3,
+   "ridgeM": 14,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.491,
+    0.871
+   ],
+   "frontMidRD": [
+    122781.74,
+    486974.37
+   ]
+  },
+  {
+   "pandId": "0363100012181629",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 11.7,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.49,
+    0.872
+   ],
+   "frontMidRD": [
+    122786.49,
+    486971.69
+   ]
+  },
+  {
+   "pandId": "0363100012181630",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1910,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 12.6,
+   "ridgeM": 14.9,
+   "roofMaxM": 15,
+   "normal": [
+    0.498,
+    0.867
+   ],
+   "frontMidRD": [
+    122791.2,
+    486968.97
+   ]
+  },
+  {
+   "pandId": "0363100012181253",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.7,
+   "eavesM": 16.4,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.51,
+    -0.86
+   ],
+   "frontMidRD": [
+    122916.58,
+    486910.47
+   ]
+  },
+  {
+   "pandId": "0363100012181631",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 12,
+   "ridgeM": 12.1,
+   "roofMaxM": 12,
+   "normal": [
+    0.489,
+    0.873
+   ],
+   "frontMidRD": [
+    122794.65,
+    486967.02
+   ]
+  },
+  {
+   "pandId": "0363100012181254",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    69
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.1,
+   "eavesM": 14,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.51,
+    -0.86
+   ],
+   "frontMidRD": [
+    122931.08,
+    486901.82
+   ]
+  },
+  {
+   "pandId": "0363100012181635",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 12,
+   "ridgeM": 14.2,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.498,
+    0.867
+   ],
+   "frontMidRD": [
+    122798.38,
+    486964.9
+   ]
+  },
+  {
+   "pandId": "0363100012180510",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    71,
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "logiesfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 19.1,
+   "eavesM": 9.7,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    122975.19,
+    486875.88
+   ]
+  },
+  {
+   "pandId": "0363100012181634",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 9.9,
+   "ridgeM": 13.1,
+   "roofMaxM": 13.1,
+   "normal": [
+    0.487,
+    0.873
+   ],
+   "frontMidRD": [
+    122801.91,
+    486962.9
+   ]
+  },
+  {
+   "pandId": "0363100012169722",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.8,
+   "eavesM": 10.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.501,
+    0.865
+   ],
+   "frontMidRD": [
+    122824.97,
+    486949.62
+   ]
+  },
+  {
+   "pandId": "0363100012180511",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1868,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 7.4,
+   "ridgeM": 9.9,
+   "roofMaxM": 9.9,
+   "normal": [
+    -0.518,
+    -0.855
+   ],
+   "frontMidRD": [
+    122985.43,
+    486869.95
+   ]
+  },
+  {
+   "pandId": "0363100012181556",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    80,
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.9,
+   "eavesM": 12.7,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.483,
+    0.875
+   ],
+   "frontMidRD": [
+    122834.43,
+    486944.27
+   ]
+  },
+  {
+   "pandId": "0363100012180980",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    81,
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1868,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 16,
+   "ridgeM": 17.2,
+   "roofMaxM": 17,
+   "normal": [
+    -0.516,
+    -0.856
+   ],
+   "frontMidRD": [
+    122990.68,
+    486866.78
+   ]
+  },
+  {
+   "pandId": "0363100012181557",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    84,
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.8,
+   "eavesM": 9.1,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    122845.05,
+    486937.93
+   ]
+  },
+  {
+   "pandId": "0363100012180981",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1913,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 11.1,
+   "ridgeM": 14,
+   "roofMaxM": 14,
+   "normal": [
+    -0.516,
+    -0.856
+   ],
+   "frontMidRD": [
+    122996,
+    486863.57
+   ]
+  },
+  {
+   "pandId": "0363100012180508",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1914,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 10.8,
+   "ridgeM": 13.8,
+   "roofMaxM": 13.8,
+   "normal": [
+    -0.517,
+    -0.856
+   ],
+   "frontMidRD": [
+    123000.02,
+    486861.15
+   ]
+  },
+  {
+   "pandId": "0363100012170234",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    88,
+    90
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 9.1,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    122853.4,
+    486933.05
+   ]
+  },
+  {
+   "pandId": "0363100012180982",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    89,
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1907,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 11.1,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.516,
+    -0.856
+   ],
+   "frontMidRD": [
+    123004.94,
+    486858.18
+   ]
+  },
+  {
+   "pandId": "0363100012181258",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    92,
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 9,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    122861.6,
+    486928.24
+   ]
+  },
+  {
+   "pandId": "0363100012180979",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    95
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 10.6,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.516,
+    -0.856
+   ],
+   "frontMidRD": [
+    123010.05,
+    486855.1
+   ]
+  },
+  {
+   "pandId": "0363100012181259",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    96,
+    98
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 9,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    122869.81,
+    486923.44
+   ]
+  },
+  {
+   "pandId": "0363100012170335",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    97,
+    99,
+    101,
+    103,
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1777,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 7.7,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.2,
+   "normal": [
+    -0.519,
+    -0.855
+   ],
+   "frontMidRD": [
+    123019.91,
+    486849.19
+   ]
+  },
+  {
+   "pandId": "0363100012181257",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    100,
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 9.1,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    122878.02,
+    486918.64
+   ]
+  },
+  {
+   "pandId": "0363100012181255",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    104,
+    106
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.6,
+   "eavesM": 9.1,
+   "ridgeM": 13.1,
+   "roofMaxM": 13.1,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    122886.25,
+    486913.82
+   ]
+  },
+  {
+   "pandId": "0363100012170334",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    107,
+    109,
+    111,
+    113,
+    115,
+    117
+   ],
+   "otherStreets": {
+    "Overhaalsgang": [
+     1
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 13.5,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.506,
+    -0.863
+   ],
+   "frontMidRD": [
+    123026.57,
+    486845.22
+   ]
+  },
+  {
+   "pandId": "0363100012181261",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    108,
+    110
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 34,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 38,
+   "eavesM": 15,
+   "ridgeM": 20.4,
+   "roofMaxM": 20.3,
+   "normal": [
+    0.507,
+    0.862
+   ],
+   "frontMidRD": [
+    122906.75,
+    486901.81
+   ]
+  },
+  {
+   "pandId": "0363100012181251",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    112,
+    114
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1828,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.9,
+   "eavesM": 8.9,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.51,
+    0.86
+   ],
+   "frontMidRD": [
+    122927.02,
+    486889.69
+   ]
+  },
+  {
+   "pandId": "0363100012181250",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    116,
+    118
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1828,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.51,
+    0.86
+   ],
+   "frontMidRD": [
+    122935.42,
+    486884.84
+   ]
+  },
+  {
+   "pandId": "0363100012170283",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    119
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 16.2,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.512,
+    -0.859
+   ],
+   "frontMidRD": [
+    123036.75,
+    486839.49
+   ]
+  },
+  {
+   "pandId": "0363100012181260",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    120,
+    122
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1828,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.509,
+    0.861
+   ],
+   "frontMidRD": [
+    122943.61,
+    486879.99
+   ]
+  },
+  {
+   "pandId": "0363100012180504",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    123
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 16,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    123040.8,
+    486837.11
+   ]
+  },
+  {
+   "pandId": "0363100012170281",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    124,
+    126
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.508,
+    0.862
+   ],
+   "frontMidRD": [
+    122951.8,
+    486875.15
+   ]
+  },
+  {
+   "pandId": "0363100012170285",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    125
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1863,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 13.4,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.512,
+    -0.859
+   ],
+   "frontMidRD": [
+    123045.42,
+    486834.4
+   ]
+  },
+  {
+   "pandId": "0363100012170340",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    127
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1883,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.498,
+    -0.867
+   ],
+   "frontMidRD": [
+    123050.07,
+    486831.68
+   ]
+  },
+  {
+   "pandId": "0363100012180975",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    128,
+    130
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.508,
+    0.862
+   ],
+   "frontMidRD": [
+    122960.01,
+    486870.32
+   ]
+  },
+  {
+   "pandId": "0363100012180615",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 12.9,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    123054.79,
+    486828.95
+   ]
+  },
+  {
+   "pandId": "0363100012180616",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 13.4,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    -0.508,
+    -0.862
+   ],
+   "frontMidRD": [
+    123059.44,
+    486826.22
+   ]
+  },
+  {
+   "pandId": "0363100012180976",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    132,
+    134
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.508,
+    0.862
+   ],
+   "frontMidRD": [
+    122968.21,
+    486865.49
+   ]
+  },
+  {
+   "pandId": "0363100012180617",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    133
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1865,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 13.1,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    123064.05,
+    486823.5
+   ]
+  },
+  {
+   "pandId": "0363100012170336",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    136,
+    138
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.513,
+    0.858
+   ],
+   "frontMidRD": [
+    122976.4,
+    486860.63
+   ]
+  },
+  {
+   "pandId": "0363100012180620",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    139
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1881,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 14.9,
+   "ridgeM": 16,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    123068.22,
+    486821.05
+   ]
+  },
+  {
+   "pandId": "0363100012170337",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    140,
+    142
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.513,
+    0.858
+   ],
+   "frontMidRD": [
+    122984.57,
+    486855.74
+   ]
+  },
+  {
+   "pandId": "0363100012180621",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 14.9,
+   "ridgeM": 15,
+   "roofMaxM": 15,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    123072.09,
+    486818.79
+   ]
+  },
+  {
+   "pandId": "0363100012169227",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    143,
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1921,
+   "storeys3dbag": 0,
+   "units": 35,
+   "groundUses": [
+    "industriefunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 19.5,
+   "eavesM": 15.9,
+   "ridgeM": 23.4,
+   "roofMaxM": 23.4,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    123094.21,
+    486805.87
+   ]
+  },
+  {
+   "pandId": "0363100012180614",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.9,
+   "ridgeM": 15,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.508,
+    -0.861
+   ],
+   "frontMidRD": [
+    123084.48,
+    486812.05
+   ]
+  },
+  {
+   "pandId": "0363100012180622",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 15,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.504,
+    -0.864
+   ],
+   "frontMidRD": [
+    123076.09,
+    486816.34
+   ]
+  },
+  {
+   "pandId": "0363100012180623",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1882,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15,
+   "ridgeM": 15.1,
+   "roofMaxM": 15,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    123079.92,
+    486814.21
+   ]
+  },
+  {
+   "pandId": "0363100012170284",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    144,
+    146
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 13.7,
+   "normal": [
+    0.513,
+    0.858
+   ],
+   "frontMidRD": [
+    122992.73,
+    486850.86
+   ]
+  },
+  {
+   "pandId": "0363100012570014",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2024,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.6,
+   "eavesM": 3.7,
+   "ridgeM": 4.3,
+   "roofMaxM": 4,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    123116.93,
+    486792.65
+   ]
+  },
+  {
+   "pandId": "0363100012170270",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    147
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1867,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 9,
+   "eavesM": 4.2,
+   "ridgeM": 7,
+   "roofMaxM": 7,
+   "normal": [
+    -0.504,
+    -0.864
+   ],
+   "frontMidRD": [
+    123152.21,
+    486772.45
+   ]
+  },
+  {
+   "pandId": "0363100012180686",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    147,
+    149
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1853,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.7,
+   "eavesM": 6.5,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    123165.98,
+    486764.34
+   ]
+  },
+  {
+   "pandId": "0363100012180505",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    148,
+    150
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.6,
+   "eavesM": 8.9,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.516,
+    0.856
+   ],
+   "frontMidRD": [
+    123000.94,
+    486845.93
+   ]
+  },
+  {
+   "pandId": "0363100012180684",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    151,
+    155
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1875,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 17.5,
+   "eavesM": 7.2,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.503,
+    -0.864
+   ],
+   "frontMidRD": [
+    123179.85,
+    486756.17
+   ]
+  },
+  {
+   "pandId": "0363100012180506",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.4,
+   "eavesM": 8.7,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.6,
+   "normal": [
+    0.504,
+    0.864
+   ],
+   "frontMidRD": [
+    123014.86,
+    486837.77
+   ]
+  },
+  {
+   "pandId": "0363100012170269",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    157
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.9,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.503,
+    -0.864
+   ],
+   "frontMidRD": [
+    123189.86,
+    486750.28
+   ]
+  },
+  {
+   "pandId": "0363100012170268",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    159
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1850,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.5,
+   "ridgeM": 19.4,
+   "roofMaxM": 19.6,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    123195.02,
+    486747.34
+   ]
+  },
+  {
+   "pandId": "0363100012170267",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    161
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1863,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.9,
+   "ridgeM": 19.5,
+   "roofMaxM": 19.6,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    123201.84,
+    486743.39
+   ]
+  },
+  {
+   "pandId": "0363100012170872",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    163
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1876,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15.1,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.503,
+    -0.864
+   ],
+   "frontMidRD": [
+    123206.85,
+    486740.48
+   ]
+  },
+  {
+   "pandId": "0363100012170871",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    165,
+    167
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1956,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 13.9,
+   "ridgeM": 14,
+   "roofMaxM": 13.9,
+   "normal": [
+    -0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    123215.12,
+    486738.68
+   ]
+  },
+  {
+   "pandId": "0363100012180683",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    169
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1870,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 11.9,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.497,
+    -0.868
+   ],
+   "frontMidRD": [
+    123221.76,
+    486734.89
+   ]
+  },
+  {
+   "pandId": "0363100012180501",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    170,
+    172,
+    174,
+    176,
+    178,
+    180
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 11.7,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.7,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    123024.48,
+    486827.31
+   ]
+  },
+  {
+   "pandId": "0363100012170271",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    171,
+    173,
+    175
+   ],
+   "otherStreets": {
+    "Kruithuisstraat": [
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23
+    ]
+   },
+   "side": "odd",
+   "builtYear": 2001,
+   "storeys3dbag": 5,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "kantoorfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 14.9,
+   "eavesM": 16.3,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    -0.497,
+    -0.867
+   ],
+   "frontMidRD": [
+    123230.23,
+    486730.04
+   ]
+  },
+  {
+   "pandId": "0363100012170272",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    179,
+    181,
+    183,
+    185,
+    187,
+    189
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "kantoorfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 19.9,
+   "eavesM": 18.2,
+   "ridgeM": 21.4,
+   "roofMaxM": 21.5,
+   "normal": [
+    -0.512,
+    -0.859
+   ],
+   "frontMidRD": [
+    123245.25,
+    486721.25
+   ]
+  },
+  {
+   "pandId": "0363100012180503",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    182,
+    184,
+    186,
+    188,
+    190,
+    192
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 11.6,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.6,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    123034.31,
+    486819.2
+   ]
+  },
+  {
+   "pandId": "0363100012180502",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    194,
+    196,
+    198,
+    200,
+    202,
+    204
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 11.6,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.6,
+   "normal": [
+    0.505,
+    0.863
+   ],
+   "frontMidRD": [
+    123043.88,
+    486813.61
+   ]
+  },
+  {
+   "pandId": "0363100012180626",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    206,
+    208,
+    210,
+    212
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 11.5,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.5,
+   "normal": [
+    0.503,
+    0.864
+   ],
+   "frontMidRD": [
+    123066.74,
+    486805.02
+   ]
+  },
+  {
+   "pandId": "0363100012180619",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    214,
+    216,
+    218,
+    220
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 11.5,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.5,
+   "normal": [
+    0.503,
+    0.864
+   ],
+   "frontMidRD": [
+    123076.38,
+    486799.52
+   ]
+  },
+  {
+   "pandId": "0363100012251313",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    400
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1903,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 47.7,
+   "eavesM": 15.1,
+   "ridgeM": 23.4,
+   "roofMaxM": 27.5,
+   "normal": [
+    0.514,
+    0.858
+   ],
+   "frontMidRD": [
+    123290.36,
+    486675.64
+   ]
+  },
+  {
+   "pandId": "0363100012170465",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    401
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1982,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 16.2,
+   "ridgeM": 20.1,
+   "roofMaxM": 21.8,
+   "normal": [
+    -0.511,
+    -0.86
+   ],
+   "frontMidRD": [
+    123377.01,
+    486643.69
+   ]
+  },
+  {
+   "pandId": "0363100012170466",
+   "street": "Hoogte Kadijk",
+   "numbers": [
+    405
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1908,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 2.3,
+   "eavesM": 3.1,
+   "ridgeM": 4.4,
+   "roofMaxM": 4.3,
+   "normal": [
+    -0.631,
+    -0.776
+   ],
+   "frontMidRD": [
+    123427.68,
+    486634.53
+   ]
+  },
+  {
+   "pandId": "0363100012181488",
+   "street": "Kadijksplein",
+   "numbers": [
+    1,
+    2,
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 19,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.6,
+   "eavesM": 11.6,
+   "ridgeM": 13.8,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.68,
+    0.733
+   ],
+   "frontMidRD": [
+    122620.11,
+    487021.9
+   ]
+  },
+  {
+   "pandId": "0363100012181490",
+   "street": "Kadijksplein",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1850,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 2.9,
+   "eavesM": 4.8,
+   "ridgeM": 7.2,
+   "roofMaxM": 7.2,
+   "normal": [
+    -0.333,
+    0.943
+   ],
+   "frontMidRD": [
+    122629.53,
+    487015.32
+   ]
+  },
+  {
+   "pandId": "0363100012170737",
+   "street": "Kadijksplein",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 10.2,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.728,
+    0.686
+   ],
+   "frontMidRD": [
+    122642.18,
+    487022.28
+   ]
+  },
+  {
+   "pandId": "0363100012170744",
+   "street": "Kadijksplein",
+   "numbers": [
+    6,
+    7
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1873,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.4,
+   "eavesM": 14.4,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.718,
+    0.696
+   ],
+   "frontMidRD": [
+    122647.27,
+    487027.72
+   ]
+  },
+  {
+   "pandId": "0363100012181149",
+   "street": "Kadijksplein",
+   "numbers": [
+    8,
+    9
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1725,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.8,
+   "eavesM": 11.8,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.726,
+    0.688
+   ],
+   "frontMidRD": [
+    122653.16,
+    487034.01
+   ]
+  },
+  {
+   "pandId": "0363100012181734",
+   "street": "Kadijksplein",
+   "numbers": [
+    10,
+    11,
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1725,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 8.2,
+   "eavesM": 14.8,
+   "ridgeM": 17,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.51,
+    0.86
+   ],
+   "frontMidRD": [
+    122665.63,
+    487041.61
+   ]
+  },
+  {
+   "pandId": "0363100012181732",
+   "street": "Kadijksplein",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1886,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.2,
+   "ridgeM": 16.1,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.49,
+    0.872
+   ],
+   "frontMidRD": [
+    122671.11,
+    487038.41
+   ]
+  },
+  {
+   "pandId": "0363100012181733",
+   "street": "Kadijksplein",
+   "numbers": [
+    15,
+    16
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "logiesfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 12.2,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.511,
+    0.86
+   ],
+   "frontMidRD": [
+    122678.26,
+    487034.24
+   ]
+  },
+  {
+   "pandId": "0363100012164985",
+   "street": "Kadijksplein",
+   "numbers": [
+    17,
+    18
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1856,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "onderwijsfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 36.9,
+   "eavesM": 18.6,
+   "ridgeM": 24.2,
+   "roofMaxM": 24.2,
+   "normal": [
+    -0.861,
+    0.509
+   ],
+   "frontMidRD": [
+    122702.38,
+    487062.98
+   ]
+  },
+  {
+   "pandId": "0363100012169284",
+   "street": "Kruithuisstraat",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156
+   ],
+   "otherStreets": {
+    "Hoogte Kadijk": [
+     191,
+     193,
+     195,
+     197,
+     201,
+     203,
+     205,
+     207,
+     209,
+     211,
+     213,
+     215,
+     217,
+     219,
+     221,
+     223,
+     225,
+     227,
+     229,
+     231,
+     233,
+     235,
+     237,
+     239,
+     241,
+     243,
+     245,
+     247,
+     249
+    ]
+   },
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 0,
+   "units": 106,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "industriefunctie",
+    "kantoorfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 32.9,
+   "eavesM": 2.9,
+   "ridgeM": 30,
+   "roofMaxM": 30.1,
+   "normal": [
+    0.507,
+    0.862
+   ],
+   "frontMidRD": [
+    123322.83,
+    486741.65
+   ]
+  },
+  {
+   "pandId": "0363100012180688",
+   "street": "Kruithuisstraat",
+   "numbers": [
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1843,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 25,
+   "eavesM": 7.9,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.874,
+    -0.486
+   ],
+   "frontMidRD": [
+    123215.35,
+    486796.81
+   ]
+  },
+  {
+   "pandId": "0363100012170745",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    1,
+    2
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1953,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 11.5,
+   "ridgeM": 13.7,
+   "roofMaxM": 14.1,
+   "normal": [
+    -0.493,
+    -0.87
+   ],
+   "frontMidRD": [
+    122652.77,
+    487013.18
+   ]
+  },
+  {
+   "pandId": "0363100012181148",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    3,
+    4
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1916,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 12.8,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.484,
+    -0.875
+   ],
+   "frontMidRD": [
+    122659.39,
+    487009.39
+   ]
+  },
+  {
+   "pandId": "0363100012181235",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1870,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 9.7,
+   "ridgeM": 13,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.494,
+    -0.87
+   ],
+   "frontMidRD": [
+    122665.32,
+    487005.93
+   ]
+  },
+  {
+   "pandId": "0363100012181236",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1903,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 9.5,
+   "ridgeM": 9.5,
+   "roofMaxM": 9.6,
+   "normal": [
+    -0.511,
+    -0.859
+   ],
+   "frontMidRD": [
+    122669.61,
+    487003.45
+   ]
+  },
+  {
+   "pandId": "0363100012181237",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1715,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 8,
+   "ridgeM": 11,
+   "roofMaxM": 11,
+   "normal": [
+    -0.49,
+    -0.872
+   ],
+   "frontMidRD": [
+    122673.06,
+    487001.42
+   ]
+  },
+  {
+   "pandId": "0363100012181728",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1715,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 8.2,
+   "ridgeM": 11.1,
+   "roofMaxM": 11.1,
+   "normal": [
+    -0.517,
+    -0.856
+   ],
+   "frontMidRD": [
+    122676.56,
+    486999.35
+   ]
+  },
+  {
+   "pandId": "0363100012181727",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1715,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 8.6,
+   "ridgeM": 10.8,
+   "roofMaxM": 9.6,
+   "normal": [
+    -0.488,
+    -0.873
+   ],
+   "frontMidRD": [
+    122680.02,
+    486997.34
+   ]
+  },
+  {
+   "pandId": "0363100012181726",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    10,
+    11,
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1831,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 12.2,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.504,
+    -0.863
+   ],
+   "frontMidRD": [
+    122686.17,
+    486993.79
+   ]
+  },
+  {
+   "pandId": "0363100012181725",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    13,
+    14
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.8,
+   "eavesM": 12.2,
+   "ridgeM": 12.6,
+   "roofMaxM": 12.2,
+   "normal": [
+    -0.504,
+    -0.864
+   ],
+   "frontMidRD": [
+    122694.82,
+    486988.75
+   ]
+  },
+  {
+   "pandId": "0363100012181234",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 10.1,
+   "ridgeM": 13.1,
+   "roofMaxM": 13.1,
+   "normal": [
+    -0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122700.81,
+    486985.26
+   ]
+  },
+  {
+   "pandId": "0363100012181147",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1873,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 10.4,
+   "ridgeM": 13.2,
+   "roofMaxM": 13.2,
+   "normal": [
+    -0.502,
+    -0.865
+   ],
+   "frontMidRD": [
+    122704.27,
+    486983.25
+   ]
+  },
+  {
+   "pandId": "0363100012181146",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {
+    "Hoogte Kadijk": [
+     30,
+     32
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 10.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.499,
+    -0.867
+   ],
+   "frontMidRD": [
+    122708.15,
+    486981.01
+   ]
+  },
+  {
+   "pandId": "0363100012181150",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    20,
+    21
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1992,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie",
+    "sportfunctie"
+   ],
+   "frontWidthM": 9.1,
+   "eavesM": 12.8,
+   "ridgeM": 13,
+   "roofMaxM": 12.8,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    122723.89,
+    486971.91
+   ]
+  },
+  {
+   "pandId": "0363100012181642",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 10.8,
+   "ridgeM": 13.4,
+   "roofMaxM": 13.5,
+   "normal": [
+    -0.494,
+    -0.87
+   ],
+   "frontMidRD": [
+    122757.77,
+    486952.4
+   ]
+  },
+  {
+   "pandId": "0363100012169726",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    32,
+    33,
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.2,
+   "eavesM": 12.3,
+   "ridgeM": 12.6,
+   "roofMaxM": 12.3,
+   "normal": [
+    -0.502,
+    -0.865
+   ],
+   "frontMidRD": [
+    122766.5,
+    486947.35
+   ]
+  },
+  {
+   "pandId": "0363100012169724",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    35,
+    36,
+    37
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1992,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.2,
+   "eavesM": 11.2,
+   "ridgeM": 11.8,
+   "roofMaxM": 12.2,
+   "normal": [
+    -0.501,
+    -0.865
+   ],
+   "frontMidRD": [
+    122791.65,
+    486932.83
+   ]
+  },
+  {
+   "pandId": "0363100012181551",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    41,
+    42
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "gezondheidszorgfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 7.3,
+   "ridgeM": 7.6,
+   "roofMaxM": 7.4,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    122818.87,
+    486916.95
+   ]
+  },
+  {
+   "pandId": "0363100012181558",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2001,
+   "storeys3dbag": 3,
+   "units": 8,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 7.2,
+   "ridgeM": 7.4,
+   "roofMaxM": 7.3,
+   "normal": [
+    -0.505,
+    -0.863
+   ],
+   "frontMidRD": [
+    122827.45,
+    486911.93
+   ]
+  },
+  {
+   "pandId": "0363100012239313",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 7.1,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.2,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    122839.55,
+    486904.65
+   ]
+  },
+  {
+   "pandId": "0363100012239314",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie,industriefunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 7.1,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.506,
+    -0.862
+   ],
+   "frontMidRD": [
+    122843.7,
+    486902.11
+   ]
+  },
+  {
+   "pandId": "0363100012239315",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    53
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie,industriefunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 7.1,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    122847.8,
+    486899.7
+   ]
+  },
+  {
+   "pandId": "0363100012239316",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie,industriefunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 7,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    122851.91,
+    486897.29
+   ]
+  },
+  {
+   "pandId": "0363100012239317",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    55
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie,industriefunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 7.1,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    122856.02,
+    486894.87
+   ]
+  },
+  {
+   "pandId": "0363100012239318",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie,industriefunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 7.1,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    122860.13,
+    486892.46
+   ]
+  },
+  {
+   "pandId": "0363100012239319",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    57
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 7,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.506,
+    -0.862
+   ],
+   "frontMidRD": [
+    122864.24,
+    486890.04
+   ]
+  },
+  {
+   "pandId": "0363100012239320",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 7.1,
+   "ridgeM": 7.4,
+   "roofMaxM": 7.2,
+   "normal": [
+    -0.507,
+    -0.862
+   ],
+   "frontMidRD": [
+    122870.4,
+    486886.41
+   ]
+  },
+  {
+   "pandId": "0363100012180618",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1984,
+   "storeys3dbag": 5,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.3,
+   "eavesM": 14.4,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.503,
+    -0.864
+   ],
+   "frontMidRD": [
+    123081.5,
+    486787.08
+   ]
+  },
+  {
+   "pandId": "0363100012170339",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 5,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 21.7,
+   "eavesM": 11.5,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.865,
+    0.503
+   ],
+   "frontMidRD": [
+    123073.67,
+    486763.37
+   ]
+  },
+  {
+   "pandId": "0363100012170338",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ],
+   "otherStreets": {
+    "Entrepotdoksluis": [
+     4
+    ]
+   },
+   "side": "even",
+   "builtYear": 1984,
+   "storeys3dbag": 5,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.4,
+   "eavesM": 14.8,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.864,
+    0.503
+   ],
+   "frontMidRD": [
+    123052.41,
+    486742.1
+   ]
+  },
+  {
+   "pandId": "0363100012181559",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    142
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 12.5,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.492,
+    0.871
+   ],
+   "frontMidRD": [
+    122837.34,
+    486884.48
+   ]
+  },
+  {
+   "pandId": "0363100012181546",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 15.5,
+   "ridgeM": 16,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.503,
+    0.864
+   ],
+   "frontMidRD": [
+    122832.06,
+    486887.4
+   ]
+  },
+  {
+   "pandId": "0363100012181544",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    144
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 15.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.503,
+    0.864
+   ],
+   "frontMidRD": [
+    122826.87,
+    486890.42
+   ]
+  },
+  {
+   "pandId": "0363100012181549",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.503,
+    0.864
+   ],
+   "frontMidRD": [
+    122821.64,
+    486893.47
+   ]
+  },
+  {
+   "pandId": "0363100012181548",
+   "street": "Laagte Kadijk",
+   "numbers": [
+    146
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.5,
+   "ridgeM": 16,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.503,
+    0.864
+   ],
+   "frontMidRD": [
+    122816.4,
+    486896.52
+   ]
+  },
+  {
+   "pandId": "0363100012170235",
+   "street": "Matrozenhof",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 9.3,
+   "ridgeM": 12.7,
+   "roofMaxM": 13.5,
+   "normal": [
+    0.849,
+    -0.528
+   ],
+   "frontMidRD": [
+    122870.92,
+    486944.03
+   ]
+  },
+  {
+   "pandId": "0363100012170233",
+   "street": "Matrozenhof",
+   "numbers": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.1,
+   "eavesM": 16.6,
+   "ridgeM": 17,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.86,
+    0.51
+   ],
+   "frontMidRD": [
+    122882.21,
+    486948.11
+   ]
+  },
+  {
+   "pandId": "0363100012169725",
+   "street": "Matrozenhof",
+   "numbers": [
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147
+   ],
+   "otherStreets": {
+    "Hoogte Kadijk": [
+     51,
+     53
+    ],
+    "Nieuwevaart": [
+     116
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 72,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 61.5,
+   "eavesM": 19.4,
+   "ridgeM": 20.4,
+   "roofMaxM": 20.9,
+   "normal": [
+    0.826,
+    -0.563
+   ],
+   "frontMidRD": [
+    122871.37,
+    486972.89
+   ]
+  },
+  {
+   "pandId": "0363100012164983",
+   "street": "Matrozenhof",
+   "numbers": [
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.3,
+   "eavesM": 16.6,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.86,
+    0.51
+   ],
+   "frontMidRD": [
+    122889.46,
+    486960.34
+   ]
+  },
+  {
+   "pandId": "0363100012181262",
+   "street": "Matrozenhof",
+   "numbers": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 13,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 15.1,
+   "ridgeM": 18.1,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.519,
+    0.855
+   ],
+   "frontMidRD": [
+    122907.2,
+    486982.52
+   ]
+  },
+  {
+   "pandId": "0363100012169730",
+   "street": "Nieuwevaart",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1869,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 47.6,
+   "eavesM": 19.1,
+   "ridgeM": 23.4,
+   "roofMaxM": 23.6,
+   "normal": [
+    0.481,
+    0.877
+   ],
+   "frontMidRD": [
+    122784.36,
+    487052.32
+   ]
+  },
+  {
+   "pandId": "0363100012181712",
+   "street": "Nieuwevaart",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 18.6,
+   "ridgeM": 19.1,
+   "roofMaxM": 19,
+   "normal": [
+    0.463,
+    0.886
+   ],
+   "frontMidRD": [
+    122807.86,
+    487039.42
+   ]
+  },
+  {
+   "pandId": "0363100012181713",
+   "street": "Nieuwevaart",
+   "numbers": [
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1999,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 16,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    0.485,
+    0.874
+   ],
+   "frontMidRD": [
+    122813.01,
+    487036.54
+   ]
+  },
+  {
+   "pandId": "0363100012181626",
+   "street": "Nieuwevaart",
+   "numbers": [
+    95,
+    96
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1999,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.3,
+   "eavesM": 13.5,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    0.634,
+    0.773
+   ],
+   "frontMidRD": [
+    122799.64,
+    487018.17
+   ]
+  },
+  {
+   "pandId": "0363100012181623",
+   "street": "Nieuwevaart",
+   "numbers": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 11.2,
+   "ridgeM": 14.1,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.563,
+    0.827
+   ],
+   "frontMidRD": [
+    122839.36,
+    487021.97
+   ]
+  },
+  {
+   "pandId": "0363100012169729",
+   "street": "Nieuwevaart",
+   "numbers": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.8,
+   "eavesM": 13.9,
+   "ridgeM": 14.1,
+   "roofMaxM": 13.9,
+   "normal": [
+    0.501,
+    0.866
+   ],
+   "frontMidRD": [
+    122853.42,
+    487011.7
+   ]
+  },
+  {
+   "pandId": "0363100012181263",
+   "street": "Nieuwevaart",
+   "numbers": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.3,
+   "eavesM": 13.6,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.51,
+    0.86
+   ],
+   "frontMidRD": [
+    122930.27,
+    486987.45
+   ]
+  },
+  {
+   "pandId": "0363100012170342",
+   "street": "Nieuwevaart",
+   "numbers": [
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.4,
+   "eavesM": 16.5,
+   "ridgeM": 17.4,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.511,
+    0.86
+   ],
+   "frontMidRD": [
+    122949.94,
+    486975.76
+   ]
+  },
+  {
+   "pandId": "0363100012180984",
+   "street": "Nieuwevaart",
+   "numbers": [
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.7,
+   "eavesM": 16.4,
+   "ridgeM": 17.2,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.511,
+    0.86
+   ],
+   "frontMidRD": [
+    122962.44,
+    486968.33
+   ]
+  },
+  {
+   "pandId": "0363100012180973",
+   "street": "Nieuwevaart",
+   "numbers": [
+    200
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 12.8,
+   "ridgeM": 15,
+   "roofMaxM": 14.9,
+   "normal": [
+    0.512,
+    0.859
+   ],
+   "frontMidRD": [
+    123025.6,
+    486912.49
+   ]
+  },
+  {
+   "pandId": "0363100012180509",
+   "street": "Nieuwevaart",
+   "numbers": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 17.7,
+   "eavesM": 15.4,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.512,
+    0.859
+   ],
+   "frontMidRD": [
+    123035.54,
+    486906.56
+   ]
+  },
+  {
+   "pandId": "0363100012180978",
+   "street": "Overhaalsgang",
+   "numbers": [
+    3,
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 5.7,
+   "ridgeM": 6.1,
+   "roofMaxM": 5.9,
+   "normal": [
+    0.86,
+    -0.511
+   ],
+   "frontMidRD": [
+    123045.98,
+    486873.96
+   ]
+  },
+  {
+   "pandId": "0363100012180629",
+   "street": "Overhaalsgang",
+   "numbers": [
+    4,
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 5.8,
+   "ridgeM": 11.4,
+   "roofMaxM": 5.9,
+   "normal": [
+    -0.86,
+    0.51
+   ],
+   "frontMidRD": [
+    123053.35,
+    486869.68
+   ]
+  },
+  {
+   "pandId": "0363100012169166",
+   "street": "Overhaalsgang",
+   "numbers": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 13,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 11.3,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.859,
+    -0.511
+   ],
+   "frontMidRD": [
+    123049.82,
+    486880.42
+   ]
+  },
+  {
+   "pandId": "0363100012180631",
+   "street": "Overhaalsgang",
+   "numbers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 13,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 11.4,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.861,
+    0.509
+   ],
+   "frontMidRD": [
+    123057.21,
+    486876
+   ]
+  },
+  {
+   "pandId": "0363100012180630",
+   "street": "Overhaalsgang",
+   "numbers": [
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "No footprint edge faces Overhaalsgang"
+  },
+  {
+   "pandId": "0363100012185993",
+   "street": "Prins Hendrikkade",
+   "numbers": [
+    602
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "logiesfunctie"
+   ],
+   "factsError": "No footprint edge faces Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012181502",
+   "street": "Sarphatistraat",
+   "numbers": [
+    221,
+    223
+   ],
+   "otherStreets": {
+    "Hoogte Kadijk": [
+     410,
+     412,
+     414,
+     416,
+     418
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1992,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 9.4,
+   "ridgeM": 19.3,
+   "roofMaxM": 19.3,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    123413.84,
+    486612.33
+   ]
+  },
+  {
+   "pandId": "0363100012170467",
+   "street": "Sarphatistraat",
+   "numbers": [
+    225
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1982,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 20.8,
+   "eavesM": 3.8,
+   "ridgeM": 5.5,
+   "roofMaxM": 5.5,
+   "normal": [
+    0.597,
+    -0.802
+   ],
+   "frontMidRD": [
+    123462.82,
+    486641.34
+   ]
+  },
+  {
+   "pandId": "0363100012181550",
+   "street": "Tussen Kadijken",
+   "numbers": [
+    2,
+    4,
+    6
+   ],
+   "otherStreets": {
+    "Laagte Kadijk": [
+     39,
+     41
+    ]
+   },
+   "side": "even",
+   "builtYear": 1930,
+   "storeys3dbag": 3,
+   "units": 11,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 7.9,
+   "ridgeM": 11.5,
+   "roofMaxM": 11.5,
+   "normal": [
+    -0.861,
+    0.508
+   ],
+   "frontMidRD": [
+    122808.18,
+    486929.62
+   ]
+  },
+  {
+   "pandId": "0363100012169723",
+   "street": "Tussen Kadijken",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1928,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 9.1,
+   "eavesM": 10.4,
+   "ridgeM": 12.4,
+   "roofMaxM": 12.4,
+   "normal": [
+    0.86,
+    -0.511
+   ],
+   "frontMidRD": [
+    122802.14,
+    486941.46
+   ]
+  },
+  {
+   "pandId": "0363100012181553",
+   "street": "Tussen Kadijken",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1864,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 11.1,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.87,
+    0.492
+   ],
+   "frontMidRD": [
+    122812.1,
+    486936.36
+   ]
+  },
+  {
+   "pandId": "0363100012181554",
+   "street": "Tussen Kadijken",
+   "numbers": [
+    16,
+    18,
+    20,
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 11.5,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.858,
+    0.514
+   ],
+   "frontMidRD": [
+    122814.32,
+    486940.18
+   ]
+  },
+  {
+   "pandId": "0363100012181715",
+   "street": "Tussen Kadijken",
+   "numbers": [
+    17,
+    19,
+    21
+   ],
+   "otherStreets": {
+    "Hoogte Kadijk": [
+     74
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.6,
+   "eavesM": 11.8,
+   "ridgeM": 15,
+   "roofMaxM": 15,
+   "normal": [
+    0.854,
+    -0.52
+   ],
+   "frontMidRD": [
+    122809.52,
+    486953.77
+   ]
+  },
+  {
+   "pandId": "0363100012181555",
+   "street": "Tussen Kadijken",
+   "numbers": [
+    24,
+    26,
+    28,
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 11.1,
+   "ridgeM": 14.3,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.858,
+    0.514
+   ],
+   "frontMidRD": [
+    122816.54,
+    486943.89
+   ]
+  }
+ ]
+}

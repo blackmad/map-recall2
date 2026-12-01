@@ -1,0 +1,319 @@
+{
+ "street": "Hoogte Kadijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170267",
+   "addresses": [
+    "Hoogte Kadijk 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 161-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000673128"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170872",
+   "addresses": [
+    "Hoogte Kadijk 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 163-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000673133"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170871",
+   "addresses": [
+    "Hoogte Kadijk 165",
+    "Hoogte Kadijk 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 165-H",
+     "use": "industriefunctie",
+     "areaM2": 218,
+     "bagId": "0363010000673137"
+    },
+    {
+     "address": "Hoogte Kadijk 167-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965392"
+    },
+    {
+     "address": "Hoogte Kadijk 165-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012074727"
+    },
+    {
+     "address": "Hoogte Kadijk 165-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012586041"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180683",
+   "addresses": [
+    "Hoogte Kadijk 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 169",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000952762"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170271",
+   "addresses": [
+    "Hoogte Kadijk 171",
+    "Hoogte Kadijk 173A",
+    "Hoogte Kadijk 173B",
+    "Hoogte Kadijk 173C",
+    "Hoogte Kadijk 173D",
+    "Hoogte Kadijk 173E",
+    "Hoogte Kadijk 173F",
+    "Hoogte Kadijk 173G",
+    "Hoogte Kadijk 173H",
+    "Hoogte Kadijk 173K",
+    "Hoogte Kadijk 173M",
+    "Hoogte Kadijk 173N",
+    "Hoogte Kadijk 173L",
+    "Hoogte Kadijk 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 173A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001699"
+    },
+    {
+     "address": "Hoogte Kadijk 173B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001723"
+    },
+    {
+     "address": "Hoogte Kadijk 173C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001001724"
+    },
+    {
+     "address": "Hoogte Kadijk 173D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001725"
+    },
+    {
+     "address": "Hoogte Kadijk 173E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001726"
+    },
+    {
+     "address": "Hoogte Kadijk 173F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001001727"
+    },
+    {
+     "address": "Hoogte Kadijk 173G",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001728"
+    },
+    {
+     "address": "Hoogte Kadijk 173H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001001729"
+    },
+    {
+     "address": "Hoogte Kadijk 173K",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001001731"
+    },
+    {
+     "address": "Hoogte Kadijk 173M",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001001733"
+    },
+    {
+     "address": "Hoogte Kadijk 173N",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001001734"
+    },
+    {
+     "address": "Hoogte Kadijk 175",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001001735"
+    },
+    {
+     "address": "Hoogte Kadijk 171",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001001736"
+    },
+    {
+     "address": "Kruithuisstraat 13",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013162"
+    },
+    {
+     "address": "Kruithuisstraat 7",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013163"
+    },
+    {
+     "address": "Kruithuisstraat 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013164"
+    },
+    {
+     "address": "Kruithuisstraat 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013165"
+    },
+    {
+     "address": "Kruithuisstraat 15",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013166"
+    },
+    {
+     "address": "Kruithuisstraat 17",
+     "use": "kantoorfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001013167"
+    },
+    {
+     "address": "Kruithuisstraat 19",
+     "use": "kantoorfunctie",
+     "areaM2": 570,
+     "bagId": "0363010001013168"
+    },
+    {
+     "address": "Kruithuisstraat 21",
+     "use": "kantoorfunctie",
+     "areaM2": 270,
+     "bagId": "0363010001013169"
+    },
+    {
+     "address": "Kruithuisstraat 23",
+     "use": "industriefunctie",
+     "areaM2": 250,
+     "bagId": "0363010001013170"
+    },
+    {
+     "address": "Hoogte Kadijk 173L",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001001732"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310372129,
+     "lngLat": [
+      4.9208665,
+      52.3679353
+     ],
+     "tags": {
+      "office": "architect"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170272",
+   "addresses": [
+    "Hoogte Kadijk 179",
+    "Hoogte Kadijk 181",
+    "Hoogte Kadijk 183",
+    "Hoogte Kadijk 185",
+    "Hoogte Kadijk 187",
+    "Hoogte Kadijk 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hoogte Kadijk 179",
+     "use": "kantoorfunctie",
+     "areaM2": 4622,
+     "bagId": "0363010000631537"
+    },
+    {
+     "address": "Hoogte Kadijk 181",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000631568"
+    },
+    {
+     "address": "Hoogte Kadijk 183",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000751707"
+    },
+    {
+     "address": "Hoogte Kadijk 185",
+     "use": "kantoorfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000758927"
+    },
+    {
+     "address": "Hoogte Kadijk 187",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758928"
+    },
+    {
+     "address": "Hoogte Kadijk 189",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000795858"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "street": "Nieuwevaart",
+ "seed": "0363100012181712",
+ "members": [
+  "0363100012181713",
+  "0363100012181712"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181713 (face continues: 169725 169729 181623 181625)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012181712 (face continues: 169730 164985)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164981",
+   "reason": "frontage 121.8 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169721",
+   "reason": "frontage 74.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169722",
+   "reason": "frontage 70.1 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169723",
+   "reason": "frontage 82.0 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169724",
+   "reason": "frontage 95.7 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169726",
+   "reason": "frontage 96.7 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169727",
+   "reason": "frontage 74.7 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012169728",
+   "reason": "frontage 39.3 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012170233",
+   "reason": "frontage 39.0 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012170235",
+   "reason": "frontage 50.2 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181146",
+   "reason": "frontage 70.9 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181147",
+   "reason": "frontage 85.7 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181150",
+   "reason": "frontage 92.0 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181224",
+   "reason": "frontage 74.4 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181225",
+   "reason": "frontage 43.3 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181226",
+   "reason": "frontage 74.3 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181227",
+   "reason": "frontage 74.2 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181228",
+   "reason": "frontage 73.4 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181229",
+   "reason": "frontage 82.5 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181230",
+   "reason": "frontage 68.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181231",
+   "reason": "frontage 67.3 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181232",
+   "reason": "frontage 66.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181233",
+   "reason": "frontage 66.4 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181234",
+   "reason": "frontage 85.4 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181239",
+   "reason": "frontage 66.1 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181256",
+   "reason": "frontage 43.3 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181553",
+   "reason": "frontage 85.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181554",
+   "reason": "frontage 81.4 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181555",
+   "reason": "frontage 77.0 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181556",
+   "reason": "frontage 70.1 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181557",
+   "reason": "frontage 72.3 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181624",
+   "reason": "frontage 47.7 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181626",
+   "reason": "sightline to Nieuwevaart crosses 0363100012181712"
+  },
+  {
+   "pandId": "0363100012181627",
+   "reason": "frontage 75.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181628",
+   "reason": "frontage 75.8 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181629",
+   "reason": "frontage 75.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181630",
+   "reason": "frontage 74.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181631",
+   "reason": "frontage 74.0 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181632",
+   "reason": "frontage 75.5 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181633",
+   "reason": "frontage 75.2 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181634",
+   "reason": "frontage 73.4 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181635",
+   "reason": "frontage 73.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181636",
+   "reason": "frontage 74.8 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181637",
+   "reason": "frontage 75.0 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181638",
+   "reason": "frontage 47.1 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181639",
+   "reason": "frontage 46.5 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181640",
+   "reason": "frontage 47.1 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181641",
+   "reason": "frontage 39.2 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181642",
+   "reason": "frontage 93.6 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181714",
+   "reason": "frontage 48.2 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181715",
+   "reason": "frontage 73.5 m from Nieuwevaart"
+  },
+  {
+   "pandId": "0363100012181716",
+   "reason": "frontage 45.9 m from Nieuwevaart"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181713",
+   "alongM": -5.91,
+   "widthM": 5.84,
+   "eavesM": 16,
+   "roofMaxM": 16.04,
+   "storeys3dbag": 5,
+   "builtYear": 1999,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012181712",
+   "alongM": 0,
+   "widthM": 5.98,
+   "eavesM": 18.56,
+   "roofMaxM": 18.98,
+   "storeys3dbag": 5,
+   "builtYear": 1993,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

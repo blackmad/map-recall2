@@ -1,0 +1,279 @@
+{
+ "street": "Boulevardpad",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181509",
+   "addresses": [
+    "Boulevardpad 1",
+    "Boulevardpad 3",
+    "Boulevardpad 5",
+    "Boulevardpad 7",
+    "Boulevardpad 9A",
+    "Boulevardpad 9B",
+    "Boulevardpad 9C",
+    "Boulevardpad 11",
+    "Boulevardpad 13",
+    "Boulevardpad 15",
+    "Boulevardpad 17",
+    "Boulevardpad 19",
+    "Boulevardpad 21",
+    "Boulevardpad 23",
+    "Boulevardpad 25",
+    "Boulevardpad 27",
+    "Boulevardpad 29",
+    "Boulevardpad 31",
+    "Boulevardpad 33",
+    "Boulevardpad 35",
+    "Boulevardpad 37",
+    "Boulevardpad 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boulevardpad 1",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923378"
+    },
+    {
+     "address": "Boulevardpad 3",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000923380"
+    },
+    {
+     "address": "Boulevardpad 5",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923382"
+    },
+    {
+     "address": "Boulevardpad 7",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000923384"
+    },
+    {
+     "address": "Boulevardpad 9A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000923386"
+    },
+    {
+     "address": "Boulevardpad 11",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923388"
+    },
+    {
+     "address": "Boulevardpad 13",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923390"
+    },
+    {
+     "address": "Boulevardpad 17",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923394"
+    },
+    {
+     "address": "Boulevardpad 19",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923396"
+    },
+    {
+     "address": "Boulevardpad 21",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923398"
+    },
+    {
+     "address": "Boulevardpad 25",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923402"
+    },
+    {
+     "address": "Boulevardpad 27",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000923404"
+    },
+    {
+     "address": "Boulevardpad 31",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000923410"
+    },
+    {
+     "address": "Boulevardpad 35",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923414"
+    },
+    {
+     "address": "Boulevardpad 39",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000923418"
+    },
+    {
+     "address": "Boulevardpad 9B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000987283"
+    },
+    {
+     "address": "Boulevardpad 9C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000987284"
+    },
+    {
+     "address": "Boulevardpad 33",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923412"
+    },
+    {
+     "address": "Boulevardpad 29",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923406"
+    },
+    {
+     "address": "Boulevardpad 37",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923416"
+    },
+    {
+     "address": "Boulevardpad 15",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000923392"
+    },
+    {
+     "address": "Boulevardpad 23",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000923400"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181508",
+   "addresses": [
+    "Boulevardpad 41",
+    "Boulevardpad 43",
+    "Boulevardpad 45",
+    "Boulevardpad 47",
+    "Boulevardpad 49",
+    "Boulevardpad 51",
+    "Boulevardpad 53",
+    "Boulevardpad 55",
+    "Boulevardpad 57",
+    "Boulevardpad 59",
+    "Boulevardpad 61",
+    "Boulevardpad 63",
+    "Boulevardpad 65",
+    "Boulevardpad 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boulevardpad 43",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923422"
+    },
+    {
+     "address": "Boulevardpad 45",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000923424"
+    },
+    {
+     "address": "Boulevardpad 47",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000923426"
+    },
+    {
+     "address": "Boulevardpad 49",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000923428"
+    },
+    {
+     "address": "Boulevardpad 51",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000923430"
+    },
+    {
+     "address": "Boulevardpad 53",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000923432"
+    },
+    {
+     "address": "Boulevardpad 57",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923435"
+    },
+    {
+     "address": "Boulevardpad 59",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923436"
+    },
+    {
+     "address": "Boulevardpad 65",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000923439"
+    },
+    {
+     "address": "Boulevardpad 67",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000923440"
+    },
+    {
+     "address": "Boulevardpad 41",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000923420"
+    },
+    {
+     "address": "Boulevardpad 63",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000923438"
+    },
+    {
+     "address": "Boulevardpad 61",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000923437"
+    },
+    {
+     "address": "Boulevardpad 55",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000923434"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

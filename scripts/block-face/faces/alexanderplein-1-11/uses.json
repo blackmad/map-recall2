@@ -1,0 +1,175 @@
+{
+ "street": "Alexanderplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180664",
+   "addresses": [
+    "Alexanderplein 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderplein 1-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000565042"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180663",
+   "addresses": [
+    "Alexanderplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderplein 3-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000565045"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180662",
+   "addresses": [
+    "Alexanderplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderplein 5-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000565049"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180665",
+   "addresses": [
+    "Alexanderplein 7C",
+    "Alexanderplein 7D",
+    "Alexanderplein 7A",
+    "Alexanderplein 7B",
+    "Alexanderplein 7E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderplein 7C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001022305"
+    },
+    {
+     "address": "Alexanderplein 7D",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001031655"
+    },
+    {
+     "address": "Alexanderplein 7A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001031657"
+    },
+    {
+     "address": "Alexanderplein 7B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001031658"
+    },
+    {
+     "address": "Alexanderplein 7E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012082221"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180666",
+   "addresses": [
+    "Alexanderplein 9",
+    "Alexanderplein 9A",
+    "Alexanderplein 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000953139"
+    },
+    {
+     "address": "Alexanderplein 9A",
+     "use": "woonfunctie",
+     "areaM2": 247,
+     "bagId": "0363010012066724"
+    },
+    {
+     "address": "Alexanderplein 9B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012066725"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180667",
+   "addresses": [
+    "Alexanderplein 11",
+    "Alexanderplein 11A",
+    "Alexanderplein 11C",
+    "Alexanderplein 11B",
+    "Alexanderplein 11D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Alexanderplein 11-H",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000565059"
+    },
+    {
+     "address": "Alexanderplein 11A",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012122611"
+    },
+    {
+     "address": "Alexanderplein 11C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012122613"
+    },
+    {
+     "address": "Alexanderplein 11B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012122612"
+    },
+    {
+     "address": "Alexanderplein 11D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012122614"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

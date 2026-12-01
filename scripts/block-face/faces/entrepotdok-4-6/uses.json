@@ -1,0 +1,57 @@
+{
+ "street": "Entrepotdok",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181561",
+   "addresses": [
+    "Entrepotdok 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Entrepotdok 4",
+     "use": "sportfunctie",
+     "areaM2": 345,
+     "bagId": "0363010000947342"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13430780524,
+     "lngLat": [
+      4.911527,
+      52.3698027
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012181560",
+   "addresses": [
+    "Entrepotdok 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Entrepotdok 6",
+     "use": "kantoorfunctie",
+     "areaM2": 358,
+     "bagId": "0363010001971104"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}
