@@ -8,7 +8,7 @@
  * Block k of `count` is centred at (k + 0.5) / count of the window's height, `rise` metres high, running `reach` metres
  * out from the jamb (from the window's outer edge; it overlaps the frame by 2 cm), 4.2 cm proud (3 cm sits in the audit's
  * tight z-fight band over the wall), in the stone colour
- * (painted: `palette.stoneMaterial`). Windows of the listed `storeys` only (default every storey).
+ * (painted: `palette.stoneMaterial`); each block is its front face only (2 triangles). Windows of the listed `storeys` only (default every storey).
  * Measured on the 2024-11-29 strip of Eerste Helmersstraat 108-138 at 40 px/m: 116-118 three blocks a jamb, 0.12 m high,
  * reaching 0.14 m, at 0.17, 0.48 and 0.81 of the storey-2 window (7.6-9.7 m).
  */
@@ -20,15 +20,10 @@ import {frontEnds} from './historicPasses.ts';
 
 export const JAMB_BLOCKS = {proudM: 0.042, overlapM: 0.02, maxCount: 6, minRiseM: 0.05, maxRiseM: 0.5, minReachM: 0.04, maxReachM: 0.5} as const;
 
-type V3 = [number, number, number];
-
-function box(values: number[], x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
-  const q = (a: V3, b: V3, c: V3, d: V3) => values.push(...a, ...b, ...c, ...a, ...c, ...d);
-  q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]);
-  q([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]);
-  q([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]);
-  q([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]);
-  q([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]);
+/** One block as its face alone, 2 triangles (was a 5-quad box, 10): the 4.2 cm returns are under a pixel at street
+ * distance, and a banded front of 4 blocks a jamb went over the 3000-triangle budget (Van Lennepkade 19-43, face-r4). */
+function face(values: number[], x0: number, x1: number, y0: number, y1: number, z: number) {
+  values.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y0, z, x1, y1, z, x0, y1, z);
 }
 
 const storeyOf = (id: string) => Number(/(?:^|-)s(\d+)-b\d+[ab]?$/.exec(id)?.[1] ?? NaN);
@@ -68,7 +63,7 @@ export function addJambBlocks(group: T.Group, intent: CanalHouseIntent, recipe: 
     if (!elevation || !f) continue;
     const {facade} = frontEnds(group, recipe, f);
     const values: number[] = [];
-    for (const [x0, x1, y0, y1] of jambBlockBoxes(elevation.openings.value, jb)) { box(values, x0, x1, y0, y1, -0.005, JAMB_BLOCKS.proudM); added++; }
+    for (const [x0, x1, y0, y1] of jambBlockBoxes(elevation.openings.value, jb)) { face(values, x0, x1, y0, y1, JAMB_BLOCKS.proudM); added++; }
     if (!values.length) continue;
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(values, 3)); g.computeVertexNormals();
     const m = new T.Mesh(g, new T.MeshStandardMaterial({color: palette.stone ?? palette.trim, roughness: 1}));
