@@ -99,6 +99,8 @@ export function callKey(req: ModelCallRequest, readFile: (p: string) => Buffer =
   h.update(JSON.stringify([req.backend, req.model, req.system, req.prompt, req.schema ?? null, req.effort ?? null]));
   for (const img of req.images ?? []) h.update(createHash('sha256').update(readFile(img)).digest('hex'));
   if (req.sample && req.sample > 1) h.update(`sample:${req.sample}`);
+  // Face round 9: images inline instead of through the Read tool (a new request to the model, so a new key).
+  if (req.backend === 'claude' && req.images?.length) h.update('images:inline');
   return h.digest('hex').slice(0, 32);
 }
 
@@ -109,26 +111,49 @@ export function subscriptionEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return out;
 }
 
-/** argv for `claude -p`. Pure, tested: never `--bare`, tools limited to Read. */
+/**
+ * argv for `claude -p`. Pure, tested: never `--bare`, no tools. A call with images reads one stream-json user message from
+ * stdin (`inlineMessage`) and answers in stream-json, whose last line is the same result object as `--output-format json`.
+ */
 export function claudeArgs(req: ModelCallRequest): string[] {
-  const args = ['-p', claudePrompt(req), '--model', req.model, '--system-prompt', req.system, '--output-format', 'json',
-    '--no-session-persistence', '--setting-sources', '', '--tools', req.images?.length ? 'Read' : '', '--allowedTools', 'Read'];
+  const io = req.images?.length ? ['--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose'] : [req.prompt, '--output-format', 'json'];
+  const args = ['-p', ...io, '--model', req.model, '--system-prompt', req.system,
+    '--no-session-persistence', '--setting-sources', '', '--tools', ''];
   if (req.schema) args.push('--json-schema', JSON.stringify(req.schema));
   if (req.effort) args.push('--effort', req.effort);
   if (args.includes('--bare')) throw Error('modelCall: --bare reads an API key; never use it');
   return args;
 }
 
-function claudePrompt(req: ModelCallRequest): string {
-  if (!req.images?.length) return req.prompt;
-  const list = req.images.map((p, i) => `  image ${i + 1}: ${p}`).join('\n');
-  return `Read these images with the Read tool first, all of them in one turn (parallel Read calls):\n${list}\n\n${req.prompt}`;
+/** The API's per-image limits: 5 MB of base64 and 8000 px a side; a larger image is re-encoded as JPEG (q90) under them. */
+export const INLINE_IMAGE = {maxBase64Bytes: 5 * 1024 * 1024, maxSidePx: 8000, jpegQuality: 90} as const;
+const MEDIA: Record<string, string> = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif'};
+
+/** One stream-json user message: each image labelled `image i` and inlined in order, then the prompt. Pure. */
+export function inlineMessage(prompt: string, images: {data: Buffer; mediaType: string}[]): string {
+  const content: unknown[] = [];
+  images.forEach((im, i) => content.push({type: 'text', text: `image ${i + 1}:`}, {type: 'image', source: {type: 'base64', media_type: im.mediaType, data: im.data.toString('base64')}}));
+  content.push({type: 'text', text: `The ${images.length} image(s) above are numbered in order.\n\n${prompt}`});
+  return JSON.stringify({type: 'user', message: {role: 'user', content}}) + '\n';
 }
 
-/** Parses `claude -p --output-format json` output. */
+async function inlineImage(p: string): Promise<{data: Buffer; mediaType: string}> {
+  const data = fs.readFileSync(p), mediaType = MEDIA[path.extname(p).toLowerCase()] ?? 'image/png';
+  const {default: sharp} = await import('sharp');
+  const m = await sharp(data).metadata();
+  if (Math.ceil(data.length / 3) * 4 <= INLINE_IMAGE.maxBase64Bytes && Math.max(m.width ?? 0, m.height ?? 0) <= INLINE_IMAGE.maxSidePx) return {data, mediaType};
+  let img = sharp(data).flatten({background: '#ffffff'});
+  if (Math.max(m.width ?? 0, m.height ?? 0) > INLINE_IMAGE.maxSidePx) img = img.resize(INLINE_IMAGE.maxSidePx, INLINE_IMAGE.maxSidePx, {fit: 'inside'});
+  return {data: await img.jpeg({quality: INLINE_IMAGE.jpegQuality}).toBuffer(), mediaType: 'image/jpeg'};
+}
+
+/** Parses `claude -p --output-format json` output, or the result line (the last) of `--output-format stream-json`. */
 export function parseClaudeOutput(stdout: string): {value?: unknown; raw: string; error?: string; usage: Usage} {
   let j: any;
-  try { j = JSON.parse(stdout); } catch { return {raw: stdout, error: 'unparseable CLI output', usage: ZERO}; }
+  try { j = JSON.parse(stdout); } catch {
+    const last = stdout.split('\n').map(l => l.trim()).filter(Boolean).reverse().find(l => l.startsWith('{"type":"result"'));
+    try { j = JSON.parse(last ?? ''); } catch { return {raw: stdout.slice(-2000), error: 'unparseable CLI output', usage: ZERO}; }
+  }
   const u = j.usage ?? {};
   const usage = usageOf({input: u.input_tokens, cacheCreation: u.cache_creation_input_tokens, cacheRead: u.cache_read_input_tokens, output: u.output_tokens});
   if (j.is_error || j.subtype !== 'success') return {raw: String(j.result ?? ''), error: `claude: ${j.subtype ?? 'error'} ${j.api_error_status ?? ''}`.trim(), usage};
@@ -149,12 +174,13 @@ export function faceTokens(face: string, rows: LedgerRow[] = readLedger()): numb
   return rows.filter(r => r.face === face && !r.cached).reduce((s, r) => s + r.usage.total, 0);
 }
 
-function run(cmd: string, args: string[], env: NodeJS.ProcessEnv, cwd: string, timeoutMs: number): Promise<{code: number | null; stdout: string; stderr: string}> {
+function run(cmd: string, args: string[], env: NodeJS.ProcessEnv, cwd: string, timeoutMs: number, stdin?: string): Promise<{code: number | null; stdout: string; stderr: string}> {
   return new Promise(resolve => {
-    const p = spawn(cmd, args, {env, cwd, stdio: ['ignore', 'pipe', 'pipe']});
+    const p = spawn(cmd, args, {env, cwd, stdio: [stdin === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe']});
+    if (stdin !== undefined) p.stdin!.end(stdin);
     let stdout = '', stderr = '';
-    p.stdout.on('data', d => { stdout += d; });
-    p.stderr.on('data', d => { stderr += d; });
+    p.stdout!.on('data', d => { stdout += d; });
+    p.stderr!.on('data', d => { stderr += d; });
     const t = setTimeout(() => p.kill('SIGTERM'), timeoutMs);
     p.on('close', code => { clearTimeout(t); resolve({code, stdout, stderr}); });
   });
@@ -162,7 +188,8 @@ function run(cmd: string, args: string[], env: NodeJS.ProcessEnv, cwd: string, t
 
 async function callClaude(req: ModelCallRequest) {
   fs.mkdirSync(NEUTRAL, {recursive: true});
-  const r = await run(process.env.CLAUDE_BIN ?? 'claude', claudeArgs(req), subscriptionEnv(process.env), NEUTRAL, req.timeoutMs ?? 300_000);
+  const stdin = req.images?.length ? inlineMessage(req.prompt, await Promise.all(req.images.map(inlineImage))) : undefined;
+  const r = await run(process.env.CLAUDE_BIN ?? 'claude', claudeArgs(req), subscriptionEnv(process.env), NEUTRAL, req.timeoutMs ?? 300_000, stdin);
   const parsed = parseClaudeOutput(r.stdout);
   if (r.code !== 0 && !parsed.error) parsed.error = `claude exited ${r.code}: ${r.stderr.slice(0, 300)}`;
   return parsed;

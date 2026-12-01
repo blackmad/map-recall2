@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {BILLING_ENV, callKey, claudeArgs, faceTokens, ledgerSummary, parseClaudeOutput, subscriptionEnv, usageOf, type LedgerRow, type ModelCallRequest} from './modelCall.ts';
+import {BILLING_ENV, callKey, claudeArgs, inlineMessage, faceTokens, ledgerSummary, parseClaudeOutput, subscriptionEnv, usageOf, type LedgerRow, type ModelCallRequest} from './modelCall.ts';
 
 const req: ModelCallRequest = {backend: 'claude', model: 'claude-haiku-5-5', system: 'sys', prompt: 'how many houses?', stage: 'partition', face: 'f'};
 
@@ -13,16 +13,30 @@ test('the child environment drops every API-billing variable', () => {
   assert.equal(env.HOME, '/h');
 });
 
-test('claude argv: print mode, json output, no --bare, Read only with images', () => {
+test('claude argv: print mode, json output, no --bare, no tools; images go inline over stream-json', () => {
   const a = claudeArgs(req);
   assert.equal(a[0], '-p');
+  assert.equal(a[1], req.prompt);
   assert.ok(!a.includes('--bare'));
   assert.equal(a[a.indexOf('--tools') + 1], '');
   assert.equal(a[a.indexOf('--output-format') + 1], 'json');
   const b = claudeArgs({...req, images: ['/tmp/a.jpg'], schema: {type: 'object'}});
-  assert.equal(b[b.indexOf('--tools') + 1], 'Read');
-  assert.match(b[1], /\/tmp\/a\.jpg/);
+  assert.equal(b[b.indexOf('--tools') + 1], '');
+  assert.ok(!b.includes(req.prompt), 'the prompt goes on stdin with the images');
+  assert.equal(b[b.indexOf('--input-format') + 1], 'stream-json');
+  assert.equal(b[b.indexOf('--output-format') + 1], 'stream-json');
   assert.equal(b[b.indexOf('--json-schema') + 1], '{"type":"object"}');
+  const m = JSON.parse(inlineMessage('count the gables', [{data: Buffer.from('jpg'), mediaType: 'image/jpeg'}, {data: Buffer.from('png'), mediaType: 'image/png'}]));
+  assert.equal(m.type, 'user');
+  assert.deepEqual(m.message.content.map((c: {type: string}) => c.type), ['text', 'image', 'text', 'image', 'text']);
+  assert.equal(m.message.content[1].source.data, Buffer.from('jpg').toString('base64'));
+  assert.equal(m.message.content[3].source.media_type, 'image/png');
+  assert.match(m.message.content[4].text, /count the gables$/);
+  // the stream-json result line parses as the json output does
+  const line = JSON.stringify({type: 'result', subtype: 'success', is_error: false, result: '', structured_output: {gables: 6}, usage: {input_tokens: 2, cache_creation_input_tokens: 1606, cache_read_input_tokens: 0, output_tokens: 296}});
+  const p = parseClaudeOutput(`{"type":"system"}\n{"type":"assistant"}\n${line}\n`);
+  assert.deepEqual(p.value, {gables: 6});
+  assert.equal(p.usage.total, 2 + 1606 + 296);
 });
 
 test('cache key follows image content, not path', () => {
