@@ -94,6 +94,9 @@ test('flag on: an unmeasured c19 pand among measured walls draws one of them, as
 import { POOL_DRAW, measuredPoolDraw, resetWallVarietyFlag, wallVarietyEnabled } from './measuredWallPool.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, FATIH_MASONRY_LAYER, PAINTED_BASE_STYLE, bayVariant, paintedLayers } from '../bayLook.ts';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.ts';
+// These pin the measured pool's draws, the chain `?palette=v3` keeps (wall families v4 replace it by default: look/wallFamilies.ts).
+import { resetWallPaletteFlag } from './wallFamilies.ts';
+resetWallPaletteFlag(false);
 
 const withVariety = <T>(v: string | undefined, f: () => T): T => {
   const prev = process.env.WALL_VARIETY;
