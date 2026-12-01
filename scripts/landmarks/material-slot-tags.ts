@@ -1178,36 +1178,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'tweede-hugo-de-grootstraat-43': {
     sandstone: {slot: 'stucco', measured: '#b7b2a7', why: 'palette name only: the pale blinds drawn behind the glazed storey (w01-114 2019 #847f76 overcast; 2022 and 2025 curtains), not sandstone (lane hand-blocks-e-20261123)'},
   },
-  // Lane dark-glass-20261202: glass found only by its material name (no slot extras at all; scripts/haparandaweg/build.ts writes none), tagged so it can be reskinned. No measured tint: it keeps the stock pane it drew by name.
-  'haparandaweg-65': {
-    glass: {slot: 'glass', why: 'the window glass'},
-  },
-  'haparandaweg-650-706': {
-    glass: {slot: 'glass', why: 'the window glass'},
-  },
-  'haparandaweg-708-744': {
-    glass: {slot: 'glass', why: 'the window glass'},
-  },
-  'haparandaweg-746-786': {
-    glass: {slot: 'glass', why: 'the window glass'},
-    glassRail: {slot: 'glass', why: 'the glass balcony balustrades'},
-  },
-  'haparandaweg-788-868': {
-    glass: {slot: 'glass', why: 'the window glass'},
-    glassRail: {slot: 'glass', why: 'the glass balcony balustrades'},
-  },
-  'haparandaweg-870-900': {
-    glass: {slot: 'glass', why: 'the window glass'},
-    glassS: {slot: 'glass', why: 'the pale shop and plinth glazing'},
-  },
-  'haparandaweg-902-950': {
-    glass: {slot: 'glass', why: 'the window glass'},
-    glassRail: {slot: 'glass', why: 'the glass balcony balustrades'},
-  },
-  'haparandaweg-952-1002': {
-    glass: {slot: 'glass', why: 'the window glass'},
-    glassG: {slot: 'glass', why: 'the ground-storey glazing'},
-  },
 };
 
 /**
