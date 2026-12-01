@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Faces read souterrains, stoops and street doors (2026-12-01)
+
+- **David:** Koninginneweg 5–13 "doesn't look great". The model drew three storeys where the photo has a half-height souterrain, a raised floor on a stoop and two upper floors. The `opening-rows` check had reported "strip unread", so the missing storey never counted.
+- **Lane souterrain-stoop** (57faba8525, 1e3a15d807, a1453c2554, d17843620e). New modules in `src/canalRecall/blockFace/lean/`:
+  - `openingRows.ts`: rows of openings per plot, read from the foot; a souterrain needs a 0.6 share of the voting plots.
+  - `souterrain.ts`: settles a souterrain or converts a mis-read ground floor, with stoop risers, weighted storey heights and a low plinth. There is also a new `souterrain` self-check.
+  - `entrance.ts`: a foot read of street doors, `basementDoor` and stoops per plot.
+  - `cornice.ts`: white cornices named by the front read.
+  - `skyRoof.ts`: a flat roof over plain cornice fronts with sky above the eaves, on by default. It changes none of the 8 goods.
+  - `wallRelative.ts`: opt-in only. Painted and shaded walls made its ratios unreliable on the 8 goods.
+- **Measurer fix:** facade-compare took the front plane from all vertices, so a stoop at 3.1 m pushed the window band off the front. `frontDepthOf` now measures the front from wall and glass only.
+- **Result:** the judge passes every Koninginneweg plot. The face is held only on two sub-0.1 m kit gates. The 8 goods still stage, with their intents unchanged. Spend 0.27 M.
+
 ## Landmark stone measured from the photos (2026-12-01)
 
 - **David:** "these look a little ... overly white, no?" (the Herengracht 475/476 in-game frames).
