@@ -1,0 +1,309 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172198",
+   "addresses": [
+    "Korte Leidsedwarsstraat 151B",
+    "Korte Leidsedwarsstraat 151C",
+    "Korte Leidsedwarsstraat 151A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 151B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000745968"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 151C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000745969"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 151A",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000745970"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4391510491,
+     "lngLat": [
+      4.8853514,
+      52.3629329
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "151A",
+      "addr:postcode": "1017PZ",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "name": "Tatanka Smartshop",
+      "name:en": "Tatanka Smartshop",
+      "name:nl": "Tatanka Smartshop",
+      "opening_hours": "Mo-Su 11:00-22:00",
+      "phone": "+31 20 421 2139",
+      "shop": "convenience",
+      "website": "https://www.tatanka.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11076415775,
+     "lngLat": [
+      4.885352,
+      52.3629412
+     ],
+     "tags": {
+      "check_date": "2023-07-30",
+      "name": "Uptown Amsterdam",
+      "tourism": "hostel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172197",
+   "addresses": [
+    "Korte Leidsedwarsstraat 157",
+    "Korte Leidsedwarsstraat 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 157-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000714152"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 159-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005403"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529655,
+     "lngLat": [
+      4.8854254,
+      52.3629023
+     ],
+     "tags": {
+      "name": "Sen",
+      "shop": "convenience",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172247",
+   "addresses": [
+    "Korte Leidsedwarsstraat 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 161-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000714446"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172248",
+   "addresses": [
+    "Korte Leidsedwarsstraat 163",
+    "Korte Leidsedwarsstraat 163E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 163-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000714155"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 163E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012083431"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172252",
+   "addresses": [
+    "Korte Leidsedwarsstraat 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 165-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000714157"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 165-O",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000714158"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 165-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012067070"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172253",
+   "addresses": [
+    "Korte Leidsedwarsstraat 167A",
+    "Korte Leidsedwarsstraat 167B",
+    "Korte Leidsedwarsstraat 167E",
+    "Korte Leidsedwarsstraat 167C",
+    "Korte Leidsedwarsstraat 167D",
+    "Korte Leidsedwarsstraat 169B",
+    "Korte Leidsedwarsstraat 169C",
+    "Korte Leidsedwarsstraat 169D",
+    "Korte Leidsedwarsstraat 169A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 169B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000841894"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 169C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000841895"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 169D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000841896"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 167A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000840472"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 167B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840499"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 167E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000840502"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 169A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840503"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 167C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000840500"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 167D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000840501"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172249",
+   "addresses": [
+    "Korte Leidsedwarsstraat 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 171-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000714160"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529682,
+     "lngLat": [
+      4.8856869,
+      52.3627104
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "De Gieter",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169558",
+   "addresses": [
+    "Korte Leidsedwarsstraat 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 179-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000714172"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,902 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174489",
+   "addresses": [
+    "Lange Leidsedwarsstraat 68B",
+    "Lange Leidsedwarsstraat 68A",
+    "Lange Leidsedwarsstraat 68C",
+    "Lange Leidsedwarsstraat 68D",
+    "Lange Leidsedwarsstraat 68E",
+    "Lange Leidsedwarsstraat 68F",
+    "Lange Leidsedwarsstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 70",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000631132"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 68B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001041817"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 68A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001041818"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 68C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001041819"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 68D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001041820"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 68E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010003684960"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 68F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010003684961"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109758,
+     "lngLat": [
+      4.8832164,
+      52.3647616
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "70",
+      "addr:postcode": "1017NM",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "nightclub",
+      "name": "Brasil Music Bar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168743",
+   "addresses": [
+    "Lange Leidsedwarsstraat 64",
+    "Lange Leidsedwarsstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 64",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000944684"
+    },
+    {
+     "address": "Leidseplein 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 334,
+     "bagId": "0363010000954114"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1427417020,
+     "lngLat": [
+      4.8827741,
+      52.3647013
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "fish",
+      "name": "de Oesterbar",
+      "website": "https://www.oesterbar.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168777",
+   "addresses": [
+    "Lange Leidsedwarsstraat 56",
+    "Lange Leidsedwarsstraat 58A",
+    "Lange Leidsedwarsstraat 58B",
+    "Lange Leidsedwarsstraat 58C",
+    "Lange Leidsedwarsstraat 60A",
+    "Lange Leidsedwarsstraat 60B",
+    "Lange Leidsedwarsstraat 60C",
+    "Lange Leidsedwarsstraat 62A",
+    "Lange Leidsedwarsstraat 62B",
+    "Lange Leidsedwarsstraat 62C",
+    "Lange Leidsedwarsstraat 62D",
+    "Lange Leidsedwarsstraat 62E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 56",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000722954"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722956"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722959"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722960"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 60A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722964"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 60B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722965"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 60C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722966"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 62A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722967"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 62B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722968"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 62C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722969"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 62D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000722970"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 62E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000722971"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7948867642,
+     "lngLat": [
+      4.8829781,
+      52.3649437
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56",
+      "addr:postcode": "1017NM",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "contact:phone": "+31 20 624 6966",
+      "cuisine": "indian",
+      "name": "Gandhi",
+      "website": "https://indianrestaurantgandhi.com/leidseplein/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168776",
+   "addresses": [
+    "Lange Leidsedwarsstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 54-H",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000722949"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168740",
+   "addresses": [
+    "Lange Leidsedwarsstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000944681"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168739",
+   "addresses": [
+    "Lange Leidsedwarsstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 50-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000722937"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 49A",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 375,
+     "bagId": "0363010000961160"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 49",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 263,
+     "bagId": "0363010011214862"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109783,
+     "lngLat": [
+      4.8828626,
+      52.3650182
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "name": "The Guru of India"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730037347,
+     "lngLat": [
+      4.882521,
+      52.3648599
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1017PW",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "bar",
+      "name": "The Waterhole",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173769",
+   "addresses": [
+    "Lange Leidsedwarsstraat 46",
+    "Lange Leidsedwarsstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 46",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000722923"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173770",
+   "addresses": [
+    "Lange Leidsedwarsstraat 44C",
+    "Lange Leidsedwarsstraat 44E",
+    "Lange Leidsedwarsstraat 44D",
+    "Lange Leidsedwarsstraat 44B",
+    "Lange Leidsedwarsstraat 44A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011122753"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 44E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010011122754"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011122755"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011122756"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010011122757"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173777",
+   "addresses": [
+    "Lange Leidsedwarsstraat 42C",
+    "Lange Leidsedwarsstraat 42D",
+    "Lange Leidsedwarsstraat 42B",
+    "Lange Leidsedwarsstraat 42A",
+    "Lange Leidsedwarsstraat 42E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010011122748"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010011122750"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010011122751"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010011122752"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 42E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010011122749"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173774",
+   "addresses": [
+    "Lange Leidsedwarsstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 40-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012086782"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109761,
+     "lngLat": [
+      4.8826496,
+      52.3651399
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "name": "Bombay inn"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173772",
+   "addresses": [
+    "Lange Leidsedwarsstraat 12A",
+    "Lange Leidsedwarsstraat 12B",
+    "Lange Leidsedwarsstraat 12C",
+    "Lange Leidsedwarsstraat 12D",
+    "Lange Leidsedwarsstraat 12E",
+    "Lange Leidsedwarsstraat 14A",
+    "Lange Leidsedwarsstraat 14B",
+    "Lange Leidsedwarsstraat 14C",
+    "Lange Leidsedwarsstraat 14D",
+    "Lange Leidsedwarsstraat 14E",
+    "Lange Leidsedwarsstraat 16A",
+    "Lange Leidsedwarsstraat 16B",
+    "Lange Leidsedwarsstraat 16C",
+    "Lange Leidsedwarsstraat 16D",
+    "Lange Leidsedwarsstraat 16E",
+    "Lange Leidsedwarsstraat 18A",
+    "Lange Leidsedwarsstraat 18B",
+    "Lange Leidsedwarsstraat 18C",
+    "Lange Leidsedwarsstraat 18D",
+    "Lange Leidsedwarsstraat 18E",
+    "Lange Leidsedwarsstraat 22A",
+    "Lange Leidsedwarsstraat 22B",
+    "Lange Leidsedwarsstraat 24",
+    "Lange Leidsedwarsstraat 30B",
+    "Lange Leidsedwarsstraat 30C",
+    "Lange Leidsedwarsstraat 30D",
+    "Lange Leidsedwarsstraat 30E",
+    "Lange Leidsedwarsstraat 30A",
+    "Lange Leidsedwarsstraat 32A",
+    "Lange Leidsedwarsstraat 32B",
+    "Lange Leidsedwarsstraat 32C",
+    "Lange Leidsedwarsstraat 32D",
+    "Lange Leidsedwarsstraat 32E",
+    "Lange Leidsedwarsstraat 34A",
+    "Lange Leidsedwarsstraat 34B",
+    "Lange Leidsedwarsstraat 34C",
+    "Lange Leidsedwarsstraat 34D",
+    "Lange Leidsedwarsstraat 34E",
+    "Lange Leidsedwarsstraat 36A",
+    "Lange Leidsedwarsstraat 36B",
+    "Lange Leidsedwarsstraat 36C",
+    "Lange Leidsedwarsstraat 36D",
+    "Lange Leidsedwarsstraat 36E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000992928"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000992929"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000992930"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000992931"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000992932"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000992933"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000992934"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000992935"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000992936"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000992937"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993466"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993473"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993474"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 30E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993475"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993483"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993484"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993485"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993486"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 32E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993487"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993488"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993489"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993490"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993491"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993492"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993493"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993494"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993495"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000993496"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993497"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000993156"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993157"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993158"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993159"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000993160"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000993161"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993162"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993163"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000993164"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 18E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000993165"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000995485"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000995486"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995487"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000993465"
+    }
+   ],
+   "units": 43,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173775",
+   "addresses": [
+    "Lange Leidsedwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000989623"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730038924,
+     "lngLat": [
+      4.8821314,
+      52.3655502
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1017NL",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house",
+      "website": "https://eatbu.nl/loft-leidsegracht-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173776",
+   "addresses": [
+    "Lange Leidsedwarsstraat 4",
+    "Lange Leidsedwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001024655"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7459225392,
+     "lngLat": [
+      4.8820738,
+      52.3656044
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1017NL",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "pub",
+      "brewery": "yes",
+      "check_date": "2024-07-06",
+      "contact:facebook": "mikkelleratmorebeer",
+      "contact:phone": "+31 20 223 7562",
+      "contact:website": "https://mikkelleratmorebeer.nl/",
+      "email": "mikkeller@morebeer.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Mikkeller at Morebeer",
+      "opening_hours": "Mo-Th 16:00-24:00; Fr-Sa 14:00-01:00; Su 14:00-24:00",
+      "operator": "Morebeer",
+      "outdoor_seating": "yes",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "smoking": "outside",
+      "takeaway": "no",
+      "toilets": "yes",
+      "toilets:access": "permissive",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173764",
+   "addresses": [
+    "Lange Leidsedwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 2",
+     "use": "industriefunctie",
+     "areaM2": 18,
+     "bagId": "0363010000722844"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

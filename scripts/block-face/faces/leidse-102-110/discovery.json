@@ -1,0 +1,407 @@
+{
+ "street": "Leidsestraat",
+ "seed": "0363100012174492",
+ "members": [
+  "0363100012174472",
+  "0363100012174490",
+  "0363100012174491",
+  "0363100012174492"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012174472 (face continues: 174471)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012174492 (face continues: 174493)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168741",
+   "reason": "frontage 81.5 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168573",
+   "reason": "frontage 69.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168574",
+   "reason": "frontage 66.0 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168738",
+   "reason": "frontage 44.2 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168742",
+   "reason": "frontage 43.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169545",
+   "reason": "frontage 40.8 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169637",
+   "reason": "frontage 73.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169640",
+   "reason": "frontage 69.4 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169641",
+   "reason": "frontage 73.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169643",
+   "reason": "frontage 61.9 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169644",
+   "reason": "frontage 57.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169648",
+   "reason": "frontage 58.2 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169653",
+   "reason": "frontage 95.9 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169654",
+   "reason": "frontage 91.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169655",
+   "reason": "frontage 88.2 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012172380",
+   "reason": "frontage 110.5 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012165427",
+   "reason": "sightline to Leidsestraat crosses 0363100012168744"
+  },
+  {
+   "pandId": "0363100012168568",
+   "reason": "frontage 31.8 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168569",
+   "reason": "sightline to Leidsestraat crosses 0363100012168571"
+  },
+  {
+   "pandId": "0363100012168570",
+   "reason": "frontage 37.3 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168571",
+   "reason": "sightline to Leidsestraat crosses 0363100012169642"
+  },
+  {
+   "pandId": "0363100012168575",
+   "reason": "frontage 55.2 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168736",
+   "reason": "frontage 45.6 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168737",
+   "reason": "frontage 44.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168739",
+   "reason": "frontage 58.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168740",
+   "reason": "frontage 61.4 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168743",
+   "reason": "frontage 34.0 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168744",
+   "reason": "sightline to Leidsestraat crosses 0363100012174484"
+  },
+  {
+   "pandId": "0363100012168745",
+   "reason": "frontage 33.0 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168746",
+   "reason": "sightline to Leidsestraat crosses 0363100012174471"
+  },
+  {
+   "pandId": "0363100012168776",
+   "reason": "frontage 57.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012168777",
+   "reason": "frontage 40.5 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169107",
+   "reason": "frontage 33.0 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169238",
+   "reason": "frontage 37.4 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012169642",
+   "reason": "sightline to Leidsestraat crosses 0363100012169646"
+  },
+  {
+   "pandId": "0363100012169645",
+   "reason": "frontage 53.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012172145",
+   "reason": "sightline to Leidsestraat crosses 0363100012172444"
+  },
+  {
+   "pandId": "0363100012172393",
+   "reason": "frontage 44.9 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173451",
+   "reason": "frontage 51.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173452",
+   "reason": "frontage 48.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173453",
+   "reason": "frontage 45.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173454",
+   "reason": "frontage 53.3 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173457",
+   "reason": "no frontage on Leidsestraat: No footprint edge faces Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173761",
+   "reason": "frontage 123.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173763",
+   "reason": "frontage 140.5 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173768",
+   "reason": "frontage 105.8 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174385",
+   "reason": "frontage 60.3 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174386",
+   "reason": "frontage 91.6 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174387",
+   "reason": "frontage 87.6 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174388",
+   "reason": "frontage 80.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174394",
+   "reason": "frontage 66.3 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174476",
+   "reason": "frontage 44.2 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174477",
+   "reason": "frontage 37.5 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174478",
+   "reason": "sightline to Leidsestraat crosses 0363100012174479"
+  },
+  {
+   "pandId": "0363100012174480",
+   "reason": "frontage 67.9 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012255075",
+   "reason": "frontage 49.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173455",
+   "reason": "no frontage on Leidsestraat: No footprint edge faces Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173456",
+   "reason": "frontage 63.7 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173765",
+   "reason": "frontage 107.1 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173769",
+   "reason": "frontage 69.5 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173770",
+   "reason": "frontage 75.4 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173771",
+   "reason": "frontage 70.6 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173772",
+   "reason": "frontage 91.0 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173773",
+   "reason": "frontage 82.4 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173774",
+   "reason": "frontage 84.4 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173777",
+   "reason": "frontage 80.0 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012173778",
+   "reason": "frontage 71.3 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174481",
+   "reason": "sightline to Leidsestraat crosses 0363100012174475"
+  },
+  {
+   "pandId": "0363100012174482",
+   "reason": "frontage 43.3 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174483",
+   "reason": "frontage 32.2 m from Leidsestraat"
+  },
+  {
+   "pandId": "0363100012174488",
+   "reason": "sightline to Leidsestraat crosses 0363100012174471"
+  },
+  {
+   "pandId": "0363100012174489",
+   "reason": "sightline to Leidsestraat crosses 0363100012174492"
+  },
+  {
+   "pandId": "0363100012174570",
+   "reason": "sightline to Leidsestraat crosses 0363100012169649"
+  },
+  {
+   "pandId": "0363100012174571",
+   "reason": "sightline to Leidsestraat crosses 0363100012169650"
+  },
+  {
+   "pandId": "0363100012253964",
+   "reason": "sightline to Leidsestraat crosses 0363100012253963"
+  },
+  {
+   "pandId": "0363100012253965",
+   "reason": "sightline to Leidsestraat crosses 0363100012174473"
+  },
+  {
+   "pandId": "0363100012169646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174479",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174486",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253963",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012174472",
+   "alongM": -17.59,
+   "widthM": 5.64,
+   "eavesM": 10.96,
+   "roofMaxM": 15.41,
+   "storeys3dbag": 4,
+   "builtYear": 1735,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174490",
+   "alongM": -10.61,
+   "widthM": 8.31,
+   "eavesM": 15.88,
+   "roofMaxM": 20.53,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012174491",
+   "alongM": -4.16,
+   "widthM": 4.6,
+   "eavesM": 10.25,
+   "roofMaxM": 14.09,
+   "storeys3dbag": 3,
+   "builtYear": 1785,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174492",
+   "alongM": 0,
+   "widthM": 3.72,
+   "eavesM": 3.56,
+   "roofMaxM": 9.64,
+   "storeys3dbag": 0,
+   "builtYear": 1956,
+   "uncertainty": []
+  }
+ ]
+}

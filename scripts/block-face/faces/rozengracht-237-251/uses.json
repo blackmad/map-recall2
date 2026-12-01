@@ -1,0 +1,307 @@
+{
+ "street": "Rozengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170796",
+   "addresses": [
+    "Rozengracht 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 237-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000797815"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743624101,
+     "lngLat": [
+      4.875585,
+      52.3719737
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "237-H",
+      "addr:postcode": "1016SX",
+      "addr:street": "Rozengracht",
+      "amenity": "casino",
+      "name": "Lucky Jack",
+      "opening_hours": "Mo-Sa 10:00-23:59; Su 13:00-23:59",
+      "phone": "+31 20 623 3643",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://luckyjack.nl/vestigingen/amsterdam/rozengracht/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168914",
+   "addresses": [
+    "Rozengracht 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 239-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000797819"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743624128,
+     "lngLat": [
+      4.8754645,
+      52.3719454
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "239-H",
+      "addr:postcode": "1016SX",
+      "addr:street": "Rozengracht",
+      "amenity": "restaurant",
+      "cuisine": "vietnamese",
+      "name": "Bánh Mì Bà Mỹ",
+      "opening_hours": "Tu-Th 12:00-20:00; Fr-Su 12:00-21:00",
+      "outdoor_seating": "no",
+      "self_service": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.banhmibamy.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168906",
+   "addresses": [
+    "Rozengracht 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 241-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000797822"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743624170,
+     "lngLat": [
+      4.8753955,
+      52.3719309
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "241-H",
+      "addr:postcode": "1016SX",
+      "addr:street": "Rozengracht",
+      "mobile": "+31 6 43637958",
+      "name": "Fit Well",
+      "opening_hours": "Mo-Su 11:00-22:30",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169815",
+   "addresses": [
+    "Rozengracht 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 243-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000797826"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169814",
+   "addresses": [
+    "Rozengracht 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 245-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000797830"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169812",
+   "addresses": [
+    "Rozengracht 247",
+    "Rozengracht 247A",
+    "Rozengracht 247B",
+    "Rozengracht 247C",
+    "Rozengracht 247D",
+    "Rozengracht 247E",
+    "Rozengracht 247F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 247-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000797834"
+    },
+    {
+     "address": "Rozengracht 247A",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010012084963"
+    },
+    {
+     "address": "Rozengracht 247B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012084964"
+    },
+    {
+     "address": "Rozengracht 247C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012084965"
+    },
+    {
+     "address": "Rozengracht 247D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012084966"
+    },
+    {
+     "address": "Rozengracht 247E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012084967"
+    },
+    {
+     "address": "Rozengracht 247F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012084968"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169813",
+   "addresses": [
+    "Rozengracht 249",
+    "Rozengracht 249A",
+    "Rozengracht 249B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 249-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000797836"
+    },
+    {
+     "address": "Rozengracht 249A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012062245"
+    },
+    {
+     "address": "Rozengracht 249B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012062286"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169816",
+   "addresses": [
+    "Rozengracht 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 251-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000959649"
+    },
+    {
+     "address": "Rozengracht 251-H",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010001172348"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1328355092,
+     "lngLat": [
+      4.8749777,
+      52.3718427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "251",
+      "addr:postcode": "1016SX",
+      "addr:street": "Rozengracht",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "email": "info@moeders.com",
+      "internet_access": "wlan",
+      "name": "Moeders",
+      "opening_hours": "Mo-Fr 17:00-00:00; Sa-Su 12:00-00:00",
+      "outdoor_seating": "yes",
+      "payment:contactless": "yes",
+      "payment:credit_cards": "yes",
+      "phone": "+31 20 626 7957",
+      "self_service": "no",
+      "website": "https://www.moeders.com",
+      "website:menu": "https://moeders.com/nl/menukaart",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

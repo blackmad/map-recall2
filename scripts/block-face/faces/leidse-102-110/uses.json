@@ -1,0 +1,257 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174472",
+   "addresses": [
+    "Leidsestraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 110",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000721798"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033570,
+     "lngLat": [
+      4.8831856,
+      52.3645122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1017PG",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-09-12",
+      "check_date:opening_hours": "2025-09-12",
+      "name": "Patrick Souvenirs",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4436646099,
+     "lngLat": [
+      4.8831308,
+      52.364509
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1017PT",
+      "addr:street": "Leidseplein",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "steak_house",
+      "name": "New York Steakhouse",
+      "opening_hours": "Mo-Su 17:00-23:00",
+      "phone": "+31 20 620 9077",
+      "website": "https://newyorksteakhouse.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174490",
+   "addresses": [
+    "Leidsestraat 106",
+    "Leidsestraat 108A",
+    "Leidsestraat 108B",
+    "Leidsestraat 108C",
+    "Leidsestraat 108D",
+    "Leidsestraat 108E",
+    "Leidsestraat 108F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 106-H",
+     "use": "winkelfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000721795"
+    },
+    {
+     "address": "Leidsestraat 106-1",
+     "use": "kantoorfunctie",
+     "areaM2": 284,
+     "bagId": "0363010000721796"
+    },
+    {
+     "address": "Leidsestraat 106",
+     "use": "winkelfunctie",
+     "areaM2": 233,
+     "bagId": "0363010012114775"
+    },
+    {
+     "address": "Leidsestraat 108A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012114776"
+    },
+    {
+     "address": "Leidsestraat 108B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012114777"
+    },
+    {
+     "address": "Leidsestraat 108C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012114778"
+    },
+    {
+     "address": "Leidsestraat 108D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012114779"
+    },
+    {
+     "address": "Leidsestraat 108E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012114780"
+    },
+    {
+     "address": "Leidsestraat 108F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012119087"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10130394217,
+     "lngLat": [
+      4.8833052,
+      52.3645677
+     ],
+     "tags": {
+      "brand": "Albert Heijn to go",
+      "brand:wikidata": "Q77971185",
+      "check_date": "2025-09-12",
+      "check_date:opening_hours": "2025-09-12",
+      "name": "Albert Heijn to go",
+      "official_name": "AH to go",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "shop": "convenience",
+      "website": "https://www.ah.nl/winkel/5618"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174491",
+   "addresses": [
+    "Leidsestraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 104",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000721794"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033279,
+     "lngLat": [
+      4.8833462,
+      52.3645937
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104",
+      "addr:postcode": "1017PG",
+      "addr:street": "Leidsestraat",
+      "amenity": "fast_food",
+      "brand": "New York Pizza",
+      "brand:website": "https://www.newyorkpizza.nl/",
+      "brand:wikidata": "Q2639128",
+      "brand:wikipedia": "nl:New York Pizza",
+      "cuisine": "pizza",
+      "indoor_seating": "yes",
+      "name": "New York Pizza",
+      "opening_hours": "Mo-Su 11:00-21:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 622 8689",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.newyorkpizza.nl/vestigingen/pizza-bestellen-amsterdam-leidsestraat",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174492",
+   "addresses": [
+    "Leidsestraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 102",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000721793"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033193,
+     "lngLat": [
+      4.88339,
+      52.3646119
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "102",
+      "addr:postcode": "1017PG",
+      "addr:street": "Leidsestraat",
+      "name": "Firma Stroop Stroopwafels",
+      "opening_hours": "Mo-Su 09:30-22:00",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

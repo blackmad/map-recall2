@@ -1,0 +1,86 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253964",
+   "addresses": [
+    "Lange Leidsedwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000722858"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572967,
+     "lngLat": [
+      4.8839811,
+      52.3644852
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Pisa"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174483",
+   "addresses": [
+    "Lange Leidsedwarsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 17-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000722859"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10779427692,
+     "lngLat": [
+      4.8840819,
+      52.3644521
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1017NE",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "contact:phone": "+31 20 7768021",
+      "diet:gluten_free": "yes",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only",
+      "email": "vegantemplebar@hotmail.com",
+      "name": "Vegan Temple Bar",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "website": "https://www.vegantemplebar.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

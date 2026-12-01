@@ -1,0 +1,2932 @@
+{
+ "buurt": "Valkenburg",
+ "code": "AF07",
+ "identificatie": "03630980000059",
+ "slug": "valkenburg",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   122502.143,
+   486932.882
+  ],
+  [
+   122477.896,
+   486905.567
+  ],
+  [
+   122300.92,
+   486714.694
+  ],
+  [
+   122184.24,
+   486781.053
+  ],
+  [
+   122088.104,
+   486839.037
+  ],
+  [
+   122378.781,
+   487017.754
+  ],
+  [
+   122412.146,
+   487027.819
+  ],
+  [
+   122442.703,
+   487052.397
+  ],
+  [
+   122476.557,
+   487088.568
+  ],
+  [
+   122534.755,
+   487032.856
+  ],
+  [
+   122553.908,
+   487026.474
+  ],
+  [
+   122576.77,
+   487004.994
+  ],
+  [
+   122546.485,
+   486975.377
+  ],
+  [
+   122502.143,
+   486932.882
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "frank-2-212",
+   "street": "Anne Frankstraat",
+   "side": "even",
+   "seed": "0363100012164946",
+   "members": [
+    "0363100012164946"
+   ],
+   "numbers": [
+    2,
+    212
+   ],
+   "lengthM": 39.3
+  },
+  {
+   "id": "frank-3-17",
+   "street": "Anne Frankstraat",
+   "side": "odd",
+   "seed": "0363100012170615",
+   "members": [
+    "0363100012170615"
+   ],
+   "numbers": [
+    3,
+    17
+   ],
+   "lengthM": 11.4
+  },
+  {
+   "id": "februariplein-5-14",
+   "street": "Februariplein",
+   "side": "odd",
+   "seed": "0363100012170370",
+   "members": [
+    "0363100012170370"
+   ],
+   "numbers": [
+    5,
+    14
+   ],
+   "lengthM": 16.3
+  },
+  {
+   "id": "ijtunnel-2-4",
+   "street": "IJ-tunnel",
+   "side": "even",
+   "seed": "0363100012165618",
+   "members": [
+    "0363100012165618"
+   ],
+   "numbers": [
+    2,
+    4
+   ],
+   "lengthM": 55
+  },
+  {
+   "id": "koerierstersplein-5-14",
+   "street": "Koerierstersplein",
+   "side": "odd",
+   "seed": "0363100012182649",
+   "members": [
+    "0363100012182649"
+   ],
+   "numbers": [
+    5,
+    14
+   ],
+   "lengthM": 16.3
+  },
+  {
+   "id": "muider-1-9",
+   "street": "Muiderstraat",
+   "side": "odd",
+   "seed": "0363100012181883",
+   "members": [
+    "0363100012181883"
+   ],
+   "numbers": [
+    1,
+    9
+   ],
+   "lengthM": 40.8
+  },
+  {
+   "id": "herengracht-73-107",
+   "street": "Nieuwe Herengracht",
+   "side": "odd",
+   "seed": "0363100012164943",
+   "members": [
+    "0363100012164943",
+    "0363100012182572",
+    "0363100012182573",
+    "0363100012182574",
+    "0363100012182642",
+    "0363100012571684",
+    "0363100012571683",
+    "0363100012182643",
+    "0363100012571681",
+    "0363100012170554"
+   ],
+   "numbers": [
+    73,
+    107
+   ],
+   "lengthM": 88.9
+  },
+  {
+   "id": "herengracht-111-151",
+   "street": "Nieuwe Herengracht",
+   "side": "odd",
+   "seed": "0363100012571639",
+   "members": [
+    "0363100012571639",
+    "0363100012170557",
+    "0363100012181104",
+    "0363100012170558",
+    "0363100012170561",
+    "0363100012170559",
+    "0363100012181116",
+    "0363100012181114",
+    "0363100012181111",
+    "0363100012571653",
+    "0363100012181112",
+    "0363100012181126",
+    "0363100012571657",
+    "0363100012181125",
+    "0363100012181105"
+   ],
+   "numbers": [
+    111,
+    151
+   ],
+   "lengthM": 98.4
+  },
+  {
+   "id": "herengracht-181-257",
+   "street": "Nieuwe Herengracht",
+   "side": "odd",
+   "seed": "0363100012170616",
+   "members": [
+    "0363100012170616",
+    "0363100012181524",
+    "0363100012181525",
+    "0363100012181526",
+    "0363100012181527",
+    "0363100012181522",
+    "0363100012181523",
+    "0363100012181528",
+    "0363100012181518",
+    "0363100012181519",
+    "0363100012181521"
+   ],
+   "numbers": [
+    181,
+    257
+   ],
+   "lengthM": 52.8
+  },
+  {
+   "id": "herengracht-259-263",
+   "street": "Nieuwe Herengracht",
+   "side": "odd",
+   "seed": "0363100012181529",
+   "members": [
+    "0363100012181529"
+   ],
+   "numbers": [
+    259,
+    263
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "rapenburgerplein-13-79",
+   "street": "Rapenburgerplein",
+   "side": "odd",
+   "seed": "0363100012181520",
+   "members": [
+    "0363100012181520"
+   ],
+   "numbers": [
+    13,
+    79
+   ],
+   "lengthM": 16
+  },
+  {
+   "id": "rapenburger-4-94",
+   "street": "Rapenburgerstraat",
+   "side": "even",
+   "seed": "0363100012170563",
+   "members": [
+    "0363100012170563"
+   ],
+   "numbers": [
+    4,
+    94
+   ],
+   "lengthM": 59.4
+  },
+  {
+   "id": "rapenburger-96-112",
+   "street": "Rapenburgerstraat",
+   "side": "even",
+   "seed": "0363100012170562",
+   "members": [
+    "0363100012170562"
+   ],
+   "numbers": [
+    96,
+    112
+   ],
+   "lengthM": 10.9
+  },
+  {
+   "id": "rapenburger-202-218",
+   "street": "Rapenburgerstraat",
+   "side": "even",
+   "seed": "0363100012182647",
+   "members": [
+    "0363100012182647"
+   ],
+   "numbers": [
+    202,
+    218
+   ],
+   "lengthM": 10.8
+  },
+  {
+   "id": "rapenburger-220-326",
+   "street": "Rapenburgerstraat",
+   "side": "even",
+   "seed": "0363100012165616",
+   "members": [
+    "0363100012165616"
+   ],
+   "numbers": [
+    220,
+    326
+   ],
+   "lengthM": 64.8
+  },
+  {
+   "id": "rapenburger-73-179",
+   "street": "Rapenburgerstraat",
+   "side": "odd",
+   "seed": "0363100012181123",
+   "members": [
+    "0363100012181123",
+    "0363100012181115",
+    "0363100012181108",
+    "0363100012181121",
+    "0363100012181120",
+    "0363100012181119",
+    "0363100012181118",
+    "0363100012164947",
+    "0363100012170555",
+    "0363100012182646",
+    "0363100012248811",
+    "0363100012164945",
+    "0363100012164944",
+    "0363100012170263",
+    "0363100012182576",
+    "0363100012182644",
+    "0363100012170262",
+    "0363100012571636",
+    "0363100012170264",
+    "0363100012170257",
+    "0363100012571661"
+   ],
+   "numbers": [
+    73,
+    179
+   ],
+   "lengthM": 247.5,
+   "dropped": [
+    "0363100012181108",
+    "0363100012170263",
+    "0363100012182576",
+    "0363100012182644",
+    "0363100012170262",
+    "0363100012571636",
+    "0363100012170264",
+    "0363100012170257",
+    "0363100012571661"
+   ]
+  },
+  {
+   "id": "rapenburger-97-97",
+   "street": "Rapenburgerstraat",
+   "side": "odd",
+   "seed": "0363100012170560",
+   "members": [
+    "0363100012170560"
+   ],
+   "numbers": [
+    97,
+    97
+   ],
+   "lengthM": 15.5
+  },
+  {
+   "id": "valkenburger-69-165",
+   "street": "Valkenburgerstraat",
+   "side": "odd",
+   "seed": "0363100012185504",
+   "members": [
+    "0363100012185504"
+   ],
+   "numbers": [
+    69,
+    165
+   ],
+   "lengthM": 23
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012164946",
+   "street": "Anne Frankstraat",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    178,
+    180,
+    182,
+    184,
+    186,
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202,
+    204,
+    206,
+    210,
+    212
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1975,
+   "storeys3dbag": 0,
+   "units": 106,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie,bijeenkomstfunctie,woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 39.3,
+   "eavesM": 17.3,
+   "ridgeM": 21.5,
+   "roofMaxM": 21.6,
+   "normal": [
+    0.687,
+    0.727
+   ],
+   "frontMidRD": [
+    122448.14,
+    486938.96
+   ]
+  },
+  {
+   "pandId": "0363100012170615",
+   "street": "Anne Frankstraat",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1975,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.4,
+   "eavesM": 10.3,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.687,
+    -0.727
+   ],
+   "frontMidRD": [
+    122466.15,
+    486954.16
+   ]
+  },
+  {
+   "pandId": "0363100012170370",
+   "street": "Februariplein",
+   "numbers": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "otherStreets": {
+    "Valkenburgerstraat": [
+     167
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 16.3,
+   "eavesM": 14.7,
+   "ridgeM": 19.1,
+   "roofMaxM": 19,
+   "normal": [
+    0.544,
+    -0.839
+   ],
+   "frontMidRD": [
+    122259.73,
+    486907.44
+   ]
+  },
+  {
+   "pandId": "0363100012165618",
+   "street": "IJ-tunnel",
+   "numbers": [
+    2,
+    4
+   ],
+   "otherStreets": {
+    "Rapenburg": [
+     82
+    ]
+   },
+   "side": "even",
+   "builtYear": 1972,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 55,
+   "eavesM": 12.8,
+   "ridgeM": 23.2,
+   "roofMaxM": 24.1,
+   "normal": [
+    -0.729,
+    0.685
+   ],
+   "frontMidRD": [
+    122472.01,
+    487043.69
+   ]
+  },
+  {
+   "pandId": "0363100012182649",
+   "street": "Koerierstersplein",
+   "numbers": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "otherStreets": {
+    "Valkenburgerstraat": [
+     67
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 16.3,
+   "eavesM": 17.5,
+   "ridgeM": 21.5,
+   "roofMaxM": 21.5,
+   "normal": [
+    0.544,
+    -0.839
+   ],
+   "frontMidRD": [
+    122337.22,
+    486957.67
+   ]
+  },
+  {
+   "pandId": "0363100012170259",
+   "street": "Markenplein",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "factsError": "Street \"Markenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012181883",
+   "street": "Muiderstraat",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 32,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 40.8,
+   "eavesM": 18.1,
+   "ridgeM": 19.6,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.496,
+    -0.869
+   ],
+   "frontMidRD": [
+    122211.54,
+    486787.06
+   ]
+  },
+  {
+   "pandId": "0363100012164943",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89
+   ],
+   "otherStreets": {
+    "Muiderstraat": [
+     11,
+     13,
+     15,
+     17,
+     19,
+     21
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1961,
+   "storeys3dbag": 5,
+   "units": 42,
+   "groundUses": [
+    "winkelfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 16.5,
+   "ridgeM": 19.6,
+   "roofMaxM": 19.6,
+   "normal": [
+    0.722,
+    -0.692
+   ],
+   "frontMidRD": [
+    122295.11,
+    486748.32
+   ]
+  },
+  {
+   "pandId": "0363100012182572",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    91
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1815,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 14.2,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.724,
+    -0.69
+   ],
+   "frontMidRD": [
+    122302.48,
+    486755.84
+   ]
+  },
+  {
+   "pandId": "0363100012182573",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1625,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 8.1,
+   "eavesM": 12.8,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.724,
+    -0.689
+   ],
+   "frontMidRD": [
+    122307.33,
+    486760.93
+   ]
+  },
+  {
+   "pandId": "0363100012182574",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    95
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1675,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 15.7,
+   "ridgeM": 18.6,
+   "roofMaxM": 19.4,
+   "normal": [
+    0.726,
+    -0.687
+   ],
+   "frontMidRD": [
+    122315.23,
+    486769.33
+   ]
+  },
+  {
+   "pandId": "0363100012182642",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    97
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1865,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 16.8,
+   "ridgeM": 17.9,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.732,
+    -0.682
+   ],
+   "frontMidRD": [
+    122322.2,
+    486776.73
+   ]
+  },
+  {
+   "pandId": "0363100012571684",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    99
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1697,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.7,
+   "eavesM": 12.1,
+   "ridgeM": 19,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.733,
+    -0.68
+   ],
+   "frontMidRD": [
+    122328.35,
+    486783.35
+   ]
+  },
+  {
+   "pandId": "0363100012571683",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    101
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1697,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 12.7,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.724,
+    -0.69
+   ],
+   "frontMidRD": [
+    122334.34,
+    486789.77
+   ]
+  },
+  {
+   "pandId": "0363100012182643",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1697,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 17.9,
+   "ridgeM": 21.7,
+   "roofMaxM": 23.7,
+   "normal": [
+    0.729,
+    -0.685
+   ],
+   "frontMidRD": [
+    122340.07,
+    486795.87
+   ]
+  },
+  {
+   "pandId": "0363100012571681",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1697,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.8,
+   "ridgeM": 18.5,
+   "roofMaxM": 18.5,
+   "normal": [
+    0.723,
+    -0.691
+   ],
+   "frontMidRD": [
+    122345.87,
+    486802.02
+   ]
+  },
+  {
+   "pandId": "0363100012170554",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1981,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.8,
+   "ridgeM": 20.4,
+   "roofMaxM": 20.7,
+   "normal": [
+    0.736,
+    -0.677
+   ],
+   "frontMidRD": [
+    122349.28,
+    486805.66
+   ]
+  },
+  {
+   "pandId": "0363100012571639",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1981,
+   "storeys3dbag": 4,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 14.7,
+   "ridgeM": 17.2,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.717,
+    -0.697
+   ],
+   "frontMidRD": [
+    122359.64,
+    486816.47
+   ]
+  },
+  {
+   "pandId": "0363100012170557",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1826,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.7,
+   "ridgeM": 17,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.736,
+    -0.677
+   ],
+   "frontMidRD": [
+    122363.32,
+    486820.37
+   ]
+  },
+  {
+   "pandId": "0363100012181104",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    115
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 16.8,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.727,
+    -0.687
+   ],
+   "frontMidRD": [
+    122366.75,
+    486824.05
+   ]
+  },
+  {
+   "pandId": "0363100012170558",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1818,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13.1,
+   "ridgeM": 13.9,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.729,
+    -0.684
+   ],
+   "frontMidRD": [
+    122370.46,
+    486828
+   ]
+  },
+  {
+   "pandId": "0363100012170561",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    119
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1824,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 8.3,
+   "eavesM": 15.3,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.726,
+    -0.688
+   ],
+   "frontMidRD": [
+    122375.44,
+    486833.34
+   ]
+  },
+  {
+   "pandId": "0363100012170559",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    121,
+    123,
+    125
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1959,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 19,
+   "eavesM": 15.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.729,
+    -0.684
+   ],
+   "frontMidRD": [
+    122384.8,
+    486843.28
+   ]
+  },
+  {
+   "pandId": "0363100012181116",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    127
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1851,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 13.8,
+   "ridgeM": 16.9,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.725,
+    -0.689
+   ],
+   "frontMidRD": [
+    122392.78,
+    486851.71
+   ]
+  },
+  {
+   "pandId": "0363100012181114",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1852,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 14.3,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.733,
+    -0.68
+   ],
+   "frontMidRD": [
+    122395.66,
+    486854.77
+   ]
+  },
+  {
+   "pandId": "0363100012181111",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1910,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 12.7,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.726,
+    -0.688
+   ],
+   "frontMidRD": [
+    122398.48,
+    486857.78
+   ]
+  },
+  {
+   "pandId": "0363100012571653",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    133
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1910,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 11.7,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.729,
+    -0.684
+   ],
+   "frontMidRD": [
+    122401.36,
+    486860.84
+   ]
+  },
+  {
+   "pandId": "0363100012181112",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    135
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1844,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 12.5,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.717,
+    -0.698
+   ],
+   "frontMidRD": [
+    122404.32,
+    486863.93
+   ]
+  },
+  {
+   "pandId": "0363100012181126",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    137
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 14.8,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.732,
+    -0.682
+   ],
+   "frontMidRD": [
+    122407.22,
+    486866.98
+   ]
+  },
+  {
+   "pandId": "0363100012571657",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    139
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 12.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.724,
+    -0.69
+   ],
+   "frontMidRD": [
+    122410.09,
+    486870.03
+   ]
+  },
+  {
+   "pandId": "0363100012181125",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1847,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 16.6,
+   "ridgeM": 18.9,
+   "roofMaxM": 19,
+   "normal": [
+    0.719,
+    -0.695
+   ],
+   "frontMidRD": [
+    122413.28,
+    486873.41
+   ]
+  },
+  {
+   "pandId": "0363100012181105",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    143,
+    145,
+    147,
+    149,
+    151
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1924,
+   "storeys3dbag": 0,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 16.8,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.728,
+    -0.685
+   ],
+   "frontMidRD": [
+    122420.25,
+    486880.7
+   ]
+  },
+  {
+   "pandId": "0363100012170616",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    181
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 11.9,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    0.725,
+    -0.688
+   ],
+   "frontMidRD": [
+    122486.79,
+    486951.13
+   ]
+  },
+  {
+   "pandId": "0363100012181524",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    183
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 12,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.736,
+    -0.677
+   ],
+   "frontMidRD": [
+    122490.38,
+    486954.96
+   ]
+  },
+  {
+   "pandId": "0363100012181525",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    185
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1864,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 12.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 16,
+   "normal": [
+    0.731,
+    -0.682
+   ],
+   "frontMidRD": [
+    122493.89,
+    486958.75
+   ]
+  },
+  {
+   "pandId": "0363100012181526",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    187
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1852,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 13.9,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.729,
+    -0.685
+   ],
+   "frontMidRD": [
+    122497.27,
+    486962.36
+   ]
+  },
+  {
+   "pandId": "0363100012181527",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    219,
+    221
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1857,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 12.1,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.719,
+    -0.695
+   ],
+   "frontMidRD": [
+    122500.54,
+    486965.79
+   ]
+  },
+  {
+   "pandId": "0363100012181522",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    225,
+    227,
+    229,
+    233
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1975,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 13.5,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.5,
+   "normal": [
+    0.733,
+    -0.681
+   ],
+   "frontMidRD": [
+    122504.45,
+    486969.89
+   ]
+  },
+  {
+   "pandId": "0363100012181523",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    231
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1975,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.9,
+   "ridgeM": 12.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.73,
+    -0.683
+   ],
+   "frontMidRD": [
+    122508.2,
+    486973.79
+   ]
+  },
+  {
+   "pandId": "0363100012181528",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    235,
+    237
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1975,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.5,
+   "ridgeM": 12.6,
+   "roofMaxM": 12.6,
+   "normal": [
+    0.73,
+    -0.683
+   ],
+   "frontMidRD": [
+    122511.05,
+    486976.83
+   ]
+  },
+  {
+   "pandId": "0363100012181518",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    239,
+    241,
+    243,
+    245
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1975,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 12.9,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.73,
+    -0.683
+   ],
+   "frontMidRD": [
+    122513.91,
+    486979.89
+   ]
+  },
+  {
+   "pandId": "0363100012181519",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    247,
+    251,
+    253
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1976,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 10.9,
+   "ridgeM": 13.9,
+   "roofMaxM": 14,
+   "normal": [
+    0.731,
+    -0.682
+   ],
+   "frontMidRD": [
+    122516.76,
+    486982.93
+   ]
+  },
+  {
+   "pandId": "0363100012181521",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    255,
+    257
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1976,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 8.3,
+   "ridgeM": 11.3,
+   "roofMaxM": 11.3,
+   "normal": [
+    0.728,
+    -0.686
+   ],
+   "frontMidRD": [
+    122519.63,
+    486986
+   ]
+  },
+  {
+   "pandId": "0363100012181529",
+   "street": "Nieuwe Herengracht",
+   "numbers": [
+    259,
+    261,
+    263
+   ],
+   "otherStreets": {
+    "Rapenburgerplein": [
+     81,
+     83
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1750,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 10.1,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.718,
+    -0.696
+   ],
+   "frontMidRD": [
+    122547.1,
+    487013.7
+   ]
+  },
+  {
+   "pandId": "0363100012181520",
+   "street": "Rapenburgerplein",
+   "numbers": [
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    75,
+    77,
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1974,
+   "storeys3dbag": 5,
+   "units": 33,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16,
+   "eavesM": 13.4,
+   "ridgeM": 18.5,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.685,
+    0.728
+   ],
+   "frontMidRD": [
+    122535.27,
+    487014.33
+   ]
+  },
+  {
+   "pandId": "0363100012170563",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94
+   ],
+   "otherStreets": {
+    "Valkenburgerstraat": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     61,
+     63,
+     65
+    ],
+    "Anne Frankstraat": [
+     220,
+     222,
+     224,
+     226,
+     228,
+     230,
+     232,
+     234,
+     236,
+     238,
+     240,
+     242,
+     244,
+     246,
+     248,
+     250,
+     252,
+     254,
+     256,
+     258,
+     260,
+     262,
+     264
+    ],
+    "Koerierstersplein": [
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   "side": "even",
+   "builtYear": 1998,
+   "storeys3dbag": 0,
+   "units": 107,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "kantoorfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 59.4,
+   "eavesM": 15,
+   "ridgeM": 24.7,
+   "roofMaxM": 25.5,
+   "normal": [
+    0.542,
+    -0.841
+   ],
+   "frontMidRD": [
+    122399.1,
+    486952.06
+   ]
+  },
+  {
+   "pandId": "0363100012181123",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    73,
+    75
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1964,
+   "storeys3dbag": 0,
+   "units": 28,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 22.8,
+   "eavesM": 13.3,
+   "ridgeM": 19.2,
+   "roofMaxM": 20,
+   "normal": [
+    -0.546,
+    0.838
+   ],
+   "frontMidRD": [
+    122390.38,
+    486924.29
+   ]
+  },
+  {
+   "pandId": "0363100012181115",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    77,
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1960,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 14.7,
+   "ridgeM": 19.8,
+   "roofMaxM": 21.5,
+   "normal": [
+    -0.543,
+    0.84
+   ],
+   "frontMidRD": [
+    122375.59,
+    486914.67
+   ]
+  },
+  {
+   "pandId": "0363100012181108",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    81
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1960,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 4.8,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.3,
+   "normal": [
+    -0.54,
+    0.842
+   ],
+   "frontMidRD": [
+    122387.38,
+    486896.29
+   ]
+  },
+  {
+   "pandId": "0363100012181121",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.3,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    -0.54,
+    0.842
+   ],
+   "frontMidRD": [
+    122367.81,
+    486909.66
+   ]
+  },
+  {
+   "pandId": "0363100012181120",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 13.1,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.54,
+    0.842
+   ],
+   "frontMidRD": [
+    122363.47,
+    486906.87
+   ]
+  },
+  {
+   "pandId": "0363100012181119",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 15.3,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.54,
+    0.842
+   ],
+   "frontMidRD": [
+    122359.82,
+    486904.53
+   ]
+  },
+  {
+   "pandId": "0363100012181118",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    89
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 13,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.539,
+    0.842
+   ],
+   "frontMidRD": [
+    122355.58,
+    486901.81
+   ]
+  },
+  {
+   "pandId": "0363100012164947",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    91
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.5,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.543,
+    0.84
+   ],
+   "frontMidRD": [
+    122350.74,
+    486898.7
+   ]
+  },
+  {
+   "pandId": "0363100012170555",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    93,
+    95,
+    101
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1960,
+   "storeys3dbag": 0,
+   "units": 16,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 25.9,
+   "eavesM": 15,
+   "ridgeM": 19.9,
+   "roofMaxM": 19.9,
+   "normal": [
+    -0.543,
+    0.84
+   ],
+   "frontMidRD": [
+    122337.44,
+    486890.12
+   ]
+  },
+  {
+   "pandId": "0363100012170562",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.9,
+   "eavesM": 11.9,
+   "ridgeM": 15.7,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.541,
+    -0.841
+   ],
+   "frontMidRD": [
+    122358.37,
+    486925.04
+   ]
+  },
+  {
+   "pandId": "0363100012170560",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    97
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1960,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 15.5,
+   "eavesM": 5.4,
+   "ridgeM": 6.8,
+   "roofMaxM": 6.8,
+   "normal": [
+    -0.54,
+    0.842
+   ],
+   "frontMidRD": [
+    122354.08,
+    486873.83
+   ]
+  },
+  {
+   "pandId": "0363100012182646",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1862,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.7,
+   "eavesM": 17.6,
+   "ridgeM": 19.9,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.541,
+    0.841
+   ],
+   "frontMidRD": [
+    122321.27,
+    486879.65
+   ]
+  },
+  {
+   "pandId": "0363100012248811",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1942,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 13.4,
+   "ridgeM": 13.9,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.538,
+    0.843
+   ],
+   "frontMidRD": [
+    122312.95,
+    486874.4
+   ]
+  },
+  {
+   "pandId": "0363100012164945",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    109
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1883,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 13.7,
+   "eavesM": 16,
+   "ridgeM": 19.4,
+   "roofMaxM": 19.4,
+   "normal": [
+    -0.547,
+    0.837
+   ],
+   "frontMidRD": [
+    122304.25,
+    486868.79
+   ]
+  },
+  {
+   "pandId": "0363100012164944",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    121,
+    123
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 14,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 17.2,
+   "eavesM": 6.4,
+   "ridgeM": 19.2,
+   "roofMaxM": 19.2,
+   "normal": [
+    -0.539,
+    0.842
+   ],
+   "frontMidRD": [
+    122291.35,
+    486860.29
+   ]
+  },
+  {
+   "pandId": "0363100012170263",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    155,
+    157
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1934,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 13.8,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.542,
+    0.841
+   ],
+   "frontMidRD": [
+    122278.81,
+    486852.28
+   ]
+  },
+  {
+   "pandId": "0363100012182576",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    159
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1659,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 11.7,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.545,
+    0.839
+   ],
+   "frontMidRD": [
+    122271.43,
+    486847.5
+   ]
+  },
+  {
+   "pandId": "0363100012182644",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    161,
+    163,
+    165
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1981,
+   "storeys3dbag": 0,
+   "units": 24,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.1,
+   "eavesM": 15.2,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.542,
+    0.84
+   ],
+   "frontMidRD": [
+    122263.4,
+    486842.3
+   ]
+  },
+  {
+   "pandId": "0363100012170262",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    167
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.4,
+   "eavesM": 12.7,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.542,
+    0.841
+   ],
+   "frontMidRD": [
+    122252.69,
+    486835.39
+   ]
+  },
+  {
+   "pandId": "0363100012571636",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    169
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 8.7,
+   "eavesM": 14.8,
+   "ridgeM": 15.7,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.537,
+    0.844
+   ],
+   "frontMidRD": [
+    122244.22,
+    486829.91
+   ]
+  },
+  {
+   "pandId": "0363100012170264",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    171
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 11.2,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.544,
+    0.839
+   ],
+   "frontMidRD": [
+    122237.82,
+    486825.81
+   ]
+  },
+  {
+   "pandId": "0363100012170257",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    173
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1699,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 15.5,
+   "eavesM": 10,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.545,
+    0.838
+   ],
+   "frontMidRD": [
+    122228.62,
+    486819.82
+   ]
+  },
+  {
+   "pandId": "0363100012571661",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    175,
+    177,
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 42,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 23.4,
+   "eavesM": 11.9,
+   "ridgeM": 20.3,
+   "roofMaxM": 20.4,
+   "normal": [
+    -0.549,
+    0.836
+   ],
+   "frontMidRD": [
+    122212.33,
+    486809.21
+   ]
+  },
+  {
+   "pandId": "0363100012182647",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    202,
+    204,
+    206,
+    208,
+    210,
+    212,
+    214,
+    216,
+    218
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 11.9,
+   "ridgeM": 15.8,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.544,
+    -0.839
+   ],
+   "frontMidRD": [
+    122280.85,
+    486874.87
+   ]
+  },
+  {
+   "pandId": "0363100012165616",
+   "street": "Rapenburgerstraat",
+   "numbers": [
+    220,
+    222,
+    224,
+    226,
+    228,
+    230,
+    232,
+    234,
+    236,
+    238,
+    240,
+    242,
+    244,
+    246,
+    248,
+    250,
+    252,
+    254,
+    256,
+    258,
+    260,
+    262,
+    264,
+    266,
+    268,
+    270,
+    272,
+    274,
+    276,
+    278,
+    280,
+    282,
+    284,
+    286,
+    288,
+    290,
+    292,
+    294,
+    296,
+    298,
+    300,
+    302,
+    304,
+    306,
+    308,
+    310,
+    312,
+    314,
+    316,
+    318,
+    320,
+    322,
+    324,
+    326
+   ],
+   "otherStreets": {
+    "Valkenburgerstraat": [
+     169,
+     171,
+     173,
+     175,
+     177,
+     179,
+     181,
+     183,
+     185,
+     187,
+     189,
+     191,
+     193,
+     195,
+     197,
+     199,
+     201,
+     203,
+     205,
+     207,
+     209,
+     211,
+     213,
+     215,
+     217,
+     219,
+     221,
+     223
+    ],
+    "Markenplein": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "Februariplein": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "side": "even",
+   "builtYear": 1999,
+   "storeys3dbag": 0,
+   "units": 119,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 64.8,
+   "eavesM": 14.9,
+   "ridgeM": 21.7,
+   "roofMaxM": 21.7,
+   "normal": [
+    0.545,
+    -0.839
+   ],
+   "frontMidRD": [
+    122242.11,
+    486849.77
+   ]
+  },
+  {
+   "pandId": "0363100012185504",
+   "street": "Valkenburgerstraat",
+   "numbers": [
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159,
+    161,
+    163,
+    165
+   ],
+   "otherStreets": {
+    "Rapenburgerstraat": [
+     114,
+     116,
+     118,
+     120,
+     122,
+     124,
+     126,
+     128,
+     130,
+     132,
+     134,
+     136,
+     138,
+     140,
+     142,
+     144,
+     146,
+     148,
+     150,
+     152,
+     154,
+     156,
+     158,
+     160,
+     162,
+     164,
+     166,
+     168,
+     170,
+     172,
+     174,
+     176,
+     178,
+     180,
+     182,
+     184,
+     186,
+     188,
+     190,
+     192,
+     194,
+     196,
+     198,
+     200
+    ],
+    "Koerierstersplein": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "Februariplein": [
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 0,
+   "units": 102,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 23,
+   "eavesM": 18.3,
+   "ridgeM": 21.7,
+   "roofMaxM": 21.7,
+   "normal": [
+    -0.52,
+    0.854
+   ],
+   "frontMidRD": [
+    122272.52,
+    486932.2
+   ]
+  }
+ ]
+}

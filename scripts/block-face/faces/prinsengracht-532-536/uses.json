@@ -1,0 +1,142 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169547",
+   "addresses": [
+    "Prinsengracht 536"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 536-H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000753753"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169626",
+   "addresses": [
+    "Prinsengracht 534"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 534-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000784991"
+    },
+    {
+     "address": "Prinsengracht 534-O",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000784992"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5606956207,
+     "lngLat": [
+      4.8867635,
+      52.363284
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Amsterdam elektrisch"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "node",
+     "id": 10926500253,
+     "lngLat": [
+      4.8867275,
+      52.3632209
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "534",
+      "addr:postcode": "1017KJ",
+      "addr:street": "Prinsengracht",
+      "check_date": "2023-10-14",
+      "fee": "no",
+      "name": "Galerie AdK Actuele Kunst",
+      "opening_hours": "Th-Sa 12:00-17:30; Su[1] 12:00-17:30 ||\"by reservation\"",
+      "phone": "+31 20 320 9242",
+      "tourism": "gallery",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169549",
+   "addresses": [
+    "Prinsengracht 532A",
+    "Prinsengracht 532B",
+    "Prinsengracht 532C",
+    "Prinsengracht 532D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 532A",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000841866"
+    },
+    {
+     "address": "Prinsengracht 532B",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000841867"
+    },
+    {
+     "address": "Prinsengracht 532C",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000859438"
+    },
+    {
+     "address": "Prinsengracht 532D",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010000927501"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5606956207,
+     "lngLat": [
+      4.8867635,
+      52.363284
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Amsterdam elektrisch"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  }
+ ]
+}

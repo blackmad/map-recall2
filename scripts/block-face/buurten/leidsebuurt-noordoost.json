@@ -1,0 +1,7995 @@
+{
+ "buurt": "Leidsebuurt-Noordoost",
+ "code": "AH02",
+ "identificatie": "03630980000069",
+ "slug": "leidsebuurt-noordoost",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   120764.36,
+   486458.239
+  ],
+  [
+   120776.709,
+   486446.396
+  ],
+  [
+   120987.733,
+   486215.213
+  ],
+  [
+   120975.587,
+   486191.302
+  ],
+  [
+   120915.578,
+   486086.778
+  ],
+  [
+   120694.736,
+   486269.15
+  ],
+  [
+   120628.541,
+   486343.634
+  ],
+  [
+   120655.363,
+   486380.887
+  ],
+  [
+   120668.173,
+   486398.68
+  ],
+  [
+   120757.415,
+   486467.356
+  ],
+  [
+   120764.36,
+   486458.239
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "kleinegartmanplantsoen-5-25",
+   "street": "Kleine-Gartmanplantsoen",
+   "side": "odd",
+   "seed": "0363100012174393",
+   "members": [
+    "0363100012174393",
+    "0363100012174392",
+    "0363100012174391",
+    "0363100012174390",
+    "0363100012174389"
+   ],
+   "numbers": [
+    5,
+    25
+   ],
+   "lengthM": 83.4
+  },
+  {
+   "id": "leidsedwars-24-26",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012174385",
+   "members": [
+    "0363100012174394",
+    "0363100012174385"
+   ],
+   "numbers": [
+    24,
+    26
+   ],
+   "lengthM": 18.9
+  },
+  {
+   "id": "leidsedwars-56-84",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012239376",
+   "members": [
+    "0363100012172257",
+    "0363100012172196",
+    "0363100012172200",
+    "0363100012172202",
+    "0363100012172203",
+    "0363100012172206",
+    "0363100012172246",
+    "0363100012169556",
+    "0363100012239376"
+   ],
+   "numbers": [
+    56,
+    84
+   ],
+   "lengthM": 63.4
+  },
+  {
+   "id": "leidsedwars-86-94",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012172256",
+   "members": [
+    "0363100012172251",
+    "0363100012172250",
+    "0363100012172256"
+   ],
+   "numbers": [
+    86,
+    94
+   ],
+   "lengthM": 22.9
+  },
+  {
+   "id": "leidsedwars-69-69",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012174477",
+   "members": [
+    "0363100012174477"
+   ],
+   "numbers": [
+    69,
+    69
+   ],
+   "lengthM": 6.3
+  },
+  {
+   "id": "leidsedwars-77-109",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012169648",
+   "members": [
+    "0363100012169648",
+    "0363100012169640",
+    "0363100012169637",
+    "0363100012174388",
+    "0363100012174387",
+    "0363100012174386",
+    "0363100012169636",
+    "0363100012169639",
+    "0363100012169638",
+    "0363100012169652",
+    "0363100012169651"
+   ],
+   "numbers": [
+    77,
+    109
+   ],
+   "lengthM": 68.8
+  },
+  {
+   "id": "leidsedwars-115-115",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012172376",
+   "members": [
+    "0363100012172376"
+   ],
+   "numbers": [
+    115,
+    115
+   ],
+   "lengthM": 3.9
+  },
+  {
+   "id": "leidsedwars-123-145",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012253915",
+   "members": [
+    "0363100012253915",
+    "0363100012172323",
+    "0363100012172324",
+    "0363100012172389",
+    "0363100012169568",
+    "0363100012169555",
+    "0363100012169554"
+   ],
+   "numbers": [
+    123,
+    145
+   ],
+   "lengthM": 42.8,
+   "dropped": [
+    "0363100012172324",
+    "0363100012169568",
+    "0363100012169555",
+    "0363100012169554"
+   ]
+  },
+  {
+   "id": "leidsedwars-151-179",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012172198",
+   "members": [
+    "0363100012172198",
+    "0363100012172197",
+    "0363100012172247",
+    "0363100012172248",
+    "0363100012172252",
+    "0363100012172253",
+    "0363100012172249",
+    "0363100012169558"
+   ],
+   "numbers": [
+    151,
+    179
+   ],
+   "lengthM": 44.1
+  },
+  {
+   "id": "leidsedwars-187-203",
+   "street": "Korte Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012172830",
+   "members": [
+    "0363100012172830",
+    "0363100012177056",
+    "0363100012177130",
+    "0363100012172904"
+   ],
+   "numbers": [
+    187,
+    203
+   ],
+   "lengthM": 27.4
+  },
+  {
+   "id": "leidsedwars-72-76",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012174473",
+   "members": [
+    "0363100012253965",
+    "0363100012174473"
+   ],
+   "numbers": [
+    72,
+    76
+   ],
+   "lengthM": 24.1
+  },
+  {
+   "id": "leidsedwars-82-88",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012174476",
+   "members": [
+    "0363100012174476"
+   ],
+   "numbers": [
+    82,
+    88
+   ],
+   "lengthM": 17.3
+  },
+  {
+   "id": "leidsedwars-94-124",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012174480",
+   "members": [
+    "0363100012172379",
+    "0363100012172380",
+    "0363100012169653",
+    "0363100012169654",
+    "0363100012169655",
+    "0363100012169641",
+    "0363100012174480"
+   ],
+   "numbers": [
+    94,
+    124
+   ],
+   "lengthM": 67.5
+  },
+  {
+   "id": "leidsedwars-136-154",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012172330",
+   "members": [
+    "0363100012172314",
+    "0363100012172318",
+    "0363100012172317",
+    "0363100012172316",
+    "0363100012172315",
+    "0363100012172325",
+    "0363100012172319",
+    "0363100012172320",
+    "0363100012172330"
+   ],
+   "numbers": [
+    136,
+    154
+   ],
+   "lengthM": 43.2
+  },
+  {
+   "id": "leidsedwars-160-224",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "even",
+   "seed": "0363100012169560",
+   "members": [
+    "0363100012170883",
+    "0363100012177132",
+    "0363100012177131",
+    "0363100012244096",
+    "0363100012239848",
+    "0363100012177054",
+    "0363100012177055",
+    "0363100012172908",
+    "0363100012172907",
+    "0363100012172906",
+    "0363100012172914",
+    "0363100012169572",
+    "0363100012172913",
+    "0363100012172912",
+    "0363100012172911",
+    "0363100012169632",
+    "0363100012169557",
+    "0363100012169559",
+    "0363100012169561",
+    "0363100012169560"
+   ],
+   "numbers": [
+    160,
+    224
+   ],
+   "lengthM": 125.8
+  },
+  {
+   "id": "leidsedwars-9-9",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012174474",
+   "members": [
+    "0363100012174474"
+   ],
+   "numbers": [
+    9,
+    9
+   ],
+   "lengthM": 13.6
+  },
+  {
+   "id": "leidsedwars-15-17",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012253964",
+   "members": [
+    "0363100012253964",
+    "0363100012174483"
+   ],
+   "numbers": [
+    15,
+    17
+   ],
+   "lengthM": 13.1
+  },
+  {
+   "id": "leidsedwars-21-59",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012174482",
+   "members": [
+    "0363100012174482",
+    "0363100012169645",
+    "0363100012169644",
+    "0363100012169643",
+    "0363100012168574",
+    "0363100012168573",
+    "0363100012168572",
+    "0363100012168561",
+    "0363100012168559",
+    "0363100012168560"
+   ],
+   "numbers": [
+    21,
+    59
+   ],
+   "lengthM": 82.8
+  },
+  {
+   "id": "leidsedwars-63-149",
+   "street": "Lange Leidsedwarsstraat",
+   "side": "odd",
+   "seed": "0363100012172331",
+   "members": [
+    "0363100012172331",
+    "0363100012172268",
+    "0363100012172267",
+    "0363100012172266",
+    "0363100012172265",
+    "0363100012172381",
+    "0363100012169624",
+    "0363100012169625",
+    "0363100012169634",
+    "0363100012169635",
+    "0363100012169633",
+    "0363100012169548",
+    "0363100012169573",
+    "0363100012172829",
+    "0363100012172915",
+    "0363100012169546",
+    "0363100012172910",
+    "0363100012172828",
+    "0363100012172827",
+    "0363100012172826",
+    "0363100012172909",
+    "0363100012172822",
+    "0363100012172818",
+    "0363100012172819",
+    "0363100012172820",
+    "0363100012172817",
+    "0363100012244350",
+    "0363100012177133"
+   ],
+   "numbers": [
+    63,
+    149
+   ],
+   "lengthM": 178.3,
+   "dropped": [
+    "0363100012172828",
+    "0363100012172827",
+    "0363100012172826",
+    "0363100012172909",
+    "0363100012172822",
+    "0363100012172818",
+    "0363100012172819",
+    "0363100012172820",
+    "0363100012172817",
+    "0363100012244350",
+    "0363100012177133"
+   ]
+  },
+  {
+   "id": "leidsekruis-2-18",
+   "street": "Leidsekruisstraat",
+   "side": "even",
+   "seed": "0363100012168557",
+   "members": [
+    "0363100012172263",
+    "0363100012172264",
+    "0363100012172383",
+    "0363100012172384",
+    "0363100012169656",
+    "0363100012168557"
+   ],
+   "numbers": [
+    2,
+    18
+   ],
+   "lengthM": 46.7
+  },
+  {
+   "id": "leidsekruis-20-32",
+   "street": "Leidsekruisstraat",
+   "side": "even",
+   "seed": "0363100012172372",
+   "members": [
+    "0363100012172373",
+    "0363100012172374",
+    "0363100012172333",
+    "0363100012172335",
+    "0363100012172371",
+    "0363100012172372"
+   ],
+   "numbers": [
+    20,
+    32
+   ],
+   "lengthM": 35.5
+  },
+  {
+   "id": "leidsekruis-36-62",
+   "street": "Leidsekruisstraat",
+   "side": "even",
+   "seed": "0363100012169496",
+   "members": [
+    "0363100012169496"
+   ],
+   "numbers": [
+    36,
+    62
+   ],
+   "lengthM": 15.8
+  },
+  {
+   "id": "leidsekruis-1-13",
+   "street": "Leidsekruisstraat",
+   "side": "odd",
+   "seed": "0363100012172386",
+   "members": [
+    "0363100012172386",
+    "0363100012172322",
+    "0363100012172321",
+    "0363100012172385",
+    "0363100012172269",
+    "0363100012172313"
+   ],
+   "numbers": [
+    1,
+    13
+   ],
+   "lengthM": 29.7
+  },
+  {
+   "id": "leidsekruis-15-29",
+   "street": "Leidsekruisstraat",
+   "side": "odd",
+   "seed": "0363100012172329",
+   "members": [
+    "0363100012172329",
+    "0363100012172328",
+    "0363100012172327",
+    "0363100012172326",
+    "0363100012172332"
+   ],
+   "numbers": [
+    15,
+    29
+   ],
+   "lengthM": 35.6
+  },
+  {
+   "id": "leidsekruis-33-43",
+   "street": "Leidsekruisstraat",
+   "side": "odd",
+   "seed": "0363100012172262",
+   "members": [
+    "0363100012172262",
+    "0363100012172377"
+   ],
+   "numbers": [
+    33,
+    43
+   ],
+   "lengthM": 20.4
+  },
+  {
+   "id": "leidseplein-1-7",
+   "street": "Leidseplein",
+   "side": "odd",
+   "seed": "0363100012174479",
+   "members": [
+    "0363100012174479",
+    "0363100012174478"
+   ],
+   "numbers": [
+    1,
+    7
+   ],
+   "lengthM": 33.6
+  },
+  {
+   "id": "leidseplein-11-21",
+   "street": "Leidseplein",
+   "side": "odd",
+   "seed": "0363100012169545",
+   "members": [
+    "0363100012169545",
+    "0363100012168742",
+    "0363100012255075"
+   ],
+   "numbers": [
+    11,
+    21
+   ],
+   "lengthM": 34.5
+  },
+  {
+   "id": "leidse-83-95",
+   "street": "Leidsestraat",
+   "side": "odd",
+   "seed": "0363100012174485",
+   "members": [
+    "0363100012174485",
+    "0363100012174487",
+    "0363100012174486",
+    "0363100012174475",
+    "0363100012253963"
+   ],
+   "numbers": [
+    83,
+    95
+   ],
+   "lengthM": 33.8
+  },
+  {
+   "id": "lijnbaansgracht-244-246",
+   "street": "Lijnbaansgracht",
+   "side": "even",
+   "seed": "0363100012169569",
+   "members": [
+    "0363100012169569",
+    "0363100012169566"
+   ],
+   "numbers": [
+    244,
+    246
+   ],
+   "lengthM": 19
+  },
+  {
+   "id": "lijnbaansgracht-248-254",
+   "street": "Lijnbaansgracht",
+   "side": "even",
+   "seed": "0363100012172260",
+   "members": [
+    "0363100012172260",
+    "0363100012172258",
+    "0363100012172205",
+    "0363100012172204"
+   ],
+   "numbers": [
+    248,
+    254
+   ],
+   "lengthM": 31.4
+  },
+  {
+   "id": "lijnbaansgracht-256-258",
+   "street": "Lijnbaansgracht",
+   "side": "even",
+   "seed": "0363100012172195",
+   "members": [
+    "0363100012172195"
+   ],
+   "numbers": [
+    256,
+    258
+   ],
+   "lengthM": 10.6
+  },
+  {
+   "id": "lijnbaansgracht-270-271",
+   "street": "Lijnbaansgracht",
+   "side": "even",
+   "seed": "0363100012177138",
+   "members": [
+    "0363100012177138"
+   ],
+   "numbers": [
+    270,
+    271
+   ],
+   "lengthM": 13.4
+  },
+  {
+   "id": "lijnbaansgracht-274-275",
+   "street": "Lijnbaansgracht",
+   "side": "even",
+   "seed": "0363100012172814",
+   "members": [
+    "0363100012172814"
+   ],
+   "numbers": [
+    274,
+    275
+   ],
+   "lengthM": 10.1
+  },
+  {
+   "id": "lijnbaansgracht-278-284",
+   "street": "Lijnbaansgracht",
+   "side": "even",
+   "seed": "0363100012169541",
+   "members": [
+    "0363100012169541",
+    "0363100012169478",
+    "0363100012169480",
+    "0363100012172732"
+   ],
+   "numbers": [
+    278,
+    284
+   ],
+   "lengthM": 30.4
+  },
+  {
+   "id": "lijnbaansgracht-247-247",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012172261",
+   "members": [
+    "0363100012172261"
+   ],
+   "numbers": [
+    247,
+    247
+   ],
+   "lengthM": 4
+  },
+  {
+   "id": "lijnbaansgracht-255-255",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012172259",
+   "members": [
+    "0363100012172259"
+   ],
+   "numbers": [
+    255,
+    255
+   ],
+   "lengthM": 8.8
+  },
+  {
+   "id": "lijnbaansgracht-259-261",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012172255",
+   "members": [
+    "0363100012172255",
+    "0363100012172254"
+   ],
+   "numbers": [
+    259,
+    261
+   ],
+   "lengthM": 35.4
+  },
+  {
+   "id": "lijnbaansgracht-265-267",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012169562",
+   "members": [
+    "0363100012169562"
+   ],
+   "numbers": [
+    265,
+    267
+   ],
+   "lengthM": 20.6
+  },
+  {
+   "id": "lijnbaansgracht-277-277",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012570123",
+   "members": [
+    "0363100012570123"
+   ],
+   "numbers": [
+    277,
+    277
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "lijnbaansgracht-279-279",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012169571",
+   "members": [
+    "0363100012169571"
+   ],
+   "numbers": [
+    279,
+    279
+   ],
+   "lengthM": 2.5
+  },
+  {
+   "id": "lijnbaansgracht-281-281",
+   "street": "Lijnbaansgracht",
+   "side": "odd",
+   "seed": "0363100012172731",
+   "members": [
+    "0363100012172731"
+   ],
+   "numbers": [
+    281,
+    281
+   ],
+   "lengthM": 3.8
+  },
+  {
+   "id": "prinsengracht-450-498",
+   "street": "Prinsengracht",
+   "side": "even",
+   "seed": "0363100012169646",
+   "members": [
+    "0363100012168562",
+    "0363100012254548",
+    "0363100012254547",
+    "0363100012169037",
+    "0363100012172394",
+    "0363100012172439",
+    "0363100012172438",
+    "0363100012172440",
+    "0363100012172390",
+    "0363100012168575",
+    "0363100012172393",
+    "0363100012168570",
+    "0363100012168568",
+    "0363100012168569",
+    "0363100012168571",
+    "0363100012169642",
+    "0363100012169646"
+   ],
+   "numbers": [
+    450,
+    498
+   ],
+   "lengthM": 130.5
+  },
+  {
+   "id": "prinsengracht-502-512",
+   "street": "Prinsengracht",
+   "side": "even",
+   "seed": "0363100012172388",
+   "members": [
+    "0363100012177142",
+    "0363100012169623",
+    "0363100012169042",
+    "0363100012168558",
+    "0363100012172387",
+    "0363100012172388"
+   ],
+   "numbers": [
+    502,
+    512
+   ],
+   "lengthM": 42.2
+  },
+  {
+   "id": "prinsengracht-520-528",
+   "street": "Prinsengracht",
+   "side": "even",
+   "seed": "0363100012177141",
+   "members": [
+    "0363100012177139",
+    "0363100012177140",
+    "0363100012177141"
+   ],
+   "numbers": [
+    520,
+    528
+   ],
+   "lengthM": 31.3
+  },
+  {
+   "id": "prinsengracht-532-536",
+   "street": "Prinsengracht",
+   "side": "even",
+   "seed": "0363100012169549",
+   "members": [
+    "0363100012169547",
+    "0363100012169626",
+    "0363100012169549"
+   ],
+   "numbers": [
+    532,
+    536
+   ],
+   "lengthM": 18.9
+  },
+  {
+   "id": "prinsengracht-544-544",
+   "street": "Prinsengracht",
+   "side": "even",
+   "seed": "0363100012170882",
+   "members": [
+    "0363100012170882"
+   ],
+   "numbers": [
+    544,
+    544
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "prinsengracht-548-562",
+   "street": "Prinsengracht",
+   "side": "even",
+   "seed": "0363100012172825",
+   "members": [
+    "0363100012177621",
+    "0363100012170879",
+    "0363100012170878",
+    "0363100012170877",
+    "0363100012172816",
+    "0363100012172815",
+    "0363100012172824",
+    "0363100012172825"
+   ],
+   "numbers": [
+    548,
+    562
+   ],
+   "lengthM": 35.3
+  },
+  {
+   "id": "spiegelgracht-2-20",
+   "street": "Spiegelgracht",
+   "side": "even",
+   "seed": "0363100012170893",
+   "members": [
+    "0363100012177134",
+    "0363100012177135",
+    "0363100012172916",
+    "0363100012177053",
+    "0363100012170880",
+    "0363100012170881",
+    "0363100012170886",
+    "0363100012170892",
+    "0363100012170893",
+    "0363100012177159"
+   ],
+   "numbers": [
+    2,
+    20
+   ],
+   "lengthM": 53.4
+  },
+  {
+   "id": "spiegelgracht-20-38",
+   "street": "Spiegelgracht",
+   "side": "even",
+   "seed": "0363100012170885",
+   "members": [
+    "0363100012172812",
+    "0363100012172810",
+    "0363100012172809",
+    "0363100012172811",
+    "0363100012172729",
+    "0363100012172728",
+    "0363100012172730",
+    "0363100012172040",
+    "0363100012170884",
+    "0363100012170885"
+   ],
+   "numbers": [
+    20,
+    38
+   ],
+   "lengthM": 39.1
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012174393",
+   "street": "Kleine-Gartmanplantsoen",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 9.6,
+   "eavesM": 14.9,
+   "ridgeM": 18.4,
+   "roofMaxM": 23,
+   "normal": [
+    -0.771,
+    -0.637
+   ],
+   "frontMidRD": [
+    120683.33,
+    486314.57
+   ]
+  },
+  {
+   "pandId": "0363100012174392",
+   "street": "Kleine-Gartmanplantsoen",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     32
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1858,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 13,
+   "eavesM": 12.6,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.771,
+    -0.637
+   ],
+   "frontMidRD": [
+    120690.5,
+    486305.89
+   ]
+  },
+  {
+   "pandId": "0363100012174391",
+   "street": "Kleine-Gartmanplantsoen",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     36
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.4,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.773,
+    -0.634
+   ],
+   "frontMidRD": [
+    120696.51,
+    486298.59
+   ]
+  },
+  {
+   "pandId": "0363100012174390",
+   "street": "Kleine-Gartmanplantsoen",
+   "numbers": [
+    15,
+    17
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     42,
+     44
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 37.4,
+   "eavesM": 14.1,
+   "ridgeM": 31.5,
+   "roofMaxM": 31.5,
+   "normal": [
+    -0.77,
+    -0.638
+   ],
+   "frontMidRD": [
+    120710.74,
+    486282.27
+   ]
+  },
+  {
+   "pandId": "0363100012174389",
+   "street": "Kleine-Gartmanplantsoen",
+   "numbers": [
+    21,
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1960,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "kantoorfunctie,woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 17.5,
+   "eavesM": 3.7,
+   "ridgeM": 27.3,
+   "roofMaxM": 27.3,
+   "normal": [
+    -0.632,
+    -0.775
+   ],
+   "frontMidRD": [
+    120730.05,
+    486262.87
+   ]
+  },
+  {
+   "pandId": "0363100012174385",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1834,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 10.5,
+   "ridgeM": 13.2,
+   "roofMaxM": 13.2,
+   "normal": [
+    0.752,
+    0.659
+   ],
+   "frontMidRD": [
+    120703.25,
+    486345.71
+   ]
+  },
+  {
+   "pandId": "0363100012174394",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1868,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 7.6,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.5,
+   "normal": [
+    0.755,
+    0.656
+   ],
+   "frontMidRD": [
+    120709.48,
+    486338.57
+   ]
+  },
+  {
+   "pandId": "0363100012239376",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    56,
+    58,
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2013,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 20.7,
+   "eavesM": 13.7,
+   "ridgeM": 16.6,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.751,
+    0.661
+   ],
+   "frontMidRD": [
+    120778.26,
+    486258.83
+   ]
+  },
+  {
+   "pandId": "0363100012169556",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    64,
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 11.6,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.9,
+   "normal": [
+    0.76,
+    0.649
+   ],
+   "frontMidRD": [
+    120787.73,
+    486248.03
+   ]
+  },
+  {
+   "pandId": "0363100012172246",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1868,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 8.1,
+   "ridgeM": 11.3,
+   "roofMaxM": 11.4,
+   "normal": [
+    0.75,
+    0.662
+   ],
+   "frontMidRD": [
+    120791.71,
+    486243.49
+   ]
+  },
+  {
+   "pandId": "0363100012174477",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    69
+   ],
+   "otherStreets": {
+    "Lange Leidsedwarsstraat": [
+     80
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1700,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 3.5,
+   "ridgeM": 13.8,
+   "roofMaxM": 14,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120696.03,
+    486366.61
+   ]
+  },
+  {
+   "pandId": "0363100012172206",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1861,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 8.1,
+   "ridgeM": 11.1,
+   "roofMaxM": 11.1,
+   "normal": [
+    0.751,
+    0.661
+   ],
+   "frontMidRD": [
+    120794.42,
+    486240.42
+   ]
+  },
+  {
+   "pandId": "0363100012172203",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1874,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.1,
+   "eavesM": 11,
+   "ridgeM": 11.2,
+   "roofMaxM": 11.1,
+   "normal": [
+    0.766,
+    0.642
+   ],
+   "frontMidRD": [
+    120796.75,
+    486237.71
+   ]
+  },
+  {
+   "pandId": "0363100012172202",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1873,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.5,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.75,
+    0.661
+   ],
+   "frontMidRD": [
+    120799.34,
+    486234.63
+   ]
+  },
+  {
+   "pandId": "0363100012172200",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1869,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 12.5,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.751,
+    0.661
+   ],
+   "frontMidRD": [
+    120802.32,
+    486231.25
+   ]
+  },
+  {
+   "pandId": "0363100012169648",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    77,
+    79
+   ],
+   "otherStreets": {
+    "Lange Leidsedwarsstraat": [
+     90,
+     92
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.3,
+   "eavesM": 12.5,
+   "ridgeM": 16,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.752,
+    -0.659
+   ],
+   "frontMidRD": [
+    120710.4,
+    486350.42
+   ]
+  },
+  {
+   "pandId": "0363100012172196",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1726,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,overige gebruiksfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 9.4,
+   "ridgeM": 12.9,
+   "roofMaxM": 12.9,
+   "normal": [
+    0.758,
+    0.653
+   ],
+   "frontMidRD": [
+    120806.01,
+    486227
+   ]
+  },
+  {
+   "pandId": "0363100012172257",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    82,
+    84
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1862,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 9.5,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.757,
+    0.654
+   ],
+   "frontMidRD": [
+    120810.72,
+    486221.53
+   ]
+  },
+  {
+   "pandId": "0363100012169640",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 12,
+   "ridgeM": 14.2,
+   "roofMaxM": 14,
+   "normal": [
+    -0.756,
+    -0.655
+   ],
+   "frontMidRD": [
+    120715.34,
+    486344.69
+   ]
+  },
+  {
+   "pandId": "0363100012169637",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    85,
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1968,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 12.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.754,
+    -0.657
+   ],
+   "frontMidRD": [
+    120719.08,
+    486340.47
+   ]
+  },
+  {
+   "pandId": "0363100012172256",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1879,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 7.8,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.4,
+   "normal": [
+    0.761,
+    0.648
+   ],
+   "frontMidRD": [
+    120828.78,
+    486200.6
+   ]
+  },
+  {
+   "pandId": "0363100012172250",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.2,
+   "eavesM": 13.2,
+   "ridgeM": 16.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.76,
+    0.649
+   ],
+   "frontMidRD": [
+    120833.47,
+    486195.1
+   ]
+  },
+  {
+   "pandId": "0363100012174388",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    89,
+    91
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1958,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 11.9,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.755,
+    -0.655
+   ],
+   "frontMidRD": [
+    120723.88,
+    486335.05
+   ]
+  },
+  {
+   "pandId": "0363100012174387",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1847,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 9.5,
+   "ridgeM": 12.3,
+   "roofMaxM": 12.3,
+   "normal": [
+    -0.756,
+    -0.654
+   ],
+   "frontMidRD": [
+    120727.43,
+    486330.85
+   ]
+  },
+  {
+   "pandId": "0363100012172251",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    94
+   ],
+   "otherStreets": {
+    "Lijnbaansgracht": [
+     263
+    ]
+   },
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 15,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.754,
+    0.657
+   ],
+   "frontMidRD": [
+    120838.88,
+    486188.82
+   ]
+  },
+  {
+   "pandId": "0363100012174386",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    95
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.8,
+   "eavesM": 12.7,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.2,
+   "normal": [
+    -0.76,
+    -0.65
+   ],
+   "frontMidRD": [
+    120731.25,
+    486326.41
+   ]
+  },
+  {
+   "pandId": "0363100012169636",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    99
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1869,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 12.8,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.756,
+    -0.655
+   ],
+   "frontMidRD": [
+    120735.17,
+    486322
+   ]
+  },
+  {
+   "pandId": "0363100012169639",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    101,
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1832,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 13.4,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.762,
+    -0.648
+   ],
+   "frontMidRD": [
+    120739.16,
+    486317.6
+   ]
+  },
+  {
+   "pandId": "0363100012169638",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1846,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 11.2,
+   "ridgeM": 13.2,
+   "roofMaxM": 13,
+   "normal": [
+    -0.762,
+    -0.648
+   ],
+   "frontMidRD": [
+    120743.57,
+    486312.02
+   ]
+  },
+  {
+   "pandId": "0363100012169652",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1720,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 8.8,
+   "ridgeM": 8.9,
+   "roofMaxM": 8.9,
+   "normal": [
+    -0.764,
+    -0.646
+   ],
+   "frontMidRD": [
+    120746.67,
+    486308.27
+   ]
+  },
+  {
+   "pandId": "0363100012169651",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    109
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1836,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.6,
+   "ridgeM": 12.9,
+   "roofMaxM": 12.7,
+   "normal": [
+    -0.764,
+    -0.646
+   ],
+   "frontMidRD": [
+    120749.61,
+    486304.8
+   ]
+  },
+  {
+   "pandId": "0363100012172376",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    115
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1855,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 9.2,
+   "ridgeM": 9.3,
+   "roofMaxM": 9.2,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120756.37,
+    486296.89
+   ]
+  },
+  {
+   "pandId": "0363100012253915",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    123
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 12.1,
+   "ridgeM": 12.3,
+   "roofMaxM": 12.2,
+   "normal": [
+    -0.758,
+    -0.653
+   ],
+   "frontMidRD": [
+    120784.7,
+    486264.46
+   ]
+  },
+  {
+   "pandId": "0363100012172323",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    129,
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1874,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 10.1,
+   "ridgeM": 12.9,
+   "roofMaxM": 13.3,
+   "normal": [
+    -0.759,
+    -0.652
+   ],
+   "frontMidRD": [
+    120788.46,
+    486260.01
+   ]
+  },
+  {
+   "pandId": "0363100012172389",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    133,
+    137
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1882,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 12.4,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.754,
+    -0.657
+   ],
+   "frontMidRD": [
+    120792.68,
+    486255.11
+   ]
+  },
+  {
+   "pandId": "0363100012172324",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    135
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1852,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 3.5,
+   "ridgeM": 8.3,
+   "roofMaxM": 8.3,
+   "normal": [
+    -0.733,
+    -0.68
+   ],
+   "frontMidRD": [
+    120802.6,
+    486264.3
+   ]
+  },
+  {
+   "pandId": "0363100012169568",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    139,
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1845,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 11.3,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.6,
+   "normal": [
+    -0.756,
+    -0.655
+   ],
+   "frontMidRD": [
+    120799.56,
+    486247.13
+   ]
+  },
+  {
+   "pandId": "0363100012169555",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1871,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 10.5,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.5,
+   "normal": [
+    -0.756,
+    -0.654
+   ],
+   "frontMidRD": [
+    120805.04,
+    486240.77
+   ]
+  },
+  {
+   "pandId": "0363100012169554",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1737,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 10.7,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.7,
+   "normal": [
+    -0.758,
+    -0.653
+   ],
+   "frontMidRD": [
+    120807.72,
+    486237.66
+   ]
+  },
+  {
+   "pandId": "0363100012172198",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    151
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 11.5,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120813.48,
+    486231.45
+   ]
+  },
+  {
+   "pandId": "0363100012172197",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    157,
+    159
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1857,
+   "storeys3dbag": 3,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 7.2,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.2,
+   "normal": [
+    -0.749,
+    -0.663
+   ],
+   "frontMidRD": [
+    120818.14,
+    486225.81
+   ]
+  },
+  {
+   "pandId": "0363100012172247",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    161
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1863,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 9.3,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.8,
+   "normal": [
+    -0.752,
+    -0.659
+   ],
+   "frontMidRD": [
+    120822.56,
+    486220.75
+   ]
+  },
+  {
+   "pandId": "0363100012172248",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    163
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1851,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 9.4,
+   "ridgeM": 11.9,
+   "roofMaxM": 12.5,
+   "normal": [
+    -0.752,
+    -0.659
+   ],
+   "frontMidRD": [
+    120824.84,
+    486218.14
+   ]
+  },
+  {
+   "pandId": "0363100012172252",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    165
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1858,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 9.4,
+   "ridgeM": 11.9,
+   "roofMaxM": 11.9,
+   "normal": [
+    -0.75,
+    -0.662
+   ],
+   "frontMidRD": [
+    120827.14,
+    486215.53
+   ]
+  },
+  {
+   "pandId": "0363100012172253",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    167,
+    169
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1968,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.3,
+   "eavesM": 12.4,
+   "ridgeM": 15.1,
+   "roofMaxM": 15,
+   "normal": [
+    -0.751,
+    -0.66
+   ],
+   "frontMidRD": [
+    120831.13,
+    486211.11
+   ]
+  },
+  {
+   "pandId": "0363100012172249",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    171
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.4,
+   "normal": [
+    -0.756,
+    -0.654
+   ],
+   "frontMidRD": [
+    120835.16,
+    486206.32
+   ]
+  },
+  {
+   "pandId": "0363100012169558",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1995,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 12.3,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.77,
+    -0.638
+   ],
+   "frontMidRD": [
+    120838.63,
+    486202.21
+   ]
+  },
+  {
+   "pandId": "0363100012172830",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    187,
+    189
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1960,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.3,
+   "eavesM": 13.2,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.755,
+    -0.656
+   ],
+   "frontMidRD": [
+    120856.92,
+    486181.36
+   ]
+  },
+  {
+   "pandId": "0363100012177130",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    195,
+    199,
+    201
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 12.2,
+   "ridgeM": 13,
+   "roofMaxM": 13.3,
+   "normal": [
+    -0.752,
+    -0.66
+   ],
+   "frontMidRD": [
+    120863.98,
+    486172.97
+   ]
+  },
+  {
+   "pandId": "0363100012177056",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    197
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1848,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.1,
+   "ridgeM": 12,
+   "roofMaxM": 12,
+   "normal": [
+    -0.773,
+    -0.635
+   ],
+   "frontMidRD": [
+    120861.25,
+    486176.19
+   ]
+  },
+  {
+   "pandId": "0363100012172904",
+   "street": "Korte Leidsedwarsstraat",
+   "numbers": [
+    203
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1843,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 11.1,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.751,
+    -0.66
+   ],
+   "frontMidRD": [
+    120868.59,
+    486167.72
+   ]
+  },
+  {
+   "pandId": "0363100012174474",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {
+    "Leidsestraat": [
+     97
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 13.6,
+   "eavesM": 14.6,
+   "ridgeM": 18.4,
+   "roofMaxM": 19.4,
+   "normal": [
+    -0.748,
+    -0.663
+   ],
+   "frontMidRD": [
+    120712.55,
+    486416.48
+   ]
+  },
+  {
+   "pandId": "0363100012253964",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1005,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 5.8,
+   "ridgeM": 9.8,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.744,
+    -0.668
+   ],
+   "frontMidRD": [
+    120722.52,
+    486404.33
+   ]
+  },
+  {
+   "pandId": "0363100012174483",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1934,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 12.5,
+   "ridgeM": 16.8,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.747,
+    -0.665
+   ],
+   "frontMidRD": [
+    120726.82,
+    486399.39
+   ]
+  },
+  {
+   "pandId": "0363100012174482",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    21,
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1934,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 12.6,
+   "ridgeM": 16.6,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120737.53,
+    486387.15
+   ]
+  },
+  {
+   "pandId": "0363100012169645",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    27
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1943,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 12.6,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.63,
+    -0.777
+   ],
+   "frontMidRD": [
+    120740.44,
+    486384.13
+   ]
+  },
+  {
+   "pandId": "0363100012169644",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1811,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 11,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.3,
+   "normal": [
+    -0.739,
+    -0.674
+   ],
+   "frontMidRD": [
+    120743.12,
+    486380.77
+   ]
+  },
+  {
+   "pandId": "0363100012169643",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1720,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 6.8,
+   "ridgeM": 9.3,
+   "roofMaxM": 9.3,
+   "normal": [
+    -0.753,
+    -0.658
+   ],
+   "frontMidRD": [
+    120746.11,
+    486377.81
+   ]
+  },
+  {
+   "pandId": "0363100012168574",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1816,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 9.2,
+   "ridgeM": 12,
+   "roofMaxM": 12.2,
+   "normal": [
+    -0.744,
+    -0.668
+   ],
+   "frontMidRD": [
+    120748.8,
+    486374.51
+   ]
+  },
+  {
+   "pandId": "0363100012168573",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    35,
+    37,
+    39,
+    41,
+    43,
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1822,
+   "storeys3dbag": 5,
+   "units": 28,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 31.3,
+   "eavesM": 14.2,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.1,
+   "normal": [
+    -0.743,
+    -0.669
+   ],
+   "frontMidRD": [
+    120760.69,
+    486361.29
+   ]
+  },
+  {
+   "pandId": "0363100012168572",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1940,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.8,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.2,
+   "normal": [
+    -0.747,
+    -0.665
+   ],
+   "frontMidRD": [
+    120773.19,
+    486347.46
+   ]
+  },
+  {
+   "pandId": "0363100012168561",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1941,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 12.5,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.747,
+    -0.665
+   ],
+   "frontMidRD": [
+    120776.59,
+    486343.54
+   ]
+  },
+  {
+   "pandId": "0363100012168559",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 12.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.74,
+    -0.673
+   ],
+   "frontMidRD": [
+    120779.5,
+    486340.31
+   ]
+  },
+  {
+   "pandId": "0363100012168560",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    53,
+    55,
+    57,
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 9.2,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.745,
+    -0.667
+   ],
+   "frontMidRD": [
+    120786.55,
+    486332.43
+   ]
+  },
+  {
+   "pandId": "0363100012172331",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    63,
+    65
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1814,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 12.4,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.735,
+    -0.678
+   ],
+   "frontMidRD": [
+    120809.41,
+    486306.4
+   ]
+  },
+  {
+   "pandId": "0363100012172268",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    67,
+    69
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "logiesfunctie"
+   ],
+   "frontWidthM": 8.7,
+   "eavesM": 11.4,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.738,
+    -0.674
+   ],
+   "frontMidRD": [
+    120815.22,
+    486300.07
+   ]
+  },
+  {
+   "pandId": "0363100012172267",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    71
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 12.1,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120819.76,
+    486295.05
+   ]
+  },
+  {
+   "pandId": "0363100012174473",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {
+    "Leidsestraat": [
+     101
+    ]
+   },
+   "side": "even",
+   "builtYear": 1974,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "kantoorfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 12.1,
+   "ridgeM": 19.8,
+   "roofMaxM": 19.9,
+   "normal": [
+    0.751,
+    0.66
+   ],
+   "frontMidRD": [
+    120704.62,
+    486410.83
+   ]
+  },
+  {
+   "pandId": "0363100012172266",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 14.3,
+   "ridgeM": 14.4,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120823.34,
+    486291.7
+   ]
+  },
+  {
+   "pandId": "0363100012253965",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    74,
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1920,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 13.7,
+   "ridgeM": 22.7,
+   "roofMaxM": 23.5,
+   "normal": [
+    0.74,
+    0.672
+   ],
+   "frontMidRD": [
+    120712.65,
+    486401.83
+   ]
+  },
+  {
+   "pandId": "0363100012172265",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    75
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1959,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.2,
+   "eavesM": 13.3,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.4,
+   "normal": [
+    -0.766,
+    -0.643
+   ],
+   "frontMidRD": [
+    120827.95,
+    486287.53
+   ]
+  },
+  {
+   "pandId": "0363100012172381",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 3.2,
+   "eavesM": 13.3,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.742,
+    -0.671
+   ],
+   "frontMidRD": [
+    120831.14,
+    486282.49
+   ]
+  },
+  {
+   "pandId": "0363100012169624",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    81
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     514
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1690,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 13.8,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.752,
+    -0.66
+   ],
+   "frontMidRD": [
+    120836.33,
+    486276.68
+   ]
+  },
+  {
+   "pandId": "0363100012174476",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    82,
+    84,
+    86,
+    88
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     71,
+     75
+    ]
+   },
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 25,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 17.3,
+   "eavesM": 12.6,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.755,
+    0.656
+   ],
+   "frontMidRD": [
+    120730.24,
+    486382.11
+   ]
+  },
+  {
+   "pandId": "0363100012169625",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    87,
+    89
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     516
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1865,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 9.9,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.751,
+    -0.66
+   ],
+   "frontMidRD": [
+    120841.89,
+    486270.3
+   ]
+  },
+  {
+   "pandId": "0363100012169634",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    91
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 11.6,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.746,
+    -0.666
+   ],
+   "frontMidRD": [
+    120846.83,
+    486264.84
+   ]
+  },
+  {
+   "pandId": "0363100012169635",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1879,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 10.8,
+   "ridgeM": 10.9,
+   "roofMaxM": 10.8,
+   "normal": [
+    -0.743,
+    -0.67
+   ],
+   "frontMidRD": [
+    120849.63,
+    486261.73
+   ]
+  },
+  {
+   "pandId": "0363100012174480",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1938,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12.4,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.761,
+    0.649
+   ],
+   "frontMidRD": [
+    120742.73,
+    486367.69
+   ]
+  },
+  {
+   "pandId": "0363100012169633",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    95,
+    97,
+    99,
+    101
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 19,
+   "eavesM": 12.7,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.741,
+    -0.672
+   ],
+   "frontMidRD": [
+    120857.43,
+    486253.18
+   ]
+  },
+  {
+   "pandId": "0363100012169641",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    96,
+    98,
+    100,
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1976,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.6,
+   "eavesM": 8.4,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.74,
+    0.673
+   ],
+   "frontMidRD": [
+    120749.61,
+    486359.99
+   ]
+  },
+  {
+   "pandId": "0363100012169548",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    103
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     530
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1674,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.768,
+    -0.641
+   ],
+   "frontMidRD": [
+    120865.95,
+    486243.67
+   ]
+  },
+  {
+   "pandId": "0363100012169655",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    104
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1852,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 7.6,
+   "ridgeM": 11,
+   "roofMaxM": 11.2,
+   "normal": [
+    0.745,
+    0.667
+   ],
+   "frontMidRD": [
+    120755.72,
+    486353.25
+   ]
+  },
+  {
+   "pandId": "0363100012169573",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1968,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.8,
+   "eavesM": 12.3,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.758,
+    -0.653
+   ],
+   "frontMidRD": [
+    120870.36,
+    486238.38
+   ]
+  },
+  {
+   "pandId": "0363100012169654",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    106
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1749,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 6.4,
+   "ridgeM": 8.9,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.715,
+    0.699
+   ],
+   "frontMidRD": [
+    120758.3,
+    486350.49
+   ]
+  },
+  {
+   "pandId": "0363100012169653",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    108,
+    110,
+    112,
+    114
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1992,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 14.5,
+   "eavesM": 12.2,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.744,
+    0.668
+   ],
+   "frontMidRD": [
+    120764.54,
+    486343.68
+   ]
+  },
+  {
+   "pandId": "0363100012172829",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1870,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 11,
+   "ridgeM": 11.1,
+   "roofMaxM": 11,
+   "normal": [
+    -0.734,
+    -0.679
+   ],
+   "frontMidRD": [
+    120874.1,
+    486234.17
+   ]
+  },
+  {
+   "pandId": "0363100012172915",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1865,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 10.5,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.9,
+   "normal": [
+    -0.752,
+    -0.659
+   ],
+   "frontMidRD": [
+    120876.53,
+    486231.54
+   ]
+  },
+  {
+   "pandId": "0363100012169546",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    115,
+    117,
+    119,
+    121
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     540,
+     542
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1918,
+   "storeys3dbag": 4,
+   "units": 21,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 13.1,
+   "eavesM": 13.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.749,
+    -0.662
+   ],
+   "frontMidRD": [
+    120882.06,
+    486225.19
+   ]
+  },
+  {
+   "pandId": "0363100012172380",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    116,
+    118
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 12.8,
+   "ridgeM": 12.9,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.737,
+    0.676
+   ],
+   "frontMidRD": [
+    120772.31,
+    486335.27
+   ]
+  },
+  {
+   "pandId": "0363100012172379",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    120,
+    122,
+    124
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     111
+    ]
+   },
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 16.4,
+   "eavesM": 12.8,
+   "ridgeM": 12.9,
+   "roofMaxM": 13,
+   "normal": [
+    0.752,
+    0.659
+   ],
+   "frontMidRD": [
+    120780.54,
+    486326.01
+   ]
+  },
+  {
+   "pandId": "0363100012172910",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    127
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1875,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 4.4,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.743,
+    -0.669
+   ],
+   "frontMidRD": [
+    120894.26,
+    486211.59
+   ]
+  },
+  {
+   "pandId": "0363100012172828",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1726,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 8.8,
+   "ridgeM": 11.5,
+   "roofMaxM": 11.5,
+   "normal": [
+    -0.754,
+    -0.657
+   ],
+   "frontMidRD": [
+    120898.32,
+    486207.04
+   ]
+  },
+  {
+   "pandId": "0363100012172827",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1726,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 9.7,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.1,
+   "normal": [
+    -0.754,
+    -0.657
+   ],
+   "frontMidRD": [
+    120900.84,
+    486204.14
+   ]
+  },
+  {
+   "pandId": "0363100012172826",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    133
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 14.4,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.753,
+    -0.658
+   ],
+   "frontMidRD": [
+    120903.74,
+    486200.82
+   ]
+  },
+  {
+   "pandId": "0363100012172909",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    135
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 12.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.757,
+    -0.654
+   ],
+   "frontMidRD": [
+    120907.41,
+    486196.59
+   ]
+  },
+  {
+   "pandId": "0363100012172330",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    136
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 12.6,
+   "ridgeM": 15.1,
+   "roofMaxM": 15,
+   "normal": [
+    0.748,
+    0.664
+   ],
+   "frontMidRD": [
+    120810,
+    486293.69
+   ]
+  },
+  {
+   "pandId": "0363100012172822",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    137
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1852,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.7,
+   "ridgeM": 11.9,
+   "roofMaxM": 11.8,
+   "normal": [
+    -0.759,
+    -0.651
+   ],
+   "frontMidRD": [
+    120910.84,
+    486192.61
+   ]
+  },
+  {
+   "pandId": "0363100012172320",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    138
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 12.6,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.748,
+    0.663
+   ],
+   "frontMidRD": [
+    120814.19,
+    486288.97
+   ]
+  },
+  {
+   "pandId": "0363100012172818",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    139
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1880,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 8.4,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.9,
+   "normal": [
+    -0.75,
+    -0.661
+   ],
+   "frontMidRD": [
+    120913.59,
+    486189.46
+   ]
+  },
+  {
+   "pandId": "0363100012172319",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    140
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1920,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 10.7,
+   "ridgeM": 13.8,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.748,
+    0.663
+   ],
+   "frontMidRD": [
+    120817.79,
+    486284.9
+   ]
+  },
+  {
+   "pandId": "0363100012172819",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1866,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 8.5,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.8,
+   "normal": [
+    -0.744,
+    -0.668
+   ],
+   "frontMidRD": [
+    120916.37,
+    486186.35
+   ]
+  },
+  {
+   "pandId": "0363100012172820",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 12.4,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.6,
+   "normal": [
+    -0.745,
+    -0.667
+   ],
+   "frontMidRD": [
+    120919.88,
+    486182.44
+   ]
+  },
+  {
+   "pandId": "0363100012172325",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    144
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1725,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 8.9,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.1,
+   "normal": [
+    0.748,
+    0.664
+   ],
+   "frontMidRD": [
+    120820.77,
+    486281.54
+   ]
+  },
+  {
+   "pandId": "0363100012172817",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 11,
+   "ridgeM": 15.7,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.75,
+    -0.662
+   ],
+   "frontMidRD": [
+    120923.64,
+    486178.21
+   ]
+  },
+  {
+   "pandId": "0363100012172315",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    146
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1725,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 9.6,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.748,
+    0.663
+   ],
+   "frontMidRD": [
+    120823.67,
+    486278.27
+   ]
+  },
+  {
+   "pandId": "0363100012244350",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    147
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2017,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 10.7,
+   "ridgeM": 12.7,
+   "roofMaxM": 13.2,
+   "normal": [
+    -0.758,
+    -0.652
+   ],
+   "frontMidRD": [
+    120927.1,
+    486174.13
+   ]
+  },
+  {
+   "pandId": "0363100012172316",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    148
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 9.2,
+   "ridgeM": 12.2,
+   "roofMaxM": 12.2,
+   "normal": [
+    0.748,
+    0.664
+   ],
+   "frontMidRD": [
+    120826.54,
+    486275.03
+   ]
+  },
+  {
+   "pandId": "0363100012177133",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    149
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1846,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 9.7,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.7,
+   "normal": [
+    -0.741,
+    -0.671
+   ],
+   "frontMidRD": [
+    120930.71,
+    486169.88
+   ]
+  },
+  {
+   "pandId": "0363100012172317",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    150
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 9.3,
+   "ridgeM": 12.2,
+   "roofMaxM": 12.2,
+   "normal": [
+    0.748,
+    0.664
+   ],
+   "frontMidRD": [
+    120829.4,
+    486271.81
+   ]
+  },
+  {
+   "pandId": "0363100012172318",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    152
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 9.4,
+   "ridgeM": 12.4,
+   "roofMaxM": 12.4,
+   "normal": [
+    0.748,
+    0.664
+   ],
+   "frontMidRD": [
+    120832.28,
+    486268.56
+   ]
+  },
+  {
+   "pandId": "0363100012172314",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    154
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 8.7,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.7,
+   "normal": [
+    0.748,
+    0.664
+   ],
+   "frontMidRD": [
+    120835.17,
+    486265.3
+   ]
+  },
+  {
+   "pandId": "0363100012169560",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    160
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 11.5,
+   "ridgeM": 16,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.747,
+    0.664
+   ],
+   "frontMidRD": [
+    120846.35,
+    486252.67
+   ]
+  },
+  {
+   "pandId": "0363100012169561",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    162
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1859,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 10.4,
+   "ridgeM": 13.2,
+   "roofMaxM": 13.3,
+   "normal": [
+    0.751,
+    0.66
+   ],
+   "frontMidRD": [
+    120849.14,
+    486249.52
+   ]
+  },
+  {
+   "pandId": "0363100012169559",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    164
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1878,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 10.8,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.3,
+   "normal": [
+    0.753,
+    0.658
+   ],
+   "frontMidRD": [
+    120851.89,
+    486246.37
+   ]
+  },
+  {
+   "pandId": "0363100012169557",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    166
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1863,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 9.8,
+   "ridgeM": 11.4,
+   "roofMaxM": 11.3,
+   "normal": [
+    0.751,
+    0.661
+   ],
+   "frontMidRD": [
+    120854.46,
+    486243.43
+   ]
+  },
+  {
+   "pandId": "0363100012169632",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    168,
+    170,
+    172
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 14.4,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.752,
+    0.659
+   ],
+   "frontMidRD": [
+    120859.13,
+    486238.05
+   ]
+  },
+  {
+   "pandId": "0363100012172911",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    174
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1849,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 12.9,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.2,
+   "normal": [
+    0.75,
+    0.662
+   ],
+   "frontMidRD": [
+    120863.8,
+    486232.72
+   ]
+  },
+  {
+   "pandId": "0363100012172912",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    176
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1882,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 7.8,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.2,
+   "normal": [
+    0.744,
+    0.668
+   ],
+   "frontMidRD": [
+    120866.18,
+    486230.04
+   ]
+  },
+  {
+   "pandId": "0363100012172913",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    178
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1794,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 7.6,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.1,
+   "normal": [
+    0.744,
+    0.668
+   ],
+   "frontMidRD": [
+    120868.54,
+    486227.41
+   ]
+  },
+  {
+   "pandId": "0363100012169572",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    180,
+    182,
+    184
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     181,
+     183,
+     185
+    ]
+   },
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 5,
+   "units": 27,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 30.1,
+   "eavesM": 4.6,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.743,
+    0.67
+   ],
+   "frontMidRD": [
+    120879.77,
+    486214.93
+   ]
+  },
+  {
+   "pandId": "0363100012172914",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    198,
+    200
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1926,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 13.1,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.745,
+    0.668
+   ],
+   "frontMidRD": [
+    120892.51,
+    486200.77
+   ]
+  },
+  {
+   "pandId": "0363100012172906",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    202,
+    204
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1955,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 10.6,
+   "ridgeM": 12,
+   "roofMaxM": 12.4,
+   "normal": [
+    0.752,
+    0.66
+   ],
+   "frontMidRD": [
+    120897.49,
+    486195.16
+   ]
+  },
+  {
+   "pandId": "0363100012172907",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    206
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1903,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 11.8,
+   "ridgeM": 12.2,
+   "roofMaxM": 12.1,
+   "normal": [
+    0.744,
+    0.669
+   ],
+   "frontMidRD": [
+    120901.64,
+    486190.48
+   ]
+  },
+  {
+   "pandId": "0363100012172908",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    208
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1874,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.1,
+   "ridgeM": 11.8,
+   "roofMaxM": 12,
+   "normal": [
+    0.752,
+    0.659
+   ],
+   "frontMidRD": [
+    120904.86,
+    486186.85
+   ]
+  },
+  {
+   "pandId": "0363100012177055",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    210
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 11.6,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.749,
+    0.663
+   ],
+   "frontMidRD": [
+    120907.64,
+    486183.71
+   ]
+  },
+  {
+   "pandId": "0363100012177054",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    212
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1852,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 11.6,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.755,
+    0.655
+   ],
+   "frontMidRD": [
+    120910.4,
+    486180.55
+   ]
+  },
+  {
+   "pandId": "0363100012239848",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    214
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2008,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 11.8,
+   "ridgeM": 14.1,
+   "roofMaxM": 13.9,
+   "normal": [
+    0.74,
+    0.673
+   ],
+   "frontMidRD": [
+    120913.13,
+    486177.48
+   ]
+  },
+  {
+   "pandId": "0363100012244096",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    216
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2015,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 11.7,
+   "ridgeM": 14,
+   "roofMaxM": 13.7,
+   "normal": [
+    0.757,
+    0.653
+   ],
+   "frontMidRD": [
+    120915.9,
+    486174.35
+   ]
+  },
+  {
+   "pandId": "0363100012177131",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    218
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1868,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 7.2,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.763,
+    0.647
+   ],
+   "frontMidRD": [
+    120918.73,
+    486171.23
+   ]
+  },
+  {
+   "pandId": "0363100012177132",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    222
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 6.6,
+   "ridgeM": 9.6,
+   "roofMaxM": 10.4,
+   "normal": [
+    0.75,
+    0.662
+   ],
+   "frontMidRD": [
+    120922.66,
+    486166.81
+   ]
+  },
+  {
+   "pandId": "0363100012170883",
+   "street": "Lange Leidsedwarsstraat",
+   "numbers": [
+    224
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 11.9,
+   "ridgeM": 12.1,
+   "roofMaxM": 11.9,
+   "normal": [
+    0.73,
+    0.683
+   ],
+   "frontMidRD": [
+    120926.92,
+    486162.1
+   ]
+  },
+  {
+   "pandId": "0363100012172386",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1780,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 9.1,
+   "ridgeM": 12.9,
+   "roofMaxM": 12.9,
+   "normal": [
+    -0.67,
+    0.743
+   ],
+   "frontMidRD": [
+    120832.42,
+    486334.77
+   ]
+  },
+  {
+   "pandId": "0363100012168557",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1937,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 12.9,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.682,
+    -0.731
+   ],
+   "frontMidRD": [
+    120831.47,
+    486345.25
+   ]
+  },
+  {
+   "pandId": "0363100012172322",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1762,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 9.1,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    -0.692,
+    0.722
+   ],
+   "frontMidRD": [
+    120829.82,
+    486332.35
+   ]
+  },
+  {
+   "pandId": "0363100012169656",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1940,
+   "storeys3dbag": 3,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 9.3,
+   "ridgeM": 9.5,
+   "roofMaxM": 9.4,
+   "normal": [
+    0.682,
+    -0.731
+   ],
+   "frontMidRD": [
+    120824.8,
+    486339.02
+   ]
+  },
+  {
+   "pandId": "0363100012172321",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1774,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 8.8,
+   "ridgeM": 13,
+   "roofMaxM": 13.1,
+   "normal": [
+    -0.68,
+    0.733
+   ],
+   "frontMidRD": [
+    120827.2,
+    486329.88
+   ]
+  },
+  {
+   "pandId": "0363100012172385",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    7,
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1969,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 10,
+   "ridgeM": 12.5,
+   "roofMaxM": 12.4,
+   "normal": [
+    -0.676,
+    0.737
+   ],
+   "frontMidRD": [
+    120822.83,
+    486325.71
+   ]
+  },
+  {
+   "pandId": "0363100012172384",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 8.1,
+   "eavesM": 4,
+   "ridgeM": 8.9,
+   "roofMaxM": 9,
+   "normal": [
+    0.673,
+    -0.74
+   ],
+   "frontMidRD": [
+    120819.15,
+    486333.83
+   ]
+  },
+  {
+   "pandId": "0363100012172383",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1823,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.1,
+   "ridgeM": 12,
+   "roofMaxM": 12,
+   "normal": [
+    0.666,
+    -0.746
+   ],
+   "frontMidRD": [
+    120814.57,
+    486329.7
+   ]
+  },
+  {
+   "pandId": "0363100012172269",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1798,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 6.9,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.2,
+   "normal": [
+    -0.657,
+    0.753
+   ],
+   "frontMidRD": [
+    120818.21,
+    486321.41
+   ]
+  },
+  {
+   "pandId": "0363100012172264",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    12,
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1806,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "logiesfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 12.7,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.688,
+    -0.726
+   ],
+   "frontMidRD": [
+    120810.35,
+    486325.79
+   ]
+  },
+  {
+   "pandId": "0363100012172313",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1772,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "logiesfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 11.9,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.662,
+    0.749
+   ],
+   "frontMidRD": [
+    120814.25,
+    486317.96
+   ]
+  },
+  {
+   "pandId": "0363100012172329",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    15,
+    17
+   ],
+   "otherStreets": {
+    "Lange Leidsedwarsstraat": [
+     134
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 12.7,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.673,
+    0.74
+   ],
+   "frontMidRD": [
+    120796.26,
+    486301.35
+   ]
+  },
+  {
+   "pandId": "0363100012172263",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    16,
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1827,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.9,
+   "eavesM": 9,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.679,
+    -0.734
+   ],
+   "frontMidRD": [
+    120804.43,
+    486320.24
+   ]
+  },
+  {
+   "pandId": "0363100012172328",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 12.4,
+   "ridgeM": 15.8,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.681,
+    0.732
+   ],
+   "frontMidRD": [
+    120791.81,
+    486297.24
+   ]
+  },
+  {
+   "pandId": "0363100012172372",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    20,
+    22
+   ],
+   "otherStreets": {
+    "Lange Leidsedwarsstraat": [
+     126,
+     128
+    ]
+   },
+   "side": "even",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 13,
+   "ridgeM": 16.1,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.66,
+    -0.751
+   ],
+   "frontMidRD": [
+    120789.46,
+    486306.47
+   ]
+  },
+  {
+   "pandId": "0363100012172327",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 12.5,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.752,
+    0.659
+   ],
+   "frontMidRD": [
+    120788.63,
+    486294.03
+   ]
+  },
+  {
+   "pandId": "0363100012172326",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1940,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 12,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.699,
+    0.715
+   ],
+   "frontMidRD": [
+    120785.3,
+    486291.06
+   ]
+  },
+  {
+   "pandId": "0363100012172371",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1750,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.2,
+   "eavesM": 8,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.672,
+    -0.74
+   ],
+   "frontMidRD": [
+    120783.92,
+    486301.57
+   ]
+  },
+  {
+   "pandId": "0363100012172335",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1750,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.3,
+   "eavesM": 7.9,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.668,
+    -0.744
+   ],
+   "frontMidRD": [
+    120781.52,
+    486299.41
+   ]
+  },
+  {
+   "pandId": "0363100012172332",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    27,
+    29
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     119,
+     121
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 14.6,
+   "eavesM": 12.1,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.677,
+    0.736
+   ],
+   "frontMidRD": [
+    120778.29,
+    486284.54
+   ]
+  },
+  {
+   "pandId": "0363100012172333",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 3.4,
+   "ridgeM": 14.8,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.686,
+    -0.728
+   ],
+   "frontMidRD": [
+    120779.67,
+    486295.26
+   ]
+  },
+  {
+   "pandId": "0363100012172374",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1861,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.5,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.678,
+    -0.735
+   ],
+   "frontMidRD": [
+    120773.42,
+    486291.94
+   ]
+  },
+  {
+   "pandId": "0363100012172373",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 12.6,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.692,
+    -0.722
+   ],
+   "frontMidRD": [
+    120768.91,
+    486287.73
+   ]
+  },
+  {
+   "pandId": "0363100012172262",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    33,
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1932,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 12.1,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.681,
+    0.732
+   ],
+   "frontMidRD": [
+    120761.18,
+    486269.27
+   ]
+  },
+  {
+   "pandId": "0363100012169496",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     52
+    ]
+   },
+   "side": "even",
+   "builtYear": 1915,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.8,
+   "eavesM": 12.7,
+   "ridgeM": 18.7,
+   "roofMaxM": 21.1,
+   "normal": [
+    0.676,
+    -0.737
+   ],
+   "frontMidRD": [
+    120753.55,
+    486273.27
+   ]
+  },
+  {
+   "pandId": "0363100012172377",
+   "street": "Leidsekruisstraat",
+   "numbers": [
+    41,
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1840,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie,woonfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 10.8,
+   "ridgeM": 13.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.691,
+    0.723
+   ],
+   "frontMidRD": [
+    120753.76,
+    486262.28
+   ]
+  },
+  {
+   "pandId": "0363100012174479",
+   "street": "Leidseplein",
+   "numbers": [
+    1,
+    3
+   ],
+   "otherStreets": {
+    "Leidsestraat": [
+     103
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1917,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 20.3,
+   "eavesM": 18.6,
+   "ridgeM": 25.3,
+   "roofMaxM": 25.4,
+   "normal": [
+    -0.755,
+    -0.655
+   ],
+   "frontMidRD": [
+    120678.59,
+    486386.65
+   ]
+  },
+  {
+   "pandId": "0363100012174478",
+   "street": "Leidseplein",
+   "numbers": [
+    5,
+    7
+   ],
+   "otherStreets": {
+    "Lange Leidsedwarsstraat": [
+     78
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1956,
+   "storeys3dbag": 0,
+   "units": 7,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 13.3,
+   "eavesM": 21,
+   "ridgeM": 27.5,
+   "roofMaxM": 27.6,
+   "normal": [
+    -0.756,
+    -0.655
+   ],
+   "frontMidRD": [
+    120689.58,
+    486373.98
+   ]
+  },
+  {
+   "pandId": "0363100012169545",
+   "street": "Leidseplein",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {
+    "Korte Leidsedwarsstraat": [
+     24
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1729,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 9.3,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.6,
+   "normal": [
+    -0.605,
+    0.796
+   ],
+   "frontMidRD": [
+    120686.48,
+    486360.54
+   ]
+  },
+  {
+   "pandId": "0363100012168742",
+   "street": "Leidseplein",
+   "numbers": [
+    13,
+    15,
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1873,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 19.1,
+   "ridgeM": 25.6,
+   "roofMaxM": 26.4,
+   "normal": [
+    -0.605,
+    0.796
+   ],
+   "frontMidRD": [
+    120677.5,
+    486353.71
+   ]
+  },
+  {
+   "pandId": "0363100012255075",
+   "street": "Leidseplein",
+   "numbers": [
+    19,
+    21
+   ],
+   "otherStreets": {
+    "Kleine-Gartmanplantsoen": [
+     1
+    ]
+   },
+   "side": "odd",
+   "builtYear": 2021,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "logiesfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 9.2,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.1,
+   "normal": [
+    -0.605,
+    0.796
+   ],
+   "frontMidRD": [
+    120666.05,
+    486345.04
+   ]
+  },
+  {
+   "pandId": "0363100012174485",
+   "street": "Leidsestraat",
+   "numbers": [
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1788,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie"
+   ],
+   "frontWidthM": 3.1,
+   "eavesM": 14.8,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.632,
+    0.775
+   ],
+   "frontMidRD": [
+    120736.91,
+    486444.31
+   ]
+  },
+  {
+   "pandId": "0363100012174487",
+   "street": "Leidsestraat",
+   "numbers": [
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1801,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie,woonfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 12.7,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.633,
+    0.774
+   ],
+   "frontMidRD": [
+    120734.4,
+    486442.25
+   ]
+  },
+  {
+   "pandId": "0363100012174486",
+   "street": "Leidsestraat",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1807,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 14.9,
+   "ridgeM": 16.7,
+   "roofMaxM": 15,
+   "normal": [
+    -0.633,
+    0.774
+   ],
+   "frontMidRD": [
+    120730.68,
+    486439.22
+   ]
+  },
+  {
+   "pandId": "0363100012174475",
+   "street": "Leidsestraat",
+   "numbers": [
+    89,
+    91,
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1809,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.8,
+   "eavesM": 14.3,
+   "ridgeM": 19.5,
+   "roofMaxM": 19.5,
+   "normal": [
+    -0.607,
+    0.795
+   ],
+   "frontMidRD": [
+    120723.18,
+    486433.35
+   ]
+  },
+  {
+   "pandId": "0363100012253963",
+   "street": "Leidsestraat",
+   "numbers": [
+    95
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1871,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie"
+   ],
+   "frontWidthM": 8.3,
+   "eavesM": 14.8,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    -0.594,
+    0.804
+   ],
+   "frontMidRD": [
+    120714.74,
+    486426.99
+   ]
+  },
+  {
+   "pandId": "0363100012169569",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    244,
+    245
+   ],
+   "otherStreets": {
+    "Leidsekruisstraat": [
+     45
+    ]
+   },
+   "side": "even",
+   "builtYear": 1965,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie",
+    "industriefunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 7.4,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.6,
+    -0.8
+   ],
+   "frontMidRD": [
+    120748.03,
+    486248.24
+   ]
+  },
+  {
+   "pandId": "0363100012169566",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    246
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1800,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 15.7,
+   "ridgeM": 19.7,
+   "roofMaxM": 19.7,
+   "normal": [
+    -0.637,
+    -0.771
+   ],
+   "frontMidRD": [
+    120755.44,
+    486242.3
+   ]
+  },
+  {
+   "pandId": "0363100012172261",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    247
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1867,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 9,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.7,
+   "normal": [
+    -0.618,
+    -0.786
+   ],
+   "frontMidRD": [
+    120759.65,
+    486239.19
+   ]
+  },
+  {
+   "pandId": "0363100012172260",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    248,
+    249
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 10.7,
+   "ridgeM": 14.2,
+   "roofMaxM": 13.9,
+   "normal": [
+    -0.614,
+    -0.789
+   ],
+   "frontMidRD": [
+    120764.16,
+    486235.23
+   ]
+  },
+  {
+   "pandId": "0363100012172258",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    250,
+    251
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1937,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 11.5,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.612,
+    -0.791
+   ],
+   "frontMidRD": [
+    120770.43,
+    486230.36
+   ]
+  },
+  {
+   "pandId": "0363100012172205",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    252,
+    253
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1832,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 10.7,
+   "ridgeM": 10.9,
+   "roofMaxM": 10.7,
+   "normal": [
+    -0.617,
+    -0.787
+   ],
+   "frontMidRD": [
+    120777.41,
+    486224.92
+   ]
+  },
+  {
+   "pandId": "0363100012172204",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    254
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1738,
+   "storeys3dbag": 3,
+   "units": 3,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 9.2,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    -0.643,
+    -0.766
+   ],
+   "frontMidRD": [
+    120783.47,
+    486220.04
+   ]
+  },
+  {
+   "pandId": "0363100012172259",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    255
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1858,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.8,
+   "eavesM": 8,
+   "ridgeM": 13.1,
+   "roofMaxM": 13.1,
+   "normal": [
+    -0.643,
+    -0.765
+   ],
+   "frontMidRD": [
+    120789.12,
+    486215.43
+   ]
+  },
+  {
+   "pandId": "0363100012172195",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    256,
+    257,
+    258
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1975,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 13.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.625,
+    -0.78
+   ],
+   "frontMidRD": [
+    120796.77,
+    486209.44
+   ]
+  },
+  {
+   "pandId": "0363100012172255",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    259,
+    260
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "sportfunctie"
+   ],
+   "frontWidthM": 27.2,
+   "eavesM": 9.4,
+   "ridgeM": 14.9,
+   "roofMaxM": 16,
+   "normal": [
+    -0.626,
+    -0.78
+   ],
+   "frontMidRD": [
+    120811.45,
+    486197.55
+   ]
+  },
+  {
+   "pandId": "0363100012172254",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    261
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1940,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.2,
+   "eavesM": 9.1,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.621,
+    -0.784
+   ],
+   "frontMidRD": [
+    120825.18,
+    486186.36
+   ]
+  },
+  {
+   "pandId": "0363100012169562",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    265,
+    266,
+    267
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 20.6,
+   "eavesM": 13.9,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.629,
+    -0.778
+   ],
+   "frontMidRD": [
+    120842.96,
+    486172.11
+   ]
+  },
+  {
+   "pandId": "0363100012177138",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    270,
+    271
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1855,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 13.4,
+   "eavesM": 13.5,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.631,
+    -0.776
+   ],
+   "frontMidRD": [
+    120856.15,
+    486161.42
+   ]
+  },
+  {
+   "pandId": "0363100012172814",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    274,
+    275
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1902,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 10.7,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.758,
+    -0.652
+   ],
+   "frontMidRD": [
+    120875.32,
+    486160.44
+   ]
+  },
+  {
+   "pandId": "0363100012570123",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    277
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 13.9,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.751,
+    -0.661
+   ],
+   "frontMidRD": [
+    120880.1,
+    486154.3
+   ]
+  },
+  {
+   "pandId": "0363100012169541",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    278
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1848,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 11,
+   "ridgeM": 15,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.749,
+    -0.662
+   ],
+   "frontMidRD": [
+    120884.31,
+    486149.59
+   ]
+  },
+  {
+   "pandId": "0363100012169571",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    279
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1839,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.5,
+   "eavesM": 10.2,
+   "ridgeM": 11,
+   "roofMaxM": 11.3,
+   "normal": [
+    -0.755,
+    -0.656
+   ],
+   "frontMidRD": [
+    120888.35,
+    486144.85
+   ]
+  },
+  {
+   "pandId": "0363100012169478",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    280
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1869,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 8.2,
+   "ridgeM": 11,
+   "roofMaxM": 11,
+   "normal": [
+    -0.756,
+    -0.655
+   ],
+   "frontMidRD": [
+    120890.44,
+    486142.45
+   ]
+  },
+  {
+   "pandId": "0363100012172731",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    281
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1839,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 8.2,
+   "ridgeM": 11,
+   "roofMaxM": 11,
+   "normal": [
+    -0.773,
+    -0.634
+   ],
+   "frontMidRD": [
+    120892.91,
+    486139.52
+   ]
+  },
+  {
+   "pandId": "0363100012169480",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    282,
+    283
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1724,
+   "storeys3dbag": 3,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 6.3,
+   "ridgeM": 9.8,
+   "roofMaxM": 10.8,
+   "normal": [
+    -0.747,
+    -0.665
+   ],
+   "frontMidRD": [
+    120898.29,
+    486133.35
+   ]
+  },
+  {
+   "pandId": "0363100012172732",
+   "street": "Lijnbaansgracht",
+   "numbers": [
+    284
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.7,
+   "eavesM": 11.6,
+   "ridgeM": 11.7,
+   "roofMaxM": 11.6,
+   "normal": [
+    -0.771,
+    -0.637
+   ],
+   "frontMidRD": [
+    120904.59,
+    486126.1
+   ]
+  },
+  {
+   "pandId": "0363100012169646",
+   "street": "Prinsengracht",
+   "numbers": [
+    450
+   ],
+   "otherStreets": {
+    "Leidsestraat": [
+     81
+    ]
+   },
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "winkelfunctie",
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 17.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 19.5,
+   "normal": [
+    0.73,
+    0.683
+   ],
+   "frontMidRD": [
+    120748.01,
+    486444.99
+   ]
+  },
+  {
+   "pandId": "0363100012169642",
+   "street": "Prinsengracht",
+   "numbers": [
+    452
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1902,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.3,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.747,
+    0.665
+   ],
+   "frontMidRD": [
+    120753.53,
+    486438.99
+   ]
+  },
+  {
+   "pandId": "0363100012168571",
+   "street": "Prinsengracht",
+   "numbers": [
+    454
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 10.2,
+   "ridgeM": 13.4,
+   "roofMaxM": 13.5,
+   "normal": [
+    0.747,
+    0.665
+   ],
+   "frontMidRD": [
+    120756.81,
+    486435.3
+   ]
+  },
+  {
+   "pandId": "0363100012168569",
+   "street": "Prinsengracht",
+   "numbers": [
+    456
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 10.4,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.747,
+    0.665
+   ],
+   "frontMidRD": [
+    120759.58,
+    486432.2
+   ]
+  },
+  {
+   "pandId": "0363100012168568",
+   "street": "Prinsengracht",
+   "numbers": [
+    458
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1760,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 10.3,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.747,
+    0.665
+   ],
+   "frontMidRD": [
+    120762.59,
+    486428.81
+   ]
+  },
+  {
+   "pandId": "0363100012168570",
+   "street": "Prinsengracht",
+   "numbers": [
+    460,
+    462
+   ],
+   "otherStreets": {
+    "Lange Leidsedwarsstraat": [
+     19
+    ]
+   },
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 4,
+   "units": 15,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie",
+    "winkelfunctie",
+    "industriefunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 12.4,
+   "eavesM": 3.9,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.753,
+    0.658
+   ],
+   "frontMidRD": [
+    120768.37,
+    486422.31
+   ]
+  },
+  {
+   "pandId": "0363100012172393",
+   "street": "Prinsengracht",
+   "numbers": [
+    464
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1875,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 15.6,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.743,
+    0.67
+   ],
+   "frontMidRD": [
+    120774.6,
+    486415.33
+   ]
+  },
+  {
+   "pandId": "0363100012168575",
+   "street": "Prinsengracht",
+   "numbers": [
+    466,
+    468,
+    470,
+    472
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1969,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "kantoorfunctie",
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.2,
+   "eavesM": 13.3,
+   "ridgeM": 16.5,
+   "roofMaxM": 20.5,
+   "normal": [
+    0.729,
+    0.684
+   ],
+   "frontMidRD": [
+    120783.24,
+    486405.95
+   ]
+  },
+  {
+   "pandId": "0363100012172390",
+   "street": "Prinsengracht",
+   "numbers": [
+    474,
+    476
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.4,
+   "eavesM": 13.2,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.9,
+   "normal": [
+    0.74,
+    0.673
+   ],
+   "frontMidRD": [
+    120793.92,
+    486394.37
+   ]
+  },
+  {
+   "pandId": "0363100012172440",
+   "street": "Prinsengracht",
+   "numbers": [
+    478
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.3,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.74,
+    0.673
+   ],
+   "frontMidRD": [
+    120800.18,
+    486387.49
+   ]
+  },
+  {
+   "pandId": "0363100012172438",
+   "street": "Prinsengracht",
+   "numbers": [
+    480
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.7,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.776,
+    0.631
+   ],
+   "frontMidRD": [
+    120804.38,
+    486382.88
+   ]
+  },
+  {
+   "pandId": "0363100012172439",
+   "street": "Prinsengracht",
+   "numbers": [
+    482
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 14,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.74,
+    0.673
+   ],
+   "frontMidRD": [
+    120808.11,
+    486378.78
+   ]
+  },
+  {
+   "pandId": "0363100012172394",
+   "street": "Prinsengracht",
+   "numbers": [
+    484
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1700,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 12.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.738,
+    0.674
+   ],
+   "frontMidRD": [
+    120811.28,
+    486375.3
+   ]
+  },
+  {
+   "pandId": "0363100012169037",
+   "street": "Prinsengracht",
+   "numbers": [
+    486,
+    488
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1710,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie,woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 11.8,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.739,
+    0.674
+   ],
+   "frontMidRD": [
+    120816.03,
+    486370.09
+   ]
+  },
+  {
+   "pandId": "0363100012254547",
+   "street": "Prinsengracht",
+   "numbers": [
+    490
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1924,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.9,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.739,
+    0.674
+   ],
+   "frontMidRD": [
+    120821.12,
+    486364.51
+   ]
+  },
+  {
+   "pandId": "0363100012254548",
+   "street": "Prinsengracht",
+   "numbers": [
+    494
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1924,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 17,
+   "normal": [
+    0.728,
+    0.685
+   ],
+   "frontMidRD": [
+    120825.27,
+    486360.03
+   ]
+  },
+  {
+   "pandId": "0363100012168562",
+   "street": "Prinsengracht",
+   "numbers": [
+    496,
+    498
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1911,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 16.7,
+   "ridgeM": 17,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.728,
+    0.686
+   ],
+   "frontMidRD": [
+    120829.97,
+    486355.04
+   ]
+  },
+  {
+   "pandId": "0363100012172388",
+   "street": "Prinsengracht",
+   "numbers": [
+    502
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1720,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 10.5,
+   "ridgeM": 13.2,
+   "roofMaxM": 13.3,
+   "normal": [
+    0.736,
+    0.677
+   ],
+   "frontMidRD": [
+    120843.09,
+    486340.68
+   ]
+  },
+  {
+   "pandId": "0363100012172387",
+   "street": "Prinsengracht",
+   "numbers": [
+    504
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 10.1,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.741,
+    0.672
+   ],
+   "frontMidRD": [
+    120846.85,
+    486336.46
+   ]
+  },
+  {
+   "pandId": "0363100012168558",
+   "street": "Prinsengracht",
+   "numbers": [
+    506
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 10.5,
+   "ridgeM": 14.8,
+   "roofMaxM": 15,
+   "normal": [
+    0.741,
+    0.672
+   ],
+   "frontMidRD": [
+    120850.67,
+    486332.24
+   ]
+  },
+  {
+   "pandId": "0363100012169042",
+   "street": "Prinsengracht",
+   "numbers": [
+    508
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1801,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 11.3,
+   "ridgeM": 14.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.737,
+    0.676
+   ],
+   "frontMidRD": [
+    120856.86,
+    486325.47
+   ]
+  },
+  {
+   "pandId": "0363100012169623",
+   "street": "Prinsengracht",
+   "numbers": [
+    510
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie,woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 17.9,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.738,
+    0.674
+   ],
+   "frontMidRD": [
+    120863.24,
+    486318.5
+   ]
+  },
+  {
+   "pandId": "0363100012177142",
+   "street": "Prinsengracht",
+   "numbers": [
+    512
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 18.5,
+   "ridgeM": 21.1,
+   "roofMaxM": 20.9,
+   "normal": [
+    0.733,
+    0.68
+   ],
+   "frontMidRD": [
+    120867.48,
+    486313.9
+   ]
+  },
+  {
+   "pandId": "0363100012177141",
+   "street": "Prinsengracht",
+   "numbers": [
+    520
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "logiesfunctie"
+   ],
+   "frontWidthM": 9.4,
+   "eavesM": 15.8,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.735,
+    0.678
+   ],
+   "frontMidRD": [
+    120881.34,
+    486298.83
+   ]
+  },
+  {
+   "pandId": "0363100012177140",
+   "street": "Prinsengracht",
+   "numbers": [
+    522,
+    524
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1710,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.8,
+   "eavesM": 10.9,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.743,
+    0.67
+   ],
+   "frontMidRD": [
+    120887.85,
+    486291.74
+   ]
+  },
+  {
+   "pandId": "0363100012177139",
+   "street": "Prinsengracht",
+   "numbers": [
+    526,
+    528
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 18.7,
+   "ridgeM": 19,
+   "roofMaxM": 19,
+   "normal": [
+    0.746,
+    0.666
+   ],
+   "frontMidRD": [
+    120895.26,
+    486283.69
+   ]
+  },
+  {
+   "pandId": "0363100012169549",
+   "street": "Prinsengracht",
+   "numbers": [
+    532
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 15,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.733,
+    0.68
+   ],
+   "frontMidRD": [
+    120906.23,
+    486271.72
+   ]
+  },
+  {
+   "pandId": "0363100012169626",
+   "street": "Prinsengracht",
+   "numbers": [
+    534
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1670,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.6,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.738,
+    0.675
+   ],
+   "frontMidRD": [
+    120910.74,
+    486266.83
+   ]
+  },
+  {
+   "pandId": "0363100012169547",
+   "street": "Prinsengracht",
+   "numbers": [
+    536
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1670,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 12.5,
+   "ridgeM": 16,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.737,
+    0.675
+   ],
+   "frontMidRD": [
+    120914.55,
+    486262.68
+   ]
+  },
+  {
+   "pandId": "0363100012170882",
+   "street": "Prinsengracht",
+   "numbers": [
+    544
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1855,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.5,
+   "ridgeM": 15.8,
+   "roofMaxM": 16,
+   "normal": [
+    0.735,
+    0.678
+   ],
+   "frontMidRD": [
+    120927.12,
+    486249
+   ]
+  },
+  {
+   "pandId": "0363100012172825",
+   "street": "Prinsengracht",
+   "numbers": [
+    548
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1710,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.7,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.737,
+    0.676
+   ],
+   "frontMidRD": [
+    120935.56,
+    486239.65
+   ]
+  },
+  {
+   "pandId": "0363100012172824",
+   "street": "Prinsengracht",
+   "numbers": [
+    550
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1703,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 10.5,
+   "ridgeM": 13.9,
+   "roofMaxM": 14,
+   "normal": [
+    0.733,
+    0.68
+   ],
+   "frontMidRD": [
+    120939.79,
+    486235.07
+   ]
+  },
+  {
+   "pandId": "0363100012172815",
+   "street": "Prinsengracht",
+   "numbers": [
+    552
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1698,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 10.1,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.7,
+   "normal": [
+    0.724,
+    0.69
+   ],
+   "frontMidRD": [
+    120943.78,
+    486230.81
+   ]
+  },
+  {
+   "pandId": "0363100012172816",
+   "street": "Prinsengracht",
+   "numbers": [
+    554
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 16.4,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.742,
+    0.67
+   ],
+   "frontMidRD": [
+    120947.26,
+    486227.06
+   ]
+  },
+  {
+   "pandId": "0363100012170877",
+   "street": "Prinsengracht",
+   "numbers": [
+    556
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1699,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 1.6,
+   "eavesM": 10,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.5,
+   "normal": [
+    0.742,
+    0.67
+   ],
+   "frontMidRD": [
+    120952.67,
+    486222.93
+   ]
+  },
+  {
+   "pandId": "0363100012170878",
+   "street": "Prinsengracht",
+   "numbers": [
+    558
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1820,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 1.5,
+   "eavesM": 10.7,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.7,
+   "normal": [
+    0.729,
+    0.684
+   ],
+   "frontMidRD": [
+    120953.72,
+    486221.8
+   ]
+  },
+  {
+   "pandId": "0363100012170879",
+   "street": "Prinsengracht",
+   "numbers": [
+    560
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1820,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 10.6,
+   "ridgeM": 13.1,
+   "roofMaxM": 13,
+   "normal": [
+    0.727,
+    0.686
+   ],
+   "frontMidRD": [
+    120957.51,
+    486215.89
+   ]
+  },
+  {
+   "pandId": "0363100012177621",
+   "street": "Prinsengracht",
+   "numbers": [
+    562
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1973,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 11.9,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.723,
+    0.69
+   ],
+   "frontMidRD": [
+    120960.81,
+    486212.41
+   ]
+  },
+  {
+   "pandId": "0363100012170893",
+   "street": "Spiegelgracht",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1734,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 10.3,
+   "ridgeM": 13.4,
+   "roofMaxM": 13.6,
+   "normal": [
+    0.855,
+    -0.518
+   ],
+   "frontMidRD": [
+    120960.01,
+    486199.31
+   ]
+  },
+  {
+   "pandId": "0363100012177159",
+   "street": "Spiegelgracht",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     564
+    ]
+   },
+   "side": "even",
+   "builtYear": 1733,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 9.7,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.863,
+    -0.504
+   ],
+   "frontMidRD": [
+    120963.1,
+    486204.53
+   ]
+  },
+  {
+   "pandId": "0363100012170892",
+   "street": "Spiegelgracht",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 15,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.86,
+    -0.509
+   ],
+   "frontMidRD": [
+    120957.88,
+    486195.76
+   ]
+  },
+  {
+   "pandId": "0363100012170886",
+   "street": "Spiegelgracht",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1755,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 8.1,
+   "ridgeM": 11.4,
+   "roofMaxM": 11.9,
+   "normal": [
+    0.861,
+    -0.508
+   ],
+   "frontMidRD": [
+    120955.76,
+    486192.15
+   ]
+  },
+  {
+   "pandId": "0363100012170881",
+   "street": "Spiegelgracht",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 14.1,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.871,
+    -0.492
+   ],
+   "frontMidRD": [
+    120953.16,
+    486187.58
+   ]
+  },
+  {
+   "pandId": "0363100012170880",
+   "street": "Spiegelgracht",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1953,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 16.5,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.5,
+   "normal": [
+    0.867,
+    -0.498
+   ],
+   "frontMidRD": [
+    120950.02,
+    486182.05
+   ]
+  },
+  {
+   "pandId": "0363100012177053",
+   "street": "Spiegelgracht",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1856,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.2,
+   "ridgeM": 15,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.844,
+    -0.536
+   ],
+   "frontMidRD": [
+    120947.22,
+    486177.22
+   ]
+  },
+  {
+   "pandId": "0363100012172916",
+   "street": "Spiegelgracht",
+   "numbers": [
+    14,
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1873,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.1,
+   "eavesM": 15,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.867,
+    -0.499
+   ],
+   "frontMidRD": [
+    120944.04,
+    486171.74
+   ]
+  },
+  {
+   "pandId": "0363100012177135",
+   "street": "Spiegelgracht",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.3,
+   "eavesM": 10.7,
+   "ridgeM": 13.2,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.87,
+    -0.493
+   ],
+   "frontMidRD": [
+    120941.15,
+    486166.83
+   ]
+  },
+  {
+   "pandId": "0363100012170885",
+   "street": "Spiegelgracht",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.832,
+    -0.555
+   ],
+   "frontMidRD": [
+    120932.96,
+    486151.68
+   ]
+  },
+  {
+   "pandId": "0363100012177134",
+   "street": "Spiegelgracht",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1819,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie,woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 10.2,
+   "ridgeM": 13,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.87,
+    -0.493
+   ],
+   "frontMidRD": [
+    120939.33,
+    486163.62
+   ]
+  },
+  {
+   "pandId": "0363100012170884",
+   "street": "Spiegelgracht",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.1,
+   "eavesM": 10,
+   "ridgeM": 12.4,
+   "roofMaxM": 12.5,
+   "normal": [
+    0.846,
+    -0.534
+   ],
+   "frontMidRD": [
+    120930.56,
+    486147.86
+   ]
+  },
+  {
+   "pandId": "0363100012172040",
+   "street": "Spiegelgracht",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1845,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.2,
+   "eavesM": 10.7,
+   "ridgeM": 13.1,
+   "roofMaxM": 13.1,
+   "normal": [
+    0.863,
+    -0.505
+   ],
+   "frontMidRD": [
+    120928.93,
+    486145.18
+   ]
+  },
+  {
+   "pandId": "0363100012172730",
+   "street": "Spiegelgracht",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1838,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 10.9,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.5,
+   "normal": [
+    0.869,
+    -0.494
+   ],
+   "frontMidRD": [
+    120927.09,
+    486141.97
+   ]
+  },
+  {
+   "pandId": "0363100012172728",
+   "street": "Spiegelgracht",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1862,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie,woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 7.1,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.877,
+    -0.481
+   ],
+   "frontMidRD": [
+    120925,
+    486138.23
+   ]
+  },
+  {
+   "pandId": "0363100012172729",
+   "street": "Spiegelgracht",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 9.2,
+   "ridgeM": 10.9,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.869,
+    -0.494
+   ],
+   "frontMidRD": [
+    120922.93,
+    486134.53
+   ]
+  },
+  {
+   "pandId": "0363100012172811",
+   "street": "Spiegelgracht",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1829,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 2.8,
+   "eavesM": 2.9,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.4,
+   "normal": [
+    0.879,
+    -0.477
+   ],
+   "frontMidRD": [
+    120921.59,
+    486129.73
+   ]
+  },
+  {
+   "pandId": "0363100012172809",
+   "street": "Spiegelgracht",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.6,
+   "eavesM": 8.4,
+   "ridgeM": 11.2,
+   "roofMaxM": 11.3,
+   "normal": [
+    0.879,
+    -0.477
+   ],
+   "frontMidRD": [
+    120920.32,
+    486127.39
+   ]
+  },
+  {
+   "pandId": "0363100012172810",
+   "street": "Spiegelgracht",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1874,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.9,
+   "eavesM": 7.8,
+   "ridgeM": 10,
+   "roofMaxM": 11.1,
+   "normal": [
+    0.891,
+    -0.455
+   ],
+   "frontMidRD": [
+    120917.48,
+    486122.33
+   ]
+  },
+  {
+   "pandId": "0363100012172812",
+   "street": "Spiegelgracht",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1865,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 8.9,
+   "ridgeM": 11.3,
+   "roofMaxM": 11.2,
+   "normal": [
+    0.871,
+    -0.492
+   ],
+   "frontMidRD": [
+    120914.47,
+    486118.87
+   ]
+  }
+ ]
+}

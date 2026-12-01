@@ -1,0 +1,219 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174485",
+   "addresses": [
+    "Leidsestraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 83",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000721767"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174487",
+   "addresses": [
+    "Leidsestraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 85",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000721769"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577023,
+     "lngLat": [
+      4.8841836,
+      52.3647768
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "amenity": "fast_food",
+      "check_date": "2025-03-16",
+      "description": "Maoz Vegan",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only",
+      "indoor_seating": "yes",
+      "name": "Maoz",
+      "opening_hours": "Mo-Su 11:00-01:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 625 3913",
+      "website": "http://www.maozusa.com/restaurants/locations/amsterdam",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174486",
+   "addresses": [
+    "Leidsestraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 87-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000721772"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174475",
+   "addresses": [
+    "Leidsestraat 89",
+    "Leidsestraat 91",
+    "Leidsestraat 93",
+    "Leidsestraat 93A",
+    "Leidsestraat 93B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 89",
+     "use": "winkelfunctie",
+     "areaM2": 435,
+     "bagId": "0363010000721782"
+    },
+    {
+     "address": "Leidsestraat 91",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000721784"
+    },
+    {
+     "address": "Leidsestraat 93",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000721786"
+    },
+    {
+     "address": "Leidsestraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010011950803"
+    },
+    {
+     "address": "Leidsestraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010011950804"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577011,
+     "lngLat": [
+      4.8840619,
+      52.3647152
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2025-09-12",
+      "check_date:opening_hours": "2025-09-12",
+      "cuisine": "kebab; pizza",
+      "indoor_seating": "yes",
+      "name": "Crystal",
+      "opening_hours": "Su-Th 09:00-03:00, Fr,Sa 09:00-04:00",
+      "outdoor_seating": "no",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2138577032,
+     "lngLat": [
+      4.8839532,
+      52.3646818
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "89-91",
+      "addr:postcode": "1017NZ",
+      "addr:street": "Leidsestraat",
+      "name": "Sweets City",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "shop": "confectionery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253963",
+   "addresses": [
+    "Leidsestraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 95",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001007248"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730039466,
+     "lngLat": [
+      4.883854,
+      52.3646327
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95",
+      "addr:postcode": "1017NZ",
+      "addr:street": "Leidsestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "cuisine": "chinese",
+      "name": "Full Moon Garden",
+      "opening_hours": "12:00-01:00",
+      "phone": "+31 20 238 2546",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://fullmoongarden.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

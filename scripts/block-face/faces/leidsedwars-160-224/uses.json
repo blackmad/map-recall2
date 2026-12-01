@@ -1,0 +1,531 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170883",
+   "addresses": [
+    "Lange Leidsedwarsstraat 224"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 224-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000723218"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177132",
+   "addresses": [
+    "Lange Leidsedwarsstraat 222"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 222",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000723217"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177131",
+   "addresses": [
+    "Lange Leidsedwarsstraat 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 218",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000723216"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105647736,
+     "lngLat": [
+      4.8869407,
+      52.3624201
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012244096",
+   "addresses": [
+    "Lange Leidsedwarsstraat 216",
+    "Lange Leidsedwarsstraat 216A",
+    "Lange Leidsedwarsstraat 216B",
+    "Lange Leidsedwarsstraat 216C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 216",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010001977218"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 216A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012088525"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 216B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012088526"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 216C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012088527"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239848",
+   "addresses": [
+    "Lange Leidsedwarsstraat 214A",
+    "Lange Leidsedwarsstraat 214B",
+    "Lange Leidsedwarsstraat 214C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 214A",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001172969"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 214B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001172970"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 214C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001172971"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177054",
+   "addresses": [
+    "Lange Leidsedwarsstraat 212",
+    "Lange Leidsedwarsstraat 212A",
+    "Lange Leidsedwarsstraat 212B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001020541"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 212A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012173483"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 212B",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012173484"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177055",
+   "addresses": [
+    "Lange Leidsedwarsstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 210-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000723207"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172908",
+   "addresses": [
+    "Lange Leidsedwarsstraat 208"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 208-H",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010000723203"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172907",
+   "addresses": [
+    "Lange Leidsedwarsstraat 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 206-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000723199"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172906",
+   "addresses": [
+    "Lange Leidsedwarsstraat 202",
+    "Lange Leidsedwarsstraat 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 202",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000721684"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010001017750"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172914",
+   "addresses": [
+    "Lange Leidsedwarsstraat 198",
+    "Lange Leidsedwarsstraat 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 198-H",
+     "use": "winkelfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000723192"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169572",
+   "addresses": [
+    "Lange Leidsedwarsstraat 180",
+    "Lange Leidsedwarsstraat 182",
+    "Lange Leidsedwarsstraat 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 181-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000714176"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 180-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 850,
+     "bagId": "0363010000975603"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 183-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976172"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 185-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965754"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 182-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965855"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 184",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965856"
+    }
+   ],
+   "units": 27,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172913",
+   "addresses": [
+    "Lange Leidsedwarsstraat 178"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000955594"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172912",
+   "addresses": [
+    "Lange Leidsedwarsstraat 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000955588"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172911",
+   "addresses": [
+    "Lange Leidsedwarsstraat 174",
+    "Lange Leidsedwarsstraat 174A",
+    "Lange Leidsedwarsstraat 174B",
+    "Lange Leidsedwarsstraat 174C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 174",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000723169"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 174A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012120495"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 174B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012120496"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 174C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012120497"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169632",
+   "addresses": [
+    "Lange Leidsedwarsstraat 168",
+    "Lange Leidsedwarsstraat 170A",
+    "Lange Leidsedwarsstraat 170B",
+    "Lange Leidsedwarsstraat 170C",
+    "Lange Leidsedwarsstraat 170D",
+    "Lange Leidsedwarsstraat 172D",
+    "Lange Leidsedwarsstraat 172C",
+    "Lange Leidsedwarsstraat 172B",
+    "Lange Leidsedwarsstraat 172A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 168",
+     "use": "kantoorfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000589018"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 170A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000597846"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 170B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000598028"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 170C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000598029"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 170D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000598030"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 172D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000598031"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 172C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000605161"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 172B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000605191"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 172A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000605192"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169557",
+   "addresses": [
+    "Lange Leidsedwarsstraat 166"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 166-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000723164"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169559",
+   "addresses": [
+    "Lange Leidsedwarsstraat 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 164-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000938486"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3685683067,
+     "lngLat": [
+      4.8858418,
+      52.3630251
+     ],
+     "tags": {
+      "beds": "3",
+      "description": "Bed and Breakfast",
+      "internet_access": "wlan",
+      "name": "Apartment Vermeer",
+      "rooms": "3",
+      "tourism": "guest_house",
+      "website": "https://www.apartmentvermeer.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169561",
+   "addresses": [
+    "Lange Leidsedwarsstraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 162-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000935744"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169560",
+   "addresses": [
+    "Lange Leidsedwarsstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 160-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000723158"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

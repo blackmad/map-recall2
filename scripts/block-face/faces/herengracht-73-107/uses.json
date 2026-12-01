@@ -1,0 +1,550 @@
+{
+ "street": "Nieuwe Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164943",
+   "addresses": [
+    "Nieuwe Herengracht 73",
+    "Nieuwe Herengracht 75",
+    "Nieuwe Herengracht 75B",
+    "Nieuwe Herengracht 75C",
+    "Nieuwe Herengracht 75D",
+    "Nieuwe Herengracht 75A",
+    "Nieuwe Herengracht 77",
+    "Nieuwe Herengracht 77A",
+    "Nieuwe Herengracht 77B",
+    "Nieuwe Herengracht 77C",
+    "Nieuwe Herengracht 79",
+    "Nieuwe Herengracht 79A",
+    "Nieuwe Herengracht 79B",
+    "Nieuwe Herengracht 79C",
+    "Nieuwe Herengracht 79D",
+    "Nieuwe Herengracht 81",
+    "Nieuwe Herengracht 81A",
+    "Nieuwe Herengracht 81B",
+    "Nieuwe Herengracht 81C",
+    "Nieuwe Herengracht 83",
+    "Nieuwe Herengracht 83A",
+    "Nieuwe Herengracht 83B",
+    "Nieuwe Herengracht 83C",
+    "Nieuwe Herengracht 83D",
+    "Nieuwe Herengracht 85",
+    "Nieuwe Herengracht 85A",
+    "Nieuwe Herengracht 85B",
+    "Nieuwe Herengracht 85C",
+    "Nieuwe Herengracht 87",
+    "Nieuwe Herengracht 87A",
+    "Nieuwe Herengracht 87B",
+    "Nieuwe Herengracht 87C",
+    "Nieuwe Herengracht 87D",
+    "Nieuwe Herengracht 89",
+    "Nieuwe Herengracht 89A",
+    "Nieuwe Herengracht 89B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Muiderstraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000746706"
+    },
+    {
+     "address": "Muiderstraat 13",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000746708"
+    },
+    {
+     "address": "Muiderstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 295,
+     "bagId": "0363010000746710"
+    },
+    {
+     "address": "Muiderstraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000746711"
+    },
+    {
+     "address": "Muiderstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000746713"
+    },
+    {
+     "address": "Muiderstraat 21",
+     "use": "winkelfunctie",
+     "areaM2": 380,
+     "bagId": "0363010000746717"
+    },
+    {
+     "address": "Nieuwe Herengracht 73",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000755599"
+    },
+    {
+     "address": "Nieuwe Herengracht 75",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000755600"
+    },
+    {
+     "address": "Nieuwe Herengracht 75B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755601"
+    },
+    {
+     "address": "Nieuwe Herengracht 75C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755602"
+    },
+    {
+     "address": "Nieuwe Herengracht 75D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755603"
+    },
+    {
+     "address": "Nieuwe Herengracht 77",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755604"
+    },
+    {
+     "address": "Nieuwe Herengracht 77A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755605"
+    },
+    {
+     "address": "Nieuwe Herengracht 77B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755606"
+    },
+    {
+     "address": "Nieuwe Herengracht 77C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000755607"
+    },
+    {
+     "address": "Nieuwe Herengracht 79",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000755608"
+    },
+    {
+     "address": "Nieuwe Herengracht 79A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755609"
+    },
+    {
+     "address": "Nieuwe Herengracht 79B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755610"
+    },
+    {
+     "address": "Nieuwe Herengracht 79C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755611"
+    },
+    {
+     "address": "Nieuwe Herengracht 79D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755614"
+    },
+    {
+     "address": "Nieuwe Herengracht 81",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755615"
+    },
+    {
+     "address": "Nieuwe Herengracht 81A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755616"
+    },
+    {
+     "address": "Nieuwe Herengracht 81B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755617"
+    },
+    {
+     "address": "Nieuwe Herengracht 81C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755618"
+    },
+    {
+     "address": "Nieuwe Herengracht 83",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000755619"
+    },
+    {
+     "address": "Nieuwe Herengracht 83A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000755620"
+    },
+    {
+     "address": "Nieuwe Herengracht 83B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755621"
+    },
+    {
+     "address": "Nieuwe Herengracht 83C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755622"
+    },
+    {
+     "address": "Nieuwe Herengracht 83D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755623"
+    },
+    {
+     "address": "Nieuwe Herengracht 85",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755624"
+    },
+    {
+     "address": "Nieuwe Herengracht 85A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755625"
+    },
+    {
+     "address": "Nieuwe Herengracht 85B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755626"
+    },
+    {
+     "address": "Nieuwe Herengracht 85C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755627"
+    },
+    {
+     "address": "Nieuwe Herengracht 87",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000755628"
+    },
+    {
+     "address": "Nieuwe Herengracht 87A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000755629"
+    },
+    {
+     "address": "Nieuwe Herengracht 87B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000755630"
+    },
+    {
+     "address": "Nieuwe Herengracht 87C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000755631"
+    },
+    {
+     "address": "Nieuwe Herengracht 87D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000755632"
+    },
+    {
+     "address": "Nieuwe Herengracht 89",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000755633"
+    },
+    {
+     "address": "Nieuwe Herengracht 89A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000755634"
+    },
+    {
+     "address": "Nieuwe Herengracht 89B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000755635"
+    },
+    {
+     "address": "Nieuwe Herengracht 75A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012086160"
+    }
+   ],
+   "units": 42,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12073773170,
+     "lngLat": [
+      4.9063404,
+      52.367834
+     ],
+     "tags": {
+      "check_date": "2024-07-25",
+      "name": "HiFi Solutions",
+      "shop": "hifi"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12073773271,
+     "lngLat": [
+      4.9065362,
+      52.3677603
+     ],
+     "tags": {
+      "check_date": "2024-07-25",
+      "name": "Amsterdams Sleutelpaleis",
+      "shop": "locksmith"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182572",
+   "addresses": [
+    "Nieuwe Herengracht 91A",
+    "Nieuwe Herengracht 91B",
+    "Nieuwe Herengracht 91C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 91A",
+     "use": "kantoorfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001993882"
+    },
+    {
+     "address": "Nieuwe Herengracht 91B",
+     "use": "kantoorfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001993883"
+    },
+    {
+     "address": "Nieuwe Herengracht 91C",
+     "use": "woonfunctie",
+     "areaM2": 236,
+     "bagId": "0363010001993884"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182573",
+   "addresses": [
+    "Nieuwe Herengracht 93A",
+    "Nieuwe Herengracht 93B",
+    "Nieuwe Herengracht 93C",
+    "Nieuwe Herengracht 93D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 93A",
+     "use": "woonfunctie",
+     "areaM2": 360,
+     "bagId": "0363010001994151"
+    },
+    {
+     "address": "Nieuwe Herengracht 93B",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994152"
+    },
+    {
+     "address": "Nieuwe Herengracht 93C",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001994153"
+    },
+    {
+     "address": "Nieuwe Herengracht 93D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001994154"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182574",
+   "addresses": [
+    "Nieuwe Herengracht 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 95",
+     "use": "kantoorfunctie",
+     "areaM2": 1505,
+     "bagId": "0363010000755637"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182642",
+   "addresses": [
+    "Nieuwe Herengracht 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 97-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000755638"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571684",
+   "addresses": [
+    "Nieuwe Herengracht 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 99-H",
+     "use": "woonfunctie",
+     "areaM2": 408,
+     "bagId": "0363010000755643"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571683",
+   "addresses": [
+    "Nieuwe Herengracht 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 101",
+     "use": "woonfunctie",
+     "areaM2": 317,
+     "bagId": "0363010003684972"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182643",
+   "addresses": [
+    "Nieuwe Herengracht 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 103-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010003714139"
+    },
+    {
+     "address": "Nieuwe Herengracht 103-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003714140"
+    },
+    {
+     "address": "Nieuwe Herengracht 103-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012066968"
+    },
+    {
+     "address": "Nieuwe Herengracht 103",
+     "use": "onderwijsfunctie",
+     "areaM2": 1391,
+     "bagId": "0363010012119551"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571681",
+   "addresses": [
+    "Nieuwe Herengracht 105",
+    "Nieuwe Herengracht 105B",
+    "Nieuwe Herengracht 105A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 105-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003714141"
+    },
+    {
+     "address": "Nieuwe Herengracht 105-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012119552"
+    },
+    {
+     "address": "Nieuwe Herengracht 105A",
+     "use": "woonfunctie",
+     "areaM2": 223,
+     "bagId": "0363010012569348"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170554",
+   "addresses": [
+    "Nieuwe Herengracht 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Herengracht 107-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000755647"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

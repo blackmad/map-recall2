@@ -1,0 +1,437 @@
+{
+ "street": "Leidseplein",
+ "seed": "0363100012174471",
+ "members": [
+  "0363100012168745",
+  "0363100012168746",
+  "0363100012174488",
+  "0363100012174471"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012168745 (face continues: 168743)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012174479 29.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168735",
+   "reason": "frontage 44.2 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168741",
+   "reason": "frontage 39.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169472",
+   "reason": "frontage 80.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168573",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012168574",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012169636",
+   "reason": "frontage 67.9 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169637",
+   "reason": "frontage 42.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169638",
+   "reason": "frontage 78.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169639",
+   "reason": "frontage 71.9 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169640",
+   "reason": "frontage 39.1 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169641",
+   "reason": "frontage 55.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169643",
+   "reason": "frontage 60.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169644",
+   "reason": "frontage 58.2 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169648",
+   "reason": "sightline to Leidseplein crosses 0363100012174476"
+  },
+  {
+   "pandId": "0363100012169652",
+   "reason": "frontage 80.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169653",
+   "reason": "frontage 72.0 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169654",
+   "reason": "frontage 68.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169655",
+   "reason": "frontage 66.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012165427",
+   "reason": "frontage 49.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168568",
+   "reason": "frontage 74.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168569",
+   "reason": "frontage 80.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168570",
+   "reason": "frontage 51.4 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168571",
+   "reason": "frontage 78.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168575",
+   "reason": "frontage 69.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168736",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012168737",
+   "reason": "sightline to Leidseplein crosses 0363100012173455"
+  },
+  {
+   "pandId": "0363100012168739",
+   "reason": "sightline to Leidseplein crosses 0363100012168736"
+  },
+  {
+   "pandId": "0363100012168740",
+   "reason": "frontage 33.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168744",
+   "reason": "frontage 49.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168776",
+   "reason": "frontage 31.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012168777",
+   "reason": "sightline to Leidseplein crosses 0363100012168736"
+  },
+  {
+   "pandId": "0363100012169543",
+   "reason": "frontage 57.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169544",
+   "reason": "frontage 63.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169642",
+   "reason": "frontage 76.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169645",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012169646",
+   "reason": "frontage 86.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169647",
+   "reason": "frontage 67.2 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169649",
+   "reason": "frontage 70.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012169650",
+   "reason": "frontage 78.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173453",
+   "reason": "sightline to Leidseplein crosses 0363100012168737"
+  },
+  {
+   "pandId": "0363100012173456",
+   "reason": "sightline to Leidseplein crosses 0363100012173454"
+  },
+  {
+   "pandId": "0363100012173457",
+   "reason": "sightline to Leidseplein crosses 0363100012168738"
+  },
+  {
+   "pandId": "0363100012173761",
+   "reason": "frontage 80.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173767",
+   "reason": "frontage 88.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173768",
+   "reason": "frontage 62.0 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174385",
+   "reason": "sightline to Leidseplein crosses 0363100012168742"
+  },
+  {
+   "pandId": "0363100012174386",
+   "reason": "frontage 60.4 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174387",
+   "reason": "frontage 56.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174388",
+   "reason": "frontage 49.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174391",
+   "reason": "frontage 55.0 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174392",
+   "reason": "frontage 42.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174393",
+   "reason": "frontage 33.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174394",
+   "reason": "frontage 32.9 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174476",
+   "reason": "sightline to Leidseplein crosses 0363100012174477"
+  },
+  {
+   "pandId": "0363100012174477",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012174480",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012173765",
+   "reason": "frontage 64.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173769",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012173770",
+   "reason": "no frontage on Leidseplein: No footprint edge faces Leidseplein"
+  },
+  {
+   "pandId": "0363100012173771",
+   "reason": "sightline to Leidseplein crosses 0363100012168736"
+  },
+  {
+   "pandId": "0363100012173772",
+   "reason": "frontage 57.1 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173773",
+   "reason": "frontage 40.4 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173774",
+   "reason": "frontage 50.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173777",
+   "reason": "frontage 46.2 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012173778",
+   "reason": "frontage 35.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174472",
+   "reason": "sightline to Leidseplein crosses 0363100012174471"
+  },
+  {
+   "pandId": "0363100012174473",
+   "reason": "sightline to Leidseplein crosses 0363100012174479"
+  },
+  {
+   "pandId": "0363100012174474",
+   "reason": "frontage 50.9 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174475",
+   "reason": "frontage 63.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174481",
+   "reason": "frontage 67.7 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174482",
+   "reason": "frontage 52.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174483",
+   "reason": "frontage 50.6 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174484",
+   "reason": "frontage 49.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174485",
+   "reason": "frontage 86.1 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174486",
+   "reason": "frontage 76.4 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174487",
+   "reason": "frontage 82.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174489",
+   "reason": "sightline to Leidseplein crosses 0363100012168746"
+  },
+  {
+   "pandId": "0363100012174490",
+   "reason": "sightline to Leidseplein crosses 0363100012174471"
+  },
+  {
+   "pandId": "0363100012174491",
+   "reason": "sightline to Leidseplein crosses 0363100012174471"
+  },
+  {
+   "pandId": "0363100012174492",
+   "reason": "frontage 30.8 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174493",
+   "reason": "frontage 34.4 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174570",
+   "reason": "frontage 67.9 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012174571",
+   "reason": "frontage 81.5 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012253963",
+   "reason": "frontage 50.3 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012253964",
+   "reason": "frontage 50.4 m from Leidseplein"
+  },
+  {
+   "pandId": "0363100012253965",
+   "reason": "sightline to Leidseplein crosses 0363100012174478"
+  },
+  {
+   "pandId": "0363100012168738",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168742",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173451",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173452",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173454",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012255075",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168745",
+   "alongM": -23.03,
+   "widthM": 6.11,
+   "eavesM": 4.65,
+   "roofMaxM": 16.66,
+   "storeys3dbag": 4,
+   "builtYear": 1991,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168746",
+   "alongM": -16.92,
+   "widthM": 6.11,
+   "eavesM": 11.99,
+   "roofMaxM": 13.44,
+   "storeys3dbag": 4,
+   "builtYear": 1849,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174488",
+   "alongM": -10.37,
+   "widthM": 6.98,
+   "eavesM": 13.59,
+   "roofMaxM": 17.51,
+   "storeys3dbag": 5,
+   "builtYear": 1856,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174471",
+   "alongM": 0,
+   "widthM": 13.76,
+   "eavesM": 16.44,
+   "roofMaxM": 19.32,
+   "storeys3dbag": 0,
+   "builtYear": 1857,
+   "uncertainty": []
+  }
+ ]
+}

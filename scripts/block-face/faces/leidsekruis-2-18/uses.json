@@ -1,0 +1,269 @@
+{
+ "street": "Leidsekruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172263",
+   "addresses": [
+    "Leidsekruisstraat 16",
+    "Leidsekruisstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000941190"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572982,
+     "lngLat": [
+      4.8851083,
+      52.3637257
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "De Hollandse Tulp"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730035512,
+     "lngLat": [
+      4.8851085,
+      52.3637217
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18-1",
+      "addr:postcode": "1017RH",
+      "addr:street": "Leidsekruisstraat",
+      "name": "NICOLE",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "apartment",
+      "website": "https://eatbu.nl/room-nicole-not-for-parties-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172264",
+   "addresses": [
+    "Leidsekruisstraat 12",
+    "Leidsekruisstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 370,
+     "bagId": "0363010000721570"
+    },
+    {
+     "address": "Leidsekruisstraat 12",
+     "use": "logiesfunctie",
+     "areaM2": 442,
+     "bagId": "0363010000721568"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109780,
+     "lngLat": [
+      4.8852223,
+      52.3638245
+     ],
+     "tags": {
+      "check_date": "2024-11-17",
+      "name": "Orfeo Hostel",
+      "tourism": "hostel",
+      "website": "https://www.amsterdamhostelorfeo.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172383",
+   "addresses": [
+    "Leidsekruisstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000721565"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033073,
+     "lngLat": [
+      4.8853038,
+      52.3638105
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-H",
+      "addr:postcode": "1017RH",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "fast_food",
+      "cuisine": "kebab",
+      "delivery": "yes",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only",
+      "indoor_seating": "yes",
+      "name": "Karma Kebab",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.karmakebab.nl/restaurant-amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172384",
+   "addresses": [
+    "Leidsekruisstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 8",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000721561"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109767,
+     "lngLat": [
+      4.8853499,
+      52.3638783
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-8",
+      "addr:postcode": "1017RH",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "bar",
+      "contact:facebook": "https://www.facebook.com/BourbonStreetAmsterdam",
+      "contact:instagram": "https://www.instagram.com/bourbonstreet_amsterdam/",
+      "contact:spotify": "https://open.spotify.com/user/bourbonstreetamsterdam",
+      "fee": "yes",
+      "min_age": "21",
+      "name": "Bourbon Street Music Club",
+      "opening_hours": "Su-Th 22:00-04:00; Fr-Sa 22:00-05:00",
+      "phone": "+31 20 623 3440",
+      "smoking": "outside",
+      "website": "https://www.bourbonstreet.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169656",
+   "addresses": [
+    "Leidsekruisstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000721555"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109772,
+     "lngLat": [
+      4.8854331,
+      52.3638952
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "name": "Japan Inn",
+      "website": "https://www.japaninn.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168557",
+   "addresses": [
+    "Leidsekruisstraat 2",
+    "Leidsekruisstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721550"
+    },
+    {
+     "address": "Leidsekruisstraat 2A-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000961217"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13529673068,
+     "lngLat": [
+      4.8855947,
+      52.3639687
+     ],
+     "tags": {
+      "name": "Luk's schoenmakerij",
+      "opening_hours": "Tu-Sa 09:00-13:00",
+      "shop": "shoe_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

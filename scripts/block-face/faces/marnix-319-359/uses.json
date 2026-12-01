@@ -1,0 +1,360 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169784",
+   "addresses": [
+    "Marnixstraat 319"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 319-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000737997"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169787",
+   "addresses": [
+    "Marnixstraat 321"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 321-H",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000738005"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169786",
+   "addresses": [
+    "Marnixstraat 323"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 323-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000738013"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168434",
+   "addresses": [
+    "Marnixstraat 325"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 325-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000738018"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12876814546,
+     "lngLat": [
+      4.8761707,
+      52.3729415
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Br020",
+      "website": "https://www.br020amsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169777",
+   "addresses": [
+    "Marnixstraat 327"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 327-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000738029"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169776",
+   "addresses": [
+    "Marnixstraat 329"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 329-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000738037"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169775",
+   "addresses": [
+    "Marnixstraat 331"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 331-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000738048"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170815",
+   "addresses": [
+    "Marnixstraat 333"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 333-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000738056"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12085611883,
+     "lngLat": [
+      4.8761245,
+      52.3727112
+     ],
+     "tags": {
+      "name": "S.W.E.D.",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170816",
+   "addresses": [
+    "Marnixstraat 335A",
+    "Marnixstraat 335B",
+    "Marnixstraat 335D",
+    "Marnixstraat 335C",
+    "Marnixstraat 335E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 335A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001041553"
+    },
+    {
+     "address": "Marnixstraat 335B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001041554"
+    },
+    {
+     "address": "Marnixstraat 335D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001041555"
+    },
+    {
+     "address": "Marnixstraat 335C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001041556"
+    },
+    {
+     "address": "Marnixstraat 335E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001041557"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170817",
+   "addresses": [
+    "Marnixstraat 341",
+    "Marnixstraat 343",
+    "Marnixstraat 345",
+    "Marnixstraat 347",
+    "Marnixstraat 349",
+    "Marnixstraat 351",
+    "Marnixstraat 353",
+    "Marnixstraat 355",
+    "Marnixstraat 357",
+    "Marnixstraat 359"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 341",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011048072"
+    },
+    {
+     "address": "Marnixstraat 345",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011048074"
+    },
+    {
+     "address": "Marnixstraat 349",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011048076"
+    },
+    {
+     "address": "Marnixstraat 351",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011048077"
+    },
+    {
+     "address": "Marnixstraat 353",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011048078"
+    },
+    {
+     "address": "Marnixstraat 355",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011048079"
+    },
+    {
+     "address": "Marnixstraat 357",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010011048080"
+    },
+    {
+     "address": "Marnixstraat 359",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010011048081"
+    },
+    {
+     "address": "Marnixstraat 357",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 357,
+     "bagId": "0363010012575956"
+    },
+    {
+     "address": "Marnixstraat 347",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011048075"
+    },
+    {
+     "address": "Marnixstraat 343",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011048073"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743662582,
+     "lngLat": [
+      4.8761783,
+      52.3725172
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "343",
+      "addr:postcode": "1016TD",
+      "addr:street": "Marnixstraat",
+      "amenity": "fast_food",
+      "name": "Ma Baker",
+      "phone": "+31 20 623 0440",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2743662730,
+     "lngLat": [
+      4.8761195,
+      52.3725169
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "357",
+      "addr:postcode": "1016TD",
+      "addr:street": "Marnixstraat",
+      "amenity": "bar",
+      "check_date": "2026-03-07",
+      "check_date:currency:XBT": "2025-09-01",
+      "contact:email": "barbrandstof@gmail.com",
+      "contact:facebook": "BarBrandstof",
+      "contact:instagram": "barbrandstof",
+      "currency:XBT": "yes",
+      "description": "Due to roadworks, we will reopen from July 2027.",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Brandstof",
+      "opening_hours": "Mo-Th 08:00-01:00; Fr 08:00-03:00; Sa 09:00-03:00; Su 11:00-01:00",
+      "outdoor_seating": "yes",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "no",
+      "phone": "+31 20 422 0813",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "survey:date": "2024-10-08",
+      "toilets": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,857 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168562",
+   "addresses": [
+    "Prinsengracht 496",
+    "Prinsengracht 498"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 498-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000784926"
+    },
+    {
+     "address": "Prinsengracht 498-O",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000784927"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012254548",
+   "addresses": [
+    "Prinsengracht 494"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 494-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 545,
+     "bagId": "0363010001044871"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730037359,
+     "lngLat": [
+      4.8854519,
+      52.3640544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "494-H",
+      "addr:postcode": "1017KH",
+      "addr:street": "Prinsengracht",
+      "amenity": "biergarten",
+      "check_date": "2023-08-21",
+      "name": "De Biertuin Prinsengracht",
+      "opening_hours": "Mo-Th,Su 11:00-01:00; Fr-Sa 11:00-03:00",
+      "smoking": "separated",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012254547",
+   "addresses": [
+    "Prinsengracht 490",
+    "Prinsengracht 492"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 492",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010003684122"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169037",
+   "addresses": [
+    "Prinsengracht 486B",
+    "Prinsengracht 486A",
+    "Prinsengracht 486C",
+    "Prinsengracht 488"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 486B",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000784901"
+    },
+    {
+     "address": "Prinsengracht 488",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000784905"
+    },
+    {
+     "address": "Prinsengracht 486A",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010010914457"
+    },
+    {
+     "address": "Prinsengracht 486C",
+     "use": "industriefunctie",
+     "areaM2": 178,
+     "bagId": "0363010010914458"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4337115891,
+     "lngLat": [
+      4.8853144,
+      52.3641441
+     ],
+     "tags": {
+      "check_date": "2023-08-21",
+      "name": "Amsterdam Pipe Shop",
+      "shop": "tobacco"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8335928712,
+     "lngLat": [
+      4.8853385,
+      52.3641246
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "488",
+      "addr:postcode": "1017KH",
+      "addr:street": "Prinsengracht",
+      "email": "info@pipemuseum.nl",
+      "fee": "yes",
+      "name": "Pijpenkabinet",
+      "name:en": "Amsterdam Pipe Museum",
+      "name:nl": "Pijpenkabinet",
+      "name:ru": "Музей трубок",
+      "opening_hours": "Mo-Sa 12:00-18:00",
+      "phone": "+31 20 421 1779",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "tourism": "museum",
+      "website": "https://www.pipemuseum.nl",
+      "wikidata": "Q2218690",
+      "wikimedia_commons": "Category:Amsterdam Pipe Museum",
+      "wikipedia": "nl:Amsterdam Pipe Museum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172394",
+   "addresses": [
+    "Prinsengracht 484"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 484-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003702194"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172439",
+   "addresses": [
+    "Prinsengracht 482"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 482-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000784894"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172438",
+   "addresses": [
+    "Prinsengracht 480"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 480-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000784888"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 524111724,
+     "lngLat": [
+      4.8851485,
+      52.3642612
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "480-H",
+      "addr:postcode": "1017KG",
+      "addr:street": "Prinsengracht",
+      "check_date": "2023-08-21",
+      "name": "Superskunk Coffeeshop",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172440",
+   "addresses": [
+    "Prinsengracht 478"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 478-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000784880"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730037319,
+     "lngLat": [
+      4.8850837,
+      52.364299
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "478-H",
+      "addr:postcode": "1017KG",
+      "addr:street": "Prinsengracht",
+      "alt_name": "Burger Bar",
+      "amenity": "fast_food",
+      "check_date": "2023-12-22",
+      "contact:facebook": "BurgerBarNL",
+      "contact:instagram": "burgerbarnl",
+      "cuisine": "burger;sandwich",
+      "internet_access": "no",
+      "name": "Burgerbar",
+      "opening_hours": "Su-Th 11:00-01:00; Fr-Sa 11:00-03:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 777 3465",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.burgerbar.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172390",
+   "addresses": [
+    "Prinsengracht 474",
+    "Prinsengracht 474A",
+    "Prinsengracht 474B",
+    "Prinsengracht 474C",
+    "Prinsengracht 474D",
+    "Prinsengracht 476"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 476-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000996147"
+    },
+    {
+     "address": "Prinsengracht 474-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000996148"
+    },
+    {
+     "address": "Prinsengracht 474A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012061154"
+    },
+    {
+     "address": "Prinsengracht 474B",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012061155"
+    },
+    {
+     "address": "Prinsengracht 474C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012061156"
+    },
+    {
+     "address": "Prinsengracht 474D",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012061157"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730037306,
+     "lngLat": [
+      4.8849504,
+      52.364384
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "474-H",
+      "addr:postcode": "1017KG",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "cafe": "yes",
+      "check_date": "2025-01-04",
+      "contact:instagram": "eggs_benaddicted.amsterdam",
+      "cuisine": "breakfast",
+      "email": "benaddicted.amsterdam@gmail.com",
+      "internet_access": "wlan",
+      "name": "Eggs Benaddicted",
+      "opening_hours": "Mo-Su 09:00-15:30",
+      "phone": "+31 20 737 1170",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://benaddicted.com",
+      "website:menu": "https://benaddicted.com/Menu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730037315,
+     "lngLat": [
+      4.8850229,
+      52.3643312
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "476-H",
+      "addr:postcode": "1017KG",
+      "addr:street": "Prinsengracht",
+      "email": "info@easytimes-amsterdam.com",
+      "name": "Coffeeshop Easytimes",
+      "phone": "+31 6 24304992",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168575",
+   "addresses": [
+    "Prinsengracht 466",
+    "Prinsengracht 468",
+    "Prinsengracht 470",
+    "Prinsengracht 472"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 466",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000784847"
+    },
+    {
+     "address": "Prinsengracht 472-H",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000784862"
+    },
+    {
+     "address": "Prinsengracht 472-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000784863"
+    },
+    {
+     "address": "Prinsengracht 472-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001167186"
+    },
+    {
+     "address": "Prinsengracht 468",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010012047069"
+    },
+    {
+     "address": "Prinsengracht 466",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012047070"
+    },
+    {
+     "address": "Prinsengracht 470",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012579531"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3128954086,
+     "lngLat": [
+      4.8848711,
+      52.364434
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "472",
+      "addr:postcode": "1017NH",
+      "addr:street": "Prinsengracht",
+      "amenity": "bar",
+      "check_date": "2025-07-03",
+      "name": "The Cave Rock Club",
+      "note": "Rockclub",
+      "opening_hours": "Mo-Th 20:00-03:00; Fr,Sa 20:00-04:00; Su 16:00-03:00",
+      "phone": "+31 20 626 8939",
+      "smoking": "outside",
+      "source": "local_knowledge",
+      "website": "https://www.thecaveamsterdam.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11134122005,
+     "lngLat": [
+      4.8847795,
+      52.3645089
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "466",
+      "addr:postcode": "1017KG",
+      "addr:street": "Prinsengracht",
+      "name": "Kapper 466",
+      "opening_hours": "Mo-Tu 09:00-18:00; We 10:00-18:00; Th-Fr 08:00-18:00; Sa 09:00-17:00",
+      "phone": "+31 20 330 0009",
+      "shop": "hairdresser",
+      "website": "https://kapper466.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172393",
+   "addresses": [
+    "Prinsengracht 464"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 464-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000784842"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168570",
+   "addresses": [
+    "Prinsengracht 460",
+    "Prinsengracht 462A",
+    "Prinsengracht 462B",
+    "Prinsengracht 462C",
+    "Prinsengracht 462D",
+    "Prinsengracht 462E",
+    "Prinsengracht 462F",
+    "Prinsengracht 462G",
+    "Prinsengracht 462H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 19-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000722868"
+    },
+    {
+     "address": "Prinsengracht 460-H",
+     "use": "woonfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000784831"
+    },
+    {
+     "address": "Prinsengracht 460-O",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000970449"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 19-1",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000977974"
+    },
+    {
+     "address": "Prinsengracht 462A",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010001008064"
+    },
+    {
+     "address": "Prinsengracht 462B",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001008065"
+    },
+    {
+     "address": "Prinsengracht 462C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001008066"
+    },
+    {
+     "address": "Prinsengracht 462D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001008067"
+    },
+    {
+     "address": "Prinsengracht 462F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001008069"
+    },
+    {
+     "address": "Prinsengracht 462G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001008070"
+    },
+    {
+     "address": "Prinsengracht 462H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001008071"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572958,
+     "lngLat": [
+      4.8841433,
+      52.3644198
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1017NE",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "delivery": "yes",
+      "email": "info@osolemio.nl",
+      "name": "O' Sole Mio",
+      "opening_hours": "Mo-Fr 15:00 - 23:00; Sa-Su 13:00 - 23:00",
+      "phone": "+31 20 623 7360",
+      "takeaway": "yes",
+      "website": "https://www.osolemio.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168568",
+   "addresses": [
+    "Prinsengracht 458B",
+    "Prinsengracht 458A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 458B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000943459"
+    },
+    {
+     "address": "Prinsengracht 458A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000784824"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168569",
+   "addresses": [
+    "Prinsengracht 456"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 456",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000784822"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168571",
+   "addresses": [
+    "Prinsengracht 454C",
+    "Prinsengracht 454B",
+    "Prinsengracht 454A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 454C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001039406"
+    },
+    {
+     "address": "Prinsengracht 454B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001039408"
+    },
+    {
+     "address": "Prinsengracht 454A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001039411"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11134103503,
+     "lngLat": [
+      4.8844471,
+      52.3647285
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "454",
+      "addr:postcode": "1017KE",
+      "addr:street": "Prinsengracht",
+      "check_date": "2025-03-16",
+      "name": "Offline Store Amsterdam",
+      "note": "Opens Sept 1st 2023",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11134103504,
+     "lngLat": [
+      4.8844477,
+      52.3647326
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "454",
+      "addr:postcode": "1017KE",
+      "addr:street": "Prinsengracht",
+      "amenity": "fast_food",
+      "cuisine": "bagel",
+      "name": "Royal Bagels & Muffins"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169642",
+   "addresses": [
+    "Prinsengracht 452"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 452",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 356,
+     "bagId": "0363010000784817"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4266073401,
+     "lngLat": [
+      4.8843948,
+      52.36476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "452",
+      "addr:postcode": "1017KE",
+      "addr:street": "Prinsengracht",
+      "amenity": "cinema",
+      "check_date": "2025-03-16",
+      "name": "Filmtheater De Uitkijk",
+      "toilets:wheelchair": "no",
+      "website": "https://uitkijk.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169646",
+   "addresses": [
+    "Prinsengracht 450"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 81",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000721764"
+    },
+    {
+     "address": "Leidsestraat 81A",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000721765"
+    },
+    {
+     "address": "Prinsengracht 450-1",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000784813"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577020,
+     "lngLat": [
+      4.88425,
+      52.3648264
+     ],
+     "tags": {
+      "name": "Buffalo Amsterdam",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2138577025,
+     "lngLat": [
+      4.8842217,
+      52.3648023
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2025-09-12",
+      "check_date:opening_hours": "2025-09-12",
+      "cuisine": "kebab",
+      "indoor_seating": "no",
+      "name": "Chipsy King",
+      "opening_hours": "Su-Th 10:00-03:00, Fr,Sa 10:00-04:00",
+      "outdoor_seating": "no",
+      "takeaway": "only"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

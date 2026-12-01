@@ -1,0 +1,231 @@
+{
+ "street": "Leidsekruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172373",
+   "addresses": [
+    "Leidsekruisstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 32-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000721617"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172374",
+   "addresses": [
+    "Leidsekruisstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000721614"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572961,
+     "lngLat": [
+      4.8846075,
+      52.3634912
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Peppino",
+      "website": "https://www.ristorantepeppino.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172333",
+   "addresses": [
+    "Leidsekruisstraat 28A",
+    "Leidsekruisstraat 28B",
+    "Leidsekruisstraat 28C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 28A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 165,
+     "bagId": "0363010001026031"
+    },
+    {
+     "address": "Leidsekruisstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001026032"
+    },
+    {
+     "address": "Leidsekruisstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001026033"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572927,
+     "lngLat": [
+      4.8847235,
+      52.3635484
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "name": "De blauwe Hollander",
+      "website": "https://www.deblauwehollander.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172335",
+   "addresses": [
+    "Leidsekruisstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000721601"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14008394702,
+     "lngLat": [
+      4.8848158,
+      52.3635257
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2026-07-13",
+      "name": "Cozy Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172371",
+   "addresses": [
+    "Leidsekruisstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 24",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000721600"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730035943,
+     "lngLat": [
+      4.8848555,
+      52.3635486
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1017RJ",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "restaurant",
+      "name": "Eetcafé",
+      "name:fr": "Restaurant Kop von Jut",
+      "name:nl": "Eetcafé Kop von Jut",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.eetcafekopvanjut.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172372",
+   "addresses": [
+    "Leidsekruisstraat 20",
+    "Leidsekruisstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 126-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000723096"
+    },
+    {
+     "address": "Leidsekruisstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000975732"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 128",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965852"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572916,
+     "lngLat": [
+      4.88489,
+      52.3636482
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-08-26",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Antonio's Restaurante",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

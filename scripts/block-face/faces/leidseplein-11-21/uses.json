@@ -1,0 +1,245 @@
+{
+ "street": "Leidseplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169545",
+   "addresses": [
+    "Leidseplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 401,
+     "bagId": "0363010001040806"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310911753,
+     "lngLat": [
+      4.88345,
+      52.3640344
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pancake",
+      "name": "Pancake Corner Restaurant",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730033505,
+     "lngLat": [
+      4.8834687,
+      52.3640476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "amenity": "cafe",
+      "check_date": "2025-03-17",
+      "cuisine": "international",
+      "internet_access": "wlan",
+      "name": "Satellite Sportscafe",
+      "opening_hours": "Mo-Su 09:00-03:00; Sa-Su 09:00-04:00",
+      "phone": "+31 20 427 2529",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.satellitesportscafe.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168742",
+   "addresses": [
+    "Leidseplein 13B",
+    "Leidseplein 13C",
+    "Leidseplein 13A",
+    "Leidseplein 15A",
+    "Leidseplein 15B",
+    "Leidseplein 15C",
+    "Leidseplein 17B",
+    "Leidseplein 17C",
+    "Leidseplein 17A",
+    "Leidseplein 17D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 13B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000996095"
+    },
+    {
+     "address": "Leidseplein 13C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000996096"
+    },
+    {
+     "address": "Leidseplein 13A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000996097"
+    },
+    {
+     "address": "Leidseplein 17B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000996099"
+    },
+    {
+     "address": "Leidseplein 17C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000996101"
+    },
+    {
+     "address": "Leidseplein 17A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000996102"
+    },
+    {
+     "address": "Leidseplein 17D",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000996103"
+    },
+    {
+     "address": "Leidseplein 15A",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010001007840"
+    },
+    {
+     "address": "Leidseplein 15B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 168,
+     "bagId": "0363010001007841"
+    },
+    {
+     "address": "Leidseplein 15C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001007842"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310911708,
+     "lngLat": [
+      4.8833781,
+      52.3639986
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17",
+      "addr:postcode": "1017PS",
+      "addr:street": "Leidseplein",
+      "brand": "The Bulldog",
+      "brand:wikidata": "Q2466162",
+      "brand:wikipedia": "nl:The Bulldog",
+      "check_date": "2025-03-16",
+      "name": "The Bulldog Ex-Police Station",
+      "phone": "+31 20 422 3444",
+      "shop": "cannabis",
+      "website": "https://thebulldog.com/locations/coffeeshops/the-bulldog-ex-police-station/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012255075",
+   "addresses": [
+    "Leidseplein 19",
+    "Leidseplein 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine-Gartmanplantsoen 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000707450"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 3",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000711874"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 1",
+     "use": "logiesfunctie",
+     "areaM2": 1227,
+     "bagId": "0363010012116800"
+    },
+    {
+     "address": "Leidseplein 21",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012116799"
+    },
+    {
+     "address": "Leidseplein 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012116798"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12673155631,
+     "lngLat": [
+      4.8831237,
+      52.3638933
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1017",
+      "addr:street": "Leidseplein",
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Grand Café",
+      "opening_hours": "opening_hours: Mo-Su 09:00-00:00; Th 09:00-01:00; Fr-Sa 09:00-02:00",
+      "outdoor_seating": "yes",
+      "website": "https://heinekenhoek.amsterdam/grand-cafe/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172331",
+   "addresses": [
+    "Lange Leidsedwarsstraat 63",
+    "Lange Leidsedwarsstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 63-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000722972"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 65-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000807388"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 737187579,
+     "lngLat": [
+      4.8852731,
+      52.3636053
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:postcode": "1017NH",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "alt_name": "Ristorante Piccolino",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Piccolino",
+      "opening_hours": "12:00-23:00",
+      "outdoor_seating": "yes",
+      "reservation": "yes",
+      "website": "https://www.ristorantepiccolino.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172268",
+   "addresses": [
+    "Lange Leidsedwarsstraat 67A",
+    "Lange Leidsedwarsstraat 67B",
+    "Lange Leidsedwarsstraat 67C",
+    "Lange Leidsedwarsstraat 67D",
+    "Lange Leidsedwarsstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000956029"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000956030"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000956031"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 67D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000956033"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 69",
+     "use": "logiesfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000956035"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172267",
+   "addresses": [
+    "Lange Leidsedwarsstraat 71A",
+    "Lange Leidsedwarsstraat 71B",
+    "Lange Leidsedwarsstraat 71C",
+    "Lange Leidsedwarsstraat 71D",
+    "Lange Leidsedwarsstraat 71E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 71A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000957844"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000957847"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000957849"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000957851"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 71E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000957852"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529612,
+     "lngLat": [
+      4.8854166,
+      52.3635176
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "El Patio Granada",
+      "operator": "spanish",
+      "website": "https://www.granadarestaurant.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1477529676,
+     "lngLat": [
+      4.8854314,
+      52.3634788
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71A",
+      "addr:postcode": "1017NH",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "bar",
+      "check_date": "2025-08-26",
+      "indoor_seating": "yes",
+      "name": "De Margaritabar",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172266",
+   "addresses": [
+    "Lange Leidsedwarsstraat 73C",
+    "Lange Leidsedwarsstraat 73A",
+    "Lange Leidsedwarsstraat 73B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000568285"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000953445"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000953446"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172265",
+   "addresses": [
+    "Lange Leidsedwarsstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000722997"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730038820,
+     "lngLat": [
+      4.8855319,
+      52.3634016
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75-H",
+      "addr:postcode": "1017NH",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-08-26",
+      "contact:facebook": "https://www.facebook.com/Tacos-Tequila-2012258755567053/",
+      "contact:instagram": "https://www.instagram.com/tacosentequila/",
+      "cuisine": "mexican",
+      "indoor_seating": "yes",
+      "name": "Tacos & Tequila",
+      "opening_hours": "Su-We 12:00-22:00; Th-Sa 12:00-23:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 6 23217594",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://tacosentequila.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172381",
+   "addresses": [
+    "Lange Leidsedwarsstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000723002"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 79-O",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000723003"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4614191493,
+     "lngLat": [
+      4.8856428,
+      52.3634097
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1017NH",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "name": "Wash Place",
+      "opening_hours": "Mo-Sa 09:00-19:00",
+      "phone": "+31 20 428 5632",
+      "shop": "laundry",
+      "website": "https://washplace.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169624",
+   "addresses": [
+    "Lange Leidsedwarsstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 81-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000723008"
+    },
+    {
+     "address": "Prinsengracht 514A",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000784961"
+    },
+    {
+     "address": "Prinsengracht 514B",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010011259455"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529599,
+     "lngLat": [
+      4.8856607,
+      52.3633259
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Caprice"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169625",
+   "addresses": [
+    "Lange Leidsedwarsstraat 87",
+    "Lange Leidsedwarsstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000723021"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 89-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000723022"
+    },
+    {
+     "address": "Prinsengracht 516",
+     "use": "woonfunctie",
+     "areaM2": 536,
+     "bagId": "0363010000784964"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169634",
+   "addresses": [
+    "Lange Leidsedwarsstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 91-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000723025"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12920036048,
+     "lngLat": [
+      4.8858124,
+      52.3632193
+     ],
+     "tags": {
+      "addr:housenumber": "91-H",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-06-16",
+      "cuisine": "indian",
+      "indoor_seating": "yes",
+      "name": "Namche Nepalese Indian",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169635",
+   "addresses": [
+    "Lange Leidsedwarsstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 93-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000723030"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169633",
+   "addresses": [
+    "Lange Leidsedwarsstraat 95B",
+    "Lange Leidsedwarsstraat 95E",
+    "Lange Leidsedwarsstraat 95C",
+    "Lange Leidsedwarsstraat 95D",
+    "Lange Leidsedwarsstraat 95A",
+    "Lange Leidsedwarsstraat 97",
+    "Lange Leidsedwarsstraat 99",
+    "Lange Leidsedwarsstraat 101A",
+    "Lange Leidsedwarsstraat 101B",
+    "Lange Leidsedwarsstraat 101C",
+    "Lange Leidsedwarsstraat 101D",
+    "Lange Leidsedwarsstraat 101E",
+    "Lange Leidsedwarsstraat 101F",
+    "Lange Leidsedwarsstraat 101G",
+    "Lange Leidsedwarsstraat 101K",
+    "Lange Leidsedwarsstraat 101L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040044"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040045"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040046"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040047"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040048"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101F",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040049"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101G",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040050"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101K",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001040051"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001171406"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 95E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001171407"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001171408"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001171409"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 97",
+     "use": "kantoorfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001170502"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 99",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001170503"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 101L",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001170504"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001171405"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169548",
+   "addresses": [
+    "Lange Leidsedwarsstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 530-H",
+     "use": "industriefunctie",
+     "areaM2": 128,
+     "bagId": "0363010000784985"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000964278"
+    },
+    {
+     "address": "Prinsengracht 530-1",
+     "use": "kantoorfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001029964"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529624,
+     "lngLat": [
+      4.8860909,
+      52.3630385
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103-H",
+      "addr:postcode": "1017NJ",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "bicycle_rental",
+      "name": "Green Budget Bikes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11138789656,
+     "lngLat": [
+      4.8865915,
+      52.3633092
+     ],
+     "tags": {
+      "name": "Kelkoo",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11138789657,
+     "lngLat": [
+      4.8866006,
+      52.3633082
+     ],
+     "tags": {
+      "name": "Catcher",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11138789658,
+     "lngLat": [
+      4.886609,
+      52.363305
+     ],
+     "tags": {
+      "name": "Peak Factory",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11138789659,
+     "lngLat": [
+      4.8865681,
+      52.3633314
+     ],
+     "tags": {
+      "name": "Triplinq",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169573",
+   "addresses": [
+    "Lange Leidsedwarsstraat 105"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172829",
+   "addresses": [
+    "Lange Leidsedwarsstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001172396"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172915",
+   "addresses": [
+    "Lange Leidsedwarsstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001007932"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169546",
+   "addresses": [
+    "Lange Leidsedwarsstraat 115",
+    "Lange Leidsedwarsstraat 117",
+    "Lange Leidsedwarsstraat 119",
+    "Lange Leidsedwarsstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 540-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000723074"
+    },
+    {
+     "address": "Prinsengracht 542-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000785006"
+    },
+    {
+     "address": "Prinsengracht 542-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001030713"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11134126199,
+     "lngLat": [
+      4.8868745,
+      52.3631229
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "540",
+      "addr:postcode": "1017KK",
+      "addr:street": "Prinsengracht",
+      "amenity": "parking",
+      "name": "Parking De Hoofdstad",
+      "parking": "surface",
+      "phone": "+31 20 428 7522",
+      "website": "https://www.parkingdehoofdstad.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172910",
+   "addresses": [
+    "Lange Leidsedwarsstraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 127",
+     "use": "kantoorfunctie",
+     "areaM2": 667,
+     "bagId": "0363010000723100"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168737",
+   "addresses": [
+    "Lijnbaansgracht 241",
+    "Lijnbaansgracht 242"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 22",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001030725"
+    },
+    {
+     "address": "Leidseplein 12",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 505,
+     "bagId": "0363010001030730"
+    },
+    {
+     "address": "Lijnbaansgracht 242",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001030732"
+    },
+    {
+     "address": "Lijnbaansgracht 241",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 225,
+     "bagId": "0363010001030731"
+    },
+    {
+     "address": "Lijnbaansgracht 241",
+     "use": "bijeenkomstfunctie,sportfunctie",
+     "areaM2": 1876,
+     "bagId": "0363010012595025"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 18",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 474,
+     "bagId": "0363010000713998"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1427416999,
+     "lngLat": [
+      4.8825624,
+      52.3646621
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1017PT",
+      "addr:street": "Leidseplein",
+      "amenity": "bar",
+      "check_date": "2025-01-02",
+      "club": "yes",
+      "contact:facebook": "https://www.facebook.com/chicagosocialclub",
+      "contact:instagram": "https://www.instagram.com/chicagosocialclub/",
+      "name": "Chicago Social Club",
+      "opening_hours": "Tu-Th,Su 20:00-04:00; Fr-Sa 20:00-05:00; Mo off",
+      "opening_hours:club": "Th 23:00-04:00; Fr-Sa 23:00-05:00",
+      "website": "https://chicagosocialclub.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2138577019,
+     "lngLat": [
+      4.8823749,
+      52.3647963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "18",
+      "addr:postcode": "1017RC",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "nightclub",
+      "contact:instagram": "https://www.instagram.com/jimmywoo.club/",
+      "email": "info@jimmywoo.com",
+      "name": "Jimmy Woo",
+      "opening_hours": "Th 23:00-03:00; Fr,Sa 23:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.jimmywoo.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173456",
+   "addresses": [
+    "Lijnbaansgracht 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 243-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000724225"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730035969,
+     "lngLat": [
+      4.8821452,
+      52.364557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "243-H",
+      "addr:postcode": "1017PH",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "cafe",
+      "check_date": "2023-06-21",
+      "name": "Biblos Bar",
+      "phone": "+31 6 23137325",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

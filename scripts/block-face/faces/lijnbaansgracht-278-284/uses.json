@@ -1,0 +1,183 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169541",
+   "addresses": [
+    "Lijnbaansgracht 278C",
+    "Lijnbaansgracht 278B",
+    "Lijnbaansgracht 278A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 278C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001001838"
+    },
+    {
+     "address": "Lijnbaansgracht 278B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001001844"
+    },
+    {
+     "address": "Lijnbaansgracht 278A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001001845"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169571",
+   "addresses": [
+    "Lijnbaansgracht 279"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 279",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000724283"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 76459284,
+     "lngLat": [
+      4.8863479,
+      52.3620877
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2024-11-17",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169478",
+   "addresses": [
+    "Lijnbaansgracht 280"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 280",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000724284"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 76459284,
+     "lngLat": [
+      4.8863479,
+      52.3620877
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2024-11-17",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172731",
+   "addresses": [
+    "Lijnbaansgracht 281"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 281",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000724285"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169480",
+   "addresses": [
+    "Lijnbaansgracht 282",
+    "Lijnbaansgracht 283"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 282-H",
+     "use": "winkelfunctie",
+     "areaM2": 292,
+     "bagId": "0363010001007242"
+    },
+    {
+     "address": "Lijnbaansgracht 283-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012574217"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 441221919,
+     "lngLat": [
+      4.8865914,
+      52.3620408
+     ],
+     "tags": {
+      "amenity": "bicycle_rental",
+      "name": "Black Bikes",
+      "shop": "bicycle",
+      "website": "https://black-bikes.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172732",
+   "addresses": [
+    "Lijnbaansgracht 284"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 284-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000724293"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

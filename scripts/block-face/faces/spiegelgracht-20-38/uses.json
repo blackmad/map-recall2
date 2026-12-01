@@ -1,0 +1,214 @@
+{
+ "street": "Spiegelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172812",
+   "addresses": [
+    "Spiegelgracht 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 38",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010002005694"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172810",
+   "addresses": [
+    "Spiegelgracht 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 36",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001040480"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172809",
+   "addresses": [
+    "Spiegelgracht 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 34",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000816334"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172811",
+   "addresses": [
+    "Spiegelgracht 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 32-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000553943"
+    },
+    {
+     "address": "Spiegelgracht 32-O",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000816332"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323985111,
+     "lngLat": [
+      4.8868356,
+      52.3620318
+     ],
+     "tags": {
+      "name": "van der Laag",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172729",
+   "addresses": [
+    "Spiegelgracht 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001019746"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7612396785,
+     "lngLat": [
+      4.8869029,
+      52.3620342
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1017JS",
+      "addr:street": "Spiegelgracht",
+      "name": "Willicroft Vegan Kaaswinkel",
+      "name:en": "Willicroft Vegan Cheese",
+      "opening_hours": "Fr-Su 12:00-18:00; Th 12:00-20:00; Tu,We 12:00-18:00; Mo off",
+      "phone": "+31 6 28558880",
+      "shop": "convenience",
+      "website": "https://willicroft.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172728",
+   "addresses": [
+    "Spiegelgracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 28",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000816326"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172730",
+   "addresses": [
+    "Spiegelgracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 26",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001165687"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172040",
+   "addresses": [
+    "Spiegelgracht 24"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170884",
+   "addresses": [
+    "Spiegelgracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 22",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000962155"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170885",
+   "addresses": [
+    "Spiegelgracht 20A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 20A-1V",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000816311"
+    },
+    {
+     "address": "Spiegelgracht 20A-H",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000816309"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

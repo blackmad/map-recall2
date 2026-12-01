@@ -1,0 +1,212 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169569",
+   "addresses": [
+    "Lijnbaansgracht 244",
+    "Lijnbaansgracht 244A",
+    "Lijnbaansgracht 245",
+    "Lijnbaansgracht 245A",
+    "Lijnbaansgracht 245B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 244",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000724227"
+    },
+    {
+     "address": "Lijnbaansgracht 245-1",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000975702"
+    },
+    {
+     "address": "Leidsekruisstraat 45",
+     "use": "industriefunctie",
+     "areaM2": 24,
+     "bagId": "0363010001007072"
+    },
+    {
+     "address": "Lijnbaansgracht 245-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001007074"
+    },
+    {
+     "address": "Lijnbaansgracht 244A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012123882"
+    },
+    {
+     "address": "Lijnbaansgracht 245",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012123883"
+    },
+    {
+     "address": "Lijnbaansgracht 245A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012123884"
+    },
+    {
+     "address": "Lijnbaansgracht 245B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012123885"
+    },
+    {
+     "address": "Lijnbaansgracht 244",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012123881"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730035971,
+     "lngLat": [
+      4.8843247,
+      52.3630835
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "244",
+      "addr:postcode": "1017RK",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "bar",
+      "check_date": "2024-08-02",
+      "contact:instagram": "cafedekrul",
+      "indoor_seating": "yes",
+      "name": "Café de Krul",
+      "opening_hours": "Mo-Th,Su 16:00-01:00; Fr-Sa 15:00-03:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730035973,
+     "lngLat": [
+      4.8844086,
+      52.3630428
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "245-1",
+      "addr:postcode": "1017RK",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "pub",
+      "check_date": "2024-08-02",
+      "name": "La Bastille",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.labastille.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169566",
+   "addresses": [
+    "Lijnbaansgracht 246E",
+    "Lijnbaansgracht 246A",
+    "Lijnbaansgracht 246C",
+    "Lijnbaansgracht 246D",
+    "Lijnbaansgracht 246B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 246E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000996090"
+    },
+    {
+     "address": "Lijnbaansgracht 246A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000996091"
+    },
+    {
+     "address": "Lijnbaansgracht 246C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000996093"
+    },
+    {
+     "address": "Lijnbaansgracht 246D",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000996094"
+    },
+    {
+     "address": "Lijnbaansgracht 246B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000996092"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529634,
+     "lngLat": [
+      4.8845121,
+      52.3630261
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "In de Buurt",
+      "phone": "+31 20 616 4787",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4715161397,
+     "lngLat": [
+      4.8843756,
+      52.3629609
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "ref": "EVB-P1520075",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  }
+ ]
+}

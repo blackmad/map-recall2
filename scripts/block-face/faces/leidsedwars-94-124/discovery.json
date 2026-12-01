@@ -1,0 +1,546 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "seed": "0363100012174480",
+ "members": [
+  "0363100012172379",
+  "0363100012172380",
+  "0363100012169653",
+  "0363100012169654",
+  "0363100012169655",
+  "0363100012169641",
+  "0363100012174480"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172379 (face continues: 172372)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012174480 (face continues: 169648 174476 174477 174478 253965 174473)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165488",
+   "reason": "frontage 127.2 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168557",
+   "reason": "frontage 41.0 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168562",
+   "reason": "frontage 40.9 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168742",
+   "reason": "frontage 54.5 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169037",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168559"
+  },
+  {
+   "pandId": "0363100012169496",
+   "reason": "frontage 50.1 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169545",
+   "reason": "frontage 48.7 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169636",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169653"
+  },
+  {
+   "pandId": "0363100012169637",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169641"
+  },
+  {
+   "pandId": "0363100012169638",
+   "reason": "frontage 31.2 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169639",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169653"
+  },
+  {
+   "pandId": "0363100012169640",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174480"
+  },
+  {
+   "pandId": "0363100012169651",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172379"
+  },
+  {
+   "pandId": "0363100012169652",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172380"
+  },
+  {
+   "pandId": "0363100012168564",
+   "reason": "frontage 95.9 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168567",
+   "reason": "frontage 95.9 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168568",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174483"
+  },
+  {
+   "pandId": "0363100012168569",
+   "reason": "frontage 34.5 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168571",
+   "reason": "frontage 32.8 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168575",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169643"
+  },
+  {
+   "pandId": "0363100012168736",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168777"
+  },
+  {
+   "pandId": "0363100012168745",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168743"
+  },
+  {
+   "pandId": "0363100012168746",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174489"
+  },
+  {
+   "pandId": "0363100012169040",
+   "reason": "frontage 96.5 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169041",
+   "reason": "frontage 95.4 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169543",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174484"
+  },
+  {
+   "pandId": "0363100012169544",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169543"
+  },
+  {
+   "pandId": "0363100012169642",
+   "reason": "frontage 30.7 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169646",
+   "reason": "frontage 40.6 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169647",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169543"
+  },
+  {
+   "pandId": "0363100012169649",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169543"
+  },
+  {
+   "pandId": "0363100012169650",
+   "reason": "frontage 33.3 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169656",
+   "reason": "frontage 33.7 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172262",
+   "reason": "frontage 50.5 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172264",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172263"
+  },
+  {
+   "pandId": "0363100012172269",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172313"
+  },
+  {
+   "pandId": "0363100012172313",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172331"
+  },
+  {
+   "pandId": "0363100012172321",
+   "reason": "frontage 31.4 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172323",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172319"
+  },
+  {
+   "pandId": "0363100012172324",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172325"
+  },
+  {
+   "pandId": "0363100012172326",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172327"
+  },
+  {
+   "pandId": "0363100012172327",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172328"
+  },
+  {
+   "pandId": "0363100012172328",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172329"
+  },
+  {
+   "pandId": "0363100012172332",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172326"
+  },
+  {
+   "pandId": "0363100012172333",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172335"
+  },
+  {
+   "pandId": "0363100012172334",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172379"
+  },
+  {
+   "pandId": "0363100012172335",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172371"
+  },
+  {
+   "pandId": "0363100012172371",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172372"
+  },
+  {
+   "pandId": "0363100012172373",
+   "reason": "frontage 35.2 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172374",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172333"
+  },
+  {
+   "pandId": "0363100012172375",
+   "reason": "frontage 35.2 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172376",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172334"
+  },
+  {
+   "pandId": "0363100012172383",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172263"
+  },
+  {
+   "pandId": "0363100012172384",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172263"
+  },
+  {
+   "pandId": "0363100012172385",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172269"
+  },
+  {
+   "pandId": "0363100012172390",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168573"
+  },
+  {
+   "pandId": "0363100012172394",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168561"
+  },
+  {
+   "pandId": "0363100012172438",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168573"
+  },
+  {
+   "pandId": "0363100012172439",
+   "reason": "frontage 37.4 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172440",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168573"
+  },
+  {
+   "pandId": "0363100012174385",
+   "reason": "frontage 48.8 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174386",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169654"
+  },
+  {
+   "pandId": "0363100012174387",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169655"
+  },
+  {
+   "pandId": "0363100012174388",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012169641"
+  },
+  {
+   "pandId": "0363100012172391",
+   "reason": "frontage 95.9 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172393",
+   "reason": "frontage 34.3 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174389",
+   "reason": "frontage 67.0 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174390",
+   "reason": "frontage 49.7 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174391",
+   "reason": "frontage 49.4 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174392",
+   "reason": "frontage 49.1 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174393",
+   "reason": "frontage 63.0 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174394",
+   "reason": "frontage 48.9 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012253915",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012172320"
+  },
+  {
+   "pandId": "0363100012254547",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168560"
+  },
+  {
+   "pandId": "0363100012254548",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012168560"
+  },
+  {
+   "pandId": "0363100012255075",
+   "reason": "frontage 65.5 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174471",
+   "reason": "frontage 33.2 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174472",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174490"
+  },
+  {
+   "pandId": "0363100012174475",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174474"
+  },
+  {
+   "pandId": "0363100012174479",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174473"
+  },
+  {
+   "pandId": "0363100012174481",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174475"
+  },
+  {
+   "pandId": "0363100012174485",
+   "reason": "frontage 40.5 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174486",
+   "reason": "frontage 30.8 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174487",
+   "reason": "frontage 37.1 m from Lange Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174488",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174490"
+  },
+  {
+   "pandId": "0363100012174490",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174491"
+  },
+  {
+   "pandId": "0363100012174491",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174492"
+  },
+  {
+   "pandId": "0363100012174492",
+   "reason": "sightline to Lange Leidsedwarsstraat crosses 0363100012174493"
+  },
+  {
+   "pandId": "0363100012168559",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168560",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168561",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169643",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169644",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165427",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169645",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172263",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172265",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172268",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172331",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174483",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253963",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253964",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172379",
+   "alongM": -56.25,
+   "widthM": 16.37,
+   "eavesM": 12.81,
+   "roofMaxM": 12.98,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172380",
+   "alongM": -43.87,
+   "widthM": 8.41,
+   "eavesM": 12.82,
+   "roofMaxM": 12.84,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169653",
+   "alongM": -32.42,
+   "widthM": 14.5,
+   "eavesM": 12.21,
+   "roofMaxM": 15.65,
+   "storeys3dbag": 5,
+   "builtYear": 1992,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169654",
+   "alongM": -23.19,
+   "widthM": 3.97,
+   "eavesM": 6.44,
+   "roofMaxM": 8.87,
+   "storeys3dbag": 3,
+   "builtYear": 1749,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169655",
+   "alongM": -19.41,
+   "widthM": 3.59,
+   "eavesM": 7.61,
+   "roofMaxM": 11.23,
+   "storeys3dbag": 4,
+   "builtYear": 1852,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169641",
+   "alongM": -10.32,
+   "widthM": 14.6,
+   "eavesM": 8.37,
+   "roofMaxM": 10.58,
+   "storeys3dbag": 4,
+   "builtYear": 1976,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174480",
+   "alongM": 0,
+   "widthM": 6.05,
+   "eavesM": 12.41,
+   "roofMaxM": 16.42,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169648",
+   "addresses": [
+    "Korte Leidsedwarsstraat 77",
+    "Korte Leidsedwarsstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 77",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 419,
+     "bagId": "0363010000714062"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000723024"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 92",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 338,
+     "bagId": "0363010000723029"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 79",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 456,
+     "bagId": "0363010000944711"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4488445391,
+     "lngLat": [
+      4.8837681,
+      52.3640142
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Easy Internet Cafe",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11189280937,
+     "lngLat": [
+      4.8838071,
+      52.3639818
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Get Down"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169640",
+   "addresses": [
+    "Korte Leidsedwarsstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 83",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000952816"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169637",
+   "addresses": [
+    "Korte Leidsedwarsstraat 85",
+    "Korte Leidsedwarsstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 87",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000714087"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577002,
+     "lngLat": [
+      4.8839489,
+      52.3639176
+     ],
+     "tags": {
+      "name": "Amsterdam Hostel Leidseplein",
+      "tourism": "hostel",
+      "website": "https://www.amsterdamhostelleidseplein.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2248198111,
+     "lngLat": [
+      4.8839406,
+      52.3639019
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85-87",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "nightclub",
+      "name": "Club Candela",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174388",
+   "addresses": [
+    "Korte Leidsedwarsstraat 89",
+    "Korte Leidsedwarsstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 89",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000714092"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174387",
+   "addresses": [
+    "Korte Leidsedwarsstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 93-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000714095"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577027,
+     "lngLat": [
+      4.8840967,
+      52.3638257
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "93",
+      "addr:postcode": "1017PX",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "bar",
+      "name": "NJOY Cocktailbar",
+      "website": "https://www.njoycocktails.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174386",
+   "addresses": [
+    "Korte Leidsedwarsstraat 95A",
+    "Korte Leidsedwarsstraat 95B",
+    "Korte Leidsedwarsstraat 95C",
+    "Korte Leidsedwarsstraat 95D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 95A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000714101"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000714102"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001031564"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001031565"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169636",
+   "addresses": [
+    "Korte Leidsedwarsstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 99-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000714104"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14023935801,
+     "lngLat": [
+      4.8841678,
+      52.3637226
+     ],
+     "tags": {
+      "addr:housenumber": "99",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-07-18",
+      "cuisine": "curry;japanese;ramen",
+      "name": "Miko Ramen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169639",
+   "addresses": [
+    "Korte Leidsedwarsstraat 101A",
+    "Korte Leidsedwarsstraat 101B",
+    "Korte Leidsedwarsstraat 101C",
+    "Korte Leidsedwarsstraat 101D",
+    "Korte Leidsedwarsstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 103",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000996487"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000996488"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000996489"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000996490"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000996491"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169638",
+   "addresses": [
+    "Korte Leidsedwarsstraat 105B",
+    "Korte Leidsedwarsstraat 105C",
+    "Korte Leidsedwarsstraat 105A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 105B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548364"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 105C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000551557"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 105A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 392,
+     "bagId": "0363010000548307"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169652",
+   "addresses": [
+    "Korte Leidsedwarsstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 107",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000714110"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2858494941,
+     "lngLat": [
+      4.8843666,
+      52.3636279
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "name": "Chicanos / Tex Mex"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169651",
+   "addresses": [
+    "Korte Leidsedwarsstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 109-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000714111"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

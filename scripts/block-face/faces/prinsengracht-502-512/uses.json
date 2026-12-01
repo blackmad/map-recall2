@@ -1,0 +1,197 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177142",
+   "addresses": [
+    "Prinsengracht 512"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 512-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000953429"
+    },
+    {
+     "address": "Prinsengracht 512-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000953430"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169623",
+   "addresses": [
+    "Prinsengracht 510"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 510-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000784954"
+    },
+    {
+     "address": "Prinsengracht 510-O",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000970675"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169042",
+   "addresses": [
+    "Prinsengracht 508A",
+    "Prinsengracht 508B",
+    "Prinsengracht 508C",
+    "Prinsengracht 508D",
+    "Prinsengracht 508E",
+    "Prinsengracht 508F",
+    "Prinsengracht 508G",
+    "Prinsengracht 508H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 508A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000784939"
+    },
+    {
+     "address": "Prinsengracht 508B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784940"
+    },
+    {
+     "address": "Prinsengracht 508C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784941"
+    },
+    {
+     "address": "Prinsengracht 508D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000784942"
+    },
+    {
+     "address": "Prinsengracht 508E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000784943"
+    },
+    {
+     "address": "Prinsengracht 508F",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000784944"
+    },
+    {
+     "address": "Prinsengracht 508G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784945"
+    },
+    {
+     "address": "Prinsengracht 508H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000784946"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168558",
+   "addresses": [
+    "Prinsengracht 506"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172387",
+   "addresses": [
+    "Prinsengracht 504A",
+    "Prinsengracht 504B",
+    "Prinsengracht 504C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 504A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001020718"
+    },
+    {
+     "address": "Prinsengracht 504B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001020719"
+    },
+    {
+     "address": "Prinsengracht 504C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001020720"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172388",
+   "addresses": [
+    "Prinsengracht 502"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 502-H",
+     "use": "kantoorfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000784929"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730037424,
+     "lngLat": [
+      4.8857331,
+      52.3638861
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "502-H",
+      "addr:postcode": "1017KH",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "name": "Poké Perfect",
+      "opening_hours": "Mo-Su 11:30-21:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

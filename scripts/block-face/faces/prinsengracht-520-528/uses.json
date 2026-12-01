@@ -1,0 +1,122 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177139",
+   "addresses": [
+    "Prinsengracht 526",
+    "Prinsengracht 528"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 526-H",
+     "use": "winkelfunctie",
+     "areaM2": 190,
+     "bagId": "0363010011950766"
+    },
+    {
+     "address": "Prinsengracht 528-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 291,
+     "bagId": "0363010011950767"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177140",
+   "addresses": [
+    "Prinsengracht 522B",
+    "Prinsengracht 522A",
+    "Prinsengracht 524",
+    "Prinsengracht 524A",
+    "Prinsengracht 524B",
+    "Prinsengracht 524C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 524",
+     "use": "woonfunctie",
+     "areaM2": 350,
+     "bagId": "0363010000994914"
+    },
+    {
+     "address": "Prinsengracht 522A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012149286"
+    },
+    {
+     "address": "Prinsengracht 524A",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012149287"
+    },
+    {
+     "address": "Prinsengracht 524B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012157223"
+    },
+    {
+     "address": "Prinsengracht 524C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012169911"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177141",
+   "addresses": [
+    "Prinsengracht 520"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 520",
+     "use": "logiesfunctie",
+     "areaM2": 1469,
+     "bagId": "0363010000713023"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11134110752,
+     "lngLat": [
+      4.886294,
+      52.3635093
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "518",
+      "addr:postcode": "1017KJ",
+      "addr:street": "Prinsengracht",
+      "check_date": "2025-10-12",
+      "email": "info@hotelmozart.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "Hotel Mozart",
+      "phone": "+31 20 620 9546",
+      "rooms": "47",
+      "stars": "2",
+      "tourism": "hotel",
+      "website": "https://www.hotelmozart.nl",
+      "wikidata": "Q111410285"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

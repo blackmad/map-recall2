@@ -1,0 +1,203 @@
+{
+ "street": "Leidsekruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172386",
+   "addresses": [
+    "Leidsekruisstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000721549"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172322",
+   "addresses": [
+    "Leidsekruisstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000721554"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172321",
+   "addresses": [
+    "Leidsekruisstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000721558"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172385",
+   "addresses": [
+    "Leidsekruisstraat 7",
+    "Leidsekruisstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000721564"
+    },
+    {
+     "address": "Leidsekruisstraat 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012596832"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109775,
+     "lngLat": [
+      4.8854787,
+      52.3637143
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Los Argentinos",
+      "operator": "argentina",
+      "website": "https://www.losargentinos.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172269",
+   "addresses": [
+    "Leidsekruisstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000721567"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109779,
+     "lngLat": [
+      4.8854104,
+      52.36368
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "name": "Moshi Moshi"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172313",
+   "addresses": [
+    "Leidsekruisstraat 13",
+    "Leidsekruisstraat 13A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 13",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 302,
+     "bagId": "0363010000721569"
+    },
+    {
+     "address": "Leidsekruisstraat 13",
+     "use": "logiesfunctie",
+     "areaM2": 240,
+     "bagId": "0363010012571332"
+    },
+    {
+     "address": "Leidsekruisstraat 13A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012571333"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1486109769,
+     "lngLat": [
+      4.8853422,
+      52.3636437
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Granada",
+      "operator": "spanish",
+      "website": "https://www.granadarestaurant.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730034375,
+     "lngLat": [
+      4.8853534,
+      52.3636675
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1017RE",
+      "addr:street": "Leidsekruisstraat",
+      "name": "Hostel Centre",
+      "name:de": "Hostel Centre",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house",
+      "website": "http://amsterdamhostelcentre.com/?page_id=8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

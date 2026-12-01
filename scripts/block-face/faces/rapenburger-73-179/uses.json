@@ -1,0 +1,409 @@
+{
+ "street": "Rapenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181123",
+   "addresses": [
+    "Rapenburgerstraat 73",
+    "Rapenburgerstraat 73A",
+    "Rapenburgerstraat 73B",
+    "Rapenburgerstraat 73C",
+    "Rapenburgerstraat 73D",
+    "Rapenburgerstraat 73E",
+    "Rapenburgerstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 73",
+     "use": "onderwijsfunctie",
+     "areaM2": 1949,
+     "bagId": "0363010001994761"
+    },
+    {
+     "address": "Rapenburgerstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012119133"
+    }
+   ],
+   "units": 29,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181115",
+   "addresses": [
+    "Rapenburgerstraat 77",
+    "Rapenburgerstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000788239"
+    },
+    {
+     "address": "Rapenburgerstraat 79-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000788244"
+    },
+    {
+     "address": "Rapenburgerstraat 79-4",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000788248"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181121",
+   "addresses": [
+    "Rapenburgerstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000788250"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181120",
+   "addresses": [
+    "Rapenburgerstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 85-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000788254"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181119",
+   "addresses": [
+    "Rapenburgerstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 87-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000788258"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181118",
+   "addresses": [
+    "Rapenburgerstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 89-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000996442"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164947",
+   "addresses": [
+    "Rapenburgerstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 91-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000996443"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170555",
+   "addresses": [
+    "Rapenburgerstraat 93",
+    "Rapenburgerstraat 95",
+    "Rapenburgerstraat 101A",
+    "Rapenburgerstraat 101B",
+    "Rapenburgerstraat 101C",
+    "Rapenburgerstraat 101D",
+    "Rapenburgerstraat 101E",
+    "Rapenburgerstraat 101F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 93-H",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000788269"
+    },
+    {
+     "address": "Rapenburgerstraat 93-4",
+     "use": "industriefunctie",
+     "areaM2": 38,
+     "bagId": "0363010000788273"
+    },
+    {
+     "address": "Rapenburgerstraat 95-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000788274"
+    },
+    {
+     "address": "Rapenburgerstraat 95-4",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010000788278"
+    },
+    {
+     "address": "Rapenburgerstraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001027042"
+    },
+    {
+     "address": "Rapenburgerstraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001027043"
+    },
+    {
+     "address": "Rapenburgerstraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001027044"
+    },
+    {
+     "address": "Rapenburgerstraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001027045"
+    },
+    {
+     "address": "Rapenburgerstraat 101E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001027046"
+    },
+    {
+     "address": "Rapenburgerstraat 101F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001027047"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182646",
+   "addresses": [
+    "Rapenburgerstraat 103A",
+    "Rapenburgerstraat 103B",
+    "Rapenburgerstraat 103C",
+    "Rapenburgerstraat 103D",
+    "Rapenburgerstraat 103E",
+    "Rapenburgerstraat 103F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 103A",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010001027049"
+    },
+    {
+     "address": "Rapenburgerstraat 103B",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001027050"
+    },
+    {
+     "address": "Rapenburgerstraat 103C",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010001027051"
+    },
+    {
+     "address": "Rapenburgerstraat 103D",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001027052"
+    },
+    {
+     "address": "Rapenburgerstraat 103E",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010001027053"
+    },
+    {
+     "address": "Rapenburgerstraat 103F",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001027054"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012248811",
+   "addresses": [
+    "Rapenburgerstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010003720981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164945",
+   "addresses": [
+    "Rapenburgerstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 109",
+     "use": "kantoorfunctie",
+     "areaM2": 1111,
+     "bagId": "0363010000788285"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164944",
+   "addresses": [
+    "Rapenburgerstraat 121",
+    "Rapenburgerstraat 123",
+    "Rapenburgerstraat 123A",
+    "Rapenburgerstraat 123H",
+    "Rapenburgerstraat 123G",
+    "Rapenburgerstraat 123F",
+    "Rapenburgerstraat 123E",
+    "Rapenburgerstraat 123D",
+    "Rapenburgerstraat 123C",
+    "Rapenburgerstraat 123B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rapenburgerstraat 123-H",
+     "use": "kantoorfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001027716"
+    },
+    {
+     "address": "Rapenburgerstraat 123-1",
+     "use": "kantoorfunctie",
+     "areaM2": 191,
+     "bagId": "0363010001027717"
+    },
+    {
+     "address": "Rapenburgerstraat 123-2",
+     "use": "kantoorfunctie",
+     "areaM2": 500,
+     "bagId": "0363010001027718"
+    },
+    {
+     "address": "Rapenburgerstraat 123-3",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001027719"
+    },
+    {
+     "address": "Rapenburgerstraat 123-4",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001027720"
+    },
+    {
+     "address": "Rapenburgerstraat 123A",
+     "use": "kantoorfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012609306"
+    },
+    {
+     "address": "Rapenburgerstraat 123H",
+     "use": "kantoorfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012609313"
+    },
+    {
+     "address": "Rapenburgerstraat 123G",
+     "use": "kantoorfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012609312"
+    },
+    {
+     "address": "Rapenburgerstraat 123F",
+     "use": "kantoorfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012609311"
+    },
+    {
+     "address": "Rapenburgerstraat 123E",
+     "use": "kantoorfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012609310"
+    },
+    {
+     "address": "Rapenburgerstraat 123D",
+     "use": "kantoorfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012609309"
+    },
+    {
+     "address": "Rapenburgerstraat 123C",
+     "use": "kantoorfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012609308"
+    },
+    {
+     "address": "Rapenburgerstraat 123B",
+     "use": "kantoorfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012609307"
+    },
+    {
+     "address": "Rapenburgerstraat 121",
+     "use": "kantoorfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012609305"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

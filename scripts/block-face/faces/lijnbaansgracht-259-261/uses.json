@@ -1,0 +1,48 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172255",
+   "addresses": [
+    "Lijnbaansgracht 259",
+    "Lijnbaansgracht 260"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 259",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000724248"
+    },
+    {
+     "address": "Lijnbaansgracht 260",
+     "use": "sportfunctie",
+     "areaM2": 1163,
+     "bagId": "0363010000724249"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172254",
+   "addresses": [
+    "Lijnbaansgracht 261"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 261-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000980512"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

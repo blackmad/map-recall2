@@ -1,0 +1,205 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170803",
+   "addresses": [
+    "Marnixstraat 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 198-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000737502"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170802",
+   "addresses": [
+    "Marnixstraat 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 196-H",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010000737492"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170801",
+   "addresses": [
+    "Marnixstraat 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 194-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000737482"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170800",
+   "addresses": [
+    "Marnixstraat 192A",
+    "Marnixstraat 192B",
+    "Marnixstraat 192C",
+    "Marnixstraat 192D",
+    "Marnixstraat 192E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 192A",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001039140"
+    },
+    {
+     "address": "Marnixstraat 192B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001039141"
+    },
+    {
+     "address": "Marnixstraat 192C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001039142"
+    },
+    {
+     "address": "Marnixstraat 192D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001039143"
+    },
+    {
+     "address": "Marnixstraat 192E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001039144"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743623471,
+     "lngLat": [
+      4.8758216,
+      52.3716079
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "192B",
+      "addr:postcode": "1016TJ",
+      "addr:street": "Marnixstraat",
+      "level": "-1",
+      "name": "Fromagerie Abraham Kef",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.abrahamkef.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170806",
+   "addresses": [
+    "Marnixstraat 190"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 190-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000737459"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170807",
+   "addresses": [
+    "Marnixstraat 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 188-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000737448"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168908",
+   "addresses": [
+    "Marnixstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 186-H",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000737439"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170810",
+   "addresses": [
+    "Marnixstraat 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 184-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000737428"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170804",
+   "addresses": [
+    "Marnixstraat 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 182-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000737419"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

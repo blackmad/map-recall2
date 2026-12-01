@@ -1,0 +1,225 @@
+{
+ "street": "Leidsekruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172329",
+   "addresses": [
+    "Leidsekruisstraat 15",
+    "Leidsekruisstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 134",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000723111"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730034541,
+     "lngLat": [
+      4.8851645,
+      52.363487
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "134",
+      "addr:postcode": "1017NN",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "cafe",
+      "name": "Cafe het Hok",
+      "phone": "+31 20 624 3133",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:access": "customers"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172328",
+   "addresses": [
+    "Leidsekruisstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 19-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000721579"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730035584,
+     "lngLat": [
+      4.8850062,
+      52.3634868
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-H",
+      "addr:postcode": "1017RE",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "restaurant",
+      "name": "Mama Impasto",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172327",
+   "addresses": [
+    "Leidsekruisstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000721586"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730035759,
+     "lngLat": [
+      4.8849563,
+      52.3634594
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1017RE",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "RestaurantThePantry",
+      "contact:instagram": "thepantry_amsterdam",
+      "cuisine": "regional",
+      "email": "info@thepantry.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "name": "The Pantry",
+      "name:en": "The Pantry",
+      "opening_hours": "Mo-Su 10:30-22:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 620 0922",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.thepantry.nl",
+      "website:menu": "https://www.thepantry.nl/menukaart/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172326",
+   "addresses": [
+    "Leidsekruisstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 23-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000721597"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730035910,
+     "lngLat": [
+      4.8849081,
+      52.363429
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-H",
+      "addr:postcode": "1017RE",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "il Palio",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://pizzeriailpalio.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172332",
+   "addresses": [
+    "Leidsekruisstraat 27",
+    "Leidsekruisstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 119",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 289,
+     "bagId": "0363010003684181"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033915,
+     "lngLat": [
+      4.8848439,
+      52.3632789
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "119",
+      "addr:postcode": "1017PZ",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-02-16",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Lavash",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://restaurantlavash.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

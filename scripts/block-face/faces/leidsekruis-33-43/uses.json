@@ -1,0 +1,130 @@
+{
+ "street": "Leidsekruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172262",
+   "addresses": [
+    "Leidsekruisstraat 33",
+    "Leidsekruisstraat 35A",
+    "Leidsekruisstraat 35B",
+    "Leidsekruisstraat 35C",
+    "Leidsekruisstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001164230"
+    },
+    {
+     "address": "Leidsekruisstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001164231"
+    },
+    {
+     "address": "Leidsekruisstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001164232"
+    },
+    {
+     "address": "Leidsekruisstraat 33",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 173,
+     "bagId": "0363010001164229"
+    },
+    {
+     "address": "Leidsekruisstraat 35",
+     "use": "kantoorfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001164226"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036421,
+     "lngLat": [
+      4.8845947,
+      52.3632419
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1017RG",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "bar",
+      "name": "Pianobar Maxim",
+      "opening_hours": "Mo-Th,Su 21:00-03:00, Fr-Sa 21:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.pianobar.online",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172377",
+   "addresses": [
+    "Leidsekruisstraat 41",
+    "Leidsekruisstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekruisstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000721628"
+    },
+    {
+     "address": "Leidsekruisstraat 41-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721629"
+    },
+    {
+     "address": "Leidsekruisstraat 43-1",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721632"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529661,
+     "lngLat": [
+      4.8844934,
+      52.3631669
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41-43",
+      "addr:postcode": "1017RG",
+      "addr:street": "Leidsekruisstraat",
+      "amenity": "nightclub",
+      "name": "Suprise Bar",
+      "opening_hours:signed": "no",
+      "phone": "+31 20 623 6328",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

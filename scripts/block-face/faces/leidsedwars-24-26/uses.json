@@ -1,0 +1,83 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174394",
+   "addresses": [
+    "Korte Leidsedwarsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 484,
+     "bagId": "0363010000714017"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10884102737,
+     "lngLat": [
+      4.8837791,
+      52.3638432
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1017RC",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "nightclub",
+      "contact:facebook": "https://www.facebook.com/DeClubUp",
+      "contact:instagram": "https://www.instagram.com/clubupamsterdam/",
+      "name": "Club Up",
+      "opening_hours": "Th 23:00-04:00; Fr-Sa 23:00-05:00",
+      "website": "https://www.clubup.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12556394301,
+     "lngLat": [
+      4.883732,
+      52.3638634
+     ],
+     "tags": {
+      "addr:housenumber": "26",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Yellow River"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174385",
+   "addresses": [
+    "Korte Leidsedwarsstraat 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 24A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000714007"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

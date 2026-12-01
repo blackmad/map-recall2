@@ -1,0 +1,185 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253915",
+   "addresses": [
+    "Korte Leidsedwarsstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 123-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000961169"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730034122,
+     "lngLat": [
+      4.8849034,
+      52.3632077
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "123-H",
+      "addr:postcode": "1017PZ",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "pizza;pasta;italian;argentinian",
+      "name": "Picchino",
+      "opening_hours": "Mo-Sa 13:00-22:00",
+      "phone": "+31 6 42284481",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://picchino-amsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172323",
+   "addresses": [
+    "Korte Leidsedwarsstraat 129",
+    "Korte Leidsedwarsstraat 131A",
+    "Korte Leidsedwarsstraat 131B",
+    "Korte Leidsedwarsstraat 131C",
+    "Korte Leidsedwarsstraat 131D",
+    "Korte Leidsedwarsstraat 131E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012090744"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012090745"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 131D",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012090746"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 131E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012090747"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 129",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000714128"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172389",
+   "addresses": [
+    "Korte Leidsedwarsstraat 133C",
+    "Korte Leidsedwarsstraat 133B",
+    "Korte Leidsedwarsstraat 133D",
+    "Korte Leidsedwarsstraat 133E",
+    "Korte Leidsedwarsstraat 133F",
+    "Korte Leidsedwarsstraat 133G",
+    "Korte Leidsedwarsstraat 133A",
+    "Korte Leidsedwarsstraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 133C",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000714130"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 137",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000714131"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 133B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012090749"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 133D",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012090750"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 133E",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010012090751"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 133F",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012090752"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 133G",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012090753"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 133A",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012090748"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529671,
+     "lngLat": [
+      4.8851368,
+      52.3631049
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139-141",
+      "addr:postcode": "1017PZ",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Taste of Culture",
+      "opening_hours": "Su-Th 17:30-01:00; Fr-Sa 17:30-02:00",
+      "phone": "+31 20 427 1136",
+      "website": "http://tasteofculture.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172251",
+   "addresses": [
+    "Korte Leidsedwarsstraat 94A",
+    "Korte Leidsedwarsstraat 94B",
+    "Korte Leidsedwarsstraat 94C",
+    "Korte Leidsedwarsstraat 94D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 94A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000714097"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 94B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000714098"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 94C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000714099"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 94D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000714100"
+    },
+    {
+     "address": "Lijnbaansgracht 263",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000724253"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172250",
+   "addresses": [
+    "Korte Leidsedwarsstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 199,
+     "bagId": "0363010001020843"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172256",
+   "addresses": [
+    "Korte Leidsedwarsstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 86-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000714085"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 936467760,
+     "lngLat": [
+      4.88551,
+      52.3626171
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86",
+      "addr:postcode": "1017RD",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "pub",
+      "check_date": "2024-11-17",
+      "name": "De Spuyt",
+      "toilets:wheelchair": "no",
+      "website": "http://www.cafedespuyt.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

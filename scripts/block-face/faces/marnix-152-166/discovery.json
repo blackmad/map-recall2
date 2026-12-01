@@ -1,0 +1,348 @@
+{
+ "street": "Marnixstraat",
+ "seed": "0363100012169790",
+ "members": [
+  "0363100012168432",
+  "0363100012168436",
+  "0363100012169791",
+  "0363100012169792",
+  "0363100012169793",
+  "0363100012169788",
+  "0363100012169789",
+  "0363100012169790"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012169391 19.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012169794 15.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168374",
+   "reason": "frontage 50.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168431",
+   "reason": "frontage 63.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168433",
+   "reason": "frontage 50.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168435",
+   "reason": "frontage 50.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168442",
+   "reason": "frontage 65.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168443",
+   "reason": "frontage 53.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168444",
+   "reason": "frontage 51.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169772",
+   "reason": "frontage 50.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169773",
+   "reason": "frontage 49.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169774",
+   "reason": "frontage 49.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169778",
+   "reason": "frontage 49.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169779",
+   "reason": "frontage 49.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169824",
+   "reason": "frontage 44.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174563",
+   "reason": "frontage 69.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012156290",
+   "reason": "frontage 84.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012156534",
+   "reason": "frontage 90.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012158661",
+   "reason": "frontage 83.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012160087",
+   "reason": "frontage 94.1 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012162387",
+   "reason": "frontage 83.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012163839",
+   "reason": "frontage 83.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012166096",
+   "reason": "frontage 87.4 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169795",
+   "reason": "sightline to Marnixstraat crosses 0363100012169802"
+  },
+  {
+   "pandId": "0363100012101375",
+   "reason": "frontage 110.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012157598",
+   "reason": "frontage 102.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012157839",
+   "reason": "frontage 100.1 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012158643",
+   "reason": "frontage 103.4 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174564",
+   "reason": "frontage 73.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174737",
+   "reason": "frontage 74.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012185684",
+   "reason": "frontage 58.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012253787",
+   "reason": "frontage 66.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174642",
+   "reason": "frontage 44.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174643",
+   "reason": "frontage 43.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174644",
+   "reason": "frontage 49.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174645",
+   "reason": "frontage 54.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174660",
+   "reason": "frontage 70.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174661",
+   "reason": "frontage 46.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174662",
+   "reason": "frontage 42.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174733",
+   "reason": "frontage 48.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174826",
+   "reason": "frontage 48.4 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012236088",
+   "reason": "frontage 83.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012236308",
+   "reason": "frontage 85.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012215509",
+   "reason": "frontage 106.4 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012224346",
+   "reason": "frontage 108.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012224347",
+   "reason": "frontage 103.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169775",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169776",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169777",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169786",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169787",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170815",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170816",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170817",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169782",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169783",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169802",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253927",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168432",
+   "alongM": -39.39,
+   "widthM": 5.42,
+   "eavesM": 13.82,
+   "roofMaxM": 16.34,
+   "storeys3dbag": 4,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168436",
+   "alongM": -33.85,
+   "widthM": 5.64,
+   "eavesM": 12.95,
+   "roofMaxM": 15.98,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169791",
+   "alongM": -28.22,
+   "widthM": 5.64,
+   "eavesM": 12.86,
+   "roofMaxM": 15.86,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169792",
+   "alongM": -22.58,
+   "widthM": 5.64,
+   "eavesM": 12.82,
+   "roofMaxM": 15.9,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169793",
+   "alongM": -16.94,
+   "widthM": 5.64,
+   "eavesM": 13.17,
+   "roofMaxM": 16.04,
+   "storeys3dbag": 5,
+   "builtYear": 1876,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169788",
+   "alongM": -11.3,
+   "widthM": 5.68,
+   "eavesM": 12.68,
+   "roofMaxM": 15.84,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169789",
+   "alongM": -6.08,
+   "widthM": 4.79,
+   "eavesM": 12.88,
+   "roofMaxM": 15.89,
+   "storeys3dbag": 5,
+   "builtYear": 1890,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012169790",
+   "alongM": 0,
+   "widthM": 5.67,
+   "eavesM": 12.63,
+   "roofMaxM": 15.7,
+   "storeys3dbag": 5,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

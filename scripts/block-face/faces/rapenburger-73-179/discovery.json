@@ -1,0 +1,775 @@
+{
+ "street": "Rapenburgerstraat",
+ "seed": "0363100012181123",
+ "members": [
+  "0363100012181123",
+  "0363100012181115",
+  "0363100012181121",
+  "0363100012181120",
+  "0363100012181119",
+  "0363100012181118",
+  "0363100012164947",
+  "0363100012170555",
+  "0363100012182646",
+  "0363100012248811",
+  "0363100012164945",
+  "0363100012164944"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181123 (face continues: 164946)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012164944 (face continues: 170263 182576 182644 170262 571636 170264 170257 571661 181883)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164954",
+   "reason": "frontage 106.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164955",
+   "reason": "frontage 182.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164957",
+   "reason": "frontage 195.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164963",
+   "reason": "frontage 168.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165617",
+   "reason": "frontage 94.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170316",
+   "reason": "frontage 99.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170318",
+   "reason": "frontage 98.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170319",
+   "reason": "frontage 98.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170370",
+   "reason": "frontage 48.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170371",
+   "reason": "frontage 97.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170564",
+   "reason": "frontage 94.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170566",
+   "reason": "frontage 93.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170616",
+   "reason": "frontage 38.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170670",
+   "reason": "frontage 125.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170671",
+   "reason": "frontage 129.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170672",
+   "reason": "frontage 144.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170673",
+   "reason": "frontage 123.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170674",
+   "reason": "frontage 122.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164943",
+   "reason": "frontage 40.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164949",
+   "reason": "frontage 207.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164953",
+   "reason": "frontage 203.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170554",
+   "reason": "frontage 57.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170557",
+   "reason": "frontage 60.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170558",
+   "reason": "frontage 48.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170559",
+   "reason": "frontage 45.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170560",
+   "reason": "frontage 31.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170561",
+   "reason": "frontage 32.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170600",
+   "reason": "frontage 214.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170601",
+   "reason": "frontage 196.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170603",
+   "reason": "frontage 200.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170604",
+   "reason": "frontage 170.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170605",
+   "reason": "frontage 168.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170606",
+   "reason": "frontage 164.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170607",
+   "reason": "frontage 167.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170613",
+   "reason": "frontage 176.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170614",
+   "reason": "frontage 163.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170735",
+   "reason": "frontage 133.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170736",
+   "reason": "frontage 137.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170739",
+   "reason": "frontage 149.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170740",
+   "reason": "frontage 140.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170741",
+   "reason": "frontage 144.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170742",
+   "reason": "frontage 146.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170743",
+   "reason": "frontage 151.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181106",
+   "reason": "sightline to Rapenburgerstraat crosses 0363100012164946"
+  },
+  {
+   "pandId": "0363100012181108",
+   "reason": "frontage 30.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181124",
+   "reason": "frontage 34.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181200",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181203",
+   "reason": "frontage 115.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181204",
+   "reason": "frontage 110.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181205",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181206",
+   "reason": "frontage 119.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181207",
+   "reason": "frontage 123.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181208",
+   "reason": "frontage 126.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181209",
+   "reason": "frontage 131.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181210",
+   "reason": "frontage 137.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181104",
+   "reason": "frontage 65.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181105",
+   "reason": "frontage 43.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181111",
+   "reason": "frontage 46.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181112",
+   "reason": "frontage 40.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181113",
+   "reason": "frontage 37.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181114",
+   "reason": "frontage 42.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181116",
+   "reason": "frontage 35.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181122",
+   "reason": "frontage 34.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181125",
+   "reason": "frontage 43.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181126",
+   "reason": "frontage 44.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181325",
+   "reason": "frontage 250.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181326",
+   "reason": "frontage 263.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181370",
+   "reason": "frontage 211.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181399",
+   "reason": "frontage 273.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181400",
+   "reason": "frontage 268.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181415",
+   "reason": "frontage 194.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181416",
+   "reason": "frontage 227.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181417",
+   "reason": "frontage 165.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181419",
+   "reason": "frontage 219.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181442",
+   "reason": "frontage 215.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181447",
+   "reason": "frontage 191.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181448",
+   "reason": "frontage 171.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181449",
+   "reason": "frontage 209.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181450",
+   "reason": "frontage 202.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181451",
+   "reason": "frontage 194.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181518",
+   "reason": "frontage 69.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181519",
+   "reason": "frontage 73.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181520",
+   "reason": "frontage 79.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181521",
+   "reason": "frontage 76.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181522",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181523",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181524",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181525",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181526",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181527",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181528",
+   "reason": "frontage 66.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181529",
+   "reason": "frontage 107.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181531",
+   "reason": "frontage 121.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181532",
+   "reason": "frontage 121.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181533",
+   "reason": "frontage 147.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181562",
+   "reason": "frontage 173.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181564",
+   "reason": "frontage 155.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181565",
+   "reason": "frontage 157.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181566",
+   "reason": "frontage 170.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181579",
+   "reason": "frontage 150.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181580",
+   "reason": "frontage 146.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181605",
+   "reason": "frontage 121.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181606",
+   "reason": "frontage 121.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181901",
+   "reason": "frontage 191.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181488",
+   "reason": "no frontage on Rapenburgerstraat: No footprint edge faces Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181452",
+   "reason": "frontage 200.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181453",
+   "reason": "frontage 197.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181454",
+   "reason": "frontage 179.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181455",
+   "reason": "frontage 186.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181481",
+   "reason": "frontage 242.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181484",
+   "reason": "frontage 163.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181485",
+   "reason": "frontage 162.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181511",
+   "reason": "frontage 190.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181512",
+   "reason": "frontage 165.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181514",
+   "reason": "frontage 174.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181517",
+   "reason": "frontage 147.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181862",
+   "reason": "frontage 78.7 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181863",
+   "reason": "frontage 81.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181866",
+   "reason": "frontage 84.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182572",
+   "reason": "frontage 82.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182573",
+   "reason": "frontage 71.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182574",
+   "reason": "frontage 68.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182577",
+   "reason": "sightline to Rapenburgerstraat crosses 0363100012182576"
+  },
+  {
+   "pandId": "0363100012182641",
+   "reason": "sightline to Rapenburgerstraat crosses 0363100012182644"
+  },
+  {
+   "pandId": "0363100012182642",
+   "reason": "frontage 77.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182643",
+   "reason": "frontage 61.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182649",
+   "reason": "frontage 48.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182651",
+   "reason": "frontage 97.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182655",
+   "reason": "frontage 179.5 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012241366",
+   "reason": "frontage 97.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246212",
+   "reason": "frontage 126.4 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246213",
+   "reason": "frontage 124.2 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246214",
+   "reason": "frontage 122.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246215",
+   "reason": "frontage 120.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246216",
+   "reason": "frontage 117.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246217",
+   "reason": "frontage 115.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246221",
+   "reason": "frontage 96.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012248781",
+   "reason": "frontage 92.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012254389",
+   "reason": "sightline to Rapenburgerstraat crosses 0363100012165618"
+  },
+  {
+   "pandId": "0363100012254590",
+   "reason": "frontage 122.8 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012252741",
+   "reason": "frontage 40.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571639",
+   "reason": "frontage 69.6 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571653",
+   "reason": "frontage 42.0 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571657",
+   "reason": "frontage 43.9 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571681",
+   "reason": "frontage 59.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571683",
+   "reason": "frontage 63.1 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571684",
+   "reason": "frontage 64.3 m from Rapenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170562",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170563",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182647",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012181123",
+   "alongM": 0,
+   "widthM": 22.77,
+   "eavesM": 13.28,
+   "roofMaxM": 19.97,
+   "storeys3dbag": 0,
+   "builtYear": 1964,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181115",
+   "alongM": 17.64,
+   "widthM": 12.5,
+   "eavesM": 14.75,
+   "roofMaxM": 21.5,
+   "storeys3dbag": 5,
+   "builtYear": 1960,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181121",
+   "alongM": 26.89,
+   "widthM": 6,
+   "eavesM": 13.33,
+   "roofMaxM": 18.29,
+   "storeys3dbag": 0,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181120",
+   "alongM": 32.05,
+   "widthM": 4.33,
+   "eavesM": 13.08,
+   "roofMaxM": 18.09,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181119",
+   "alongM": 36.38,
+   "widthM": 4.33,
+   "eavesM": 15.26,
+   "roofMaxM": 18.13,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181118",
+   "alongM": 41.42,
+   "widthM": 5.75,
+   "eavesM": 12.99,
+   "roofMaxM": 17.64,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164947",
+   "alongM": 47.17,
+   "widthM": 5.75,
+   "eavesM": 14.51,
+   "roofMaxM": 18.87,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170555",
+   "alongM": 63.01,
+   "widthM": 25.87,
+   "eavesM": 14.95,
+   "roofMaxM": 19.88,
+   "storeys3dbag": 0,
+   "builtYear": 1960,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182646",
+   "alongM": 82.27,
+   "widthM": 12.66,
+   "eavesM": 17.57,
+   "roofMaxM": 18.89,
+   "storeys3dbag": 5,
+   "builtYear": 1862,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012248811",
+   "alongM": 92.11,
+   "widthM": 7.02,
+   "eavesM": 13.43,
+   "roofMaxM": 13.64,
+   "storeys3dbag": 5,
+   "builtYear": 1942,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012164945",
+   "alongM": 102.45,
+   "widthM": 13.67,
+   "eavesM": 16.01,
+   "roofMaxM": 19.44,
+   "storeys3dbag": 0,
+   "builtYear": 1883,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012164944",
+   "alongM": 117.91,
+   "widthM": 17.23,
+   "eavesM": 6.44,
+   "roofMaxM": 19.25,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

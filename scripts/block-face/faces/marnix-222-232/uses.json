@@ -1,0 +1,267 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170727",
+   "addresses": [
+    "Marnixstraat 210",
+    "Marnixstraat 232E",
+    "Marnixstraat 232A",
+    "Marnixstraat 232B",
+    "Marnixstraat 232C",
+    "Marnixstraat 232D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 210-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000993823"
+    },
+    {
+     "address": "Marnixstraat 232E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012079012"
+    },
+    {
+     "address": "Marnixstraat 232A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012079022"
+    },
+    {
+     "address": "Marnixstraat 232B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012079034"
+    },
+    {
+     "address": "Marnixstraat 232C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012079048"
+    },
+    {
+     "address": "Marnixstraat 232D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012079060"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170726",
+   "addresses": [
+    "Marnixstraat 208",
+    "Marnixstraat 230D",
+    "Marnixstraat 230A",
+    "Marnixstraat 230B",
+    "Marnixstraat 230C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 208-H",
+     "use": "industriefunctie",
+     "areaM2": 174,
+     "bagId": "0363010000993822"
+    },
+    {
+     "address": "Marnixstraat 230D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012079021"
+    },
+    {
+     "address": "Marnixstraat 230A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012079033"
+    },
+    {
+     "address": "Marnixstraat 230B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012079047"
+    },
+    {
+     "address": "Marnixstraat 230C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012079059"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170725",
+   "addresses": [
+    "Marnixstraat 206",
+    "Marnixstraat 226D",
+    "Marnixstraat 226A",
+    "Marnixstraat 226B",
+    "Marnixstraat 226C",
+    "Marnixstraat 228"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 206-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000737549"
+    },
+    {
+     "address": "Marnixstraat 228",
+     "use": "industriefunctie",
+     "areaM2": 25,
+     "bagId": "0363010012079014"
+    },
+    {
+     "address": "Marnixstraat 226D",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012079020"
+    },
+    {
+     "address": "Marnixstraat 226A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012079032"
+    },
+    {
+     "address": "Marnixstraat 226B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012079046"
+    },
+    {
+     "address": "Marnixstraat 226C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012079058"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168907",
+   "addresses": [
+    "Marnixstraat 204",
+    "Marnixstraat 224D",
+    "Marnixstraat 224A",
+    "Marnixstraat 224B",
+    "Marnixstraat 224C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 204-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000737537"
+    },
+    {
+     "address": "Marnixstraat 224D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012079019"
+    },
+    {
+     "address": "Marnixstraat 224A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012079031"
+    },
+    {
+     "address": "Marnixstraat 224B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012079045"
+    },
+    {
+     "address": "Marnixstraat 224C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012079057"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168911",
+   "addresses": [
+    "Marnixstraat 202",
+    "Marnixstraat 222A",
+    "Marnixstraat 222E",
+    "Marnixstraat 222B",
+    "Marnixstraat 222C",
+    "Marnixstraat 222D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 202-H",
+     "use": "industriefunctie",
+     "areaM2": 116,
+     "bagId": "0363010000737529"
+    },
+    {
+     "address": "Marnixstraat 222A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012079011"
+    },
+    {
+     "address": "Marnixstraat 222E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012079018"
+    },
+    {
+     "address": "Marnixstraat 222B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012079030"
+    },
+    {
+     "address": "Marnixstraat 222C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012079044"
+    },
+    {
+     "address": "Marnixstraat 222D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012079056"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10991987046,
+     "lngLat": [
+      4.8760821,
+      52.3711859
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

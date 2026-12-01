@@ -1,0 +1,323 @@
+{
+ "street": "Kleine-Gartmanplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174393",
+   "addresses": [
+    "Kleine-Gartmanplantsoen 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine-Gartmanplantsoen 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 673,
+     "bagId": "0363010000965690"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 5-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 563,
+     "bagId": "0363010000965691"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730037385,
+     "lngLat": [
+      4.8834156,
+      52.3636684
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-H",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "bar",
+      "name": "Cafe in the City",
+      "opening_hours": "Mo-Su 11:00-20:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174392",
+   "addresses": [
+    "Kleine-Gartmanplantsoen 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000714020"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 452,
+     "bagId": "0363010001042612"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 7-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 502,
+     "bagId": "0363010001042613"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310911760,
+     "lngLat": [
+      4.8835286,
+      52.3635772
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "alt_name": "Palladium Restaurant Club",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "contact:facebook": "palladiumamsterdam",
+      "contact:instagram": "palladiumamsterdam",
+      "indoor_seating": "yes",
+      "name": "Palladium",
+      "opening_hours": "Mo-Th 10:00-01:00; Fr-Sa 10:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 620 5536",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.palladiumamsterdam.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174391",
+   "addresses": [
+    "Kleine-Gartmanplantsoen 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine-Gartmanplantsoen 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 271,
+     "bagId": "0363010000707455"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 36",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 430,
+     "bagId": "0363010012079660"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033534,
+     "lngLat": [
+      4.8836003,
+      52.3635216
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-2",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house",
+      "website": "https://eatbu.nl/modern-hideout-ace-location-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730033552,
+     "lngLat": [
+      4.8836136,
+      52.3635167
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "cafe",
+      "name": "Ron Gastrobar Paris",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174390",
+   "addresses": [
+    "Kleine-Gartmanplantsoen 15",
+    "Kleine-Gartmanplantsoen 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine-Gartmanplantsoen 15",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1175,
+     "bagId": "0363010000707459"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 17",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1150,
+     "bagId": "0363010000976880"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 44",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011323768"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 42",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010011323769"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1297232278,
+     "lngLat": [
+      4.8838439,
+      52.3633802
+     ],
+     "tags": {
+      "addr:housenumber": "15-19",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "cinema",
+      "brand": "Pathé",
+      "brand:website": "https://www.pathe.nl",
+      "brand:wikidata": "Q61959392",
+      "name": "Pathé City",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.pathe.nl/bioscoop/city",
+      "wheelchair": "yes",
+      "wikidata": "Q2218141",
+      "wikimedia_commons": "Category:City Theater",
+      "wikipedia": "nl:Pathé City"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730035389,
+     "lngLat": [
+      4.8838817,
+      52.3633312
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "restaurant",
+      "branch": "Amsterdam Leidseplein",
+      "brand": "Nomi",
+      "brand:website": "https://restaurantnomi.nl",
+      "brand:wikidata": "Q140021304",
+      "cuisine": "korean",
+      "description": "Koreaanse barbecue en sushi",
+      "description:en": "Korean BBQ & sushi",
+      "email": "leidseplein@restaurantnomi.nl",
+      "name": "Nomi",
+      "opening_hours": "Mo-Sa 12:00-22:30; Su 12:00-22:00",
+      "phone": "+31 20 722 0885",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantnomi.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174389",
+   "addresses": [
+    "Kleine-Gartmanplantsoen 21",
+    "Kleine-Gartmanplantsoen 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kleine-Gartmanplantsoen 21",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 1810,
+     "bagId": "0363010001045057"
+    },
+    {
+     "address": "Kleine-Gartmanplantsoen 25",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 400,
+     "bagId": "0363010001045058"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9961619217,
+     "lngLat": [
+      4.8841779,
+      52.3631721
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1017RP",
+      "addr:street": "Kleine-Gartmanplantsoen",
+      "amenity": "restaurant",
+      "cuisine": "korean",
+      "indoor_seating": "yes",
+      "name": "Sojubar",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "website": "https://sojubar.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

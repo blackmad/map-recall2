@@ -1,0 +1,227 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174484",
+   "addresses": [
+    "Leidsestraat 96A",
+    "Leidsestraat 96B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 96A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000721788"
+    },
+    {
+     "address": "Leidsestraat 96B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001038637"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 355241048,
+     "lngLat": [
+      4.8836169,
+      52.3647338
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "96",
+      "addr:postcode": "1017PE",
+      "addr:street": "Leidsestraat",
+      "amenity": "fast_food",
+      "brand": "Wok to Walk",
+      "brand:wikidata": "Q4020634",
+      "changing_table": "no",
+      "check_date": "2025-03-15",
+      "cuisine": "asian",
+      "fax": "+31 20 624 1472",
+      "name": "Wok to Walk",
+      "name:en": "Wok to Walk",
+      "name:he": "מוקפץ",
+      "name:nl": "Wok to Walk",
+      "opening_hours": "Mo-Th 11:30-01:00; Fr,Sa 11:30-03:00",
+      "phone": "+31 20 625 0721",
+      "takeaway": "yes",
+      "website": "https://www.woktowalk.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169543",
+   "addresses": [
+    "Leidsestraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 94-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 157,
+     "bagId": "0363010001007071"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577015,
+     "lngLat": [
+      4.8837247,
+      52.3647668
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94",
+      "addr:postcode": "1017PE",
+      "addr:street": "Leidsestraat",
+      "amenity": "fast_food",
+      "brand": "FEBO",
+      "brand:wikidata": "Q582245",
+      "brand:wikipedia": "nl:Febo (snackbar)",
+      "check_date": "2025-03-15",
+      "cuisine": "friture",
+      "name": "FEBO",
+      "opening_hours": "Mo-Su 11:00-03:00",
+      "phone": "+31 20 620 8615",
+      "takeaway": "yes",
+      "website": "https://bestellen.febo.nl/",
+      "wheelchair": "limited",
+      "wheelchair:description": "Entry has a 7cm steep"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169544",
+   "addresses": [
+    "Leidsestraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 92",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000721785"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169647",
+   "addresses": [
+    "Leidsestraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 90",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000721783"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577034,
+     "lngLat": [
+      4.8838115,
+      52.3648003
+     ],
+     "tags": {
+      "name": "La Crêperie",
+      "opening_hours": "Su-Th 09:00-03:00, Fr,Sa 09:00-04:00",
+      "shop": "pastry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169649",
+   "addresses": [
+    "Leidsestraat 86",
+    "Leidsestraat 88",
+    "Leidsestraat 88A",
+    "Leidsestraat 88B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 88",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000721781"
+    },
+    {
+     "address": "Leidsestraat 86-H",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000939499"
+    },
+    {
+     "address": "Leidsestraat 88A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012109058"
+    },
+    {
+     "address": "Leidsestraat 88B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012109059"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7217141285,
+     "lngLat": [
+      4.8838996,
+      52.3648455
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86-88",
+      "addr:postcode": "1017VM",
+      "addr:street": "Leidsestraat",
+      "branch": "Amsterdam Leidsestraat",
+      "brand": "JD Sports",
+      "brand:website": "https://www.jdsports.nl",
+      "brand:wikidata": "Q6108019",
+      "name": "JD Sports",
+      "opening_hours": "Mo 10:00-19:00; Tu-We,Sa 09:30-19:00; Th 09:30-21:00; Fr 09:30-20:00; Su 12:00-17:00",
+      "phone": "+31 20 210 3234",
+      "shop": "sports",
+      "website": "https://www.jdsports.nl/store-locator/amsterdam-leidsestraat/325/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

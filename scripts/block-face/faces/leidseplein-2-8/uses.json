@@ -1,0 +1,185 @@
+{
+ "street": "Leidseplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168745",
+   "addresses": [
+    "Leidseplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000682539"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1427417015,
+     "lngLat": [
+      4.8828438,
+      52.3646578
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Hole in the Wall",
+      "website": "http://www.cafeholeinthewall.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168746",
+   "addresses": [
+    "Leidseplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 6",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000721643"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1427417016,
+     "lngLat": [
+      4.8829038,
+      52.3646163
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2025-03-16",
+      "name": "Reijnders",
+      "website": "https://www.cafereynders.nl/",
+      "wikidata": "Q47011077",
+      "wikipedia": "nl:Reynders (café)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174488",
+   "addresses": [
+    "Leidseplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000721636"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 567951945,
+     "lngLat": [
+      4.8829676,
+      52.3645665
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1017PT",
+      "addr:street": "Leidseplein",
+      "amenity": "pub",
+      "check_date": "2025-03-16",
+      "food": "yes",
+      "indoor_seating": "yes",
+      "name": "Hoopman",
+      "note": "Non-BAG adres, staat op site",
+      "opening_hours": "Mo-Su 10:00-14:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 623 4419",
+      "theme": "irish",
+      "website": "https://www.hoopman.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174471",
+   "addresses": [
+    "Leidseplein 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 380,
+     "bagId": "0363010000721635"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1427417018,
+     "lngLat": [
+      4.883103,
+      52.3644921
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2025-09-12",
+      "check_date:opening_hours": "2025-09-12",
+      "indoor_seating": "yes",
+      "name": "Le Pub",
+      "opening_hours": "Mo-Th 09:00-01:00, Fr-Su 09:00-02:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4436646099,
+     "lngLat": [
+      4.8831308,
+      52.364509
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1017PT",
+      "addr:street": "Leidseplein",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "steak_house",
+      "name": "New York Steakhouse",
+      "opening_hours": "Mo-Su 17:00-23:00",
+      "phone": "+31 20 620 9077",
+      "website": "https://newyorksteakhouse.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253965",
+   "addresses": [
+    "Lange Leidsedwarsstraat 74",
+    "Lange Leidsedwarsstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944358"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 76",
+     "use": "kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000723001"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174473",
+   "addresses": [
+    "Lange Leidsedwarsstraat 72A",
+    "Lange Leidsedwarsstraat 72B",
+    "Lange Leidsedwarsstraat 72C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 101",
+     "use": "winkelfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000721792"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 72A",
+     "use": "kantoorfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000722992"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 72B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000722993"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 72C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000722994"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 502311741,
+     "lngLat": [
+      4.8836352,
+      52.3645106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "101",
+      "addr:postcode": "1017NZ",
+      "addr:street": "Leidsestraat",
+      "amenity": "cafe",
+      "brand": "Starbucks",
+      "brand:wikidata": "Q37158",
+      "brand:wikipedia": "en:Starbucks",
+      "check_date": "2026-07-14",
+      "cuisine": "coffee_shop",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Starbucks",
+      "official_name": "Starbucks Coffee",
+      "opening_hours": "Mo-Fr 07:30-19:00; Sa-Su 08:30-19:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 624 1592",
+      "takeaway": "yes",
+      "website": "https://www.starbucks.co.uk/store-locator/15661-154449/amsterdam-leidsestraat",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459827592,
+     "lngLat": [
+      4.8835439,
+      52.3644811
+     ],
+     "tags": {
+      "name": "Smoking, phone & more",
+      "opening_hours": "Mo-Su 10:00-10:00",
+      "shop": "mobile_phone"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

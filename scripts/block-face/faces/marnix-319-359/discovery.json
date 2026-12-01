@@ -1,0 +1,357 @@
+{
+ "street": "Marnixstraat",
+ "seed": "0363100012169784",
+ "members": [
+  "0363100012169784",
+  "0363100012169787",
+  "0363100012169786",
+  "0363100012168434",
+  "0363100012169777",
+  "0363100012169776",
+  "0363100012169775",
+  "0363100012170815",
+  "0363100012170816",
+  "0363100012170817"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012253927 15.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168373",
+   "reason": "frontage 59.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168374",
+   "reason": "frontage 50.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168431",
+   "reason": "frontage 63.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168433",
+   "reason": "frontage 50.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168435",
+   "reason": "frontage 50.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168438",
+   "reason": "frontage 83.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168439",
+   "reason": "frontage 91.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168440",
+   "reason": "frontage 92.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168441",
+   "reason": "frontage 105.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168442",
+   "reason": "frontage 65.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168443",
+   "reason": "frontage 53.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168444",
+   "reason": "frontage 51.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168546",
+   "reason": "frontage 110.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169772",
+   "reason": "frontage 50.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169773",
+   "reason": "frontage 49.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169774",
+   "reason": "frontage 49.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169778",
+   "reason": "frontage 49.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169779",
+   "reason": "frontage 49.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169823",
+   "reason": "frontage 35.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169824",
+   "reason": "frontage 44.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174359",
+   "reason": "frontage 94.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174563",
+   "reason": "frontage 69.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174564",
+   "reason": "frontage 73.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174565",
+   "reason": "frontage 79.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174566",
+   "reason": "frontage 86.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169093",
+   "reason": "frontage 77.4 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012169392",
+   "reason": "frontage 68.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174567",
+   "reason": "frontage 114.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174568",
+   "reason": "frontage 114.7 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174659",
+   "reason": "frontage 88.1 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174737",
+   "reason": "frontage 74.3 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012185684",
+   "reason": "frontage 58.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012253787",
+   "reason": "frontage 66.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174641",
+   "reason": "frontage 60.8 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174642",
+   "reason": "frontage 44.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174643",
+   "reason": "frontage 43.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174644",
+   "reason": "frontage 49.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174645",
+   "reason": "frontage 54.2 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174657",
+   "reason": "no frontage on Marnixstraat: No footprint edge faces Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174658",
+   "reason": "no frontage on Marnixstraat: No footprint edge faces Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174660",
+   "reason": "frontage 70.6 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174661",
+   "reason": "frontage 46.0 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174662",
+   "reason": "frontage 42.9 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174733",
+   "reason": "frontage 48.5 m from Marnixstraat"
+  },
+  {
+   "pandId": "0363100012174740",
+   "reason": "no frontage on Marnixstraat: No footprint edge faces Marnixstraat"
+  },
+  {
+   "pandId": "0363100012168432",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168436",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169391",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169788",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169792",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169781",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169794",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169784",
+   "alongM": 0,
+   "widthM": 7.3,
+   "eavesM": 16.43,
+   "roofMaxM": 23.59,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169787",
+   "alongM": 7.23,
+   "widthM": 7.16,
+   "eavesM": 16.32,
+   "roofMaxM": 20.38,
+   "storeys3dbag": 0,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169786",
+   "alongM": 14.45,
+   "widthM": 7.27,
+   "eavesM": 16.42,
+   "roofMaxM": 20.37,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168434",
+   "alongM": 21.72,
+   "widthM": 7.28,
+   "eavesM": 16.3,
+   "roofMaxM": 22.92,
+   "storeys3dbag": 0,
+   "builtYear": 1883,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169777",
+   "alongM": 28.62,
+   "widthM": 6.52,
+   "eavesM": 18.21,
+   "roofMaxM": 19.26,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169776",
+   "alongM": 35.29,
+   "widthM": 6.82,
+   "eavesM": 16.64,
+   "roofMaxM": 19.74,
+   "storeys3dbag": 5,
+   "builtYear": 1884,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169775",
+   "alongM": 41.83,
+   "widthM": 6.25,
+   "eavesM": 18.88,
+   "roofMaxM": 18.91,
+   "storeys3dbag": 0,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170815",
+   "alongM": 48.12,
+   "widthM": 6.33,
+   "eavesM": 18.86,
+   "roofMaxM": 18.91,
+   "storeys3dbag": 5,
+   "builtYear": 1884,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170816",
+   "alongM": 54.49,
+   "widthM": 6.41,
+   "eavesM": 19.27,
+   "roofMaxM": 19.32,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170817",
+   "alongM": 63.5,
+   "widthM": 11.61,
+   "eavesM": 19.22,
+   "roofMaxM": 19.72,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  }
+ ]
+}

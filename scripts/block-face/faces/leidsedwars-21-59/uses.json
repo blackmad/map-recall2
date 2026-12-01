@@ -1,0 +1,644 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174482",
+   "addresses": [
+    "Lange Leidsedwarsstraat 21",
+    "Lange Leidsedwarsstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 21-H",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000722872"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 25-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000722877"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 25-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012072553"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 25-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012598557"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572937,
+     "lngLat": [
+      4.8841943,
+      52.3643571
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "greek",
+      "name": "Greek",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12539242629,
+     "lngLat": [
+      4.8841534,
+      52.3643553
+     ],
+     "tags": {
+      "addr:housenumber": "21H",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-07-30",
+      "check_date:opening_hours": "2026-07-30",
+      "cuisine": "chinese",
+      "description": "Chinese restaurant",
+      "email": "xianamsterdam@gmail.com",
+      "level": "0",
+      "name": "Xi'an Delicious Foods",
+      "opening_hours": "Tu-Su 11:30-21:30; Mo 11:30-20:45",
+      "phone": "+31 20 786 1268",
+      "website": "https://xianleidsedwarsstraat.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169645",
+   "addresses": [
+    "Lange Leidsedwarsstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000722884"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572950,
+     "lngLat": [
+      4.8842525,
+      52.3642942
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "description": "Greek restaurant",
+      "name": "Mythos",
+      "opening_hours": "We-Su 15:30-23:30; Mo 15:30-23:00",
+      "website": "https://mythosgreek.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169644",
+   "addresses": [
+    "Lange Leidsedwarsstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 315,
+     "bagId": "0363010000722888"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169643",
+   "addresses": [
+    "Lange Leidsedwarsstraat 31A",
+    "Lange Leidsedwarsstraat 31B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 31A",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010003714271"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003714272"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168574",
+   "addresses": [
+    "Lange Leidsedwarsstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 33-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000965841"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572951,
+     "lngLat": [
+      4.8843814,
+      52.3642096
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Miduo Chinese Cuisine",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168573",
+   "addresses": [
+    "Lange Leidsedwarsstraat 35",
+    "Lange Leidsedwarsstraat 35A",
+    "Lange Leidsedwarsstraat 35B",
+    "Lange Leidsedwarsstraat 35C",
+    "Lange Leidsedwarsstraat 35D",
+    "Lange Leidsedwarsstraat 35E",
+    "Lange Leidsedwarsstraat 35F",
+    "Lange Leidsedwarsstraat 35G",
+    "Lange Leidsedwarsstraat 35H",
+    "Lange Leidsedwarsstraat 35K",
+    "Lange Leidsedwarsstraat 35L",
+    "Lange Leidsedwarsstraat 35M",
+    "Lange Leidsedwarsstraat 35N",
+    "Lange Leidsedwarsstraat 35P",
+    "Lange Leidsedwarsstraat 37",
+    "Lange Leidsedwarsstraat 39",
+    "Lange Leidsedwarsstraat 41",
+    "Lange Leidsedwarsstraat 43",
+    "Lange Leidsedwarsstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 37-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000722898"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 39-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000722901"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000722907"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000944357"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 45-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010011957706"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 45-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010011957707"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 216,
+     "bagId": "0363010012110691"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 43",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012110692"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012111683"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012111684"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012111685"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012111686"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111687"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35F",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012111688"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012111689"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012111690"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35K",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012111691"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35L",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012111692"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35M",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012111693"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35N",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012111694"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35P",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012111695"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012111696"
+    }
+   ],
+   "units": 30,
+   "osm": [
+    {
+     "type": "node",
+     "id": 447815843,
+     "lngLat": [
+      4.8845382,
+      52.3641036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1017NG",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "name": "Puri Mas Indonesisch Restaurant",
+      "opening_hours": "Tu-Su 17:00-22:30",
+      "website": "https://www.purimas.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1444572934,
+     "lngLat": [
+      4.884457,
+      52.3642036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1017NG",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "nightclub",
+      "check_date": "2025-08-26",
+      "name": "El Punto Latino"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1444572947,
+     "lngLat": [
+      4.8844625,
+      52.3641519
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2025-08-26",
+      "name": "Het feest van Joop",
+      "website": "https://www.hetfeestvanjoop.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1444572955,
+     "lngLat": [
+      4.8846815,
+      52.3640102
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "greek",
+      "name": "Mykonos"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730036651,
+     "lngLat": [
+      4.8844854,
+      52.3641223
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37-H",
+      "addr:postcode": "1017NG",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "branch": "Amsterdam",
+      "brand": "The Madras Diaries",
+      "brand:website": "https://themadrasdiaries.nl",
+      "cuisine": "indian",
+      "name": "The Madras Diaries",
+      "opening_hours": "Tu-Su 11:30-21:30; Mo 17:00-21:30",
+      "phone": "+31 6 82815224",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://themadrasdiaries.nl/amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10862544866,
+     "lngLat": [
+      4.8846069,
+      52.3640366
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1017NG",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "bar",
+      "check_date": "2025-08-26",
+      "min_age": "18",
+      "name": "'t Lammetje",
+      "opening_hours": "Tu-Th 22:30-04:00; Fr-Sa 22:30-05:00",
+      "website": "https://tlammetje.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168572",
+   "addresses": [
+    "Lange Leidsedwarsstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 47-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000722924"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168561",
+   "addresses": [
+    "Lange Leidsedwarsstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000722933"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572917,
+     "lngLat": [
+      4.8847921,
+      52.3639322
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1017NG",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "name": "Bojo",
+      "opening_hours": "Mo-Su 16:00-24:00",
+      "website": "https://www.bojo.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168559",
+   "addresses": [
+    "Lange Leidsedwarsstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 51-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000722939"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 51-1",
+     "use": "kantoorfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000975609"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168560",
+   "addresses": [
+    "Lange Leidsedwarsstraat 53",
+    "Lange Leidsedwarsstraat 55",
+    "Lange Leidsedwarsstraat 57",
+    "Lange Leidsedwarsstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000722945"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 57",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000722955"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 59-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000722961"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572972,
+     "lngLat": [
+      4.8849795,
+      52.3637854
+     ],
+     "tags": {
+      "amenity": "restaurant"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1483619826,
+     "lngLat": [
+      4.8848889,
+      52.3639005
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "name": "El Vino"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10799554606,
+     "lngLat": [
+      4.8848957,
+      52.3638537
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Hongdae Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

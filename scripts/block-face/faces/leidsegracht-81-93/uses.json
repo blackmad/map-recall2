@@ -1,0 +1,89 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173762",
+   "addresses": [
+    "Leidsegracht 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 81",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000721298"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173458",
+   "addresses": [
+    "Leidsegracht 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 83",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000721312"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173755",
+   "addresses": [
+    "Leidsegracht 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 85-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000721318"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173461",
+   "addresses": [
+    "Leidsegracht 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 87",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010001019865"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173460",
+   "addresses": [
+    "Leidsegracht 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 93",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000721339"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

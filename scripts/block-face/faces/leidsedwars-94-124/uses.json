@@ -1,0 +1,407 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172379",
+   "addresses": [
+    "Lange Leidsedwarsstraat 120",
+    "Lange Leidsedwarsstraat 122",
+    "Lange Leidsedwarsstraat 124A",
+    "Lange Leidsedwarsstraat 124B",
+    "Lange Leidsedwarsstraat 124C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 111-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000976174"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 122",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 392,
+     "bagId": "0363010001005376"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 124A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001165191"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 124B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001165192"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 124C",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001165193"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572921,
+     "lngLat": [
+      4.8847449,
+      52.363749
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "name": "Chicano's"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730033645,
+     "lngLat": [
+      4.8844451,
+      52.3635382
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "111-H",
+      "addr:postcode": "1017PX",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "name": "Maya",
+      "operator": "grill",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "yes",
+      "website": "https://grillsteakhousemaya.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172380",
+   "addresses": [
+    "Lange Leidsedwarsstraat 116",
+    "Lange Leidsedwarsstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 116-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000723078"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 118-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000983602"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572924,
+     "lngLat": [
+      4.8846446,
+      52.363814
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Cooldown Cafe"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169653",
+   "addresses": [
+    "Lange Leidsedwarsstraat 108",
+    "Lange Leidsedwarsstraat 110A",
+    "Lange Leidsedwarsstraat 110B",
+    "Lange Leidsedwarsstraat 110C",
+    "Lange Leidsedwarsstraat 112A",
+    "Lange Leidsedwarsstraat 112B",
+    "Lange Leidsedwarsstraat 112C",
+    "Lange Leidsedwarsstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 110A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000739336"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 112A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000739337"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 112B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000746500"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 110B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000747987"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 110C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000747988"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 112C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000748043"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 108",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000940580"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 114",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000940581"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572935,
+     "lngLat": [
+      4.8845402,
+      52.3638816
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "name": "El Rancho"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169654",
+   "addresses": [
+    "Lange Leidsedwarsstraat 106",
+    "Lange Leidsedwarsstraat 106A",
+    "Lange Leidsedwarsstraat 106B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 106",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000723069"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 106",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 244,
+     "bagId": "0363010012149207"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 106A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012163739"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 106B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012163740"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169655",
+   "addresses": [
+    "Lange Leidsedwarsstraat 104",
+    "Lange Leidsedwarsstraat 104A",
+    "Lange Leidsedwarsstraat 104B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 104-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000723066"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 104A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012163737"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 104B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012163738"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 447815483,
+     "lngLat": [
+      4.8844033,
+      52.3639694
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-09-21",
+      "cuisine": "indian",
+      "diet:vegan": "yes",
+      "name": "Bollywood Indian Restaurant",
+      "website": "https://restaurantbollywood.nl/en/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169641",
+   "addresses": [
+    "Lange Leidsedwarsstraat 96",
+    "Lange Leidsedwarsstraat 98A",
+    "Lange Leidsedwarsstraat 98B",
+    "Lange Leidsedwarsstraat 100A",
+    "Lange Leidsedwarsstraat 100B",
+    "Lange Leidsedwarsstraat 102A",
+    "Lange Leidsedwarsstraat 102B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 96",
+     "use": "kantoorfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000723039"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 98A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723053"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723054"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 100A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723058"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 100B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723059"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 102A",
+     "use": "kantoorfunctie",
+     "areaM2": 13,
+     "bagId": "0363010000723063"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 102B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000723064"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174480",
+   "addresses": [
+    "Lange Leidsedwarsstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 94-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010003684220"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444572969,
+     "lngLat": [
+      4.8842311,
+      52.3641259
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94",
+      "addr:postcode": "1017NM",
+      "addr:street": "Lange Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "thai;seafood",
+      "delivery": "yes",
+      "email": "info@royal-thai.nl",
+      "name": "Royal Thai",
+      "opening_hours": "Mo-Fr 15:00-24:00; Sa,Su 12:00-24:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 626 7261",
+      "start_date": "2003",
+      "takeaway": "yes",
+      "website": "https://www.royal-thai.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

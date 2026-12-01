@@ -1,0 +1,376 @@
+{
+ "street": "Rozengracht",
+ "seed": "0363100012169825",
+ "members": [
+  "0363100012169825",
+  "0363100012169826",
+  "0363100012186296",
+  "0363100012169822",
+  "0363100012169823"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012169823 (face continues: 169827)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168432",
+   "reason": "frontage 65.5 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012168436",
+   "reason": "frontage 68.8 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012168904",
+   "reason": "frontage 43.0 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012168905",
+   "reason": "frontage 60.0 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012168908",
+   "reason": "sightline to Rozengracht crosses 0363100012169815"
+  },
+  {
+   "pandId": "0363100012168910",
+   "reason": "frontage 59.6 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012169775",
+   "reason": "frontage 37.8 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012169791",
+   "reason": "frontage 73.6 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012152665",
+   "reason": "frontage 95.9 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012152883",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012156131",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012156215",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012156454",
+   "reason": "sightline to Rozengracht crosses 0363100012116526"
+  },
+  {
+   "pandId": "0363100012156901",
+   "reason": "frontage 80.7 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012156960",
+   "reason": "sightline to Rozengracht crosses 0363100012116526"
+  },
+  {
+   "pandId": "0363100012157005",
+   "reason": "frontage 71.2 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012157068",
+   "reason": "frontage 38.6 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012157075",
+   "reason": "frontage 71.0 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012157426",
+   "reason": "frontage 33.7 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012157618",
+   "reason": "frontage 30.7 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012158752",
+   "reason": "frontage 76.0 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012158911",
+   "reason": "frontage 94.4 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012159114",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012159173",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012159278",
+   "reason": "frontage 55.8 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012159538",
+   "reason": "frontage 61.2 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012159694",
+   "reason": "frontage 50.4 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012160273",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012160704",
+   "reason": "frontage 45.3 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012161422",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012162078",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012162190",
+   "reason": "frontage 44.1 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012162291",
+   "reason": "frontage 90.9 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012162782",
+   "reason": "frontage 66.3 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012164219",
+   "reason": "frontage 49.7 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012164290",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012164841",
+   "reason": "frontage 34.5 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012164843",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012165242",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012165505",
+   "reason": "frontage 55.6 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012166471",
+   "reason": "frontage 97.3 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012166570",
+   "reason": "frontage 99.7 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012169817",
+   "reason": "sightline to Rozengracht crosses 0363100012169816"
+  },
+  {
+   "pandId": "0363100012169818",
+   "reason": "frontage 57.4 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012169820",
+   "reason": "frontage 50.3 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012169821",
+   "reason": "sightline to Rozengracht crosses 0363100012169816"
+  },
+  {
+   "pandId": "0363100012169824",
+   "reason": "frontage 31.2 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170800",
+   "reason": "frontage 47.3 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170801",
+   "reason": "frontage 52.8 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170802",
+   "reason": "frontage 58.1 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170803",
+   "reason": "frontage 62.8 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170804",
+   "reason": "sightline to Rozengracht crosses 0363100012170796"
+  },
+  {
+   "pandId": "0363100012170805",
+   "reason": "frontage 58.9 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170806",
+   "reason": "frontage 42.2 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170807",
+   "reason": "frontage 36.4 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170810",
+   "reason": "sightline to Rozengracht crosses 0363100012170796"
+  },
+  {
+   "pandId": "0363100012170811",
+   "reason": "frontage 59.2 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170815",
+   "reason": "frontage 32.4 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012170816",
+   "reason": "sightline to Rozengracht crosses 0363100012170817"
+  },
+  {
+   "pandId": "0363100012202690",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012223314",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012236141",
+   "reason": "frontage 34.4 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012236641",
+   "reason": "frontage 42.5 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012236681",
+   "reason": "frontage 36.1 m from Rozengracht"
+  },
+  {
+   "pandId": "0363100012236815",
+   "reason": "no frontage on Rozengracht: No footprint edge faces Rozengracht"
+  },
+  {
+   "pandId": "0363100012168906",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169813",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169814",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169815",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116526",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169816",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170796",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170817",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169825",
+   "alongM": 0,
+   "widthM": 8.03,
+   "eavesM": 9.53,
+   "roofMaxM": 19.41,
+   "storeys3dbag": 4,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169826",
+   "alongM": 7.06,
+   "widthM": 6.09,
+   "eavesM": 15.85,
+   "roofMaxM": 18.98,
+   "storeys3dbag": 0,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012186296",
+   "alongM": 13.06,
+   "widthM": 5.91,
+   "eavesM": 15.93,
+   "roofMaxM": 18.91,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169822",
+   "alongM": 18.97,
+   "widthM": 5.91,
+   "eavesM": 15.85,
+   "roofMaxM": 18.88,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169823",
+   "alongM": 24.89,
+   "widthM": 5.92,
+   "eavesM": 16.2,
+   "roofMaxM": 18.82,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  }
+ ]
+}

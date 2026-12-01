@@ -1,0 +1,89 @@
+{
+ "face": "lijnbaansgracht-241-243",
+ "image": "staging/block-face/lijnbaansgracht-241-243/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 888,
+ "height": 997,
+ "groundNAP": 0.657,
+ "heightM": 24.93,
+ "frame": {
+  "midRD": [
+   120594.6923125,
+   486421.25950000004
+  ],
+  "uRD": [
+   0.6295695582932918,
+   -0.776944123647505
+  ],
+  "nRD": [
+   -0.776944123647505,
+   -0.6295695582932918
+  ]
+ },
+ "x0M": -14.16,
+ "x1M": 8.03,
+ "date": "2024-12-17",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012168737",
+   "x0M": -14.16,
+   "x1M": 3,
+   "px": [
+    0,
+    686
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173456",
+   "x0M": 3.13,
+   "x1M": 8.03,
+   "px": [
+    692,
+    888
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-24": 0,
+  "2019-05-13": 0,
+  "2022-12-15": 0,
+  "2025-07-14": 0,
+  "2022-06-22": 0,
+  "2018-05-03": 0,
+  "2024-12-03": 0,
+  "2020-04-21": 0,
+  "2022-04-25": 0,
+  "2018-05-11": 0,
+  "2019-01-14": 0,
+  "2022-04-22": 0,
+  "2016-08-15": 0,
+  "2016-08-17": 0,
+  "2021-12-29": 0,
+  "2020-04-22": 0,
+  "2020-01-08": 0,
+  "2021-09-09": 0,
+  "2024-12-17": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012168737",
+   "0363100012173456"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 168737, 173456"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

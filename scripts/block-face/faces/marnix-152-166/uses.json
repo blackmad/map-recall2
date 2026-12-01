@@ -1,0 +1,167 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168432",
+   "addresses": [
+    "Marnixstraat 166"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1328358034,
+     "lngLat": [
+      4.8757394,
+      52.3729248
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "164 – 166",
+      "addr:postcode": "1016TG",
+      "addr:street": "Marnixstraat",
+      "amenity": "pub",
+      "check_date": "2024-09-10",
+      "name": "The Soundgarden",
+      "website": "https://cafesoundgarden.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168436",
+   "addresses": [
+    "Marnixstraat 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 164-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000737359"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169791",
+   "addresses": [
+    "Marnixstraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 162-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000737349"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169792",
+   "addresses": [
+    "Marnixstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 160-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000737339"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169793",
+   "addresses": [
+    "Marnixstraat 158B",
+    "Marnixstraat 158A",
+    "Marnixstraat 158C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 158B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001171606"
+    },
+    {
+     "address": "Marnixstraat 158A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001171607"
+    },
+    {
+     "address": "Marnixstraat 158C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001171608"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169788",
+   "addresses": [
+    "Marnixstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 156-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000737319"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169789",
+   "addresses": [
+    "Marnixstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 154-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000737308"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169790",
+   "addresses": [
+    "Marnixstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000737297"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

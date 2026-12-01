@@ -1,0 +1,196 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165427",
+   "addresses": [
+    "Lange Leidsedwarsstraat 1",
+    "Lange Leidsedwarsstraat 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000722843"
+    },
+    {
+     "address": "Prinsengracht 436",
+     "use": "bijeenkomstfunctie,logiesfunctie,overige gebruiksfunctie",
+     "areaM2": 16738,
+     "bagId": "0363010012152350"
+    },
+    {
+     "address": "Prinsengracht 432",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 12624,
+     "bagId": "0363010000966777"
+    },
+    {
+     "address": "Prinsengracht 436",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966778"
+    },
+    {
+     "address": "Prinsengracht 436A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961850"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 3A",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001022078"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036987,
+     "lngLat": [
+      4.8833807,
+      52.3654297
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "436",
+      "addr:postcode": "1017KE",
+      "addr:street": "Prinsengracht",
+      "brand": "Rosewood",
+      "brand:wikidata": "Q7368777",
+      "email": "amsterdam@rosewoodhotels.com",
+      "name": "Rosewood Amsterdam",
+      "official_name": "Rosewood Hotels & Resorts",
+      "phone": "+31 20 722 3300",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.rosewoodhotels.com/en/amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13426669427,
+     "lngLat": [
+      4.8833236,
+      52.3654114
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Eeuwen",
+      "website": "https://www.rosewoodhotels.com/en/amsterdam/dining/eeuwen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13426669428,
+     "lngLat": [
+      4.8833451,
+      52.365395
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Advocatuur",
+      "opening_hours": "Mo-Sa 06:00-24:00",
+      "website": "https://www.rosewoodhotels.com/en/amsterdam/dining/advocatuur"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13426669429,
+     "lngLat": [
+      4.8833665,
+      52.3653934
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "The Court",
+      "website": "https://www.rosewoodhotels.com/en/amsterdam/dining/the-court"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168744",
+   "addresses": [
+    "Lange Leidsedwarsstraat 5A",
+    "Lange Leidsedwarsstraat 5B",
+    "Lange Leidsedwarsstraat 5C",
+    "Lange Leidsedwarsstraat 5D",
+    "Lange Leidsedwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000953978"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000953980"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001044839"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001044840"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001044841"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1147631763,
+     "lngLat": [
+      4.8834743,
+      52.3648037
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "kebab; burger",
+      "name": "Dana",
+      "opening_hours": "Mo-Su 11:00-04:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

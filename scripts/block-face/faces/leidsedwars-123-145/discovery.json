@@ -1,0 +1,547 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "seed": "0363100012253915",
+ "members": [
+  "0363100012253915",
+  "0363100012172323",
+  "0363100012172389"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012253915 (face continues: 172332)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012169568 10.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168557",
+   "reason": "frontage 87.3 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168558",
+   "reason": "frontage 78.1 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168559",
+   "reason": "frontage 50.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168560",
+   "reason": "frontage 50.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168561",
+   "reason": "frontage 50.6 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168562",
+   "reason": "frontage 87.1 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168572",
+   "reason": "frontage 50.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012168573",
+   "reason": "frontage 50.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169037",
+   "reason": "frontage 66.6 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169042",
+   "reason": "frontage 88.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169546",
+   "reason": "frontage 51.9 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169548",
+   "reason": "frontage 52.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169549",
+   "reason": "frontage 67.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169557",
+   "reason": "frontage 30.1 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169559",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172247"
+  },
+  {
+   "pandId": "0363100012169560",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172197"
+  },
+  {
+   "pandId": "0363100012169561",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172197"
+  },
+  {
+   "pandId": "0363100012169565",
+   "reason": "frontage 62.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169566",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172262"
+  },
+  {
+   "pandId": "0363100012169569",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172262"
+  },
+  {
+   "pandId": "0363100012169573",
+   "reason": "frontage 51.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169623",
+   "reason": "frontage 70.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169624",
+   "reason": "frontage 51.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169625",
+   "reason": "frontage 51.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169632",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172253"
+  },
+  {
+   "pandId": "0363100012169633",
+   "reason": "frontage 51.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169634",
+   "reason": "frontage 51.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169635",
+   "reason": "frontage 51.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169641",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012174388"
+  },
+  {
+   "pandId": "0363100012169653",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012169639"
+  },
+  {
+   "pandId": "0363100012169654",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012174386"
+  },
+  {
+   "pandId": "0363100012169655",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012174387"
+  },
+  {
+   "pandId": "0363100012169656",
+   "reason": "frontage 80.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172195",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172257"
+  },
+  {
+   "pandId": "0363100012172201",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172202"
+  },
+  {
+   "pandId": "0363100012172204",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172201"
+  },
+  {
+   "pandId": "0363100012172205",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172206"
+  },
+  {
+   "pandId": "0363100012172254",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172250"
+  },
+  {
+   "pandId": "0363100012172258",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012169556"
+  },
+  {
+   "pandId": "0363100012172259",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172196"
+  },
+  {
+   "pandId": "0363100012172260",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012239376"
+  },
+  {
+   "pandId": "0363100012172261",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012239376"
+  },
+  {
+   "pandId": "0363100012172263",
+   "reason": "frontage 50.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172264",
+   "reason": "frontage 61.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172265",
+   "reason": "frontage 52.2 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172266",
+   "reason": "frontage 51.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172267",
+   "reason": "frontage 51.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172268",
+   "reason": "frontage 50.9 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172269",
+   "reason": "frontage 65.3 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172313",
+   "reason": "frontage 58.9 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172314",
+   "reason": "frontage 30.2 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172315",
+   "reason": "frontage 33.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172316",
+   "reason": "frontage 33.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172317",
+   "reason": "frontage 34.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172318",
+   "reason": "frontage 30.1 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172319",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172323"
+  },
+  {
+   "pandId": "0363100012172320",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172319"
+  },
+  {
+   "pandId": "0363100012172321",
+   "reason": "frontage 77.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172322",
+   "reason": "frontage 81.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172324",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172389"
+  },
+  {
+   "pandId": "0363100012172325",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172324"
+  },
+  {
+   "pandId": "0363100012172326",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172332"
+  },
+  {
+   "pandId": "0363100012172327",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172326"
+  },
+  {
+   "pandId": "0363100012172328",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172326"
+  },
+  {
+   "pandId": "0363100012172329",
+   "reason": "frontage 33.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172330",
+   "reason": "frontage 35.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172331",
+   "reason": "frontage 50.6 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172333",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172373"
+  },
+  {
+   "pandId": "0363100012172334",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172376"
+  },
+  {
+   "pandId": "0363100012172335",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172333"
+  },
+  {
+   "pandId": "0363100012172371",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172333"
+  },
+  {
+   "pandId": "0363100012172372",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172333"
+  },
+  {
+   "pandId": "0363100012172374",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172373"
+  },
+  {
+   "pandId": "0363100012172377",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172262"
+  },
+  {
+   "pandId": "0363100012172380",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012169638"
+  },
+  {
+   "pandId": "0363100012172381",
+   "reason": "frontage 51.3 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172383",
+   "reason": "frontage 67.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172384",
+   "reason": "frontage 72.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172385",
+   "reason": "frontage 69.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172386",
+   "reason": "frontage 84.9 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172387",
+   "reason": "frontage 82.6 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172388",
+   "reason": "frontage 88.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172394",
+   "reason": "frontage 66.7 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172829",
+   "reason": "frontage 51.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172905",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012177130"
+  },
+  {
+   "pandId": "0363100012172911",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172249"
+  },
+  {
+   "pandId": "0363100012172912",
+   "reason": "frontage 30.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172913",
+   "reason": "frontage 30.4 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012172914",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012172905"
+  },
+  {
+   "pandId": "0363100012172915",
+   "reason": "frontage 51.9 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174383",
+   "reason": "frontage 69.0 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012174389",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012169496"
+  },
+  {
+   "pandId": "0363100012174393",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012174394"
+  },
+  {
+   "pandId": "0363100012174480",
+   "reason": "sightline to Korte Leidsedwarsstraat crosses 0363100012169640"
+  },
+  {
+   "pandId": "0363100012177139",
+   "reason": "frontage 60.8 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177140",
+   "reason": "frontage 82.3 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177141",
+   "reason": "frontage 71.5 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012177142",
+   "reason": "frontage 84.2 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012254547",
+   "reason": "frontage 67.6 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012254548",
+   "reason": "frontage 67.3 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012254589",
+   "reason": "frontage 61.3 m from Korte Leidsedwarsstraat"
+  },
+  {
+   "pandId": "0363100012169496",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169562",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172200",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172202",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172203",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172206",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172246",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172250",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172251",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172256",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172257",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174385",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174391",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174394",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239376",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012253915",
+   "alongM": 0,
+   "widthM": 3.91,
+   "eavesM": 12.12,
+   "roofMaxM": 12.15,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172323",
+   "alongM": 5.83,
+   "widthM": 7.74,
+   "eavesM": 10.06,
+   "roofMaxM": 13.31,
+   "storeys3dbag": 4,
+   "builtYear": 1874,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172389",
+   "alongM": 12.29,
+   "widthM": 5.19,
+   "eavesM": 12.41,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

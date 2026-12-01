@@ -1,0 +1,118 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172830",
+   "addresses": [
+    "Korte Leidsedwarsstraat 187",
+    "Korte Leidsedwarsstraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000959598"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177056",
+   "addresses": [
+    "Korte Leidsedwarsstraat 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 197",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000996010"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177130",
+   "addresses": [
+    "Korte Leidsedwarsstraat 195",
+    "Korte Leidsedwarsstraat 199",
+    "Korte Leidsedwarsstraat 201"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000996011"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 201",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000996012"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 195",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001014207"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172904",
+   "addresses": [
+    "Korte Leidsedwarsstraat 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 203-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 379,
+     "bagId": "0363010000714193"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 203-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000714195"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529632,
+     "lngLat": [
+      4.8861759,
+      52.3623426
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "203",
+      "addr:postcode": "1017RB",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "contact:phone": "+31 20 623 2142",
+      "cuisine": "indian",
+      "name": "Mayur",
+      "website": "https://www.mayur.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169783",
+   "addresses": [
+    "Marnixstraat 307A",
+    "Marnixstraat 307B",
+    "Marnixstraat 309A",
+    "Marnixstraat 309B",
+    "Marnixstraat 309C",
+    "Marnixstraat 311C",
+    "Marnixstraat 311D",
+    "Marnixstraat 311A",
+    "Marnixstraat 311B",
+    "Marnixstraat 313A",
+    "Marnixstraat 313B",
+    "Marnixstraat 313C",
+    "Marnixstraat 313D",
+    "Marnixstraat 315A",
+    "Marnixstraat 315B",
+    "Marnixstraat 315C",
+    "Marnixstraat 315D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 307A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000958420"
+    },
+    {
+     "address": "Marnixstraat 309A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000958422"
+    },
+    {
+     "address": "Marnixstraat 309B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000958423"
+    },
+    {
+     "address": "Marnixstraat 309C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000958424"
+    },
+    {
+     "address": "Marnixstraat 311C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000958443"
+    },
+    {
+     "address": "Marnixstraat 311D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000958444"
+    },
+    {
+     "address": "Marnixstraat 313A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000958445"
+    },
+    {
+     "address": "Marnixstraat 313B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000958446"
+    },
+    {
+     "address": "Marnixstraat 313C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000958447"
+    },
+    {
+     "address": "Marnixstraat 313D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000958448"
+    },
+    {
+     "address": "Marnixstraat 315A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000958449"
+    },
+    {
+     "address": "Marnixstraat 315B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000958450"
+    },
+    {
+     "address": "Marnixstraat 315C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000958451"
+    },
+    {
+     "address": "Marnixstraat 315D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000958452"
+    },
+    {
+     "address": "Marnixstraat 311A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010011951701"
+    },
+    {
+     "address": "Marnixstraat 311B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011951702"
+    },
+    {
+     "address": "Marnixstraat 307B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000958421"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253927",
+   "addresses": [
+    "Marnixstraat 317"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 317",
+     "use": "kantoorfunctie",
+     "areaM2": 840,
+     "bagId": "0363010003716764"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

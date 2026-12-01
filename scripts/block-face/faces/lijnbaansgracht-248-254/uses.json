@@ -1,0 +1,133 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172260",
+   "addresses": [
+    "Lijnbaansgracht 248",
+    "Lijnbaansgracht 248B",
+    "Lijnbaansgracht 248A",
+    "Lijnbaansgracht 249",
+    "Lijnbaansgracht 249A",
+    "Lijnbaansgracht 249B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 248",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000724230"
+    },
+    {
+     "address": "Lijnbaansgracht 248B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012122741"
+    },
+    {
+     "address": "Lijnbaansgracht 248A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012122742"
+    },
+    {
+     "address": "Lijnbaansgracht 249A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012122749"
+    },
+    {
+     "address": "Lijnbaansgracht 249B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012122750"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172258",
+   "addresses": [
+    "Lijnbaansgracht 250",
+    "Lijnbaansgracht 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 251-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000996469"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172205",
+   "addresses": [
+    "Lijnbaansgracht 252",
+    "Lijnbaansgracht 253"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 253",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000571508"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172204",
+   "addresses": [
+    "Lijnbaansgracht 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 254-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000724239"
+    },
+    {
+     "address": "Lijnbaansgracht 254-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961265"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036028,
+     "lngLat": [
+      4.8848679,
+      52.3628166
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "254-H",
+      "addr:postcode": "1017RK",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "restaurant",
+      "check_date": "2024-11-17",
+      "name": "Castell",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

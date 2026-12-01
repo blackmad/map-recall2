@@ -1,0 +1,195 @@
+{
+ "street": "Rozengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169825",
+   "addresses": [
+    "Rozengracht 238"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 238",
+     "use": "woonfunctie",
+     "areaM2": 295,
+     "bagId": "0363010000980486"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169826",
+   "addresses": [
+    "Rozengracht 236B",
+    "Rozengracht 236C",
+    "Rozengracht 236D",
+    "Rozengracht 236A",
+    "Rozengracht 236F",
+    "Rozengracht 236E",
+    "Rozengracht 236G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 236B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000797812"
+    },
+    {
+     "address": "Rozengracht 236C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000797813"
+    },
+    {
+     "address": "Rozengracht 236D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000797814"
+    },
+    {
+     "address": "Rozengracht 236A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001171597"
+    },
+    {
+     "address": "Rozengracht 236E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001171603"
+    },
+    {
+     "address": "Rozengracht 236G",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010011211393"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012186296",
+   "addresses": [
+    "Rozengracht 234A",
+    "Rozengracht 234B",
+    "Rozengracht 234C",
+    "Rozengracht 234D",
+    "Rozengracht 234E",
+    "Rozengracht 234F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 234A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001036360"
+    },
+    {
+     "address": "Rozengracht 234B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001036361"
+    },
+    {
+     "address": "Rozengracht 234C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001036362"
+    },
+    {
+     "address": "Rozengracht 234D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001036363"
+    },
+    {
+     "address": "Rozengracht 234E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001036364"
+    },
+    {
+     "address": "Rozengracht 234F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001036365"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169822",
+   "addresses": [
+    "Rozengracht 232A",
+    "Rozengracht 232B",
+    "Rozengracht 232C",
+    "Rozengracht 232D",
+    "Rozengracht 232E",
+    "Rozengracht 232F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 232A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000797798"
+    },
+    {
+     "address": "Rozengracht 232B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000797799"
+    },
+    {
+     "address": "Rozengracht 232C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000797800"
+    },
+    {
+     "address": "Rozengracht 232D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000797801"
+    },
+    {
+     "address": "Rozengracht 232E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000797802"
+    },
+    {
+     "address": "Rozengracht 232F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001172154"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169823",
+   "addresses": [
+    "Rozengracht 230"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rozengracht 230-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000944231"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

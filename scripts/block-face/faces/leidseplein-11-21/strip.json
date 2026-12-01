@@ -1,0 +1,174 @@
+{
+ "face": "leidseplein-11-21",
+ "image": "staging/block-face/leidseplein-11-21/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1380,
+ "height": 1137,
+ "groundNAP": 0.932,
+ "heightM": 28.44,
+ "frame": {
+  "midRD": [
+   120676.67539583334,
+   486353.09483333334
+  ],
+  "uRD": [
+   -0.7959839628198332,
+   -0.605317710738447
+  ],
+  "nRD": [
+   -0.605317710738447,
+   0.7959839628198332
+  ]
+ },
+ "x0M": -15.17,
+ "x1M": 19.32,
+ "date": "2020-04-29",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012169545",
+   "x0M": -15.17,
+   "x1M": -9.44,
+   "px": [
+    0,
+    229
+   ],
+   "date": "2020-04-29",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006711",
+     "timestamp": "2020-04-29T12:13:39.721870Z",
+     "distanceM": 24.1,
+     "obliquityDeg": 3.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006710",
+     "timestamp": "2020-04-29T12:13:38.671930Z",
+     "distanceM": 23.2,
+     "obliquityDeg": 8.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006712",
+     "timestamp": "2020-04-29T12:13:40.666910Z",
+     "distanceM": 24.9,
+     "obliquityDeg": 15.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168742",
+   "x0M": -9.44,
+   "x1M": 7.39,
+   "px": [
+    229,
+    902
+   ],
+   "date": "2020-04-29",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006713",
+     "timestamp": "2020-04-29T12:13:41.576900Z",
+     "distanceM": 23.2,
+     "obliquityDeg": 1.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006712",
+     "timestamp": "2020-04-29T12:13:40.666910Z",
+     "distanceM": 24.4,
+     "obliquityDeg": 11,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006714",
+     "timestamp": "2020-04-29T12:13:42.441870Z",
+     "distanceM": 22.7,
+     "obliquityDeg": 14.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012255075",
+   "x0M": 7.35,
+   "x1M": 19.32,
+   "px": [
+    901,
+    1380
+   ],
+   "date": "2020-04-29",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006716",
+     "timestamp": "2020-04-29T12:13:44.176880Z",
+     "distanceM": 19.7,
+     "obliquityDeg": 3.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006715",
+     "timestamp": "2020-04-29T12:13:43.301850Z",
+     "distanceM": 21.2,
+     "obliquityDeg": 10.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001681_pano_0000_006717",
+     "timestamp": "2020-04-29T12:13:45.106870Z",
+     "distanceM": 18.6,
+     "obliquityDeg": 18.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-21": 3,
+  "2018-05-11": 3,
+  "2021-09-09": 3,
+  "2024-12-11": 1,
+  "2019-01-14": 2,
+  "2020-01-08": 1,
+  "2025-07-14": 2,
+  "2019-05-13": 1,
+  "2020-04-29": 3,
+  "2022-04-22": 1,
+  "2018-05-03": 1,
+  "2016-08-16": 1,
+  "2022-06-22": 1,
+  "2024-12-17": 1,
+  "2021-12-29": 1,
+  "2022-12-15": 0,
+  "2016-08-17": 0,
+  "2018-05-02": 0,
+  "2020-04-24": 0,
+  "2020-08-31": 0,
+  "2022-12-14": 0,
+  "2016-08-15": 0,
+  "2019-01-10": 0,
+  "2023-02-27": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

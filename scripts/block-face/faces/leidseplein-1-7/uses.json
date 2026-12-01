@@ -1,0 +1,241 @@
+{
+ "street": "Leidseplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174479",
+   "addresses": [
+    "Leidseplein 1",
+    "Leidseplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 109",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976853"
+    },
+    {
+     "address": "Leidseplein 1",
+     "use": "winkelfunctie",
+     "areaM2": 349,
+     "bagId": "0363010000721634"
+    },
+    {
+     "address": "Leidseplein 3",
+     "use": "kantoorfunctie",
+     "areaM2": 2817,
+     "bagId": "0363010000976856"
+    },
+    {
+     "address": "Leidsestraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000975616"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310911695,
+     "lngLat": [
+      4.8833697,
+      52.3642698
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "GWK Travelex",
+      "cash_in": "no",
+      "check_date": "2025-05-26",
+      "covered": "no",
+      "indoor": "no",
+      "operator": "GWK Travelex",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1595594893,
+     "lngLat": [
+      4.8833456,
+      52.3643011
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "1-3",
+      "addr:postcode": "1017PR",
+      "addr:street": "Leidseplein",
+      "brand": "Normal",
+      "brand:wikidata": "Q19562429",
+      "name": "Normal",
+      "opening_hours": "Tu-Sa 09:00-21:00; Su,Mo 10:00-21:00",
+      "panoramax": "32c1d6e7-e66d-43b7-8172-d211dcf68614",
+      "shop": "chemist",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459827586,
+     "lngLat": [
+      4.883475,
+      52.3644421
+     ],
+     "tags": {
+      "amenity": "bureau_de_change",
+      "name": "GWK Travelex",
+      "opening_hours": "Mo-Su 10:00-20:00",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12867232892,
+     "lngLat": [
+      4.8833825,
+      52.3642619
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "GWK Travelex",
+      "cash_in": "no",
+      "covered": "no",
+      "indoor": "no",
+      "operator": "GWK Travelex",
+      "source": "survey",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174478",
+   "addresses": [
+    "Leidseplein 5",
+    "Leidseplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidseplein 5-2",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000721641"
+    },
+    {
+     "address": "Leidseplein 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 514,
+     "bagId": "0363010000975601"
+    },
+    {
+     "address": "Leidseplein 5-4",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000975602"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 78-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965845"
+    },
+    {
+     "address": "Leidseplein 5-3",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000961219"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 78-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961235"
+    },
+    {
+     "address": "Leidseplein 7-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961221"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34032821,
+     "lngLat": [
+      4.8835118,
+      52.364178
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017PR",
+      "addr:street": "Leidseplein",
+      "amenity": "fast_food",
+      "brand": "Burger King",
+      "brand:wikidata": "Q177054",
+      "brand:wikipedia": "en:Burger King",
+      "changing_table": "no",
+      "check_date": "2026-03-07",
+      "check_date:opening_hours": "2026-03-07",
+      "cuisine": "burger",
+      "indoor_seating": "yes",
+      "name": "Burger King",
+      "note": "odbl clean: geen copyright op winkelgegevens aangetroffen",
+      "opening_hours": "Mo-We 11:00-23:00; Th 11:00-03:00; Fr-Sa 11:00-04:00; Su 11:00-23:00",
+      "operator": "Burger King",
+      "outdoor_seating": "no",
+      "takeaway": "yes",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "toilets:charge": "1.00 EUR",
+      "toilets:fee": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2138577016,
+     "lngLat": [
+      4.8836566,
+      52.3641394
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69",
+      "addr:postcode": "1017PW",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "name": "Piazzeta Romana",
+      "opening_hours": "Mo-Th 11:30-23:00; Fr-Su 11:30-23:30"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  }
+ ]
+}

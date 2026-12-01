@@ -1,0 +1,344 @@
+{
+ "street": "Spiegelgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177134",
+   "addresses": [
+    "Spiegelgracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 20",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001008577"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177135",
+   "addresses": [
+    "Spiegelgracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 18",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000816304"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172916",
+   "addresses": [
+    "Spiegelgracht 14",
+    "Spiegelgracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000816294"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323982768,
+     "lngLat": [
+      4.8871837,
+      52.3624028
+     ],
+     "tags": {
+      "name": "Peter Donkersloot",
+      "shop": "art"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177053",
+   "addresses": [
+    "Spiegelgracht 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000816289"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323982770,
+     "lngLat": [
+      4.8872673,
+      52.3624334
+     ],
+     "tags": {
+      "name": "Spiegelgracht Jeweliers",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170880",
+   "addresses": [
+    "Spiegelgracht 10D",
+    "Spiegelgracht 10A",
+    "Spiegelgracht 10B",
+    "Spiegelgracht 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 10D",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000816284"
+    },
+    {
+     "address": "Spiegelgracht 10A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000816285"
+    },
+    {
+     "address": "Spiegelgracht 10B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000816286"
+    },
+    {
+     "address": "Spiegelgracht 10C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000946522"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323982769,
+     "lngLat": [
+      4.8873093,
+      52.3624744
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-12",
+      "addr:postcode": "1017JR",
+      "addr:street": "Spiegelgracht",
+      "name": "Tinkerbell",
+      "phone": "+31 20 625 8830",
+      "shop": "toys",
+      "website": "https://www.tinkerbelltoys.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170881",
+   "addresses": [
+    "Spiegelgracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000816279"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170886",
+   "addresses": [
+    "Spiegelgracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000816275"
+    },
+    {
+     "address": "Spiegelgracht 6-O",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000816276"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170892",
+   "addresses": [
+    "Spiegelgracht 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000816270"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036790,
+     "lngLat": [
+      4.887406,
+      52.3626067
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-1",
+      "addr:postcode": "1017JR",
+      "addr:street": "Spiegelgracht",
+      "name": "Health Quest by Joyce",
+      "phone": "+31 20 421 8206",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.healthquest.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170893",
+   "addresses": [
+    "Spiegelgracht 2C",
+    "Spiegelgracht 2D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spiegelgracht 2C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000816266"
+    },
+    {
+     "address": "Spiegelgracht 2D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000816267"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177159",
+   "addresses": [
+    "Spiegelgracht 2A",
+    "Spiegelgracht 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 564",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000785040"
+    },
+    {
+     "address": "Spiegelgracht 2A",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000816264"
+    },
+    {
+     "address": "Spiegelgracht 2B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000816265"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036273,
+     "lngLat": [
+      4.8874786,
+      52.3626789
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2A",
+      "addr:postcode": "1017JR",
+      "addr:street": "Spiegelgracht",
+      "amenity": "language_school",
+      "email": "info@coursdefrancais.nl",
+      "name": "Cours de Français",
+      "phone": "+31 6 12304496",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://coursdefrancais.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3157438947,
+     "lngLat": [
+      4.8875146,
+      52.3627038
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "564",
+      "addr:postcode": "1017KK",
+      "addr:street": "Prinsengracht",
+      "amenity": "fast_food",
+      "cuisine": "sandwich",
+      "name": "Broodje Art",
+      "opening_hours:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

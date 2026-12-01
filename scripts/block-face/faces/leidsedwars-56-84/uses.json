@@ -1,0 +1,437 @@
+{
+ "street": "Korte Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172257",
+   "addresses": [
+    "Korte Leidsedwarsstraat 82",
+    "Korte Leidsedwarsstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 84-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976165"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 82-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000714063"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1144504777,
+     "lngLat": [
+      4.8852388,
+      52.3628158
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "82-84",
+      "addr:postcode": "1017RD",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "alt_name": "Whisky Café L&B",
+      "amenity": "pub",
+      "drink": "whisky",
+      "name": "Whiskycafé L&B",
+      "opening_hours": "Mo-Th 19:00-01:00; Fr-Sa 17:00-03:00; Su 17:00-01:00",
+      "phone": "+31 20 625 2387",
+      "website": "https://lbwhiskyproeverijen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172196",
+   "addresses": [
+    "Korte Leidsedwarsstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 78",
+     "use": "bijeenkomstfunctie,overige gebruiksfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000870901"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172200",
+   "addresses": [
+    "Korte Leidsedwarsstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 76-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000996953"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172202",
+   "addresses": [
+    "Korte Leidsedwarsstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 74-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000996948"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172203",
+   "addresses": [
+    "Korte Leidsedwarsstraat 72",
+    "Korte Leidsedwarsstraat 72A",
+    "Korte Leidsedwarsstraat 72B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000714059"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 72A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085814"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 72B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012085815"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172206",
+   "addresses": [
+    "Korte Leidsedwarsstraat 70",
+    "Korte Leidsedwarsstraat 70B",
+    "Korte Leidsedwarsstraat 70A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000969918"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 70B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076897"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 70A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012076898"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172246",
+   "addresses": [
+    "Korte Leidsedwarsstraat 68B",
+    "Korte Leidsedwarsstraat 68A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 68B",
+     "use": "kantoorfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000714055"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 68A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000714056"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169556",
+   "addresses": [
+    "Korte Leidsedwarsstraat 64",
+    "Korte Leidsedwarsstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 66-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012594529"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 64-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012594528"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 64-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000714048"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730038166,
+     "lngLat": [
+      4.8848844,
+      52.3630585
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64-H",
+      "addr:postcode": "1017RD",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "bar",
+      "name": "Club Hartje",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012239376",
+   "addresses": [
+    "Korte Leidsedwarsstraat 56",
+    "Korte Leidsedwarsstraat 58",
+    "Korte Leidsedwarsstraat 60",
+    "Korte Leidsedwarsstraat 60C",
+    "Korte Leidsedwarsstraat 60A",
+    "Korte Leidsedwarsstraat 60G",
+    "Korte Leidsedwarsstraat 60E",
+    "Korte Leidsedwarsstraat 60D",
+    "Korte Leidsedwarsstraat 60B",
+    "Korte Leidsedwarsstraat 60K",
+    "Korte Leidsedwarsstraat 60F",
+    "Korte Leidsedwarsstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Leidsedwarsstraat 62-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001171412"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 56-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 43,
+     "bagId": "0363010003767009"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 58-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010003767010"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010003767011"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012063184"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012063185"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012063186"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60E",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012063187"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012063188"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012063189"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60K",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012063190"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 60F",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012063191"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 56",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012063156"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 56",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012085117"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 58",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012085118"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 62",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012063155"
+    },
+    {
+     "address": "Korte Leidsedwarsstraat 58",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012599623"
+    }
+   ],
+   "units": 27,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529657,
+     "lngLat": [
+      4.8847519,
+      52.3631367
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58",
+      "addr:postcode": "1017RD",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-06-07",
+      "contact:facebook": "https://www.facebook.com/sherpaamsterdam",
+      "contact:instagram": "https://www.instagram.com/sherparestaurant",
+      "cuisine": "nepalese;tibetan;indian",
+      "name": "Sherpa",
+      "opening_hours": "Mo-Su 16:00-23:00",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "toilets": "yes",
+      "website": "https://www.sherparestaurant.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8335928750,
+     "lngLat": [
+      4.8848274,
+      52.363102
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62",
+      "addr:postcode": "1017RD",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "dutch",
+      "name": "Hollandse Pot",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://dehollandse-pot.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8335928776,
+     "lngLat": [
+      4.8847228,
+      52.363179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56",
+      "addr:postcode": "1017RD",
+      "addr:street": "Korte Leidsedwarsstraat",
+      "amenity": "restaurant",
+      "name": "Burger & Fries 56",
+      "source": "BAG",
+      "source:date": "2021-01-18",
+      "website": "https://www.quandoo.nl/en/place/burger-fries-56-70139?aid=63"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

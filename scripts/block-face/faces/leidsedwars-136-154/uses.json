@@ -1,0 +1,181 @@
+{
+ "street": "Lange Leidsedwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172314",
+   "addresses": [
+    "Lange Leidsedwarsstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000787461"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172318",
+   "addresses": [
+    "Lange Leidsedwarsstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000723152"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172317",
+   "addresses": [
+    "Lange Leidsedwarsstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000723150"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172316",
+   "addresses": [
+    "Lange Leidsedwarsstraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000723146"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172315",
+   "addresses": [
+    "Lange Leidsedwarsstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000723140"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172325",
+   "addresses": [
+    "Lange Leidsedwarsstraat 144B",
+    "Lange Leidsedwarsstraat 144A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 144B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000969206"
+    },
+    {
+     "address": "Lange Leidsedwarsstraat 144A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000963547"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172319",
+   "addresses": [
+    "Lange Leidsedwarsstraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 140-H",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000723127"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172320",
+   "addresses": [
+    "Lange Leidsedwarsstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 138-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010003684222"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1477529651,
+     "lngLat": [
+      4.8852647,
+      52.3634013
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-11-16",
+      "cuisine": "pizza",
+      "indoor_seating": "yes",
+      "name": "Porto Carrara",
+      "outdoor_seating": "yes",
+      "website": "https://www.portocarrara.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172330",
+   "addresses": [
+    "Lange Leidsedwarsstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Leidsedwarsstraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723117"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}
