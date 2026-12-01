@@ -1,5 +1,5 @@
 {
-  "toolchain": "c7fdaab97f17385290e5d03c4649fad37b6b19f8a7904c09b9008bea92ffec4b",
+  "toolchain": "87c0afe7af571667cca10b734fc61051649a8ad8efd283947a9f8c5c2db4258a",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -115,7 +115,7 @@
     "dageraad": "179eb703566c898f23657dc7976e2fb02906a50ea35a6a0baad33eb9e5c65ced",
     "damrak-37": "af6040f6f4f00c187503f211e30918921534cd33bca1aee2791f12b87446a9ef",
     "de-ateliers": "2c7702cccd3d44ae080a08c5bd3a16d4a7bbd9d57b79c98f270d750edbcafbaf",
-    "de-balie": "2e9ba667aacf035a8a884284aa9d188975a11bcc64a04d87019e62c047a13737",
+    "de-balie": "28ba48412a860ace30c12dacc8a7e51639d9c34bb256def9b3fae19969021700",
     "de-bazel": "152ee0ccd86fc44365d8b0b19b2a7043f5f435c9d5a1e2214d4f9e2565ed6da7",
     "de-beurs-van-berlage": "7b81a60b2043054ec70f4119bc8d77977892d2a289141c12e91cd39d314e5aaf",
     "de-bijenkorf": "e7c82e7dbcdbcad3247c1e8fe8a3376f7fa884d1b7204145d0e23831868f25f9",
@@ -418,7 +418,7 @@
     "pakhuis-afrika": "c67c7507da7281ca8429336be9f345647dbc0c412b7e3bfd6846404227423183",
     "pakhuis-australie": "22b0d7b883295200e2bdb6c36164a777e41cf53a4f7b5ebbcfd7fbbc4b588a52",
     "pakhuis-de-zwijger": "6ee8be52e5b5a7e45d2ab0e20a3000bcff046c94e474f1ae8dfea07576bd76ae",
-    "palace-on-the-dam": "26ee3ecb625581154149ffa15d3fbde9289f60d2c8fcf9b9e33905b93d60f754",
+    "palace-on-the-dam": "4d431ad8535ef66ec3d0148a389c729a8c4b80fd90b40ef114520dd6e4832009",
     "panamalaan-10": "7dd48aa7b6fa2c772a6982d7764d80d34fd1f60ace4001ecdae217038cbf18a6",
     "paradiso": "bc8059cfa139be4dba4ddbea7e053fb8c15e162a77e9dac1e5a9e14eb09c74bf",
     "park-centraal-stadhouderskade": "a8fa2b016eb13a2dbd56701b9fcf3cb19d555cc776fa784985c31ad8be4af098",
@@ -491,7 +491,7 @@
     "sexmuseum-venustempel": "389f3e0aba5204f56109313a3218d0a995694d5cad35c9a84a312b03c8fe66d8",
     "shell-technology-centre": "06dcef3c012384eff9aa34dd5f688faae297a5dda66162f15f79294efeb180d1",
     "silodam": "12bfa0537b54d55ec4a662e397429ddc64ab04f9c588fbf97c48b6df30c49445",
-    "singelkerk": "43cc723702adcf8a1d380db8f7e35fe19aa6d04879d62be299f548d3bf6b3a8d",
+    "singelkerk": "9c460830ada93e013382d632965c4d38420e426d7de742fb09365b19cf07a481",
     "sint-agneskerk": "a5904e3be505cfa49b67ea861596ef7dd682c03a5a1bacda3afea32214a4baf7",
     "sint-jorishof": "5e7445a97e6efbfb0418be32ecb8349e1b90b068dcb940c4dd9d06113ded16a0",
     "sint-nicolaas": "3f924c536db17610227b3381b65d62dc166927a4df5082dc6d429eca398f79bd",

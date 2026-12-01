@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## De Balie, the Singelkerk strip and the palace pilasters (2026-12-02)
+
+- **Lane landmark-r6 (e5d55684c6, b2cd01e253, fb1ae51179):**
+  - De Balie (`theater-builders.ts`): front re-laid from rectified panoramas (50 px/m): five centre bays 3.8 m apart, two projecting pavilions, rectangular mullioned windows in stone surrounds under segmental relieving arches with keystones, cornice on brackets at 12.3 m (was 10.6), steep slate mansard with three dormers. Glass #2c3033. `window-mismatch-spec` baseline 9 → 10 (pavilion and gable windows really differ).
+  - Singelkerk: the reported "Singel 454" gap was the church pand's own 2.1 m strip on the Singel, painted in church plaster. It now draws a cream stucco ground with the arched door and fanlight, then brick. The opening-wall allow-list entry moved between categories (7/1/9 → 6/0/11, total 17 unchanged; positions shift ~1 cm on re-export), accepted.
+  - Royal Palace: outer-front pilasters on their own palette name (`greyBrick`) #7e7569 against sandstone #897f71 (photo step 5–7 %); courtyard pilasters stay sandstone (z-fighting).
+- **Left:** Westerkerk needs its `stone` split (dark tower quoins vs pale nave) before tagging; Nieuwe Kerk, Krasnapolsky and Munttoren need hand-picked front edges and better-lit crops.
+
 ## Landmark tone round 3 (2026-12-02)
 
 - **Lane landmark-tone3 (41fcebf3e1, 6e54da65dc):** colours from rectified data.amsterdam.nl panoramas against a white reference, checked in game at each panorama's camera.

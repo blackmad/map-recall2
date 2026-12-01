@@ -20,36 +20,64 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   box(0,13.6,z,width+.4,.35,.7,'white');text('KLEINE KOMEDIE',0,4.3,z+.45,.22,'red');
   for(const x of [-width*.29,0,width*.29]){box(x,3.4,z+.5,2.8,.15,1.6,'glass');box(x,3.5,z+.5,2.9,.09,1.7,'frame');}
  }else if(id==='de-balie'){
-  // Former Huis van Bewaring court building (1890s Dutch Renaissance Revival), read from the
-  // east panorama: red-brown brick walls and stepped gables with cream sandstone dressings (bands,
-  // window surrounds, portal, gable copings), two storeys over a barred basement, seven axes (wide
-  // mullioned pavilion bays at both ends, five regular bays, central arched portal), a crowning
-  // cornice, two stepped gables, a steep slate roof with three dormers. The walls and gables were
-  // drawn in `stone` until lane landmark-tone3-20261202 (the model read as a pale stone block; the
-  // rectified fronts show brick on every date), now `brick`.
-  const wd=width*.98,zf=depth*.49,eave=10.6,s='stone' as C,brick='brick' as C;
+  // Former Huis van Bewaring court building (1890s Dutch Renaissance Revival). Lane landmark-r6-20261202 re-laid the front
+  // from the rectified data.amsterdam.nl panoramas (CC BY 4.0; artifacts/landmark-tone3/fronts/de-balie2, 50 px/m on the
+  // BAG front 0363100012168684, ground ~0.5 m above the crop datum): red-brown brick, two tall storeys over a basement,
+  // a 5-bay centre block (bays 3.65 m apart on the photo's 18.9 m) between two 6.6 m pavilions with stepped gables.
+  // Every window is RECTANGULAR (stone surround, stone mullion and transom: two lights in the centre bays, three in the
+  // pavilions) under a segmental brick relieving arch with stone voussoirs and keystone; the pavilion arches are wider
+  // and fuller. Stone bands at the basement top and under the upper windows, a bracketed cornice at 12.1-12.4 m, a steep
+  // slate mansard with three pointed dormers and chimneys, a pedimented central portal. Measured heights (ground-relative):
+  // ground windows 2.3-5.5, upper 7.1-10.3, centre arches to 6.2 / 10.9, pavilion arches to 11.5, gable apex ~18.7.
+  // Before this lane the builder drew round-headed dark holes and a 10.6 m eave (the photo's cornice is at 12.3 m).
+  // Walls and gables were `stone` until lane landmark-tone3-20261202, now `brick`.
+  const wd=width*.98,zf=depth*.49,eave=12.3,s='stone' as C,brick='brick' as C,pane='glass' as C;
   box(0,0,0,wd,eave,depth*.98,brick);
-  for(const y of [1.1,5.3])box(0,y,zf+.12,wd+.2,.3,.24,s);box(0,eave-.5,zf+.22,wd+.4,.55,.44,s);box(0,0,zf+.07,wd+.1,1.1,.14,'concrete');
-  // Roof: pavilion gable roofs run back; the central hip is a prism whose ridge runs along the front.
-  const rd=depth*.98,ridgeH=14.3,hipHalf=rd/2;
-  for(const x of [-13.2,13.2]){const g=new T.Shape();g.moveTo(-3.3,0);g.lineTo(3.3,0);g.lineTo(0,5.7);g.closePath();add(new T.ExtrudeGeometry(g,{depth:rd,bevelEnabled:false}),'slate',x,eave,-rd/2);}
-  {const p=new T.Shape();p.moveTo(-hipHalf,0);p.lineTo(hipHalf,0);p.lineTo(hipHalf-6,ridgeH-eave);p.lineTo(-hipHalf+6,ridgeH-eave);p.closePath();const g=new T.ExtrudeGeometry(p,{depth:20.2,bevelEnabled:false});g.translate(0,0,-10.1);g.rotateY(Math.PI/2);add(g,'slate',0,eave,0);}
-  const axes=[-8.2,-4.4,0,3.9,7.8];
-  const row=(x:number,wide:boolean)=>{const ww=wide?4.4:2.5;
-   win(x,1.7,zf+.1,ww,3.1,true);win(x,6.2,zf+.1,ww,3.4,true);
-   box(x,.35,zf+.16,wide?3:1.6,.6,.1,'dark');};
-  row(-13.4,true);row(13.1,true);
-  for(const x of axes){if(x!==0)row(x,false);else{win(0,6.2,zf+.1,2.5,3.4,true);}}
-  // Central portal with small pediment and name plate
-  box(0,0,zf+.3,4.2,4.6,.5,s);arch(0,.9,zf+.56,2.5,3.4,'dark');box(0,4.5,zf+.35,4.8,.35,.8,s);gable(0,4.85,zf+.55,4.8,1.2,.5,s);
-  box(0,5.3,zf+.85,3.4,.55,.1,'dark');text('DE BALIE',0,5.33,zf+.93,.09,'white');
-  // Stepped Dutch-Renaissance gables above the pavilion bays
-  for(const x of [-13.2,13.2]){const g=new T.Shape(),pts:[number,number][]=[[3.3,0],[3.3,.8],[2.7,1.4],[2.7,2.4],[2.0,3.0],[2.0,3.9],[1.3,4.5],[1.3,5.3],[.6,5.9],[.6,6.7],[0,7.3]];
+  // Pavilions project 0.25 m; their wall runs up to the gable foot.
+  for(const x of [-13.2,13.2])box(x,0,zf+.12,6.6,eave+.4,.25,brick);
+  const zw=(x:number)=>Math.abs(x)>9.8?zf+.25:zf;
+  // Plinth (basement) with barred basement lights, water-table band, sill band under the upper storey, cornice.
+  box(0,0,zf+.2,wd+.1,1.9,.4,'concrete');box(0,1.9,zf+.28,wd+.2,.22,.44,s);
+  box(0,6.75,zf+.33,wd+.3,.24,.32,s);
+  // Cornice: frieze, modillions, corona.
+  box(0,eave-.55,zf+.2,19.8,.3,.4,s);for(let x=-9.5;x<=9.5;x+=.95)box(x,eave-.25,zf+.33,.16,.22,.42,s);box(0,eave-.03,zf+.32,19.3,.34,.7,s);
+  for(const x of [-13.2,13.2])box(x,eave-.1,zf+.4,7.1,.5,.5,s);
+  // Roof: pavilion gable roofs run back; the centre block carries a steep slate mansard (photo: 60 deg slope, dormers on it).
+  const rd=depth*.98;
+  for(const x of [-13.2,13.2]){const g=new T.Shape();g.moveTo(-3.3,0);g.lineTo(3.3,0);g.lineTo(0,6.1);g.closePath();add(new T.ExtrudeGeometry(g,{depth:rd,bevelEnabled:false}),'slate',x,eave,-rd/2);}
+  {const hh=rd/2,p=new T.Shape();p.moveTo(-hh,0);p.lineTo(hh,0);p.lineTo(hh-2.3,3.8);p.lineTo(-hh+2.3,3.8);p.closePath();const g=new T.ExtrudeGeometry(p,{depth:19.8,bevelEnabled:false});g.translate(0,0,-9.9);g.rotateY(Math.PI/2);add(g,'slate',0,eave,0);}
+  // A segmental relieving arch ring (stone-edged brick on the photo) with voussoir blocks and a keystone.
+  const ring=(x:number,y:number,z:number,span:number,rise:number,t:number)=>{const R=(span*span/4+rise*rise)/(2*rise),cy=rise-R,th=Math.asin(Math.min(1,(span/2)/R)),a0=Math.PI/2-th,a1=Math.PI/2+th,sh=new T.Shape();
+   sh.moveTo(Math.cos(a0)*R,cy+Math.sin(a0)*R);sh.absarc(0,cy,R,a0,a1,false);sh.lineTo(Math.cos(a1)*(R-t),cy+Math.sin(a1)*(R-t));sh.absarc(0,cy,R-t,a1,a0,true);sh.closePath();
+   add(new T.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:false,curveSegments:10}),brick,x,y,z);
+   for(let k=0;k<=6;k++){const a=a0+(a1-a0)*k/6,g=new T.BoxGeometry(k===3?.34:.22,t+(k===3?.22:.08),.22);g.rotateZ(a-Math.PI/2);add(g,s,x+Math.cos(a)*(R-t/2),y+cy+Math.sin(a)*(R-t/2),z+.07);}};
+  // A rectangular mullioned window: stone surround, dark-glass lights, stone mullions and transom, stone sill and lintel.
+  const window=(x:number,y0:number,y1:number,w:number,lights:number,z:number)=>{const h=y1-y0,tr=y1-h*.3;
+   box(x,y0,z+.04,w,h,.06,pane);for(const sg of [-1,1])box(x+sg*(w/2+.08),y0-.08,z+.08,.16,h+.2,.16,s);
+   for(let k=1;k<lights;k++)box(x-w/2+w*k/lights,y0,z+.18,.12,h,.1,s);box(x,tr,z+.18,w,.12,.1,s);
+   if(y0<6)box(x,y0-.2,z+.08,w+.5,.14,.32,s);box(x,y1+.05,z+.08,w+.55,.2,.24,s);};
+  const bays=[-7.6,-3.8,0,3.8,7.6];
+  for(const x of bays){
+   window(x,7.1,10.3,2.0,2,zf+.02);ring(x,10.25,zf+.02,2.5,.62,.42);
+   if(x!==0){window(x,2.3,5.5,2.0,2,zf+.02);ring(x,5.55,zf+.02,2.5,.6,.42);box(x,.45,zf+.42,1.4,.55,.1,'dark');}}
+  for(const x of [-13.2,13.2]){const z=zw(x)+.02;
+   window(x,7.1,10.3,3.0,3,z);ring(x,10.3,z,3.6,.95,.5);
+   window(x,2.3,5.5,3.0,3,z);ring(x,5.55,z,3.6,.9,.5);box(x,.45,zf+.42,2.4,.55,.1,'dark');}
+  // Wall anchors (the dark wrought-iron fleurs between the bays at both arch levels).
+  for(const x of [-11.6,-9.5,-5.7,-1.9,1.9,5.7,9.5,11.6])for(const y of [6.2,10.95]){box(x,y,zw(x)+.04,.1,.55,.06,'dark');box(x,y+.2,zw(x)+.04,.38,.1,.06,'dark');}
+  // Central portal: pilasters, entablature with the name plate, pediment; arched door in the stone frame.
+  box(0,0,zf+.3,3.4,4.6,.5,s);arch(0,.0,zf+.56,1.9,3.7,'dark');for(const x of [-1.3,1.3])box(x,0,zf+.58,.4,4.6,.2,s);
+  box(0,4.6,zf+.35,3.6,.65,.8,s);box(0,4.7,zf+.76,2.8,.42,.06,'dark');text('DE BALIE',0,4.72,zf+.8,.07,'white');box(0,5.25,zf+.35,3.9,.18,.85,s);gable(0,5.43,zf+.5,3.9,1.1,.6,s);
+  // Stepped Dutch-Renaissance gables above the pavilions (apex ~6.3 m over the eave, stone copings on each step).
+  for(const x of [-13.2,13.2]){const z=zw(x),g=new T.Shape(),pts:[number,number][]=[[3.3,0],[3.3,.9],[2.7,1.5],[2.7,2.5],[2.0,3.1],[2.0,4.0],[1.3,4.6],[1.3,5.4],[.6,5.9],[.6,6.3],[0,6.6]];
    g.moveTo(3.3,0);for(const [px,py] of pts.slice(1))g.lineTo(px,py);for(const [px,py] of pts.slice(1,-1).reverse())g.lineTo(-px,py);g.lineTo(-3.3,0);g.closePath();
-   add(new T.ExtrudeGeometry(g,{depth:.7,bevelEnabled:false}),brick,x,eave,zf-.2);
-   win(x,eave+.8,zf+.55,1.2,2.2,true);add(new T.CylinderGeometry(.45,.45,.12,10).rotateX(Math.PI/2),'dark',x,eave+4.2,zf+.55);
-   box(x,eave+7.2,zf+.2,.35,1.3,.35,s);box(x,eave+8.4,zf+.2,.08,.9,.08,'dark');}
-  // Three dormers on the central hip
-  for(const x of [-6,0,6]){const z=zf-2.3;box(x,eave+1.3,z,1.5,1.9,1.1,s);box(x,eave+1.7,z+.56,.9,1.2,.08,'dark');gable(x,eave+3.2,z,1.9,.9,1.2,'slate');}
+   add(new T.ExtrudeGeometry(g,{depth:.7,bevelEnabled:false}),brick,x,eave,z-.45);
+   for(let k=1;k<pts.length-1;k+=2)for(const sg of [1,-1]){const [px,py]=pts[k];box(x+sg*(px-.3),eave+py-.12,z+.27,.75,.2,.16,s);}
+   window(x,eave+.75,eave+2.25,1.0,2,z+.27);
+   add(new T.CylinderGeometry(.42,.42,.12,12).rotateX(Math.PI/2),s,x,eave+3.4,z+.3);
+   box(x,eave+6.5,z-.1,.4,1.3,.4,s);box(x,eave+7.8,z-.1,.08,1.0,.08,'dark');}
+  // Three pointed dormers on the mansard and the chimney stacks.
+  for(const x of [-5.4,0,5.4]){const z=zf-1.1;box(x,eave+.8,z,1.3,1.6,1.1,s);box(x,eave+1.05,z+.56,.75,1.1,.08,pane);gable(x,eave+2.4,z,1.5,1.1,1.2,'slate');}
+  for(const x of [-7.2,-1.3,1.8,7.9])box(x,eave+2.6,zf-3.6,.6,2.2,.6,brick);
  }else throw new Error(`No theatre builder for ${id}`);
 }
