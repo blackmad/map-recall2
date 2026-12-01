@@ -72,11 +72,11 @@ export function drawnGrounds(fc: any[], report: any, plots: {pandId: string; des
 export function drawnSouterrains(intent: BlockFaceIntent, report: any, plots: {pandId: string; design: string}[]): DrawnSouterrain[] {
   const houses = houseIntents(intent);
   return plots.map((p, i) => {
-    const f = (houses[i]?.fronts?.[0] ?? {}) as {souterrain?: boolean; basement?: string; storeys?: number};
+    const f = (houses[i]?.fronts?.[0] ?? {}) as {souterrain?: boolean; basement?: string; storeys?: number; basementDoor?: number};
     const pp = (report.perPand ?? []).find((x: any) => x.pand === p.pandId || p.pandId.endsWith(x.pand));
     const sh: number[] = pp?.fronts?.[0]?.storeyHeightsM ?? pp?.storeyHeightsM ?? [];
     const basement = f.basement && f.basement !== 'none' && sh.length > (f.storeys ?? sh.length) ? sh[0] : null;
-    return {pandId: p.pandId, design: p.design, souterrain: f.souterrain === true && !!basement, basementM: basement};
+    return {pandId: p.pandId, design: p.design, souterrain: f.souterrain === true && !!basement, basementM: basement, ...(f.basementDoor !== undefined ? {baseDoor: true} : {})};
   });
 }
 
@@ -118,4 +118,9 @@ export function skyRoofFromStrip(raw: Raw, a: {plots: {pandId: string; px: [numb
   const img = {rgb: raw.rgb, width: raw.width, height: raw.height, ppm: a.ppm, topM: raw.height / a.ppm};
   const bands = a.plots.map(p => ({pandId: p.pandId, ...skyBand(img, p.px[0], p.px[1], p.eavesM, isLeaf)}));
   return flatRoofFromSky(a.fd, bands, a.notes);
+}
+
+/** Whether any design draws a souterrain (the foot read's gate: a face without one keeps its entrances). */
+export function hasSouterrain(fd: FaceDesigns): boolean {
+  return fd.designs.some(d => (d.design ? d.design.fronts as unknown as Record<string, unknown>[] : Object.values(d.type?.grounds ?? {}) as Record<string, unknown>[]).some(g => g.souterrain === true && g.basement !== 'none'));
 }

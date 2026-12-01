@@ -18,7 +18,7 @@ import sharp from 'sharp';
 import {NodeIO} from '@gltf-transform/core';
 import {KHRMeshQuantization} from '@gltf-transform/extensions';
 import {renderModels, closeRenderer} from '../building-recipes/render.ts';
-import {compare, measureFacade, type FacadeInventory, type MaterialSoup} from '../../src/canalRecall/landmarks/facadeCompare.ts';
+import {compare, frontDepthOf, measureFacade, type FacadeInventory, type MaterialSoup} from '../../src/canalRecall/landmarks/facadeCompare.ts';
 import {houseIntents, validateBlockFace, type BlockFaceIntent} from '../../src/canalRecall/blockFace/intent.ts';
 import {measureWallColour, toHex} from '../../src/canalRecall/blockFace/wallColour.ts';
 import {compareBands, countBands, groundStoreysOf, type FrontBands} from '../../src/canalRecall/blockFace/openingCount.ts';
@@ -27,6 +27,9 @@ import {lowFrontFootMaxM, runFootOffset} from '../../src/canalRecall/blockFace/s
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Materials of the facade plane (chunkSoup names: the material slot). */
+const WALL_PLANE: ReadonlySet<string> = new Set(['brick', 'glass', 'paint', 'plaster', 'stucco', 'wall']);
 
 async function chunkSoup(file: string): Promise<MaterialSoup> {
   const doc = await new NodeIO().registerExtensions([KHRMeshQuantization]).read(file);
@@ -113,7 +116,9 @@ export async function reviewFace(faceId: string, glbOverride?: string, label?: s
   const soup = await chunkSoup(glb), resolved = houseIntents(face);
   const fc = face.houses.map((h, i) => {
     const s = strip.spans[i], span: [number, number] = [s.x0M + 0.05, s.x1M - 0.05];
-    const inv: FacadeInventory = {name: h.pandId.slice(-6), bearing: 180, span, depthBand: 3, openings: ['glass'], ...(h.rhythm.photoGables !== undefined ? {gables: h.rhythm.photoGables} : {})};
+    // The band is measured from the wall and glass plane, not every vertex: a stoop and its rails stand out to 3 m.
+    const frontDepth = frontDepthOf(soup, {bearing: 180, span}, WALL_PLANE);
+    const inv: FacadeInventory = {name: h.pandId.slice(-6), bearing: 180, span, depthBand: 3, openings: ['glass'], ...(frontDepth !== undefined ? {frontDepth} : {}), ...(h.rhythm.photoGables !== undefined ? {gables: h.rhythm.photoGables} : {})};
     const m = measureFacade(soup, inv), every = measureFacade(soup, {...inv, openings: ['glass', 'door']});
     const fronts = frontBands(resolved[i].fronts, report.perPand[i], span[1] - span[0]);
     const bands = countBands(m.openings, every.openings, fronts);

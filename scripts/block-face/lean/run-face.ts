@@ -41,7 +41,10 @@ import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/l
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {measureSplits, readRaw} from './windowSize.ts';
-import {settleFromRound, skyRoofFromStrip} from './openingRows.ts';
+import {hasSouterrain, settleFromRound, skyRoofFromStrip} from './openingRows.ts';
+import {footRead} from './foot-read.ts';
+import {settleEntrances} from '../../../src/canalRecall/blockFace/lean/entrance.ts';
+import {whiteCornices} from '../../../src/canalRecall/blockFace/lean/cornice.ts';
 import {courseStoreysTowardPhoto} from '../../../src/canalRecall/blockFace/lean/courseWall.ts';
 
 export {leanContinuity};
@@ -202,9 +205,23 @@ export async function runFace(face: string, o: RunOptions = {}) {
       for (const x of sout.settled.filter(y => y.mode === 'skip')) schemaLimits.push({component: 'souterrain', what: `read, not drawn: ${x.design}: ${x.receipt}`});
       // The roof over a plain cornice (skyRoof.ts): flat where the strip shows sky over the eaves and the front read says so.
       const frNotes = new Map(((state.stages.frontRead?.notes ?? []) as string[]).map(n => { const m = /^(\d+): (.*)$/s.exec(n); return m && ff.plots[+m[1] - 1] ? [ff.plots[+m[1] - 1].pandId, m[2]] as const : null; }).filter(x => x !== null));
-      const skyRoofs = skyRoofFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM})), ppm: ff.pixelsPerMetre, fd, notes: frNotes});
+      // On the sky band alone: none of the 8 first-batch faces' plain cornice designs qualifies (dormers, mansards or a
+      // stated roof form), koninginneweg-5-13 plots 4-5 do.
+      const eavesUse = (p: typeof ff.plots[number]) => rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM;
+      const skyRoofs = skyRoofFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesUse(p)})), ppm: ff.pixelsPerMetre, fd, notes: 'sky'});
       if (skyRoofs.length) state.stages.skyRoof = skyRoofs;
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length) {
+      // A white cornice the front read names (cornice.ts) and, on a face with a souterrain, each plot's entrance and base
+      // from the foot read (foot-read.ts, entrance.ts); a door off a short stoop is read, not drawn (a schema limit).
+      const cornices = whiteCornices(fd, frNotes);
+      if (cornices.length) state.stages.whiteCornice = cornices;
+      let entrances: ReturnType<typeof settleEntrances> = [];
+      if (hasSouterrain(fd)) {
+        const foot = await footRead(ff, {ledgerFace});
+        entrances = settleEntrances(fd, foot.plots, new Map(ff.plots.map(p => [p.pandId, eavesUse(p)])));
+        state.stages.entrances = {error: foot.error, tokens: foot.usage.total, settled: entrances};
+        for (const e of entrances.filter(x => x.mode === 'read-not-drawn')) schemaLimits.push({component: 'stoop', what: e.receipt});
+      }
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}; recompiling`);

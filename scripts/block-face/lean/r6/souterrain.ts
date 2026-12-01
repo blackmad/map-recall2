@@ -11,9 +11,12 @@
  *        [--windows] settle window size on the first render and recompile (run-face's round r0w; for a source round that
  *        predates windowSize.ts)
  *        [--wall-relative] a design's wall moved to stand to its neighbours as in the strip (wallRelative.ts; the cast cancels)
- *        [--round=souterrain]
+ *        [--round=souterrain] [--before=<round dir for the before pane>] [--sheet-suffix=-v2]
  * The roof over a plain cornice is settled from the strip and the front read's note (skyRoof.ts) on every run;
- *        [--sky-roof] on the strip's sky band alone (a face whose reviewer named the roof: koninginneweg-5-13 plots 4-5)
+ *        on the strip's sky band (no roof 0.6-2.2 m over every plot's eaves; none of the 8 first-batch faces' plain cornice
+ *        designs qualifies), or [--sky-roof=note] only where the front read's note names a flat roof;
+ *        the white cornice the front read names (cornice.ts), and on a face with a souterrain the foot read's entrances
+ *        and bases (foot-read.ts, entrance.ts)
  *
  * Writes artifacts/lean-faces/<face>/<round> (the round, verdict.json) and artifacts/souterrain-stoop/<face>/
  * (judge-overview.jpg, before-after.jpg: strip | before | after, and before-after-foot.jpg: the lower 6 m enlarged).
@@ -28,6 +31,10 @@ import {judgeFace, judgeImages} from '../judge.ts';
 import {readRaw} from '../windowSize.ts';
 import {settleFromRound, skyRoofFromStrip} from '../openingRows.ts';
 import {relativeWalls, scaleBrick} from '../../../../src/canalRecall/blockFace/lean/wallRelative.ts';
+import {settleEntrances} from '../../../../src/canalRecall/blockFace/lean/entrance.ts';
+import {whiteCornices} from '../../../../src/canalRecall/blockFace/lean/cornice.ts';
+import {footRead} from '../foot-read.ts';
+import {hasSouterrain} from '../openingRows.ts';
 import {settleFaceWindows} from '../../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {designsFromIntent, expandToIntent} from '../../../../src/canalRecall/blockFace/lean/designs.ts';
 import {wallTowardPhoto} from '../../../../src/canalRecall/blockFace/lean/selfCheck.ts';
@@ -38,7 +45,7 @@ import type {JudgeAnswer} from '../../../../src/canalRecall/blockFace/lean/judge
 import {readLedger} from '../../../lib/modelCall.ts';
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
-const face = arg('face')!, from = arg('from')!, account = arg('account') ?? `${face}#st`, round = arg('round') ?? 'souterrain';
+const face = arg('face')!, from = arg('from')!, before = arg('before') ?? from, suffix = arg('sheet-suffix') ?? '', account = arg('account') ?? `${face}#st`, round = arg('round') ?? 'souterrain';
 const ledger0 = readLedger().length;
 const ff = await faceFacts(face);
 const fr = await frontRead(ff, {model: 'claude-sonnet-5-5', ledgerFace: account, faceCapTokens: 1});
@@ -64,9 +71,19 @@ for (const p of rows.plots) console.log(`  ${p.pandId.slice(-6)} ${p.design}: ${
 for (const d of rows.designs) console.log(`  ${d.design}: ${d.souterrain ? `souterrain floor ${d.souterrain.floorM} m` : d.souterrain === false ? 'no souterrain' : 'no consensus'} (${d.souterrainPlots}/${d.voters} voting, ${d.read} read)`);
 for (const s of settled) console.log(`  ${s.design} ${s.mode}: ${s.receipt}`);
 const notes = new Map((fr.answer?.plots ?? []).filter(p => ff.plots[p.n - 1]).map(p => [ff.plots[p.n - 1].pandId, p.note] as const));
-const skyRoofs = skyRoofFromStrip(raw, {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesOf(p.pandId)})), ppm: ff.pixelsPerMetre, fd, notes: process.argv.includes('--sky-roof') ? 'sky' : notes});
+const skyRoofs = skyRoofFromStrip(raw, {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesOf(p.pandId)})), ppm: ff.pixelsPerMetre, fd, notes: process.argv.includes('--sky-roof=note') ? notes : 'sky'});
 for (const s of skyRoofs) console.log(`  ${s.design} roof: ${s.receipt}`);
-let changed = settled.some(s => s.mode !== 'skip') || skyRoofs.length > 0;
+const cornices = whiteCornices(fd, notes);
+for (const c of cornices) console.log(`  ${c.design} cornice: ${c.receipt}`);
+// The entrance and base per plot (entrance.ts): a foot read, only on a face that draws a souterrain.
+let entrances: ReturnType<typeof settleEntrances> = [];
+if (hasSouterrain(fd)) {
+  const foot = await footRead(ff, {ledgerFace: account});
+  if (foot.error) console.log(`${face}: foot read failed (${foot.error}); entrances not settled`);
+  entrances = settleEntrances(fd, foot.plots, new Map(ff.plots.map(p => [p.pandId, eavesOf(p.pandId)])));
+  for (const e of entrances) console.log(`  ${e.pandId.slice(-6)} entrance ${e.mode}: ${e.receipt}`);
+}
+let changed = settled.some(s => s.mode !== 'skip') || skyRoofs.length > 0 || cornices.length > 0 || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn');
 
 let intent = expandToIntent(fd);
 intent.continuity = intent0.continuity;
@@ -157,20 +174,20 @@ const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts
 const v = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: run.checks, judge: samples, exposure: run.exposure, colourRatios: run.colour.ratios, parapetPlots,
   eaves: run.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
 const tokens = readLedger().slice(ledger0).filter(r => !r.cached).reduce((s, r) => s + r.usage.total, 0);
-fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, souterrain: settled, skyRoofs, windows, wallRelative: relative, rows, wallPatched: patched, judge: samples, tokens}, null, 1) + '\n');
+fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, souterrain: settled, skyRoofs, cornices, entrances, windows, wallRelative: relative, rows, wallPatched: patched, judge: samples, tokens}, null, 1) + '\n');
 console.log(`${face}: ${v.verdict} (${judgeNote})${v.holds.length ? `\n  holds: ${v.holds.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ')}` : ''}\n  repairs: ${v.repairs.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ') || '-'}\n  tokens ${tokens}`);
 
 // Sheets: the overview (photo over model), strip | before | after, and the lower storeys enlarged.
 const out = path.join('artifacts/souterrain-stoop', face);
 fs.mkdirSync(out, {recursive: true});
-if (fs.existsSync(path.join(run.dir, 'judge-overview.jpg'))) fs.copyFileSync(path.join(run.dir, 'judge-overview.jpg'), path.join(out, 'judge-overview.jpg'));
+if (fs.existsSync(path.join(run.dir, 'judge-overview.jpg'))) fs.copyFileSync(path.join(run.dir, 'judge-overview.jpg'), path.join(out, `judge-overview${suffix}.jpg`));
 const W = ff.strip.width, H = ff.strip.height, img = async (f: string) => sharp(f).resize(W, H, {fit: 'fill'}).removeAlpha().png().toBuffer();
 const label = (t: string, w = W) => Buffer.from(`<svg width="${w}" height="32"><rect width="100%" height="32" fill="#1f2328"/><text x="8" y="23" font-size="20" font-family="Helvetica" fill="#fff">${t}</text></svg>`);
-const panes: [string, Buffer][] = [[`${face}: strip (photo)`, await img(ff.strip.image)], [`before: ${from}`, await img(path.join(from, 'review', 'model-ortho.png'))], [`after: ${run.dir}`, await img(run.modelOrtho)]];
+const panes: [string, Buffer][] = [[`${face}: strip (photo)`, await img(ff.strip.image)], [`before: ${before}`, await img(path.join(before, 'review', 'model-ortho.png'))], [`after: ${run.dir}`, await img(run.modelOrtho)]];
 await sharp({create: {width: W, height: 3 * (H + 32), channels: 3, background: {r: 246, g: 247, b: 248}}})
-  .composite(panes.flatMap(([t, b], k) => [{input: label(t), left: 0, top: k * (H + 32)}, {input: b, left: 0, top: k * (H + 32) + 32}])).jpeg({quality: 86}).toFile(path.join(out, 'before-after.jpg'));
+  .composite(panes.flatMap(([t, b], k) => [{input: label(t), left: 0, top: k * (H + 32)}, {input: b, left: 0, top: k * (H + 32) + 32}])).jpeg({quality: 86}).toFile(path.join(out, `before-after${suffix}.jpg`));
 // The foot: the lower 6 m (souterrain, bel-etage, stoop) of each pane, twice the size.
 const footH = Math.min(H, Math.round(6 * ff.pixelsPerMetre)), crop = async (b: Buffer) => sharp(b).extract({left: 0, top: H - footH, width: W, height: footH}).resize(W * 2, footH * 2).png().toBuffer();
 await sharp({create: {width: W * 2, height: 3 * (footH * 2 + 32), channels: 3, background: {r: 246, g: 247, b: 248}}})
-  .composite((await Promise.all(panes.map(async ([t, b], k) => [{input: label(`${t} (lower 6 m)`, W * 2), left: 0, top: k * (footH * 2 + 32)}, {input: await crop(b), left: 0, top: k * (footH * 2 + 32) + 32}]))).flat()).jpeg({quality: 86}).toFile(path.join(out, 'before-after-foot.jpg'));
-console.log(path.join(out, 'before-after.jpg'));
+  .composite((await Promise.all(panes.map(async ([t, b], k) => [{input: label(`${t} (lower 6 m)`, W * 2), left: 0, top: k * (footH * 2 + 32)}, {input: await crop(b), left: 0, top: k * (footH * 2 + 32) + 32}]))).flat()).jpeg({quality: 86}).toFile(path.join(out, `before-after-foot${suffix}.jpg`));
+console.log(path.join(out, `before-after${suffix}.jpg`));

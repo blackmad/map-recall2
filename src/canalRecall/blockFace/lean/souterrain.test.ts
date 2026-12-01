@@ -148,3 +148,45 @@ test('relative wall: the cast cancels; a design brighter and more orange than it
   // Two plots of one design: nothing to stand against.
   assert.deepEqual(relativeWalls(pairs.filter(p => p.design === 'd3')), []);
 });
+
+import {settleEntrances, type FootReadPlot} from './entrance.ts';
+import {whiteCornices} from './cornice.ts';
+
+const foot = (n: number, o: Partial<FootReadPlot>): FootReadPlot => ({n, entrance: 'stoop', doorSillM: 1.5, doorHeadM: 4, base: 'brick', baseTopM: 1.5, firstRowSillM: 2.4, note: '', ...o});
+
+test('entrance: one plot of a stoop design with its door in the base takes a street-door ground and its own base (156316)', () => {
+  const fd = faceOf([typeDesign('d2', {bays: 3, storeys: 2, storeyHeights: [1.27, 3.8, 3.7]}, {main: {basement: 'stoop-and-windows', souterrain: true, doorBay: 2, stoop: {steps: 8}}})], [['156316', 'd2'], ['159961', 'd2']]);
+  const out = settleEntrances(fd, new Map([['156316', foot(2, {entrance: 'low-stoop', doorSillM: 0.5, doorHeadM: 2.43, firstRowSillM: 2.65})], ['159961', foot(3, {entrance: 'unsure'})]]), new Map([['156316', 10.1], ['159961', 10.1]]));
+  assert.deepEqual(out.map(o => o.mode), ['plot']);
+  const t = (fd.designs[0] as any).type, p = (fd.plots[0] as any).placement;
+  assert.deepEqual(t.grounds['street-door'], {basement: 'windows', souterrain: true, doorBay: null, basementDoor: 2});
+  assert.equal(p.ground, 'street-door');
+  assert.equal(p.overrides.storeyHeights.length, 3);
+  assert.equal((fd.plots[1] as any).placement, undefined);
+});
+
+test('entrance: an own design entered at the street converts its drawn ground storey into a white base (162397)', () => {
+  const own = {id: 'own-1', design: {fronts: [{id: 'front0', street: 's', basement: 'none', doorBay: 3, bays: 4, storeys: 3, storeyHeights: [2.6, 3.8, 3.7], windowHead: {kind: 'segmental', storeys: [1, 2]}, plinth: 'low'}], palette: {}, roof: {}}};
+  const fd = faceOf([own], [['162397', 'own-1']]);
+  const [s] = settleEntrances(fd, new Map([['162397', foot(1, {entrance: 'low-stoop', doorSillM: 0.5, doorHeadM: 2.83, base: 'white', firstRowSillM: 2.73})]]), new Map([['162397', 9.07]]));
+  assert.equal(s.mode, 'design');
+  const f = (fd.designs[0] as any).design.fronts[0];
+  assert.equal(f.storeys, 2);
+  assert.deepEqual([f.basement, f.souterrain, f.basementDoor, f.doorBay, f.plinth], ['windows', true, 3, null, undefined]);
+  assert.deepEqual(f.windowHead.storeys, [0, 1]);
+});
+
+test('entrance: a tall door off a short stoop is read, not drawn (163144)', () => {
+  const fd = faceOf([typeDesign('d3', {bays: 3, storeys: 3}, {main: {basement: 'stoop-and-windows', souterrain: true, doorBay: 2}})], [['163144', 'd3']]);
+  const [s] = settleEntrances(fd, new Map([['163144', foot(4, {entrance: 'low-stoop', doorSillM: 0.65, doorHeadM: 3.4, firstRowSillM: 2.15})]]), new Map([['163144', 13.3]]));
+  assert.equal(s.mode, 'read-not-drawn');
+});
+
+test('white cornice: the front read names it, the drawn cornice is dark: the front white is used; a light cornice stays', () => {
+  const own = {id: 'o', design: {fronts: [{}], palette: {frame: '#ece9e0', cornice: '#8c806c'}, roof: {}}};
+  const fd = faceOf([own], [['1', 'o']]);
+  assert.equal(whiteCornices(fd, new Map([['1', 'White stucco cornice at ~9.9 m']])).length, 1);
+  assert.equal((fd.designs[0] as any).design.palette.cornice, '#ece9e0');
+  const fd2 = faceOf([{id: 'o', design: {fronts: [{}], palette: {frame: '#ece9e0', cornice: '#8c806c'}, roof: {}}}], [['1', 'o']]);
+  assert.equal(whiteCornices(fd2, new Map([['1', 'Flat cornice/gutter at ~13.3 m']])).length, 0);
+});

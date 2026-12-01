@@ -163,18 +163,21 @@ export function settleSouterrain(fd: FaceDesigns, rows: Map<string, DesignRows>,
 }
 
 /** Per plot, the souterrain the model draws: its front's `souterrain` with a basement, and the compiled basement height. */
-export interface DrawnSouterrain { pandId: string; design: string; souterrain: boolean; basementM: number | null }
+export interface DrawnSouterrain { pandId: string; design: string; souterrain: boolean; basementM: number | null;
+  /** The plot's base carries a street door (`basementDoor`, entrance.ts): its height is the foot read's door, not the row floor. */
+  baseDoor?: boolean }
 
 /**
  * The self-check: a design whose plots read a souterrain by consensus must draw one on every plot, its height within
- * `checkM` of the strip's floor line. A design with no consensus (or none read) is not gated.
+ * `checkM` of the strip's floor line (a plot whose base carries a street door is held to its door, entrance.ts, and only
+ * needs a souterrain). A design with no consensus (or none read) is not gated.
  */
 export function souterrainCheck(rows: DesignRows[], drawn: DrawnSouterrain[]): CheckResult[] {
   return rows.map(dr => {
     const mine = drawn.filter(x => x.design === dr.design);
     if (!dr.souterrain) return {id: 'souterrain', design: dr.design, pass: true, detail: `souterrain: ${dr.souterrain === false ? `none read (${dr.voters} voting plots)` : `no consensus (${dr.souterrainPlots} of ${dr.voters} voting plots, ${dr.read} read)`}; not gated`};
-    const s = dr.souterrain, bad = mine.filter(x => !x.souterrain || x.basementM === null || Math.abs(x.basementM - s.floorM) > SOUTERRAIN.checkM);
+    const s = dr.souterrain, bad = mine.filter(x => !x.souterrain || x.basementM === null || (!x.baseDoor && Math.abs(x.basementM - s.floorM) > SOUTERRAIN.checkM));
     return {id: 'souterrain', design: dr.design, pass: !bad.length, pands: bad.map(x => x.pandId),
-      detail: `souterrain: strip ${s.sillM}-${s.headM} m lights, floor ${s.floorM} m (${dr.souterrainPlots} of ${dr.voters} voting plots); drawn ${mine.map(x => `${x.pandId.slice(-6)} ${x.souterrain ? `souterrain ${x.basementM} m` : x.basementM !== null ? `plinth ${x.basementM} m` : 'none'}`).join(', ')}`};
+      detail: `souterrain: strip ${s.sillM}-${s.headM} m lights, floor ${s.floorM} m (${dr.souterrainPlots} of ${dr.voters} voting plots); drawn ${mine.map(x => `${x.pandId.slice(-6)} ${x.souterrain ? `souterrain ${x.basementM} m${x.baseDoor ? ' (street door base)' : ''}` : x.basementM !== null ? `plinth ${x.basementM} m` : 'none'}`).join(', ')}`};
   });
 }
