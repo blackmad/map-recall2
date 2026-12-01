@@ -70,7 +70,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "eab460f7627723c39eee3010929604b1fcf4bb3f8e1ad740cee8362bf5294840"
+      "sha256": "563eda52562b988aca4f9dee33acb733d68e7be11212c2f04385007f8e4aabc9"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
@@ -94,7 +94,7 @@
     },
     {
       "file": "src/canalRecall/bayLook.ts",
-      "sha256": "363d138b8ee45ddb5dcf471e1eb9e4da9433df749d80c1e764f52a7053dc0551"
+      "sha256": "9f4a76d70ff9b941ffeaf7ae19f0ef754e24f21fd02dd27fd16e1e04b18c1861"
     },
     {
       "file": "src/canalRecall/bayTextures.ts",
