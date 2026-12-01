@@ -39,6 +39,8 @@ import {PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
+import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {courseStoreysTowardPhoto} from '../../../src/canalRecall/blockFace/lean/courseWall.ts';
 
 export {leanContinuity};
 
@@ -149,12 +151,12 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
-  let intent = expandToIntent(fd);
+  let intent = expandToIntent(fd), windowsSettled = false;
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
     let run: SelfCheckRun;
     // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
     // `failed` with the reason, after the tokens are spent; the page shows it rather than a stack trace.
-    try { run = await selfCheck(ff, intent, designOf, `r${k}`, rowEaves); }
+    try { run = await selfCheck(ff, intent, designOf, k === 0 && windowsSettled ? 'r0w' : `r${k}`, rowEaves); }
     catch (e) {
       // Round 5 (bilder-236022-167243 162572): a projecting balcony platform the canal-house kit refuses ends the first
       // compile; the plot's design drops `projecting` (a flush balcony on the same storeys and bays) and recompiles once,
@@ -172,6 +174,24 @@ export async function runFace(face: string, o: RunOptions = {}) {
     }
     rounds.push(run);
     console.log(`${face} r${k}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
+    // Window size (windowSize.ts, David 2026-12-01): after the first compile, the strip's window width, height and head
+    // line per design front are written into the design's window fields (with a receipt in its notes) and the face
+    // recompiled once (round r0w). What the vocabulary cannot settle (a `piers: margin` front's width) is a schema limit.
+    if (k === 0 && !windowsSettled) {
+      windowsSettled = true;
+      const applied = settleFaceWindows(fd, houseIntents(intent), run.windows);
+      state.stages.windows = applied.map(a => ({design: a.design, front: a.front, where: a.where, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}));
+      for (const a of applied) for (const u of a.unsettled) schemaLimits.push({component: 'windowShare', what: `read, not drawn: ${a.design}: ${u}`});
+      // Band-brick storeys the photo does not show (courseWall.ts, bilder-236022-167243 plot 1 drawn buff over brown).
+      const courses = courseStoreysTowardPhoto(fd, run.walls.map(w => w?.photo ?? null));
+      if (courses.length) state.stages.courseStoreys = courses;
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length) {
+        keepFamilies();
+        intent = expandToIntent(fd);
+        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}; recompiling`);
+        k--; continue;
+      }
+    }
     const col = run.colour;
     const [lo, hi] = SELF_CHECK.overDrawn;
     if (k === (o.patchRounds ?? 2)) break;

@@ -13,7 +13,7 @@
 import type {CheckResult} from './selfCheck.ts';
 
 /** The checks this module adds; the legacy verdict ignores them, so `--verdict=legacy` decides as before. */
-export const RECAL_CHECKS = ['strip-gaps', 'render-gaps', 'parapet-roof'];
+export const RECAL_CHECKS = ['strip-gaps', 'render-gaps', 'parapet-roof', 'window-size'];
 
 export const FACE_DEFECTS = {
   /** A gap between consecutive strip spans, or a background run on the render, wider than this holds (m). */
