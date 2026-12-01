@@ -21,11 +21,14 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   for(const x of [-width*.29,0,width*.29]){box(x,3.4,z+.5,2.8,.15,1.6,'glass');box(x,3.5,z+.5,2.9,.09,1.7,'frame');}
  }else if(id==='de-balie'){
   // Former Huis van Bewaring court building (1890s Dutch Renaissance Revival), read from the
-  // east panorama: pale sandstone, two storeys over a barred basement, seven axes (wide mullioned
-  // pavilion bays at both ends, five regular bays, central arched portal), a crowning cornice,
-  // two stepped gables, a steep slate roof with three dormers.
-  const wd=width*.98,zf=depth*.49,eave=10.6,s='stone' as C;
-  box(0,0,0,wd,eave,depth*.98,s);
+  // east panorama: red-brown brick walls and stepped gables with cream sandstone dressings (bands,
+  // window surrounds, portal, gable copings), two storeys over a barred basement, seven axes (wide
+  // mullioned pavilion bays at both ends, five regular bays, central arched portal), a crowning
+  // cornice, two stepped gables, a steep slate roof with three dormers. The walls and gables were
+  // drawn in `stone` until lane landmark-tone3-20261202 (the model read as a pale stone block; the
+  // rectified fronts show brick on every date), now `brick`.
+  const wd=width*.98,zf=depth*.49,eave=10.6,s='stone' as C,brick='brick' as C;
+  box(0,0,0,wd,eave,depth*.98,brick);
   for(const y of [1.1,5.3])box(0,y,zf+.12,wd+.2,.3,.24,s);box(0,eave-.5,zf+.22,wd+.4,.55,.44,s);box(0,0,zf+.07,wd+.1,1.1,.14,'concrete');
   // Roof: pavilion gable roofs run back; the central hip is a prism whose ridge runs along the front.
   const rd=depth*.98,ridgeH=14.3,hipHalf=rd/2;
@@ -43,7 +46,7 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   // Stepped Dutch-Renaissance gables above the pavilion bays
   for(const x of [-13.2,13.2]){const g=new T.Shape(),pts:[number,number][]=[[3.3,0],[3.3,.8],[2.7,1.4],[2.7,2.4],[2.0,3.0],[2.0,3.9],[1.3,4.5],[1.3,5.3],[.6,5.9],[.6,6.7],[0,7.3]];
    g.moveTo(3.3,0);for(const [px,py] of pts.slice(1))g.lineTo(px,py);for(const [px,py] of pts.slice(1,-1).reverse())g.lineTo(-px,py);g.lineTo(-3.3,0);g.closePath();
-   add(new T.ExtrudeGeometry(g,{depth:.7,bevelEnabled:false}),s,x,eave,zf-.2);
+   add(new T.ExtrudeGeometry(g,{depth:.7,bevelEnabled:false}),brick,x,eave,zf-.2);
    win(x,eave+.8,zf+.55,1.2,2.2,true);add(new T.CylinderGeometry(.45,.45,.12,10).rotateX(Math.PI/2),'dark',x,eave+4.2,zf+.55);
    box(x,eave+7.2,zf+.2,.35,1.3,.35,s);box(x,eave+8.4,zf+.2,.08,.9,.08,'dark');}
   // Three dormers on the central hip
