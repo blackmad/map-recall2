@@ -21,7 +21,8 @@ import {treeRebuildGap} from '../../../src/canalRecall/engine/arrivalPace.ts';
 import {isAerialView} from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import {treeKept} from '../../../src/canalRecall/engine/frameBudget.ts';
 import {TreeInstanceCache,groupOf,treesIncrementalFlag} from '../../../src/canalRecall/rendererShared/treeInstances.ts';
-import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC} from '../../../src/canalRecall/rendererShared/treeCells.ts';
+import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC,TREE_PLACE_MS} from '../../../src/canalRecall/rendererShared/treeCells.ts';
+import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 const {THREE} = window.CanalRecallThree;
 const MIN_ZOOM = 15.5;
@@ -116,7 +117,7 @@ export class InventoryTrees {
     this.cellEmit=(tree,push)=>{const shape=this.shapeOf(tree);if(!shape.t)return null;this.appendTree(shape,0,push);return {archetype:shape.t.archetype,authored:tree.source==='allotment-prior'};};
     this.roseEmit=(r,push)=>{const v=this.roseItem(r,false);v.color=new THREE.Color().set(v.color);push('rose-bush',v);return {archetype:'rose-bush',authored:false};};
     this.debugCells={syncs:0,placed:0,evicted:0,compiles:0,compileSlices:0,idleSlices:0,relifted:0,resets:0,capped:0,redetails:0};
-    this.debugHook=new HookRing();this.debugHookSync=new HookRing();this.debugHookCull=new HookRing();this.debugHookMarks=hookMarks;this.redetailSwap=treesRedetailSwapFlag();this.segCull=treesSegCullFlag();this.reachOn=treesReachFlag();this.reachInv=new THREE.Matrix4();this.reachEye=new THREE.Vector4();this.handoffCap=treesHandoffCapFlag();
+    this.debugHook=new HookRing();this.debugHookSync=new HookRing();this.debugHookCull=new HookRing();this.debugHookMarks=hookMarks;this.redetailSwap=treesRedetailSwapFlag();this.segCull=treesSegCullFlag();this.reachOn=treesReachFlag();this.reachInv=new THREE.Matrix4();this.reachEye=new THREE.Vector4();this.handoffCap=treesHandoffCapFlag();this.placeSliceOn=loadSliceOn('trees');
     this.origin=maplibregl.MercatorCoordinate.fromLngLat([4.9,52.37],0);
     this.scale=this.origin.meterInMercatorCoordinateUnits();
     this.transform=new THREE.Matrix4().makeTranslation(this.origin.x,this.origin.y,this.origin.z).scale(new THREE.Vector3(this.scale,-this.scale,this.scale));
@@ -563,7 +564,9 @@ export class InventoryTrees {
       // Lane tree-reach, opt-in (`?treesReach=1`; default off: every tree to the horizon): far cells thinned by the eye's distance (treeCells.ts REACH_BANDS).
       let reach=null;
       if(this.reachOn){const v=this.reachEye.set(0,0,1,0).applyMatrix4(this.reachInv.copy(this.clipFromLocal).invert());if(v.w)reach={ex:v.x/v.w,ey:v.y/v.w,ez:v.z/v.w};}
-      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,this.handoff&&!this.handoffCap?Infinity:PLACE_TREES_PER_SYNC,reach);
+      // Lane load-stretch (`?loadSlice` trees, engine/loadSlice.ts): placing also stops after TREE_PLACE_MS (the first cell always goes).
+      const capped=!(this.handoff&&!this.handoffCap);
+      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,capped?PLACE_TREES_PER_SYNC:Infinity,reach,capped&&this.placeSliceOn?s0+TREE_PLACE_MS:null);
       hookMark(evict?'cells-sync-evict':res.placed?'cells-sync-place':'cells-sync',s0,performance.now());
       this.debugCells.syncs++;this.debugCells.rebanded=this.cellSet.stats.rebanded;this.debugCells.placed+=res.placed;this.debugCells.evicted+=res.evicted;
       if(res.more){this.cellSig=null;this.debugCells.capped++;this.map.triggerRepaint();}

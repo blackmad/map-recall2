@@ -342,3 +342,22 @@ test('the default path (no reach) places exactly today\'s instances, with or wit
     }
   }
 });
+
+test('a sync deadline (?loadSlice trees) places one cell per late call and ends where an unbounded sync does', () => {
+  const trees = scatter(3000, 12);
+  const src = new CellSource(1, compileTreeSource(trees, emit), unit, 0);
+  const view = { west: 4.9, east: 4.909, south: 52.37, north: 52.3755 };
+  const whole = new TreeCellSet(false); whole.addSource(src);
+  const w = whole.sync(view, view, null, null, null, 0, 600);
+  const timed = new TreeCellSet(false); timed.addSource(src);
+  // A clock already past the deadline: exactly one cell a call (progress is guaranteed).
+  let r = timed.sync(view, view, null, null, null, 0, 600, null, true, Infinity, null, 0, () => 1);
+  assert.equal(r.placed, 1); assert.equal(r.more, true);
+  let calls = 1;
+  while (r.more) { r = timed.sync(view, view, null, null, null, 0, 600, null, true, Infinity, null, 0, () => 1); calls++; }
+  assert.equal(calls, w.placed);
+  for (const [key, b] of whole.batches) assert.deepEqual(rowsOf(timed.batches.get(key)!.matrices, timed.batches.get(key)!.n), rowsOf(b.matrices, b.n), key);
+  // A deadline not reached: one call, as without it.
+  const roomy = new TreeCellSet(false); roomy.addSource(src);
+  assert.deepEqual(roomy.sync(view, view, null, null, null, 0, 600, null, true, Infinity, null, 10, () => 1), w);
+});

@@ -343,7 +343,15 @@ export interface WayDeckInput { id: number; name: string; points: Vec2[]; halfWi
  * the widest half-width. Returns the joined ways and, per joined way, the ids it took in.
  */
 export const CHAIN_JOIN_M = 1, CHAIN_TURN = Math.cos(Math.PI / 6);
-export function joinChains(ways: readonly WayDeckInput[]): { ways: WayDeckInput[]; members: Map<number, number[]> } {
+/**
+ * `indexed` (lane load-stretch 2026-12-01; `?loadSlice=0` turns it off): the same joins in the same order, but each pass
+ * tests only the pieces with an end in the 3x3 grid cells (CHAIN_JOIN_M) around a piece's end, and copies no reversed
+ * line per test. The plain scan tests every ordered pair, copies `b` reversed for each and restarts after every join:
+ * cubic, 23 ms for 75 pieces and 97 ms for 150 on the desktop. That was the `waydecks-chains` ground slice (20-92 ms at
+ * David's pose in the harness, up to 53 ms in his own load stretch).
+ */
+export function joinChains(ways: readonly WayDeckInput[], indexed = false): { ways: WayDeckInput[]; members: Map<number, number[]> } {
+  if (indexed) return joinChainsIndexed(ways);
   const out = ways.map(w => ({ ...w, points: [...w.points] })), members = new Map(out.map(w => [w.id, [w.id]]));
   const dir = (a: Vec2, b: Vec2): Vec2 => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   for (let joined = true; joined;) {
@@ -365,6 +373,72 @@ export function joinChains(ways: readonly WayDeckInput[]): { ways: WayDeckInput[
         break outer;
       }
     }
+  }
+  return { ways: out, members };
+}
+
+/**
+ * joinChains' indexed form: identical output. The plain scan joins the first (i, j, reversed) in scan order, then starts
+ * over. After a join at a's index m only the pairs (i < m, m, reversed) are new (the joined line's end moved; nothing
+ * else did), so the scan goes on from m after testing those, with an end grid giving each piece's near pieces.
+ */
+function joinChainsIndexed(ways: readonly WayDeckInput[]): { ways: WayDeckInput[]; members: Map<number, number[]> } {
+  const out = ways.map(w => ({ ...w, points: [...w.points] })), members = new Map(out.map(w => [w.id, [w.id]]));
+  const dir = (a: Vec2, b: Vec2): Vec2 => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  type W = (typeof out)[number];
+  // Every piece by the grid cells (CHAIN_JOIN_M) of its two ends: a piece with an end within CHAIN_JOIN_M of a point has an end in its 3x3.
+  const grid = new Map<string, Set<W>>();
+  const cellKey = (p: Vec2) => `${Math.floor(p[0] / CHAIN_JOIN_M)},${Math.floor(p[1] / CHAIN_JOIN_M)}`;
+  const put = (p: Vec2, w: W) => { const k = cellKey(p); let l = grid.get(k); if (!l) grid.set(k, l = new Set()); l.add(w); };
+  const drop = (p: Vec2, w: W) => { grid.get(cellKey(p))?.delete(w); };
+  for (const w of out) { put(w.points[0], w); put(w.points[w.points.length - 1], w); }
+  const near = (p: Vec2): number[] => {
+    const gx = Math.floor(p[0] / CHAIN_JOIN_M), gy = Math.floor(p[1] / CHAIN_JOIN_M), found = new Set<W>();
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const w of grid.get(`${gx + dx},${gy + dy}`) ?? []) found.add(w);
+    return [...found].map(w => out.indexOf(w)).sort((x, y) => x - y);
+  };
+  // The plain scan's test of (i, j, rev).
+  const joins = (i: number, j: number, rev: boolean): boolean => {
+    const a = out[i].points, b = out[j].points, n = b.length, e = a[a.length - 1];
+    const s0 = rev ? b[n - 1] : b[0], s1 = rev ? b[n - 2] : b[1];
+    if (Math.hypot(e[0] - s0[0], e[1] - s0[1]) > CHAIN_JOIN_M) return false;
+    const u = dir(a[a.length - 2], e), v = dir(s0, s1);
+    return u[0] * v[0] + u[1] * v[1] >= CHAIN_TURN;
+  };
+  // Join b (j, reversed if `rev`) onto a (i); returns a's index after the splice.
+  const join = (i: number, j: number, rev: boolean): number => {
+    const wa = out[i], wb = out[j], b = wb.points;
+    drop(wa.points[wa.points.length - 1], wa); drop(wb.points[0], wb); drop(b[b.length - 1], wb);
+    const bb = rev ? [...b].reverse() : b;
+    const w = { ...wa, name: wa.name || wb.name, points: [...wa.points, ...bb.slice(1)], halfWidth: Math.max(wa.halfWidth, wb.halfWidth) };
+    drop(wa.points[0], wa); out[i] = w; put(w.points[0], w); put(w.points[w.points.length - 1], w);
+    members.set(w.id, [...members.get(w.id)!, ...members.get(wb.id)!]);
+    members.delete(wb.id);
+    out.splice(j, 1);
+    return j < i ? i - 1 : i;
+  };
+  let from = 0, moved = -1;
+  for (;;) {
+    let done = false;
+    // The new pairs first: an earlier piece continued by the joined line, reversed.
+    if (moved >= 0) {
+      const m = moved, b = out[m].points;
+      for (const i of near(b[b.length - 1])) {
+        if (i >= m) break;
+        if (joins(i, m, true)) { moved = from = join(i, m, true); done = true; break; }
+      }
+    }
+    if (done) continue;
+    for (let i = from; i < out.length && !done; i++) {
+      const a = out[i].points;
+      for (const j of near(a[a.length - 1])) {
+        if (i === j) continue;
+        const rev = joins(i, j, false) ? false : joins(i, j, true) ? true : null;
+        if (rev === null) continue;
+        moved = from = join(i, j, rev); done = true; break;
+      }
+    }
+    if (!done) break;
   }
   return { ways: out, members };
 }

@@ -36,6 +36,10 @@ import { FrameAdmit } from './arrivalPace.js';
 import { hitchBegin, hitchEnd } from './hitchRecorder.js';
 import { HiddenRunSkip, cellSkipEnabled } from './cellSkip.js';
 import { basesIdleSkipFlag, buildingBoxes, stepScan, type LiftScan } from './liftRestart.js';
+import { loadSliceOn } from './loadSlice.js';
+
+/** `?loadSlice` bases: the lift and its restart scan read the clock every LIFT_CHECK_MASK + 1 buildings. */
+export const LIFT_CHECK_MASK = 3;
 
 /** A cell's SW corner in chunk metres (the baked meshes' position). */
 export function bakedCellOrigin(key: string): [number, number] { const [i, j] = parseCellKey(key); return shellOrigin(i, j); }
@@ -187,12 +191,14 @@ export function rangeMap(ranges: readonly BakedRange[]): Map<string, { start: nu
  * 0), move its range's z by the change since the last lift. Returns the ids lifted; stops at `deadline` (checked every
  * 32 buildings). `pending` is consumed from the front. Pure over the arrays.
  */
-export function liftRanges(positions: Float32Array | Int16Array, ranges: ReadonlyMap<string, { start: number; count: number }>, pending: string[], applied: Map<string, number>, base: (id: string) => number | null | undefined, deadline = Infinity, now: () => number = () => performance.now(), unit = 1, foot: HeightFn | null = null): { lifted: number; done: number; min: number; max: number } {
+export function liftRanges(positions: Float32Array | Int16Array, ranges: ReadonlyMap<string, { start: number; count: number }>, pending: string[], applied: Map<string, number>, base: (id: string) => number | null | undefined, deadline = Infinity, now: () => number = () => performance.now(), unit = 1, foot: HeightFn | null = null,
+  /** The clock is read when `k & checkMask` is checkMask (31: every 32 buildings; LIFT_CHECK_MASK with `?loadSlice` bases). */
+  checkMask = 31): { lifted: number; done: number; min: number; max: number } {
   // Waiting ids (base not known yet) are compacted to the front in place: `w` is the write cursor. No array per call
   // (it was `splice(0, k, ...waiting)`, the third-largest source of ride garbage; lane LS 2026-11-13).
   let lifted = 0, k = 0, w = 0, min = 0, max = 0;
   for (; k < pending.length; k++) {
-    if ((k & 31) === 31 && now() > deadline) break;
+    if ((k & checkMask) === checkMask && now() > deadline) break;
     const id = pending[k], b = base(id);
     if (b === undefined) { pending[w++] = id; continue; }
     // On a grid (`unit` < 1, Int16 positions) the change is between the two bases' grid steps, so lifts never drift.
@@ -691,7 +697,7 @@ export class BakedCoarse {
       if (token !== undefined && lift.stalled === token) { remaining = true; this.liftCount.stalledSkips++; continue; }
       if (this.now() > deadline) { remaining = true; continue; }
       const before = lift.pending.length;
-      const out = liftRanges(lift.positions, r.ranges, lift.pending, lift.applied, id => this.host.groundBase(id), deadline, this.now, lift.unit, this.host.groundFoot?.() ?? null);
+      const out = liftRanges(lift.positions, r.ranges, lift.pending, lift.applied, id => this.host.groundBase(id), deadline, this.now, lift.unit, this.host.groundFoot?.() ?? null, this.liftCheckMask);
       this.liftCount.scanned += out.done;
       if (out.lifted) { attribute.needsUpdate = true; lifted += out.lifted; }
       if (lift.pending.length) remaining = true;
@@ -704,6 +710,11 @@ export class BakedCoarse {
     return lifted;
   }
 
+  /**
+   * How often a lift slice reads the clock (`?loadSlice` bases, lane load-stretch 2026-12-01): every 4 buildings, not 32.
+   * A cold footprint base (OwnGround.footprintBase, memo miss) costs up to ~1 ms, so 32 of them ran a 2 ms slice long.
+   */
+  private readonly liftCheckMask = loadSliceOn('bases') ? LIFT_CHECK_MASK : 31;
   /** Lift diagnostics (perf:free-ride-hitches `bakedLift`): calls, restarts, ids requeued and scanned, buildings moved. */
   private readonly liftCount = { calls: 0, busy: 0, restarts: 0, requeued: 0, scanned: 0, lifted: 0, stalledSkips: 0, ms: 0, scans: 0, cellSkips: 0, boxChecks: 0 };
   liftStats(): { calls: number; busy: number; restarts: number; requeued: number; scanned: number; lifted: number; stalledSkips: number; ms: number; scans: number; cellSkips: number; boxChecks: number; idleSkip: boolean } {
@@ -722,7 +733,7 @@ export class BakedCoarse {
       if (!(c[0] <= c[2]) || !changed(since, c[0], c[1], c[2], c[3])) { this.liftCount.cellSkips++; return this.endLiftScan(lift); }
     }
     const before = scan.cursor;
-    const done = stepScan(scan, boxes.ids, boxes.boxes, (x0, y0, x1, y1) => changed(since, x0, y0, x1, y1), id => lift.pending.push(id), deadline, this.now);
+    const done = stepScan(scan, boxes.ids, boxes.boxes, (x0, y0, x1, y1) => changed(since, x0, y0, x1, y1), id => lift.pending.push(id), deadline, this.now, this.liftCheckMask);
     this.liftCount.boxChecks += scan.cursor - before;
     return done ? this.endLiftScan(lift) : false;
   }

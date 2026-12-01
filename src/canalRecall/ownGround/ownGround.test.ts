@@ -503,6 +503,33 @@ test('way decks over consecutive ways (Satellietbaan OSM 24343390 + 1252138995):
   assert.equal(joinChains([a, turn]).ways.length, 2, 'a 90° turn (a side street) is not the same bridge');
   const gap = { ...b, points: [[42, 0], [68, 0]] as [number, number][] };
   assert.equal(joinChains([a, gap]).ways.length, 2, 'a 2 m gap is not a joint');
+  for (const ways of [[a, b], [a, turn], [a, gap], [b, a]]) assert.deepEqual(joinChains(ways, true), joinChains(ways), 'indexed: the same joins');
+});
+
+test('joinChains indexed (?loadSlice ground) joins exactly as the plain scan: chains, reversed pieces, forks, turns, near misses', () => {
+  let seed = 7;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  for (let trial = 0; trial < 40; trial++) {
+    const ways: { id: number; name: string; points: [number, number][]; halfWidth: number }[] = [];
+    let id = 1;
+    const chains = 3 + Math.floor(rnd() * 25);
+    for (let c = 0; c < chains; c++) {
+      let x = rnd() * 300, y = rnd() * 300, ang = rnd() * Math.PI * 2;
+      const pieces = 1 + Math.floor(rnd() * 4);
+      for (let k = 0; k < pieces; k++) {
+        const pts: [number, number][] = [[x, y]];
+        for (let m = 0; m < 3; m++) { x += Math.cos(ang) * 6; y += Math.sin(ang) * 6; pts.push([x, y]); }
+        ways.push({ id: id++, name: rnd() < 0.5 ? `n${c}` : '', points: rnd() < 0.4 ? pts.reverse() : pts, halfWidth: 2 + Math.floor(rnd() * 4) });
+        // The next piece starts within ~1.3 m of this end (some miss CHAIN_JOIN_M) and turns by up to ~50° (some past CHAIN_TURN).
+        x += (rnd() - 0.5) * 1.8; y += (rnd() - 0.5) * 1.8; ang += (rnd() - 0.5) * 1.8;
+        // Sometimes a fork: a second piece from the same end.
+        if (rnd() < 0.15) ways.push({ id: id++, name: '', points: [[x, y], [x + 6 * Math.cos(ang + 0.2), y + 6 * Math.sin(ang + 0.2)]], halfWidth: 3 });
+      }
+    }
+    // Shuffle so chains are not in order.
+    for (let i = ways.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ways[i], ways[j]] = [ways[j], ways[i]]; }
+    assert.deepEqual(joinChains(ways, true), joinChains(ways), `trial ${trial}`);
+  }
 });
 
 test('way decks at the road edge (motorway viaducts OSM 7382983, 7041280; Jan Evertsenstraat): the sides reach the roads-v1 surfaces\' outer edges; no surface keeps the way half-width', () => {

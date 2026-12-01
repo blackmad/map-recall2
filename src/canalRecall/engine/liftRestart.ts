@@ -50,10 +50,10 @@ export interface LiftScan { since: unknown; cursor: number; queued: number; chan
  * Advance a scan over `ids` from its cursor: queue (`push`) every building whose box `changed` says changed and that
  * was not already pending. Checks the clock every 32 ids; returns true when the scan reached the end.
  */
-export function stepScan(scan: LiftScan, ids: readonly string[], boxes: Float64Array, changed: (x0: number, y0: number, x1: number, y1: number) => boolean, push: (id: string) => void, deadline: number, now: () => number): boolean {
+export function stepScan(scan: LiftScan, ids: readonly string[], boxes: Float64Array, changed: (x0: number, y0: number, x1: number, y1: number) => boolean, push: (id: string) => void, deadline: number, now: () => number, checkMask = 31): boolean {
   let i = scan.cursor;
   for (; i < ids.length; i++) {
-    if ((i & 31) === 31 && now() > deadline) break;
+    if ((i & checkMask) === checkMask && now() > deadline) break;
     const x0 = boxes[4 * i];
     if (!(x0 <= boxes[4 * i + 2])) continue; // no vertices
     if (!changed(x0, boxes[4 * i + 1], boxes[4 * i + 2], boxes[4 * i + 3])) continue;

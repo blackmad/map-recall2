@@ -186,7 +186,7 @@ export interface CutPortal {
 }
 
 /** Planner options. `portalEnds` (#269, default off here; the stores turn it on, `?portalEnds=0` off): a mouth's top is the street's plateau within COVER_LID_MAX_M and its lid runs on to it. */
-export interface PlanOptions { portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean }
+export interface PlanOptions { /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean }
 
 /**
  * Portal sanity (lane G1 of the Ground v2 plan, issue #376). G0's audit found closed mouths with no tunnel way within
@@ -348,6 +348,18 @@ export interface CutWay { id: number; tags: Record<string, string>; points: Vec2
  * around (their centrelines end a side as shared), `ground` the raw relief.
  */
 export function scanWay(way: CutWay, ground: HeightFn, others: readonly CutWay[], motor: boolean, box?: readonly [number, number, number, number], reach?: (p: Vec2) => boolean, opts?: ScanWayOptions): Cut[] {
+  const steps = scanWaySteps(way, ground, others, motor, box, reach, opts);
+  for (;;) { const r = steps.next(); if (r.done) return r.value; }
+}
+/**
+ * scanWay a station at a time (lane load-stretch 2026-12-01, `?loadSlice` ground; PlanOptions.fine): it yields after
+ * every SCAN_STEP_STATIONS stations it scanned, so the page's pacer can end the task inside a long way. One way's scan
+ * was one `cuts-plan` slice of up to 18-20 ms at David's pose. The same scan in the same order: the result is identical.
+ */
+export const SCAN_STEP_STATIONS = 8;
+// eslint-disable-next-line require-yield
+function* scanWayAll(...a: Parameters<typeof scanWay>): Generator<void, Cut[], void> { return scanWay(...a); }
+export function* scanWaySteps(way: CutWay, ground: HeightFn, others: readonly CutWay[], motor: boolean, box?: readonly [number, number, number, number], reach?: (p: Vec2) => boolean, opts?: ScanWayOptions): Generator<void, Cut[], void> {
   const trace = opts?.trace;
   const inBox = (p: Vec2) => (!box || (p[0] >= box[0] && p[0] <= box[2] && p[1] >= box[1] && p[1] <= box[3])) && (!reach || reach(p));
   const st = stationsAlong(way.points, STATION_M), n = st.p.length;
@@ -374,6 +386,7 @@ export function scanWay(way: CutWay, ground: HeightFn, others: readonly CutWay[]
     for (let t = -way.half * 0.5; t <= way.half * 0.5 + 1e-6; t += Math.max(0.5, way.half * 0.25)) fs.push(ground(cx + nx * t, cy + ny * t));
     floor.push(median(fs));
     sides.push(scanAt(i, MIN_RISE_M));
+    if (i % SCAN_STEP_STATIONS === SCAN_STEP_STATIONS - 1) yield;
   }
   trace?.('scanned', st, floor, sides.map(sd => [sd[0] && { ...sd[0] }, sd[1] && { ...sd[1] }]));
   fillWallGaps(sides, floor, GAP_STATIONS);
@@ -777,7 +790,7 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
       // longest louvred open stretch, Piet Hein east).
       const own = w.tunnel ? portals.filter(p => p.tunnel.id === w.id) : [];
       const reach = w.tunnel ? (q: Vec2) => own.some(p => (q[0] - p.at[0]) ** 2 + (q[1] - p.at[1]) ** 2 <= TUNNEL_SCAN_M * TUNNEL_SCAN_M) : motorAt(w) ? nearPortal : nearPortalRide;
-      const scanned = scanWay(w, ground, ways, motorAt(w) || (w.tunnel && portals.some(p => p.tunnel.id === w.id && p.motor)), box, reach, opts?.rampGaps || opts?.portalSanity ? { ...(opts?.rampGaps ? { rampGaps: true } : {}), ...(opts?.portalSanity ? { bothSides: true } : {}) } : undefined);
+      const scanned = yield* (opts?.fine ? scanWaySteps : scanWayAll)(w, ground, ways, motorAt(w) || (w.tunnel && portals.some(p => p.tunnel.id === w.id && p.motor)), box, reach, opts?.rampGaps || opts?.portalSanity ? { ...(opts?.rampGaps ? { rampGaps: true } : {}), ...(opts?.portalSanity ? { bothSides: true } : {}) } : undefined);
       // On a tunnel way only the part the DTM sees open (a louvred roof) continues a ramp: a run that starts at one of
       // its portals, on the floor of the open road just outside (within TUNNEL_FLOOR_TOL_M). Elsewhere the DTM over a
       // tunnel is the ground over it (a quay, a plaza, NEMO's stairs), and stays.

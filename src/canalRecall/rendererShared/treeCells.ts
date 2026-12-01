@@ -36,6 +36,12 @@ export const FRUSTUM_DROP_M = 64;
  * right after a reset is not held to it (the reset's set goes back in one frame, as it stood).
  */
 export const PLACE_TREES_PER_SYNC = 1500;
+/**
+ * A street sync's placing time at most, ms (lane load-stretch 2026-12-01, `?loadSlice` trees): placing stops after the
+ * first cell once this much ran, and the rest go on the next frames (`more`), as with PLACE_TREES_PER_SYNC. At David's
+ * pose `cells-sync-place` ran 11-22 ms in one frame in the load stretch (his own dumps: `tree-rebuild cells` to 74 ms).
+ */
+export const TREE_PLACE_MS = 4;
 
 /**
  * Reach (lane tree-reach 2026-11-30; opt-in, `?treesReach=1`: default off, every tree to the horizon, as before). David's street pose (eye
@@ -345,8 +351,11 @@ export class TreeCellSet {
     /** Trees placed by this call at most (PLACE_TREES_PER_SYNC); candidates go nearest `need`'s centre first, so the cut leaves the edge for the next call. */
     maxTrees = Infinity,
     /** The eye in the batches' frame: cells far from it are thinned (REACH_BANDS); null places every tree. */
-    reach: Reach | null = null): { placed: number; evicted: number; more: boolean } {
+    reach: Reach | null = null,
+    /** performance.now() past which no further cell is placed (TREE_PLACE_MS); null: no time bound. */
+    deadline: number | null = null, now: () => number = () => performance.now()): { placed: number; evicted: number; more: boolean } {
     let placed = 0, evicted = 0, trees = 0, more = false;
+    const late = () => deadline !== null && (placed > 0 || trees > 0) && now() > deadline;
     const bandAt = (c: CellEntry, slack: number) => (reach ? reachKeep(Math.hypot(c.sphere[0] - reach.ex, c.sphere[1] - reach.ey) + slack, reach.ez, reach.bands) : 1);
     const seen = (c: CellEntry, m: number) => !frustum || (c.sphere[3] >= 0 && meets(frustum.planes, c.sphere[0], c.sphere[1], c.sphere[2], c.sphere[3] + m));
     const m0 = frustum ? frustum.margins[0] : 0;
@@ -354,7 +363,7 @@ export class TreeCellSet {
       const have = this.placed.get(e.s.id)?.get(e.ck);
       if (have && !have.leavingUntil) continue;
       if (!seen(e.cell, m0)) continue;
-      if (trees >= maxTrees) { more = true; break; }
+      if (trees >= maxTrees || late()) { more = true; break; }
       if (have) this.unplaceNow(new Set([have.id]), [have]);
       const band = bandAt(e.cell, 0);
       this.place(e.s, e.ck, e.cell, z0, keep, fadeNow, band);
@@ -379,7 +388,7 @@ export class TreeCellSet {
     if (out && keys) this.unplaceNow(out, keys);
     // Re-banded cells, within the frame's tree budget: the trees both sets hold stay as drawn (no fade), the new ones fade in.
     if (reband) for (const p of reband) {
-      if (trees >= maxTrees) { more = true; break; }
+      if (trees >= maxTrees || late()) { more = true; break; }
       const band = bandAt(p.entry, 0), was = new Set(p.trees);
       this.unplaceNow(new Set([p.id]), [p]);
       this.place(p.source, p.cell, p.entry, z0, keep, fadeNow, band, was);

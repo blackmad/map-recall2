@@ -72,6 +72,12 @@ export class FrameBudget {
    */
   close(step?: string): void { this.resumedAt = this.account(undefined, step); }
 
+  /**
+   * A slice resumed from a fetch or another wait (not from a yield): its work starts now, so the idle time and other
+   * work before it are not charged to the ground (lane load-stretch 2026-12-01, groundStore.ts `waited`).
+   */
+  resume(): void { this.resumedAt = this.deps.now(); }
+
   /** A frame began (the page's rAF tick). */
   onFrame(): void { this.frame++; }
 

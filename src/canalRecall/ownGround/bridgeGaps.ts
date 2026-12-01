@@ -315,6 +315,15 @@ export function taperDeckEdges(s: ArrayLike<number>, edges: { left: Float64Array
 }
 
 export function surveyDeckEdges(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'deck' | 'sides'>, onDeckPoly: (x: number, y: number) => boolean, groundRoad?: (x: number, y: number) => boolean, capM = 0, median = false): { left: Float64Array; right: Float64Array } | null {
+  const steps = surveyDeckEdgesSteps(p, onDeckPoly, groundRoad, capM, median);
+  for (;;) { const r = steps.next(); if (r.done) return r.value; }
+}
+/**
+ * surveyDeckEdges one deck station at a time (lane load-stretch 2026-12-01, `?loadSlice` ground): it yields after each
+ * station it walked, so the page's pacer can end the task between stations. A long deck's walk was one 20-27 ms
+ * `waydecks-survey` slice at David's pose. The same walk in the same order: the result is identical.
+ */
+export function* surveyDeckEdgesSteps(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'deck' | 'sides'>, onDeckPoly: (x: number, y: number) => boolean, groundRoad?: (x: number, y: number) => boolean, capM = 0, median = false): Generator<void, { left: Float64Array; right: Float64Array } | null, void> {
   const n = p.s.length, raw = [new Float64Array(n), new Float64Array(n)], hwMax = Math.max(...p.halfWidth);
   let widened = false;
   for (let i = 0; i < n; i++) {
@@ -332,6 +341,7 @@ export function surveyDeckEdges(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidt
       }
       if (last >= 0) raw[side][i] = Math.max(hw, Math.min(cap, last + EDGE_STEP_M / 2));
     }
+    yield;
   }
   const out = [new Float64Array(n), new Float64Array(n)];
   for (const side of [0, 1] as const) for (let i = 0; i < n; i++) {

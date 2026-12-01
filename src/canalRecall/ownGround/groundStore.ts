@@ -35,6 +35,7 @@ import { farBlockCells, type FarBlockInput } from './farRing.js';
 import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, type CrossingCutStats, type CrossingIndex } from './crossings.js';
 import { groundSlicesOn, pageFrameBudget } from './frameBudget.js';
+import { loadSliceOn } from '../engine/loadSlice.js';
 import { nearRings } from './claimRings.js';
 import { crossersFinder } from './crossLines.js';
 import { retrying } from './groundResidency.js';
@@ -94,7 +95,7 @@ import { deckReach, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
-import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, taperDeckEdges } from './bridgeGaps.js';
+import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
 import { placePiers, pierTopAt, type PiersExtract, type PlacedPier } from './piers.js';
 
@@ -335,7 +336,9 @@ export class GroundStore {
   /** A phase's wall time from `t0`, less what it spent waiting (`waitMs`), told to the hook. */
   private told(phase: string, key: string, t0: number, waitMs = 0): void { this.phaseHook?.(phase, key, performance.now() - t0 - waitMs); }
   /** Await `p`, adding the wait to `box.ms` (a phase's own CPU excludes waiting for a fetch). */
-  private async waited<T>(p: Promise<T>, box: { ms: number }): Promise<T> { const t = performance.now(); try { return await p; } finally { box.ms += performance.now() - t; } }
+  // `?loadSlice` ground (engine/loadSlice.ts): the slice that resumes here starts now; before, it was timed from the last
+  // resume of any slice, so a `waydecks-chains` mark took in the wait for the relief and whatever ran beside it.
+  private async waited<T>(p: Promise<T>, box: { ms: number }): Promise<T> { const t = performance.now(); try { return await p; } finally { box.ms += performance.now() - t; if (loadSliceOn('ground')) pageFrameBudget()?.resume(); } }
 
   /** `parks`: load the parks-v1 extract (BGT park surfaces and furniture, parks.ts); off with `?parks=0`. */
   /** `courtyards`: load the courtyards-v1 extract (BGT courtyard and back-garden cover); off for the regression's before. */
@@ -715,7 +718,7 @@ export class GroundStore {
           // Deterministic: each portal cell's plan scans with its own skip set (a pure function of the cell), and placeCuts
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
-          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false }), pace = pacer(this.options.paceMs, 'cuts-plan');
+          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, ...(loadSliceOn('ground') && pageFrameBudget() !== null ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) { const planned = this.crossings ? this.crossings.cuts(r.value, this.crossingCutStats) : r.value; if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); } break; }
@@ -844,7 +847,7 @@ export class GroundStore {
       await this.waited(this.ensureRelief([Math.min(...ways.flatMap(w => w.points.map(q => q[0]))) - r, Math.min(...ways.flatMap(w => w.points.map(q => q[1]))) - r, Math.max(...ways.flatMap(w => w.points.map(q => q[0]))) + r, Math.max(...ways.flatMap(w => w.points.map(q => q[1]))) + r]), wait);
     }
     // Consecutive pieces of one bridge join first (wayDecks.ts joinChains).
-    const joined = this.options.wayDeckChains === false ? { ways, members: new Map(ways.map(w => [w.id, [w.id]])) } : joinChains(ways), chained = joined.ways, ground = this.options.wayDeckHoles === false ? undefined : this.deckGround;
+    const joined = this.options.wayDeckChains === false ? { ways, members: new Map(ways.map(w => [w.id, [w.id]])) } : joinChains(ways, loadSliceOn('ground')), chained = joined.ways, ground = this.options.wayDeckHoles === false ? undefined : this.deckGround;
     pageFrameBudget()?.close('waydecks-chains');
     await pace();
     const crossings: ReturnType<typeof wayDeckCrossing>[] = [];
@@ -964,6 +967,7 @@ export class GroundStore {
         crossLines ??= crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => (w.tags.highway || w.tags.railway) && !(w.tags.bridge && w.tags.bridge !== 'no')), toLocal, groundSlicesOn());
         return crossLines(box);
       };
+      const stepSurvey = loadSliceOn('ground') && pageFrameBudget() !== null;
       for (const profile of profiles) {
         // A dry way deck's edge also stops halfway to the next dry way deck (the bus station's lanes share one structure:
         // each takes its own half of the survey polygon, so the pieces meet edge to edge instead of overlapping).
@@ -973,12 +977,20 @@ export class GroundStore {
           const own = stationDistance(profile, x, y);
           return others.some(q => stationDistance(q, x, y) < own);
         };
-        const edges = surveyDeckEdges(profile, (x, y) => idx.onDeck(x, y), (x, y) => (idx.onGround(x, y) && !idx.onDeck(x, y)) || nearer(x, y), dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
+        const onDeck = (x: number, y: number) => idx.onDeck(x, y), offDeck = (x: number, y: number) => (idx.onGround(x, y) && !idx.onDeck(x, y)) || nearer(x, y);
+        let edges: ReturnType<typeof surveyDeckEdges>;
+        if (stepSurvey) {
+          // `?loadSlice` ground: station by station under the pacer (a long deck's walk was one 20-27 ms slice).
+          const steps = surveyDeckEdgesSteps(profile, onDeck, offDeck, dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
+          for (let r = steps.next(); ; r = steps.next()) { if (r.done) { edges = r.value; break; } await pace('waydecks-survey'); }
+        } else edges = surveyDeckEdges(profile, onDeck, offDeck, dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
         if (edges) { profile.edges = edges; profile.bbox = edgesBox(profile, edges); }
+        if (stepSurvey) await pace('waydecks-survey-edges');
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
         // Not under an overFlat deck: its footprint's top and body cover the whole stretch, and a window there tore the
         // ground open beside the quays (Haarlemmer Houttuinen frames, lane dips-deck-ends).
         if (profile.wayEnds && !profile.overFlat) { const w = wayEndWindows(profile.wayEnds, holeCrossStations(profile, crossersIn(profile.bbox))); if (w.length) profile.under = [...(profile.under ?? []), ...w].sort((a, b) => a[0] - b[0]); }
+        if (stepSurvey) await pace('waydecks-survey-ends');
         if (profile.under && this.options.holeCarried !== false) { const carry = holeCarry(profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
         await pace('waydecks-survey');
       }
