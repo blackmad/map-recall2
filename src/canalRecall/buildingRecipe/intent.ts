@@ -1039,7 +1039,20 @@ export interface GroundFrontIntent {
 export function groundPaint(f: Pick<FrontIntent, 'paintedStoreys' | 'groundFront'>): {storeys: number[]; colour: string; from?: number; panels?: PaintedPanel[]; axes?: [number, number]} | undefined {
   if (f.paintedStoreys) return f.paintedStoreys;
   const g = f.groundFront;
-  return g?.kind === 'wall' && g.colour ? {storeys: [0], colour: swatch(g.colour)} : undefined;
+  if (g?.kind !== 'wall' || !g.colour) return undefined;
+  const colour = swatch(g.colour);
+  return paintLightness(colour) >= GROUND_PAINT_MIN_L ? {storeys: [0], colour} : undefined;
+}
+/**
+ * A wall ground front's colour paints the storey only when it reads as paint or stucco (CIE L* >= 60, cream #d9ccaa is
+ * 83). Dark colours on wall fronts (kinker-49-63 #1f2322, kinker-363-371 #2a2a2a, evertsen-43-57 #604b32) name the
+ * joinery, and those faces stay byte-identical.
+ */
+export const GROUND_PAINT_MIN_L = 60;
+function paintLightness(hex: string): number {
+  const lin = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  const y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  return y > 216 / 24389 ? 116 * Math.cbrt(y) - 16 : y * 24389 / 27;
 }
 
 /**

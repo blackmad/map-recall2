@@ -19,6 +19,8 @@ test('a wall ground front with a colour paints the ground storey; other ground f
   const ps = {storeys: [1], colour: '#ffffff'};
   assert.equal(groundPaint({paintedStoreys: ps, groundFront: {kind: 'wall', bays: ['door'], colour: 'cream-painted'}}), ps, 'paintedStoreys wins');
   assert.equal(groundPaint({}), undefined);
+  assert.equal(groundPaint({groundFront: {kind: 'wall', bays: ['door'], colour: '#1f2322'}}), undefined, 'kinker-49-63: a dark colour names the joinery');
+  assert.equal(groundPaint({groundFront: {kind: 'wall', bays: ['panel'], colour: '#604b32'}}), undefined, 'evertsen-43-57');
 });
 
 test('stripes under the eaves are byte-identical; stripes in a point gable are clipped to its outline', () => {
