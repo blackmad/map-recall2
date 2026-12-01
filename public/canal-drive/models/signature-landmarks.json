@@ -14101,7 +14101,7 @@
         "min": [
           -27.618064880371094,
           -4.677772551531234e-7,
-          -25.261795043945312
+          -25.40965461730957
         ],
         "max": [
           26.780168533325195,
@@ -14120,25 +14120,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 55.57520294189453,
+        "widthMetres": 55.72306251525879,
         "heightMetres": 20.1475453286171,
         "depthMetres": 54.39823341369629,
         "depthCoverage": 1.8758011521964237
       },
-      "triangles": 6308,
-      "bytes": 90528,
+      "triangles": 6726,
+      "bytes": 96024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4f85747fab44a9cf",
+        "sourceHash": "28d0279e431b7354",
         "buildVersion": 2,
-        "bytes": 33692,
-        "triangles": 1348
+        "bytes": 34488,
+        "triangles": 1404
       },
       "lod2": {
-        "sourceHash": "4f85747fab44a9cf",
+        "sourceHash": "28d0279e431b7354",
         "buildVersion": 6,
-        "bytes": 10308,
-        "triangles": 357
+        "bytes": 15080,
+        "triangles": 603
       }
     },
     "sint-agneskerk": {

@@ -729,9 +729,9 @@
    "outside": 5
   },
   "singelkerk": {
-   "float": 7,
-   "poke": 1,
-   "outside": 9
+   "float": 6,
+   "poke": 0,
+   "outside": 11
   },
   "sint-agneskerk": {
    "poke": 16,
