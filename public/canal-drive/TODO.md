@@ -42,7 +42,13 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - reconcile `height` against 3DBAG ridge and eaves (10 % of drawn tops are more than 2 m high, 8 % more than 2 m low);
       - the four OSM buildings at the 3 m base cap;
       - MultiPolygon bases taken from the first polygon only.
-  - **Load stretch** (`lane/load-stretch-20261201`): fix lane 1 from `docs/handoffs/real-pose-ranking-20261130.md`. It time-slices ground-slice waydecks, tree-rebuild cells and bases-baked, which take 11.4 s a minute in David's load and push it to 205 frames ≥34 ms a minute against 140 while riding.
+  - **Load stretch:** merged 24639a9120, off with `?loadSlice=0`; ground and trees are on by default, bases opt-in with `?loadSlice=all`.
+    - **Slices:** ground slices over 8 ms per load window fell from 21–29 to 3–7. Waydecks-chains is now 2.5 ms for 150 pieces, down from 97 ms (the `joinChains` scan was cubic). The tree cell max fell from 6–36 ms to about 3–5 ms.
+    - **Frames ≥34 ms a minute in the load window:** 89 off, 85 on. That is inside the noise, and every run was above the 6 ms steal rule, so no frame gain is claimed until David rides it.
+    - **Left:**
+      - single steps of 10–18 ms (`wayDeckCrossing`, `RoadIndex.paced`, `openUnderFootbridges`, one cuts-plan step);
+      - David's 91 ms bases-baked, which the harness never reproduced;
+      - a harness mode that rides from first paint.
   - **Next by ms a minute:**
     - far landmark reach (about 370 ms a minute and 21 MB a minute of GLB at 2 km; it needs a skyline sign-off from David);
     - splitting the publish wave (features-set plus tiles-publish, in 37 % of his long load frames);
