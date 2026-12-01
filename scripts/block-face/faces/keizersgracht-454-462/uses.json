@@ -1,0 +1,116 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169100",
+   "addresses": [
+    "Keizersgracht 462"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 462",
+     "use": "kantoorfunctie",
+     "areaM2": 315,
+     "bagId": "0363010000701167"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169057",
+   "addresses": [
+    "Keizersgracht 460"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 460-H",
+     "use": "kantoorfunctie",
+     "areaM2": 206,
+     "bagId": "0363010000701165"
+    },
+    {
+     "address": "Keizersgracht 460-O",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000965633"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174679",
+   "addresses": [
+    "Keizersgracht 458"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 458-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000946148"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174680",
+   "addresses": [
+    "Keizersgracht 456C",
+    "Keizersgracht 456D",
+    "Keizersgracht 456A",
+    "Keizersgracht 456B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 456C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000701162"
+    },
+    {
+     "address": "Keizersgracht 456D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000701163"
+    },
+    {
+     "address": "Keizersgracht 456A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000701147"
+    },
+    {
+     "address": "Keizersgracht 456B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000701148"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174760",
+   "addresses": [
+    "Keizersgracht 454"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 454-H",
+     "use": "kantoorfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000990431"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182441",
+   "addresses": [
+    "Geldersekade 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 35-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000642603"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725794732,
+     "lngLat": [
+      4.9024018,
+      52.3754586
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1011EJ",
+      "addr:street": "Geldersekade",
+      "amenity": "restaurant",
+      "name": "Restaurant Lastage",
+      "name:it": "Lastage",
+      "opening_hours": "We-Su 18:30-00:00",
+      "phone": "+31 20 737 0811",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantlastage.nl",
+      "wikidata": "Q3125913",
+      "wikipedia": "nl:Lastage (restaurant)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182258",
+   "addresses": [
+    "Geldersekade 33",
+    "Geldersekade 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 33",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000642599"
+    },
+    {
+     "address": "Geldersekade 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000642605"
+    },
+    {
+     "address": "Geldersekade 33-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 135,
+     "bagId": "0363010011211292"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182257",
+   "addresses": [
+    "Geldersekade 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 39",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000642610"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182361",
+   "addresses": [
+    "Geldersekade 41B",
+    "Geldersekade 41C",
+    "Geldersekade 41A",
+    "Geldersekade 41D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 41B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000642613"
+    },
+    {
+     "address": "Geldersekade 41C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000642614"
+    },
+    {
+     "address": "Geldersekade 41A",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000943146"
+    },
+    {
+     "address": "Geldersekade 41D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000943147"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182264",
+   "addresses": [
+    "Geldersekade 43A",
+    "Geldersekade 43B",
+    "Geldersekade 43C",
+    "Geldersekade 43D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 43A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000642616"
+    },
+    {
+     "address": "Geldersekade 43B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000642617"
+    },
+    {
+     "address": "Geldersekade 43C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000947993"
+    },
+    {
+     "address": "Geldersekade 43D",
+     "use": "industriefunctie",
+     "areaM2": 141,
+     "bagId": "0363010000947994"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182448",
+   "addresses": [
+    "Geldersekade 45A",
+    "Geldersekade 45B",
+    "Geldersekade 45C",
+    "Geldersekade 45D",
+    "Geldersekade 45E",
+    "Geldersekade 45F",
+    "Geldersekade 45G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 45A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001021388"
+    },
+    {
+     "address": "Geldersekade 45B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001021389"
+    },
+    {
+     "address": "Geldersekade 45C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021390"
+    },
+    {
+     "address": "Geldersekade 45D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001021391"
+    },
+    {
+     "address": "Geldersekade 45E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001021392"
+    },
+    {
+     "address": "Geldersekade 45F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001021393"
+    },
+    {
+     "address": "Geldersekade 45G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001021394"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182449",
+   "addresses": [
+    "Geldersekade 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 47-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000642625"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182362",
+   "addresses": [
+    "Geldersekade 49B",
+    "Geldersekade 49C",
+    "Geldersekade 49A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 49B",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000963682"
+    },
+    {
+     "address": "Geldersekade 49C",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000978234"
+    },
+    {
+     "address": "Geldersekade 49A",
+     "use": "woonfunctie",
+     "areaM2": 340,
+     "bagId": "0363010001020140"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182447",
+   "addresses": [
+    "Geldersekade 53B",
+    "Geldersekade 53A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 53B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000981537"
+    },
+    {
+     "address": "Geldersekade 53A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000981536"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182433",
+   "addresses": [
+    "Geldersekade 55A",
+    "Geldersekade 55B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 55A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010002005401"
+    },
+    {
+     "address": "Geldersekade 55B",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010002005402"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171919",
+   "addresses": [
+    "Geldersekade 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 57",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000642648"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171921",
+   "addresses": [
+    "Geldersekade 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 59",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000585980"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171915",
+   "addresses": [
+    "Geldersekade 61",
+    "Geldersekade 63C",
+    "Geldersekade 63D",
+    "Geldersekade 63A",
+    "Geldersekade 63B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 63C",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000548535"
+    },
+    {
+     "address": "Geldersekade 63D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000585888"
+    },
+    {
+     "address": "Geldersekade 61",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000941264"
+    },
+    {
+     "address": "Geldersekade 63A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000941266"
+    },
+    {
+     "address": "Geldersekade 63B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000941267"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182248",
+   "addresses": [
+    "Geldersekade 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 65-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000642668"
+    },
+    {
+     "address": "Geldersekade 65-O",
+     "use": "industriefunctie",
+     "areaM2": 92,
+     "bagId": "0363010000642669"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181773",
+   "addresses": [
+    "Geldersekade 67",
+    "Geldersekade 67C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 67",
+     "use": "winkelfunctie",
+     "areaM2": 1544,
+     "bagId": "0363010001994756"
+    },
+    {
+     "address": "Geldersekade 67C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012576762"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

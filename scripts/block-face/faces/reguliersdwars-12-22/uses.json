@@ -1,0 +1,117 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185779",
+   "addresses": [
+    "Reguliersdwarsstraat 20",
+    "Reguliersdwarsstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 20",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 453,
+     "bagId": "0363010000797690"
+    },
+    {
+     "address": "Reguliersdwarsstraat 22",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000797691"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2264496564,
+     "lngLat": [
+      4.889928,
+      52.3664957
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:instagram": "17841406347170097",
+      "cuisine": "barbecue;korean",
+      "email": "reservationsrds@seoulsista.nl",
+      "fax": "+31 20 623 0302",
+      "name": "Seoul Sista",
+      "opening_hours": "Mo-Su 16:45-23:00",
+      "phone": "+31 20 247 0888",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.seoulsista.nl/amsterdam-reguliersdwarsstraat/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176244",
+   "addresses": [
+    "Reguliersdwarsstraat 12",
+    "Reguliersdwarsstraat 14",
+    "Reguliersdwarsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 459",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 6385,
+     "bagId": "0363010000797721"
+    },
+    {
+     "address": "Reguliersdwarsstraat 12",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000797687"
+    },
+    {
+     "address": "Reguliersdwarsstraat 14",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000797688"
+    },
+    {
+     "address": "Reguliersdwarsstraat 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000797689"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1492346697,
+     "lngLat": [
+      4.8895739,
+      52.3666256
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking",
+      "name": "Gouden bocht",
+      "parking": "multi-storey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

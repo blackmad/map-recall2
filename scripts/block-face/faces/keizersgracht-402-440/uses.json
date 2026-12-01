@@ -1,0 +1,467 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174773",
+   "addresses": [
+    "Keizersgracht 434"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174770",
+   "addresses": [
+    "Keizersgracht 428A",
+    "Keizersgracht 428B",
+    "Keizersgracht 428C",
+    "Keizersgracht 430A",
+    "Keizersgracht 430B",
+    "Keizersgracht 430H",
+    "Keizersgracht 430K",
+    "Keizersgracht 430L",
+    "Keizersgracht 430G",
+    "Keizersgracht 430C",
+    "Keizersgracht 430D",
+    "Keizersgracht 430E",
+    "Keizersgracht 430F",
+    "Keizersgracht 432A",
+    "Keizersgracht 432B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 430A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000734983"
+    },
+    {
+     "address": "Keizersgracht 428A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000733438"
+    },
+    {
+     "address": "Keizersgracht 428B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000733439"
+    },
+    {
+     "address": "Keizersgracht 428C",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000733441"
+    },
+    {
+     "address": "Keizersgracht 432A",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000733442"
+    },
+    {
+     "address": "Keizersgracht 432B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000733443"
+    },
+    {
+     "address": "Keizersgracht 430B",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000735138"
+    },
+    {
+     "address": "Keizersgracht 430H",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000738809"
+    },
+    {
+     "address": "Keizersgracht 430K",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000738810"
+    },
+    {
+     "address": "Keizersgracht 430L",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000738811"
+    },
+    {
+     "address": "Keizersgracht 430G",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000738189"
+    },
+    {
+     "address": "Keizersgracht 430C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000736222"
+    },
+    {
+     "address": "Keizersgracht 430D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000736223"
+    },
+    {
+     "address": "Keizersgracht 430E",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000736794"
+    },
+    {
+     "address": "Keizersgracht 430F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000736795"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174774",
+   "addresses": [
+    "Keizersgracht 426",
+    "Keizersgracht 426A",
+    "Keizersgracht 426B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 426",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000701108"
+    },
+    {
+     "address": "Keizersgracht 426A",
+     "use": "woonfunctie",
+     "areaM2": 218,
+     "bagId": "0363010001169647"
+    },
+    {
+     "address": "Keizersgracht 426B",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001169648"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174772",
+   "addresses": [
+    "Keizersgracht 420A",
+    "Keizersgracht 420B",
+    "Keizersgracht 420C",
+    "Keizersgracht 420D",
+    "Keizersgracht 420E",
+    "Keizersgracht 420F",
+    "Keizersgracht 422A",
+    "Keizersgracht 422B",
+    "Keizersgracht 422C",
+    "Keizersgracht 422D",
+    "Keizersgracht 422E",
+    "Keizersgracht 422F",
+    "Keizersgracht 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 420A",
+     "use": "kantoorfunctie",
+     "areaM2": 1250,
+     "bagId": "0363010000979325"
+    },
+    {
+     "address": "Keizersgracht 420B",
+     "use": "kantoorfunctie",
+     "areaM2": 454,
+     "bagId": "0363010000979326"
+    },
+    {
+     "address": "Keizersgracht 420C",
+     "use": "kantoorfunctie",
+     "areaM2": 504,
+     "bagId": "0363010000979327"
+    },
+    {
+     "address": "Keizersgracht 420D",
+     "use": "kantoorfunctie",
+     "areaM2": 504,
+     "bagId": "0363010000979328"
+    },
+    {
+     "address": "Keizersgracht 420E",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979329"
+    },
+    {
+     "address": "Keizersgracht 420F",
+     "use": "kantoorfunctie",
+     "areaM2": 450,
+     "bagId": "0363010000979330"
+    },
+    {
+     "address": "Keizersgracht 422A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979333"
+    },
+    {
+     "address": "Keizersgracht 422B",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979334"
+    },
+    {
+     "address": "Keizersgracht 422C",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979335"
+    },
+    {
+     "address": "Keizersgracht 422D",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979336"
+    },
+    {
+     "address": "Keizersgracht 422E",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979337"
+    },
+    {
+     "address": "Keizersgracht 422F",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979338"
+    },
+    {
+     "address": "Keizersgracht 424",
+     "use": "kantoorfunctie",
+     "areaM2": 2893,
+     "bagId": "0363010012126781"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169439",
+   "addresses": [
+    "Keizersgracht 416"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 416-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 378,
+     "bagId": "0363010000984943"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174955",
+   "addresses": [
+    "Keizersgracht 414A",
+    "Keizersgracht 414B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 414A",
+     "use": "woonfunctie",
+     "areaM2": 306,
+     "bagId": "0363010000701094"
+    },
+    {
+     "address": "Keizersgracht 414B",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000701095"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174956",
+   "addresses": [
+    "Keizersgracht 412A",
+    "Keizersgracht 412B",
+    "Keizersgracht 412C",
+    "Keizersgracht 412D",
+    "Keizersgracht 412E",
+    "Keizersgracht 412F",
+    "Keizersgracht 412G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 412A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000953146"
+    },
+    {
+     "address": "Keizersgracht 412B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000953147"
+    },
+    {
+     "address": "Keizersgracht 412C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000953148"
+    },
+    {
+     "address": "Keizersgracht 412D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000953149"
+    },
+    {
+     "address": "Keizersgracht 412E",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000953150"
+    },
+    {
+     "address": "Keizersgracht 412F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000953151"
+    },
+    {
+     "address": "Keizersgracht 412G",
+     "use": "kantoorfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012138270"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173545",
+   "addresses": [
+    "Keizersgracht 410",
+    "Keizersgracht 410A",
+    "Keizersgracht 410B",
+    "Keizersgracht 410C",
+    "Keizersgracht 410D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 410",
+     "use": "kantoorfunctie",
+     "areaM2": 434,
+     "bagId": "0363010000701085"
+    },
+    {
+     "address": "Keizersgracht 410A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012586775"
+    },
+    {
+     "address": "Keizersgracht 410B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012586776"
+    },
+    {
+     "address": "Keizersgracht 410C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012586777"
+    },
+    {
+     "address": "Keizersgracht 410D",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012586778"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173543",
+   "addresses": [
+    "Keizersgracht 408"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 408",
+     "use": "woonfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000701083"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173544",
+   "addresses": [
+    "Keizersgracht 406"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 406-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000959600"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174855",
+   "addresses": [
+    "Keizersgracht 404"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 404-H",
+     "use": "kantoorfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000701075"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174856",
+   "addresses": [
+    "Keizersgracht 402"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 402-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001024006"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

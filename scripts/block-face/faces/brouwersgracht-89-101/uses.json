@@ -1,0 +1,161 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176030",
+   "addresses": [
+    "Brouwersgracht 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 89-H",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010002001922"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167776",
+   "addresses": [
+    "Brouwersgracht 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 91-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000596903"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253817",
+   "addresses": [
+    "Brouwersgracht 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 93",
+     "use": "woonfunctie",
+     "areaM2": 241,
+     "bagId": "0363010001026156"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167775",
+   "addresses": [
+    "Brouwersgracht 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 95-H",
+     "use": "kantoorfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000596913"
+    },
+    {
+     "address": "Brouwersgracht 95-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000596914"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167757",
+   "addresses": [
+    "Brouwersgracht 97",
+    "Brouwersgracht 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 99",
+     "use": "industriefunctie",
+     "areaM2": 118,
+     "bagId": "0363010000596929"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167755",
+   "addresses": [
+    "Brouwersgracht 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 101",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000596931"
+    },
+    {
+     "address": "Prinsengracht 1",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000783670"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2524874437,
+     "lngLat": [
+      4.8885382,
+      52.3801732
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1015GC",
+      "addr:street": "Brouwersgracht",
+      "amenity": "cafe",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "name": "Café Tabac",
+      "opening_hours": "Su-Mo 11:00-01:00; Tu-Th 16:00-01:00; Fr-Sa 16:00-03:00",
+      "outdoor_seating": "yes",
+      "panoramax": "6adbd042-9549-4602-91c2-32cf1acd93ee",
+      "payment:cash": "no",
+      "phone": "+31 20 622 4413",
+      "website": "http://www.cafetabac.eu/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13243154201,
+     "lngLat": [
+      4.8886123,
+      52.3802335
+     ],
+     "tags": {
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

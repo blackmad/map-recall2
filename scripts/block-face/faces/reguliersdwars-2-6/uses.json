@@ -1,0 +1,130 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176256",
+   "addresses": [
+    "Reguliersdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000789087"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914350,
+     "lngLat": [
+      4.8892591,
+      52.3667803
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "pub",
+      "check_date": "2025-02-23",
+      "name": "The Otherside",
+      "name:en": "The Otherside",
+      "opening_hours": "Mo-Su 10:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176257",
+   "addresses": [
+    "Reguliersdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000789081"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914032,
+     "lngLat": [
+      4.889217,
+      52.3668071
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "cafe",
+      "check_date": "2025-02-23",
+      "indoor_seating": "yes",
+      "name": "Luna's Amsterdam",
+      "outdoor_seating": "yes",
+      "source": "survey",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176249",
+   "addresses": [
+    "Reguliersdwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 11",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000710262"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913920,
+     "lngLat": [
+      4.889032,
+      52.3668557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1017BB",
+      "addr:street": "Koningsplein",
+      "shop": "perfumery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

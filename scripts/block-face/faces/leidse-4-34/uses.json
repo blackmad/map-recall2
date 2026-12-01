@@ -1,0 +1,539 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176396",
+   "addresses": [
+    "Leidsestraat 32",
+    "Leidsestraat 32B",
+    "Leidsestraat 32C",
+    "Leidsestraat 32D",
+    "Leidsestraat 32E",
+    "Leidsestraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 32",
+     "use": "kantoorfunctie",
+     "areaM2": 1197,
+     "bagId": "0363010000721710"
+    },
+    {
+     "address": "Leidsestraat 32",
+     "use": "kantoorfunctie",
+     "areaM2": 575,
+     "bagId": "0363010012061856"
+    },
+    {
+     "address": "Leidsestraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 601,
+     "bagId": "0363010012061857"
+    },
+    {
+     "address": "Leidsestraat 32B",
+     "use": "kantoorfunctie",
+     "areaM2": 242,
+     "bagId": "0363010012076446"
+    },
+    {
+     "address": "Leidsestraat 32C",
+     "use": "kantoorfunctie",
+     "areaM2": 221,
+     "bagId": "0363010012076447"
+    },
+    {
+     "address": "Leidsestraat 32D",
+     "use": "kantoorfunctie",
+     "areaM2": 221,
+     "bagId": "0363010012076448"
+    },
+    {
+     "address": "Leidsestraat 32E",
+     "use": "kantoorfunctie",
+     "areaM2": 211,
+     "bagId": "0363010012076449"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12669703672,
+     "lngLat": [
+      4.886958,
+      52.3662959
+     ],
+     "tags": {
+      "brand": "Lululemon",
+      "brand:wikidata": "Q6702957",
+      "clothes": "men;women",
+      "name": "Lululemon",
+      "official_name": "Lululemon Athletica",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176397",
+   "addresses": [
+    "Leidsestraat 30A",
+    "Leidsestraat 30B",
+    "Leidsestraat 30C",
+    "Leidsestraat 30D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 30A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000995685"
+    },
+    {
+     "address": "Leidsestraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000995686"
+    },
+    {
+     "address": "Leidsestraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000995687"
+    },
+    {
+     "address": "Leidsestraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000995688"
+    },
+    {
+     "address": "Leidsestraat 30A",
+     "use": "winkelfunctie",
+     "areaM2": 309,
+     "bagId": "0363010012103259"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938426,
+     "lngLat": [
+      4.8870702,
+      52.3663531
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30A",
+      "addr:postcode": "1017PB",
+      "addr:street": "Leidsestraat",
+      "brand": "New Balance",
+      "brand:website": "https://www.newbalance.com/",
+      "brand:wikidata": "Q742988",
+      "brand:wikipedia": "nl:New Balance",
+      "name": "New Balance",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.newbalance.eu/nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176398",
+   "addresses": [
+    "Leidsestraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 28",
+     "use": "winkelfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000721707"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176399",
+   "addresses": [
+    "Leidsestraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 26",
+     "use": "kantoorfunctie,winkelfunctie,woonfunctie",
+     "areaM2": 233,
+     "bagId": "0363010000721706"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171593",
+   "addresses": [
+    "Leidsestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 24",
+     "use": "winkelfunctie",
+     "areaM2": 410,
+     "bagId": "0363010000721704"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938291,
+     "lngLat": [
+      4.8872309,
+      52.3664257
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1017PB",
+      "addr:street": "Leidsestraat",
+      "name": "Just Brands",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171591",
+   "addresses": [
+    "Leidsestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 20",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 575,
+     "bagId": "0363010000994553"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938145,
+     "lngLat": [
+      4.887333,
+      52.3664801
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1017PA",
+      "addr:street": "Leidsestraat",
+      "brand": "COS",
+      "brand:wikidata": "Q60772401",
+      "brand:wikipedia": "en:COS (clothing)",
+      "clothes": "unisex",
+      "name": "COS",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cosstores.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171603",
+   "addresses": [
+    "Leidsestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 18",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000721698"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938059,
+     "lngLat": [
+      4.8873769,
+      52.3664982
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1017PA",
+      "addr:street": "Leidsestraat",
+      "name": "C'est Magnifique",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177447",
+   "addresses": [
+    "Leidsestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 16",
+     "use": "winkelfunctie",
+     "areaM2": 212,
+     "bagId": "0363010000721696"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938029,
+     "lngLat": [
+      4.8874353,
+      52.3665255
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1017PA",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-03-16",
+      "name": "Patrizia Pepe Hub",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177448",
+   "addresses": [
+    "Leidsestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 14",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000721694"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729937784,
+     "lngLat": [
+      4.8874791,
+      52.3665436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1017PA",
+      "addr:street": "Leidsestraat",
+      "brand": "Lush",
+      "brand:wikidata": "Q1585448",
+      "brand:wikipedia": "en:Lush (company)",
+      "check_date": "2025-11-15",
+      "name": "Lush",
+      "opening_hours": "Mo 11:00-17:00; Tu-Fr 10:00-17:00",
+      "phone": "+31 20 423 4315",
+      "shop": "cosmetics",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.lush.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171601",
+   "addresses": [
+    "Leidsestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 12",
+     "use": "winkelfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000944352"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5027804222,
+     "lngLat": [
+      4.8875147,
+      52.3665602
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "check_date": "2026-05-10",
+      "check_date:opening_hours": "2026-05-10",
+      "name": "Cold Culture",
+      "opening_hours:signed": "no",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171602",
+   "addresses": [
+    "Leidsestraat 8",
+    "Leidsestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 10",
+     "use": "winkelfunctie",
+     "areaM2": 209,
+     "bagId": "0363010001166511"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3459827591,
+     "lngLat": [
+      4.8876098,
+      52.3665978
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1017AC",
+      "addr:street": "Leidsestraat",
+      "brand": "Levi's",
+      "brand:wikidata": "Q127962",
+      "brand:wikipedia": "en:Levi Strauss & Co.",
+      "check_date": "2025-11-15",
+      "clothes": "denim;men;women",
+      "name": "Levi's",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 11:00-17:00",
+      "phone": "+31 20 226 0250",
+      "shop": "clothes",
+      "website": "https://www.levi.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171666",
+   "addresses": [
+    "Leidsestraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 6",
+     "use": "winkelfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000721680"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729942013,
+     "lngLat": [
+      4.8876836,
+      52.3666433
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1017PA",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-11-15",
+      "indoor_seating": "yes",
+      "name": "Dutch Bakery",
+      "outdoor_seating": "no",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171664",
+   "addresses": [
+    "Leidsestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 4",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000721678"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

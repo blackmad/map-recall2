@@ -1,0 +1,349 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179835",
+   "addresses": [
+    "Brouwersgracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 29",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000994063"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179757",
+   "addresses": [
+    "Brouwersgracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 31",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000596776"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179832",
+   "addresses": [
+    "Brouwersgracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 33-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000755891"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179839",
+   "addresses": [
+    "Brouwersgracht 35",
+    "Brouwersgracht 35A",
+    "Brouwersgracht 35B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 35",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000596785"
+    },
+    {
+     "address": "Brouwersgracht 35A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012118347"
+    },
+    {
+     "address": "Brouwersgracht 35B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012118348"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179756",
+   "addresses": [
+    "Brouwersgracht 37",
+    "Brouwersgracht 39",
+    "Brouwersgracht 41",
+    "Brouwersgracht 41D",
+    "Brouwersgracht 41F",
+    "Brouwersgracht 41E",
+    "Brouwersgracht 41A",
+    "Brouwersgracht 41B",
+    "Brouwersgracht 41C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 39-O",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000970467"
+    },
+    {
+     "address": "Brouwersgracht 41-OA",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000970469"
+    },
+    {
+     "address": "Brouwersgracht 41D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000970470"
+    },
+    {
+     "address": "Brouwersgracht 41F",
+     "use": "woonfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000970471"
+    },
+    {
+     "address": "Brouwersgracht 41-OV",
+     "use": "industriefunctie",
+     "areaM2": 96,
+     "bagId": "0363010000964424"
+    },
+    {
+     "address": "Brouwersgracht 41E",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000964425"
+    },
+    {
+     "address": "Brouwersgracht 37",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000995558"
+    },
+    {
+     "address": "Brouwersgracht 41A",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010012062252"
+    },
+    {
+     "address": "Brouwersgracht 41B",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010012062253"
+    },
+    {
+     "address": "Brouwersgracht 41C",
+     "use": "industriefunctie",
+     "areaM2": 17,
+     "bagId": "0363010012062254"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179755",
+   "addresses": [
+    "Brouwersgracht 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 43",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000596797"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179762",
+   "addresses": [
+    "Brouwersgracht 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 45",
+     "use": "woonfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000596800"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168134",
+   "addresses": [
+    "Brouwersgracht 47",
+    "Brouwersgracht 47B",
+    "Brouwersgracht 47A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 47",
+     "use": "woonfunctie",
+     "areaM2": 361,
+     "bagId": "0363010000596803"
+    },
+    {
+     "address": "Brouwersgracht 47B",
+     "use": "woonfunctie",
+     "areaM2": 315,
+     "bagId": "0363010012089011"
+    },
+    {
+     "address": "Brouwersgracht 47A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012089012"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168135",
+   "addresses": [
+    "Brouwersgracht 49"
+   ],
+   "groundUnits": [],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168137",
+   "addresses": [
+    "Brouwersgracht 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 51-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000596816"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168136",
+   "addresses": [
+    "Brouwersgracht 53A",
+    "Brouwersgracht 53B",
+    "Brouwersgracht 53C",
+    "Brouwersgracht 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 53A",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010003713744"
+    },
+    {
+     "address": "Brouwersgracht 53B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003713745"
+    },
+    {
+     "address": "Brouwersgracht 53C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010003713746"
+    },
+    {
+     "address": "Brouwersgracht 53",
+     "use": "woonfunctie",
+     "areaM2": 412,
+     "bagId": "0363010012601823"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168203",
+   "addresses": [
+    "Brouwersgracht 55",
+    "Brouwersgracht 55A",
+    "Brouwersgracht 55B",
+    "Brouwersgracht 55C",
+    "Brouwersgracht 55D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 55-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000596829"
+    },
+    {
+     "address": "Brouwersgracht 55A",
+     "use": "woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010012152087"
+    },
+    {
+     "address": "Brouwersgracht 55B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152088"
+    },
+    {
+     "address": "Brouwersgracht 55C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012152089"
+    },
+    {
+     "address": "Brouwersgracht 55D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012152090"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168207",
+   "addresses": [
+    "Brouwersgracht 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 57",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000596835"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

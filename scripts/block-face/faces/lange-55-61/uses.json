@@ -1,0 +1,78 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179044",
+   "addresses": [
+    "Langestraat 55A",
+    "Langestraat 55B",
+    "Langestraat 55C",
+    "Langestraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 57",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000717619"
+    },
+    {
+     "address": "Langestraat 55A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001040471"
+    },
+    {
+     "address": "Langestraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001040472"
+    },
+    {
+     "address": "Langestraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001040473"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179581",
+   "addresses": [
+    "Langestraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 59",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000717621"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179584",
+   "addresses": [
+    "Langestraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 61",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 373,
+     "bagId": "0363010000717622"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

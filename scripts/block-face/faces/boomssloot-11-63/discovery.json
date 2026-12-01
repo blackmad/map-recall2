@@ -1,0 +1,729 @@
+{
+ "street": "Recht Boomssloot",
+ "seed": "0363100012171699",
+ "members": [
+  "0363100012171699",
+  "0363100012182872",
+  "0363100012182974",
+  "0363100012182800",
+  "0363100012254544",
+  "0363100012182801",
+  "0363100012182867",
+  "0363100012182868",
+  "0363100012182870",
+  "0363100012182869",
+  "0363100012182873",
+  "0363100012182871",
+  "0363100012165624",
+  "0363100012171402",
+  "0363100012171473",
+  "0363100012171477"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171760 27.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012182153 18.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171481",
+   "reason": "frontage 32.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171754",
+   "reason": "frontage 72.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171756",
+   "reason": "frontage 52.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171758",
+   "reason": "frontage 90.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171912",
+   "reason": "frontage 32.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181774",
+   "reason": "frontage 73.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181775",
+   "reason": "frontage 72.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181776",
+   "reason": "frontage 52.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181777",
+   "reason": "frontage 52.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181778",
+   "reason": "frontage 61.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181779",
+   "reason": "frontage 61.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181780",
+   "reason": "frontage 61.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181781",
+   "reason": "frontage 53.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181782",
+   "reason": "frontage 61.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181784",
+   "reason": "frontage 60.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012165619",
+   "reason": "frontage 34.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012165620",
+   "reason": "frontage 53.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012165621",
+   "reason": "frontage 81.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171396",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012171400"
+  },
+  {
+   "pandId": "0363100012171398",
+   "reason": "frontage 54.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171399",
+   "reason": "frontage 32.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171400",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182972"
+  },
+  {
+   "pandId": "0363100012171401",
+   "reason": "frontage 54.3 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171403",
+   "reason": "frontage 54.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171479",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012171485"
+  },
+  {
+   "pandId": "0363100012171698",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182867"
+  },
+  {
+   "pandId": "0363100012171751",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012171699"
+  },
+  {
+   "pandId": "0363100012171752",
+   "reason": "frontage 61.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171753",
+   "reason": "frontage 61.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171766",
+   "reason": "frontage 62.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171767",
+   "reason": "frontage 60.2 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171842",
+   "reason": "frontage 62.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171843",
+   "reason": "frontage 61.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171909",
+   "reason": "frontage 61.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171910",
+   "reason": "frontage 65.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171911",
+   "reason": "frontage 60.2 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181785",
+   "reason": "frontage 52.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181786",
+   "reason": "frontage 52.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181787",
+   "reason": "frontage 75.2 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181788",
+   "reason": "frontage 87.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181789",
+   "reason": "frontage 76.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181790",
+   "reason": "frontage 75.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181796",
+   "reason": "frontage 52.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181797",
+   "reason": "frontage 52.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182407",
+   "reason": "frontage 39.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182409",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182473"
+  },
+  {
+   "pandId": "0363100012182410",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182409"
+  },
+  {
+   "pandId": "0363100012181791",
+   "reason": "frontage 62.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181792",
+   "reason": "frontage 61.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181793",
+   "reason": "frontage 33.2 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181794",
+   "reason": "frontage 32.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181806",
+   "reason": "frontage 68.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181807",
+   "reason": "frontage 41.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181810",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012181809"
+  },
+  {
+   "pandId": "0363100012181811",
+   "reason": "frontage 36.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181812",
+   "reason": "frontage 30.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181814",
+   "reason": "frontage 35.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181815",
+   "reason": "frontage 35.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181816",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012181809"
+  },
+  {
+   "pandId": "0363100012181817",
+   "reason": "frontage 71.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181819",
+   "reason": "frontage 68.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012181820",
+   "reason": "frontage 65.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182107",
+   "reason": "frontage 61.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182108",
+   "reason": "frontage 62.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182148",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182153"
+  },
+  {
+   "pandId": "0363100012182149",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182148"
+  },
+  {
+   "pandId": "0363100012182154",
+   "reason": "frontage 62.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182157",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012171473"
+  },
+  {
+   "pandId": "0363100012182159",
+   "reason": "frontage 53.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182296",
+   "reason": "frontage 60.2 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182297",
+   "reason": "frontage 53.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182298",
+   "reason": "frontage 53.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182299",
+   "reason": "frontage 53.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182300",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012171480"
+  },
+  {
+   "pandId": "0363100012182303",
+   "reason": "frontage 78.3 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182403",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182401"
+  },
+  {
+   "pandId": "0363100012182978",
+   "reason": "frontage 53.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182979",
+   "reason": "frontage 61.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182980",
+   "reason": "frontage 74.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012183030",
+   "reason": "frontage 62.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012183031",
+   "reason": "frontage 60.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012183032",
+   "reason": "frontage 77.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012183033",
+   "reason": "frontage 32.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012238836",
+   "reason": "frontage 32.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571648",
+   "reason": "frontage 33.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182875",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182876"
+  },
+  {
+   "pandId": "0363100012182876",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182956"
+  },
+  {
+   "pandId": "0363100012182957",
+   "reason": "frontage 33.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182958",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182875"
+  },
+  {
+   "pandId": "0363100012182959",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182875"
+  },
+  {
+   "pandId": "0363100012182960",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182874"
+  },
+  {
+   "pandId": "0363100012182961",
+   "reason": "frontage 35.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182963",
+   "reason": "frontage 34.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182964",
+   "reason": "frontage 34.6 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182965",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182976"
+  },
+  {
+   "pandId": "0363100012182966",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182970"
+  },
+  {
+   "pandId": "0363100012182967",
+   "reason": "frontage 37.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182968",
+   "reason": "frontage 32.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182969",
+   "reason": "frontage 31.8 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012182973",
+   "reason": "frontage 33.4 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012183029",
+   "reason": "frontage 61.7 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012241718",
+   "reason": "sightline to Recht Boomssloot crosses 0363100012182974"
+  },
+  {
+   "pandId": "0363100012571659",
+   "reason": "frontage 35.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571660",
+   "reason": "frontage 35.9 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571664",
+   "reason": "frontage 53.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571665",
+   "reason": "frontage 53.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571666",
+   "reason": "frontage 60.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571667",
+   "reason": "frontage 60.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571668",
+   "reason": "frontage 60.1 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571669",
+   "reason": "frontage 78.0 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571670",
+   "reason": "frontage 82.3 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012571671",
+   "reason": "frontage 84.5 m from Recht Boomssloot"
+  },
+  {
+   "pandId": "0363100012171392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171480",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171486",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182401",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182404",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182799",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182874",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182956",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182977",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571646",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171699",
+   "alongM": 0,
+   "widthM": 10.51,
+   "eavesM": 12.9,
+   "roofMaxM": 16.91,
+   "storeys3dbag": 5,
+   "builtYear": 1987,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182872",
+   "alongM": 14.9,
+   "widthM": 6.18,
+   "eavesM": 15.44,
+   "roofMaxM": 17.95,
+   "storeys3dbag": 5,
+   "builtYear": 1726,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182974",
+   "alongM": 21.06,
+   "widthM": 6.17,
+   "eavesM": 14.7,
+   "roofMaxM": 19.12,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182800",
+   "alongM": 27.63,
+   "widthM": 6.92,
+   "eavesM": 10.22,
+   "roofMaxM": 14.83,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012254544",
+   "alongM": 33.89,
+   "widthM": 5.62,
+   "eavesM": 13.12,
+   "roofMaxM": 16.37,
+   "storeys3dbag": 5,
+   "builtYear": 1940,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182801",
+   "alongM": 40.03,
+   "widthM": 6.68,
+   "eavesM": 13.03,
+   "roofMaxM": 17.34,
+   "storeys3dbag": 5,
+   "builtYear": 1940,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182867",
+   "alongM": 47.45,
+   "widthM": 8.14,
+   "eavesM": 14.01,
+   "roofMaxM": 16.82,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182868",
+   "alongM": 54.33,
+   "widthM": 5.62,
+   "eavesM": 10.92,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1702,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182870",
+   "alongM": 60,
+   "widthM": 5.72,
+   "eavesM": 12.94,
+   "roofMaxM": 15.57,
+   "storeys3dbag": 5,
+   "builtYear": 1727,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182869",
+   "alongM": 65.55,
+   "widthM": 5.38,
+   "eavesM": 10.88,
+   "roofMaxM": 13.74,
+   "storeys3dbag": 4,
+   "builtYear": 1756,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182873",
+   "alongM": 70.79,
+   "widthM": 5.1,
+   "eavesM": 11.1,
+   "roofMaxM": 11.22,
+   "storeys3dbag": 4,
+   "builtYear": 1736,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182871",
+   "alongM": 76.08,
+   "widthM": 5.48,
+   "eavesM": 9.75,
+   "roofMaxM": 13.66,
+   "storeys3dbag": 4,
+   "builtYear": 1705,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165624",
+   "alongM": 81.06,
+   "widthM": 4.48,
+   "eavesM": 10.99,
+   "roofMaxM": 14.34,
+   "storeys3dbag": 4,
+   "builtYear": 1728,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171402",
+   "alongM": 85.69,
+   "widthM": 4.77,
+   "eavesM": 9.58,
+   "roofMaxM": 13.92,
+   "storeys3dbag": 4,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171473",
+   "alongM": 90.46,
+   "widthM": 4.78,
+   "eavesM": 10.49,
+   "roofMaxM": 13.91,
+   "storeys3dbag": 5,
+   "builtYear": 1645,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171477",
+   "alongM": 95.71,
+   "widthM": 5.72,
+   "eavesM": 15.98,
+   "roofMaxM": 16.19,
+   "storeys3dbag": 5,
+   "builtYear": 1726,
+   "uncertainty": []
+  }
+ ]
+}

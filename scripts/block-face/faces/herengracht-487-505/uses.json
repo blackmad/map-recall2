@@ -1,0 +1,318 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168336",
+   "addresses": [
+    "Herengracht 487"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 487",
+     "use": "kantoorfunctie",
+     "areaM2": 782,
+     "bagId": "0363010000665084"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168337",
+   "addresses": [
+    "Herengracht 489"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 489",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000597834"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185923",
+   "addresses": [
+    "Herengracht 491"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 491",
+     "use": "kantoorfunctie",
+     "areaM2": 940,
+     "bagId": "0363010000597851"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168338",
+   "addresses": [
+    "Herengracht 493"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 493",
+     "use": "kantoorfunctie",
+     "areaM2": 1278,
+     "bagId": "0363010011943714"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914147,
+     "lngLat": [
+      4.8911304,
+      52.3656512
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "493",
+      "addr:postcode": "1017BT",
+      "addr:street": "Herengracht",
+      "name": "Lewben Netherlands",
+      "office": "yes",
+      "phone": "+31 20 244 0857",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168339",
+   "addresses": [
+    "Herengracht 495"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 495",
+     "use": "kantoorfunctie",
+     "areaM2": 1365,
+     "bagId": "0363010011943715"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168340",
+   "addresses": [
+    "Herengracht 497A",
+    "Herengracht 497B",
+    "Herengracht 497C",
+    "Herengracht 497D",
+    "Herengracht 497E",
+    "Herengracht 497F",
+    "Herengracht 497G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 497A",
+     "use": "woonfunctie",
+     "areaM2": 395,
+     "bagId": "0363010000665086"
+    },
+    {
+     "address": "Herengracht 497B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000665087"
+    },
+    {
+     "address": "Herengracht 497C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000665088"
+    },
+    {
+     "address": "Herengracht 497D",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000665089"
+    },
+    {
+     "address": "Herengracht 497E",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000665106"
+    },
+    {
+     "address": "Herengracht 497F",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000665107"
+    },
+    {
+     "address": "Herengracht 497G",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000665108"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914421,
+     "lngLat": [
+      4.8915478,
+      52.365606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "497",
+      "addr:street": "Herengracht",
+      "contact:facebook": "https://www.facebook.com/CatCabinet",
+      "contact:instagram": "https://www.instagram.com/het.kattenkabinet/",
+      "email": "info@kattenkabinet.nl",
+      "name": "Kattenkabinet",
+      "name:de": "Katzenmuseum",
+      "name:en": "Cat Cabinet",
+      "name:nl": "Kattenkabinet",
+      "name:ru": "Музей кошек",
+      "opening_hours": "Sa,Su 12:00-17:00; Mo-Fr 10:00-17:00",
+      "phone": "+31 20 626 9040",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "tourism": "museum",
+      "website": "https://www.kattenkabinet.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q2916386",
+      "wikimedia_commons": "Category:KattenKabinet",
+      "wikipedia": "nl:KattenKabinet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168481",
+   "addresses": [
+    "Herengracht 499"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 499",
+     "use": "kantoorfunctie",
+     "areaM2": 1270,
+     "bagId": "0363010001007889"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175169",
+   "addresses": [
+    "Herengracht 501",
+    "Herengracht 501G",
+    "Herengracht 501F",
+    "Herengracht 501E",
+    "Herengracht 501D",
+    "Herengracht 501C",
+    "Herengracht 501B",
+    "Herengracht 501A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 501-H",
+     "use": "kantoorfunctie",
+     "areaM2": 535,
+     "bagId": "0363010000665111"
+    },
+    {
+     "address": "Herengracht 501G",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012607821"
+    },
+    {
+     "address": "Herengracht 501F",
+     "use": "kantoorfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012607820"
+    },
+    {
+     "address": "Herengracht 501E",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012607819"
+    },
+    {
+     "address": "Herengracht 501D",
+     "use": "kantoorfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012607818"
+    },
+    {
+     "address": "Herengracht 501C",
+     "use": "kantoorfunctie",
+     "areaM2": 227,
+     "bagId": "0363010012607817"
+    },
+    {
+     "address": "Herengracht 501B",
+     "use": "kantoorfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012607816"
+    },
+    {
+     "address": "Herengracht 501A",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012607815"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175170",
+   "addresses": [
+    "Herengracht 503"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 503-H",
+     "use": "kantoorfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000665115"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175171",
+   "addresses": [
+    "Herengracht 505"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 505",
+     "use": "kantoorfunctie",
+     "areaM2": 928,
+     "bagId": "0363010000665119"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

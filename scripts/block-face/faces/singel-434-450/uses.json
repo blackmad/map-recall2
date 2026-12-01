@@ -1,0 +1,267 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176301",
+   "addresses": [
+    "Singel 450"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 450-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001043779"
+    },
+    {
+     "address": "Singel 450-H",
+     "use": "kantoorfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001043783"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176302",
+   "addresses": [
+    "Singel 448"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 448",
+     "use": "woonfunctie",
+     "areaM2": 553,
+     "bagId": "0363010000810387"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185920",
+   "addresses": [
+    "Singel 446"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 446",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000810385"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 267123478,
+     "lngLat": [
+      4.8880739,
+      52.3677818
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "446",
+      "addr:postcode": "1017AV",
+      "addr:street": "Singel",
+      "alt_name": "Krijtberg",
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "roman_catholic",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "Sint-Franciscus Xaveriuskerk",
+      "ref:bag": "0363100012185920",
+      "ref:rce": "5399",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1881",
+      "wheelchair": "no",
+      "wikidata": "Q1180056",
+      "wikimedia_commons": "Category:Krijtberg",
+      "wikipedia": "nl:De Krijtberg"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 267123478,
+     "lngLat": [
+      4.8880739,
+      52.3677818
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "446",
+      "addr:postcode": "1017AV",
+      "addr:street": "Singel",
+      "alt_name": "Krijtberg",
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "roman_catholic",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "Sint-Franciscus Xaveriuskerk",
+      "ref:bag": "0363100012185920",
+      "ref:rce": "5399",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1881",
+      "wheelchair": "no",
+      "wikidata": "Q1180056",
+      "wikimedia_commons": "Category:Krijtberg",
+      "wikipedia": "nl:De Krijtberg"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176842",
+   "addresses": [
+    "Singel 440"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 440",
+     "use": "woonfunctie",
+     "areaM2": 340,
+     "bagId": "0363010000810384"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176844",
+   "addresses": [
+    "Singel 438"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 438",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000810382"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176839",
+   "addresses": [
+    "Singel 434",
+    "Singel 436A",
+    "Singel 436B",
+    "Singel 436C",
+    "Singel 436E",
+    "Singel 436F",
+    "Singel 436H",
+    "Singel 436M",
+    "Singel 436K",
+    "Singel 436G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 436A",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000810372"
+    },
+    {
+     "address": "Singel 436B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000810373"
+    },
+    {
+     "address": "Singel 436C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000810374"
+    },
+    {
+     "address": "Singel 436E",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000810375"
+    },
+    {
+     "address": "Singel 436F",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000810376"
+    },
+    {
+     "address": "Singel 436H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000810378"
+    },
+    {
+     "address": "Singel 436M",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000810380"
+    },
+    {
+     "address": "Singel 436K",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000956402"
+    },
+    {
+     "address": "Singel 436G",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000979303"
+    },
+    {
+     "address": "Singel 434",
+     "use": "industriefunctie",
+     "areaM2": 84,
+     "bagId": "0363010001172328"
+    },
+    {
+     "address": "Beulingstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012068861"
+    },
+    {
+     "address": "Singel 434",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012068876"
+    },
+    {
+     "address": "Beulingstraat 1",
+     "use": "kantoorfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012069018"
+    },
+    {
+     "address": "Singel 434",
+     "use": "kantoorfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012069019"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

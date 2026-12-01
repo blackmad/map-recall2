@@ -1,0 +1,109 @@
+{
+ "street": "Korsjespoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167938",
+   "addresses": [
+    "Korsjespoortsteeg 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000710631"
+    },
+    {
+     "address": "Korsjespoortsteeg 22-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012612357"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167937",
+   "addresses": [
+    "Korsjespoortsteeg 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 20-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000710627"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1293163366,
+     "lngLat": [
+      4.8911258,
+      52.3774872
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "20",
+      "addr:postcode": "1015AR",
+      "addr:street": "Korsjespoortsteeg",
+      "fee": "yes",
+      "museum": "person",
+      "name": "Multatuli Museum",
+      "opening_hours": "Fr 10:00-17:00, Sa-Su 12:00-17:00, PH off",
+      "payment:museumkaart": "yes",
+      "tourism": "museum",
+      "website": "https://www.multatuli-museum.nl",
+      "wheelchair": "no",
+      "wikidata": "Q18169482",
+      "wikimedia_commons": "Category:Multatulimuseum",
+      "wikipedia": "nl:Multatuli Museum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167929",
+   "addresses": [
+    "Korsjespoortsteeg 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 18-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000946393"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179035",
+   "addresses": [
+    "Korsjespoortsteeg 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 16",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000710621"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

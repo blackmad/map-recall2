@@ -1,0 +1,145 @@
+{
+ "street": "Geelvinckssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175627",
+   "addresses": [
+    "Geelvinckssteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geelvinckssteeg 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000642006"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039078295,
+     "lngLat": [
+      4.8915025,
+      52.3665156
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1017BE",
+      "addr:street": "Geelvinckssteeg",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "contact:instagram": "baibuathaiseethuis",
+      "cuisine": "thai",
+      "email": "info@baibuathaiseethuis.nl",
+      "name": "Baibua",
+      "opening_hours": "Tu-Su 13:00-22:00",
+      "phone": "+31 20 528 9228",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://baibuathaiseethuis.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175629",
+   "addresses": [
+    "Geelvinckssteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geelvinckssteeg 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000642003"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914031,
+     "lngLat": [
+      4.8915294,
+      52.3665513
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1017BE",
+      "addr:street": "Geelvinckssteeg",
+      "amenity": "cafe",
+      "contact:instagram": "cafebloemenmarktamsterdam",
+      "email": "Leroy@cafebloemenmarkt.nl",
+      "name": "Cafe Bloemenmarkt",
+      "opening_hours": "Mo-Sa 11:00-23:00; Su 11:00-18:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://cafebloemenmarkt.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175630",
+   "addresses": [
+    "Geelvinckssteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geelvinckssteeg 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000642000"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913960,
+     "lngLat": [
+      4.8915161,
+      52.3665876
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2-H",
+      "addr:postcode": "1017BE",
+      "addr:street": "Geelvinckssteeg",
+      "amenity": "fast_food",
+      "brand": "Fat Phill's",
+      "brand:wikidata": "Q135116671",
+      "contact:facebook": "Fatphillsdiner",
+      "contact:instagram": "fatphillsdiner",
+      "cuisine": "burger",
+      "name": "Fat Phill's",
+      "opening_hours": "Sa-Th 12:00-21:00; Fr 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://fatphillsdiner.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

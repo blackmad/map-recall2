@@ -1,0 +1,102 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176595",
+   "addresses": [
+    "Herengracht 371"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 371",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000664969"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171736",
+   "addresses": [
+    "Herengracht 373A",
+    "Herengracht 373B",
+    "Herengracht 373C",
+    "Herengracht 373D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 373B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000980683"
+    },
+    {
+     "address": "Herengracht 373C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000980684"
+    },
+    {
+     "address": "Herengracht 373D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000980685"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171735",
+   "addresses": [
+    "Herengracht 375"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 375-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001166923"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171734",
+   "addresses": [
+    "Herengracht 377",
+    "Herengracht 377A",
+    "Herengracht 377B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 377",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000946036"
+    },
+    {
+     "address": "Herengracht 377A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012145217"
+    },
+    {
+     "address": "Herengracht 377B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012145218"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

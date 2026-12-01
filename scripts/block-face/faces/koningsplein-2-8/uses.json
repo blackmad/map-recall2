@@ -1,0 +1,187 @@
+{
+ "street": "Koningsplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176250",
+   "addresses": [
+    "Koningsplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 8",
+     "use": "winkelfunctie",
+     "areaM2": 357,
+     "bagId": "0363010000980025"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11160879680,
+     "lngLat": [
+      4.8889015,
+      52.3671122
+     ],
+     "tags": {
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "check_date": "2024-10-06",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su 09:00-22:00",
+      "phone": "+31 88 659 2209",
+      "shop": "supermarket",
+      "website": "https://www.ah.nl/winkel/2209"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165080",
+   "addresses": [
+    "Koningsplein 2",
+    "Koningsplein 4",
+    "Koningsplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 6",
+     "use": "winkelfunctie",
+     "areaM2": 910,
+     "bagId": "0363010000710259"
+    },
+    {
+     "address": "Singel 466",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000810401"
+    },
+    {
+     "address": "Singel 468",
+     "use": "kantoorfunctie",
+     "areaM2": 2554,
+     "bagId": "0363010000967136"
+    },
+    {
+     "address": "Koningsplein 6",
+     "use": "winkelfunctie",
+     "areaM2": 849,
+     "bagId": "0363010012139537"
+    },
+    {
+     "address": "Singel 468",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012148156"
+    },
+    {
+     "address": "Koningsplein 2",
+     "use": "winkelfunctie",
+     "areaM2": 1857,
+     "bagId": "0363010012148157"
+    },
+    {
+     "address": "Koningsplein 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 5,
+     "bagId": "0363010012148158"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914113,
+     "lngLat": [
+      4.8890258,
+      52.367404
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "466",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "branch": "Amsterdam",
+      "brand": "Suitable",
+      "brand:website": "https://www.suitableshop.nl",
+      "brand:wikidata": "Q137484870",
+      "check_date": "2025-03-14",
+      "email": "amsterdam@suitable.nl",
+      "name": "Suitable",
+      "opening_hours": "Mo 12:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-17:30; Su 12:00-17:00",
+      "phone": "+31 20 423 4000",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.suitableshop.nl/suitable-amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10757775660,
+     "lngLat": [
+      4.8893749,
+      52.3671804
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 11160879679,
+     "lngLat": [
+      4.8892337,
+      52.3672249
+     ],
+     "tags": {
+      "brand": "Uniqlo",
+      "brand:wikidata": "Q26070",
+      "check_date": "2025-06-04",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "level": "0;1;2",
+      "name": "Uniqlo",
+      "opening_hours": "Mo 11:00-20:00; Tu-We,Fr-Sa 10:00-20:00; Th 10:00-21:00; Su 12:00-19:00",
+      "shop": "clothes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11889652906,
+     "lngLat": [
+      4.8890045,
+      52.3671133
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.9
+    }
+   ]
+  }
+ ]
+}

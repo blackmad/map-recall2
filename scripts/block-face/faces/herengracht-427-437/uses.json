@@ -1,0 +1,283 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177599",
+   "addresses": [
+    "Herengracht 427"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 427",
+     "use": "kantoorfunctie",
+     "areaM2": 784,
+     "bagId": "0363010012085802"
+    },
+    {
+     "address": "Herengracht 427",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 478,
+     "bagId": "0363010012105916"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914050,
+     "lngLat": [
+      4.8877338,
+      52.3673985
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "425",
+      "addr:postcode": "1017BR",
+      "addr:street": "Herengracht",
+      "amenity": "college",
+      "name": "Amsterdam Film School",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.amsterdamfilmschool.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    },
+    {
+     "type": "node",
+     "id": 4487036396,
+     "lngLat": [
+      4.8878122,
+      52.3673479
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "427",
+      "addr:postcode": "1017BR",
+      "addr:street": "Herengracht",
+      "disused": "museum",
+      "name": "Het Klederdrachtmuseum",
+      "name:en": "Dutch Costume Museum",
+      "name:nl": "Het Klederdrachtmuseum",
+      "name:ru": "Музей голландского костюма",
+      "note": "Marked as disused, closed since July 2020",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "phone": "+31 20 845 2399",
+      "tourism": "disused",
+      "website": "https://www.hetklederdrachtmuseum.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q28920136",
+      "wikipedia": "nl:Klederdracht Museum Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177600",
+   "addresses": [
+    "Herengracht 429"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 429",
+     "use": "kantoorfunctie",
+     "areaM2": 429,
+     "bagId": "0363010012105917"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171741",
+   "addresses": [
+    "Herengracht 431"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 431",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000665047"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 267123307,
+     "lngLat": [
+      4.8882809,
+      52.3675468
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "mennonite",
+      "name": "Singelkerk",
+      "ref:bag": "0363100012171741",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1639",
+      "wikidata": "Q1766591",
+      "wikimedia_commons": "Category:Singelkerk (Amsterdam)",
+      "wikipedia": "nl:Singelkerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 267123307,
+     "lngLat": [
+      4.8882809,
+      52.3675468
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "mennonite",
+      "name": "Singelkerk",
+      "ref:bag": "0363100012171741",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1639",
+      "wikidata": "Q1766591",
+      "wikimedia_commons": "Category:Singelkerk (Amsterdam)",
+      "wikipedia": "nl:Singelkerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177602",
+   "addresses": [
+    "Herengracht 433"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 433",
+     "use": "kantoorfunctie",
+     "areaM2": 2350,
+     "bagId": "0363010000665048"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165081",
+   "addresses": [
+    "Herengracht 435",
+    "Herengracht 437A",
+    "Herengracht 437B",
+    "Herengracht 437C",
+    "Herengracht 437D",
+    "Herengracht 437E",
+    "Herengracht 437F",
+    "Herengracht 437G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 435",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 251,
+     "bagId": "0363010000995112"
+    },
+    {
+     "address": "Herengracht 437A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012135381"
+    },
+    {
+     "address": "Herengracht 437B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012135382"
+    },
+    {
+     "address": "Herengracht 437C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012135383"
+    },
+    {
+     "address": "Herengracht 437D",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012135384"
+    },
+    {
+     "address": "Herengracht 437E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012135385"
+    },
+    {
+     "address": "Herengracht 437F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012135386"
+    },
+    {
+     "address": "Herengracht 437G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012135387"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914057,
+     "lngLat": [
+      4.8882658,
+      52.3670952
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "435",
+      "addr:postcode": "1017BR",
+      "addr:street": "Herengracht",
+      "amenity": "cafe",
+      "check_date": "2026-02-08",
+      "check_date:opening_hours": "2026-02-08",
+      "cuisine": "dutch;french",
+      "email": "contact@deherengracht.nl",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Herengracht",
+      "opening_hours": "Su-Th 07:00-01:00, Fr,Sa 07:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 616 2482",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.deherengracht.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,449 @@
+{
+ "street": "Koningsplein",
+ "seed": "0363100012176247",
+ "members": [
+  "0363100012176247",
+  "0363100012253732"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012253732 (face continues: 176254)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165083",
+   "reason": "frontage 42.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012165086",
+   "reason": "frontage 68.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167500",
+   "reason": "frontage 40.1 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167501",
+   "reason": "frontage 81.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167502",
+   "reason": "frontage 86.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167503",
+   "reason": "frontage 61.8 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167504",
+   "reason": "frontage 56.9 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167510",
+   "reason": "frontage 92.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167960",
+   "reason": "frontage 59.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167961",
+   "reason": "frontage 66.8 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012167962",
+   "reason": "frontage 99.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168331",
+   "reason": "frontage 49.8 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168332",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012168333",
+   "reason": "frontage 51.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168334",
+   "reason": "frontage 55.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168395",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012168396",
+   "reason": "frontage 71.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168471",
+   "reason": "frontage 92.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168473",
+   "reason": "frontage 102.8 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168478",
+   "reason": "frontage 93.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168479",
+   "reason": "frontage 60.1 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168480",
+   "reason": "frontage 69.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168483",
+   "reason": "frontage 48.0 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168484",
+   "reason": "frontage 35.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168485",
+   "reason": "frontage 40.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168533",
+   "reason": "frontage 36.0 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168534",
+   "reason": "frontage 67.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012168535",
+   "reason": "frontage 52.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175026",
+   "reason": "frontage 35.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175027",
+   "reason": "frontage 38.1 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175028",
+   "reason": "frontage 42.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175029",
+   "reason": "frontage 46.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175031",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012165081",
+   "reason": "sightline to Koningsplein crosses 0363100012253807"
+  },
+  {
+   "pandId": "0363100012171661",
+   "reason": "frontage 47.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012171671",
+   "reason": "sightline to Koningsplein crosses 0363100012171674"
+  },
+  {
+   "pandId": "0363100012171672",
+   "reason": "sightline to Koningsplein crosses 0363100012176256"
+  },
+  {
+   "pandId": "0363100012171674",
+   "reason": "sightline to Koningsplein crosses 0363100012171673"
+  },
+  {
+   "pandId": "0363100012171675",
+   "reason": "sightline to Koningsplein crosses 0363100012171673"
+  },
+  {
+   "pandId": "0363100012171739",
+   "reason": "frontage 51.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012171740",
+   "reason": "frontage 39.9 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012171741",
+   "reason": "frontage 51.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012171748",
+   "reason": "frontage 57.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012171749",
+   "reason": "frontage 60.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012171818",
+   "reason": "frontage 35.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175030",
+   "reason": "frontage 31.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175552",
+   "reason": "frontage 113.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175557",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012175559",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012175560",
+   "reason": "frontage 90.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175561",
+   "reason": "frontage 97.9 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175562",
+   "reason": "frontage 105.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175563",
+   "reason": "frontage 86.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175564",
+   "reason": "frontage 107.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175565",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012175566",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012175623",
+   "reason": "frontage 135.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175807",
+   "reason": "frontage 59.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175808",
+   "reason": "frontage 54.8 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175809",
+   "reason": "frontage 62.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175810",
+   "reason": "frontage 65.0 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175811",
+   "reason": "frontage 66.9 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175812",
+   "reason": "frontage 76.8 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175813",
+   "reason": "frontage 43.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175814",
+   "reason": "frontage 47.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175875",
+   "reason": "frontage 62.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175879",
+   "reason": "frontage 79.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175880",
+   "reason": "frontage 76.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175881",
+   "reason": "frontage 85.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012175882",
+   "reason": "frontage 81.5 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176058",
+   "reason": "frontage 101.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176059",
+   "reason": "frontage 98.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176060",
+   "reason": "frontage 103.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176244",
+   "reason": "frontage 49.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176245",
+   "reason": "frontage 65.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176246",
+   "reason": "frontage 70.0 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176251",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012176252",
+   "reason": "sightline to Koningsplein crosses 0363100012176247"
+  },
+  {
+   "pandId": "0363100012176253",
+   "reason": "sightline to Koningsplein crosses 0363100012176247"
+  },
+  {
+   "pandId": "0363100012176255",
+   "reason": "sightline to Koningsplein crosses 0363100012176247"
+  },
+  {
+   "pandId": "0363100012185779",
+   "reason": "frontage 69.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012185839",
+   "reason": "frontage 71.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012185924",
+   "reason": "frontage 98.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012185925",
+   "reason": "frontage 76.7 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176256",
+   "reason": "sightline to Koningsplein crosses 0363100012176257"
+  },
+  {
+   "pandId": "0363100012176257",
+   "reason": "sightline to Koningsplein crosses 0363100012176249"
+  },
+  {
+   "pandId": "0363100012176301",
+   "reason": "frontage 76.4 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012176302",
+   "reason": "frontage 81.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012177602",
+   "reason": "frontage 31.0 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012177610",
+   "reason": "frontage 67.1 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012185920",
+   "reason": "frontage 77.3 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012254082",
+   "reason": "frontage 81.9 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012254543",
+   "reason": "frontage 90.6 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012570566",
+   "reason": "frontage 86.2 m from Koningsplein"
+  },
+  {
+   "pandId": "0363100012570567",
+   "reason": "no frontage on Koningsplein: No footprint edge faces Koningsplein"
+  },
+  {
+   "pandId": "0363100012165080",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165082",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176250",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012251815",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253807",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176247",
+   "alongM": 0,
+   "widthM": 11.52,
+   "eavesM": 17.58,
+   "roofMaxM": 25.99,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012253732",
+   "alongM": 9.03,
+   "widthM": 6.56,
+   "eavesM": 16.63,
+   "roofMaxM": 16.84,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": []
+  }
+ ]
+}

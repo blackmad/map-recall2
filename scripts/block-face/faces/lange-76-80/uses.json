@@ -1,0 +1,101 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180439",
+   "addresses": [
+    "Langestraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000717647"
+    },
+    {
+     "address": "Langestraat 80-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000717648"
+    },
+    {
+     "address": "Langestraat 80-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000717651"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179036",
+   "addresses": [
+    "Langestraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 78-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000717645"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179588",
+   "addresses": [
+    "Langestraat 76A",
+    "Langestraat 76B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 76A",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000717643"
+    },
+    {
+     "address": "Langestraat 76B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000717644"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8375268638,
+     "lngLat": [
+      4.891246,
+      52.3772745
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13A",
+      "addr:postcode": "1015AP",
+      "addr:street": "Korsjespoortsteeg",
+      "email": "info@studiosailor.com",
+      "name": "Studio Sailor",
+      "opening_hours": "Mo-Sa 10:00-17:00; Su 11:00-17:00",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://www.studiosailor.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  }
+ ]
+}

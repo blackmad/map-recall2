@@ -1,0 +1,87 @@
+{
+ "street": "Korsjespoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179589",
+   "addresses": [
+    "Korsjespoortsteeg 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 17",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001041616"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179037",
+   "addresses": [
+    "Korsjespoortsteeg 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 19-H",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000710625"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179038",
+   "addresses": [
+    "Korsjespoortsteeg 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 21-H",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000710629"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179666",
+   "addresses": [
+    "Korsjespoortsteeg 23A",
+    "Korsjespoortsteeg 23B",
+    "Korsjespoortsteeg 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 23A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008568"
+    },
+    {
+     "address": "Korsjespoortsteeg 23B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001008569"
+    },
+    {
+     "address": "Korsjespoortsteeg 23",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011877311"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

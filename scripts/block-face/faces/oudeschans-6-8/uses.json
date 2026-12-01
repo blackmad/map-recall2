@@ -1,0 +1,48 @@
+{
+ "street": "Oudeschans",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181909",
+   "addresses": [
+    "Oudeschans 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001172174"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170379",
+   "addresses": [
+    "Oudeschans 6A",
+    "Oudeschans 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 6A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001983033"
+    },
+    {
+     "address": "Oudeschans 6B",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010001983034"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

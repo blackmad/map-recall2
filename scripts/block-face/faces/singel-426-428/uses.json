@@ -1,0 +1,60 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176920",
+   "addresses": [
+    "Singel 428"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176845",
+   "addresses": [
+    "Singel 426"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 426-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000810360"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722192478,
+     "lngLat": [
+      4.8877667,
+      52.3683332
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "426-H",
+      "addr:postcode": "1017AV",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "check_date": "2025-03-17",
+      "cuisine": "italian",
+      "name": "Casa di David",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.casadidavid.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

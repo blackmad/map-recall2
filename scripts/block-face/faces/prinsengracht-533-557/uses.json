@@ -1,0 +1,201 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174940",
+   "addresses": [
+    "Prinsengracht 533"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 533-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000784988"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174954",
+   "addresses": [
+    "Prinsengracht 535"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 535",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000784997"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174946",
+   "addresses": [
+    "Prinsengracht 537"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 537-O",
+     "use": "industriefunctie",
+     "areaM2": 83,
+     "bagId": "0363010000635064"
+    },
+    {
+     "address": "Prinsengracht 537-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000784999"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174945",
+   "addresses": [
+    "Prinsengracht 543"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 543-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000785009"
+    },
+    {
+     "address": "Prinsengracht 543-O",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012144209"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173549",
+   "addresses": [
+    "Prinsengracht 545"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 545-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000785018"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173546",
+   "addresses": [
+    "Prinsengracht 547"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 547-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000970303"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168875",
+   "addresses": [
+    "Prinsengracht 549B",
+    "Prinsengracht 549C",
+    "Prinsengracht 549A",
+    "Prinsengracht 553"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 553",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000951413"
+    },
+    {
+     "address": "Prinsengracht 549C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012569264"
+    },
+    {
+     "address": "Prinsengracht 549A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000951108"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168874",
+   "addresses": [
+    "Prinsengracht 551"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 551",
+     "use": "woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010012063854"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174849",
+   "addresses": [
+    "Prinsengracht 555",
+    "Prinsengracht 555A",
+    "Prinsengracht 555B",
+    "Prinsengracht 555C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 555",
+     "use": "woonfunctie",
+     "areaM2": 281,
+     "bagId": "0363010001019933"
+    },
+    {
+     "address": "Prinsengracht 555A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012581609"
+    },
+    {
+     "address": "Prinsengracht 555B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012581610"
+    },
+    {
+     "address": "Prinsengracht 555C",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010012581611"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

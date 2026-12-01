@@ -1,0 +1,564 @@
+{
+ "street": "Leidsegracht",
+ "seed": "0363100012172215",
+ "members": [
+  "0363100012172215",
+  "0363100012172150",
+  "0363100012172224",
+  "0363100012169243",
+  "0363100012169053"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172215 (face continues: 172218)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012174669 12.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169049",
+   "reason": "frontage 66.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169050",
+   "reason": "frontage 55.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169051",
+   "reason": "frontage 73.3 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169054",
+   "reason": "frontage 56.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169055",
+   "reason": "frontage 61.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169057",
+   "reason": "sightline to Leidsegracht crosses 0363100012169100"
+  },
+  {
+   "pandId": "0363100012169101",
+   "reason": "frontage 80.6 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169102",
+   "reason": "frontage 109.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169103",
+   "reason": "frontage 102.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169104",
+   "reason": "frontage 114.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169105",
+   "reason": "frontage 113.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169239",
+   "reason": "frontage 113.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169240",
+   "reason": "frontage 106.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169241",
+   "reason": "frontage 94.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169242",
+   "reason": "frontage 91.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169244",
+   "reason": "frontage 37.9 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169245",
+   "reason": "frontage 61.6 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169246",
+   "reason": "frontage 31.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169247",
+   "reason": "frontage 113.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169295",
+   "reason": "frontage 112.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169296",
+   "reason": "frontage 121.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169297",
+   "reason": "frontage 127.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169298",
+   "reason": "frontage 37.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169299",
+   "reason": "frontage 41.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012169437",
+   "reason": "sightline to Leidsegracht crosses 0363100012172287"
+  },
+  {
+   "pandId": "0363100012172151",
+   "reason": "frontage 92.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172152",
+   "reason": "frontage 101.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172153",
+   "reason": "frontage 77.3 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172154",
+   "reason": "frontage 82.6 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172155",
+   "reason": "frontage 69.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172156",
+   "reason": "frontage 63.3 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172157",
+   "reason": "frontage 91.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172158",
+   "reason": "frontage 77.6 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172159",
+   "reason": "frontage 84.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172160",
+   "reason": "frontage 56.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172161",
+   "reason": "frontage 63.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172207",
+   "reason": "frontage 51.4 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172208",
+   "reason": "frontage 46.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172209",
+   "reason": "frontage 41.9 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172210",
+   "reason": "frontage 34.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172211",
+   "reason": "sightline to Leidsegracht crosses 0363100012172216"
+  },
+  {
+   "pandId": "0363100012172212",
+   "reason": "frontage 84.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172213",
+   "reason": "frontage 69.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172214",
+   "reason": "frontage 64.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172216",
+   "reason": "sightline to Leidsegracht crosses 0363100012172215"
+  },
+  {
+   "pandId": "0363100012172217",
+   "reason": "sightline to Leidsegracht crosses 0363100012172218"
+  },
+  {
+   "pandId": "0363100012172219",
+   "reason": "frontage 59.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172220",
+   "reason": "frontage 56.6 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172221",
+   "reason": "frontage 52.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172222",
+   "reason": "frontage 42.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172223",
+   "reason": "frontage 34.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012172225",
+   "reason": "sightline to Leidsegracht crosses 0363100012172275"
+  },
+  {
+   "pandId": "0363100012172270",
+   "reason": "sightline to Leidsegracht crosses 0363100012172271"
+  },
+  {
+   "pandId": "0363100012172271",
+   "reason": "sightline to Leidsegracht crosses 0363100012172272"
+  },
+  {
+   "pandId": "0363100012172272",
+   "reason": "sightline to Leidsegracht crosses 0363100012172289"
+  },
+  {
+   "pandId": "0363100012172276",
+   "reason": "sightline to Leidsegracht crosses 0363100012172227"
+  },
+  {
+   "pandId": "0363100012172278",
+   "reason": "sightline to Leidsegracht crosses 0363100012172225"
+  },
+  {
+   "pandId": "0363100012172279",
+   "reason": "sightline to Leidsegracht crosses 0363100012172227"
+  },
+  {
+   "pandId": "0363100012172281",
+   "reason": "sightline to Leidsegracht crosses 0363100012172273"
+  },
+  {
+   "pandId": "0363100012172282",
+   "reason": "sightline to Leidsegracht crosses 0363100012172270"
+  },
+  {
+   "pandId": "0363100012174569",
+   "reason": "frontage 72.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174573",
+   "reason": "sightline to Leidsegracht crosses 0363100012174673"
+  },
+  {
+   "pandId": "0363100012174574",
+   "reason": "frontage 56.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174575",
+   "reason": "frontage 51.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174576",
+   "reason": "frontage 44.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174577",
+   "reason": "frontage 49.3 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174585",
+   "reason": "sightline to Leidsegracht crosses 0363100012174591"
+  },
+  {
+   "pandId": "0363100012174592",
+   "reason": "sightline to Leidsegracht crosses 0363100012174674"
+  },
+  {
+   "pandId": "0363100012174663",
+   "reason": "sightline to Leidsegracht crosses 0363100012174580"
+  },
+  {
+   "pandId": "0363100012174664",
+   "reason": "sightline to Leidsegracht crosses 0363100012174581"
+  },
+  {
+   "pandId": "0363100012174665",
+   "reason": "frontage 37.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174666",
+   "reason": "sightline to Leidsegracht crosses 0363100012174587"
+  },
+  {
+   "pandId": "0363100012174668",
+   "reason": "frontage 67.1 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174670",
+   "reason": "frontage 42.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174671",
+   "reason": "frontage 49.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174672",
+   "reason": "frontage 61.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174673",
+   "reason": "sightline to Leidsegracht crosses 0363100012174590"
+  },
+  {
+   "pandId": "0363100012174675",
+   "reason": "sightline to Leidsegracht crosses 0363100012174667"
+  },
+  {
+   "pandId": "0363100012174676",
+   "reason": "sightline to Leidsegracht crosses 0363100012174667"
+  },
+  {
+   "pandId": "0363100012174677",
+   "reason": "sightline to Leidsegracht crosses 0363100012174667"
+  },
+  {
+   "pandId": "0363100012174678",
+   "reason": "frontage 46.3 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174679",
+   "reason": "sightline to Leidsegracht crosses 0363100012169057"
+  },
+  {
+   "pandId": "0363100012174680",
+   "reason": "sightline to Leidsegracht crosses 0363100012169057"
+  },
+  {
+   "pandId": "0363100012174757",
+   "reason": "frontage 64.8 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174760",
+   "reason": "sightline to Leidsegracht crosses 0363100012169057"
+  },
+  {
+   "pandId": "0363100012174763",
+   "reason": "sightline to Leidsegracht crosses 0363100012174761"
+  },
+  {
+   "pandId": "0363100012174765",
+   "reason": "sightline to Leidsegracht crosses 0363100012168818"
+  },
+  {
+   "pandId": "0363100012174766",
+   "reason": "sightline to Leidsegracht crosses 0363100012169056"
+  },
+  {
+   "pandId": "0363100012174767",
+   "reason": "frontage 46.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012174769",
+   "reason": "frontage 45.2 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012176403",
+   "reason": "frontage 121.5 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012176465",
+   "reason": "sightline to Leidsegracht crosses 0363100012169436"
+  },
+  {
+   "pandId": "0363100012242471",
+   "reason": "sightline to Leidsegracht crosses 0363100012174581"
+  },
+  {
+   "pandId": "0363100012243507",
+   "reason": "frontage 78.7 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012248229",
+   "reason": "frontage 86.0 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012249716",
+   "reason": "frontage 113.1 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012253908",
+   "reason": "frontage 93.3 m from Leidsegracht"
+  },
+  {
+   "pandId": "0363100012168816",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168817",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168821",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169056",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169702",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172228",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172273",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172274",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172284",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172285",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172286",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172288",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174681",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174761",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174762",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174768",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172215",
+   "alongM": 0,
+   "widthM": 6.37,
+   "eavesM": 15.77,
+   "roofMaxM": 16.66,
+   "storeys3dbag": 5,
+   "builtYear": 1682,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172150",
+   "alongM": 6.34,
+   "widthM": 6.31,
+   "eavesM": 14.17,
+   "roofMaxM": 14.17,
+   "storeys3dbag": 4,
+   "builtYear": 1671,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172224",
+   "alongM": 12.51,
+   "widthM": 6.04,
+   "eavesM": 19.56,
+   "roofMaxM": 21.26,
+   "storeys3dbag": 5,
+   "builtYear": 1732,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169243",
+   "alongM": 18.62,
+   "widthM": 6.17,
+   "eavesM": 2.51,
+   "roofMaxM": 16.29,
+   "storeys3dbag": 4,
+   "builtYear": 1666,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169053",
+   "alongM": 24.84,
+   "widthM": 6.28,
+   "eavesM": 12.01,
+   "roofMaxM": 17.28,
+   "storeys3dbag": 4,
+   "builtYear": 1675,
+   "uncertainty": []
+  }
+ ]
+}

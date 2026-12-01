@@ -1,0 +1,76 @@
+{
+ "street": "Oude Waal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182109",
+   "addresses": [
+    "Oude Waal 20B",
+    "Oude Waal 20A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 20B",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001167806"
+    },
+    {
+     "address": "Oude Waal 20A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001167805"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182108",
+   "addresses": [
+    "Oude Waal 18C",
+    "Oude Waal 18D",
+    "Oude Waal 18A",
+    "Oude Waal 18B",
+    "Oude Waal 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 18C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001167802"
+    },
+    {
+     "address": "Oude Waal 19",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001167804"
+    },
+    {
+     "address": "Oude Waal 18D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001167803"
+    },
+    {
+     "address": "Oude Waal 18A",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001167800"
+    },
+    {
+     "address": "Oude Waal 18B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001167801"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

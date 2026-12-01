@@ -1,0 +1,200 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174581",
+   "addresses": [
+    "Leidsegracht 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 47-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000721241"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174580",
+   "addresses": [
+    "Leidsegracht 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 49",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000721243"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174578",
+   "addresses": [
+    "Leidsegracht 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 51",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000721244"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174586",
+   "addresses": [
+    "Leidsegracht 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 53",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000721255"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174583",
+   "addresses": [
+    "Leidsegracht 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 55",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000721257"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174591",
+   "addresses": [
+    "Leidsegracht 57",
+    "Leidsegracht 57A",
+    "Leidsegracht 57D",
+    "Leidsegracht 57B",
+    "Leidsegracht 57E",
+    "Leidsegracht 57C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 57A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012143193"
+    },
+    {
+     "address": "Leidsegracht 57-H",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000721259"
+    },
+    {
+     "address": "Leidsegracht 57D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012143196"
+    },
+    {
+     "address": "Leidsegracht 57B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012143194"
+    },
+    {
+     "address": "Leidsegracht 57E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012143197"
+    },
+    {
+     "address": "Leidsegracht 57C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012143195"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174674",
+   "addresses": [
+    "Leidsegracht 59"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174590",
+   "addresses": [
+    "Leidsegracht 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 61",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000721269"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174587",
+   "addresses": [
+    "Leidsegracht 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 63",
+     "use": "woonfunctie",
+     "areaM2": 246,
+     "bagId": "0363010000721271"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13705805151,
+     "lngLat": [
+      4.8832355,
+      52.366117
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "yes",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  }
+ ]
+}

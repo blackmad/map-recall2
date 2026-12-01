@@ -1,0 +1,410 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172274",
+   "addresses": [
+    "Leidsegracht 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 32",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000721211"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172273",
+   "addresses": [
+    "Leidsegracht 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 30-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000721208"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172228",
+   "addresses": [
+    "Leidsegracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 28",
+     "use": "woonfunctie",
+     "areaM2": 217,
+     "bagId": "0363010003684143"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172288",
+   "addresses": [
+    "Leidsegracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 26",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000721204"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172283",
+   "addresses": [
+    "Leidsegracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 24",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000721202"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172284",
+   "addresses": [
+    "Leidsegracht 22A",
+    "Leidsegracht 22B",
+    "Leidsegracht 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 22A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000721198"
+    },
+    {
+     "address": "Leidsegracht 22B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000721199"
+    },
+    {
+     "address": "Leidsegracht 22C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000721200"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172285",
+   "addresses": [
+    "Leidsegracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 20",
+     "use": "woonfunctie",
+     "areaM2": 441,
+     "bagId": "0363010001030636"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172286",
+   "addresses": [
+    "Leidsegracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 18",
+     "use": "woonfunctie",
+     "areaM2": 422,
+     "bagId": "0363010000701648"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169440",
+   "addresses": [
+    "Leidsegracht 16A",
+    "Leidsegracht 16B",
+    "Leidsegracht 16C",
+    "Leidsegracht 16D",
+    "Leidsegracht 16F",
+    "Leidsegracht 16E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 16A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000721171"
+    },
+    {
+     "address": "Leidsegracht 16B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000721172"
+    },
+    {
+     "address": "Leidsegracht 16F",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000721192"
+    },
+    {
+     "address": "Leidsegracht 16E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000721193"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169441",
+   "addresses": [
+    "Leidsegracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 14",
+     "use": "logiesfunctie",
+     "areaM2": 583,
+     "bagId": "0363010000721170"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11028136509,
+     "lngLat": [
+      4.8857886,
+      52.3674163
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1016CK",
+      "addr:street": "Leidsegracht",
+      "email": "info@hotelthenoblemen.com",
+      "name": "Hotel The Noblemen",
+      "phone": "+31 20 215 6131",
+      "tourism": "hotel",
+      "website": "https://hotelthenoblemen.co"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169503",
+   "addresses": [
+    "Leidsegracht 12A",
+    "Leidsegracht 12G",
+    "Leidsegracht 12P",
+    "Leidsegracht 12B",
+    "Leidsegracht 12C",
+    "Leidsegracht 12D",
+    "Leidsegracht 12F",
+    "Leidsegracht 12H",
+    "Leidsegracht 12K",
+    "Leidsegracht 12L",
+    "Leidsegracht 12M",
+    "Leidsegracht 12N",
+    "Leidsegracht 12E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 12A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000721167"
+    },
+    {
+     "address": "Leidsegracht 12G",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000721168"
+    },
+    {
+     "address": "Leidsegracht 12P",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984446"
+    },
+    {
+     "address": "Leidsegracht 12B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000984431"
+    },
+    {
+     "address": "Leidsegracht 12C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000984432"
+    },
+    {
+     "address": "Leidsegracht 12D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000984433"
+    },
+    {
+     "address": "Leidsegracht 12F",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000984435"
+    },
+    {
+     "address": "Leidsegracht 12H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984437"
+    },
+    {
+     "address": "Leidsegracht 12K",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984439"
+    },
+    {
+     "address": "Leidsegracht 12L",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984440"
+    },
+    {
+     "address": "Leidsegracht 12M",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984442"
+    },
+    {
+     "address": "Leidsegracht 12N",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984444"
+    },
+    {
+     "address": "Leidsegracht 12E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000984434"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169504",
+   "addresses": [
+    "Leidsegracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 10-H",
+     "use": "kantoorfunctie",
+     "areaM2": 345,
+     "bagId": "0363010000995556"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169505",
+   "addresses": [
+    "Leidsegracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 8",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000701646"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169502",
+   "addresses": [
+    "Leidsegracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 6-H",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001039257"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169507",
+   "addresses": [
+    "Leidsegracht 4",
+    "Leidsegracht 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 4B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012158677"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169508",
+   "addresses": [
+    "Leidsegracht 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 2",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000721157"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

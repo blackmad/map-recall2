@@ -1,0 +1,221 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168331",
+   "addresses": [
+    "Reguliersdwarsstraat 17",
+    "Reguliersdwarsstraat 17A",
+    "Reguliersdwarsstraat 17B",
+    "Reguliersdwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001032870"
+    },
+    {
+     "address": "Reguliersdwarsstraat 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 290,
+     "bagId": "0363010001988108"
+    },
+    {
+     "address": "Reguliersdwarsstraat 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 157,
+     "bagId": "0363010012142117"
+    },
+    {
+     "address": "Reguliersdwarsstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012142118"
+    },
+    {
+     "address": "Reguliersdwarsstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012142119"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913939,
+     "lngLat": [
+      4.889753,
+      52.366715
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-15",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "ilprimoristorante",
+      "contact:instagram": "https://instagram.com/explore/locations/267396886/il-primo",
+      "cuisine": "italian",
+      "email": "info@ilprimoristorante.nl",
+      "indoor_seating": "yes",
+      "name": "Il Primo",
+      "opening_hours": "Mo-Su 11:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 331 9370",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://ilprimoristorante.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 6053976376,
+     "lngLat": [
+      4.8898874,
+      52.3666626
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-19",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "contact:facebook": "thebigapple.nl",
+      "contact:instagram": "thebigapple_amsterdam",
+      "cuisine": "american;grill;international",
+      "email": "info@thebigapple.nl",
+      "indoor_seating": "yes",
+      "name": "The Big Apple",
+      "opening_hours": "Mo-Su 11:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 223 8172",
+      "smoking": "no",
+      "website": "https://thebigapple.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167960",
+   "addresses": [
+    "Reguliersdwarsstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 21",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000955127"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741827384,
+     "lngLat": [
+      4.8899888,
+      52.3666351
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "Middl.Eat.Nl",
+      "contact:instagram": "middl.eat",
+      "cuisine": "mediterranean",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Middl Eat",
+      "opening_hours": "Mo-Fr 09:00-01:00; Sa-Su 09:00-03:00",
+      "phone": "+31 20 845 8144",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.middleat-amsterdam.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2340314926,
+     "lngLat": [
+      4.8900497,
+      52.3665961
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-04-10",
+      "contact:instagram": "tokyoramentakeichi.nl",
+      "cuisine": "ramen",
+      "diet:vegetarian": "yes",
+      "email": "info@takeichi-ramen.eu",
+      "level": "0",
+      "name": "Tokyo Ramen Takeichi",
+      "opening_hours": "Mo-Su 12:00-15:00, 17:00-21:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 7861281",
+      "source": "BAG",
+      "source:date": "2024-04-12",
+      "website": "https://takeichi-ramen.eu/locations/the-netherlands/flower-market",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "node",
+     "id": 2725913981,
+     "lngLat": [
+      4.8901003,
+      52.3665727
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "description": "tattoo- en piercingstudio",
+      "name": "LunaNoire",
+      "phone": "+31 6 1180 46 48",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  }
+ ]
+}

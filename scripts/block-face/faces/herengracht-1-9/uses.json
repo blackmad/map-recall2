@@ -1,0 +1,94 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175395",
+   "addresses": [
+    "Herengracht 1"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175393",
+   "addresses": [
+    "Herengracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 3-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000664296"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175377",
+   "addresses": [
+    "Herengracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 5-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000664299"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175411",
+   "addresses": [
+    "Herengracht 7",
+    "Herengracht 9",
+    "Herengracht 9A",
+    "Herengracht 9B",
+    "Herengracht 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 7",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000664303"
+    },
+    {
+     "address": "Herengracht 9-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000664305"
+    },
+    {
+     "address": "Herengracht 9A",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012120696"
+    },
+    {
+     "address": "Herengracht 9B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012120697"
+    },
+    {
+     "address": "Herengracht 9C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012120698"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

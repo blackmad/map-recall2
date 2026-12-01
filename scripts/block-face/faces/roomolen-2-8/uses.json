@@ -1,0 +1,80 @@
+{
+ "street": "Roomolenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169274",
+   "addresses": [
+    "Roomolenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000796433"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171071",
+   "addresses": [
+    "Roomolenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000796430"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175336",
+   "addresses": [
+    "Roomolenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000954223"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175335",
+   "addresses": [
+    "Roomolenstraat 2A",
+    "Roomolenstraat 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001025495"
+    },
+    {
+     "address": "Roomolenstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001025496"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

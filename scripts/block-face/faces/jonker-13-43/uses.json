@@ -1,0 +1,215 @@
+{
+ "street": "Nieuwe Jonkerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181785",
+   "addresses": [
+    "Nieuwe Jonkerstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 13",
+     "use": "industriefunctie",
+     "areaM2": 170,
+     "bagId": "0363010000755898"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181786",
+   "addresses": [
+    "Nieuwe Jonkerstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 15",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000755900"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 15",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010012092071"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181776",
+   "addresses": [
+    "Nieuwe Jonkerstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000755901"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181777",
+   "addresses": [
+    "Nieuwe Jonkerstraat 19A",
+    "Nieuwe Jonkerstraat 19B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755903"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000755904"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181797",
+   "addresses": [
+    "Nieuwe Jonkerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000982209"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181796",
+   "addresses": [
+    "Nieuwe Jonkerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000982211"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181781",
+   "addresses": [
+    "Nieuwe Jonkerstraat 25",
+    "Nieuwe Jonkerstraat 27",
+    "Nieuwe Jonkerstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000755910"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000755912"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000755914"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571664",
+   "addresses": [
+    "Nieuwe Jonkerstraat 31",
+    "Nieuwe Jonkerstraat 33",
+    "Nieuwe Jonkerstraat 35",
+    "Nieuwe Jonkerstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000755916"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000755918"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000755920"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000755922"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571665",
+   "addresses": [
+    "Nieuwe Jonkerstraat 39",
+    "Nieuwe Jonkerstraat 41",
+    "Nieuwe Jonkerstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Jonkerstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000755923"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000755924"
+    },
+    {
+     "address": "Nieuwe Jonkerstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000755925"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

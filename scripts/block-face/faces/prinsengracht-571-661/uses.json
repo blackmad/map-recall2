@@ -1,0 +1,272 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174848",
+   "addresses": [
+    "Prinsengracht 571A",
+    "Prinsengracht 571B",
+    "Prinsengracht 571C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 571A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001041764"
+    },
+    {
+     "address": "Prinsengracht 571B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001041765"
+    },
+    {
+     "address": "Prinsengracht 571C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001041766"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174847",
+   "addresses": [
+    "Prinsengracht 573"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 573-H",
+     "use": "industriefunctie",
+     "areaM2": 98,
+     "bagId": "0363010000785050"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174846",
+   "addresses": [
+    "Prinsengracht 575"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 575",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000785056"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174845",
+   "addresses": [
+    "Prinsengracht 577"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 577",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000785058"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174851",
+   "addresses": [
+    "Prinsengracht 579"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 579-H",
+     "use": "winkelfunctie",
+     "areaM2": 711,
+     "bagId": "0363010000785060"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024187,
+     "lngLat": [
+      4.8828926,
+      52.3681621
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "579-H",
+      "addr:postcode": "1016HT",
+      "addr:street": "Prinsengracht",
+      "alt_name": "Prinsheerlijk Antiques",
+      "contact:instagram": "prinsheerlijkantiek",
+      "name": "Prinsheerlijk Antiek",
+      "opening_hours": "Mo 11:00-18:00; We-Sa 11:00-18:00; Su 14:00-18:00",
+      "phone": "+31 20 638 6623",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://prinsheerlijkantiek.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253896",
+   "addresses": [
+    "Prinsengracht 581"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 581",
+     "use": "kantoorfunctie",
+     "areaM2": 613,
+     "bagId": "0363010000785064"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024196,
+     "lngLat": [
+      4.88291,
+      52.3680881
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "581",
+      "addr:postcode": "1016HT",
+      "addr:street": "Prinsengracht",
+      "name": "Verse",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://versegoodstore.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253957",
+   "addresses": [
+    "Prinsengracht 587"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 587",
+     "use": "bijeenkomstfunctie,logiesfunctie",
+     "areaM2": 5833,
+     "bagId": "0363010000734982"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024200,
+     "lngLat": [
+      4.8828827,
+      52.3679082
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "587",
+      "addr:postcode": "1016HT",
+      "addr:street": "Prinsengracht",
+      "air_conditioning": "yes",
+      "bar": "yes",
+      "brand": "ANdAZ",
+      "brand:wikidata": "Q48836304",
+      "contact:facebook": "AndazAmsterdam",
+      "contact:instagram": "https://www.instagram.com/andazams/",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "layer": "1",
+      "name": "Andaz Amsterdam Prinsengracht, by Hyatt",
+      "opening_hours": "24/7",
+      "operator": "Hyatt",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:maestro": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 5231234",
+      "reservation": "yes",
+      "short_name": "Andaz Amsterdam",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.hyatt.com/andaz/en-US/amsaz-andaz-amsterdam-prinsengracht",
+      "wheelchair": "yes",
+      "wikidata": "Q111410312"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168873",
+   "addresses": [
+    "Prinsengracht 611",
+    "Prinsengracht 611B",
+    "Prinsengracht 611A",
+    "Prinsengracht 611C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 611B",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012087642"
+    },
+    {
+     "address": "Prinsengracht 611C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 13,
+     "bagId": "0363010003684841"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168872",
+   "addresses": [
+    "Prinsengracht 615"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 615-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000975750"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

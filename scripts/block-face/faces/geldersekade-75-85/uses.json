@@ -1,0 +1,174 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182249",
+   "addresses": [
+    "Geldersekade 75",
+    "Geldersekade 75A",
+    "Geldersekade 75B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 75",
+     "use": "woonfunctie",
+     "areaM2": 333,
+     "bagId": "0363010000642679"
+    },
+    {
+     "address": "Geldersekade 75A",
+     "use": "logiesfunctie",
+     "areaM2": 203,
+     "bagId": "0363010012146077"
+    },
+    {
+     "address": "Geldersekade 75B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012146078"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165698",
+   "addresses": [
+    "Geldersekade 77B",
+    "Geldersekade 77C",
+    "Geldersekade 77A",
+    "Geldersekade 77D",
+    "Geldersekade 77E",
+    "Geldersekade 77F",
+    "Geldersekade 77G",
+    "Geldersekade 77H",
+    "Geldersekade 77K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 77F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012167248"
+    },
+    {
+     "address": "Geldersekade 77G",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012167249"
+    },
+    {
+     "address": "Geldersekade 77H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012167252"
+    },
+    {
+     "address": "Geldersekade 77K",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012167253"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165697",
+   "addresses": [
+    "Geldersekade 79B",
+    "Geldersekade 79C",
+    "Geldersekade 79D",
+    "Geldersekade 79E",
+    "Geldersekade 79F",
+    "Geldersekade 79K",
+    "Geldersekade 79G",
+    "Geldersekade 79H",
+    "Geldersekade 79A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 79K",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000642700"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165696",
+   "addresses": [
+    "Geldersekade 81A",
+    "Geldersekade 81B",
+    "Geldersekade 81C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 81A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001002037"
+    },
+    {
+     "address": "Geldersekade 81B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001002038"
+    },
+    {
+     "address": "Geldersekade 81C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001002039"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171762",
+   "addresses": [
+    "Geldersekade 83B",
+    "Geldersekade 83A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 83B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000642711"
+    },
+    {
+     "address": "Geldersekade 83A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000941699"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171696",
+   "addresses": [
+    "Geldersekade 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 85-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000642714"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

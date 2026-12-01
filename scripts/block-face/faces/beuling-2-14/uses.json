@@ -1,0 +1,365 @@
+{
+ "street": "Beulingstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171809",
+   "addresses": [
+    "Beulingstraat 8",
+    "Beulingstraat 10",
+    "Beulingstraat 12",
+    "Beulingstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 8",
+     "use": "kantoorfunctie",
+     "areaM2": 795,
+     "bagId": "0363010000583596"
+    },
+    {
+     "address": "Beulingstraat 8",
+     "use": "kantoorfunctie",
+     "areaM2": 288,
+     "bagId": "0363010012572189"
+    },
+    {
+     "address": "Beulingstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 196,
+     "bagId": "0363010012572190"
+    },
+    {
+     "address": "Beulingstraat 14",
+     "use": "kantoorfunctie",
+     "areaM2": 191,
+     "bagId": "0363010012572192"
+    },
+    {
+     "address": "Beulingstraat 12",
+     "use": "kantoorfunctie",
+     "areaM2": 198,
+     "bagId": "0363010012572191"
+    },
+    {
+     "address": "Beulingstraat 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012064000"
+    },
+    {
+     "address": "Beulingstraat 8",
+     "use": "kantoorfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012061090"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171750",
+   "addresses": [
+    "Beulingstraat 6A",
+    "Beulingstraat 6B",
+    "Beulingstraat 6C",
+    "Beulingstraat 6D",
+    "Beulingstraat 6E",
+    "Beulingstraat 6F",
+    "Beulingstraat 6G",
+    "Beulingstraat 6H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000583587"
+    },
+    {
+     "address": "Beulingstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000583588"
+    },
+    {
+     "address": "Beulingstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000583589"
+    },
+    {
+     "address": "Beulingstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000583590"
+    },
+    {
+     "address": "Beulingstraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000583591"
+    },
+    {
+     "address": "Beulingstraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000583592"
+    },
+    {
+     "address": "Beulingstraat 6G",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000583593"
+    },
+    {
+     "address": "Beulingstraat 6H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000583594"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177609",
+   "addresses": [
+    "Beulingstraat 4A",
+    "Beulingstraat 4B",
+    "Beulingstraat 4C",
+    "Beulingstraat 4D",
+    "Beulingstraat 4E",
+    "Beulingstraat 4F",
+    "Beulingstraat 4G",
+    "Beulingstraat 4H",
+    "Beulingstraat 4K",
+    "Beulingstraat 4L",
+    "Beulingstraat 4M",
+    "Beulingstraat 4N",
+    "Beulingstraat 4P",
+    "Beulingstraat 4R",
+    "Beulingstraat 4S",
+    "Beulingstraat 4T",
+    "Beulingstraat 4U",
+    "Beulingstraat 4W",
+    "Beulingstraat 4Z"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000583564"
+    },
+    {
+     "address": "Beulingstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000583566"
+    },
+    {
+     "address": "Beulingstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000583567"
+    },
+    {
+     "address": "Beulingstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000583568"
+    },
+    {
+     "address": "Beulingstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000583569"
+    },
+    {
+     "address": "Beulingstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000583570"
+    },
+    {
+     "address": "Beulingstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000583571"
+    },
+    {
+     "address": "Beulingstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000583572"
+    },
+    {
+     "address": "Beulingstraat 4K",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000583573"
+    },
+    {
+     "address": "Beulingstraat 4L",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000583574"
+    },
+    {
+     "address": "Beulingstraat 4M",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000583575"
+    },
+    {
+     "address": "Beulingstraat 4N",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000583576"
+    },
+    {
+     "address": "Beulingstraat 4P",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000583577"
+    },
+    {
+     "address": "Beulingstraat 4R",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000583578"
+    },
+    {
+     "address": "Beulingstraat 4S",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000583579"
+    },
+    {
+     "address": "Beulingstraat 4T",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000583580"
+    },
+    {
+     "address": "Beulingstraat 4U",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000583581"
+    },
+    {
+     "address": "Beulingstraat 4W",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000583582"
+    },
+    {
+     "address": "Beulingstraat 4Z",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000583583"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176919",
+   "addresses": [
+    "Beulingstraat 2A",
+    "Beulingstraat 2B",
+    "Beulingstraat 2C",
+    "Beulingstraat 2E",
+    "Beulingstraat 2F",
+    "Beulingstraat 2G",
+    "Beulingstraat 2D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000583557"
+    },
+    {
+     "address": "Beulingstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000583558"
+    },
+    {
+     "address": "Beulingstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000583559"
+    },
+    {
+     "address": "Beulingstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000583561"
+    },
+    {
+     "address": "Beulingstraat 2F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000583562"
+    },
+    {
+     "address": "Beulingstraat 2G",
+     "use": "woonfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000583563"
+    },
+    {
+     "address": "Singel 430",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000810369"
+    },
+    {
+     "address": "Singel 432",
+     "use": "kantoorfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000810370"
+    },
+    {
+     "address": "Beulingstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000583560"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722192509,
+     "lngLat": [
+      4.8879286,
+      52.3681998
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "432",
+      "addr:postcode": "1017AV",
+      "addr:street": "Singel",
+      "amenity": "college",
+      "name": "Art of Colors Makeup Artist School",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.artofcolors.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

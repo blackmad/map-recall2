@@ -1,0 +1,1902 @@
+{
+ "street": "Kerkstraat",
+ "seed": "0363100012174676",
+ "members": [
+  "0363100012174676",
+  "0363100012174677",
+  "0363100012174675",
+  "0363100012169246",
+  "0363100012169244",
+  "0363100012172221",
+  "0363100012172220",
+  "0363100012172219",
+  "0363100012172214",
+  "0363100012172213",
+  "0363100012172212",
+  "0363100012169242",
+  "0363100012169241",
+  "0363100012169103",
+  "0363100012169102",
+  "0363100012172445",
+  "0363100012172454"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012174676 (face continues: 174667)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012172448 24.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168735",
+   "reason": "frontage 234.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168741",
+   "reason": "frontage 191.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168783",
+   "reason": "frontage 175.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168786",
+   "reason": "frontage 158.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168787",
+   "reason": "frontage 122.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168788",
+   "reason": "frontage 138.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168789",
+   "reason": "frontage 153.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168790",
+   "reason": "frontage 164.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168791",
+   "reason": "frontage 156.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168792",
+   "reason": "frontage 167.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168794",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168833",
+   "reason": "frontage 205.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168834",
+   "reason": "frontage 184.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168837",
+   "reason": "frontage 215.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168859",
+   "reason": "frontage 224.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012165427",
+   "reason": "frontage 94.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168555",
+   "reason": "frontage 146.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168563",
+   "reason": "sightline to Kerkstraat crosses 0363100012169045"
+  },
+  {
+   "pandId": "0363100012168564",
+   "reason": "sightline to Kerkstraat crosses 0363100012169047"
+  },
+  {
+   "pandId": "0363100012168567",
+   "reason": "frontage 39.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168569",
+   "reason": "frontage 100.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168571",
+   "reason": "frontage 100.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168736",
+   "reason": "frontage 168.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168737",
+   "reason": "frontage 193.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168739",
+   "reason": "frontage 150.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168740",
+   "reason": "frontage 150.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168743",
+   "reason": "frontage 151.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168744",
+   "reason": "frontage 135.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168745",
+   "reason": "frontage 169.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168746",
+   "reason": "frontage 173.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168776",
+   "reason": "frontage 150.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168777",
+   "reason": "frontage 151.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168793",
+   "reason": "frontage 125.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168795",
+   "reason": "frontage 80.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168816",
+   "reason": "frontage 34.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168817",
+   "reason": "frontage 32.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168818",
+   "reason": "frontage 30.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168819",
+   "reason": "frontage 48.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168820",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168821",
+   "reason": "frontage 49.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168822",
+   "reason": "frontage 84.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168823",
+   "reason": "frontage 78.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168835",
+   "reason": "frontage 168.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168861",
+   "reason": "frontage 174.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168864",
+   "reason": "frontage 141.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168865",
+   "reason": "frontage 112.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168866",
+   "reason": "frontage 116.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168867",
+   "reason": "frontage 131.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168869",
+   "reason": "frontage 132.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168870",
+   "reason": "frontage 108.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168871",
+   "reason": "frontage 127.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168872",
+   "reason": "frontage 146.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012168873",
+   "reason": "frontage 151.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169040",
+   "reason": "sightline to Kerkstraat crosses 0363100012169039"
+  },
+  {
+   "pandId": "0363100012169041",
+   "reason": "frontage 32.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169049",
+   "reason": "frontage 37.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169051",
+   "reason": "sightline to Kerkstraat crosses 0363100012169245"
+  },
+  {
+   "pandId": "0363100012169053",
+   "reason": "sightline to Kerkstraat crosses 0363100012174669"
+  },
+  {
+   "pandId": "0363100012169054",
+   "reason": "frontage 35.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169055",
+   "reason": "frontage 36.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169056",
+   "reason": "frontage 30.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169057",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169100",
+   "reason": "frontage 57.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169104",
+   "reason": "sightline to Kerkstraat crosses 0363100012169102"
+  },
+  {
+   "pandId": "0363100012169105",
+   "reason": "frontage 34.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169106",
+   "reason": "sightline to Kerkstraat crosses 0363100012172448"
+  },
+  {
+   "pandId": "0363100012169107",
+   "reason": "sightline to Kerkstraat crosses 0363100012172148"
+  },
+  {
+   "pandId": "0363100012169238",
+   "reason": "sightline to Kerkstraat crosses 0363100012169101"
+  },
+  {
+   "pandId": "0363100012169239",
+   "reason": "frontage 43.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169240",
+   "reason": "frontage 44.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169243",
+   "reason": "sightline to Kerkstraat crosses 0363100012169053"
+  },
+  {
+   "pandId": "0363100012169247",
+   "reason": "frontage 38.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169248",
+   "reason": "frontage 133.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169249",
+   "reason": "frontage 56.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169290",
+   "reason": "sightline to Kerkstraat crosses 0363100012169106"
+  },
+  {
+   "pandId": "0363100012169291",
+   "reason": "sightline to Kerkstraat crosses 0363100012169106"
+  },
+  {
+   "pandId": "0363100012169292",
+   "reason": "frontage 32.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169293",
+   "reason": "frontage 114.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169294",
+   "reason": "frontage 114.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169295",
+   "reason": "frontage 53.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169296",
+   "reason": "frontage 47.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169297",
+   "reason": "frontage 51.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169298",
+   "reason": "frontage 113.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169299",
+   "reason": "frontage 113.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169436",
+   "reason": "frontage 140.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169437",
+   "reason": "frontage 113.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169471",
+   "reason": "frontage 203.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169472",
+   "reason": "frontage 190.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169438",
+   "reason": "frontage 125.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169440",
+   "reason": "frontage 165.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169441",
+   "reason": "frontage 170.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169442",
+   "reason": "frontage 147.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169502",
+   "reason": "frontage 194.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169503",
+   "reason": "frontage 177.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169504",
+   "reason": "frontage 183.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169505",
+   "reason": "frontage 189.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169507",
+   "reason": "frontage 199.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169508",
+   "reason": "frontage 203.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169509",
+   "reason": "frontage 207.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169543",
+   "reason": "frontage 130.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169544",
+   "reason": "frontage 126.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169642",
+   "reason": "frontage 99.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169646",
+   "reason": "frontage 99.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169647",
+   "reason": "frontage 123.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169649",
+   "reason": "frontage 115.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169650",
+   "reason": "frontage 99.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169704",
+   "reason": "frontage 97.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169705",
+   "reason": "frontage 102.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012171598",
+   "reason": "frontage 162.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172140",
+   "reason": "sightline to Kerkstraat crosses 0363100012172141"
+  },
+  {
+   "pandId": "0363100012172142",
+   "reason": "sightline to Kerkstraat crosses 0363100012172143"
+  },
+  {
+   "pandId": "0363100012172144",
+   "reason": "frontage 40.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172145",
+   "reason": "frontage 46.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172146",
+   "reason": "sightline to Kerkstraat crosses 0363100012172147"
+  },
+  {
+   "pandId": "0363100012172150",
+   "reason": "frontage 40.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172151",
+   "reason": "frontage 36.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172152",
+   "reason": "frontage 42.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172153",
+   "reason": "frontage 43.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172154",
+   "reason": "frontage 49.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172155",
+   "reason": "frontage 43.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172156",
+   "reason": "frontage 37.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172157",
+   "reason": "sightline to Kerkstraat crosses 0363100012169241"
+  },
+  {
+   "pandId": "0363100012172158",
+   "reason": "sightline to Kerkstraat crosses 0363100012172213"
+  },
+  {
+   "pandId": "0363100012172159",
+   "reason": "sightline to Kerkstraat crosses 0363100012169242"
+  },
+  {
+   "pandId": "0363100012172160",
+   "reason": "frontage 34.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172161",
+   "reason": "sightline to Kerkstraat crosses 0363100012172213"
+  },
+  {
+   "pandId": "0363100012172207",
+   "reason": "frontage 36.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172208",
+   "reason": "frontage 36.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172209",
+   "reason": "frontage 34.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172210",
+   "reason": "frontage 35.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172211",
+   "reason": "frontage 38.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172215",
+   "reason": "frontage 47.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172216",
+   "reason": "frontage 36.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172217",
+   "reason": "frontage 45.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172218",
+   "reason": "frontage 54.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172222",
+   "reason": "sightline to Kerkstraat crosses 0363100012169244"
+  },
+  {
+   "pandId": "0363100012172223",
+   "reason": "sightline to Kerkstraat crosses 0363100012169244"
+  },
+  {
+   "pandId": "0363100012172224",
+   "reason": "frontage 34.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172225",
+   "reason": "frontage 112.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172226",
+   "reason": "frontage 123.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172227",
+   "reason": "frontage 110.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172228",
+   "reason": "frontage 131.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172270",
+   "reason": "frontage 119.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172271",
+   "reason": "frontage 117.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172272",
+   "reason": "frontage 115.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172273",
+   "reason": "frontage 129.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172274",
+   "reason": "frontage 123.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172275",
+   "reason": "frontage 118.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172276",
+   "reason": "frontage 112.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172277",
+   "reason": "frontage 137.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172278",
+   "reason": "frontage 113.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172279",
+   "reason": "frontage 112.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172280",
+   "reason": "frontage 133.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172281",
+   "reason": "frontage 134.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172282",
+   "reason": "frontage 133.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172283",
+   "reason": "frontage 141.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172284",
+   "reason": "frontage 146.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172285",
+   "reason": "frontage 153.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172286",
+   "reason": "frontage 159.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172287",
+   "reason": "frontage 128.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172288",
+   "reason": "frontage 136.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172289",
+   "reason": "frontage 114.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172290",
+   "reason": "frontage 174.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172336",
+   "reason": "frontage 180.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172338",
+   "reason": "frontage 175.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172340",
+   "reason": "frontage 154.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172341",
+   "reason": "frontage 160.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172342",
+   "reason": "frontage 164.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172391",
+   "reason": "frontage 31.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173457",
+   "reason": "frontage 231.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173458",
+   "reason": "frontage 155.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173459",
+   "reason": "frontage 178.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173460",
+   "reason": "frontage 171.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173461",
+   "reason": "frontage 165.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173755",
+   "reason": "frontage 159.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173756",
+   "reason": "frontage 173.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173757",
+   "reason": "frontage 174.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173758",
+   "reason": "frontage 172.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173759",
+   "reason": "frontage 171.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173760",
+   "reason": "frontage 172.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173761",
+   "reason": "frontage 164.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173762",
+   "reason": "frontage 150.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173763",
+   "reason": "frontage 160.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173764",
+   "reason": "frontage 149.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173766",
+   "reason": "frontage 170.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173767",
+   "reason": "frontage 170.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173768",
+   "reason": "frontage 190.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173776",
+   "reason": "frontage 149.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172443",
+   "reason": "frontage 50.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172444",
+   "reason": "frontage 47.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172446",
+   "reason": "sightline to Kerkstraat crosses 0363100012172447"
+  },
+  {
+   "pandId": "0363100012172447",
+   "reason": "sightline to Kerkstraat crosses 0363100012172454"
+  },
+  {
+   "pandId": "0363100012172449",
+   "reason": "sightline to Kerkstraat crosses 0363100012172448"
+  },
+  {
+   "pandId": "0363100012172450",
+   "reason": "sightline to Kerkstraat crosses 0363100012172448"
+  },
+  {
+   "pandId": "0363100012172456",
+   "reason": "sightline to Kerkstraat crosses 0363100012172454"
+  },
+  {
+   "pandId": "0363100012172457",
+   "reason": "frontage 43.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172458",
+   "reason": "frontage 34.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012172460",
+   "reason": "sightline to Kerkstraat crosses 0363100012172455"
+  },
+  {
+   "pandId": "0363100012172461",
+   "reason": "sightline to Kerkstraat crosses 0363100012172455"
+  },
+  {
+   "pandId": "0363100012173452",
+   "reason": "frontage 203.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173453",
+   "reason": "frontage 198.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173765",
+   "reason": "frontage 169.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173769",
+   "reason": "frontage 149.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173770",
+   "reason": "frontage 149.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173771",
+   "reason": "frontage 169.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173772",
+   "reason": "frontage 147.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173773",
+   "reason": "frontage 171.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173774",
+   "reason": "frontage 149.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173775",
+   "reason": "frontage 148.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173777",
+   "reason": "frontage 149.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173779",
+   "reason": "frontage 129.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173781",
+   "reason": "frontage 132.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173782",
+   "reason": "frontage 111.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173785",
+   "reason": "frontage 134.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173786",
+   "reason": "frontage 137.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173787",
+   "reason": "frontage 149.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173788",
+   "reason": "frontage 145.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173789",
+   "reason": "frontage 143.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173790",
+   "reason": "frontage 125.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173793",
+   "reason": "frontage 133.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173794",
+   "reason": "frontage 130.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173795",
+   "reason": "frontage 133.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173796",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173799",
+   "reason": "frontage 144.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173800",
+   "reason": "frontage 152.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173801",
+   "reason": "frontage 150.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173802",
+   "reason": "frontage 145.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173803",
+   "reason": "frontage 153.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173804",
+   "reason": "frontage 175.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173805",
+   "reason": "frontage 172.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173806",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173807",
+   "reason": "frontage 160.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173808",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173809",
+   "reason": "frontage 153.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173811",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173812",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173813",
+   "reason": "frontage 179.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173815",
+   "reason": "frontage 171.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173818",
+   "reason": "frontage 202.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173819",
+   "reason": "frontage 201.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173821",
+   "reason": "frontage 206.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173825",
+   "reason": "frontage 203.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173826",
+   "reason": "frontage 218.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173828",
+   "reason": "frontage 206.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173837",
+   "reason": "frontage 188.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173778",
+   "reason": "frontage 166.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173780",
+   "reason": "frontage 119.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173783",
+   "reason": "frontage 108.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173784",
+   "reason": "frontage 106.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173791",
+   "reason": "frontage 119.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173792",
+   "reason": "frontage 105.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173797",
+   "reason": "frontage 135.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173798",
+   "reason": "frontage 138.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173814",
+   "reason": "frontage 170.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173816",
+   "reason": "frontage 149.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173817",
+   "reason": "frontage 195.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173820",
+   "reason": "frontage 200.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173822",
+   "reason": "frontage 204.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173838",
+   "reason": "frontage 183.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012173839",
+   "reason": "frontage 192.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174475",
+   "reason": "frontage 119.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174484",
+   "reason": "frontage 136.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174485",
+   "reason": "frontage 106.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174486",
+   "reason": "frontage 113.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174487",
+   "reason": "frontage 109.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174489",
+   "reason": "frontage 151.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174490",
+   "reason": "frontage 167.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174491",
+   "reason": "frontage 163.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174492",
+   "reason": "frontage 159.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174493",
+   "reason": "frontage 152.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174494",
+   "reason": "frontage 36.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174569",
+   "reason": "frontage 37.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174570",
+   "reason": "frontage 98.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174571",
+   "reason": "frontage 98.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174573",
+   "reason": "sightline to Kerkstraat crosses 0363100012174663"
+  },
+  {
+   "pandId": "0363100012174574",
+   "reason": "sightline to Kerkstraat crosses 0363100012169050"
+  },
+  {
+   "pandId": "0363100012174575",
+   "reason": "sightline to Kerkstraat crosses 0363100012174577"
+  },
+  {
+   "pandId": "0363100012174578",
+   "reason": "sightline to Kerkstraat crosses 0363100012174580"
+  },
+  {
+   "pandId": "0363100012174579",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174580",
+   "reason": "sightline to Kerkstraat crosses 0363100012174581"
+  },
+  {
+   "pandId": "0363100012174583",
+   "reason": "sightline to Kerkstraat crosses 0363100012174578"
+  },
+  {
+   "pandId": "0363100012174584",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174585",
+   "reason": "frontage 31.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174586",
+   "reason": "sightline to Kerkstraat crosses 0363100012174578"
+  },
+  {
+   "pandId": "0363100012174587",
+   "reason": "frontage 44.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174588",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174589",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174590",
+   "reason": "frontage 38.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174591",
+   "reason": "sightline to Kerkstraat crosses 0363100012174578"
+  },
+  {
+   "pandId": "0363100012174592",
+   "reason": "frontage 36.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174666",
+   "reason": "frontage 39.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174668",
+   "reason": "sightline to Kerkstraat crosses 0363100012169245"
+  },
+  {
+   "pandId": "0363100012174669",
+   "reason": "sightline to Kerkstraat crosses 0363100012174676"
+  },
+  {
+   "pandId": "0363100012174670",
+   "reason": "sightline to Kerkstraat crosses 0363100012174665"
+  },
+  {
+   "pandId": "0363100012174671",
+   "reason": "sightline to Kerkstraat crosses 0363100012174576"
+  },
+  {
+   "pandId": "0363100012174672",
+   "reason": "sightline to Kerkstraat crosses 0363100012169050"
+  },
+  {
+   "pandId": "0363100012174673",
+   "reason": "frontage 34.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174674",
+   "reason": "frontage 32.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174678",
+   "reason": "frontage 72.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174679",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174680",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174681",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174755",
+   "reason": "frontage 123.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174757",
+   "reason": "frontage 97.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174758",
+   "reason": "frontage 109.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174759",
+   "reason": "frontage 117.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174760",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174761",
+   "reason": "frontage 34.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174762",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174763",
+   "reason": "frontage 45.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174764",
+   "reason": "frontage 32.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174765",
+   "reason": "frontage 48.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174766",
+   "reason": "frontage 49.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174767",
+   "reason": "frontage 73.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174768",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174769",
+   "reason": "frontage 88.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174842",
+   "reason": "frontage 145.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174843",
+   "reason": "frontage 167.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012174850",
+   "reason": "frontage 132.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176338",
+   "reason": "frontage 57.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176339",
+   "reason": "frontage 40.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176340",
+   "reason": "frontage 45.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176341",
+   "reason": "frontage 50.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176342",
+   "reason": "frontage 41.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176343",
+   "reason": "frontage 41.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176344",
+   "reason": "frontage 40.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176345",
+   "reason": "frontage 45.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176389",
+   "reason": "frontage 40.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176390",
+   "reason": "frontage 42.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176391",
+   "reason": "frontage 36.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176392",
+   "reason": "frontage 47.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176393",
+   "reason": "frontage 46.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176395",
+   "reason": "frontage 115.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176396",
+   "reason": "frontage 137.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176402",
+   "reason": "frontage 57.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176403",
+   "reason": "frontage 52.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176404",
+   "reason": "frontage 114.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176405",
+   "reason": "frontage 114.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176407",
+   "reason": "frontage 114.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176408",
+   "reason": "frontage 114.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176409",
+   "reason": "frontage 115.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176454",
+   "reason": "frontage 115.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176455",
+   "reason": "frontage 115.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176458",
+   "reason": "frontage 158.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176460",
+   "reason": "frontage 160.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176461",
+   "reason": "frontage 164.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176462",
+   "reason": "frontage 189.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176463",
+   "reason": "frontage 186.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176464",
+   "reason": "frontage 199.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176465",
+   "reason": "frontage 137.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012241757",
+   "reason": "frontage 155.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176466",
+   "reason": "frontage 165.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176467",
+   "reason": "frontage 177.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176468",
+   "reason": "frontage 166.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176469",
+   "reason": "frontage 163.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176470",
+   "reason": "frontage 146.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176471",
+   "reason": "frontage 187.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176472",
+   "reason": "frontage 188.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176473",
+   "reason": "frontage 162.5 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176474",
+   "reason": "frontage 161.9 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176475",
+   "reason": "frontage 161.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176476",
+   "reason": "frontage 165.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176520",
+   "reason": "frontage 161.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176523",
+   "reason": "frontage 185.0 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176524",
+   "reason": "frontage 188.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176525",
+   "reason": "frontage 183.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176526",
+   "reason": "frontage 208.6 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176528",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176535",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176536",
+   "reason": "frontage 204.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012176537",
+   "reason": "no frontage on Kerkstraat: No footprint edge faces Kerkstraat"
+  },
+  {
+   "pandId": "0363100012177641",
+   "reason": "frontage 46.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012177646",
+   "reason": "sightline to Kerkstraat crosses 0363100012177645"
+  },
+  {
+   "pandId": "0363100012177649",
+   "reason": "frontage 44.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012185769",
+   "reason": "frontage 169.3 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012185771",
+   "reason": "frontage 184.7 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012243506",
+   "reason": "frontage 36.8 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012243507",
+   "reason": "sightline to Kerkstraat crosses 0363100012169245"
+  },
+  {
+   "pandId": "0363100012246854",
+   "reason": "frontage 181.4 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012248229",
+   "reason": "frontage 42.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012249716",
+   "reason": "frontage 49.2 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012250608",
+   "reason": "frontage 186.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012250934",
+   "reason": "sightline to Kerkstraat crosses 0363100012169101"
+  },
+  {
+   "pandId": "0363100012253957",
+   "reason": "frontage 141.1 m from Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169039",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169043",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169045",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169046",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169101",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169702",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172141",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172143",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172147",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172148",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172149",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172442",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172451",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172452",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174576",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174577",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174663",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174664",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174665",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177147",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177148",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177391",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012242471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571533",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012174676",
+   "alongM": 0,
+   "widthM": 7.99,
+   "eavesM": 6.23,
+   "roofMaxM": 11.14,
+   "storeys3dbag": 3,
+   "builtYear": 1750,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012174677",
+   "alongM": 6.93,
+   "widthM": 4.06,
+   "eavesM": 8.29,
+   "roofMaxM": 10.89,
+   "storeys3dbag": 3,
+   "builtYear": 1774,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174675",
+   "alongM": 12.6,
+   "widthM": 5.28,
+   "eavesM": 1.52,
+   "roofMaxM": 9.87,
+   "storeys3dbag": 3,
+   "builtYear": 1786,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169246",
+   "alongM": 19.01,
+   "widthM": 7.63,
+   "eavesM": 8.88,
+   "roofMaxM": 13.28,
+   "storeys3dbag": 4,
+   "builtYear": 1806,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169244",
+   "alongM": 30.1,
+   "widthM": 14.55,
+   "eavesM": 13.28,
+   "roofMaxM": 17.81,
+   "storeys3dbag": 5,
+   "builtYear": 1753,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172221",
+   "alongM": 39.22,
+   "widthM": 3.67,
+   "eavesM": 8.5,
+   "roofMaxM": 11.32,
+   "storeys3dbag": 3,
+   "builtYear": 1672,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172220",
+   "alongM": 42.88,
+   "widthM": 3.65,
+   "eavesM": 8.21,
+   "roofMaxM": 11.45,
+   "storeys3dbag": 3,
+   "builtYear": 1672,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172219",
+   "alongM": 47.41,
+   "widthM": 5.41,
+   "eavesM": 9.46,
+   "roofMaxM": 11.49,
+   "storeys3dbag": 4,
+   "builtYear": 1708,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172214",
+   "alongM": 53.09,
+   "widthM": 5.97,
+   "eavesM": 11.43,
+   "roofMaxM": 15.86,
+   "storeys3dbag": 4,
+   "builtYear": 1774,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172213",
+   "alongM": 63.52,
+   "widthM": 14.87,
+   "eavesM": 6.85,
+   "roofMaxM": 11.58,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172212",
+   "alongM": 74.06,
+   "widthM": 6.21,
+   "eavesM": 13.8,
+   "roofMaxM": 16.64,
+   "storeys3dbag": 0,
+   "builtYear": 1726,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169242",
+   "alongM": 80.95,
+   "widthM": 7.57,
+   "eavesM": 12.46,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1780,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169241",
+   "alongM": 87.24,
+   "widthM": 5.01,
+   "eavesM": 12.47,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 4,
+   "builtYear": 1794,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169103",
+   "alongM": 93.52,
+   "widthM": 7.57,
+   "eavesM": 15.49,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169102",
+   "alongM": 102.39,
+   "widthM": 10.17,
+   "eavesM": 12.3,
+   "roofMaxM": 16.51,
+   "storeys3dbag": 5,
+   "builtYear": 1737,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172445",
+   "alongM": 109.67,
+   "widthM": 4.44,
+   "eavesM": 11.81,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 4,
+   "builtYear": 1734,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172454",
+   "alongM": 117.26,
+   "widthM": 10.74,
+   "eavesM": 12.43,
+   "roofMaxM": 15.7,
+   "storeys3dbag": 5,
+   "builtYear": 1635,
+   "uncertainty": []
+  }
+ ]
+}

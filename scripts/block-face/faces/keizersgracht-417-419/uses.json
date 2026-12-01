@@ -1,0 +1,92 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172272",
+   "addresses": [
+    "Keizersgracht 417"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 417",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000701102"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5331800269,
+     "lngLat": [
+      4.8850287,
+      52.3671996
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "417",
+      "addr:postcode": "1016EL",
+      "addr:street": "Keizersgracht",
+      "name": "De Hoedenmaker",
+      "name:en": "The Hatmaker",
+      "phone": "+31 20 772 7520",
+      "shop": "clothes",
+      "start_date": "2010",
+      "website": "http://dehoedenmaker.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172289",
+   "addresses": [
+    "Keizersgracht 419"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 419",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012151741"
+    },
+    {
+     "address": "Leidsegracht 32F",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012151742"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5331810461,
+     "lngLat": [
+      4.8850442,
+      52.3671636
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "419",
+      "addr:postcode": "1016EL",
+      "addr:street": "Keizersgracht",
+      "name": "Art Gallery Keizers 419",
+      "phone": "+31 6 45557265",
+      "shop": "artgallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

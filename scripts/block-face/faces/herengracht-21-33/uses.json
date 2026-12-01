@@ -1,0 +1,149 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175397",
+   "addresses": [
+    "Herengracht 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 21",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000664321"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4589491556,
+     "lngLat": [
+      4.892056,
+      52.3787574
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:street": "Herengracht",
+      "check_date": "2024-12-14",
+      "guest_house": "bed_and_breakfast",
+      "name": "Herengracht 21",
+      "rooms": "2",
+      "tourism": "guest_house",
+      "website": "https://herengracht21.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175408",
+   "addresses": [
+    "Herengracht 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000664345"
+    },
+    {
+     "address": "Langestraat 22",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000717550"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175402",
+   "addresses": [
+    "Herengracht 25A",
+    "Herengracht 25B",
+    "Herengracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 29",
+     "use": "kantoorfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000960858"
+    },
+    {
+     "address": "Herengracht 25A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001039624"
+    },
+    {
+     "address": "Herengracht 25B",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001039625"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175404",
+   "addresses": [
+    "Herengracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 27-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000664355"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175403",
+   "addresses": [
+    "Herengracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 31-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000664360"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175409",
+   "addresses": [
+    "Herengracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 33",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000664364"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

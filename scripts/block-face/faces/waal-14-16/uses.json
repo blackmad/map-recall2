@@ -1,0 +1,86 @@
+{
+ "street": "Kromme Waal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182435",
+   "addresses": [
+    "Kromme Waal 16",
+    "Kromme Waal 16A",
+    "Kromme Waal 16B",
+    "Kromme Waal 16C",
+    "Kromme Waal 16D",
+    "Kromme Waal 16E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kromme Waal 16-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000711841"
+    },
+    {
+     "address": "Kromme Waal 16A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001170020"
+    },
+    {
+     "address": "Kromme Waal 16B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001170021"
+    },
+    {
+     "address": "Kromme Waal 16C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001170022"
+    },
+    {
+     "address": "Kromme Waal 16E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001170024"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182436",
+   "addresses": [
+    "Kromme Waal 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kromme Waal 15",
+     "use": "woonfunctie",
+     "areaM2": 207,
+     "bagId": "0363010000711840"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182256",
+   "addresses": [
+    "Kromme Waal 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kromme Waal 14-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000711838"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

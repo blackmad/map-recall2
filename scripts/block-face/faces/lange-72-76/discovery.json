@@ -1,0 +1,612 @@
+{
+ "street": "Langestraat",
+ "seed": "0363100012179674",
+ "members": [
+  "0363100012167499",
+  "0363100012167935",
+  "0363100012179674"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012167499 (face continues: 179035)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179674 (face continues: 179675 179676 179677 179678)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167492",
+   "reason": "frontage 76.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012167493",
+   "reason": "frontage 75.9 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012167494",
+   "reason": "frontage 78.5 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012167495",
+   "reason": "frontage 77.9 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012167498",
+   "reason": "sightline to Langestraat crosses 0363100012180440"
+  },
+  {
+   "pandId": "0363100012167929",
+   "reason": "sightline to Langestraat crosses 0363100012179035"
+  },
+  {
+   "pandId": "0363100012167931",
+   "reason": "sightline to Langestraat crosses 0363100012167930"
+  },
+  {
+   "pandId": "0363100012167932",
+   "reason": "sightline to Langestraat crosses 0363100012179034"
+  },
+  {
+   "pandId": "0363100012167937",
+   "reason": "sightline to Langestraat crosses 0363100012167929"
+  },
+  {
+   "pandId": "0363100012167938",
+   "reason": "sightline to Langestraat crosses 0363100012167929"
+  },
+  {
+   "pandId": "0363100012167988",
+   "reason": "sightline to Langestraat crosses 0363100012167936"
+  },
+  {
+   "pandId": "0363100012167989",
+   "reason": "sightline to Langestraat crosses 0363100012168063"
+  },
+  {
+   "pandId": "0363100012167990",
+   "reason": "sightline to Langestraat crosses 0363100012167498"
+  },
+  {
+   "pandId": "0363100012167991",
+   "reason": "sightline to Langestraat crosses 0363100012167932"
+  },
+  {
+   "pandId": "0363100012167992",
+   "reason": "sightline to Langestraat crosses 0363100012167932"
+  },
+  {
+   "pandId": "0363100012167993",
+   "reason": "sightline to Langestraat crosses 0363100012167928"
+  },
+  {
+   "pandId": "0363100012168062",
+   "reason": "sightline to Langestraat crosses 0363100012175292"
+  },
+  {
+   "pandId": "0363100012168064",
+   "reason": "sightline to Langestraat crosses 0363100012179037"
+  },
+  {
+   "pandId": "0363100012175246",
+   "reason": "frontage 30.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175247",
+   "reason": "frontage 104.3 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012168069",
+   "reason": "frontage 79.3 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012168070",
+   "reason": "frontage 100.9 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012168129",
+   "reason": "sightline to Langestraat crosses 0363100012175324"
+  },
+  {
+   "pandId": "0363100012168130",
+   "reason": "sightline to Langestraat crosses 0363100012168129"
+  },
+  {
+   "pandId": "0363100012168131",
+   "reason": "sightline to Langestraat crosses 0363100012175326"
+  },
+  {
+   "pandId": "0363100012168138",
+   "reason": "frontage 79.3 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012168139",
+   "reason": "frontage 79.4 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012168208",
+   "reason": "sightline to Langestraat crosses 0363100012185840"
+  },
+  {
+   "pandId": "0363100012168209",
+   "reason": "sightline to Langestraat crosses 0363100012168208"
+  },
+  {
+   "pandId": "0363100012168210",
+   "reason": "sightline to Langestraat crosses 0363100012175334"
+  },
+  {
+   "pandId": "0363100012168211",
+   "reason": "sightline to Langestraat crosses 0363100012175327"
+  },
+  {
+   "pandId": "0363100012168212",
+   "reason": "sightline to Langestraat crosses 0363100012175328"
+  },
+  {
+   "pandId": "0363100012168213",
+   "reason": "sightline to Langestraat crosses 0363100012168208"
+  },
+  {
+   "pandId": "0363100012168214",
+   "reason": "sightline to Langestraat crosses 0363100012168208"
+  },
+  {
+   "pandId": "0363100012169218",
+   "reason": "frontage 79.3 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012169270",
+   "reason": "frontage 79.5 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012169271",
+   "reason": "sightline to Langestraat crosses 0363100012169273"
+  },
+  {
+   "pandId": "0363100012169272",
+   "reason": "frontage 79.5 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012171071",
+   "reason": "sightline to Langestraat crosses 0363100012169274"
+  },
+  {
+   "pandId": "0363100012171072",
+   "reason": "sightline to Langestraat crosses 0363100012171075"
+  },
+  {
+   "pandId": "0363100012175248",
+   "reason": "frontage 98.7 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175249",
+   "reason": "frontage 91.3 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175250",
+   "reason": "frontage 93.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175253",
+   "reason": "frontage 101.1 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175278",
+   "reason": "frontage 93.5 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175280",
+   "reason": "frontage 91.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175281",
+   "reason": "frontage 91.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175282",
+   "reason": "frontage 91.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175285",
+   "reason": "frontage 104.0 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175286",
+   "reason": "frontage 104.1 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175288",
+   "reason": "frontage 89.9 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175289",
+   "reason": "frontage 108.8 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175290",
+   "reason": "frontage 92.3 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012175359",
+   "reason": "sightline to Langestraat crosses 0363100012175322"
+  },
+  {
+   "pandId": "0363100012175360",
+   "reason": "sightline to Langestraat crosses 0363100012175322"
+  },
+  {
+   "pandId": "0363100012179037",
+   "reason": "sightline to Langestraat crosses 0363100012179588"
+  },
+  {
+   "pandId": "0363100012175291",
+   "reason": "sightline to Langestraat crosses 0363100012175333"
+  },
+  {
+   "pandId": "0363100012175293",
+   "reason": "sightline to Langestraat crosses 0363100012175294"
+  },
+  {
+   "pandId": "0363100012175295",
+   "reason": "sightline to Langestraat crosses 0363100012175331"
+  },
+  {
+   "pandId": "0363100012175296",
+   "reason": "sightline to Langestraat crosses 0363100012175295"
+  },
+  {
+   "pandId": "0363100012175318",
+   "reason": "sightline to Langestraat crosses 0363100012175330"
+  },
+  {
+   "pandId": "0363100012175319",
+   "reason": "sightline to Langestraat crosses 0363100012175330"
+  },
+  {
+   "pandId": "0363100012175321",
+   "reason": "sightline to Langestraat crosses 0363100012175325"
+  },
+  {
+   "pandId": "0363100012175331",
+   "reason": "sightline to Langestraat crosses 0363100012175356"
+  },
+  {
+   "pandId": "0363100012175335",
+   "reason": "sightline to Langestraat crosses 0363100012169274"
+  },
+  {
+   "pandId": "0363100012175336",
+   "reason": "sightline to Langestraat crosses 0363100012169274"
+  },
+  {
+   "pandId": "0363100012175337",
+   "reason": "sightline to Langestraat crosses 0363100012175294"
+  },
+  {
+   "pandId": "0363100012175361",
+   "reason": "sightline to Langestraat crosses 0363100012169274"
+  },
+  {
+   "pandId": "0363100012179038",
+   "reason": "sightline to Langestraat crosses 0363100012179037"
+  },
+  {
+   "pandId": "0363100012179039",
+   "reason": "sightline to Langestraat crosses 0363100012179044"
+  },
+  {
+   "pandId": "0363100012179042",
+   "reason": "sightline to Langestraat crosses 0363100012179034"
+  },
+  {
+   "pandId": "0363100012179047",
+   "reason": "sightline to Langestraat crosses 0363100012179056"
+  },
+  {
+   "pandId": "0363100012179048",
+   "reason": "sightline to Langestraat crosses 0363100012179056"
+  },
+  {
+   "pandId": "0363100012179050",
+   "reason": "sightline to Langestraat crosses 0363100012179046"
+  },
+  {
+   "pandId": "0363100012179051",
+   "reason": "sightline to Langestraat crosses 0363100012179053"
+  },
+  {
+   "pandId": "0363100012179052",
+   "reason": "sightline to Langestraat crosses 0363100012179053"
+  },
+  {
+   "pandId": "0363100012179053",
+   "reason": "sightline to Langestraat crosses 0363100012179583"
+  },
+  {
+   "pandId": "0363100012179582",
+   "reason": "sightline to Langestraat crosses 0363100012179044"
+  },
+  {
+   "pandId": "0363100012179585",
+   "reason": "sightline to Langestraat crosses 0363100012179584"
+  },
+  {
+   "pandId": "0363100012179586",
+   "reason": "sightline to Langestraat crosses 0363100012179584"
+  },
+  {
+   "pandId": "0363100012179589",
+   "reason": "sightline to Langestraat crosses 0363100012179588"
+  },
+  {
+   "pandId": "0363100012179590",
+   "reason": "sightline to Langestraat crosses 0363100012179034"
+  },
+  {
+   "pandId": "0363100012179591",
+   "reason": "sightline to Langestraat crosses 0363100012179034"
+  },
+  {
+   "pandId": "0363100012179592",
+   "reason": "sightline to Langestraat crosses 0363100012179034"
+  },
+  {
+   "pandId": "0363100012179593",
+   "reason": "sightline to Langestraat crosses 0363100012179034"
+  },
+  {
+   "pandId": "0363100012179594",
+   "reason": "sightline to Langestraat crosses 0363100012180438"
+  },
+  {
+   "pandId": "0363100012179595",
+   "reason": "sightline to Langestraat crosses 0363100012179044"
+  },
+  {
+   "pandId": "0363100012179598",
+   "reason": "sightline to Langestraat crosses 0363100012179044"
+  },
+  {
+   "pandId": "0363100012179599",
+   "reason": "sightline to Langestraat crosses 0363100012179044"
+  },
+  {
+   "pandId": "0363100012179600",
+   "reason": "sightline to Langestraat crosses 0363100012179052"
+  },
+  {
+   "pandId": "0363100012179601",
+   "reason": "sightline to Langestraat crosses 0363100012180439"
+  },
+  {
+   "pandId": "0363100012179664",
+   "reason": "sightline to Langestraat crosses 0363100012179036"
+  },
+  {
+   "pandId": "0363100012179665",
+   "reason": "sightline to Langestraat crosses 0363100012179037"
+  },
+  {
+   "pandId": "0363100012179666",
+   "reason": "sightline to Langestraat crosses 0363100012179037"
+  },
+  {
+   "pandId": "0363100012179679",
+   "reason": "sightline to Langestraat crosses 0363100012179678"
+  },
+  {
+   "pandId": "0363100012179680",
+   "reason": "sightline to Langestraat crosses 0363100012167499"
+  },
+  {
+   "pandId": "0363100012179667",
+   "reason": "frontage 79.5 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012179668",
+   "reason": "frontage 79.4 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012179669",
+   "reason": "frontage 79.5 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012179670",
+   "reason": "frontage 79.4 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012179671",
+   "reason": "frontage 79.4 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012179672",
+   "reason": "sightline to Langestraat crosses 0363100012167934"
+  },
+  {
+   "pandId": "0363100012179673",
+   "reason": "sightline to Langestraat crosses 0363100012167933"
+  },
+  {
+   "pandId": "0363100012179681",
+   "reason": "sightline to Langestraat crosses 0363100012167935"
+  },
+  {
+   "pandId": "0363100012179682",
+   "reason": "sightline to Langestraat crosses 0363100012179674"
+  },
+  {
+   "pandId": "0363100012179683",
+   "reason": "sightline to Langestraat crosses 0363100012179678"
+  },
+  {
+   "pandId": "0363100012179749",
+   "reason": "sightline to Langestraat crosses 0363100012167929"
+  },
+  {
+   "pandId": "0363100012179750",
+   "reason": "sightline to Langestraat crosses 0363100012179676"
+  },
+  {
+   "pandId": "0363100012179751",
+   "reason": "sightline to Langestraat crosses 0363100012179677"
+  },
+  {
+   "pandId": "0363100012180437",
+   "reason": "sightline to Langestraat crosses 0363100012179049"
+  },
+  {
+   "pandId": "0363100012180441",
+   "reason": "sightline to Langestraat crosses 0363100012180440"
+  },
+  {
+   "pandId": "0363100012180442",
+   "reason": "sightline to Langestraat crosses 0363100012180440"
+  },
+  {
+   "pandId": "0363100012253925",
+   "reason": "sightline to Langestraat crosses 0363100012167930"
+  },
+  {
+   "pandId": "0363100012179684",
+   "reason": "frontage 79.4 m from Langestraat"
+  },
+  {
+   "pandId": "0363100012179748",
+   "reason": "sightline to Langestraat crosses 0363100012167933"
+  },
+  {
+   "pandId": "0363100012167928",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167936",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169274",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171075",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175320",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175322",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175358",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175356",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179040",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179041",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179044",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179584",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185841",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012167499",
+   "alongM": -10.9,
+   "widthM": 4.54,
+   "eavesM": 8.76,
+   "roofMaxM": 12.24,
+   "storeys3dbag": 3,
+   "builtYear": 1705,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167935",
+   "alongM": -5.81,
+   "widthM": 5.63,
+   "eavesM": 9.48,
+   "roofMaxM": 12.88,
+   "storeys3dbag": 4,
+   "builtYear": 1857,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179674",
+   "alongM": 0,
+   "widthM": 6,
+   "eavesM": 11.45,
+   "roofMaxM": 16.09,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

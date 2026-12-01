@@ -1,0 +1,1728 @@
+{
+ "street": "Keizersgracht",
+ "seed": "0363100012172225",
+ "members": [
+  "0363100012172225",
+  "0363100012172278",
+  "0363100012169437",
+  "0363100012169298",
+  "0363100012169299",
+  "0363100012169294",
+  "0363100012169293",
+  "0363100012176405",
+  "0363100012176404",
+  "0363100012176408",
+  "0363100012176407",
+  "0363100012176409",
+  "0363100012176454",
+  "0363100012176455",
+  "0363100012176395"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172225 (face continues: 172227 172276 172279)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012176394 27.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165081",
+   "reason": "frontage 153.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165427",
+   "reason": "frontage 159.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168816",
+   "reason": "frontage 81.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168817",
+   "reason": "frontage 76.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168818",
+   "reason": "frontage 72.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168819",
+   "reason": "frontage 85.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168820",
+   "reason": "frontage 107.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168821",
+   "reason": "frontage 75.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168822",
+   "reason": "frontage 90.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168865",
+   "reason": "frontage 73.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168866",
+   "reason": "frontage 58.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168867",
+   "reason": "frontage 67.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168869",
+   "reason": "frontage 72.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168870",
+   "reason": "frontage 76.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168871",
+   "reason": "frontage 55.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168872",
+   "reason": "frontage 76.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168873",
+   "reason": "frontage 80.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168874",
+   "reason": "frontage 84.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168875",
+   "reason": "frontage 74.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168876",
+   "reason": "frontage 69.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169049",
+   "reason": "frontage 103.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169050",
+   "reason": "frontage 72.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169051",
+   "reason": "frontage 89.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169053",
+   "reason": "frontage 36.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169054",
+   "reason": "frontage 102.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169055",
+   "reason": "frontage 103.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169056",
+   "reason": "frontage 54.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169101",
+   "reason": "frontage 73.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169102",
+   "reason": "frontage 42.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169103",
+   "reason": "frontage 48.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169104",
+   "reason": "frontage 36.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169105",
+   "reason": "frontage 31.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169106",
+   "reason": "frontage 48.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169107",
+   "reason": "frontage 88.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169238",
+   "reason": "frontage 91.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169239",
+   "reason": "sightline to Keizersgracht crosses 0363100012169295"
+  },
+  {
+   "pandId": "0363100012169241",
+   "reason": "frontage 51.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169242",
+   "reason": "frontage 56.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169243",
+   "reason": "frontage 30.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169244",
+   "reason": "frontage 44.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169245",
+   "reason": "frontage 72.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169246",
+   "reason": "frontage 48.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169247",
+   "reason": "sightline to Keizersgracht crosses 0363100012169239"
+  },
+  {
+   "pandId": "0363100012169248",
+   "reason": "sightline to Keizersgracht crosses 0363100012172225"
+  },
+  {
+   "pandId": "0363100012169290",
+   "reason": "frontage 43.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169291",
+   "reason": "frontage 39.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169292",
+   "reason": "frontage 36.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169296",
+   "reason": "sightline to Keizersgracht crosses 0363100012176403"
+  },
+  {
+   "pandId": "0363100012169297",
+   "reason": "sightline to Keizersgracht crosses 0363100012176402"
+  },
+  {
+   "pandId": "0363100012169436",
+   "reason": "frontage 32.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169440",
+   "reason": "frontage 50.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169441",
+   "reason": "frontage 60.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169443",
+   "reason": "frontage 48.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169502",
+   "reason": "frontage 85.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169503",
+   "reason": "frontage 68.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169504",
+   "reason": "frontage 74.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169505",
+   "reason": "frontage 77.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169506",
+   "reason": "frontage 53.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169507",
+   "reason": "frontage 90.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169508",
+   "reason": "frontage 95.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169509",
+   "reason": "frontage 99.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169510",
+   "reason": "frontage 70.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169629",
+   "reason": "frontage 52.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169630",
+   "reason": "frontage 52.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169702",
+   "reason": "frontage 60.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169703",
+   "reason": "frontage 65.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169704",
+   "reason": "frontage 73.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169705",
+   "reason": "frontage 77.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169708",
+   "reason": "frontage 79.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171591",
+   "reason": "frontage 57.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171593",
+   "reason": "frontage 51.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171594",
+   "reason": "frontage 34.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171595",
+   "reason": "sightline to Keizersgracht crosses 0363100012176400"
+  },
+  {
+   "pandId": "0363100012171597",
+   "reason": "frontage 78.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171598",
+   "reason": "frontage 52.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171601",
+   "reason": "frontage 78.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171602",
+   "reason": "frontage 81.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171603",
+   "reason": "frontage 65.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171606",
+   "reason": "frontage 39.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171659",
+   "reason": "frontage 43.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171661",
+   "reason": "frontage 78.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171664",
+   "reason": "frontage 93.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171665",
+   "reason": "frontage 76.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171666",
+   "reason": "frontage 89.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171667",
+   "reason": "frontage 100.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171668",
+   "reason": "frontage 78.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171669",
+   "reason": "frontage 79.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171676",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171677",
+   "reason": "frontage 161.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171678",
+   "reason": "frontage 166.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171679",
+   "reason": "frontage 154.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171733",
+   "reason": "frontage 153.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171737",
+   "reason": "frontage 154.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171738",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171741",
+   "reason": "frontage 172.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171742",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171743",
+   "reason": "frontage 154.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171744",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171745",
+   "reason": "frontage 172.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171746",
+   "reason": "frontage 154.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171747",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171750",
+   "reason": "no frontage on Keizersgracht: No footprint edge faces Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171807",
+   "reason": "frontage 165.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171808",
+   "reason": "frontage 171.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171809",
+   "reason": "no frontage on Keizersgracht: No footprint edge faces Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171810",
+   "reason": "frontage 153.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171817",
+   "reason": "frontage 173.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172140",
+   "reason": "frontage 82.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172141",
+   "reason": "frontage 75.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172142",
+   "reason": "frontage 84.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172143",
+   "reason": "frontage 75.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172144",
+   "reason": "frontage 111.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172145",
+   "reason": "frontage 116.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172146",
+   "reason": "frontage 93.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172147",
+   "reason": "frontage 74.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172148",
+   "reason": "frontage 74.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172149",
+   "reason": "frontage 74.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172150",
+   "reason": "sightline to Keizersgracht crosses 0363100012172215"
+  },
+  {
+   "pandId": "0363100012172157",
+   "reason": "frontage 41.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172158",
+   "reason": "frontage 42.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172159",
+   "reason": "frontage 41.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172161",
+   "reason": "frontage 39.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172212",
+   "reason": "frontage 44.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172213",
+   "reason": "frontage 44.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172214",
+   "reason": "frontage 44.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172215",
+   "reason": "sightline to Keizersgracht crosses 0363100012172218"
+  },
+  {
+   "pandId": "0363100012172219",
+   "reason": "frontage 44.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172220",
+   "reason": "frontage 49.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172221",
+   "reason": "frontage 49.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172222",
+   "reason": "frontage 43.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172223",
+   "reason": "frontage 37.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172224",
+   "reason": "sightline to Keizersgracht crosses 0363100012172150"
+  },
+  {
+   "pandId": "0363100012172226",
+   "reason": "sightline to Keizersgracht crosses 0363100012172227"
+  },
+  {
+   "pandId": "0363100012172228",
+   "reason": "sightline to Keizersgracht crosses 0363100012172272"
+  },
+  {
+   "pandId": "0363100012172273",
+   "reason": "sightline to Keizersgracht crosses 0363100012172271"
+  },
+  {
+   "pandId": "0363100012172274",
+   "reason": "sightline to Keizersgracht crosses 0363100012172289"
+  },
+  {
+   "pandId": "0363100012172275",
+   "reason": "sightline to Keizersgracht crosses 0363100012172227"
+  },
+  {
+   "pandId": "0363100012172283",
+   "reason": "frontage 30.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172284",
+   "reason": "frontage 36.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172285",
+   "reason": "frontage 42.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172286",
+   "reason": "frontage 49.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172287",
+   "reason": "sightline to Keizersgracht crosses 0363100012172226"
+  },
+  {
+   "pandId": "0363100012172288",
+   "reason": "sightline to Keizersgracht crosses 0363100012172228"
+  },
+  {
+   "pandId": "0363100012172337",
+   "reason": "frontage 54.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172338",
+   "reason": "frontage 52.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172442",
+   "reason": "frontage 74.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172444",
+   "reason": "frontage 117.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172445",
+   "reason": "frontage 53.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172446",
+   "reason": "frontage 49.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172447",
+   "reason": "frontage 53.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172448",
+   "reason": "frontage 58.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172449",
+   "reason": "frontage 57.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172450",
+   "reason": "frontage 51.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172453",
+   "reason": "frontage 59.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172454",
+   "reason": "frontage 60.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172455",
+   "reason": "frontage 76.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172456",
+   "reason": "frontage 56.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172458",
+   "reason": "frontage 105.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172459",
+   "reason": "frontage 78.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172460",
+   "reason": "frontage 87.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172461",
+   "reason": "frontage 83.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174494",
+   "reason": "frontage 103.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174569",
+   "reason": "frontage 104.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174573",
+   "reason": "frontage 87.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174574",
+   "reason": "frontage 88.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174575",
+   "reason": "frontage 88.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174576",
+   "reason": "frontage 71.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174577",
+   "reason": "frontage 71.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174578",
+   "reason": "frontage 79.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174579",
+   "reason": "frontage 89.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174580",
+   "reason": "frontage 75.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174581",
+   "reason": "frontage 70.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174583",
+   "reason": "frontage 87.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174584",
+   "reason": "frontage 105.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174585",
+   "reason": "frontage 96.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174586",
+   "reason": "frontage 83.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174587",
+   "reason": "frontage 109.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174588",
+   "reason": "frontage 100.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174589",
+   "reason": "frontage 95.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174590",
+   "reason": "frontage 104.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174591",
+   "reason": "frontage 91.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174592",
+   "reason": "frontage 102.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174663",
+   "reason": "frontage 69.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174664",
+   "reason": "frontage 70.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174665",
+   "reason": "frontage 71.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174666",
+   "reason": "frontage 104.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174667",
+   "reason": "frontage 53.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174668",
+   "reason": "frontage 89.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174669",
+   "reason": "frontage 47.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174670",
+   "reason": "frontage 92.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174671",
+   "reason": "frontage 91.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174672",
+   "reason": "frontage 88.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174673",
+   "reason": "frontage 99.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174674",
+   "reason": "frontage 98.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174675",
+   "reason": "frontage 56.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174676",
+   "reason": "frontage 55.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174677",
+   "reason": "frontage 55.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174678",
+   "reason": "frontage 33.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174681",
+   "reason": "sightline to Keizersgracht crosses 0363100012169100"
+  },
+  {
+   "pandId": "0363100012174755",
+   "reason": "frontage 48.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174757",
+   "reason": "frontage 34.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174761",
+   "reason": "frontage 42.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174762",
+   "reason": "sightline to Keizersgracht crosses 0363100012169100"
+  },
+  {
+   "pandId": "0363100012174763",
+   "reason": "frontage 43.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174764",
+   "reason": "frontage 48.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174765",
+   "reason": "frontage 72.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174766",
+   "reason": "frontage 56.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174767",
+   "reason": "frontage 69.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174768",
+   "reason": "sightline to Keizersgracht crosses 0363100012174760"
+  },
+  {
+   "pandId": "0363100012174771",
+   "reason": "frontage 42.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174845",
+   "reason": "frontage 76.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174846",
+   "reason": "frontage 76.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174847",
+   "reason": "frontage 71.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174848",
+   "reason": "frontage 78.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174849",
+   "reason": "frontage 73.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174850",
+   "reason": "frontage 39.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012174851",
+   "reason": "frontage 46.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176302",
+   "reason": "frontage 209.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176338",
+   "reason": "sightline to Keizersgracht crosses 0363100012169249"
+  },
+  {
+   "pandId": "0363100012176339",
+   "reason": "sightline to Keizersgracht crosses 0363100012169249"
+  },
+  {
+   "pandId": "0363100012176340",
+   "reason": "sightline to Keizersgracht crosses 0363100012169249"
+  },
+  {
+   "pandId": "0363100012176341",
+   "reason": "sightline to Keizersgracht crosses 0363100012169249"
+  },
+  {
+   "pandId": "0363100012176391",
+   "reason": "frontage 32.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176396",
+   "reason": "sightline to Keizersgracht crosses 0363100012176395"
+  },
+  {
+   "pandId": "0363100012176397",
+   "reason": "frontage 39.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176398",
+   "reason": "frontage 45.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176399",
+   "reason": "frontage 47.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176406",
+   "reason": "frontage 56.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176456",
+   "reason": "sightline to Keizersgracht crosses 0363100012176400"
+  },
+  {
+   "pandId": "0363100012176457",
+   "reason": "sightline to Keizersgracht crosses 0363100012176394"
+  },
+  {
+   "pandId": "0363100012176458",
+   "reason": "frontage 50.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176460",
+   "reason": "frontage 52.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176461",
+   "reason": "frontage 56.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176462",
+   "reason": "frontage 81.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176463",
+   "reason": "frontage 78.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176464",
+   "reason": "frontage 91.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176465",
+   "reason": "sightline to Keizersgracht crosses 0363100012169248"
+  },
+  {
+   "pandId": "0363100012176466",
+   "reason": "frontage 57.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176467",
+   "reason": "frontage 69.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176468",
+   "reason": "frontage 56.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176469",
+   "reason": "frontage 53.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176470",
+   "reason": "frontage 39.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176471",
+   "reason": "frontage 79.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176472",
+   "reason": "frontage 79.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176473",
+   "reason": "frontage 52.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176474",
+   "reason": "frontage 52.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176475",
+   "reason": "frontage 52.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176476",
+   "reason": "frontage 56.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176520",
+   "reason": "frontage 52.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176523",
+   "reason": "frontage 75.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176524",
+   "reason": "frontage 79.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176525",
+   "reason": "frontage 75.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176526",
+   "reason": "frontage 100.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176527",
+   "reason": "frontage 154.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176528",
+   "reason": "frontage 76.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176529",
+   "reason": "frontage 154.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176530",
+   "reason": "frontage 154.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176531",
+   "reason": "frontage 70.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176532",
+   "reason": "frontage 86.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176533",
+   "reason": "frontage 76.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176534",
+   "reason": "frontage 71.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176535",
+   "reason": "frontage 76.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176536",
+   "reason": "frontage 74.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176537",
+   "reason": "frontage 86.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176538",
+   "reason": "frontage 154.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176539",
+   "reason": "frontage 154.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176839",
+   "reason": "frontage 212.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176840",
+   "reason": "frontage 195.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176841",
+   "reason": "frontage 200.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176842",
+   "reason": "frontage 209.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176843",
+   "reason": "frontage 204.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176844",
+   "reason": "frontage 214.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176845",
+   "reason": "no frontage on Keizersgracht: No footprint edge faces Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176919",
+   "reason": "no frontage on Keizersgracht: No footprint edge faces Keizersgracht"
+  },
+  {
+   "pandId": "0363100012176920",
+   "reason": "no frontage on Keizersgracht: No footprint edge faces Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177446",
+   "reason": "frontage 85.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177447",
+   "reason": "frontage 69.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177448",
+   "reason": "frontage 73.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177449",
+   "reason": "frontage 66.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177450",
+   "reason": "frontage 48.3 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177509",
+   "reason": "frontage 72.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177510",
+   "reason": "frontage 50.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177592",
+   "reason": "frontage 79.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177593",
+   "reason": "frontage 44.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177594",
+   "reason": "frontage 33.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177595",
+   "reason": "frontage 45.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177596",
+   "reason": "frontage 60.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177597",
+   "reason": "frontage 54.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177598",
+   "reason": "frontage 95.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177599",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177600",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177601",
+   "reason": "frontage 153.9 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177602",
+   "reason": "frontage 153.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177603",
+   "reason": "frontage 176.2 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177604",
+   "reason": "frontage 178.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177605",
+   "reason": "frontage 191.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177606",
+   "reason": "frontage 183.4 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177607",
+   "reason": "frontage 187.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177608",
+   "reason": "frontage 154.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177609",
+   "reason": "no frontage on Keizersgracht: No footprint edge faces Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177642",
+   "reason": "frontage 52.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012177643",
+   "reason": "frontage 57.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012185920",
+   "reason": "frontage 175.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012242471",
+   "reason": "frontage 68.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012243506",
+   "reason": "frontage 104.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012243507",
+   "reason": "frontage 90.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012246854",
+   "reason": "frontage 49.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012250608",
+   "reason": "frontage 49.5 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012250934",
+   "reason": "frontage 90.6 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012251815",
+   "reason": "frontage 139.8 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012253896",
+   "reason": "frontage 49.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012253902",
+   "reason": "frontage 180.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012253908",
+   "reason": "frontage 74.0 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012253957",
+   "reason": "frontage 43.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012571532",
+   "reason": "frontage 77.1 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012571533",
+   "reason": "frontage 77.7 m from Keizersgracht"
+  },
+  {
+   "pandId": "0363100012168555",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169240",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169249",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169295",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169442",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172151",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172152",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172153",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172154",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172156",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172160",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172209",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172210",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172211",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172216",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172217",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172218",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172277",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172282",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172290",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172336",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172340",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172341",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172344",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172345",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174680",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174758",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174759",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174770",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174772",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174773",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174774",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174843",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176343",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176344",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176345",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176393",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176402",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177641",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177650",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185770",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185771",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012248229",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249716",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253947",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012172225",
+   "alongM": 0,
+   "widthM": 7.37,
+   "eavesM": 4.38,
+   "roofMaxM": 15,
+   "storeys3dbag": 4,
+   "builtYear": 1685,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172278",
+   "alongM": 7.36,
+   "widthM": 7.36,
+   "eavesM": 14.13,
+   "roofMaxM": 14.18,
+   "storeys3dbag": 5,
+   "builtYear": 1976,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169437",
+   "alongM": 14.75,
+   "widthM": 7.42,
+   "eavesM": 13.35,
+   "roofMaxM": 21.9,
+   "storeys3dbag": 5,
+   "builtYear": 1665,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169298",
+   "alongM": 21.13,
+   "widthM": 5.34,
+   "eavesM": 17.02,
+   "roofMaxM": 17.93,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169299",
+   "alongM": 28.58,
+   "widthM": 9.56,
+   "eavesM": 18.87,
+   "roofMaxM": 18.95,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169294",
+   "alongM": 35.83,
+   "widthM": 4.95,
+   "eavesM": 13.53,
+   "roofMaxM": 17.47,
+   "storeys3dbag": 4,
+   "builtYear": 1684,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169293",
+   "alongM": 40.79,
+   "widthM": 4.98,
+   "eavesM": 13.48,
+   "roofMaxM": 17.63,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176405",
+   "alongM": 45.74,
+   "widthM": 4.92,
+   "eavesM": 13.64,
+   "roofMaxM": 17.75,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176404",
+   "alongM": 51.01,
+   "widthM": 5.61,
+   "eavesM": 14.92,
+   "roofMaxM": 19.29,
+   "storeys3dbag": 5,
+   "builtYear": 1672,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176408",
+   "alongM": 56.63,
+   "widthM": 5.64,
+   "eavesM": 14.91,
+   "roofMaxM": 19.19,
+   "storeys3dbag": 5,
+   "builtYear": 1672,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012176407",
+   "alongM": 62.25,
+   "widthM": 5.61,
+   "eavesM": 14.84,
+   "roofMaxM": 19.21,
+   "storeys3dbag": 0,
+   "builtYear": 1672,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012176409",
+   "alongM": 67.87,
+   "widthM": 5.64,
+   "eavesM": 14.72,
+   "roofMaxM": 19.14,
+   "storeys3dbag": 5,
+   "builtYear": 1760,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176454",
+   "alongM": 74.47,
+   "widthM": 7.55,
+   "eavesM": 17.79,
+   "roofMaxM": 17.82,
+   "storeys3dbag": 5,
+   "builtYear": 1740,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176455",
+   "alongM": 82.05,
+   "widthM": 7.62,
+   "eavesM": 14.32,
+   "roofMaxM": 20.08,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012176395",
+   "alongM": 93.67,
+   "widthM": 15.62,
+   "eavesM": 21.22,
+   "roofMaxM": 38.33,
+   "storeys3dbag": 0,
+   "builtYear": 1892,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

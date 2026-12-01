@@ -1,0 +1,676 @@
+{
+ "street": "Geldersekade",
+ "seed": "0363100012171492",
+ "members": [
+  "0363100012171492",
+  "0363100012171491",
+  "0363100012171761",
+  "0363100012171697"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171696 7.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012171490 14.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170935",
+   "reason": "sightline to Geldersekade crosses 0363100012170938"
+  },
+  {
+   "pandId": "0363100012170937",
+   "reason": "sightline to Geldersekade crosses 0363100012170938"
+  },
+  {
+   "pandId": "0363100012171426",
+   "reason": "frontage 37.6 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171481",
+   "reason": "sightline to Geldersekade crosses 0363100012571648"
+  },
+  {
+   "pandId": "0363100012171482",
+   "reason": "frontage 30.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171487",
+   "reason": "sightline to Geldersekade crosses 0363100012171490"
+  },
+  {
+   "pandId": "0363100012171488",
+   "reason": "sightline to Geldersekade crosses 0363100012171487"
+  },
+  {
+   "pandId": "0363100012171489",
+   "reason": "sightline to Geldersekade crosses 0363100012171487"
+  },
+  {
+   "pandId": "0363100012171496",
+   "reason": "frontage 57.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171581",
+   "reason": "frontage 35.4 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171639",
+   "reason": "frontage 36.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171640",
+   "reason": "frontage 31.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171641",
+   "reason": "frontage 37.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171642",
+   "reason": "sightline to Geldersekade crosses 0363100012182371"
+  },
+  {
+   "pandId": "0363100012171643",
+   "reason": "sightline to Geldersekade crosses 0363100012165690"
+  },
+  {
+   "pandId": "0363100012171644",
+   "reason": "frontage 30.4 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171645",
+   "reason": "sightline to Geldersekade crosses 0363100012165690"
+  },
+  {
+   "pandId": "0363100012171754",
+   "reason": "frontage 57.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171755",
+   "reason": "frontage 52.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171756",
+   "reason": "sightline to Geldersekade crosses 0363100012171488"
+  },
+  {
+   "pandId": "0363100012171757",
+   "reason": "sightline to Geldersekade crosses 0363100012171487"
+  },
+  {
+   "pandId": "0363100012171758",
+   "reason": "frontage 65.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171759",
+   "reason": "frontage 66.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171763",
+   "reason": "frontage 40.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171764",
+   "reason": "frontage 36.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171765",
+   "reason": "frontage 47.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171912",
+   "reason": "frontage 34.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012171916",
+   "reason": "sightline to Geldersekade crosses 0363100012171919"
+  },
+  {
+   "pandId": "0363100012171920",
+   "reason": "sightline to Geldersekade crosses 0363100012182433"
+  },
+  {
+   "pandId": "0363100012172004",
+   "reason": "sightline to Geldersekade crosses 0363100012182306"
+  },
+  {
+   "pandId": "0363100012172014",
+   "reason": "sightline to Geldersekade crosses 0363100012182472"
+  },
+  {
+   "pandId": "0363100012181769",
+   "reason": "frontage 31.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181770",
+   "reason": "frontage 35.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181771",
+   "reason": "sightline to Geldersekade crosses 0363100012181773"
+  },
+  {
+   "pandId": "0363100012181772",
+   "reason": "sightline to Geldersekade crosses 0363100012181773"
+  },
+  {
+   "pandId": "0363100012181774",
+   "reason": "frontage 67.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181775",
+   "reason": "frontage 62.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181776",
+   "reason": "frontage 45.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181777",
+   "reason": "frontage 60.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181778",
+   "reason": "frontage 67.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181779",
+   "reason": "frontage 64.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181780",
+   "reason": "frontage 60.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181781",
+   "reason": "frontage 73.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181782",
+   "reason": "frontage 71.7 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181783",
+   "reason": "frontage 38.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181784",
+   "reason": "frontage 42.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181785",
+   "reason": "frontage 35.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181786",
+   "reason": "frontage 41.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181787",
+   "reason": "frontage 78.2 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181788",
+   "reason": "frontage 74.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181789",
+   "reason": "frontage 87.2 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181790",
+   "reason": "frontage 83.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181796",
+   "reason": "frontage 69.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012181797",
+   "reason": "frontage 64.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182250",
+   "reason": "frontage 54.2 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182251",
+   "reason": "frontage 53.7 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182252",
+   "reason": "sightline to Geldersekade crosses 0363100012171915"
+  },
+  {
+   "pandId": "0363100012182256",
+   "reason": "sightline to Geldersekade crosses 0363100012182449"
+  },
+  {
+   "pandId": "0363100012182293",
+   "reason": "sightline to Geldersekade crosses 0363100012170938"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "no frontage on Geldersekade: No footprint edge faces Geldersekade"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "sightline to Geldersekade crosses 0363100012182363"
+  },
+  {
+   "pandId": "0363100012182367",
+   "reason": "sightline to Geldersekade crosses 0363100012182365"
+  },
+  {
+   "pandId": "0363100012182368",
+   "reason": "sightline to Geldersekade crosses 0363100012182372"
+  },
+  {
+   "pandId": "0363100012181794",
+   "reason": "frontage 66.6 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "sightline to Geldersekade crosses 0363100012182363"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "sightline to Geldersekade crosses 0363100012182375"
+  },
+  {
+   "pandId": "0363100012182376",
+   "reason": "frontage 34.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182377",
+   "reason": "frontage 33.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182378",
+   "reason": "frontage 33.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "sightline to Geldersekade crosses 0363100012182474"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "sightline to Geldersekade crosses 0363100012182477"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "sightline to Geldersekade crosses 0363100012182474"
+  },
+  {
+   "pandId": "0363100012182406",
+   "reason": "sightline to Geldersekade crosses 0363100012182473"
+  },
+  {
+   "pandId": "0363100012182408",
+   "reason": "sightline to Geldersekade crosses 0363100012182409"
+  },
+  {
+   "pandId": "0363100012182434",
+   "reason": "sightline to Geldersekade crosses 0363100012182362"
+  },
+  {
+   "pandId": "0363100012182435",
+   "reason": "sightline to Geldersekade crosses 0363100012182362"
+  },
+  {
+   "pandId": "0363100012182436",
+   "reason": "frontage 34.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182476",
+   "reason": "sightline to Geldersekade crosses 0363100012182294"
+  },
+  {
+   "pandId": "0363100012182478",
+   "reason": "sightline to Geldersekade crosses 0363100012182476"
+  },
+  {
+   "pandId": "0363100012182479",
+   "reason": "sightline to Geldersekade crosses 0363100012182294"
+  },
+  {
+   "pandId": "0363100012182480",
+   "reason": "sightline to Geldersekade crosses 0363100012182294"
+  },
+  {
+   "pandId": "0363100012182638",
+   "reason": "sightline to Geldersekade crosses 0363100012182637"
+  },
+  {
+   "pandId": "0363100012182709",
+   "reason": "sightline to Geldersekade crosses 0363100012182638"
+  },
+  {
+   "pandId": "0363100012182711",
+   "reason": "sightline to Geldersekade crosses 0363100012165690"
+  },
+  {
+   "pandId": "0363100012182712",
+   "reason": "sightline to Geldersekade crosses 0363100012165690"
+  },
+  {
+   "pandId": "0363100012182714",
+   "reason": "sightline to Geldersekade crosses 0363100012182639"
+  },
+  {
+   "pandId": "0363100012182978",
+   "reason": "frontage 85.6 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182979",
+   "reason": "frontage 45.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012182980",
+   "reason": "frontage 73.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183030",
+   "reason": "frontage 91.6 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183031",
+   "reason": "frontage 108.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183032",
+   "reason": "frontage 90.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183033",
+   "reason": "frontage 59.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183091",
+   "reason": "sightline to Geldersekade crosses 0363100012181773"
+  },
+  {
+   "pandId": "0363100012183092",
+   "reason": "sightline to Geldersekade crosses 0363100012181773"
+  },
+  {
+   "pandId": "0363100012183093",
+   "reason": "sightline to Geldersekade crosses 0363100012181773"
+  },
+  {
+   "pandId": "0363100012183094",
+   "reason": "sightline to Geldersekade crosses 0363100012182249"
+  },
+  {
+   "pandId": "0363100012183095",
+   "reason": "frontage 37.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "frontage 36.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183098",
+   "reason": "frontage 37.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183099",
+   "reason": "frontage 41.7 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183100",
+   "reason": "frontage 46.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183101",
+   "reason": "frontage 50.5 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183102",
+   "reason": "frontage 51.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183103",
+   "reason": "frontage 42.9 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183104",
+   "reason": "frontage 33.4 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183105",
+   "reason": "frontage 55.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "sightline to Geldersekade crosses 0363100012171696"
+  },
+  {
+   "pandId": "0363100012183107",
+   "reason": "sightline to Geldersekade crosses 0363100012171492"
+  },
+  {
+   "pandId": "0363100012183108",
+   "reason": "frontage 30.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012238836",
+   "reason": "frontage 42.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571543",
+   "reason": "sightline to Geldersekade crosses 0363100012172015"
+  },
+  {
+   "pandId": "0363100012571664",
+   "reason": "frontage 77.4 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571665",
+   "reason": "frontage 81.1 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571666",
+   "reason": "frontage 76.0 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571667",
+   "reason": "frontage 80.3 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571668",
+   "reason": "frontage 85.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571669",
+   "reason": "frontage 94.4 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571670",
+   "reason": "frontage 91.4 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012571671",
+   "reason": "frontage 84.8 m from Geldersekade"
+  },
+  {
+   "pandId": "0363100012165690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170933",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170934",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171324",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172015",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182304",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182305",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182306",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182307",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182308",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182365",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182369",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182370",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182371",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182372",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182399",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182472",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182706",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171492",
+   "alongM": 0,
+   "widthM": 4.79,
+   "eavesM": 12.66,
+   "roofMaxM": 16.07,
+   "storeys3dbag": 5,
+   "builtYear": 1786,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171491",
+   "alongM": 5.2,
+   "widthM": 5.49,
+   "eavesM": 12.1,
+   "roofMaxM": 16.57,
+   "storeys3dbag": 5,
+   "builtYear": 1763,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171761",
+   "alongM": 10.62,
+   "widthM": 5.4,
+   "eavesM": 13.16,
+   "roofMaxM": 16.97,
+   "storeys3dbag": 5,
+   "builtYear": 1722,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171697",
+   "alongM": 16,
+   "widthM": 5.4,
+   "eavesM": 14.11,
+   "roofMaxM": 18.45,
+   "storeys3dbag": 5,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

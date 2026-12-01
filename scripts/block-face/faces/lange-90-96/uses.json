@@ -1,0 +1,65 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179055",
+   "addresses": [
+    "Langestraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 96-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000717662"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179056",
+   "addresses": [
+    "Langestraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 94-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000717659"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179046",
+   "addresses": [
+    "Langestraat 90A",
+    "Langestraat 90B",
+    "Langestraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 90A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001042101"
+    },
+    {
+     "address": "Langestraat 90B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001042102"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

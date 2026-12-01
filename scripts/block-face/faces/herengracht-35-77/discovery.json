@@ -1,0 +1,2241 @@
+{
+ "street": "Herengracht",
+ "seed": "0363100012175407",
+ "members": [
+  "0363100012175407",
+  "0363100012168213",
+  "0363100012168210",
+  "0363100012175291",
+  "0363100012168212",
+  "0363100012168211",
+  "0363100012168131",
+  "0363100012168129",
+  "0363100012168130",
+  "0363100012169271",
+  "0363100012179673",
+  "0363100012179748",
+  "0363100012179672",
+  "0363100012179683",
+  "0363100012179751",
+  "0363100012179750",
+  "0363100012179675",
+  "0363100012179682",
+  "0363100012179681",
+  "0363100012179680"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012175409 10.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179680 (face continues: 179749)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167743",
+   "reason": "frontage 156.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167745",
+   "reason": "frontage 155.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167498",
+   "reason": "frontage 57.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167499",
+   "reason": "frontage 32.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167928",
+   "reason": "frontage 44.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167929",
+   "reason": "sightline to Herengracht crosses 0363100012167937"
+  },
+  {
+   "pandId": "0363100012167930",
+   "reason": "frontage 41.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167931",
+   "reason": "frontage 62.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167932",
+   "reason": "frontage 64.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167934",
+   "reason": "sightline to Herengracht crosses 0363100012179672"
+  },
+  {
+   "pandId": "0363100012167935",
+   "reason": "sightline to Herengracht crosses 0363100012179681"
+  },
+  {
+   "pandId": "0363100012167936",
+   "reason": "frontage 44.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167937",
+   "reason": "sightline to Herengracht crosses 0363100012167938"
+  },
+  {
+   "pandId": "0363100012167938",
+   "reason": "sightline to Herengracht crosses 0363100012179749"
+  },
+  {
+   "pandId": "0363100012167988",
+   "reason": "frontage 49.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167989",
+   "reason": "frontage 60.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167990",
+   "reason": "frontage 61.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167991",
+   "reason": "frontage 68.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167992",
+   "reason": "frontage 69.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167993",
+   "reason": "frontage 54.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168062",
+   "reason": "frontage 60.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168063",
+   "reason": "frontage 44.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012165098",
+   "reason": "frontage 169.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167535",
+   "reason": "frontage 53.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167933",
+   "reason": "sightline to Herengracht crosses 0363100012179673"
+  },
+  {
+   "pandId": "0363100012168065",
+   "reason": "frontage 59.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168066",
+   "reason": "frontage 93.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168067",
+   "reason": "frontage 93.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168068",
+   "reason": "frontage 59.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168070",
+   "reason": "sightline to Herengracht crosses 0363100012179684"
+  },
+  {
+   "pandId": "0363100012168132",
+   "reason": "frontage 59.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168133",
+   "reason": "frontage 77.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168134",
+   "reason": "frontage 59.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168135",
+   "reason": "frontage 65.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168136",
+   "reason": "frontage 76.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168137",
+   "reason": "frontage 70.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168140",
+   "reason": "frontage 59.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168203",
+   "reason": "frontage 79.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168204",
+   "reason": "frontage 96.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169220",
+   "reason": "frontage 156.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012170998",
+   "reason": "frontage 137.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012170999",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171025",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171033",
+   "reason": "frontage 164.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171034",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171035",
+   "reason": "frontage 190.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171036",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171037",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171038",
+   "reason": "frontage 227.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171039",
+   "reason": "frontage 232.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171040",
+   "reason": "frontage 139.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171064",
+   "reason": "frontage 235.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171069",
+   "reason": "frontage 138.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171070",
+   "reason": "frontage 139.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168205",
+   "reason": "frontage 92.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168206",
+   "reason": "frontage 97.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168207",
+   "reason": "frontage 87.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168208",
+   "reason": "sightline to Herengracht crosses 0363100012168209"
+  },
+  {
+   "pandId": "0363100012168209",
+   "reason": "sightline to Herengracht crosses 0363100012168213"
+  },
+  {
+   "pandId": "0363100012168214",
+   "reason": "sightline to Herengracht crosses 0363100012175407"
+  },
+  {
+   "pandId": "0363100012168215",
+   "reason": "frontage 128.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168269",
+   "reason": "frontage 144.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168270",
+   "reason": "frontage 132.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168414",
+   "reason": "frontage 120.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168415",
+   "reason": "frontage 124.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012168418",
+   "reason": "frontage 112.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169216",
+   "reason": "frontage 79.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169217",
+   "reason": "frontage 79.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169219",
+   "reason": "frontage 81.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169273",
+   "reason": "sightline to Herengracht crosses 0363100012169271"
+  },
+  {
+   "pandId": "0363100012169274",
+   "reason": "frontage 45.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169275",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012169276",
+   "reason": "frontage 83.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171071",
+   "reason": "frontage 50.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171072",
+   "reason": "frontage 60.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171073",
+   "reason": "frontage 68.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171074",
+   "reason": "frontage 51.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171075",
+   "reason": "frontage 45.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175040",
+   "reason": "frontage 42.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175041",
+   "reason": "frontage 36.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175042",
+   "reason": "frontage 30.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175049",
+   "reason": "frontage 47.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175241",
+   "reason": "frontage 136.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175242",
+   "reason": "frontage 135.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175243",
+   "reason": "frontage 135.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175244",
+   "reason": "frontage 160.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175245",
+   "reason": "frontage 165.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175246",
+   "reason": "frontage 70.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175248",
+   "reason": "frontage 139.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175249",
+   "reason": "frontage 131.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175250",
+   "reason": "frontage 133.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175252",
+   "reason": "frontage 146.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175253",
+   "reason": "frontage 141.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175254",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171076",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171077",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171078",
+   "reason": "frontage 54.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171079",
+   "reason": "frontage 59.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171080",
+   "reason": "frontage 74.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171081",
+   "reason": "frontage 70.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171101",
+   "reason": "frontage 59.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171102",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171103",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171104",
+   "reason": "frontage 57.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171105",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171106",
+   "reason": "frontage 145.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171107",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171108",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171109",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171110",
+   "reason": "frontage 64.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171111",
+   "reason": "frontage 69.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171112",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171113",
+   "reason": "frontage 61.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171114",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171115",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171116",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012171117",
+   "reason": "frontage 71.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171119",
+   "reason": "frontage 156.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171138",
+   "reason": "frontage 161.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171139",
+   "reason": "frontage 159.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171142",
+   "reason": "frontage 102.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171153",
+   "reason": "frontage 103.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171154",
+   "reason": "frontage 103.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012171155",
+   "reason": "frontage 153.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175132",
+   "reason": "frontage 72.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175133",
+   "reason": "frontage 84.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175278",
+   "reason": "frontage 134.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175282",
+   "reason": "frontage 130.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175286",
+   "reason": "frontage 144.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175288",
+   "reason": "frontage 129.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175289",
+   "reason": "frontage 148.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175290",
+   "reason": "frontage 133.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175292",
+   "reason": "frontage 44.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175320",
+   "reason": "frontage 59.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175322",
+   "reason": "frontage 44.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175357",
+   "reason": "frontage 60.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175358",
+   "reason": "frontage 60.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175359",
+   "reason": "frontage 58.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175360",
+   "reason": "frontage 56.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175293",
+   "reason": "frontage 69.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175294",
+   "reason": "frontage 44.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175295",
+   "reason": "frontage 54.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175296",
+   "reason": "frontage 59.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175297",
+   "reason": "frontage 44.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175318",
+   "reason": "frontage 67.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175319",
+   "reason": "frontage 68.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175321",
+   "reason": "frontage 55.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175323",
+   "reason": "sightline to Herengracht crosses 0363100012168129"
+  },
+  {
+   "pandId": "0363100012175324",
+   "reason": "sightline to Herengracht crosses 0363100012168129"
+  },
+  {
+   "pandId": "0363100012175325",
+   "reason": "frontage 44.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175326",
+   "reason": "sightline to Herengracht crosses 0363100012168131"
+  },
+  {
+   "pandId": "0363100012175327",
+   "reason": "sightline to Herengracht crosses 0363100012168131"
+  },
+  {
+   "pandId": "0363100012175328",
+   "reason": "sightline to Herengracht crosses 0363100012168212"
+  },
+  {
+   "pandId": "0363100012175329",
+   "reason": "sightline to Herengracht crosses 0363100012168212"
+  },
+  {
+   "pandId": "0363100012175330",
+   "reason": "frontage 44.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175331",
+   "reason": "frontage 50.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175332",
+   "reason": "frontage 30.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175333",
+   "reason": "sightline to Herengracht crosses 0363100012175291"
+  },
+  {
+   "pandId": "0363100012175334",
+   "reason": "sightline to Herengracht crosses 0363100012168210"
+  },
+  {
+   "pandId": "0363100012175335",
+   "reason": "frontage 60.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175336",
+   "reason": "frontage 55.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175337",
+   "reason": "frontage 64.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175356",
+   "reason": "frontage 44.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175361",
+   "reason": "frontage 65.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175362",
+   "reason": "sightline to Herengracht crosses 0363100012175397"
+  },
+  {
+   "pandId": "0363100012175363",
+   "reason": "frontage 33.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175364",
+   "reason": "sightline to Herengracht crosses 0363100012175405"
+  },
+  {
+   "pandId": "0363100012175365",
+   "reason": "frontage 43.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175366",
+   "reason": "frontage 44.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175367",
+   "reason": "frontage 44.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175368",
+   "reason": "sightline to Herengracht crosses 0363100012175375"
+  },
+  {
+   "pandId": "0363100012175369",
+   "reason": "frontage 32.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175370",
+   "reason": "frontage 31.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175371",
+   "reason": "frontage 42.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175372",
+   "reason": "frontage 47.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175373",
+   "reason": "frontage 44.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175374",
+   "reason": "frontage 44.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175375",
+   "reason": "sightline to Herengracht crosses 0363100012175376"
+  },
+  {
+   "pandId": "0363100012175376",
+   "reason": "sightline to Herengracht crosses 0363100012175393"
+  },
+  {
+   "pandId": "0363100012175394",
+   "reason": "sightline to Herengracht crosses 0363100012175395"
+  },
+  {
+   "pandId": "0363100012175399",
+   "reason": "sightline to Herengracht crosses 0363100012175398"
+  },
+  {
+   "pandId": "0363100012175400",
+   "reason": "sightline to Herengracht crosses 0363100012175411"
+  },
+  {
+   "pandId": "0363100012175401",
+   "reason": "sightline to Herengracht crosses 0363100012175377"
+  },
+  {
+   "pandId": "0363100012175405",
+   "reason": "sightline to Herengracht crosses 0363100012175409"
+  },
+  {
+   "pandId": "0363100012175406",
+   "reason": "sightline to Herengracht crosses 0363100012175402"
+  },
+  {
+   "pandId": "0363100012175412",
+   "reason": "frontage 76.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175413",
+   "reason": "frontage 78.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175434",
+   "reason": "frontage 51.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175435",
+   "reason": "frontage 54.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175436",
+   "reason": "frontage 46.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175437",
+   "reason": "frontage 58.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175439",
+   "reason": "frontage 62.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175440",
+   "reason": "frontage 69.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175441",
+   "reason": "frontage 73.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175442",
+   "reason": "frontage 73.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175444",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012175445",
+   "reason": "frontage 41.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175446",
+   "reason": "frontage 51.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175447",
+   "reason": "frontage 36.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175448",
+   "reason": "frontage 42.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175449",
+   "reason": "frontage 57.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175450",
+   "reason": "frontage 62.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175451",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012175452",
+   "reason": "sightline to Herengracht crosses 0363100012179579"
+  },
+  {
+   "pandId": "0363100012175453",
+   "reason": "frontage 35.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175454",
+   "reason": "frontage 41.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175455",
+   "reason": "frontage 46.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175788",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175859",
+   "reason": "frontage 76.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175861",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175862",
+   "reason": "frontage 79.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176024",
+   "reason": "frontage 169.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176025",
+   "reason": "frontage 156.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176026",
+   "reason": "frontage 156.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176027",
+   "reason": "frontage 156.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176028",
+   "reason": "frontage 156.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176029",
+   "reason": "frontage 172.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176117",
+   "reason": "frontage 179.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175620",
+   "reason": "frontage 32.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175693",
+   "reason": "sightline to Herengracht crosses 0363100012175703"
+  },
+  {
+   "pandId": "0363100012175694",
+   "reason": "sightline to Herengracht crosses 0363100012175693"
+  },
+  {
+   "pandId": "0363100012175695",
+   "reason": "sightline to Herengracht crosses 0363100012175693"
+  },
+  {
+   "pandId": "0363100012175704",
+   "reason": "sightline to Herengracht crosses 0363100012175703"
+  },
+  {
+   "pandId": "0363100012175782",
+   "reason": "sightline to Herengracht crosses 0363100012175786"
+  },
+  {
+   "pandId": "0363100012175785",
+   "reason": "sightline to Herengracht crosses 0363100012175782"
+  },
+  {
+   "pandId": "0363100012175854",
+   "reason": "frontage 59.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175855",
+   "reason": "frontage 56.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175856",
+   "reason": "frontage 59.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175857",
+   "reason": "frontage 56.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175858",
+   "reason": "frontage 56.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175849",
+   "reason": "frontage 53.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175860",
+   "reason": "frontage 59.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175946",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175947",
+   "reason": "frontage 81.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175948",
+   "reason": "frontage 83.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175949",
+   "reason": "frontage 78.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175950",
+   "reason": "frontage 95.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175951",
+   "reason": "frontage 76.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175952",
+   "reason": "frontage 78.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175953",
+   "reason": "frontage 80.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012175954",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176020",
+   "reason": "frontage 85.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176021",
+   "reason": "frontage 84.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176022",
+   "reason": "frontage 78.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176023",
+   "reason": "frontage 77.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176119",
+   "reason": "frontage 153.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176120",
+   "reason": "frontage 154.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176121",
+   "reason": "frontage 163.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176122",
+   "reason": "frontage 158.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012176123",
+   "reason": "frontage 185.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179034",
+   "reason": "frontage 41.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179035",
+   "reason": "frontage 31.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179036",
+   "reason": "sightline to Herengracht crosses 0363100012179664"
+  },
+  {
+   "pandId": "0363100012179037",
+   "reason": "sightline to Herengracht crosses 0363100012179038"
+  },
+  {
+   "pandId": "0363100012179038",
+   "reason": "sightline to Herengracht crosses 0363100012179665"
+  },
+  {
+   "pandId": "0363100012179039",
+   "reason": "frontage 44.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179040",
+   "reason": "frontage 40.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179041",
+   "reason": "frontage 40.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179042",
+   "reason": "frontage 59.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179044",
+   "reason": "frontage 39.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179046",
+   "reason": "sightline to Herengracht crosses 0363100012179050"
+  },
+  {
+   "pandId": "0363100012179052",
+   "reason": "sightline to Herengracht crosses 0363100012179600"
+  },
+  {
+   "pandId": "0363100012179053",
+   "reason": "sightline to Herengracht crosses 0363100012179052"
+  },
+  {
+   "pandId": "0363100012179055",
+   "reason": "sightline to Herengracht crosses 0363100012179051"
+  },
+  {
+   "pandId": "0363100012179056",
+   "reason": "sightline to Herengracht crosses 0363100012179047"
+  },
+  {
+   "pandId": "0363100012179327",
+   "reason": "frontage 178.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179328",
+   "reason": "frontage 184.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179329",
+   "reason": "frontage 187.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179347",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179348",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179349",
+   "reason": "frontage 212.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179357",
+   "reason": "frontage 214.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179361",
+   "reason": "frontage 215.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179362",
+   "reason": "frontage 219.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179363",
+   "reason": "frontage 221.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179364",
+   "reason": "frontage 225.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179365",
+   "reason": "frontage 234.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179366",
+   "reason": "frontage 230.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179407",
+   "reason": "frontage 141.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178167",
+   "reason": "frontage 136.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178169",
+   "reason": "frontage 142.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178170",
+   "reason": "frontage 146.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178171",
+   "reason": "frontage 117.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178172",
+   "reason": "frontage 105.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178173",
+   "reason": "frontage 120.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178174",
+   "reason": "frontage 116.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178175",
+   "reason": "frontage 120.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178176",
+   "reason": "frontage 125.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012178177",
+   "reason": "frontage 105.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179142",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179143",
+   "reason": "frontage 107.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179144",
+   "reason": "frontage 125.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179368",
+   "reason": "frontage 156.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179406",
+   "reason": "frontage 150.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179408",
+   "reason": "frontage 140.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179416",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179417",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179418",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179419",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179420",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179421",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179409",
+   "reason": "frontage 145.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179410",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179411",
+   "reason": "frontage 145.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179412",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179413",
+   "reason": "frontage 146.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179414",
+   "reason": "frontage 145.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179415",
+   "reason": "frontage 146.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179422",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179423",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179424",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179425",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179426",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179427",
+   "reason": "frontage 80.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179428",
+   "reason": "frontage 85.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179479",
+   "reason": "frontage 91.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179480",
+   "reason": "frontage 94.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179481",
+   "reason": "frontage 103.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179482",
+   "reason": "frontage 101.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179483",
+   "reason": "frontage 127.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179484",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179485",
+   "reason": "frontage 78.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179488",
+   "reason": "frontage 98.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179489",
+   "reason": "frontage 126.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179490",
+   "reason": "frontage 127.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179491",
+   "reason": "frontage 113.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179492",
+   "reason": "frontage 110.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179493",
+   "reason": "frontage 107.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179494",
+   "reason": "frontage 115.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179495",
+   "reason": "frontage 114.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179496",
+   "reason": "frontage 119.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179497",
+   "reason": "frontage 123.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179498",
+   "reason": "frontage 122.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179499",
+   "reason": "frontage 76.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179500",
+   "reason": "frontage 79.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179501",
+   "reason": "frontage 83.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179549",
+   "reason": "frontage 86.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179550",
+   "reason": "frontage 79.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179551",
+   "reason": "frontage 106.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179552",
+   "reason": "frontage 106.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179553",
+   "reason": "frontage 106.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179554",
+   "reason": "frontage 118.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179555",
+   "reason": "frontage 108.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179556",
+   "reason": "frontage 108.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179557",
+   "reason": "frontage 85.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179581",
+   "reason": "frontage 38.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179582",
+   "reason": "frontage 46.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179583",
+   "reason": "sightline to Herengracht crosses 0363100012179052"
+  },
+  {
+   "pandId": "0363100012179584",
+   "reason": "frontage 37.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179588",
+   "reason": "frontage 30.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179589",
+   "reason": "sightline to Herengracht crosses 0363100012168064"
+  },
+  {
+   "pandId": "0363100012179590",
+   "reason": "frontage 46.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179591",
+   "reason": "frontage 49.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179592",
+   "reason": "frontage 52.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179593",
+   "reason": "frontage 55.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179595",
+   "reason": "frontage 62.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179598",
+   "reason": "frontage 44.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179599",
+   "reason": "frontage 52.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179666",
+   "reason": "sightline to Herengracht crosses 0363100012168064"
+  },
+  {
+   "pandId": "0363100012179558",
+   "reason": "frontage 69.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179559",
+   "reason": "frontage 76.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179560",
+   "reason": "frontage 89.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179561",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179573",
+   "reason": "sightline to Herengracht crosses 0363100012179579"
+  },
+  {
+   "pandId": "0363100012179574",
+   "reason": "sightline to Herengracht crosses 0363100012179573"
+  },
+  {
+   "pandId": "0363100012179575",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179576",
+   "reason": "frontage 68.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179577",
+   "reason": "frontage 46.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179578",
+   "reason": "frontage 80.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179580",
+   "reason": "frontage 46.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179641",
+   "reason": "frontage 40.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179642",
+   "reason": "frontage 51.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179643",
+   "reason": "frontage 46.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179644",
+   "reason": "frontage 51.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179645",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179646",
+   "reason": "frontage 64.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179647",
+   "reason": "frontage 74.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179648",
+   "reason": "frontage 74.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179649",
+   "reason": "frontage 48.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179650",
+   "reason": "frontage 56.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179651",
+   "reason": "frontage 61.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179652",
+   "reason": "frontage 65.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179653",
+   "reason": "frontage 78.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179654",
+   "reason": "sightline to Herengracht crosses 0363100012179579"
+  },
+  {
+   "pandId": "0363100012179655",
+   "reason": "sightline to Herengracht crosses 0363100012179579"
+  },
+  {
+   "pandId": "0363100012179674",
+   "reason": "sightline to Herengracht crosses 0363100012179682"
+  },
+  {
+   "pandId": "0363100012179676",
+   "reason": "sightline to Herengracht crosses 0363100012179675"
+  },
+  {
+   "pandId": "0363100012179677",
+   "reason": "sightline to Herengracht crosses 0363100012179751"
+  },
+  {
+   "pandId": "0363100012179678",
+   "reason": "frontage 30.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179679",
+   "reason": "sightline to Herengracht crosses 0363100012179683"
+  },
+  {
+   "pandId": "0363100012179754",
+   "reason": "frontage 51.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179755",
+   "reason": "frontage 47.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179756",
+   "reason": "frontage 32.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179757",
+   "reason": "sightline to Herengracht crosses 0363100012179835"
+  },
+  {
+   "pandId": "0363100012179758",
+   "reason": "frontage 55.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179759",
+   "reason": "frontage 54.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179762",
+   "reason": "frontage 53.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179832",
+   "reason": "sightline to Herengracht crosses 0363100012168202"
+  },
+  {
+   "pandId": "0363100012179835",
+   "reason": "sightline to Herengracht crosses 0363100100091828"
+  },
+  {
+   "pandId": "0363100012179839",
+   "reason": "sightline to Herengracht crosses 0363100012168202"
+  },
+  {
+   "pandId": "0363100012179840",
+   "reason": "frontage 114.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179841",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179842",
+   "reason": "frontage 49.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179843",
+   "reason": "frontage 46.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179844",
+   "reason": "frontage 47.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179845",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179846",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179847",
+   "reason": "frontage 52.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012180439",
+   "reason": "sightline to Herengracht crosses 0363100012179601"
+  },
+  {
+   "pandId": "0363100012180440",
+   "reason": "frontage 44.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012180441",
+   "reason": "frontage 48.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012180442",
+   "reason": "frontage 52.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012185841",
+   "reason": "frontage 59.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253860",
+   "reason": "frontage 223.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253861",
+   "reason": "frontage 230.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253925",
+   "reason": "frontage 55.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253933",
+   "reason": "frontage 181.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179848",
+   "reason": "frontage 73.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179849",
+   "reason": "no frontage on Herengracht: No footprint edge faces Herengracht"
+  },
+  {
+   "pandId": "0363100012179850",
+   "reason": "frontage 56.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179851",
+   "reason": "frontage 61.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179917",
+   "reason": "frontage 94.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179918",
+   "reason": "frontage 81.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179919",
+   "reason": "frontage 78.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179920",
+   "reason": "frontage 72.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179921",
+   "reason": "frontage 66.8 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179923",
+   "reason": "frontage 90.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179924",
+   "reason": "frontage 89.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179925",
+   "reason": "frontage 94.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179926",
+   "reason": "frontage 85.5 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179927",
+   "reason": "frontage 51.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179928",
+   "reason": "frontage 91.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179929",
+   "reason": "frontage 87.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179930",
+   "reason": "frontage 94.3 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179931",
+   "reason": "frontage 109.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179932",
+   "reason": "frontage 109.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179933",
+   "reason": "frontage 84.7 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179934",
+   "reason": "frontage 43.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179935",
+   "reason": "frontage 110.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179936",
+   "reason": "frontage 111.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012179937",
+   "reason": "frontage 109.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012185840",
+   "reason": "frontage 33.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012241008",
+   "reason": "frontage 59.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012241009",
+   "reason": "frontage 59.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012252743",
+   "reason": "frontage 91.9 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253069",
+   "reason": "frontage 59.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253533",
+   "reason": "frontage 59.1 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253820",
+   "reason": "frontage 124.6 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012253822",
+   "reason": "sightline to Herengracht crosses 0363100012175409"
+  },
+  {
+   "pandId": "0363100012570408",
+   "reason": "frontage 55.0 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012571509",
+   "reason": "frontage 138.4 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012571599",
+   "reason": "frontage 69.2 m from Herengracht"
+  },
+  {
+   "pandId": "0363100012167492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167493",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167495",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168069",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168138",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168202",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168544",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169218",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175129",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175130",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175131",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175443",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175692",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175698",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175702",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175783",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175786",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179667",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179669",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179670",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179671",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179684",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179752",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179753",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179761",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179763",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179833",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179834",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179836",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179838",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100100091828",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012175407",
+   "alongM": 0,
+   "widthM": 5.12,
+   "eavesM": 9.16,
+   "roofMaxM": 14.7,
+   "storeys3dbag": 4,
+   "builtYear": 1720,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168213",
+   "alongM": 5.69,
+   "widthM": 6.25,
+   "eavesM": 15.97,
+   "roofMaxM": 20.55,
+   "storeys3dbag": 5,
+   "builtYear": 1750,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168210",
+   "alongM": 11.81,
+   "widthM": 6.01,
+   "eavesM": 15.18,
+   "roofMaxM": 19.49,
+   "storeys3dbag": 0,
+   "builtYear": 1773,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175291",
+   "alongM": 17.35,
+   "widthM": 5.07,
+   "eavesM": 11.61,
+   "roofMaxM": 13.2,
+   "storeys3dbag": 4,
+   "builtYear": 1625,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168212",
+   "alongM": 25.79,
+   "widthM": 11.82,
+   "eavesM": 9.25,
+   "roofMaxM": 13.69,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168211",
+   "alongM": 34.52,
+   "widthM": 5.55,
+   "eavesM": 13.46,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168131",
+   "alongM": 41.99,
+   "widthM": 1.73,
+   "eavesM": 17.59,
+   "roofMaxM": 18.8,
+   "storeys3dbag": 4,
+   "builtYear": 1638,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168129",
+   "alongM": 47.82,
+   "widthM": 1.93,
+   "eavesM": 17.9,
+   "roofMaxM": 18.41,
+   "storeys3dbag": 5,
+   "builtYear": 1638,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168130",
+   "alongM": 49.8,
+   "widthM": 2.03,
+   "eavesM": 16.49,
+   "roofMaxM": 17.21,
+   "storeys3dbag": 4,
+   "builtYear": 1663,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169271",
+   "alongM": 57.56,
+   "widthM": 6.07,
+   "eavesM": 13.07,
+   "roofMaxM": 17.33,
+   "storeys3dbag": 5,
+   "builtYear": 1715,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179673",
+   "alongM": 62.8,
+   "widthM": 4.41,
+   "eavesM": 11.24,
+   "roofMaxM": 13.15,
+   "storeys3dbag": 4,
+   "builtYear": 1730,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179748",
+   "alongM": 65.9,
+   "widthM": 1.59,
+   "eavesM": 1.4,
+   "roofMaxM": 18.13,
+   "storeys3dbag": 5,
+   "builtYear": 1659,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179672",
+   "alongM": 72.23,
+   "widthM": 4.15,
+   "eavesM": 13.67,
+   "roofMaxM": 17.78,
+   "storeys3dbag": 5,
+   "builtYear": 1666,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179683",
+   "alongM": 76.43,
+   "widthM": 4.23,
+   "eavesM": 13.42,
+   "roofMaxM": 16.56,
+   "storeys3dbag": 5,
+   "builtYear": 1666,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179751",
+   "alongM": 83.29,
+   "widthM": 1.76,
+   "eavesM": 16.61,
+   "roofMaxM": 17.24,
+   "storeys3dbag": 5,
+   "builtYear": 1632,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179750",
+   "alongM": 89.09,
+   "widthM": 1.74,
+   "eavesM": 15.1,
+   "roofMaxM": 15.95,
+   "storeys3dbag": 5,
+   "builtYear": 1632,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179675",
+   "alongM": 92.97,
+   "widthM": 5.64,
+   "eavesM": 10.07,
+   "roofMaxM": 14.28,
+   "storeys3dbag": 4,
+   "builtYear": 1750,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179682",
+   "alongM": 98.64,
+   "widthM": 5.69,
+   "eavesM": 14.74,
+   "roofMaxM": 19.29,
+   "storeys3dbag": 5,
+   "builtYear": 1720,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179681",
+   "alongM": 104.33,
+   "widthM": 5.7,
+   "eavesM": 16.84,
+   "roofMaxM": 21.2,
+   "storeys3dbag": 5,
+   "builtYear": 1646,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179680",
+   "alongM": 109.98,
+   "widthM": 5.6,
+   "eavesM": 16.12,
+   "roofMaxM": 18.4,
+   "storeys3dbag": 5,
+   "builtYear": 1661,
+   "uncertainty": []
+  }
+ ]
+}

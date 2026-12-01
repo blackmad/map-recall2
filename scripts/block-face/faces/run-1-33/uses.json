@@ -1,0 +1,567 @@
+{
+ "street": "Runstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174857",
+   "addresses": [
+    "Runstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 1",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000798881"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10923684875,
+     "lngLat": [
+      4.8840419,
+      52.3688112
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Fabel Friet",
+      "opening_hours": "Mo-Su 11:00-21:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174858",
+   "addresses": [
+    "Runstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 3-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000798883"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10799554316,
+     "lngLat": [
+      4.8839899,
+      52.3688116
+     ],
+     "tags": {
+      "name": "Banketbakkerij Het Koekemannetje",
+      "opening_hours": "Mo-Su 10:30-18:30",
+      "shop": "confectionery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174859",
+   "addresses": [
+    "Runstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000798888"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174958",
+   "addresses": [
+    "Runstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 7-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000798892"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024619,
+     "lngLat": [
+      4.883856,
+      52.3688285
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "name": "De Kaaskamer van Amsterdam",
+      "opening_hours": "Mo 12:00-18:00; Tu-Fr 09:00-18:00; Sa 08:30-17:30; Su 10:00-17:00",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.kaaskamer.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174953",
+   "addresses": [
+    "Runstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000798898"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024657,
+     "lngLat": [
+      4.8837679,
+      52.3688286
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9-H",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "name": "Meet me there",
+      "opening_hours": "Mo-Su 11:00-18:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174959",
+   "addresses": [
+    "Runstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 162,
+     "bagId": "0363010001010870"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722022925,
+     "lngLat": [
+      4.8836798,
+      52.368828
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "check_date": "2025-10-03",
+      "check_date:opening_hours": "2025-10-03",
+      "currency:EUR": "yes",
+      "name": "Skins Cosmetics",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-18:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "second_hand": "no",
+      "shop": "cosmetics",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.skins.nl/skins-amsterdam-centrum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174957",
+   "addresses": [
+    "Runstraat 13A",
+    "Runstraat 13B",
+    "Runstraat 13D",
+    "Runstraat 13C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001009670"
+    },
+    {
+     "address": "Runstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001009671"
+    },
+    {
+     "address": "Runstraat 13D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001009673"
+    },
+    {
+     "address": "Runstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001009672"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722022945,
+     "lngLat": [
+      4.8835948,
+      52.3688296
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13A",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "amenity": "cafe",
+      "brand": "Joe & The Juice",
+      "brand:wikidata": "Q26221514",
+      "brand:wikipedia": "en:Joe & The Juice",
+      "cuisine": "coffee_shop",
+      "name": "Joe & The Juice",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.shoptoms.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174122",
+   "addresses": [
+    "Runstraat 15A",
+    "Runstraat 15B",
+    "Runstraat 15C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 15A",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000798916"
+    },
+    {
+     "address": "Runstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001162824"
+    },
+    {
+     "address": "Runstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001162826"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174939",
+   "addresses": [
+    "Runstraat 17A",
+    "Runstraat 17B",
+    "Runstraat 17C",
+    "Runstraat 17D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000798922"
+    },
+    {
+     "address": "Runstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000798923"
+    },
+    {
+     "address": "Runstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000798924"
+    },
+    {
+     "address": "Runstraat 17D",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000798925"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722022971,
+     "lngLat": [
+      4.8834447,
+      52.3688454
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17A",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "name": "Ganni",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174944",
+   "addresses": [
+    "Runstraat 19",
+    "Runstraat 21",
+    "Runstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000967009"
+    },
+    {
+     "address": "Runstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010011909638"
+    },
+    {
+     "address": "Runstraat 21",
+     "use": "winkelfunctie",
+     "areaM2": 270,
+     "bagId": "0363010011909639"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722022989,
+     "lngLat": [
+      4.8833128,
+      52.3688268
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "name": "Alohas",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5011286193,
+     "lngLat": [
+      4.8832726,
+      52.3688393
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:street": "Runstraat",
+      "description": "Wine store, Specialty: Italy, France",
+      "name": "De Wijnwinkel/Renalda",
+      "opening_hours": "Tu-Fr 11:00-19:00; Sa 11:00-18:00",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174937",
+   "addresses": [
+    "Runstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 193,
+     "bagId": "0363010001044440"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174938",
+   "addresses": [
+    "Runstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000798944"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5927433485,
+     "lngLat": [
+      4.8831122,
+      52.3688386
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:street": "Runstraat",
+      "name": "Mint Mini Mall",
+      "name:en": "Mint Mini Mall",
+      "shop": "furniture"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174941",
+   "addresses": [
+    "Runstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 29-H",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001044274"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722023022,
+     "lngLat": [
+      4.8830632,
+      52.3688348
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29-H",
+      "addr:postcode": "1016GJ",
+      "addr:street": "Runstraat",
+      "name": "Unwind",
+      "shop": "fashion_accessories",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174942",
+   "addresses": [
+    "Runstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000798951"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173562",
+   "addresses": [
+    "Runstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Runstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000798953"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175323",
+   "addresses": [
+    "Langestraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 52",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000706487"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175324",
+   "addresses": [
+    "Langestraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000717603"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175326",
+   "addresses": [
+    "Langestraat 48A",
+    "Langestraat 48B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000943472"
+    },
+    {
+     "address": "Langestraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000717602"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175327",
+   "addresses": [
+    "Langestraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 46",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000941674"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175328",
+   "addresses": [
+    "Langestraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 44-H",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010000717596"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175329",
+   "addresses": [
+    "Langestraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000980524"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

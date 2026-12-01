@@ -1,0 +1,81 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175368",
+   "addresses": [
+    "Brouwersgracht 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 2",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000717503"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175375",
+   "addresses": [
+    "Brouwersgracht 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 19-H",
+     "use": "industriefunctie",
+     "areaM2": 71,
+     "bagId": "0363010000596759"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175376",
+   "addresses": [
+    "Brouwersgracht 21",
+    "Brouwersgracht 21E",
+    "Brouwersgracht 21D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 21E",
+     "use": "kantoorfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012571596"
+    },
+    {
+     "address": "Brouwersgracht 21D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012571597"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175394",
+   "addresses": [
+    "Brouwersgracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 25",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000596767"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

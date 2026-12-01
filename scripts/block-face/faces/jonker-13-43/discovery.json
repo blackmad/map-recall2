@@ -1,0 +1,588 @@
+{
+ "street": "Nieuwe Jonkerstraat",
+ "seed": "0363100012181785",
+ "members": [
+  "0363100012181785",
+  "0363100012181786",
+  "0363100012181776",
+  "0363100012181777",
+  "0363100012181797",
+  "0363100012181796",
+  "0363100012181781",
+  "0363100012571664",
+  "0363100012571665"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181785 (face continues: 171490 171487 171488 171489 171757 171756)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012571665 (face continues: 182978)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165696",
+   "reason": "frontage 47.0 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012165697",
+   "reason": "frontage 53.7 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012165698",
+   "reason": "frontage 59.6 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012170938",
+   "reason": "frontage 48.2 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171324",
+   "reason": "frontage 52.0 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171482",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012238836"
+  },
+  {
+   "pandId": "0363100012171491",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171490"
+  },
+  {
+   "pandId": "0363100012171492",
+   "reason": "frontage 32.0 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171696",
+   "reason": "frontage 38.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171697",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171490"
+  },
+  {
+   "pandId": "0363100012171754",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181776"
+  },
+  {
+   "pandId": "0363100012171755",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181776"
+  },
+  {
+   "pandId": "0363100012171758",
+   "reason": "frontage 40.1 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171759",
+   "reason": "frontage 44.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171761",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171490"
+  },
+  {
+   "pandId": "0363100012171762",
+   "reason": "frontage 42.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171763",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171756"
+  },
+  {
+   "pandId": "0363100012171764",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171756"
+  },
+  {
+   "pandId": "0363100012171765",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181784"
+  },
+  {
+   "pandId": "0363100012171912",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171481"
+  },
+  {
+   "pandId": "0363100012172015",
+   "reason": "frontage 54.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181769",
+   "reason": "frontage 38.3 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181771",
+   "reason": "frontage 92.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181772",
+   "reason": "frontage 90.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181773",
+   "reason": "frontage 71.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181774",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181777"
+  },
+  {
+   "pandId": "0363100012181775",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181776"
+  },
+  {
+   "pandId": "0363100012181778",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181797"
+  },
+  {
+   "pandId": "0363100012171478",
+   "reason": "frontage 69.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171479",
+   "reason": "frontage 91.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171483",
+   "reason": "frontage 32.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171484",
+   "reason": "frontage 69.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171485",
+   "reason": "frontage 80.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171486",
+   "reason": "frontage 69.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171699",
+   "reason": "frontage 34.1 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181779",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181777"
+  },
+  {
+   "pandId": "0363100012181780",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181776"
+  },
+  {
+   "pandId": "0363100012181782",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181796"
+  },
+  {
+   "pandId": "0363100012181783",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181785"
+  },
+  {
+   "pandId": "0363100012181784",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181786"
+  },
+  {
+   "pandId": "0363100012181787",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181782"
+  },
+  {
+   "pandId": "0363100012181788",
+   "reason": "frontage 37.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181789",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012571664"
+  },
+  {
+   "pandId": "0363100012181790",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181781"
+  },
+  {
+   "pandId": "0363100012182249",
+   "reason": "frontage 63.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182250",
+   "reason": "frontage 57.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182251",
+   "reason": "frontage 53.7 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182294",
+   "reason": "frontage 47.3 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "frontage 40.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182305",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182306",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "frontage 77.2 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "frontage 74.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "frontage 79.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "frontage 68.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "frontage 69.6 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "frontage 67.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182406",
+   "reason": "frontage 39.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182408",
+   "reason": "frontage 30.6 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182409",
+   "reason": "frontage 34.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182410",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171481"
+  },
+  {
+   "pandId": "0363100012182472",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182473",
+   "reason": "frontage 39.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "frontage 53.7 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182475",
+   "reason": "frontage 46.1 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181809",
+   "reason": "frontage 69.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181810",
+   "reason": "frontage 80.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012181812",
+   "reason": "frontage 96.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182401",
+   "reason": "frontage 69.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182403",
+   "reason": "frontage 76.2 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182404",
+   "reason": "frontage 69.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182476",
+   "reason": "frontage 53.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "no frontage on Nieuwe Jonkerstraat: No footprint edge faces Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182479",
+   "reason": "frontage 64.0 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182480",
+   "reason": "frontage 61.2 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012182979",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181776"
+  },
+  {
+   "pandId": "0363100012182980",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181778"
+  },
+  {
+   "pandId": "0363100012183030",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012182978"
+  },
+  {
+   "pandId": "0363100012183032",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012571665"
+  },
+  {
+   "pandId": "0363100012183091",
+   "reason": "frontage 77.2 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183092",
+   "reason": "frontage 81.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183093",
+   "reason": "frontage 86.6 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183094",
+   "reason": "frontage 70.6 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183095",
+   "reason": "frontage 67.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "frontage 62.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183098",
+   "reason": "frontage 45.8 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183099",
+   "reason": "frontage 47.3 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183100",
+   "reason": "frontage 48.7 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183101",
+   "reason": "frontage 49.9 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183102",
+   "reason": "frontage 60.6 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183103",
+   "reason": "frontage 42.0 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183104",
+   "reason": "frontage 44.7 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183105",
+   "reason": "frontage 48.0 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "frontage 42.1 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183107",
+   "reason": "frontage 35.5 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012183108",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012171489"
+  },
+  {
+   "pandId": "0363100012571648",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012182407"
+  },
+  {
+   "pandId": "0363100012571666",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012181781"
+  },
+  {
+   "pandId": "0363100012571667",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012571664"
+  },
+  {
+   "pandId": "0363100012571668",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012571665"
+  },
+  {
+   "pandId": "0363100012571669",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012182978"
+  },
+  {
+   "pandId": "0363100012571670",
+   "reason": "sightline to Nieuwe Jonkerstraat crosses 0363100012182978"
+  },
+  {
+   "pandId": "0363100012571671",
+   "reason": "frontage 34.2 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012241718",
+   "reason": "frontage 35.4 m from Nieuwe Jonkerstraat"
+  },
+  {
+   "pandId": "0363100012171481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171698",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182407",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181794",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183033",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238836",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181785",
+   "alongM": 0,
+   "widthM": 5.69,
+   "eavesM": 3.27,
+   "roofMaxM": 6.31,
+   "storeys3dbag": 2,
+   "builtYear": 1930,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181786",
+   "alongM": 5.12,
+   "widthM": 4.54,
+   "eavesM": 3.23,
+   "roofMaxM": 6.21,
+   "storeys3dbag": 2,
+   "builtYear": 1930,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181776",
+   "alongM": 16.07,
+   "widthM": 17.36,
+   "eavesM": 3.23,
+   "roofMaxM": 6.92,
+   "storeys3dbag": 2,
+   "builtYear": 1930,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181777",
+   "alongM": 26.97,
+   "widthM": 4.43,
+   "eavesM": 11.99,
+   "roofMaxM": 16.03,
+   "storeys3dbag": 4,
+   "builtYear": 1664,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181797",
+   "alongM": 31.56,
+   "widthM": 4.75,
+   "eavesM": 8.9,
+   "roofMaxM": 10.53,
+   "storeys3dbag": 4,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181796",
+   "alongM": 36.26,
+   "widthM": 4.64,
+   "eavesM": 8.99,
+   "roofMaxM": 9,
+   "storeys3dbag": 3,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181781",
+   "alongM": 40.95,
+   "widthM": 4.74,
+   "eavesM": 7.77,
+   "roofMaxM": 11.56,
+   "storeys3dbag": 4,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012571664",
+   "alongM": 45.42,
+   "widthM": 4.21,
+   "eavesM": 11.86,
+   "roofMaxM": 14.23,
+   "storeys3dbag": 4,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012571665",
+   "alongM": 49.92,
+   "widthM": 4.79,
+   "eavesM": 5.9,
+   "roofMaxM": 11.93,
+   "storeys3dbag": 3,
+   "builtYear": 1985,
+   "uncertainty": []
+  }
+ ]
+}

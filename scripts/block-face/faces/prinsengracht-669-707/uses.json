@@ -1,0 +1,667 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174666",
+   "addresses": [
+    "Prinsengracht 669"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 669-H",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000785174"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174673",
+   "addresses": [
+    "Prinsengracht 671C",
+    "Prinsengracht 671D",
+    "Prinsengracht 671E",
+    "Prinsengracht 671B",
+    "Prinsengracht 671",
+    "Prinsengracht 671A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 671C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012158744"
+    },
+    {
+     "address": "Prinsengracht 671D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012158745"
+    },
+    {
+     "address": "Prinsengracht 671E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012158746"
+    },
+    {
+     "address": "Prinsengracht 671B",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010012158743"
+    },
+    {
+     "address": "Prinsengracht 671",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000785179"
+    },
+    {
+     "address": "Prinsengracht 671A",
+     "use": "kantoorfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012158742"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174573",
+   "addresses": [
+    "Prinsengracht 673",
+    "Prinsengracht 673A",
+    "Prinsengracht 675"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 673-H",
+     "use": "kantoorfunctie",
+     "areaM2": 221,
+     "bagId": "0363010000777578"
+    },
+    {
+     "address": "Prinsengracht 675-H",
+     "use": "kantoorfunctie",
+     "areaM2": 359,
+     "bagId": "0363010000785188"
+    },
+    {
+     "address": "Prinsengracht 673A-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000950247"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174670",
+   "addresses": [
+    "Prinsengracht 677"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 677",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000785191"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174671",
+   "addresses": [
+    "Prinsengracht 679"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 679-H",
+     "use": "kantoorfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000785194"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169054",
+   "addresses": [
+    "Prinsengracht 681A",
+    "Prinsengracht 681B",
+    "Prinsengracht 681C",
+    "Prinsengracht 681D",
+    "Prinsengracht 681E",
+    "Prinsengracht 681G",
+    "Prinsengracht 681H",
+    "Prinsengracht 681K",
+    "Prinsengracht 681F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 681A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000785197"
+    },
+    {
+     "address": "Prinsengracht 681B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000785198"
+    },
+    {
+     "address": "Prinsengracht 681C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000785199"
+    },
+    {
+     "address": "Prinsengracht 681E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000785202"
+    },
+    {
+     "address": "Prinsengracht 681H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000785205"
+    },
+    {
+     "address": "Prinsengracht 681K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000785206"
+    },
+    {
+     "address": "Prinsengracht 681F",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000785203"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169055",
+   "addresses": [
+    "Prinsengracht 683B",
+    "Prinsengracht 683C",
+    "Prinsengracht 683A",
+    "Prinsengracht 683D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 683B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001033456"
+    },
+    {
+     "address": "Prinsengracht 683C",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001033458"
+    },
+    {
+     "address": "Prinsengracht 683D",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012600540"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169049",
+   "addresses": [
+    "Prinsengracht 685",
+    "Prinsengracht 685A",
+    "Prinsengracht 685B",
+    "Prinsengracht 685C",
+    "Prinsengracht 685D",
+    "Prinsengracht 685E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 685",
+     "use": "woonfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000785211"
+    },
+    {
+     "address": "Prinsengracht 685A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012574115"
+    },
+    {
+     "address": "Prinsengracht 685B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012574116"
+    },
+    {
+     "address": "Prinsengracht 685C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012574117"
+    },
+    {
+     "address": "Prinsengracht 685D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012574118"
+    },
+    {
+     "address": "Prinsengracht 685E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012574119"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174569",
+   "addresses": [
+    "Prinsengracht 687",
+    "Prinsengracht 687A",
+    "Prinsengracht 687B",
+    "Prinsengracht 687C",
+    "Prinsengracht 687D",
+    "Prinsengracht 687E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 687",
+     "use": "kantoorfunctie",
+     "areaM2": 299,
+     "bagId": "0363010000785213"
+    },
+    {
+     "address": "Prinsengracht 687A",
+     "use": "kantoorfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012061357"
+    },
+    {
+     "address": "Prinsengracht 687C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012133028"
+    },
+    {
+     "address": "Prinsengracht 687D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012133029"
+    },
+    {
+     "address": "Prinsengracht 687E",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012133030"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174494",
+   "addresses": [
+    "Prinsengracht 689A",
+    "Prinsengracht 689B",
+    "Prinsengracht 689C",
+    "Prinsengracht 689D",
+    "Prinsengracht 689E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 689A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000953956"
+    },
+    {
+     "address": "Prinsengracht 689B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000953957"
+    },
+    {
+     "address": "Prinsengracht 689C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000953958"
+    },
+    {
+     "address": "Prinsengracht 689D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000953959"
+    },
+    {
+     "address": "Prinsengracht 689E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000953960"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012243506",
+   "addresses": [
+    "Prinsengracht 691",
+    "Prinsengracht 691A",
+    "Prinsengracht 691B",
+    "Prinsengracht 691C",
+    "Prinsengracht 693A",
+    "Prinsengracht 693B",
+    "Prinsengracht 693C",
+    "Prinsengracht 693D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 691",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001166730"
+    },
+    {
+     "address": "Prinsengracht 691A",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012086161"
+    },
+    {
+     "address": "Prinsengracht 691B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012086162"
+    },
+    {
+     "address": "Prinsengracht 691C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012086163"
+    },
+    {
+     "address": "Prinsengracht 693A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012086164"
+    },
+    {
+     "address": "Prinsengracht 693B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012086165"
+    },
+    {
+     "address": "Prinsengracht 693C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012086166"
+    },
+    {
+     "address": "Prinsengracht 693D",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012086167"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169238",
+   "addresses": [
+    "Prinsengracht 697",
+    "Prinsengracht 699"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 697",
+     "use": "kantoorfunctie",
+     "areaM2": 854,
+     "bagId": "0363010000959561"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169107",
+   "addresses": [
+    "Prinsengracht 701"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 701-H",
+     "use": "kantoorfunctie",
+     "areaM2": 237,
+     "bagId": "0363010000785233"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172146",
+   "addresses": [
+    "Prinsengracht 703",
+    "Prinsengracht 705"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 703",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000785241"
+    },
+    {
+     "address": "Leidsestraat 76-H",
+     "use": "winkelfunctie",
+     "areaM2": 538,
+     "bagId": "0363010001965022"
+    },
+    {
+     "address": "Prinsengracht 705-H",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000785243"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729943488,
+     "lngLat": [
+      4.8848214,
+      52.3652932
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76-1;76-2",
+      "addr:postcode": "1017PD",
+      "addr:street": "Leidsestraat",
+      "brand": "DA",
+      "brand:wikidata": "Q4899756",
+      "name": "DA",
+      "shop": "chemist",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4807351132,
+     "lngLat": [
+      4.8844577,
+      52.3653447
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "703",
+      "addr:postcode": "1017JV",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "indoor_seating": "yes",
+      "name": "Black",
+      "opening_hours": "Mo-Su 08:30-23:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 787 0398",
+      "website": "https://www.restaurantblack.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5103552772,
+     "lngLat": [
+      4.8848704,
+      52.3653291
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74",
+      "addr:postcode": "1017PD",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-03-14",
+      "name": "Beauty X",
+      "shop": "cosmetics",
+      "website": "https://www.beauty-x.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11134097449,
+     "lngLat": [
+      4.8848572,
+      52.3653068
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74-76",
+      "addr:postcode": "1017PD",
+      "addr:street": "Leidsestraat",
+      "amenity": "pharmacy",
+      "dispensing": "yes",
+      "drive_through": "no",
+      "healthcare": "pharmacy",
+      "name": "Apotheek Leidsestraat",
+      "opening_hours": "Mo-Fr 08:30-20:00; Su 11:00-20:00; Sa 09:00-20:00",
+      "phone": "+31 20 422 0210",
+      "website": "https://www.leidsestraatapotheek.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172145",
+   "addresses": [
+    "Prinsengracht 705A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 705A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000785246"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10799554506,
+     "lngLat": [
+      4.8845873,
+      52.3652971
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "name": "Cora"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172444",
+   "addresses": [
+    "Prinsengracht 707"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 80",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000721763"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729943780,
+     "lngLat": [
+      4.8846896,
+      52.3652376
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80",
+      "addr:postcode": "1017PD",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-03-14",
+      "name": "Tours & Tickets",
+      "panoramax": "c7a031f8-5ac7-4dfe-abf2-f60d81a1b60b",
+      "shop": "travel_agency",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

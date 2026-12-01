@@ -1,0 +1,373 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176248",
+   "addresses": [
+    "Herengracht 441A",
+    "Herengracht 441B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 15",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000993073"
+    },
+    {
+     "address": "Herengracht 441A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000993076"
+    },
+    {
+     "address": "Herengracht 441B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000993079"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3050578441,
+     "lngLat": [
+      4.8888217,
+      52.3667662
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "441",
+      "addr:street": "Herengracht",
+      "check_date": "2025-02-23",
+      "name": "Occhiali",
+      "shop": "optician",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13566280092,
+     "lngLat": [
+      4.8887204,
+      52.3668226
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash;litter"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171673",
+   "addresses": [
+    "Herengracht 445C",
+    "Herengracht 445D",
+    "Herengracht 445A",
+    "Herengracht 445B",
+    "Herengracht 447"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 445C",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000638882"
+    },
+    {
+     "address": "Herengracht 447",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000759760"
+    },
+    {
+     "address": "Herengracht 445D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000779466"
+    },
+    {
+     "address": "Herengracht 445A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000949202"
+    },
+    {
+     "address": "Herengracht 445B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000949203"
+    },
+    {
+     "address": "Koningsplein 13",
+     "use": "winkelfunctie",
+     "areaM2": 143,
+     "bagId": "0363010002001905"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913927,
+     "lngLat": [
+      4.8889443,
+      52.3668194
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1017BB",
+      "addr:street": "Koningsplein",
+      "check_date": "2025-02-23",
+      "name": "Dsquared2",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171674",
+   "addresses": [
+    "Herengracht 449A",
+    "Herengracht 449B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 449A",
+     "use": "kantoorfunctie",
+     "areaM2": 205,
+     "bagId": "0363010001021343"
+    },
+    {
+     "address": "Herengracht 449B",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010001021344"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171675",
+   "addresses": [
+    "Herengracht 451"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 451",
+     "use": "kantoorfunctie",
+     "areaM2": 357,
+     "bagId": "0363010000665056"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171671",
+   "addresses": [
+    "Herengracht 453"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 453",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000946040"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171672",
+   "addresses": [
+    "Herengracht 455A",
+    "Herengracht 455B",
+    "Herengracht 455C",
+    "Herengracht 455D",
+    "Herengracht 455F",
+    "Herengracht 455G",
+    "Herengracht 455E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 455A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001021545"
+    },
+    {
+     "address": "Herengracht 455B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001021546"
+    },
+    {
+     "address": "Herengracht 455C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001021547"
+    },
+    {
+     "address": "Herengracht 455D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001021548"
+    },
+    {
+     "address": "Herengracht 455F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001021550"
+    },
+    {
+     "address": "Herengracht 455G",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001021551"
+    },
+    {
+     "address": "Reguliersdwarsstraat 8",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001021552"
+    },
+    {
+     "address": "Herengracht 455E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001021549"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914416,
+     "lngLat": [
+      4.8893177,
+      52.3667544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-02-23",
+      "name": "Bariloche",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.barilocheamsterdam.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165083",
+   "addresses": [
+    "Herengracht 457A",
+    "Herengracht 457B",
+    "Herengracht 457C",
+    "Herengracht 457D",
+    "Herengracht 457E",
+    "Herengracht 457F",
+    "Herengracht 457H",
+    "Herengracht 457K",
+    "Herengracht 457G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 457A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001022772"
+    },
+    {
+     "address": "Herengracht 457B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001022773"
+    },
+    {
+     "address": "Herengracht 457C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001022774"
+    },
+    {
+     "address": "Herengracht 457D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001022775"
+    },
+    {
+     "address": "Herengracht 457E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001022776"
+    },
+    {
+     "address": "Herengracht 457F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001022777"
+    },
+    {
+     "address": "Herengracht 457H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001022779"
+    },
+    {
+     "address": "Herengracht 457K",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001022780"
+    },
+    {
+     "address": "Reguliersdwarsstraat 10",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012087242"
+    },
+    {
+     "address": "Herengracht 457G",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001022778"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

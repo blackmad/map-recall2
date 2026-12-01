@@ -1,0 +1,136 @@
+{
+ "street": "Sint Jorisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175566",
+   "addresses": [
+    "Sint Jorisstraat 28",
+    "Sint Jorisstraat 30",
+    "Sint Jorisstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jorisstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000955180"
+    },
+    {
+     "address": "Sint Jorisstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000817719"
+    },
+    {
+     "address": "Sint Jorisstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000817718"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168396",
+   "addresses": [
+    "Sint Jorisstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jorisstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010003695367"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168480",
+   "addresses": [
+    "Sint Jorisstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jorisstraat 4-H",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000817709"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914029,
+     "lngLat": [
+      4.8903991,
+      52.3667087
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1017BC",
+      "addr:street": "Sint Jorisstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "maria.togo.amsterdam",
+      "email": "mariatogoams@gmail.com",
+      "name": "Maria to go",
+      "opening_hours": "Mo-Sa 10:00-21:00",
+      "phone": "+31 6 87695637",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://mariatogo.site123.me/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175811",
+   "addresses": [
+    "Sint Jorisstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 504",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001039181"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3050600519,
+     "lngLat": [
+      4.8904656,
+      52.36682
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "504",
+      "addr:postcode": "1017AX",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "check_date": "2023-06-18",
+      "name": "Studio 2",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

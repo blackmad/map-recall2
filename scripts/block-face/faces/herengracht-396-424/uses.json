@@ -1,0 +1,490 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171667",
+   "addresses": [
+    "Herengracht 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 2",
+     "use": "kantoorfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000721677"
+    },
+    {
+     "address": "Herengracht 424-1",
+     "use": "kantoorfunctie",
+     "areaM2": 228,
+     "bagId": "0363010001040418"
+    },
+    {
+     "address": "Herengracht 424-1",
+     "use": "kantoorfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012130857"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938133,
+     "lngLat": [
+      4.887815,
+      52.3667068
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1017PA",
+      "addr:street": "Leidsestraat",
+      "check_date": "2026-05-10",
+      "check_date:opening_hours": "2026-05-10",
+      "name": "Amsterdam Cheese Company",
+      "opening_hours:signed": "no",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177598",
+   "addresses": [
+    "Herengracht 422A",
+    "Herengracht 422B",
+    "Herengracht 422C",
+    "Herengracht 422D",
+    "Herengracht 422E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 422A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001039253"
+    },
+    {
+     "address": "Herengracht 422B",
+     "use": "winkelfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001039254"
+    },
+    {
+     "address": "Herengracht 422C",
+     "use": "kantoorfunctie",
+     "areaM2": 133,
+     "bagId": "0363010001039255"
+    },
+    {
+     "address": "Herengracht 422E",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012102743"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938703,
+     "lngLat": [
+      4.8876935,
+      52.3667911
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "422A",
+      "addr:postcode": "1017BZ",
+      "addr:street": "Herengracht",
+      "amenity": "dentist",
+      "check_date": "2025-03-16",
+      "healthcare": "dentist",
+      "name": "Tandartspraktijk J.S.A.C. Vogelaar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9006833705,
+     "lngLat": [
+      4.8876778,
+      52.3668032
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "422",
+      "addr:postcode": "1017BZ",
+      "addr:street": "Herengracht",
+      "check_date": "2025-03-16",
+      "name": "Hoeden M/V",
+      "opening_hours": "Mo 13:00-18:00; We-Fr 11:00-18:00",
+      "phone": "+31 20 626 3038",
+      "shop": "clothes",
+      "website": "https://www.hoeden-mv.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10803814388,
+     "lngLat": [
+      4.8877101,
+      52.3667813
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "422A",
+      "addr:postcode": "1017BZ",
+      "addr:street": "Herengracht",
+      "amenity": "dentist",
+      "check_date": "2025-03-16",
+      "healthcare": "dentist",
+      "name": "N.P. van Gasteren Tandarts"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171668",
+   "addresses": [
+    "Herengracht 420"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 420",
+     "use": "kantoorfunctie",
+     "areaM2": 629,
+     "bagId": "0363010000665037"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938692,
+     "lngLat": [
+      4.8875933,
+      52.3668407
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "420",
+      "addr:postcode": "1017BZ",
+      "addr:street": "Herengracht",
+      "check_date": "2025-03-16",
+      "description": "startdock.nl +31 20 210 1280",
+      "internet_access": "yes",
+      "name": "StartDock Coworking Herengracht",
+      "office": "coworking",
+      "opening_hours": "Mo-Fr 09:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171665",
+   "addresses": [
+    "Herengracht 418",
+    "Herengracht 418B",
+    "Herengracht 418D",
+    "Herengracht 418E",
+    "Herengracht 418F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 418",
+     "use": "kantoorfunctie",
+     "areaM2": 738,
+     "bagId": "0363010000665034"
+    },
+    {
+     "address": "Herengracht 418B",
+     "use": "kantoorfunctie",
+     "areaM2": 520,
+     "bagId": "0363010012105707"
+    },
+    {
+     "address": "Herengracht 418D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012105708"
+    },
+    {
+     "address": "Herengracht 418E",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012105709"
+    },
+    {
+     "address": "Herengracht 418F",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012105710"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171669",
+   "addresses": [
+    "Herengracht 416A",
+    "Herengracht 416B",
+    "Herengracht 416C",
+    "Herengracht 416D",
+    "Herengracht 416E",
+    "Herengracht 416F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 416A",
+     "use": "kantoorfunctie",
+     "areaM2": 367,
+     "bagId": "0363010001041219"
+    },
+    {
+     "address": "Herengracht 416B",
+     "use": "kantoorfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001041282"
+    },
+    {
+     "address": "Herengracht 416C",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001041283"
+    },
+    {
+     "address": "Herengracht 416D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001041284"
+    },
+    {
+     "address": "Herengracht 416E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001041285"
+    },
+    {
+     "address": "Herengracht 416F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001041286"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171597",
+   "addresses": [
+    "Herengracht 414"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 414-H",
+     "use": "kantoorfunctie",
+     "areaM2": 266,
+     "bagId": "0363010001001703"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169708",
+   "addresses": [
+    "Herengracht 410",
+    "Herengracht 412A",
+    "Herengracht 412B",
+    "Herengracht 412C",
+    "Herengracht 412D",
+    "Herengracht 412E",
+    "Herengracht 412F",
+    "Herengracht 412G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 410",
+     "use": "kantoorfunctie",
+     "areaM2": 2338,
+     "bagId": "0363010000665024"
+    },
+    {
+     "address": "Herengracht 412A-1",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1010,
+     "bagId": "0363010012116762"
+    }
+   ],
+   "units": 30,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176523",
+   "addresses": [
+    "Herengracht 408"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 408",
+     "use": "woonfunctie",
+     "areaM2": 705,
+     "bagId": "0363010000665022"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176524",
+   "addresses": [
+    "Herengracht 406A",
+    "Herengracht 406B",
+    "Herengracht 406C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 406A",
+     "use": "kantoorfunctie",
+     "areaM2": 481,
+     "bagId": "0363010001040061"
+    },
+    {
+     "address": "Herengracht 406B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001040062"
+    },
+    {
+     "address": "Herengracht 406C",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001040063"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176472",
+   "addresses": [
+    "Herengracht 404"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 404-O",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000665006"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176471",
+   "addresses": [
+    "Herengracht 402"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 402",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 672,
+     "bagId": "0363010000665002"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176463",
+   "addresses": [
+    "Herengracht 400"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 400-OV",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000969430"
+    },
+    {
+     "address": "Herengracht 400-HA",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000969431"
+    },
+    {
+     "address": "Herengracht 400-1A",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000969432"
+    },
+    {
+     "address": "Herengracht 400-HV",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000963702"
+    },
+    {
+     "address": "Herengracht 400-1V",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000978173"
+    },
+    {
+     "address": "Herengracht 400-OA",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000978174"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176526",
+   "addresses": [
+    "Herengracht 396"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 396",
+     "use": "woonfunctie",
+     "areaM2": 289,
+     "bagId": "0363010000664993"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

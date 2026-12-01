@@ -1,0 +1,231 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175809",
+   "addresses": [
+    "Singel 502A",
+    "Singel 502B",
+    "Singel 502C",
+    "Singel 502D",
+    "Singel 502E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 502A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001023996"
+    },
+    {
+     "address": "Singel 502B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001023997"
+    },
+    {
+     "address": "Singel 502C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001023998"
+    },
+    {
+     "address": "Singel 502D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001023999"
+    },
+    {
+     "address": "Singel 502E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001024000"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168479",
+   "addresses": [
+    "Singel 500A",
+    "Singel 500B",
+    "Singel 500C",
+    "Singel 500D",
+    "Singel 500E",
+    "Singel 500F",
+    "Singel 500G",
+    "Singel 500H",
+    "Singel 500K",
+    "Singel 500L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 500H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000810437"
+    },
+    {
+     "address": "Singel 500K",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000810438"
+    },
+    {
+     "address": "Singel 500L",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000810439"
+    },
+    {
+     "address": "Singel 500B",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012106163"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168334",
+   "addresses": [
+    "Singel 498"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 498-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000810427"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3050597468,
+     "lngLat": [
+      4.8902457,
+      52.3668568
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "498",
+      "addr:postcode": "1017AX",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "check_date": "2025-09-26",
+      "contact:facebook": "sampurna.amsterdam",
+      "contact:instagram": "sampurna.amsterdam",
+      "cuisine": "indonesian",
+      "email": "info@sampurna.com",
+      "name": "Sampurna",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "phone": "+31 20 625 3264",
+      "website": "https://www.sampurna.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168333",
+   "addresses": [
+    "Singel 496"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 496-O",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000810423"
+    },
+    {
+     "address": "Singel 496-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000810422"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175029",
+   "addresses": [
+    "Singel 494"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 494",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000810421"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3050597063,
+     "lngLat": [
+      4.8901057,
+      52.3668846
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "494",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "amenity": "fast_food",
+      "cuisine": "pancakes",
+      "name": "Old Dutch Pancake House",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175028",
+   "addresses": [
+    "Singel 492A",
+    "Singel 492B",
+    "Singel 492C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 492A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000810418"
+    },
+    {
+     "address": "Singel 492B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000810419"
+    },
+    {
+     "address": "Singel 492C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000810420"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

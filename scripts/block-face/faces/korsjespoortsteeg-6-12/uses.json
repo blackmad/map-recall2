@@ -1,0 +1,114 @@
+{
+ "street": "Korsjespoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180441",
+   "addresses": [
+    "Korsjespoortsteeg 12A",
+    "Korsjespoortsteeg 12B",
+    "Korsjespoortsteeg 12C",
+    "Korsjespoortsteeg 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 12A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008570"
+    },
+    {
+     "address": "Korsjespoortsteeg 12B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001008571"
+    },
+    {
+     "address": "Korsjespoortsteeg 12C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001008572"
+    },
+    {
+     "address": "Korsjespoortsteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010011909875"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180442",
+   "addresses": [
+    "Korsjespoortsteeg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010001040754"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167498",
+   "addresses": [
+    "Korsjespoortsteeg 8C",
+    "Korsjespoortsteeg 8A",
+    "Korsjespoortsteeg 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 8C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000710605"
+    },
+    {
+     "address": "Korsjespoortsteeg 8A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000710606"
+    },
+    {
+     "address": "Korsjespoortsteeg 8B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009119"
+    },
+    {
+     "address": "Korsjespoortsteeg 8B",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012107252"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167990",
+   "addresses": [
+    "Korsjespoortsteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 6-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001040766"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

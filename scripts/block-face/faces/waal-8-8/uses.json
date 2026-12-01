@@ -1,0 +1,41 @@
+{
+ "street": "Oude Waal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171752",
+   "addresses": [
+    "Oude Waal 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 8A-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000767159"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171753",
+   "addresses": [
+    "Oude Waal 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 8-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000767157"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

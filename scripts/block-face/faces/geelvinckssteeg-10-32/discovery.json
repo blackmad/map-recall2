@@ -1,0 +1,351 @@
+{
+ "street": "Geelvinckssteeg",
+ "seed": "0363100012175556",
+ "members": [
+  "0363100012175553",
+  "0363100012175556"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012175627 6.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165086",
+   "reason": "frontage 56.4 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012167961",
+   "reason": "frontage 94.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012167962",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168111",
+   "reason": "frontage 77.2 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168333",
+   "reason": "frontage 103.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168334",
+   "reason": "frontage 99.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168335",
+   "reason": "frontage 82.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168336",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168337",
+   "reason": "frontage 61.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168338",
+   "reason": "frontage 53.7 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168339",
+   "reason": "frontage 50.1 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168340",
+   "reason": "frontage 60.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168341",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168342",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012168472"
+  },
+  {
+   "pandId": "0363100012168343",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012175628"
+  },
+  {
+   "pandId": "0363100012168344",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012168341"
+  },
+  {
+   "pandId": "0363100012168345",
+   "reason": "frontage 71.1 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168393",
+   "reason": "frontage 74.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168394",
+   "reason": "frontage 80.8 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168395",
+   "reason": "frontage 91.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168396",
+   "reason": "frontage 84.4 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168471",
+   "reason": "frontage 48.7 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168473",
+   "reason": "frontage 43.2 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168475",
+   "reason": "frontage 31.8 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168476",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012168342"
+  },
+  {
+   "pandId": "0363100012168477",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012168342"
+  },
+  {
+   "pandId": "0363100012168478",
+   "reason": "frontage 67.8 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168479",
+   "reason": "frontage 92.9 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168480",
+   "reason": "frontage 84.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168481",
+   "reason": "frontage 68.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175029",
+   "reason": "frontage 107.4 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175168",
+   "reason": "frontage 81.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175169",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175170",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175171",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175172",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012168341"
+  },
+  {
+   "pandId": "0363100012175216",
+   "reason": "frontage 37.5 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175218",
+   "reason": "frontage 89.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175219",
+   "reason": "frontage 81.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175220",
+   "reason": "frontage 48.4 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175221",
+   "reason": "frontage 62.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175551",
+   "reason": "frontage 37.8 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175552",
+   "reason": "frontage 43.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175554",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012175553"
+  },
+  {
+   "pandId": "0363100012175555",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012175553"
+  },
+  {
+   "pandId": "0363100012175557",
+   "reason": "frontage 45.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175558",
+   "reason": "frontage 52.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175559",
+   "reason": "frontage 49.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175560",
+   "reason": "frontage 73.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175561",
+   "reason": "frontage 58.8 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175562",
+   "reason": "frontage 54.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175563",
+   "reason": "frontage 72.5 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175564",
+   "reason": "frontage 59.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175565",
+   "reason": "frontage 85.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175566",
+   "reason": "frontage 84.8 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175622",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175623",
+   "reason": "frontage 35.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175624",
+   "reason": "frontage 31.5 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175625",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012175806"
+  },
+  {
+   "pandId": "0363100012175626",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175628",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012175629"
+  },
+  {
+   "pandId": "0363100012175804",
+   "reason": "frontage 31.9 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175805",
+   "reason": "sightline to Geelvinckssteeg crosses 0363100012175553"
+  },
+  {
+   "pandId": "0363100012175806",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175809",
+   "reason": "frontage 88.3 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175811",
+   "reason": "frontage 83.1 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012175812",
+   "reason": "frontage 70.1 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012176246",
+   "reason": "frontage 100.6 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012185779",
+   "reason": "frontage 97.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012185923",
+   "reason": "frontage 55.2 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012185924",
+   "reason": "frontage 73.7 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012185994",
+   "reason": "frontage 90.5 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012254082",
+   "reason": "frontage 59.7 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012254543",
+   "reason": "frontage 85.0 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012254673",
+   "reason": "no frontage on Geelvinckssteeg: No footprint edge faces Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012570567",
+   "reason": "frontage 76.4 m from Geelvinckssteeg"
+  },
+  {
+   "pandId": "0363100012168482",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175553",
+   "alongM": -5.82,
+   "widthM": 7.1,
+   "eavesM": 12.36,
+   "roofMaxM": 14.93,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175556",
+   "alongM": 0,
+   "widthM": 4.56,
+   "eavesM": 8.28,
+   "roofMaxM": 10.87,
+   "storeys3dbag": 3,
+   "builtYear": 1860,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,791 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177326",
+   "addresses": [
+    "Keizersgracht 48A",
+    "Keizersgracht 48B",
+    "Keizersgracht 48C",
+    "Keizersgracht 48E",
+    "Keizersgracht 48G",
+    "Keizersgracht 48D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 48A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000700427"
+    },
+    {
+     "address": "Keizersgracht 48B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000700428"
+    },
+    {
+     "address": "Keizersgracht 48C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000700429"
+    },
+    {
+     "address": "Keizersgracht 48E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000700431"
+    },
+    {
+     "address": "Keizersgracht 48G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000700433"
+    },
+    {
+     "address": "Keizersgracht 48D",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001040792"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177327",
+   "addresses": [],
+   "groundUnits": [],
+   "units": 0,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167735",
+   "addresses": [
+    "Keizersgracht 40A",
+    "Keizersgracht 40B",
+    "Keizersgracht 40C",
+    "Keizersgracht 40D",
+    "Keizersgracht 40E",
+    "Keizersgracht 40F",
+    "Keizersgracht 42G",
+    "Keizersgracht 42B",
+    "Keizersgracht 42C",
+    "Keizersgracht 42D",
+    "Keizersgracht 42E",
+    "Keizersgracht 42F",
+    "Keizersgracht 42A",
+    "Keizersgracht 44A",
+    "Keizersgracht 44B",
+    "Keizersgracht 44D",
+    "Keizersgracht 44E",
+    "Keizersgracht 44F",
+    "Keizersgracht 44C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 42G",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000700417"
+    },
+    {
+     "address": "Keizersgracht 44A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000700419"
+    },
+    {
+     "address": "Keizersgracht 44B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000700420"
+    },
+    {
+     "address": "Keizersgracht 44D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000700422"
+    },
+    {
+     "address": "Keizersgracht 44E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000700423"
+    },
+    {
+     "address": "Keizersgracht 44F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000700424"
+    },
+    {
+     "address": "Keizersgracht 40A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000700404"
+    },
+    {
+     "address": "Keizersgracht 40B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000700405"
+    },
+    {
+     "address": "Keizersgracht 40C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000700406"
+    },
+    {
+     "address": "Keizersgracht 40D",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000700407"
+    },
+    {
+     "address": "Keizersgracht 40E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000700408"
+    },
+    {
+     "address": "Keizersgracht 40F",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000700409"
+    },
+    {
+     "address": "Keizersgracht 42B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000700412"
+    },
+    {
+     "address": "Keizersgracht 42C",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000700413"
+    },
+    {
+     "address": "Keizersgracht 42D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000700414"
+    },
+    {
+     "address": "Keizersgracht 42E",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000700415"
+    },
+    {
+     "address": "Keizersgracht 42F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000700416"
+    },
+    {
+     "address": "Keizersgracht 44C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000700421"
+    },
+    {
+     "address": "Keizersgracht 42A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000700411"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167736",
+   "addresses": [
+    "Keizersgracht 28A",
+    "Keizersgracht 28B",
+    "Keizersgracht 28C",
+    "Keizersgracht 28",
+    "Keizersgracht 30A",
+    "Keizersgracht 30B",
+    "Keizersgracht 30C",
+    "Keizersgracht 30D",
+    "Keizersgracht 30E",
+    "Keizersgracht 32A",
+    "Keizersgracht 32B",
+    "Keizersgracht 32C",
+    "Keizersgracht 32E",
+    "Keizersgracht 32D",
+    "Keizersgracht 34A",
+    "Keizersgracht 34B",
+    "Keizersgracht 34C",
+    "Keizersgracht 34E",
+    "Keizersgracht 34D",
+    "Keizersgracht 36B",
+    "Keizersgracht 36C",
+    "Keizersgracht 36D",
+    "Keizersgracht 36E",
+    "Keizersgracht 36A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 28A",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000554748"
+    },
+    {
+     "address": "Keizersgracht 28B",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000554749"
+    },
+    {
+     "address": "Keizersgracht 28C",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000554750"
+    },
+    {
+     "address": "Keizersgracht 30A",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000554751"
+    },
+    {
+     "address": "Keizersgracht 30B",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000555278"
+    },
+    {
+     "address": "Keizersgracht 30C",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000555495"
+    },
+    {
+     "address": "Keizersgracht 30D",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000556385"
+    },
+    {
+     "address": "Keizersgracht 30E",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000556386"
+    },
+    {
+     "address": "Keizersgracht 32A",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000556390"
+    },
+    {
+     "address": "Keizersgracht 32B",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000556391"
+    },
+    {
+     "address": "Keizersgracht 32C",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000556392"
+    },
+    {
+     "address": "Keizersgracht 34A",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000556412"
+    },
+    {
+     "address": "Keizersgracht 34B",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000556414"
+    },
+    {
+     "address": "Keizersgracht 36B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000556415"
+    },
+    {
+     "address": "Keizersgracht 36C",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000556416"
+    },
+    {
+     "address": "Keizersgracht 34C",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000556417"
+    },
+    {
+     "address": "Keizersgracht 36D",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000556419"
+    },
+    {
+     "address": "Keizersgracht 36E",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000556420"
+    },
+    {
+     "address": "Keizersgracht 34E",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000556421"
+    },
+    {
+     "address": "Keizersgracht 32E",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000969762"
+    },
+    {
+     "address": "Keizersgracht 32D",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000963913"
+    },
+    {
+     "address": "Keizersgracht 28",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 611,
+     "bagId": "0363010012609413"
+    },
+    {
+     "address": "Keizersgracht 34D",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000556418"
+    },
+    {
+     "address": "Keizersgracht 36A",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000556413"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167742",
+   "addresses": [
+    "Keizersgracht 26A",
+    "Keizersgracht 26B",
+    "Keizersgracht 26C",
+    "Keizersgracht 26D",
+    "Keizersgracht 26E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 26A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000700378"
+    },
+    {
+     "address": "Keizersgracht 26B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000700379"
+    },
+    {
+     "address": "Keizersgracht 26C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000700380"
+    },
+    {
+     "address": "Keizersgracht 26D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000700381"
+    },
+    {
+     "address": "Keizersgracht 26E",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000700382"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167734",
+   "addresses": [
+    "Keizersgracht 24C",
+    "Keizersgracht 24D",
+    "Keizersgracht 24E",
+    "Keizersgracht 24F",
+    "Keizersgracht 24A",
+    "Keizersgracht 24B",
+    "Keizersgracht 24H",
+    "Keizersgracht 24G",
+    "Keizersgracht 24K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 24C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000638385"
+    },
+    {
+     "address": "Keizersgracht 24D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000638386"
+    },
+    {
+     "address": "Keizersgracht 24E",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000700389"
+    },
+    {
+     "address": "Keizersgracht 24F",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000759265"
+    },
+    {
+     "address": "Keizersgracht 24A",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010000878431"
+    },
+    {
+     "address": "Keizersgracht 24B",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000943446"
+    },
+    {
+     "address": "Keizersgracht 24H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000983155"
+    },
+    {
+     "address": "Keizersgracht 24G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011048050"
+    },
+    {
+     "address": "Keizersgracht 24K",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011048051"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167740",
+   "addresses": [
+    "Keizersgracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 22",
+     "use": "kantoorfunctie",
+     "areaM2": 1642,
+     "bagId": "0363010000700375"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 266604588,
+     "lngLat": [
+      4.8886708,
+      52.3791344
+     ],
+     "tags": {
+      "alt_name": "H.Ignatius Kerk",
+      "architect": "Johs van Straten",
+      "building": "commercial",
+      "company": "fashion",
+      "height": "21.4",
+      "name": "De Zaaier",
+      "office": "company",
+      "ref:bag": "0363100012167740",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1837"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266604588,
+     "lngLat": [
+      4.8886708,
+      52.3791344
+     ],
+     "tags": {
+      "alt_name": "H.Ignatius Kerk",
+      "architect": "Johs van Straten",
+      "building": "commercial",
+      "company": "fashion",
+      "height": "21.4",
+      "name": "De Zaaier",
+      "office": "company",
+      "ref:bag": "0363100012167740",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1837"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167741",
+   "addresses": [
+    "Keizersgracht 20A",
+    "Keizersgracht 20B",
+    "Keizersgracht 20C",
+    "Keizersgracht 20D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 20A",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000700370"
+    },
+    {
+     "address": "Keizersgracht 20B",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000700371"
+    },
+    {
+     "address": "Keizersgracht 20C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000700372"
+    },
+    {
+     "address": "Keizersgracht 20D",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000700373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167743",
+   "addresses": [
+    "Keizersgracht 18",
+    "Keizersgracht 18A",
+    "Keizersgracht 18B",
+    "Keizersgracht 18C",
+    "Keizersgracht 18D",
+    "Keizersgracht 18E",
+    "Keizersgracht 18F",
+    "Keizersgracht 18G",
+    "Keizersgracht 18H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 18-H",
+     "use": "kantoorfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000700364"
+    },
+    {
+     "address": "Keizersgracht 18A-H",
+     "use": "industriefunctie",
+     "areaM2": 375,
+     "bagId": "0363010000961061"
+    },
+    {
+     "address": "Keizersgracht 18B",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012098433"
+    },
+    {
+     "address": "Keizersgracht 18C",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012098434"
+    },
+    {
+     "address": "Keizersgracht 18D",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010012098435"
+    },
+    {
+     "address": "Keizersgracht 18E",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012098436"
+    },
+    {
+     "address": "Keizersgracht 18F",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012098437"
+    },
+    {
+     "address": "Keizersgracht 18G",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012098438"
+    },
+    {
+     "address": "Keizersgracht 18H",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010012098439"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167745",
+   "addresses": [
+    "Keizersgracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 16-H",
+     "use": "woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000700362"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176025",
+   "addresses": [
+    "Keizersgracht 12A",
+    "Keizersgracht 12B",
+    "Keizersgracht 12C",
+    "Keizersgracht 12D",
+    "Keizersgracht 12E",
+    "Keizersgracht 12F",
+    "Keizersgracht 12G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 12A",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000700350"
+    },
+    {
+     "address": "Keizersgracht 12B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000700351"
+    },
+    {
+     "address": "Keizersgracht 12C",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000700352"
+    },
+    {
+     "address": "Keizersgracht 12D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000700353"
+    },
+    {
+     "address": "Keizersgracht 12E",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000700354"
+    },
+    {
+     "address": "Keizersgracht 12F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000700355"
+    },
+    {
+     "address": "Keizersgracht 12G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000700359"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176026",
+   "addresses": [
+    "Keizersgracht 10A",
+    "Keizersgracht 10B",
+    "Keizersgracht 10C",
+    "Keizersgracht 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 10A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000949244"
+    },
+    {
+     "address": "Keizersgracht 10B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000949245"
+    },
+    {
+     "address": "Keizersgracht 10C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000949246"
+    },
+    {
+     "address": "Keizersgracht 10D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000949247"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175367",
+   "addresses": [
+    "Langestraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 3",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000717504"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175366",
+   "addresses": [
+    "Langestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 5",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000717506"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175374",
+   "addresses": [
+    "Langestraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 7",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000717509"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175373",
+   "addresses": [
+    "Langestraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 9",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000717514"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171075",
+   "addresses": [
+    "Langestraat 11",
+    "Langestraat 13C",
+    "Langestraat 13A",
+    "Langestraat 13D",
+    "Langestraat 13B",
+    "Langestraat 15",
+    "Langestraat 17C",
+    "Langestraat 17D",
+    "Langestraat 17A",
+    "Langestraat 17B",
+    "Langestraat 19B",
+    "Langestraat 19A",
+    "Langestraat 19C",
+    "Langestraat 19E",
+    "Langestraat 19D",
+    "Langestraat 19F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 15",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000946603"
+    },
+    {
+     "address": "Langestraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000946604"
+    },
+    {
+     "address": "Langestraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000946605"
+    },
+    {
+     "address": "Langestraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000946610"
+    },
+    {
+     "address": "Langestraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000946611"
+    },
+    {
+     "address": "Langestraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000946615"
+    },
+    {
+     "address": "Langestraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000946616"
+    },
+    {
+     "address": "Langestraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000946612"
+    },
+    {
+     "address": "Langestraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000946614"
+    },
+    {
+     "address": "Langestraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000946607"
+    },
+    {
+     "address": "Langestraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000946608"
+    },
+    {
+     "address": "Langestraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000946617"
+    },
+    {
+     "address": "Langestraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000946613"
+    },
+    {
+     "address": "Langestraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000946606"
+    },
+    {
+     "address": "Langestraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000946609"
+    },
+    {
+     "address": "Langestraat 11",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000748359"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175216",
+   "addresses": [
+    "Singel 542",
+    "Singel 548"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 542",
+     "use": "kantoorfunctie",
+     "areaM2": 1910,
+     "bagId": "0363010000810482"
+    },
+    {
+     "address": "Singel 548",
+     "use": "sportfunctie",
+     "areaM2": 3698,
+     "bagId": "0363010000963195"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914336,
+     "lngLat": [
+      4.8923532,
+      52.3665911
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "542",
+      "addr:postcode": "1017AZ",
+      "addr:street": "Singel",
+      "name": "TQ (City)",
+      "office": "coworking",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13391749758,
+     "lngLat": [
+      4.8926985,
+      52.3662219
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "name": "Galerie WIHH",
+      "opening_hours": "Tu-Sa 12:00-18:00",
+      "tourism": "gallery",
+      "website": "https://www.whatishappeninghere.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13907984502,
+     "lngLat": [
+      4.8925289,
+      52.36659
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "542",
+      "addr:postcode": "1017AZ",
+      "addr:street": "Singel",
+      "name": "Tibaş Ventures",
+      "office": "company",
+      "website": "https://tibasventures.com/about"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168482",
+   "addresses": [
+    "Singel 532",
+    "Singel 534",
+    "Singel 536",
+    "Singel 538",
+    "Singel 540",
+    "Singel 540A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 59",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000789146"
+    },
+    {
+     "address": "Singel 532",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001022522"
+    },
+    {
+     "address": "Singel 534",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001022525"
+    },
+    {
+     "address": "Singel 536",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001022527"
+    },
+    {
+     "address": "Singel 540",
+     "use": "kantoorfunctie",
+     "areaM2": 5608,
+     "bagId": "0363010001022528"
+    },
+    {
+     "address": "Singel 540A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001022529"
+    },
+    {
+     "address": "Geelvinckssteeg 3",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001022531"
+    },
+    {
+     "address": "Reguliersdwarsstraat 57A",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001021618"
+    },
+    {
+     "address": "Reguliersdwarsstraat 59",
+     "use": "winkelfunctie",
+     "areaM2": 332,
+     "bagId": "0363010012126201"
+    },
+    {
+     "address": "Reguliersdwarsstraat 61",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 695,
+     "bagId": "0363010012126202"
+    },
+    {
+     "address": "Reguliersdwarsstraat 63",
+     "use": "kantoorfunctie",
+     "areaM2": 5735,
+     "bagId": "0363010012126203"
+    },
+    {
+     "address": "Singel 532",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012126204"
+    },
+    {
+     "address": "Singel 534",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012126205"
+    },
+    {
+     "address": "Singel 536",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012126206"
+    },
+    {
+     "address": "Singel 538",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012126207"
+    },
+    {
+     "address": "Singel 540",
+     "use": "winkelfunctie",
+     "areaM2": 194,
+     "bagId": "0363010012126208"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3087926616,
+     "lngLat": [
+      4.8920349,
+      52.3666156
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "540",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Amarylles",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3087930295,
+     "lngLat": [
+      4.8919193,
+      52.3666393
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "540",
+      "addr:postcode": "1017AZ",
+      "addr:street": "Singel",
+      "brand": "Henri Willig",
+      "check_date": "2026-07-15",
+      "name": "Cheese & More",
+      "note": "second store on the right coming from Geelvinckssteeg",
+      "opening_hours": "PH,Mo-Su 10:00-18:00",
+      "shop": "cheese",
+      "website": "https://www.cheeseandmore.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5660403821,
+     "lngLat": [
+      4.892171,
+      52.3666323
+     ],
+     "tags": {
+      "fixme": "add name and more details",
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5660403822,
+     "lngLat": [
+      4.8918491,
+      52.3666414
+     ],
+     "tags": {
+      "check_date:opening_hours": "2026-07-15",
+      "fixme": "add name and more details",
+      "name": "T-shirts, Gifts, Souvenirs",
+      "opening_hours:signed": "no",
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13190622238,
+     "lngLat": [
+      4.891839,
+      52.3666851
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "charge": "2 EUR",
+      "check_date": "2025-10-03",
+      "coin:design_count": "2",
+      "indoor": "no",
+      "panoramax": "58262b39-a554-45c4-a7db-25fce518c23c",
+      "payment:coins": "yes",
+      "payment:coins:denominations": "1 EUR;2 EUR",
+      "payment:credit_cards": "no",
+      "payment:debit_cards": "no",
+      "payment:notes": "no",
+      "payment:qr_code": "no",
+      "vending": "souvenir_coins"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    },
+    {
+     "type": "node",
+     "id": 13190653171,
+     "lngLat": [
+      4.8918778,
+      52.3666829
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "charge": "1 EUR",
+      "check_date": "2025-10-03",
+      "coin:design_count": "3",
+      "coin:type": "5cent",
+      "indoor": "no",
+      "panoramax": "ba6ad028-e81f-445e-9bc3-7b7f8086edd3",
+      "payment:coins": "yes",
+      "payment:coins:denominations": "1 EUR",
+      "vending": "elongated_coin"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.4
+    }
+   ]
+  }
+ ]
+}

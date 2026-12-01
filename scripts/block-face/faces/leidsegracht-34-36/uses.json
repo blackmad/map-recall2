@@ -1,0 +1,70 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174762",
+   "addresses": [
+    "Leidsegracht 36A",
+    "Leidsegracht 36D",
+    "Leidsegracht 36E",
+    "Leidsegracht 36C",
+    "Leidsegracht 36B",
+    "Leidsegracht 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 36D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012064259"
+    },
+    {
+     "address": "Leidsegracht 36E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012064260"
+    },
+    {
+     "address": "Leidsegracht 36C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012064261"
+    },
+    {
+     "address": "Leidsegracht 36B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012064263"
+    },
+    {
+     "address": "Leidsegracht 36",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010012114880"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174681",
+   "addresses": [
+    "Leidsegracht 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 34",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000721213"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

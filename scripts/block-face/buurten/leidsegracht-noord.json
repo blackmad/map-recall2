@@ -1,0 +1,5413 @@
+{
+ "buurt": "Leidsegracht-Noord",
+ "code": "AC04",
+ "identificatie": "03630980000039",
+ "slug": "leidsegracht-noord",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   120981.404,
+   486840.395
+  ],
+  [
+   120911.911,
+   486801.745
+  ],
+  [
+   120909.031,
+   486746.779
+  ],
+  [
+   120854.933,
+   486713.743
+  ],
+  [
+   120806.442,
+   486687.976
+  ],
+  [
+   120763.42,
+   486662.956
+  ],
+  [
+   120644.532,
+   486596.234
+  ],
+  [
+   120640.753,
+   486603.864
+  ],
+  [
+   120627.837,
+   486641.034
+  ],
+  [
+   120620.025,
+   486650.699
+  ],
+  [
+   120619.522,
+   486659.471
+  ],
+  [
+   120633.238,
+   486883.27
+  ],
+  [
+   120634.142,
+   486902.804
+  ],
+  [
+   120756.465,
+   486894.249
+  ],
+  [
+   120907.047,
+   486885.388
+  ],
+  [
+   120951.712,
+   486881.694
+  ],
+  [
+   120978.949,
+   486880.847
+  ],
+  [
+   120989.888,
+   486881.763
+  ],
+  [
+   120990.653,
+   486877.485
+  ],
+  [
+   121004.68,
+   486852.117
+  ],
+  [
+   120981.404,
+   486840.395
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "herengracht-358-394",
+   "street": "Herengracht",
+   "side": "even",
+   "seed": "0363100012176585",
+   "members": [
+    "0363100012169509",
+    "0363100012176528",
+    "0363100012176535",
+    "0363100012176536",
+    "0363100012176537",
+    "0363100012176531",
+    "0363100012169506",
+    "0363100012176532",
+    "0363100012176533",
+    "0363100012176534",
+    "0363100012169510",
+    "0363100012176599",
+    "0363100012176540",
+    "0363100012176585"
+   ],
+   "numbers": [
+    358,
+    394
+   ],
+   "lengthM": 128.7,
+   "dropped": [
+    "0363100012169509",
+    "0363100012176528",
+    "0363100012176535",
+    "0363100012176536"
+   ]
+  },
+  {
+   "id": "herengracht-371-377",
+   "street": "Herengracht",
+   "side": "odd",
+   "seed": "0363100012176595",
+   "members": [
+    "0363100012176595",
+    "0363100012171736",
+    "0363100012171735",
+    "0363100012171734"
+   ],
+   "numbers": [
+    371,
+    377
+   ],
+   "lengthM": 20.8
+  },
+  {
+   "id": "herengracht-391-395",
+   "street": "Herengracht",
+   "side": "odd",
+   "seed": "0363100012171733",
+   "members": [
+    "0363100012171733",
+    "0363100012176527"
+   ],
+   "numbers": [
+    391,
+    395
+   ],
+   "lengthM": 18.4
+  },
+  {
+   "id": "huiden-3-25",
+   "street": "Huidenstraat",
+   "side": "odd",
+   "seed": "0363100012176600",
+   "members": [
+    "0363100012176600",
+    "0363100100092307",
+    "0363100012176594",
+    "0363100012169673",
+    "0363100012169499",
+    "0363100012172346",
+    "0363100012172413",
+    "0363100012172412",
+    "0363100012172414",
+    "0363100012172415",
+    "0363100012172416"
+   ],
+   "numbers": [
+    3,
+    25
+   ],
+   "lengthM": 65.4
+  },
+  {
+   "id": "keizersgracht-442-452",
+   "street": "Keizersgracht",
+   "side": "even",
+   "seed": "0363100012174769",
+   "members": [
+    "0363100012174769",
+    "0363100012174758",
+    "0363100012174759",
+    "0363100012169438",
+    "0363100012174842"
+   ],
+   "numbers": [
+    442,
+    452
+   ],
+   "lengthM": 59.8
+  },
+  {
+   "id": "keizersgracht-402-440",
+   "street": "Keizersgracht",
+   "side": "even",
+   "seed": "0363100012174856",
+   "members": [
+    "0363100012168555",
+    "0363100012174843",
+    "0363100012174773",
+    "0363100012174770",
+    "0363100012174774",
+    "0363100012174772",
+    "0363100012169439",
+    "0363100012174955",
+    "0363100012174956",
+    "0363100012173545",
+    "0363100012173543",
+    "0363100012173544",
+    "0363100012174855",
+    "0363100012174856"
+   ],
+   "numbers": [
+    402,
+    440
+   ],
+   "lengthM": 118.2,
+   "dropped": [
+    "0363100012168555",
+    "0363100012174843"
+   ]
+  },
+  {
+   "id": "keizersgracht-454-462",
+   "street": "Keizersgracht",
+   "side": "even",
+   "seed": "0363100012174760",
+   "members": [
+    "0363100012169100",
+    "0363100012169057",
+    "0363100012174679",
+    "0363100012174680",
+    "0363100012174760"
+   ],
+   "numbers": [
+    454,
+    462
+   ],
+   "lengthM": 32.7
+  },
+  {
+   "id": "keizersgracht-359-371",
+   "street": "Keizersgracht",
+   "side": "odd",
+   "seed": "0363100012247986",
+   "members": [
+    "0363100012247986",
+    "0363100012169501",
+    "0363100012253947"
+   ],
+   "numbers": [
+    359,
+    371
+   ],
+   "lengthM": 66.4
+  },
+  {
+   "id": "keizersgracht-383-397",
+   "street": "Keizersgracht",
+   "side": "odd",
+   "seed": "0363100012172345",
+   "members": [
+    "0363100012172345",
+    "0363100012172344",
+    "0363100012185770",
+    "0363100012185771",
+    "0363100012172336",
+    "0363100012172290",
+    "0363100012185769",
+    "0363100012172342"
+   ],
+   "numbers": [
+    383,
+    397
+   ],
+   "lengthM": 45.3
+  },
+  {
+   "id": "keizersgracht-401-409",
+   "street": "Keizersgracht",
+   "side": "odd",
+   "seed": "0363100012172340",
+   "members": [
+    "0363100012172340",
+    "0363100012169442",
+    "0363100012172277",
+    "0363100012172280",
+    "0363100012172281"
+   ],
+   "numbers": [
+    401,
+    409
+   ],
+   "lengthM": 39.2
+  },
+  {
+   "id": "keizersgracht-411-415",
+   "street": "Keizersgracht",
+   "side": "odd",
+   "seed": "0363100012172282",
+   "members": [
+    "0363100012172282",
+    "0363100012172270",
+    "0363100012172271"
+   ],
+   "numbers": [
+    411,
+    415
+   ],
+   "lengthM": 14.8
+  },
+  {
+   "id": "keizersgracht-417-419",
+   "street": "Keizersgracht",
+   "side": "odd",
+   "seed": "0363100012172272",
+   "members": [
+    "0363100012172272",
+    "0363100012172289"
+   ],
+   "numbers": [
+    417,
+    419
+   ],
+   "lengthM": 9.4
+  },
+  {
+   "id": "leidsegracht-2-32",
+   "street": "Leidsegracht",
+   "side": "even",
+   "seed": "0363100012169508",
+   "members": [
+    "0363100012172274",
+    "0363100012172273",
+    "0363100012172228",
+    "0363100012172288",
+    "0363100012172283",
+    "0363100012172284",
+    "0363100012172285",
+    "0363100012172286",
+    "0363100012169440",
+    "0363100012169441",
+    "0363100012169503",
+    "0363100012169504",
+    "0363100012169505",
+    "0363100012169502",
+    "0363100012169507",
+    "0363100012169508"
+   ],
+   "numbers": [
+    2,
+    32
+   ],
+   "lengthM": 84
+  },
+  {
+   "id": "leidsegracht-34-36",
+   "street": "Leidsegracht",
+   "side": "even",
+   "seed": "0363100012174681",
+   "members": [
+    "0363100012174762",
+    "0363100012174681"
+   ],
+   "numbers": [
+    34,
+    36
+   ],
+   "lengthM": 14.2
+  },
+  {
+   "id": "leidsegracht-42-68",
+   "street": "Leidsegracht",
+   "side": "even",
+   "seed": "0363100012174761",
+   "members": [
+    "0363100012168820",
+    "0363100012174584",
+    "0363100012174588",
+    "0363100012174589",
+    "0363100012174579",
+    "0363100012168819",
+    "0363100012168816",
+    "0363100012168817",
+    "0363100012168818",
+    "0363100012169703",
+    "0363100012169702",
+    "0363100012169056",
+    "0363100012174764",
+    "0363100012174761"
+   ],
+   "numbers": [
+    42,
+    68
+   ],
+   "lengthM": 72
+  },
+  {
+   "id": "molenpad-2-28",
+   "street": "Molenpad",
+   "side": "even",
+   "seed": "0363100012174678",
+   "members": [
+    "0363100012168795",
+    "0363100012168823",
+    "0363100012174767",
+    "0363100012174678"
+   ],
+   "numbers": [
+    2,
+    28
+   ],
+   "lengthM": 65.6
+  },
+  {
+   "id": "molenpad-1-11",
+   "street": "Molenpad",
+   "side": "odd",
+   "seed": "0363100012174768",
+   "members": [
+    "0363100012174768",
+    "0363100012174763",
+    "0363100012174766"
+   ],
+   "numbers": [
+    1,
+    11
+   ],
+   "lengthM": 40.3
+  },
+  {
+   "id": "molenpad-15-17",
+   "street": "Molenpad",
+   "side": "odd",
+   "seed": "0363100012168821",
+   "members": [
+    "0363100012168821"
+   ],
+   "numbers": [
+    15,
+    17
+   ],
+   "lengthM": 40.9
+  },
+  {
+   "id": "prinsengracht-533-557",
+   "street": "Prinsengracht",
+   "side": "odd",
+   "seed": "0363100012174940",
+   "members": [
+    "0363100012174940",
+    "0363100012174954",
+    "0363100012174946",
+    "0363100012174945",
+    "0363100012173549",
+    "0363100012173546",
+    "0363100012168875",
+    "0363100012168876",
+    "0363100012168874",
+    "0363100012174849"
+   ],
+   "numbers": [
+    533,
+    557
+   ],
+   "lengthM": 63.3
+  },
+  {
+   "id": "prinsengracht-571-661",
+   "street": "Prinsengracht",
+   "side": "odd",
+   "seed": "0363100012174848",
+   "members": [
+    "0363100012174848",
+    "0363100012174847",
+    "0363100012174846",
+    "0363100012174845",
+    "0363100012174851",
+    "0363100012253896",
+    "0363100012253957",
+    "0363100012168873",
+    "0363100012174850",
+    "0363100012168872",
+    "0363100012168864",
+    "0363100012168867",
+    "0363100012168871",
+    "0363100012168869",
+    "0363100012174755",
+    "0363100012168866",
+    "0363100012168865",
+    "0363100012168870",
+    "0363100012169705",
+    "0363100012169704",
+    "0363100012168822"
+   ],
+   "numbers": [
+    571,
+    661
+   ],
+   "lengthM": 214.5,
+   "dropped": [
+    "0363100012174850",
+    "0363100012168864",
+    "0363100012168867",
+    "0363100012168871",
+    "0363100012168869",
+    "0363100012174755",
+    "0363100012168866",
+    "0363100012168865",
+    "0363100012168870",
+    "0363100012169705",
+    "0363100012169704",
+    "0363100012168822"
+   ]
+  },
+  {
+   "id": "run-1-33",
+   "street": "Runstraat",
+   "side": "odd",
+   "seed": "0363100012174857",
+   "members": [
+    "0363100012174857",
+    "0363100012174858",
+    "0363100012174859",
+    "0363100012174958",
+    "0363100012174953",
+    "0363100012174959",
+    "0363100012174957",
+    "0363100012174122",
+    "0363100012174939",
+    "0363100012174944",
+    "0363100012174937",
+    "0363100012174938",
+    "0363100012174941",
+    "0363100012174942",
+    "0363100012173562"
+   ],
+   "numbers": [
+    1,
+    33
+   ],
+   "lengthM": 77.7
+  },
+  {
+   "id": "singel-412-416",
+   "street": "Singel",
+   "side": "even",
+   "seed": "0363100012177382",
+   "members": [
+    "0363100012171815",
+    "0363100012177382"
+   ],
+   "numbers": [
+    412,
+    416
+   ],
+   "lengthM": 14.2
+  },
+  {
+   "id": "singel-420-424",
+   "street": "Singel",
+   "side": "even",
+   "seed": "0363100012171817",
+   "members": [
+    "0363100012253902",
+    "0363100012171808",
+    "0363100012171817"
+   ],
+   "numbers": [
+    420,
+    424
+   ],
+   "lengthM": 16.6
+  },
+  {
+   "id": "heisteeg-1-9",
+   "street": "Wijde Heisteeg",
+   "side": "odd",
+   "seed": "0363100012177381",
+   "members": [
+    "0363100012177381",
+    "0363100012171816",
+    "0363100012176596",
+    "0363100012176658"
+   ],
+   "numbers": [
+    1,
+    9
+   ],
+   "lengthM": 20.5
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012171810",
+   "street": "Dubbeleworststeeg",
+   "numbers": [
+    1,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25
+   ],
+   "otherStreets": {
+    "Singel": [
+     418
+    ],
+    "Herengracht": [
+     389
+    ]
+   },
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "winkelfunctie"
+   ],
+   "factsError": "Street \"Dubbeleworststeeg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012171807",
+   "street": "Dubbeleworststeeg",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Dubbeleworststeeg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012176585",
+   "street": "Herengracht",
+   "numbers": [
+    358
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.3,
+   "eavesM": 16,
+   "ridgeM": 18.5,
+   "roofMaxM": 18.5,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120892.8,
+    486878.72
+   ]
+  },
+  {
+   "pandId": "0363100012176540",
+   "street": "Herengracht",
+   "numbers": [
+    360
+   ],
+   "otherStreets": {
+    "Huidenstraat": [
+     1
+    ]
+   },
+   "side": "even",
+   "builtYear": 1758,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 10.3,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.2,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120892.59,
+    486875.06
+   ]
+  },
+  {
+   "pandId": "0363100012176599",
+   "street": "Herengracht",
+   "numbers": [
+    362,
+    364
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1660,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.9,
+   "eavesM": 12.6,
+   "ridgeM": 22,
+   "roofMaxM": 22.1,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120892.12,
+    486866.64
+   ]
+  },
+  {
+   "pandId": "0363100012169510",
+   "street": "Herengracht",
+   "numbers": [
+    366
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1662,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 14.3,
+   "eavesM": 16.6,
+   "ridgeM": 22,
+   "roofMaxM": 22,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120891.35,
+    486853.09
+   ]
+  },
+  {
+   "pandId": "0363100012176534",
+   "street": "Herengracht",
+   "numbers": [
+    370
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1660,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.2,
+   "ridgeM": 20,
+   "roofMaxM": 20.7,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120890.79,
+    486843.05
+   ]
+  },
+  {
+   "pandId": "0363100012176595",
+   "street": "Herengracht",
+   "numbers": [
+    371
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1660,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 9.5,
+   "ridgeM": 12.2,
+   "roofMaxM": 12.2,
+   "normal": [
+    -0.999,
+    0.042
+   ],
+   "frontMidRD": [
+    120937.75,
+    486869.32
+   ]
+  },
+  {
+   "pandId": "0363100012176533",
+   "street": "Herengracht",
+   "numbers": [
+    372,
+    374,
+    376
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 17.6,
+   "eavesM": 15.9,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120890.13,
+    486831.35
+   ]
+  },
+  {
+   "pandId": "0363100012171736",
+   "street": "Herengracht",
+   "numbers": [
+    373
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1880,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.8,
+   "ridgeM": 16.1,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.999,
+    0.042
+   ],
+   "frontMidRD": [
+    120937.56,
+    486864.86
+   ]
+  },
+  {
+   "pandId": "0363100012171735",
+   "street": "Herengracht",
+   "numbers": [
+    375
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1880,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 16.7,
+   "ridgeM": 17,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.999,
+    0.042
+   ],
+   "frontMidRD": [
+    120937.33,
+    486859.47
+   ]
+  },
+  {
+   "pandId": "0363100012171734",
+   "street": "Herengracht",
+   "numbers": [
+    377
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 13.2,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.999,
+    0.042
+   ],
+   "frontMidRD": [
+    120937.08,
+    486853.53
+   ]
+  },
+  {
+   "pandId": "0363100012176532",
+   "street": "Herengracht",
+   "numbers": [
+    378
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1740,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.7,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120889.47,
+    486819.72
+   ]
+  },
+  {
+   "pandId": "0363100012169506",
+   "street": "Herengracht",
+   "numbers": [
+    380
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 14.9,
+   "ridgeM": 23,
+   "roofMaxM": 24.1,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120888.84,
+    486808.56
+   ]
+  },
+  {
+   "pandId": "0363100012176531",
+   "street": "Herengracht",
+   "numbers": [
+    384
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 19.8,
+   "ridgeM": 22.2,
+   "roofMaxM": 22.3,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120888.15,
+    486796.4
+   ]
+  },
+  {
+   "pandId": "0363100012176537",
+   "street": "Herengracht",
+   "numbers": [
+    386
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1663,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 14.7,
+   "eavesM": 14.3,
+   "ridgeM": 19.2,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120887.52,
+    486785.2
+   ]
+  },
+  {
+   "pandId": "0363100012176536",
+   "street": "Herengracht",
+   "numbers": [
+    388
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1665,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 12.3,
+   "ridgeM": 21.5,
+   "roofMaxM": 21.7,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120886.82,
+    486772.85
+   ]
+  },
+  {
+   "pandId": "0363100012176535",
+   "street": "Herengracht",
+   "numbers": [
+    390
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13.7,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120886.36,
+    486764.69
+   ]
+  },
+  {
+   "pandId": "0363100012171733",
+   "street": "Herengracht",
+   "numbers": [
+    391,
+    393
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1660,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.3,
+   "eavesM": 10.9,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.4,
+   "normal": [
+    -1,
+    0.028
+   ],
+   "frontMidRD": [
+    120936.46,
+    486832.41
+   ]
+  },
+  {
+   "pandId": "0363100012176528",
+   "street": "Herengracht",
+   "numbers": [
+    392
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1665,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.3,
+   "ridgeM": 18.9,
+   "roofMaxM": 19,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120886.01,
+    486758.53
+   ]
+  },
+  {
+   "pandId": "0363100012169509",
+   "street": "Herengracht",
+   "numbers": [
+    394
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1672,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 14.2,
+   "ridgeM": 16.7,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120885.8,
+    486753.63
+   ]
+  },
+  {
+   "pandId": "0363100012176527",
+   "street": "Herengracht",
+   "numbers": [
+    395
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 10.9,
+   "ridgeM": 11.7,
+   "roofMaxM": 12.1,
+   "normal": [
+    -1,
+    0.026
+   ],
+   "frontMidRD": [
+    120936.24,
+    486823.22
+   ]
+  },
+  {
+   "pandId": "0363100012176600",
+   "street": "Huidenstraat",
+   "numbers": [
+    3,
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1765,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 8.2,
+   "eavesM": 13.1,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120871.45,
+    486882.92
+   ]
+  },
+  {
+   "pandId": "0363100100092307",
+   "street": "Huidenstraat",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 12.9,
+   "ridgeM": 14.9,
+   "roofMaxM": 15,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120864.45,
+    486883.32
+   ]
+  },
+  {
+   "pandId": "0363100012176594",
+   "street": "Huidenstraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1934,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120858.67,
+    486883.65
+   ]
+  },
+  {
+   "pandId": "0363100012169673",
+   "street": "Huidenstraat",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1755,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.8,
+   "ridgeM": 14.1,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120852.98,
+    486883.95
+   ]
+  },
+  {
+   "pandId": "0363100012169499",
+   "street": "Huidenstraat",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1769,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.6,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120847.44,
+    486884.3
+   ]
+  },
+  {
+   "pandId": "0363100012172346",
+   "street": "Huidenstraat",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1777,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.8,
+   "ridgeM": 14,
+   "roofMaxM": 13.9,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120841.77,
+    486884.62
+   ]
+  },
+  {
+   "pandId": "0363100012172413",
+   "street": "Huidenstraat",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1933,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 13,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120836.1,
+    486884.95
+   ]
+  },
+  {
+   "pandId": "0363100012172412",
+   "street": "Huidenstraat",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "winkelfunctie,woonfunctie"
+   ],
+   "frontWidthM": 7.7,
+   "eavesM": 11.1,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120829.5,
+    486885.33
+   ]
+  },
+  {
+   "pandId": "0363100012172414",
+   "street": "Huidenstraat",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1761,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 11.6,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.058,
+    0.998
+   ],
+   "frontMidRD": [
+    120823.68,
+    486885.66
+   ]
+  },
+  {
+   "pandId": "0363100012172415",
+   "street": "Huidenstraat",
+   "numbers": [
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1747,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.058,
+    0.998
+   ],
+   "frontMidRD": [
+    120818.8,
+    486885.94
+   ]
+  },
+  {
+   "pandId": "0363100012172416",
+   "street": "Huidenstraat",
+   "numbers": [
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1767,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 13.2,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120813.05,
+    486886.27
+   ]
+  },
+  {
+   "pandId": "0363100012247986",
+   "street": "Keizersgracht",
+   "numbers": [
+    359,
+    361
+   ],
+   "otherStreets": {
+    "Huidenstraat": [
+     27,
+     29
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 21.5,
+   "eavesM": 14.9,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    -0.998,
+    0.065
+   ],
+   "frontMidRD": [
+    120789.77,
+    486876.85
+   ]
+  },
+  {
+   "pandId": "0363100012169501",
+   "street": "Keizersgracht",
+   "numbers": [
+    363,
+    365,
+    367
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1941,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.8,
+   "eavesM": 17.8,
+   "ridgeM": 23.3,
+   "roofMaxM": 23.8,
+   "normal": [
+    -0.998,
+    0.065
+   ],
+   "frontMidRD": [
+    120788.01,
+    486859.77
+   ]
+  },
+  {
+   "pandId": "0363100012253947",
+   "street": "Keizersgracht",
+   "numbers": [
+    369,
+    371
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1938,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 32.1,
+   "eavesM": 19.9,
+   "ridgeM": 27.7,
+   "roofMaxM": 27.8,
+   "normal": [
+    -0.998,
+    0.062
+   ],
+   "frontMidRD": [
+    120786.59,
+    486837.34
+   ]
+  },
+  {
+   "pandId": "0363100012172345",
+   "street": "Keizersgracht",
+   "numbers": [
+    383
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1700,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 11.3,
+   "ridgeM": 13.9,
+   "roofMaxM": 13.9,
+   "normal": [
+    -0.999,
+    0.054
+   ],
+   "frontMidRD": [
+    120784.97,
+    486812.12
+   ]
+  },
+  {
+   "pandId": "0363100012172344",
+   "street": "Keizersgracht",
+   "numbers": [
+    385
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1668,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 10.3,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.9,
+   "normal": [
+    -0.999,
+    0.055
+   ],
+   "frontMidRD": [
+    120784.77,
+    486808.45
+   ]
+  },
+  {
+   "pandId": "0363100012185770",
+   "street": "Keizersgracht",
+   "numbers": [
+    387
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1668,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 13.3,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.4,
+   "normal": [
+    -0.998,
+    0.063
+   ],
+   "frontMidRD": [
+    120784.38,
+    486802.03
+   ]
+  },
+  {
+   "pandId": "0363100012185771",
+   "street": "Keizersgracht",
+   "numbers": [
+    389
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1684,
+   "storeys3dbag": 4,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 17.8,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120783.94,
+    486795.08
+   ]
+  },
+  {
+   "pandId": "0363100012172336",
+   "street": "Keizersgracht",
+   "numbers": [
+    391
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1671,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 18.9,
+   "ridgeM": 19.6,
+   "roofMaxM": 20.3,
+   "normal": [
+    -0.998,
+    0.063
+   ],
+   "frontMidRD": [
+    120783.47,
+    486787.81
+   ]
+  },
+  {
+   "pandId": "0363100012172290",
+   "street": "Keizersgracht",
+   "numbers": [
+    393
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1665,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.1,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    -0.998,
+    0.063
+   ],
+   "frontMidRD": [
+    120783.06,
+    486781.31
+   ]
+  },
+  {
+   "pandId": "0363100012185769",
+   "street": "Keizersgracht",
+   "numbers": [
+    395
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1665,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.2,
+   "ridgeM": 18.5,
+   "roofMaxM": 19.4,
+   "normal": [
+    -0.998,
+    0.063
+   ],
+   "frontMidRD": [
+    120782.71,
+    486775.75
+   ]
+  },
+  {
+   "pandId": "0363100012172342",
+   "street": "Keizersgracht",
+   "numbers": [
+    397
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1790,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 18.5,
+   "ridgeM": 20.5,
+   "roofMaxM": 20.9,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120782.36,
+    486770.27
+   ]
+  },
+  {
+   "pandId": "0363100012172340",
+   "street": "Keizersgracht",
+   "numbers": [
+    401
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 14.4,
+   "ridgeM": 20.2,
+   "roofMaxM": 20.2,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120781.59,
+    486758.14
+   ]
+  },
+  {
+   "pandId": "0363100012174856",
+   "street": "Keizersgracht",
+   "numbers": [
+    402
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1682,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 8.4,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.998,
+    -0.061
+   ],
+   "frontMidRD": [
+    120741.98,
+    486888.28
+   ]
+  },
+  {
+   "pandId": "0363100012169442",
+   "street": "Keizersgracht",
+   "numbers": [
+    403
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1669,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 16.8,
+   "ridgeM": 22.5,
+   "roofMaxM": 22.5,
+   "normal": [
+    -1,
+    0.006
+   ],
+   "frontMidRD": [
+    120781.33,
+    486750.79
+   ]
+  },
+  {
+   "pandId": "0363100012174855",
+   "street": "Keizersgracht",
+   "numbers": [
+    404
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 8.6,
+   "ridgeM": 11.7,
+   "roofMaxM": 13.7,
+   "normal": [
+    0.998,
+    -0.068
+   ],
+   "frontMidRD": [
+    120741.68,
+    486883.51
+   ]
+  },
+  {
+   "pandId": "0363100012172277",
+   "street": "Keizersgracht",
+   "numbers": [
+    405
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1665,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 17.4,
+   "ridgeM": 19.5,
+   "roofMaxM": 20.1,
+   "normal": [
+    -0.985,
+    -0.175
+   ],
+   "frontMidRD": [
+    120781.97,
+    486743.44
+   ]
+  },
+  {
+   "pandId": "0363100012173544",
+   "street": "Keizersgracht",
+   "numbers": [
+    406
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 11.6,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.998,
+    -0.061
+   ],
+   "frontMidRD": [
+    120741.44,
+    486879.81
+   ]
+  },
+  {
+   "pandId": "0363100012172280",
+   "street": "Keizersgracht",
+   "numbers": [
+    407
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1665,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 14.1,
+   "ridgeM": 18.9,
+   "roofMaxM": 19.2,
+   "normal": [
+    -0.969,
+    -0.248
+   ],
+   "frontMidRD": [
+    120783.57,
+    486736.08
+   ]
+  },
+  {
+   "pandId": "0363100012173543",
+   "street": "Keizersgracht",
+   "numbers": [
+    408
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1875,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 12.8,
+   "ridgeM": 13,
+   "roofMaxM": 12.9,
+   "normal": [
+    0.998,
+    -0.066
+   ],
+   "frontMidRD": [
+    120741.2,
+    486876.09
+   ]
+  },
+  {
+   "pandId": "0363100012172281",
+   "street": "Keizersgracht",
+   "numbers": [
+    409
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1670,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 17.3,
+   "ridgeM": 19.2,
+   "roofMaxM": 19,
+   "normal": [
+    -0.969,
+    -0.249
+   ],
+   "frontMidRD": [
+    120785.69,
+    486727.81
+   ]
+  },
+  {
+   "pandId": "0363100012173545",
+   "street": "Keizersgracht",
+   "numbers": [
+    410
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 3.8,
+   "ridgeM": 18,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.998,
+    -0.07
+   ],
+   "frontMidRD": [
+    120740.87,
+    486871.27
+   ]
+  },
+  {
+   "pandId": "0363100012172282",
+   "street": "Keizersgracht",
+   "numbers": [
+    411
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie,woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 14.9,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    -0.969,
+    -0.249
+   ],
+   "frontMidRD": [
+    120787.5,
+    486720.74
+   ]
+  },
+  {
+   "pandId": "0363100012174956",
+   "street": "Keizersgracht",
+   "numbers": [
+    412
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1881,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.6,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.997,
+    -0.071
+   ],
+   "frontMidRD": [
+    120740.46,
+    486865.49
+   ]
+  },
+  {
+   "pandId": "0363100012172270",
+   "street": "Keizersgracht",
+   "numbers": [
+    413
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1671,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 13.4,
+   "ridgeM": 17.2,
+   "roofMaxM": 18.4,
+   "normal": [
+    -0.858,
+    -0.513
+   ],
+   "frontMidRD": [
+    120789.37,
+    486716.21
+   ]
+  },
+  {
+   "pandId": "0363100012174955",
+   "street": "Keizersgracht",
+   "numbers": [
+    414
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1730,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 17.3,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.998,
+    -0.062
+   ],
+   "frontMidRD": [
+    120740,
+    486858.46
+   ]
+  },
+  {
+   "pandId": "0363100012172271",
+   "street": "Keizersgracht",
+   "numbers": [
+    415
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1671,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 13,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.858,
+    -0.513
+   ],
+   "frontMidRD": [
+    120791.85,
+    486712.07
+   ]
+  },
+  {
+   "pandId": "0363100012169439",
+   "street": "Keizersgracht",
+   "numbers": [
+    416
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie,woonfunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 17,
+   "ridgeM": 17,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.998,
+    -0.062
+   ],
+   "frontMidRD": [
+    120739.47,
+    486850.04
+   ]
+  },
+  {
+   "pandId": "0363100012172272",
+   "street": "Keizersgracht",
+   "numbers": [
+    417
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 12.7,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.864,
+    -0.504
+   ],
+   "frontMidRD": [
+    120794.51,
+    486708
+   ]
+  },
+  {
+   "pandId": "0363100012172289",
+   "street": "Keizersgracht",
+   "numbers": [
+    419
+   ],
+   "otherStreets": {
+    "Leidsegracht": [
+     32
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1671,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 12.8,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.858,
+    -0.513
+   ],
+   "frontMidRD": [
+    120796.75,
+    486703.87
+   ]
+  },
+  {
+   "pandId": "0363100012174772",
+   "street": "Keizersgracht",
+   "numbers": [
+    424
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1930,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 22.8,
+   "eavesM": 20.6,
+   "ridgeM": 21.7,
+   "roofMaxM": 21.9,
+   "normal": [
+    0.997,
+    -0.075
+   ],
+   "frontMidRD": [
+    120738.35,
+    486834.43
+   ]
+  },
+  {
+   "pandId": "0363100012174774",
+   "street": "Keizersgracht",
+   "numbers": [
+    426
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1740,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.6,
+   "ridgeM": 15.9,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.998,
+    -0.059
+   ],
+   "frontMidRD": [
+    120737.33,
+    486820.17
+   ]
+  },
+  {
+   "pandId": "0363100012174770",
+   "street": "Keizersgracht",
+   "numbers": [
+    428,
+    430,
+    432
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 15.3,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.1,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120736.67,
+    486808.77
+   ]
+  },
+  {
+   "pandId": "0363100012174773",
+   "street": "Keizersgracht",
+   "numbers": [
+    434
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.5,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.998,
+    -0.057
+   ],
+   "frontMidRD": [
+    120736.02,
+    486797.42
+   ]
+  },
+  {
+   "pandId": "0363100012174843",
+   "street": "Keizersgracht",
+   "numbers": [
+    436
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.2,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.998,
+    -0.058
+   ],
+   "frontMidRD": [
+    120735.67,
+    486791.66
+   ]
+  },
+  {
+   "pandId": "0363100012168555",
+   "street": "Keizersgracht",
+   "numbers": [
+    440
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "kantoorfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 15.5,
+   "eavesM": 17,
+   "ridgeM": 24.9,
+   "roofMaxM": 24.9,
+   "normal": [
+    0.998,
+    -0.068
+   ],
+   "frontMidRD": [
+    120734.95,
+    486781.04
+   ]
+  },
+  {
+   "pandId": "0363100012174842",
+   "street": "Keizersgracht",
+   "numbers": [
+    442
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1740,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 19.6,
+   "ridgeM": 19.6,
+   "roofMaxM": 19.6,
+   "normal": [
+    0.998,
+    -0.061
+   ],
+   "frontMidRD": [
+    120734.21,
+    486769.95
+   ]
+  },
+  {
+   "pandId": "0363100012169438",
+   "street": "Keizersgracht",
+   "numbers": [
+    444,
+    446
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1720,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 20.4,
+   "eavesM": 17.3,
+   "ridgeM": 19.8,
+   "roofMaxM": 19.8,
+   "normal": [
+    0.998,
+    -0.056
+   ],
+   "frontMidRD": [
+    120733.41,
+    486756.23
+   ]
+  },
+  {
+   "pandId": "0363100012174759",
+   "street": "Keizersgracht",
+   "numbers": [
+    448
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 17.2,
+   "ridgeM": 20,
+   "roofMaxM": 20.3,
+   "normal": [
+    1,
+    0.029
+   ],
+   "frontMidRD": [
+    120732.95,
+    486742.4
+   ]
+  },
+  {
+   "pandId": "0363100012174758",
+   "street": "Keizersgracht",
+   "numbers": [
+    450
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 15.4,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.999,
+    0.041
+   ],
+   "frontMidRD": [
+    120733.21,
+    486735.02
+   ]
+  },
+  {
+   "pandId": "0363100012174769",
+   "street": "Keizersgracht",
+   "numbers": [
+    452
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1860,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie,woonfunctie"
+   ],
+   "frontWidthM": 17.5,
+   "eavesM": 16,
+   "ridgeM": 19,
+   "roofMaxM": 21,
+   "normal": [
+    0.975,
+    0.223
+   ],
+   "frontMidRD": [
+    120735.31,
+    486722.77
+   ]
+  },
+  {
+   "pandId": "0363100012174760",
+   "street": "Keizersgracht",
+   "numbers": [
+    454
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.874,
+    0.486
+   ],
+   "frontMidRD": [
+    120740.29,
+    486701.72
+   ]
+  },
+  {
+   "pandId": "0363100012174680",
+   "street": "Keizersgracht",
+   "numbers": [
+    456
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 10.5,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.874,
+    0.486
+   ],
+   "frontMidRD": [
+    120743.33,
+    486696.24
+   ]
+  },
+  {
+   "pandId": "0363100012174679",
+   "street": "Keizersgracht",
+   "numbers": [
+    458
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 14.4,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.874,
+    0.485
+   ],
+   "frontMidRD": [
+    120746.36,
+    486690.78
+   ]
+  },
+  {
+   "pandId": "0363100012169057",
+   "street": "Keizersgracht",
+   "numbers": [
+    460
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie",
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 11.6,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.874,
+    0.486
+   ],
+   "frontMidRD": [
+    120749.42,
+    486685.27
+   ]
+  },
+  {
+   "pandId": "0363100012169100",
+   "street": "Keizersgracht",
+   "numbers": [
+    462
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1680,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 10.7,
+   "ridgeM": 14.1,
+   "roofMaxM": 14,
+   "normal": [
+    0.874,
+    0.487
+   ],
+   "frontMidRD": [
+    120752.82,
+    486679.17
+   ]
+  },
+  {
+   "pandId": "0363100012169508",
+   "street": "Leidsegracht",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1681,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 12.7,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120878.22,
+    486747.72
+   ]
+  },
+  {
+   "pandId": "0363100012169507",
+   "street": "Leidsegracht",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 14,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.496,
+    -0.869
+   ],
+   "frontMidRD": [
+    120874.54,
+    486745.62
+   ]
+  },
+  {
+   "pandId": "0363100012169502",
+   "street": "Leidsegracht",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie,kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 15.9,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120870.5,
+    486743.32
+   ]
+  },
+  {
+   "pandId": "0363100012169505",
+   "street": "Leidsegracht",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1675,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.2,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120866,
+    486740.75
+   ]
+  },
+  {
+   "pandId": "0363100012169504",
+   "street": "Leidsegracht",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 13.2,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120860.96,
+    486737.88
+   ]
+  },
+  {
+   "pandId": "0363100012169503",
+   "street": "Leidsegracht",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 13,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 15.5,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.2,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120855.46,
+    486734.74
+   ]
+  },
+  {
+   "pandId": "0363100012169441",
+   "street": "Leidsegracht",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2021,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "logiesfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.7,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.496,
+    -0.869
+   ],
+   "frontMidRD": [
+    120850.02,
+    486731.68
+   ]
+  },
+  {
+   "pandId": "0363100012169440",
+   "street": "Leidsegracht",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1695,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.2,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120844.85,
+    486729.28
+   ]
+  },
+  {
+   "pandId": "0363100012172286",
+   "street": "Leidsegracht",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 15.5,
+   "ridgeM": 19.2,
+   "roofMaxM": 19.4,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120839.43,
+    486725.6
+   ]
+  },
+  {
+   "pandId": "0363100012172285",
+   "street": "Leidsegracht",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 14.4,
+   "ridgeM": 19,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120833.71,
+    486722.34
+   ]
+  },
+  {
+   "pandId": "0363100012172284",
+   "street": "Leidsegracht",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 14.6,
+   "ridgeM": 19,
+   "roofMaxM": 19.2,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120828.22,
+    486719.21
+   ]
+  },
+  {
+   "pandId": "0363100012172283",
+   "street": "Leidsegracht",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 14.4,
+   "ridgeM": 18.9,
+   "roofMaxM": 19,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120822.77,
+    486716.1
+   ]
+  },
+  {
+   "pandId": "0363100012172288",
+   "street": "Leidsegracht",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 13.2,
+   "ridgeM": 16.9,
+   "roofMaxM": 17,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120818.22,
+    486713.51
+   ]
+  },
+  {
+   "pandId": "0363100012172228",
+   "street": "Leidsegracht",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 13.1,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120814.52,
+    486711.47
+   ]
+  },
+  {
+   "pandId": "0363100012172273",
+   "street": "Leidsegracht",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1685,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 12.9,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120810.88,
+    486709.33
+   ]
+  },
+  {
+   "pandId": "0363100012172274",
+   "street": "Leidsegracht",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1715,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 12.3,
+   "ridgeM": 12.5,
+   "roofMaxM": 12.3,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120807.31,
+    486707.29
+   ]
+  },
+  {
+   "pandId": "0363100012174681",
+   "street": "Leidsegracht",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1678,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.3,
+   "eavesM": 11.2,
+   "ridgeM": 14.7,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120740.36,
+    486669.08
+   ]
+  },
+  {
+   "pandId": "0363100012174762",
+   "street": "Leidsegracht",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120734.22,
+    486665.58
+   ]
+  },
+  {
+   "pandId": "0363100012174761",
+   "street": "Leidsegracht",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1752,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 11.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120718.79,
+    486656.79
+   ]
+  },
+  {
+   "pandId": "0363100012174764",
+   "street": "Leidsegracht",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2002,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 11.7,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120713.62,
+    486653.85
+   ]
+  },
+  {
+   "pandId": "0363100012169056",
+   "street": "Leidsegracht",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1683,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11.2,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120708.61,
+    486650.99
+   ]
+  },
+  {
+   "pandId": "0363100012169702",
+   "street": "Leidsegracht",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1683,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 11.2,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120703.5,
+    486648.18
+   ]
+  },
+  {
+   "pandId": "0363100012169703",
+   "street": "Leidsegracht",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.1,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120698.45,
+    486645.2
+   ]
+  },
+  {
+   "pandId": "0363100012168818",
+   "street": "Leidsegracht",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1937,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 12.2,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.9,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120693.83,
+    486642.59
+   ]
+  },
+  {
+   "pandId": "0363100012168817",
+   "street": "Leidsegracht",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1683,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 11.4,
+   "ridgeM": 15,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120689.66,
+    486640.43
+   ]
+  },
+  {
+   "pandId": "0363100012168816",
+   "street": "Leidsegracht",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1683,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 11.1,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.498,
+    -0.867
+   ],
+   "frontMidRD": [
+    120685.79,
+    486637.97
+   ]
+  },
+  {
+   "pandId": "0363100012168819",
+   "street": "Leidsegracht",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1749,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 11.2,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.495,
+    -0.869
+   ],
+   "frontMidRD": [
+    120682.06,
+    486635.84
+   ]
+  },
+  {
+   "pandId": "0363100012174579",
+   "street": "Leidsegracht",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1895,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 15.4,
+   "ridgeM": 18.1,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.496,
+    -0.868
+   ],
+   "frontMidRD": [
+    120677.65,
+    486633.32
+   ]
+  },
+  {
+   "pandId": "0363100012174589",
+   "street": "Leidsegracht",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1753,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 12.8,
+   "ridgeM": 15.8,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.496,
+    -0.868
+   ],
+   "frontMidRD": [
+    120672.94,
+    486630.63
+   ]
+  },
+  {
+   "pandId": "0363100012174588",
+   "street": "Leidsegracht",
+   "numbers": [
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1763,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 14.4,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.487,
+    -0.873
+   ],
+   "frontMidRD": [
+    120668.73,
+    486628.25
+   ]
+  },
+  {
+   "pandId": "0363100012174584",
+   "street": "Leidsegracht",
+   "numbers": [
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1801,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 12.9,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.485,
+    -0.875
+   ],
+   "frontMidRD": [
+    120664.58,
+    486625.85
+   ]
+  },
+  {
+   "pandId": "0363100012168820",
+   "street": "Leidsegracht",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     667
+    ]
+   },
+   "side": "even",
+   "builtYear": 1675,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 9.5,
+   "ridgeM": 13,
+   "roofMaxM": 13,
+   "normal": [
+    0.485,
+    -0.874
+   ],
+   "frontMidRD": [
+    120660.5,
+    486623.59
+   ]
+  },
+  {
+   "pandId": "0363100012174768",
+   "street": "Molenpad",
+   "numbers": [
+    1,
+    5
+   ],
+   "otherStreets": {
+    "Leidsegracht": [
+     38
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1650,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 20.3,
+   "eavesM": 7.6,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.476,
+    0.879
+   ],
+   "frontMidRD": [
+    120714.87,
+    486691.06
+   ]
+  },
+  {
+   "pandId": "0363100012174678",
+   "street": "Molenpad",
+   "numbers": [
+    2,
+    4,
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1748,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 26.4,
+   "eavesM": 8.3,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.488,
+    -0.873
+   ],
+   "frontMidRD": [
+    120692.84,
+    486690.59
+   ]
+  },
+  {
+   "pandId": "0363100012174763",
+   "street": "Molenpad",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1747,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.1,
+   "eavesM": 12.4,
+   "ridgeM": 15.2,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.476,
+    0.879
+   ],
+   "frontMidRD": [
+    120700.02,
+    486683.48
+   ]
+  },
+  {
+   "pandId": "0363100012174767",
+   "street": "Molenpad",
+   "numbers": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1778,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 25.9,
+   "eavesM": 8,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.474,
+    -0.88
+   ],
+   "frontMidRD": [
+    120669.9,
+    486678.08
+   ]
+  },
+  {
+   "pandId": "0363100012174766",
+   "street": "Molenpad",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1814,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 13.3,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.477,
+    0.879
+   ],
+   "frontMidRD": [
+    120691.23,
+    486678.72
+   ]
+  },
+  {
+   "pandId": "0363100012168821",
+   "street": "Molenpad",
+   "numbers": [
+    15,
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1882,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "industriefunctie",
+    "gezondheidszorgfunctie",
+    "sportfunctie"
+   ],
+   "frontWidthM": 40.9,
+   "eavesM": 11.5,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.504,
+    0.864
+   ],
+   "frontMidRD": [
+    120659.53,
+    486660.62
+   ]
+  },
+  {
+   "pandId": "0363100012168823",
+   "street": "Molenpad",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1836,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 12.8,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.475,
+    -0.88
+   ],
+   "frontMidRD": [
+    120655.26,
+    486670.19
+   ]
+  },
+  {
+   "pandId": "0363100012168795",
+   "street": "Molenpad",
+   "numbers": [
+    22,
+    24,
+    26,
+    28
+   ],
+   "otherStreets": {
+    "Prinsengracht": [
+     663
+    ]
+   },
+   "side": "even",
+   "builtYear": 1979,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 18,
+   "roofMaxM": 18,
+   "normal": [
+    0.486,
+    -0.874
+   ],
+   "frontMidRD": [
+    120649.84,
+    486665.88
+   ]
+  },
+  {
+   "pandId": "0363100012174940",
+   "street": "Prinsengracht",
+   "numbers": [
+    533
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1760,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 11.5,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.999,
+    0.033
+   ],
+   "frontMidRD": [
+    120655.34,
+    486886.31
+   ]
+  },
+  {
+   "pandId": "0363100012174954",
+   "street": "Prinsengracht",
+   "numbers": [
+    535
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1717,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 9.3,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    -0.995,
+    0.103
+   ],
+   "frontMidRD": [
+    120655.17,
+    486881.79
+   ]
+  },
+  {
+   "pandId": "0363100012174946",
+   "street": "Prinsengracht",
+   "numbers": [
+    537
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.5,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    -0.998,
+    0.057
+   ],
+   "frontMidRD": [
+    120654.58,
+    486876.84
+   ]
+  },
+  {
+   "pandId": "0363100012174945",
+   "street": "Prinsengracht",
+   "numbers": [
+    543
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1762,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15.1,
+   "ridgeM": 19,
+   "roofMaxM": 19.1,
+   "normal": [
+    -0.998,
+    0.057
+   ],
+   "frontMidRD": [
+    120654.27,
+    486871.42
+   ]
+  },
+  {
+   "pandId": "0363100012173549",
+   "street": "Prinsengracht",
+   "numbers": [
+    545
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1761,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 16.2,
+   "ridgeM": 18.3,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.998,
+    0.059
+   ],
+   "frontMidRD": [
+    120653.96,
+    486866.08
+   ]
+  },
+  {
+   "pandId": "0363100012173546",
+   "street": "Prinsengracht",
+   "numbers": [
+    547
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1870,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 10.9,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120653.6,
+    486859.87
+   ]
+  },
+  {
+   "pandId": "0363100012168875",
+   "street": "Prinsengracht",
+   "numbers": [
+    549
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1910,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 13.3,
+   "ridgeM": 13.4,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.998,
+    0.058
+   ],
+   "frontMidRD": [
+    120653.25,
+    486853.77
+   ]
+  },
+  {
+   "pandId": "0363100012168874",
+   "street": "Prinsengracht",
+   "numbers": [
+    551
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1650,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 8.4,
+   "ridgeM": 9,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.998,
+    0.057
+   ],
+   "frontMidRD": [
+    120653.15,
+    486848.94
+   ]
+  },
+  {
+   "pandId": "0363100012174849",
+   "street": "Prinsengracht",
+   "numbers": [
+    555
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1979,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 12.2,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.997,
+    0.076
+   ],
+   "frontMidRD": [
+    120652.79,
+    486843.56
+   ]
+  },
+  {
+   "pandId": "0363100012168876",
+   "street": "Prinsengracht",
+   "numbers": [
+    557
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1722,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 3.9,
+   "ridgeM": 11.6,
+   "roofMaxM": 11.6,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120669.71,
+    486853.1
+   ]
+  },
+  {
+   "pandId": "0363100012174848",
+   "street": "Prinsengracht",
+   "numbers": [
+    571
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1725,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 9.5,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.997,
+    0.071
+   ],
+   "frontMidRD": [
+    120652.24,
+    486837.54
+   ]
+  },
+  {
+   "pandId": "0363100012174847",
+   "street": "Prinsengracht",
+   "numbers": [
+    573
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.9,
+   "ridgeM": 18,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.999,
+    0.041
+   ],
+   "frontMidRD": [
+    120651.92,
+    486831.81
+   ]
+  },
+  {
+   "pandId": "0363100012174846",
+   "street": "Prinsengracht",
+   "numbers": [
+    575
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1840,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 12.6,
+   "ridgeM": 12.7,
+   "roofMaxM": 13.2,
+   "normal": [
+    -0.998,
+    0.057
+   ],
+   "frontMidRD": [
+    120651.68,
+    486826.87
+   ]
+  },
+  {
+   "pandId": "0363100012174845",
+   "street": "Prinsengracht",
+   "numbers": [
+    577
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1840,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 13.4,
+   "ridgeM": 15.6,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.998,
+    0.057
+   ],
+   "frontMidRD": [
+    120651.45,
+    486822.74
+   ]
+  },
+  {
+   "pandId": "0363100012174851",
+   "street": "Prinsengracht",
+   "numbers": [
+    579
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.6,
+   "eavesM": 17.8,
+   "ridgeM": 21.4,
+   "roofMaxM": 21.4,
+   "normal": [
+    -0.998,
+    0.066
+   ],
+   "frontMidRD": [
+    120651.05,
+    486816.37
+   ]
+  },
+  {
+   "pandId": "0363100012253896",
+   "street": "Prinsengracht",
+   "numbers": [
+    581
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 11.5,
+   "eavesM": 19.4,
+   "ridgeM": 20.9,
+   "roofMaxM": 20.8,
+   "normal": [
+    -0.998,
+    0.056
+   ],
+   "frontMidRD": [
+    120650.44,
+    486806.32
+   ]
+  },
+  {
+   "pandId": "0363100012253957",
+   "street": "Prinsengracht",
+   "numbers": [
+    587
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1974,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,logiesfunctie"
+   ],
+   "frontWidthM": 34.5,
+   "eavesM": 18.1,
+   "ridgeM": 23.8,
+   "roofMaxM": 24,
+   "normal": [
+    -0.998,
+    0.06
+   ],
+   "frontMidRD": [
+    120649.03,
+    486783.44
+   ]
+  },
+  {
+   "pandId": "0363100012168873",
+   "street": "Prinsengracht",
+   "numbers": [
+    611
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1681,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.3,
+   "eavesM": 13.1,
+   "ridgeM": 14,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.998,
+    0.068
+   ],
+   "frontMidRD": [
+    120647.82,
+    486764.57
+   ]
+  },
+  {
+   "pandId": "0363100012168871",
+   "street": "Prinsengracht",
+   "numbers": [
+    615,
+    617
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1740,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.8,
+   "eavesM": 9.3,
+   "ridgeM": 11.2,
+   "roofMaxM": 11.2,
+   "normal": [
+    -0.999,
+    0.05
+   ],
+   "frontMidRD": [
+    120671.22,
+    486746.32
+   ]
+  },
+  {
+   "pandId": "0363100012168872",
+   "street": "Prinsengracht",
+   "numbers": [
+    615
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1740,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.3,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120647.34,
+    486757.39
+   ]
+  },
+  {
+   "pandId": "0363100012174755",
+   "street": "Prinsengracht",
+   "numbers": [
+    617
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1794,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 7.5,
+   "ridgeM": 11.1,
+   "roofMaxM": 11.1,
+   "normal": [
+    -0.999,
+    0.05
+   ],
+   "frontMidRD": [
+    120676.61,
+    486745.53
+   ]
+  },
+  {
+   "pandId": "0363100012174850",
+   "street": "Prinsengracht",
+   "numbers": [
+    617
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1730,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 3.9,
+   "ridgeM": 6.3,
+   "roofMaxM": 6.3,
+   "normal": [
+    -0.997,
+    0.078
+   ],
+   "frontMidRD": [
+    120683.91,
+    486761.31
+   ]
+  },
+  {
+   "pandId": "0363100012168867",
+   "street": "Prinsengracht",
+   "numbers": [
+    619
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 4.3,
+   "ridgeM": 4.6,
+   "roofMaxM": 4.5,
+   "normal": [
+    -0.998,
+    0.059
+   ],
+   "frontMidRD": [
+    120666.5,
+    486747.46
+   ]
+  },
+  {
+   "pandId": "0363100012168869",
+   "street": "Prinsengracht",
+   "numbers": [
+    623
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1005,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 8.9,
+   "eavesM": 3.4,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.7,
+   "normal": [
+    -0.998,
+    0.067
+   ],
+   "frontMidRD": [
+    120656.77,
+    486747.06
+   ]
+  },
+  {
+   "pandId": "0363100012168864",
+   "street": "Prinsengracht",
+   "numbers": [
+    625
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1850,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 13.5,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120646.95,
+    486749.83
+   ]
+  },
+  {
+   "pandId": "0363100012168866",
+   "street": "Prinsengracht",
+   "numbers": [
+    627,
+    629,
+    645
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 4,
+   "units": 10,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 10.8,
+   "ridgeM": 20,
+   "roofMaxM": 20,
+   "normal": [
+    -0.998,
+    0.058
+   ],
+   "frontMidRD": [
+    120646.27,
+    486739.22
+   ]
+  },
+  {
+   "pandId": "0363100012168865",
+   "street": "Prinsengracht",
+   "numbers": [
+    647,
+    649,
+    651
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1981,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.8,
+   "eavesM": 13.6,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.998,
+    0.058
+   ],
+   "frontMidRD": [
+    120645.2,
+    486721.58
+   ]
+  },
+  {
+   "pandId": "0363100012168870",
+   "street": "Prinsengracht",
+   "numbers": [
+    653
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1936,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 13.2,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.999,
+    0.049
+   ],
+   "frontMidRD": [
+    120644.47,
+    486708.48
+   ]
+  },
+  {
+   "pandId": "0363100012169705",
+   "street": "Prinsengracht",
+   "numbers": [
+    655
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1841,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 17,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.998,
+    0.064
+   ],
+   "frontMidRD": [
+    120644.05,
+    486701.08
+   ]
+  },
+  {
+   "pandId": "0363100012169704",
+   "street": "Prinsengracht",
+   "numbers": [
+    657
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 14.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.998,
+    0.056
+   ],
+   "frontMidRD": [
+    120643.63,
+    486694.19
+   ]
+  },
+  {
+   "pandId": "0363100012168822",
+   "street": "Prinsengracht",
+   "numbers": [
+    659,
+    661
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1640,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 20.8,
+   "eavesM": 12.4,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.998,
+    0.056
+   ],
+   "frontMidRD": [
+    120642.85,
+    486680.58
+   ]
+  },
+  {
+   "pandId": "0363100012174857",
+   "street": "Runstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1713,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 8.3,
+   "ridgeM": 10.4,
+   "roofMaxM": 10.4,
+   "normal": [
+    0.069,
+    0.998
+   ],
+   "frontMidRD": [
+    120732.23,
+    486891.77
+   ]
+  },
+  {
+   "pandId": "0363100012174858",
+   "street": "Runstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1754,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 12.1,
+   "ridgeM": 12.6,
+   "roofMaxM": 12.5,
+   "normal": [
+    0.066,
+    0.998
+   ],
+   "frontMidRD": [
+    120728.34,
+    486892.03
+   ]
+  },
+  {
+   "pandId": "0363100012174859",
+   "street": "Runstraat",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1701,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 10.2,
+   "ridgeM": 12.2,
+   "roofMaxM": 12.3,
+   "normal": [
+    0.044,
+    0.999
+   ],
+   "frontMidRD": [
+    120724.05,
+    486892.27
+   ]
+  },
+  {
+   "pandId": "0363100012174958",
+   "street": "Runstraat",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.7,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.065,
+    0.998
+   ],
+   "frontMidRD": [
+    120719.12,
+    486892.59
+   ]
+  },
+  {
+   "pandId": "0363100012174953",
+   "street": "Runstraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1784,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.1,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.09,
+    0.996
+   ],
+   "frontMidRD": [
+    120713.48,
+    486892.96
+   ]
+  },
+  {
+   "pandId": "0363100012174959",
+   "street": "Runstraat",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1752,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 12.2,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.076,
+    0.997
+   ],
+   "frontMidRD": [
+    120707.74,
+    486893.44
+   ]
+  },
+  {
+   "pandId": "0363100012174957",
+   "street": "Runstraat",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1769,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 14.2,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.052,
+    0.999
+   ],
+   "frontMidRD": [
+    120701.89,
+    486893.81
+   ]
+  },
+  {
+   "pandId": "0363100012174122",
+   "street": "Runstraat",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1743,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 10.5,
+   "ridgeM": 13.3,
+   "roofMaxM": 13.6,
+   "normal": [
+    0.097,
+    0.995
+   ],
+   "frontMidRD": [
+    120696.39,
+    486894.3
+   ]
+  },
+  {
+   "pandId": "0363100012174939",
+   "street": "Runstraat",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1975,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 12.1,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.072,
+    0.997
+   ],
+   "frontMidRD": [
+    120690.69,
+    486894.77
+   ]
+  },
+  {
+   "pandId": "0363100012174944",
+   "street": "Runstraat",
+   "numbers": [
+    19,
+    21,
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1734,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 11.5,
+   "eavesM": 12,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.057,
+    0.998
+   ],
+   "frontMidRD": [
+    120681.81,
+    486895.37
+   ]
+  },
+  {
+   "pandId": "0363100012174937",
+   "street": "Runstraat",
+   "numbers": [
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1738,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 10.4,
+   "ridgeM": 13.4,
+   "roofMaxM": 14,
+   "normal": [
+    0.056,
+    0.998
+   ],
+   "frontMidRD": [
+    120673.93,
+    486895.87
+   ]
+  },
+  {
+   "pandId": "0363100012174938",
+   "street": "Runstraat",
+   "numbers": [
+    27
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1761,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 12,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.9,
+   "normal": [
+    0.084,
+    0.996
+   ],
+   "frontMidRD": [
+    120669.65,
+    486896.17
+   ]
+  },
+  {
+   "pandId": "0363100012174941",
+   "street": "Runstraat",
+   "numbers": [
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1744,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 7.1,
+   "ridgeM": 10,
+   "roofMaxM": 10.2,
+   "normal": [
+    0.056,
+    0.998
+   ],
+   "frontMidRD": [
+    120665.36,
+    486896.47
+   ]
+  },
+  {
+   "pandId": "0363100012174942",
+   "street": "Runstraat",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1709,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.3,
+   "eavesM": 8.4,
+   "ridgeM": 10.9,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.051,
+    0.999
+   ],
+   "frontMidRD": [
+    120661.59,
+    486896.68
+   ]
+  },
+  {
+   "pandId": "0363100012173562",
+   "street": "Runstraat",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1696,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 10.4,
+   "ridgeM": 13.8,
+   "roofMaxM": 13.8,
+   "normal": [
+    0.073,
+    0.997
+   ],
+   "frontMidRD": [
+    120658.29,
+    486896.92
+   ]
+  },
+  {
+   "pandId": "0363100012177382",
+   "street": "Singel",
+   "numbers": [
+    412
+   ],
+   "otherStreets": {
+    "Wijde Heisteeg": [
+     1
+    ]
+   },
+   "side": "even",
+   "builtYear": 1650,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 10.9,
+   "ridgeM": 14,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.978,
+    0.21
+   ],
+   "frontMidRD": [
+    120965.16,
+    486875.16
+   ]
+  },
+  {
+   "pandId": "0363100012171815",
+   "street": "Singel",
+   "numbers": [
+    414,
+    416
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1770,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 12.9,
+   "ridgeM": 17,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.965,
+    0.264
+   ],
+   "frontMidRD": [
+    120966.79,
+    486868.26
+   ]
+  },
+  {
+   "pandId": "0363100012171817",
+   "street": "Singel",
+   "numbers": [
+    420
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1723,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 11.7,
+   "ridgeM": 13.4,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.924,
+    0.383
+   ],
+   "frontMidRD": [
+    120970.82,
+    486854.99
+   ]
+  },
+  {
+   "pandId": "0363100012171808",
+   "street": "Singel",
+   "numbers": [
+    422
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1732,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 12.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.811,
+    0.585
+   ],
+   "frontMidRD": [
+    120973.44,
+    486850.25
+   ]
+  },
+  {
+   "pandId": "0363100012253902",
+   "street": "Singel",
+   "numbers": [
+    424
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.3,
+   "ridgeM": 14.9,
+   "roofMaxM": 15,
+   "normal": [
+    0.785,
+    0.619
+   ],
+   "frontMidRD": [
+    120976.75,
+    486845.88
+   ]
+  },
+  {
+   "pandId": "0363100012177381",
+   "street": "Wijde Heisteeg",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1720,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 11.8,
+   "ridgeM": 14.6,
+   "roofMaxM": 15,
+   "normal": [
+    0.102,
+    0.995
+   ],
+   "frontMidRD": [
+    120956.95,
+    486877.96
+   ]
+  },
+  {
+   "pandId": "0363100012171816",
+   "street": "Wijde Heisteeg",
+   "numbers": [
+    3,
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1715,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 13,
+   "ridgeM": 16.1,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.102,
+    0.995
+   ],
+   "frontMidRD": [
+    120951.05,
+    486878.57
+   ]
+  },
+  {
+   "pandId": "0363100012176596",
+   "street": "Wijde Heisteeg",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1650,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 14.3,
+   "ridgeM": 14.5,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.103,
+    0.995
+   ],
+   "frontMidRD": [
+    120944.79,
+    486879.26
+   ]
+  },
+  {
+   "pandId": "0363100012176658",
+   "street": "Wijde Heisteeg",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1615,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 11.9,
+   "ridgeM": 12.1,
+   "roofMaxM": 12.9,
+   "normal": [
+    0.103,
+    0.995
+   ],
+   "frontMidRD": [
+    120940.46,
+    486879.66
+   ]
+  }
+ ]
+}

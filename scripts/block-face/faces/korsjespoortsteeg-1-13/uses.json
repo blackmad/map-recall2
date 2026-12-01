@@ -1,0 +1,252 @@
+{
+ "street": "Korsjespoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167932",
+   "addresses": [
+    "Korsjespoortsteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 1",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010001020936"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179042",
+   "addresses": [
+    "Korsjespoortsteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001020937"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4785073307,
+     "lngLat": [
+      4.891437,
+      52.3771503
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "3",
+      "addr:postcode": "1015AP",
+      "addr:street": "Korsjespoortsteeg",
+      "check_date": "2024-07-06",
+      "email": "info@thebluesheep.net",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "name": "The Blue Sheep B&B",
+      "name:en": "The Blue Sheep B&B",
+      "name:nl": "The Blue Sheep B&B",
+      "name:tr": "Evimi",
+      "tourism": "guest_house",
+      "website": "https://www.thebluesheep.net/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179593",
+   "addresses": [
+    "Korsjespoortsteeg 5B",
+    "Korsjespoortsteeg 5A",
+    "Korsjespoortsteeg 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001024207"
+    },
+    {
+     "address": "Korsjespoortsteeg 5A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001024205"
+    },
+    {
+     "address": "Korsjespoortsteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001024208"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179592",
+   "addresses": [
+    "Korsjespoortsteeg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000710604"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179591",
+   "addresses": [
+    "Korsjespoortsteeg 9B",
+    "Korsjespoortsteeg 9A",
+    "Korsjespoortsteeg 9C",
+    "Korsjespoortsteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 9B",
+     "use": "woonfunctie",
+     "areaM2": 15,
+     "bagId": "0363010001008573"
+    },
+    {
+     "address": "Korsjespoortsteeg 9A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008574"
+    },
+    {
+     "address": "Korsjespoortsteeg 9C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001008718"
+    },
+    {
+     "address": "Korsjespoortsteeg 9",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010011909866"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179590",
+   "addresses": [
+    "Korsjespoortsteeg 11A",
+    "Korsjespoortsteeg 11B",
+    "Korsjespoortsteeg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 11A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008575"
+    },
+    {
+     "address": "Korsjespoortsteeg 11B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001008576"
+    },
+    {
+     "address": "Korsjespoortsteeg 11",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011909914"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179034",
+   "addresses": [
+    "Korsjespoortsteeg 13",
+    "Korsjespoortsteeg 13A",
+    "Korsjespoortsteeg 13B",
+    "Korsjespoortsteeg 13C",
+    "Korsjespoortsteeg 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 47",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011323639"
+    },
+    {
+     "address": "Korsjespoortsteeg 13A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012089739"
+    },
+    {
+     "address": "Korsjespoortsteeg 13B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012089740"
+    },
+    {
+     "address": "Korsjespoortsteeg 13C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012089741"
+    },
+    {
+     "address": "Korsjespoortsteeg 13D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012089742"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8375268638,
+     "lngLat": [
+      4.891246,
+      52.3772745
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13A",
+      "addr:postcode": "1015AP",
+      "addr:street": "Korsjespoortsteeg",
+      "email": "info@studiosailor.com",
+      "name": "Studio Sailor",
+      "opening_hours": "Mo-Sa 10:00-17:00; Su 11:00-17:00",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://www.studiosailor.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

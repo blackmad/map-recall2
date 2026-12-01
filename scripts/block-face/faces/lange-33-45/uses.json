@@ -1,0 +1,161 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175322",
+   "addresses": [
+    "Langestraat 33A",
+    "Langestraat 33B",
+    "Langestraat 33C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000717568"
+    },
+    {
+     "address": "Langestraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000717569"
+    },
+    {
+     "address": "Langestraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000717570"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175292",
+   "addresses": [
+    "Langestraat 37A",
+    "Langestraat 37B",
+    "Langestraat 37C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000717575"
+    },
+    {
+     "address": "Langestraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000717576"
+    },
+    {
+     "address": "Langestraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000717577"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168063",
+   "addresses": [
+    "Langestraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 39-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000717578"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167936",
+   "addresses": [
+    "Langestraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 41-H",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010000717583"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167928",
+   "addresses": [
+    "Langestraat 43A",
+    "Langestraat 43B",
+    "Langestraat 43C",
+    "Langestraat 43D",
+    "Langestraat 43E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000717591"
+    },
+    {
+     "address": "Langestraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000717592"
+    },
+    {
+     "address": "Langestraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000717593"
+    },
+    {
+     "address": "Langestraat 43D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000717594"
+    },
+    {
+     "address": "Langestraat 43E",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000717595"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180440",
+   "addresses": [
+    "Langestraat 45A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 14",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000710620"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

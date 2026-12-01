@@ -1,0 +1,439 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168204",
+   "addresses": [
+    "Keizersgracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 1-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000700331"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168206",
+   "addresses": [
+    "Keizersgracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 3",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000700339"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168205",
+   "addresses": [
+    "Keizersgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 5",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000700343"
+    },
+    {
+     "address": "Brouwersgracht 59",
+     "use": "woonfunctie",
+     "areaM2": 196,
+     "bagId": "0363010003714269"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168067",
+   "addresses": [
+    "Keizersgracht 7A",
+    "Keizersgracht 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 7A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000700346"
+    },
+    {
+     "address": "Keizersgracht 7B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000700347"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168066",
+   "addresses": [
+    "Keizersgracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 9",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000700348"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168133",
+   "addresses": [
+    "Keizersgracht 11C",
+    "Keizersgracht 11B",
+    "Keizersgracht 11A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 11C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000604616"
+    },
+    {
+     "address": "Keizersgracht 11B",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000604617"
+    },
+    {
+     "address": "Keizersgracht 11A",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000620904"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168132",
+   "addresses": [
+    "Keizersgracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 15",
+     "use": "logiesfunctie",
+     "areaM2": 1387,
+     "bagId": "0363010011290798"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721354834,
+     "lngLat": [
+      4.8898928,
+      52.3791276
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1015CC",
+      "addr:street": "Keizersgracht",
+      "check_date": "2025-03-14",
+      "email": "info@hotelsebastians.nl",
+      "fax": "+31 20 622 6905",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Sebastian's",
+      "phone": "+31 20 423 2342",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.hotelsebastians.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176021",
+   "addresses": [
+    "Keizersgracht 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 19",
+     "use": "woonfunctie",
+     "areaM2": 351,
+     "bagId": "0363010000700369"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176020",
+   "addresses": [
+    "Keizersgracht 21",
+    "Keizersgracht 21A",
+    "Keizersgracht 21B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 21",
+     "use": "woonfunctie",
+     "areaM2": 331,
+     "bagId": "0363010000700374"
+    },
+    {
+     "address": "Keizersgracht 21A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012150968"
+    },
+    {
+     "address": "Keizersgracht 21B",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012150969"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175954",
+   "addresses": [
+    "Keizersgracht 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 23",
+     "use": "woonfunctie",
+     "areaM2": 390,
+     "bagId": "0363010000700376"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175946",
+   "addresses": [
+    "Keizersgracht 25A",
+    "Keizersgracht 25B",
+    "Keizersgracht 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 25A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001041565"
+    },
+    {
+     "address": "Keizersgracht 25B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001041566"
+    },
+    {
+     "address": "Keizersgracht 25C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001041567"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175947",
+   "addresses": [
+    "Keizersgracht 27A",
+    "Keizersgracht 27D",
+    "Keizersgracht 27B",
+    "Keizersgracht 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 27A",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010001041728"
+    },
+    {
+     "address": "Keizersgracht 27D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001041729"
+    },
+    {
+     "address": "Keizersgracht 27B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001041730"
+    },
+    {
+     "address": "Keizersgracht 27C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001041731"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175949",
+   "addresses": [
+    "Keizersgracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 29",
+     "use": "woonfunctie",
+     "areaM2": 405,
+     "bagId": "0363010000700385"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175948",
+   "addresses": [
+    "Keizersgracht 31"
+   ],
+   "groundUnits": [],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176023",
+   "addresses": [
+    "Keizersgracht 33"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176022",
+   "addresses": [
+    "Keizersgracht 35A",
+    "Keizersgracht 35B",
+    "Keizersgracht 35C",
+    "Keizersgracht 35D",
+    "Keizersgracht 35E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 35A",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010001041595"
+    },
+    {
+     "address": "Keizersgracht 35B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001041596"
+    },
+    {
+     "address": "Keizersgracht 35C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001041598"
+    },
+    {
+     "address": "Keizersgracht 35D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001041600"
+    },
+    {
+     "address": "Keizersgracht 35E",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010001041603"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175951",
+   "addresses": [
+    "Keizersgracht 37A",
+    "Keizersgracht 37B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 37A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000700398"
+    },
+    {
+     "address": "Keizersgracht 37B",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000700399"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175950",
+   "addresses": [
+    "Keizersgracht 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 39",
+     "use": "woonfunctie",
+     "areaM2": 216,
+     "bagId": "0363010001168951"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175953",
+   "addresses": [
+    "Keizersgracht 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 41",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 778,
+     "bagId": "0363010000700410"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

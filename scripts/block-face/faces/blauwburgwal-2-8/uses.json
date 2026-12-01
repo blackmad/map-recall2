@@ -1,0 +1,80 @@
+{
+ "street": "Blauwburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179585",
+   "addresses": [
+    "Blauwburgwal 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blauwburgwal 8-H",
+     "use": "kantoorfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000588153"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179586",
+   "addresses": [
+    "Blauwburgwal 6A",
+    "Blauwburgwal 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blauwburgwal 6A",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001983116"
+    },
+    {
+     "address": "Blauwburgwal 6B",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010001983117"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179587",
+   "addresses": [
+    "Blauwburgwal 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blauwburgwal 4-H",
+     "use": "kantoorfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000588140"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179043",
+   "addresses": [
+    "Blauwburgwal 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blauwburgwal 2",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000588138"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

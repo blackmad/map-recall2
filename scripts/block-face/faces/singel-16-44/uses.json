@@ -1,0 +1,558 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175361",
+   "addresses": [
+    "Singel 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 44",
+     "use": "woonfunctie",
+     "areaM2": 484,
+     "bagId": "0363010000809712"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171072",
+   "addresses": [
+    "Singel 40B",
+    "Singel 40C",
+    "Singel 40D",
+    "Singel 40E",
+    "Singel 40F",
+    "Singel 40G",
+    "Singel 40H",
+    "Singel 40A",
+    "Singel 42C",
+    "Singel 42D",
+    "Singel 42B",
+    "Singel 42A",
+    "Singel 42E",
+    "Singel 42F",
+    "Singel 42G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 40B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000757309"
+    },
+    {
+     "address": "Singel 40C",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000757310"
+    },
+    {
+     "address": "Singel 42C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000758339"
+    },
+    {
+     "address": "Singel 40D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000757345"
+    },
+    {
+     "address": "Singel 40E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000757346"
+    },
+    {
+     "address": "Singel 40F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000757347"
+    },
+    {
+     "address": "Singel 40G",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000757348"
+    },
+    {
+     "address": "Singel 42D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000758493"
+    },
+    {
+     "address": "Singel 42B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000757998"
+    },
+    {
+     "address": "Singel 40H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000757687"
+    },
+    {
+     "address": "Singel 42A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000757688"
+    },
+    {
+     "address": "Singel 42E",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000758954"
+    },
+    {
+     "address": "Singel 42F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000758956"
+    },
+    {
+     "address": "Singel 42G",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000758985"
+    },
+    {
+     "address": "Singel 40A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000959772"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171073",
+   "addresses": [
+    "Singel 38",
+    "Singel 38A",
+    "Singel 38C",
+    "Singel 38B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 38",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000809696"
+    },
+    {
+     "address": "Singel 38A",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012143001"
+    },
+    {
+     "address": "Singel 38C",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012143003"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171080",
+   "addresses": [
+    "Singel 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 34",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000809690"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171074",
+   "addresses": [
+    "Singel 32C",
+    "Singel 32B",
+    "Singel 32A",
+    "Singel 32D",
+    "Singel 32E",
+    "Singel 36A",
+    "Singel 36B",
+    "Singel 36C",
+    "Singel 36D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 32B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001164270"
+    },
+    {
+     "address": "Singel 32A",
+     "use": "woonfunctie",
+     "areaM2": 360,
+     "bagId": "0363010001168943"
+    },
+    {
+     "address": "Singel 32D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001168944"
+    },
+    {
+     "address": "Singel 36A",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010011909640"
+    },
+    {
+     "address": "Singel 36B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010011909641"
+    },
+    {
+     "address": "Singel 36C",
+     "use": "woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010011909642"
+    },
+    {
+     "address": "Singel 36D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011909643"
+    },
+    {
+     "address": "Singel 32E",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012155594"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171081",
+   "addresses": [
+    "Singel 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 30-H",
+     "use": "woonfunctie",
+     "areaM2": 317,
+     "bagId": "0363010000809684"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171111",
+   "addresses": [
+    "Singel 28F",
+    "Singel 28C",
+    "Singel 28E",
+    "Singel 28D",
+    "Singel 28A",
+    "Singel 28B",
+    "Singel 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 28F",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012143213"
+    },
+    {
+     "address": "Singel 28C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012143210"
+    },
+    {
+     "address": "Singel 28E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012143212"
+    },
+    {
+     "address": "Singel 28D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012143211"
+    },
+    {
+     "address": "Singel 28A",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010012143208"
+    },
+    {
+     "address": "Singel 28B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012143209"
+    },
+    {
+     "address": "Singel 28",
+     "use": "woonfunctie",
+     "areaM2": 602,
+     "bagId": "0363010000809680"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179485",
+   "addresses": [
+    "Singel 18",
+    "Singel 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 20",
+     "use": "woonfunctie",
+     "areaM2": 196,
+     "bagId": "0363010000979869"
+    },
+    {
+     "address": "Singel 18",
+     "use": "woonfunctie",
+     "areaM2": 316,
+     "bagId": "0363010001040744"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171101",
+   "addresses": [
+    "Singel 16B",
+    "Singel 16D",
+    "Singel 16E",
+    "Singel 16A",
+    "Singel 16F",
+    "Singel 16G",
+    "Singel 16C",
+    "Singel 22A",
+    "Singel 22B",
+    "Singel 22C",
+    "Singel 22D",
+    "Singel 22E",
+    "Singel 22F",
+    "Singel 22G",
+    "Singel 24A",
+    "Singel 24C",
+    "Singel 26B",
+    "Singel 26A",
+    "Singel 26C",
+    "Singel 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 3",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000596709"
+    },
+    {
+     "address": "Brouwersgracht 5B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000596714"
+    },
+    {
+     "address": "Brouwersgracht 5C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000596715"
+    },
+    {
+     "address": "Brouwersgracht 5D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000596716"
+    },
+    {
+     "address": "Brouwersgracht 5E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000596717"
+    },
+    {
+     "address": "Brouwersgracht 5F",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000596718"
+    },
+    {
+     "address": "Brouwersgracht 5G",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000596719"
+    },
+    {
+     "address": "Brouwersgracht 5H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000596720"
+    },
+    {
+     "address": "Singel 16B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000809655"
+    },
+    {
+     "address": "Singel 16D",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000809657"
+    },
+    {
+     "address": "Singel 16E",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000809658"
+    },
+    {
+     "address": "Singel 22A",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000809661"
+    },
+    {
+     "address": "Singel 22B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000809662"
+    },
+    {
+     "address": "Singel 22C",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000809663"
+    },
+    {
+     "address": "Singel 22D",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000809664"
+    },
+    {
+     "address": "Singel 22E",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000809665"
+    },
+    {
+     "address": "Singel 22F",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000809666"
+    },
+    {
+     "address": "Singel 22G",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000809673"
+    },
+    {
+     "address": "Singel 26B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000809677"
+    },
+    {
+     "address": "Brouwersgracht 5A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000941179"
+    },
+    {
+     "address": "Singel 16A",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000941180"
+    },
+    {
+     "address": "Singel 16F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001022615"
+    },
+    {
+     "address": "Singel 26A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010011156827"
+    },
+    {
+     "address": "Singel 16G",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012061362"
+    },
+    {
+     "address": "Singel 24A",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012061363"
+    },
+    {
+     "address": "Singel 24C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012061364"
+    },
+    {
+     "address": "Singel 26C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012061366"
+    },
+    {
+     "address": "Singel 26D",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010012061369"
+    },
+    {
+     "address": "Brouwersgracht 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012061371"
+    },
+    {
+     "address": "Singel 16C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000809656"
+    }
+   ],
+   "units": 30,
+   "osm": []
+  }
+ ]
+}

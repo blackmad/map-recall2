@@ -1,0 +1,191 @@
+{
+ "street": "Wijde Heisteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177381",
+   "addresses": [
+    "Wijde Heisteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Heisteeg 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000937775"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722191360,
+     "lngLat": [
+      4.887352,
+      52.3687089
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1-H",
+      "addr:postcode": "1016AS",
+      "addr:street": "Wijde Heisteeg",
+      "amenity": "fast_food",
+      "check_date": "2025-12-05",
+      "cuisine": "lebanese",
+      "drive_through": "no",
+      "name": "The Lebanese Sajeria",
+      "opening_hours": "Mo-Su 11:30-20:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 737 3386",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://thesajeria.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171816",
+   "addresses": [
+    "Wijde Heisteeg 3",
+    "Wijde Heisteeg 5",
+    "Wijde Heisteeg 5A",
+    "Wijde Heisteeg 5B",
+    "Wijde Heisteeg 5C",
+    "Wijde Heisteeg 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Heisteeg 3",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001044831"
+    },
+    {
+     "address": "Wijde Heisteeg 5",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001044854"
+    },
+    {
+     "address": "Wijde Heisteeg 5A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010003701846"
+    },
+    {
+     "address": "Wijde Heisteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003701847"
+    },
+    {
+     "address": "Wijde Heisteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010003701848"
+    },
+    {
+     "address": "Wijde Heisteeg 5D",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010003701849"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176596",
+   "addresses": [
+    "Wijde Heisteeg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Heisteeg 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000868632"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176658",
+   "addresses": [
+    "Wijde Heisteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Heisteeg 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000868636"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 408141236,
+     "lngLat": [
+      4.8869688,
+      52.3687218
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2024-05-11",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 438101666,
+     "lngLat": [
+      4.8870891,
+      52.3687205
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2009-07-09",
+      "cuisine": "coffee_shop",
+      "name": "Dutch Flowers Coffee Shop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5758190723,
+     "lngLat": [
+      4.8870966,
+      52.3687346
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Amsterdam cheese company",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

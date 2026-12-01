@@ -1,0 +1,331 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012247986",
+   "addresses": [
+    "Keizersgracht 359",
+    "Keizersgracht 361A",
+    "Keizersgracht 361B",
+    "Keizersgracht 361C",
+    "Keizersgracht 361D",
+    "Keizersgracht 361E",
+    "Keizersgracht 361F",
+    "Keizersgracht 361G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 27",
+     "use": "winkelfunctie",
+     "areaM2": 310,
+     "bagId": "0363010000980532"
+    },
+    {
+     "address": "Huidenstraat 29",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000980540"
+    },
+    {
+     "address": "Keizersgracht 359",
+     "use": "winkelfunctie",
+     "areaM2": 461,
+     "bagId": "0363010000980542"
+    },
+    {
+     "address": "Keizersgracht 361A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000980548"
+    },
+    {
+     "address": "Keizersgracht 361B",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000980551"
+    },
+    {
+     "address": "Keizersgracht 361C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000980552"
+    },
+    {
+     "address": "Keizersgracht 361D",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000980561"
+    },
+    {
+     "address": "Keizersgracht 361E",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000980562"
+    },
+    {
+     "address": "Keizersgracht 361F",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000980563"
+    },
+    {
+     "address": "Keizersgracht 361G",
+     "use": "woonfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000980564"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11075303057,
+     "lngLat": [
+      4.8849327,
+      52.3687756
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "359-361",
+      "addr:postcode": "1016EJ",
+      "addr:street": "Keizersgracht",
+      "check_date": "2025-10-03",
+      "name": "free people",
+      "opening_hours": "Mo,Su 11:00-18:00; Tu-Sa 10:00-18:00",
+      "shop": "clothes",
+      "website": "https://www.freepeople.com/stores/amsterdam",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12085507069,
+     "lngLat": [
+      4.8848715,
+      52.3688237
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169501",
+   "addresses": [
+    "Keizersgracht 363",
+    "Keizersgracht 365A",
+    "Keizersgracht 365B",
+    "Keizersgracht 365C",
+    "Keizersgracht 365D",
+    "Keizersgracht 365E",
+    "Keizersgracht 365F",
+    "Keizersgracht 365G",
+    "Keizersgracht 365H",
+    "Keizersgracht 365K",
+    "Keizersgracht 367A",
+    "Keizersgracht 367B",
+    "Keizersgracht 367C",
+    "Keizersgracht 367D",
+    "Keizersgracht 367E",
+    "Keizersgracht 367F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 363",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000980570"
+    },
+    {
+     "address": "Keizersgracht 365A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000980572"
+    },
+    {
+     "address": "Keizersgracht 365B",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010000980574"
+    },
+    {
+     "address": "Keizersgracht 365C",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000980576"
+    },
+    {
+     "address": "Keizersgracht 365D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000980577"
+    },
+    {
+     "address": "Keizersgracht 365E",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000980579"
+    },
+    {
+     "address": "Keizersgracht 365F",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000980581"
+    },
+    {
+     "address": "Keizersgracht 365G",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000980582"
+    },
+    {
+     "address": "Keizersgracht 365H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000980584"
+    },
+    {
+     "address": "Keizersgracht 365K",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000980585"
+    },
+    {
+     "address": "Keizersgracht 367A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000980586"
+    },
+    {
+     "address": "Keizersgracht 367B",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000980587"
+    },
+    {
+     "address": "Keizersgracht 367C",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000980588"
+    },
+    {
+     "address": "Keizersgracht 367D",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000980589"
+    },
+    {
+     "address": "Keizersgracht 367E",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000980591"
+    },
+    {
+     "address": "Keizersgracht 367F",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000980592"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253947",
+   "addresses": [
+    "Keizersgracht 369A",
+    "Keizersgracht 369B",
+    "Keizersgracht 369C",
+    "Keizersgracht 369D",
+    "Keizersgracht 369E",
+    "Keizersgracht 371A",
+    "Keizersgracht 371B",
+    "Keizersgracht 371C",
+    "Keizersgracht 371D",
+    "Keizersgracht 371E",
+    "Keizersgracht 371F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 369A",
+     "use": "woonfunctie",
+     "areaM2": 244,
+     "bagId": "0363010000980602"
+    },
+    {
+     "address": "Keizersgracht 369B",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000980605"
+    },
+    {
+     "address": "Keizersgracht 369C",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000980611"
+    },
+    {
+     "address": "Keizersgracht 369D",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000980614"
+    },
+    {
+     "address": "Keizersgracht 369E",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000980616"
+    },
+    {
+     "address": "Keizersgracht 371A",
+     "use": "woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010000980617"
+    },
+    {
+     "address": "Keizersgracht 371B",
+     "use": "woonfunctie",
+     "areaM2": 266,
+     "bagId": "0363010000980618"
+    },
+    {
+     "address": "Keizersgracht 371C",
+     "use": "woonfunctie",
+     "areaM2": 284,
+     "bagId": "0363010000980619"
+    },
+    {
+     "address": "Keizersgracht 371D",
+     "use": "woonfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000980620"
+    },
+    {
+     "address": "Keizersgracht 371E",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000980623"
+    },
+    {
+     "address": "Keizersgracht 371F",
+     "use": "woonfunctie",
+     "areaM2": 284,
+     "bagId": "0363010000980638"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,525 @@
+{
+ "street": "Oude Waal",
+ "seed": "0363100012183031",
+ "members": [
+  "0363100012181792",
+  "0363100012183029",
+  "0363100012183031"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181792 (face continues: 171766 171842 171910 171911 171909 171843 171752 171753 181791)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165750",
+   "reason": "frontage 72.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012170448",
+   "reason": "frontage 93.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171481",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012171482",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012171487",
+   "reason": "frontage 98.2 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171488",
+   "reason": "frontage 94.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171489",
+   "reason": "frontage 90.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171490",
+   "reason": "frontage 101.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171491",
+   "reason": "frontage 98.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171492",
+   "reason": "frontage 102.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171697",
+   "reason": "frontage 91.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171754",
+   "reason": "frontage 56.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171755",
+   "reason": "frontage 63.7 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171756",
+   "reason": "frontage 80.2 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171757",
+   "reason": "frontage 86.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171758",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012171759",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012171761",
+   "reason": "frontage 92.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171763",
+   "reason": "frontage 74.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171764",
+   "reason": "frontage 80.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171765",
+   "reason": "frontage 69.3 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171912",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012181769",
+   "reason": "frontage 85.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181774",
+   "reason": "frontage 45.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181775",
+   "reason": "frontage 51.3 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181776",
+   "reason": "frontage 55.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181777",
+   "reason": "frontage 51.2 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181778",
+   "reason": "frontage 43.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181779",
+   "reason": "frontage 48.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181780",
+   "reason": "frontage 51.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181781",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012181782",
+   "reason": "frontage 39.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181783",
+   "reason": "frontage 74.3 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171478",
+   "reason": "frontage 108.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171480",
+   "reason": "frontage 100.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171483",
+   "reason": "frontage 79.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171484",
+   "reason": "frontage 109.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171698",
+   "reason": "sightline to Oude Waal crosses 0363100012171909"
+  },
+  {
+   "pandId": "0363100012171699",
+   "reason": "frontage 64.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171751",
+   "reason": "sightline to Oude Waal crosses 0363100012181792"
+  },
+  {
+   "pandId": "0363100012171760",
+   "reason": "frontage 52.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012171767",
+   "reason": "sightline to Oude Waal crosses 0363100012171910"
+  },
+  {
+   "pandId": "0363100012182110",
+   "reason": "sightline to Oude Waal crosses 0363100012182115"
+  },
+  {
+   "pandId": "0363100012182155",
+   "reason": "sightline to Oude Waal crosses 0363100012182115"
+  },
+  {
+   "pandId": "0363100012182156",
+   "reason": "sightline to Oude Waal crosses 0363100012182115"
+  },
+  {
+   "pandId": "0363100012182161",
+   "reason": "frontage 72.7 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182162",
+   "reason": "frontage 72.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182163",
+   "reason": "frontage 72.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181784",
+   "reason": "frontage 70.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181785",
+   "reason": "frontage 74.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181786",
+   "reason": "frontage 70.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181787",
+   "reason": "frontage 34.2 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181788",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012181789",
+   "reason": "sightline to Oude Waal crosses 0363100012183032"
+  },
+  {
+   "pandId": "0363100012181790",
+   "reason": "sightline to Oude Waal crosses 0363100012181789"
+  },
+  {
+   "pandId": "0363100012181796",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012181797",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012182188",
+   "reason": "frontage 78.7 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182250",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012182251",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012182407",
+   "reason": "frontage 90.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182408",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012182409",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012182410",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012181793",
+   "reason": "frontage 52.3 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181794",
+   "reason": "frontage 45.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181809",
+   "reason": "frontage 106.2 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012181810",
+   "reason": "frontage 117.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182157",
+   "reason": "frontage 32.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182159",
+   "reason": "sightline to Oude Waal crosses 0363100012182107"
+  },
+  {
+   "pandId": "0363100012182160",
+   "reason": "sightline to Oude Waal crosses 0363100012182107"
+  },
+  {
+   "pandId": "0363100012182300",
+   "reason": "frontage 122.7 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182799",
+   "reason": "frontage 99.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182800",
+   "reason": "frontage 57.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182801",
+   "reason": "frontage 57.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182867",
+   "reason": "frontage 57.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182868",
+   "reason": "frontage 57.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182869",
+   "reason": "frontage 62.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182870",
+   "reason": "frontage 57.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182871",
+   "reason": "frontage 62.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182872",
+   "reason": "frontage 64.3 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182873",
+   "reason": "frontage 62.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182962",
+   "reason": "frontage 99.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182978",
+   "reason": "sightline to Oude Waal crosses 0363100012183030"
+  },
+  {
+   "pandId": "0363100012182979",
+   "reason": "frontage 55.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182980",
+   "reason": "frontage 39.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183030",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012183032",
+   "reason": "sightline to Oude Waal crosses 0363100012571669"
+  },
+  {
+   "pandId": "0363100012183033",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012183098",
+   "reason": "frontage 91.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183099",
+   "reason": "frontage 88.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183100",
+   "reason": "frontage 84.4 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183101",
+   "reason": "frontage 81.5 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183102",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012183103",
+   "reason": "frontage 74.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183104",
+   "reason": "frontage 95.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183105",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "frontage 99.6 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183107",
+   "reason": "frontage 96.3 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012183108",
+   "reason": "frontage 86.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012238836",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012244270",
+   "reason": "frontage 74.0 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012571648",
+   "reason": "frontage 94.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012571664",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012571665",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012571666",
+   "reason": "frontage 35.7 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012571667",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012571668",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012571670",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012571671",
+   "reason": "no frontage on Oude Waal: No footprint edge faces Oude Waal"
+  },
+  {
+   "pandId": "0363100012182970",
+   "reason": "frontage 99.1 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182974",
+   "reason": "frontage 64.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012182976",
+   "reason": "frontage 97.8 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012241718",
+   "reason": "frontage 57.9 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012254544",
+   "reason": "frontage 57.7 m from Oude Waal"
+  },
+  {
+   "pandId": "0363100012571669",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181792",
+   "alongM": -18.16,
+   "widthM": 5.8,
+   "eavesM": 16.22,
+   "roofMaxM": 16.25,
+   "storeys3dbag": 5,
+   "builtYear": 1724,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183029",
+   "alongM": -10.68,
+   "widthM": 9.16,
+   "eavesM": 11.14,
+   "roofMaxM": 15.65,
+   "storeys3dbag": 5,
+   "builtYear": 1760,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183031",
+   "alongM": 0,
+   "widthM": 12.21,
+   "eavesM": 15.26,
+   "roofMaxM": 15.28,
+   "storeys3dbag": 5,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167497",
+   "addresses": [
+    "Singel 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 108",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000809833"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10804565709,
+     "lngLat": [
+      4.8910908,
+      52.3765557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108",
+      "addr:postcode": "1015AD",
+      "addr:street": "Singel",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Huisartsen Robbers & Zwiers",
+      "website": "https://zwiero.praktijkinfo.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179596",
+   "addresses": [
+    "Singel 106A",
+    "Singel 106B",
+    "Singel 106D",
+    "Singel 106E",
+    "Singel 106F",
+    "Singel 106G",
+    "Singel 106C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 106A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 252,
+     "bagId": "0363010001041361"
+    },
+    {
+     "address": "Singel 106D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012062227"
+    },
+    {
+     "address": "Singel 106E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012062228"
+    },
+    {
+     "address": "Singel 106F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012062229"
+    },
+    {
+     "address": "Singel 106G",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012062230"
+    },
+    {
+     "address": "Singel 106C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012062226"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179597",
+   "addresses": [
+    "Singel 104",
+    "Singel 104B",
+    "Singel 104A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 104",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809820"
+    },
+    {
+     "address": "Singel 104B",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012061170"
+    },
+    {
+     "address": "Singel 104A",
+     "use": "kantoorfunctie",
+     "areaM2": 215,
+     "bagId": "0363010012061169"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179039",
+   "addresses": [
+    "Singel 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 102-H",
+     "use": "kantoorfunctie",
+     "areaM2": 301,
+     "bagId": "0363010000809814"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179598",
+   "addresses": [
+    "Singel 100B",
+    "Singel 100C",
+    "Singel 100D",
+    "Singel 100E",
+    "Singel 100A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 100B",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010001040749"
+    },
+    {
+     "address": "Singel 100C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001040750"
+    },
+    {
+     "address": "Singel 100D",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001040752"
+    },
+    {
+     "address": "Singel 100E",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001040753"
+    },
+    {
+     "address": "Singel 100A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001040747"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179599",
+   "addresses": [
+    "Singel 98A",
+    "Singel 98B",
+    "Singel 98C",
+    "Singel 98D",
+    "Singel 98E",
+    "Singel 98F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 98A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001042131"
+    },
+    {
+     "address": "Singel 98B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001042132"
+    },
+    {
+     "address": "Singel 98C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001042133"
+    },
+    {
+     "address": "Singel 98D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001042134"
+    },
+    {
+     "address": "Singel 98E",
+     "use": "woonfunctie",
+     "areaM2": 206,
+     "bagId": "0363010001042135"
+    },
+    {
+     "address": "Singel 98F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001042136"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179595",
+   "addresses": [
+    "Singel 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 96",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000809805"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179040",
+   "addresses": [
+    "Singel 94A",
+    "Singel 94B",
+    "Singel 94D",
+    "Singel 94C",
+    "Singel 94E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000947767"
+    },
+    {
+     "address": "Langestraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000947768"
+    },
+    {
+     "address": "Langestraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000947769"
+    },
+    {
+     "address": "Singel 94A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000960316"
+    },
+    {
+     "address": "Singel 94B",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000960317"
+    },
+    {
+     "address": "Singel 94D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000960319"
+    },
+    {
+     "address": "Singel 94C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001019573"
+    },
+    {
+     "address": "Singel 94E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001019574"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179041",
+   "addresses": [
+    "Singel 92B",
+    "Singel 92C",
+    "Singel 92D",
+    "Singel 92E",
+    "Singel 92F",
+    "Singel 92A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 92B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000875086"
+    },
+    {
+     "address": "Singel 92C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000954003"
+    },
+    {
+     "address": "Singel 92D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000954004"
+    },
+    {
+     "address": "Singel 92E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000954005"
+    },
+    {
+     "address": "Singel 92F",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000954006"
+    },
+    {
+     "address": "Langestraat 51",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954007"
+    },
+    {
+     "address": "Singel 92A",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000954000"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253925",
+   "addresses": [
+    "Singel 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 90",
+     "use": "woonfunctie",
+     "areaM2": 373,
+     "bagId": "0363010001029822"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167931",
+   "addresses": [
+    "Singel 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 88-H",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000809797"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167991",
+   "addresses": [
+    "Singel 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 86",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000809792"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167992",
+   "addresses": [
+    "Singel 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 84-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000809788"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

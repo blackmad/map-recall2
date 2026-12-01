@@ -1,0 +1,71 @@
+{
+ "street": "Molenpad",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174768",
+   "addresses": [
+    "Molenpad 1",
+    "Molenpad 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 19,
+     "bagId": "0363010000745265"
+    },
+    {
+     "address": "Molenpad 5",
+     "use": "kantoorfunctie",
+     "areaM2": 750,
+     "bagId": "0363010001975846"
+    },
+    {
+     "address": "Leidsegracht 38",
+     "use": "kantoorfunctie",
+     "areaM2": 806,
+     "bagId": "0363010001975845"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174763",
+   "addresses": [
+    "Molenpad 9",
+    "Molenpad 9A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 9-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000745272"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174766",
+   "addresses": [
+    "Molenpad 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012077496"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

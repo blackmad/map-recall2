@@ -1,0 +1,153 @@
+{
+ "street": "Montelbaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182155",
+   "addresses": [
+    "Montelbaanstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000746165"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182156",
+   "addresses": [
+    "Montelbaanstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000746169"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182110",
+   "addresses": [
+    "Montelbaanstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000746173"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182116",
+   "addresses": [
+    "Montelbaanstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000746178"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182145",
+   "addresses": [
+    "Montelbaanstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000746182"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182144",
+   "addresses": [
+    "Montelbaanstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000746186"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182149",
+   "addresses": [
+    "Montelbaanstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000746192"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182148",
+   "addresses": [
+    "Montelbaanstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Montelbaanstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000746196"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182153",
+   "addresses": [
+    "Montelbaanstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 69",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000788778"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

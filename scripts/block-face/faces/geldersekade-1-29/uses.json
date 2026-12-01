@@ -1,0 +1,368 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182599",
+   "addresses": [
+    "Geldersekade 1B",
+    "Geldersekade 1C",
+    "Geldersekade 1D",
+    "Geldersekade 1E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 96",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000783113"
+    },
+    {
+     "address": "Geldersekade 1B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001955688"
+    },
+    {
+     "address": "Geldersekade 1C",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001955689"
+    },
+    {
+     "address": "Geldersekade 1D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001955690"
+    },
+    {
+     "address": "Geldersekade 1E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001955691"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5551547676,
+     "lngLat": [
+      4.9026438,
+      52.375993
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2026-03-31",
+      "email": "info@steakhouselagouch.nl",
+      "name": "La Gouch",
+      "phone": "+31 20 620 5676",
+      "website": "http://steakhouselagouch.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182598",
+   "addresses": [
+    "Geldersekade 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 3-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000642523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182596",
+   "addresses": [
+    "Geldersekade 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000642528"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171923",
+   "addresses": [
+    "Geldersekade 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 7-H",
+     "use": "industriefunctie",
+     "areaM2": 94,
+     "bagId": "0363010000642543"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171924",
+   "addresses": [
+    "Geldersekade 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 9-H",
+     "use": "industriefunctie",
+     "areaM2": 138,
+     "bagId": "0363010000642548"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171917",
+   "addresses": [
+    "Geldersekade 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000642563"
+    },
+    {
+     "address": "Geldersekade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012087708"
+    },
+    {
+     "address": "Geldersekade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012131451"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182263",
+   "addresses": [
+    "Geldersekade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 13-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000642574"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182262",
+   "addresses": [
+    "Geldersekade 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 15",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000642580"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182437",
+   "addresses": [
+    "Geldersekade 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000642582"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182442",
+   "addresses": [
+    "Geldersekade 19B",
+    "Geldersekade 19C",
+    "Geldersekade 19D",
+    "Geldersekade 19E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 19B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001044263"
+    },
+    {
+     "address": "Geldersekade 19C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001044264"
+    },
+    {
+     "address": "Geldersekade 19D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001044265"
+    },
+    {
+     "address": "Geldersekade 19E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001044266"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182261",
+   "addresses": [
+    "Geldersekade 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 21",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000810163"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182259",
+   "addresses": [
+    "Geldersekade 23",
+    "Geldersekade 25A",
+    "Geldersekade 25B",
+    "Geldersekade 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 23",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000642591"
+    },
+    {
+     "address": "Geldersekade 25A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000642592"
+    },
+    {
+     "address": "Geldersekade 25B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000642593"
+    },
+    {
+     "address": "Geldersekade 25C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000642594"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182260",
+   "addresses": [
+    "Geldersekade 27A",
+    "Geldersekade 27B",
+    "Geldersekade 27C",
+    "Geldersekade 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 27A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000642595"
+    },
+    {
+     "address": "Geldersekade 27B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000642596"
+    },
+    {
+     "address": "Geldersekade 27C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000642597"
+    },
+    {
+     "address": "Geldersekade 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000642598"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725794732,
+     "lngLat": [
+      4.9024018,
+      52.3754586
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1011EJ",
+      "addr:street": "Geldersekade",
+      "amenity": "restaurant",
+      "name": "Restaurant Lastage",
+      "name:it": "Lastage",
+      "opening_hours": "We-Su 18:30-00:00",
+      "phone": "+31 20 737 0811",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantlastage.nl",
+      "wikidata": "Q3125913",
+      "wikipedia": "nl:Lastage (restaurant)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

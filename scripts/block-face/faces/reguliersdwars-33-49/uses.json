@@ -1,0 +1,459 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175560",
+   "addresses": [
+    "Reguliersdwarsstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 33-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000789112"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914014,
+     "lngLat": [
+      4.8904724,
+      52.3665128
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33-H",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "check_date": "2025-03-15",
+      "contact:facebook": "elencantohairsalonamsterdam",
+      "contact:instagram": "elencanto_secretvillage",
+      "email": "elencantohairsalon@hotmail.com",
+      "internet_access": "wlan",
+      "name": "El Encanto",
+      "phone": "+31 20 331 9142",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.elencantohairsalon.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168478",
+   "addresses": [
+    "Reguliersdwarsstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 175,
+     "bagId": "0363010003684183"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914020,
+     "lngLat": [
+      4.8905627,
+      52.3665075
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "chinese",
+      "indoor_seating": "yes",
+      "name": "Sichuan Food",
+      "name:en": "Sichuan Food",
+      "opening_hours": "Mo-Su 18:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 626 9327",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://sichuanfood.nl",
+      "wheelchair": "limited",
+      "wikidata": "Q7507429",
+      "wikipedia": "nl:Sichuan Food"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175561",
+   "addresses": [
+    "Reguliersdwarsstraat 37",
+    "Reguliersdwarsstraat 37A",
+    "Reguliersdwarsstraat 37B",
+    "Reguliersdwarsstraat 37C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 37",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 302,
+     "bagId": "0363010000984393"
+    },
+    {
+     "address": "Reguliersdwarsstraat 37A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 129,
+     "bagId": "0363010012110086"
+    },
+    {
+     "address": "Reguliersdwarsstraat 37B",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012110087"
+    },
+    {
+     "address": "Reguliersdwarsstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012110088"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741885589,
+     "lngLat": [
+      4.8906805,
+      52.3664942
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "cafe",
+      "check_date": "2025-02-12",
+      "contact:email": "info@dukeoftokyo.com",
+      "contact:instagram": "https://www.instagram.com/dukeoftokyo/",
+      "cuisine": "japanese",
+      "indoor_seating": "yes",
+      "karaoke": "yes",
+      "name": "Duke of Tokyo",
+      "note": "Adres bestaat niet meer volgens de BAG, wordt wel gebruikt door het bedrijf.",
+      "old_name": "April",
+      "opening_hours": "Mo-Sa 11:00-18:00; Tu off; Su 11:00-17:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.dukeoftokyo.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175562",
+   "addresses": [
+    "Reguliersdwarsstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000789125"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914024,
+     "lngLat": [
+      4.8907613,
+      52.3664758
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39-H",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "name": "Artem Bodywear",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.artembodywear.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175559",
+   "addresses": [
+    "Reguliersdwarsstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 41",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000789130"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914039,
+     "lngLat": [
+      4.8908277,
+      52.3664654
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "bar",
+      "brewery": "Heineken",
+      "check_date": "2025-02-13",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "Bar BLEND",
+      "opening_hours": "Mo-Th,Su 14:00-03:00; Fr-Sa 14:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://barblend.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175552",
+   "addresses": [
+    "Reguliersdwarsstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 43-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000789131"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914053,
+     "lngLat": [
+      4.8909303,
+      52.3664597
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43-H",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "bar": "yes",
+      "changing_table": "no",
+      "check_date": "2025-02-13",
+      "contact:facebook": "https://www.facebook.com/detabookantine/",
+      "contact:instagram": "https://www.instagram.com/detabookantine",
+      "delivery": "no",
+      "drive_through": "no",
+      "email": "detabookantine@icloud.com",
+      "highchair": "no",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Taboo Kantine",
+      "name:nl": "De Taboo Kantine",
+      "opening_hours": "Mo off; Tu 16:00-22:00; We-Su 16:00-24:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 6 87863444",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "no",
+      "toilets": "yes",
+      "website": "https://taboobar.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175551",
+   "addresses": [
+    "Reguliersdwarsstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 45-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000873133"
+    },
+    {
+     "address": "Reguliersdwarsstraat 45-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000943755"
+    },
+    {
+     "address": "Reguliersdwarsstraat 45-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000968585"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741906682,
+     "lngLat": [
+      4.8909886,
+      52.3664557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "pub",
+      "brewery": "Heineken",
+      "check_date": "2025-02-13",
+      "contact:facebook": "https://www.facebook.com/taboobar.amsterdam/",
+      "contact:instagram": "https://www.instagram.com/taboo.amsterdam",
+      "description": "Gay bar, heavy reds and retro wallpaper, large tv screens",
+      "indoor_seating": "yes",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "Taboo",
+      "opening_hours": "Mo-Th,Su 16:00-03:00; Fr-Sa 16:00-04:00",
+      "outdoor_seating": "yes",
+      "payment:american_express": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 6 8786 3444",
+      "smoking": "outdoor",
+      "website": "https://taboo-bar-amsterdam.jimdosite.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175804",
+   "addresses": [
+    "Reguliersdwarsstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 47-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000788640"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175805",
+   "addresses": [
+    "Reguliersdwarsstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 195,
+     "bagId": "0363010012062410"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914141,
+     "lngLat": [
+      4.8911575,
+      52.3664161
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-H",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "source": "BAG, local knowledge",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13951051301,
+     "lngLat": [
+      4.8912631,
+      52.3664007
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2026-06-19",
+      "name": "The Italian Fast Food"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176464",
+   "addresses": [
+    "Leidsegracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 1",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000721156"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176462",
+   "addresses": [
+    "Leidsegracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 3",
+     "use": "kantoorfunctie",
+     "areaM2": 490,
+     "bagId": "0363010000701644"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176525",
+   "addresses": [
+    "Leidsegracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 5",
+     "use": "woonfunctie",
+     "areaM2": 358,
+     "bagId": "0363010000721162"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176467",
+   "addresses": [
+    "Leidsegracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 7",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000721165"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176466",
+   "addresses": [
+    "Leidsegracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 9",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000701645"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176458",
+   "addresses": [
+    "Leidsegracht 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 11",
+     "use": "woonfunctie",
+     "areaM2": 339,
+     "bagId": "0363010000721166"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176470",
+   "addresses": [
+    "Leidsegracht 13",
+    "Leidsegracht 13B",
+    "Leidsegracht 13A",
+    "Leidsegracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 13",
+     "use": "kantoorfunctie",
+     "areaM2": 212,
+     "bagId": "0363010003702441"
+    },
+    {
+     "address": "Leidsegracht 13B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012094659"
+    },
+    {
+     "address": "Leidsegracht 13A",
+     "use": "kantoorfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012094660"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169436",
+   "addresses": [
+    "Leidsegracht 17",
+    "Leidsegracht 17A",
+    "Leidsegracht 17B",
+    "Leidsegracht 17C",
+    "Leidsegracht 17D",
+    "Leidsegracht 17E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 17",
+     "use": "kantoorfunctie",
+     "areaM2": 441,
+     "bagId": "0363010000721194"
+    },
+    {
+     "address": "Leidsegracht 17A",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012099918"
+    },
+    {
+     "address": "Leidsegracht 17B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012099919"
+    },
+    {
+     "address": "Leidsegracht 17C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012099920"
+    },
+    {
+     "address": "Leidsegracht 17D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012099921"
+    },
+    {
+     "address": "Leidsegracht 17E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012118637"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169248",
+   "addresses": [
+    "Leidsegracht 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 19",
+     "use": "kantoorfunctie",
+     "areaM2": 418,
+     "bagId": "0363010000721195"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172287",
+   "addresses": [
+    "Leidsegracht 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 21",
+     "use": "kantoorfunctie",
+     "areaM2": 455,
+     "bagId": "0363010000721197"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172226",
+   "addresses": [
+    "Leidsegracht 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 23",
+     "use": "woonfunctie",
+     "areaM2": 214,
+     "bagId": "0363010000721201"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172275",
+   "addresses": [
+    "Leidsegracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 25",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000721203"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172227",
+   "addresses": [
+    "Leidsegracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 27",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000721205"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12160350357,
+     "lngLat": [
+      4.8852611,
+      52.3668481
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10213",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  }
+ ]
+}

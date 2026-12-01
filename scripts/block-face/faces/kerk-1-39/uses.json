@@ -1,0 +1,584 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174676",
+   "addresses": [
+    "Kerkstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000702609"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174677",
+   "addresses": [
+    "Kerkstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000702612"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174675",
+   "addresses": [
+    "Kerkstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000702617"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169246",
+   "addresses": [
+    "Kerkstraat 7",
+    "Kerkstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000701405"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169244",
+   "addresses": [
+    "Kerkstraat 11",
+    "Kerkstraat 11A",
+    "Kerkstraat 11B",
+    "Kerkstraat 11C",
+    "Kerkstraat 11D",
+    "Kerkstraat 11E",
+    "Kerkstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000702621"
+    },
+    {
+     "address": "Kerkstraat 11-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000702622"
+    },
+    {
+     "address": "Kerkstraat 13-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965653"
+    },
+    {
+     "address": "Kerkstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012093072"
+    },
+    {
+     "address": "Kerkstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012093073"
+    },
+    {
+     "address": "Kerkstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012093074"
+    },
+    {
+     "address": "Kerkstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012093075"
+    },
+    {
+     "address": "Kerkstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012093076"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172221",
+   "addresses": [
+    "Kerkstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000702625"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172220",
+   "addresses": [
+    "Kerkstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000702626"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172219",
+   "addresses": [
+    "Kerkstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 19-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000702628"
+    },
+    {
+     "address": "Kerkstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000702627"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172214",
+   "addresses": [
+    "Kerkstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 91,
+     "bagId": "0363010000702634"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172213",
+   "addresses": [
+    "Kerkstraat 23A",
+    "Kerkstraat 23B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 23A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 435,
+     "bagId": "0363010001032821"
+    },
+    {
+     "address": "Kerkstraat 23B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001032822"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2469808934,
+     "lngLat": [
+      4.8846641,
+      52.3659344
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "20",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172212",
+   "addresses": [
+    "Kerkstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 25",
+     "use": "logiesfunctie",
+     "areaM2": 558,
+     "bagId": "0363010000702650"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169242",
+   "addresses": [
+    "Kerkstraat 27A",
+    "Kerkstraat 27B",
+    "Kerkstraat 27C",
+    "Kerkstraat 27D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 27A",
+     "use": "industriefunctie",
+     "areaM2": 38,
+     "bagId": "0363010000702655"
+    },
+    {
+     "address": "Kerkstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001044961"
+    },
+    {
+     "address": "Kerkstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001044962"
+    },
+    {
+     "address": "Kerkstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001044963"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10784742407,
+     "lngLat": [
+      4.8849489,
+      52.3657947
+     ],
+     "tags": {
+      "amenity": "bicycle_rental",
+      "bicycle_rental": "shop",
+      "fee": "yes",
+      "name": "A-Bike Rental & Tours - Leidseplein",
+      "opening_hours": "Mo-Th 09:00-17:00; Fr-Su 09:00-18:00",
+      "payment:american_express": "yes",
+      "payment:apple_pay": "yes",
+      "payment:bank_card": "yes",
+      "payment:cash": "yes",
+      "payment:google_pay": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "shop": "rental",
+      "website": "https://a-bike.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169241",
+   "addresses": [
+    "Kerkstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 29-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000702661"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169103",
+   "addresses": [
+    "Kerkstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 33-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000702670"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169102",
+   "addresses": [
+    "Kerkstraat 35",
+    "Kerkstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 35-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000702671"
+    },
+    {
+     "address": "Kerkstraat 37",
+     "use": "logiesfunctie",
+     "areaM2": 217,
+     "bagId": "0363010000702674"
+    },
+    {
+     "address": "Kerkstraat 35-2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000961086"
+    },
+    {
+     "address": "Leidsestraat 54",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 341,
+     "bagId": "0363010000721736"
+    },
+    {
+     "address": "Leidsestraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012595023"
+    },
+    {
+     "address": "Leidsestraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012595022"
+    },
+    {
+     "address": "Leidsestraat 54",
+     "use": "winkelfunctie",
+     "areaM2": 189,
+     "bagId": "0363010012595021"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 644928951,
+     "lngLat": [
+      4.885566,
+      52.3656368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "54",
+      "addr:postcode": "1017PC",
+      "addr:street": "Leidsestraat",
+      "brand": "Holland & Barrett",
+      "brand:website": "https://www.hollandandbarrett.nl/",
+      "brand:wikidata": "Q5880870",
+      "brand:wikipedia": "nl:Holland & Barrett",
+      "check_date": "2023-07-29",
+      "name": "Holland & Barrett",
+      "opening_hours": "Mo 11:00-19:00; Tu-We,Fr-Sa 10:00-19:00; Th 10:00-21:00; Su 12:00-18:00",
+      "phone": "+31 20 888 5031",
+      "shop": "health_food",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2415141771,
+     "lngLat": [
+      4.8852135,
+      52.3656442
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "37",
+      "addr:postcode": "1017GB",
+      "addr:street": "Kerkstraat",
+      "check_date": "2025-12-29",
+      "fax": "+31 20 627 0164",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Golden Bear",
+      "phone": "+31 20 624 4785",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "http://www.goldenbear.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172445",
+   "addresses": [
+    "Kerkstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 39",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000702679"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938504,
+     "lngLat": [
+      4.8852579,
+      52.3656175
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1017GB",
+      "addr:street": "Kerkstraat",
+      "check_date": "2025-12-29",
+      "check_date:opening_hours": "2025-12-29",
+      "name": "Dolphins Coffeeshop",
+      "opening_hours": "08:00-01:00",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172454",
+   "addresses": [
+    "Kerkstraat 39K",
+    "Kerkstraat 39L",
+    "Kerkstraat 39N",
+    "Kerkstraat 39M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 62-H",
+     "use": "winkelfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001038904"
+    },
+    {
+     "address": "Leidsestraat 62",
+     "use": "winkelfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012113892"
+    },
+    {
+     "address": "Kerkstraat 39K",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012113893"
+    },
+    {
+     "address": "Kerkstraat 39L",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012113894"
+    },
+    {
+     "address": "Kerkstraat 39N",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012113895"
+    },
+    {
+     "address": "Kerkstraat 39M",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012113896"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12590263410,
+     "lngLat": [
+      4.8853745,
+      52.3655388
+     ],
+     "tags": {
+      "check_date": "2025-01-04",
+      "name": "Amor Amor",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

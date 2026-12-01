@@ -1,0 +1,366 @@
+{
+ "street": "Beulingstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176843",
+   "addresses": [
+    "Beulingstraat 5A",
+    "Beulingstraat 5B",
+    "Beulingstraat 5C",
+    "Beulingstraat 5D",
+    "Beulingstraat 5E",
+    "Beulingstraat 5F",
+    "Beulingstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000583584"
+    },
+    {
+     "address": "Beulingstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000583585"
+    },
+    {
+     "address": "Beulingstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000583586"
+    },
+    {
+     "address": "Beulingstraat 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000583595"
+    },
+    {
+     "address": "Beulingstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000692730"
+    },
+    {
+     "address": "Beulingstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000692731"
+    },
+    {
+     "address": "Beulingstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000692732"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914389,
+     "lngLat": [
+      4.887774,
+      52.36802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017BA",
+      "addr:street": "Beulingstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Pianeta Terra",
+      "organic": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.pianetaterra.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176841",
+   "addresses": [
+    "Beulingstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000692734"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3549746248,
+     "lngLat": [
+      4.887686,
+      52.3679863
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1017BA",
+      "addr:street": "Beulingstraat",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "name": "Beulings",
+      "website": "https://www.beulings.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176840",
+   "addresses": [
+    "Beulingstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 351,
+     "bagId": "0363010000996962"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177605",
+   "addresses": [
+    "Beulingstraat 13A",
+    "Beulingstraat 13B",
+    "Beulingstraat 13C",
+    "Beulingstraat 13D",
+    "Beulingstraat 13E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 13A",
+     "use": "kantoorfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001019082"
+    },
+    {
+     "address": "Beulingstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001019083"
+    },
+    {
+     "address": "Beulingstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001019084"
+    },
+    {
+     "address": "Beulingstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001019085"
+    },
+    {
+     "address": "Beulingstraat 13E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001019086"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177607",
+   "addresses": [
+    "Beulingstraat 15",
+    "Beulingstraat 15B",
+    "Beulingstraat 15A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000583603"
+    },
+    {
+     "address": "Beulingstraat 15-O",
+     "use": "industriefunctie",
+     "areaM2": 43,
+     "bagId": "0363010000583604"
+    },
+    {
+     "address": "Beulingstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010010953511"
+    },
+    {
+     "address": "Beulingstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010010953510"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177606",
+   "addresses": [
+    "Beulingstraat 17",
+    "Beulingstraat 17A",
+    "Beulingstraat 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000583606"
+    },
+    {
+     "address": "Beulingstraat 17-O",
+     "use": "industriefunctie",
+     "areaM2": 28,
+     "bagId": "0363010000583607"
+    },
+    {
+     "address": "Beulingstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010010953512"
+    },
+    {
+     "address": "Beulingstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010010953513"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177604",
+   "addresses": [
+    "Beulingstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010001983127"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171745",
+   "addresses": [
+    "Beulingstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000583610"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171678",
+   "addresses": [
+    "Beulingstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 23-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000766641"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171677",
+   "addresses": [
+    "Beulingstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010001975191"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176538",
+   "addresses": [
+    "Beulingstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 403A",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000665003"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914035,
+     "lngLat": [
+      4.8871278,
+      52.3677555
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "403A",
+      "addr:postcode": "1017BP",
+      "addr:street": "Herengracht",
+      "check_date": "2025-03-16",
+      "name": "Raymond",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

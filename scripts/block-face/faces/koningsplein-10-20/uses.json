@@ -1,0 +1,267 @@
+{
+ "street": "Koningsplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253807",
+   "addresses": [
+    "Koningsplein 10N",
+    "Koningsplein 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 20",
+     "use": "winkelfunctie",
+     "areaM2": 3086,
+     "bagId": "0363010000968418"
+    },
+    {
+     "address": "Koningsplein 20",
+     "use": "winkelfunctie",
+     "areaM2": 1536,
+     "bagId": "0363010012120522"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 864495524,
+     "lngLat": [
+      4.8884837,
+      52.3669972
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1017BB",
+      "addr:street": "Koningsplein",
+      "brand": "Arket",
+      "brand:wikidata": "Q86668300",
+      "check_date": "2025-02-23",
+      "clothes": "women;men",
+      "name": "Arket",
+      "old_name": "Scheltema",
+      "opening_hours": "Mo-We,Fr-Sa 10:00-18:30; Th 10:00-21:00; Su 12:00-18:30",
+      "shop": "clothes",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-02-11",
+      "website": "https://www.arket.com/en_eur/stores/netherlands/amsterdam/koningsplein.html",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10757775661,
+     "lngLat": [
+      4.8886107,
+      52.3669351
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 11262915988,
+     "lngLat": [
+      4.8884349,
+      52.366991
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-02-23",
+      "indoor_seating": "yes",
+      "name": "Arket Café",
+      "opening_hours": "Mo-Fr 08:30-17:00; Sa-Su 10:00-17:00",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165082",
+   "addresses": [
+    "Koningsplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 12",
+     "use": "winkelfunctie",
+     "areaM2": 217,
+     "bagId": "0363010000965727"
+    },
+    {
+     "address": "Koningsplein 12",
+     "use": "winkelfunctie",
+     "areaM2": 246,
+     "bagId": "0363010012148172"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11160879681,
+     "lngLat": [
+      4.8887589,
+      52.3670667
+     ],
+     "tags": {
+      "check_date": "2025-02-23",
+      "name": "Dyson",
+      "shop": "electronics",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165084",
+   "addresses": [
+    "Koningsplein 10",
+    "Koningsplein 10A",
+    "Koningsplein 10B",
+    "Koningsplein 10C",
+    "Koningsplein 10D",
+    "Koningsplein 10E",
+    "Koningsplein 10F",
+    "Koningsplein 10N",
+    "Koningsplein 10P",
+    "Koningsplein 10R",
+    "Koningsplein 10S",
+    "Koningsplein 10U",
+    "Koningsplein 10T",
+    "Koningsplein 10X",
+    "Koningsplein 10G",
+    "Koningsplein 10H",
+    "Koningsplein 10K",
+    "Koningsplein 10L",
+    "Koningsplein 10M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 10",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000710261"
+    },
+    {
+     "address": "Koningsplein 10C",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012148161"
+    },
+    {
+     "address": "Koningsplein 10D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012148162"
+    },
+    {
+     "address": "Koningsplein 10E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012148163"
+    },
+    {
+     "address": "Koningsplein 10F",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012148164"
+    },
+    {
+     "address": "Koningsplein 10N",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012148165"
+    },
+    {
+     "address": "Koningsplein 10P",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012148166"
+    },
+    {
+     "address": "Koningsplein 10R",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012148167"
+    },
+    {
+     "address": "Koningsplein 10S",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012148168"
+    },
+    {
+     "address": "Koningsplein 10U",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012148169"
+    },
+    {
+     "address": "Koningsplein 10T",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012148170"
+    },
+    {
+     "address": "Koningsplein 10X",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012148171"
+    },
+    {
+     "address": "Koningsplein 10G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012155104"
+    },
+    {
+     "address": "Koningsplein 10H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012155105"
+    },
+    {
+     "address": "Koningsplein 10K",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012155106"
+    },
+    {
+     "address": "Koningsplein 10L",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010012155107"
+    },
+    {
+     "address": "Koningsplein 10M",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012155108"
+    }
+   ],
+   "units": 21,
+   "osm": []
+  }
+ ]
+}

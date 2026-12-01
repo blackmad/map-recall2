@@ -1,0 +1,401 @@
+{
+ "street": "Huidenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176600",
+   "addresses": [
+    "Huidenstraat 3",
+    "Huidenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 390,
+     "bagId": "0363010000675334"
+    },
+    {
+     "address": "Huidenstraat 5",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000953473"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722023023,
+     "lngLat": [
+      4.8861328,
+      52.3687489
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "check_date:opening_hours": "2026-04-07",
+      "name": "Rain Kiss",
+      "opening_hours:signed": "no",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2722023956,
+     "lngLat": [
+      4.8860593,
+      52.3687576
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "name": "Profumo",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100100092307",
+   "addresses": [
+    "Huidenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000675339"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024614,
+     "lngLat": [
+      4.8859895,
+      52.368757
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "contact:facebook": "zippervintageclothing",
+      "contact:instagram": "zippervintageclothing",
+      "name": "Zipper Vintage Clothing",
+      "opening_hours": "Mo-We 11:00-18:00; Su 12:00-18:00; Th-Sa 11:00-19:00",
+      "shop": "second_hand",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176594",
+   "addresses": [
+    "Huidenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010003684216"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722024647,
+     "lngLat": [
+      4.8859045,
+      52.3687632
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9-H",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "amenity": "cafe",
+      "check_date:opening_hours": "2026-04-07",
+      "name": "Dae",
+      "opening_hours:signed": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169673",
+   "addresses": [
+    "Huidenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000675346"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169499",
+   "addresses": [
+    "Huidenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 13-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000675349"
+    },
+    {
+     "address": "Huidenstraat 13-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012086775"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722022944,
+     "lngLat": [
+      4.8857445,
+      52.3687647
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-H",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "name": "The Odder Side",
+      "opening_hours": "Mo 12:00-18:00; Tu-Sa 10:00-18:00; Su 12:00-18:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172346",
+   "addresses": [
+    "Huidenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 15-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000675357"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172413",
+   "addresses": [
+    "Huidenstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000675368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172412",
+   "addresses": [
+    "Huidenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000675372"
+    },
+    {
+     "address": "Huidenstraat 19-1",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000675373"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172414",
+   "addresses": [
+    "Huidenstraat 21",
+    "Huidenstraat 21A",
+    "Huidenstraat 21B",
+    "Huidenstraat 21C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 21-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000675377"
+    },
+    {
+     "address": "Huidenstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011872188"
+    },
+    {
+     "address": "Huidenstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011872189"
+    },
+    {
+     "address": "Huidenstraat 21C",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011872190"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172415",
+   "addresses": [
+    "Huidenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 23-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000675380"
+    },
+    {
+     "address": "Huidenstraat 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012116346"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722023001,
+     "lngLat": [
+      4.8853206,
+      52.3687794
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-H",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "check_date": "2024-06-22",
+      "drink:wine": "yes",
+      "name": "Nassen",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172416",
+   "addresses": [
+    "Huidenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Huidenstraat 25-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001172369"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 351416502,
+     "lngLat": [
+      4.8852325,
+      52.3687823
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1016ER",
+      "addr:street": "Huidenstraat",
+      "amenity": "pub",
+      "check_date": "2026-08-26",
+      "contact:facebook": "cafedepels.nl",
+      "contact:instagram": "cafedepels",
+      "name": "De Pels",
+      "opening_hours": "09:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://cafedepels.nl",
+      "website:menu": "https://cafedepels.nl/eten-en-drinken/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

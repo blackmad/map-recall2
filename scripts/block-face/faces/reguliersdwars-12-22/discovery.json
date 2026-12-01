@@ -1,0 +1,331 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "seed": "0363100012176244",
+ "members": [
+  "0363100012185779",
+  "0363100012176244"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012185779 (face continues: 175623 175557 175564 185924 254543)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176244 (face continues: 165083 171672 176256 176257 176249)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165086",
+   "reason": "frontage 94.1 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167500",
+   "reason": "frontage 83.2 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167962",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012185779"
+  },
+  {
+   "pandId": "0363100012168333",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012167960"
+  },
+  {
+   "pandId": "0363100012168334",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012176245"
+  },
+  {
+   "pandId": "0363100012168335",
+   "reason": "frontage 68.5 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168336",
+   "reason": "frontage 52.1 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168337",
+   "reason": "frontage 52.1 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168345",
+   "reason": "frontage 45.1 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168393",
+   "reason": "frontage 40.1 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168394",
+   "reason": "frontage 32.1 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168396",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012175565"
+  },
+  {
+   "pandId": "0363100012168471",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012175559"
+  },
+  {
+   "pandId": "0363100012168479",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012167961"
+  },
+  {
+   "pandId": "0363100012168480",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168396"
+  },
+  {
+   "pandId": "0363100012175026",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168332"
+  },
+  {
+   "pandId": "0363100012175027",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168331"
+  },
+  {
+   "pandId": "0363100012175028",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168331"
+  },
+  {
+   "pandId": "0363100012175029",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168331"
+  },
+  {
+   "pandId": "0363100012175558",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012175557"
+  },
+  {
+   "pandId": "0363100012175563",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012175560"
+  },
+  {
+   "pandId": "0363100012165047",
+   "reason": "frontage 88.7 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165081",
+   "reason": "frontage 38.4 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171661",
+   "reason": "frontage 74.5 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171670",
+   "reason": "frontage 80.8 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171671",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012171672"
+  },
+  {
+   "pandId": "0363100012171673",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012176249"
+  },
+  {
+   "pandId": "0363100012171674",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012176257"
+  },
+  {
+   "pandId": "0363100012171675",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012176256"
+  },
+  {
+   "pandId": "0363100012171740",
+   "reason": "frontage 53.8 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171818",
+   "reason": "frontage 49.9 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175030",
+   "reason": "frontage 47.9 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175566",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012175565"
+  },
+  {
+   "pandId": "0363100012175622",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012175623"
+  },
+  {
+   "pandId": "0363100012175808",
+   "reason": "frontage 89.9 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175809",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012167961"
+  },
+  {
+   "pandId": "0363100012175811",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168396"
+  },
+  {
+   "pandId": "0363100012175812",
+   "reason": "frontage 33.2 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175814",
+   "reason": "frontage 87.3 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012175875",
+   "reason": "frontage 92.2 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176247",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012253732"
+  },
+  {
+   "pandId": "0363100012176251",
+   "reason": "frontage 45.8 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176253",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168332"
+  },
+  {
+   "pandId": "0363100012176255",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168332"
+  },
+  {
+   "pandId": "0363100012253732",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012176254"
+  },
+  {
+   "pandId": "0363100012254082",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012168478"
+  },
+  {
+   "pandId": "0363100012570566",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012185779"
+  },
+  {
+   "pandId": "0363100012570567",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012185924"
+  },
+  {
+   "pandId": "0363100012176248",
+   "reason": "sightline to Reguliersdwarsstraat crosses 0363100012171673"
+  },
+  {
+   "pandId": "0363100012177446",
+   "reason": "frontage 74.0 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177602",
+   "reason": "frontage 51.5 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012251815",
+   "reason": "no frontage on Reguliersdwarsstraat: No footprint edge faces Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253807",
+   "reason": "frontage 32.0 m from Reguliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167961",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168331",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168332",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175559",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175560",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175561",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175562",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175565",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165080",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165082",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176246",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176250",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176254",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012185779",
+   "alongM": -25.39,
+   "widthM": 28.34,
+   "eavesM": 13.02,
+   "roofMaxM": 23.68,
+   "storeys3dbag": 0,
+   "builtYear": 1955,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176244",
+   "alongM": 0,
+   "widthM": 22.45,
+   "eavesM": 12.94,
+   "roofMaxM": 23.69,
+   "storeys3dbag": 0,
+   "builtYear": 1972,
+   "uncertainty": []
+  }
+ ]
+}

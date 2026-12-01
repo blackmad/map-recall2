@@ -1,0 +1,41 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174669",
+   "addresses": [
+    "Leidsegracht 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 43-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000721230"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174667",
+   "addresses": [
+    "Leidsegracht 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 45-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000721235"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

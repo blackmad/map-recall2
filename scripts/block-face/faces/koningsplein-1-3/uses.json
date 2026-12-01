@@ -1,0 +1,129 @@
+{
+ "street": "Koningsplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176247",
+   "addresses": [
+    "Koningsplein 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000710255"
+    },
+    {
+     "address": "Koningsplein 1-1",
+     "use": "kantoorfunctie",
+     "areaM2": 392,
+     "bagId": "0363010000960591"
+    },
+    {
+     "address": "Koningsplein 1-3",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012072153"
+    },
+    {
+     "address": "Koningsplein 1-2",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012072155"
+    },
+    {
+     "address": "Koningsplein 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012072156"
+    },
+    {
+     "address": "Koningsplein 1-1",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012072157"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3050586622,
+     "lngLat": [
+      4.8895293,
+      52.3670298
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1017BB",
+      "addr:street": "Koningsplein",
+      "brand": "Bimba y Lola",
+      "brand:website": "https://www.bimbaylola.com/",
+      "brand:wikidata": "Q54869493",
+      "check_date": "2025-02-23",
+      "clothes": "women",
+      "name": "Bimba y Lola",
+      "shop": "clothes",
+      "website": "https://www.bimbaylola.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253732",
+   "addresses": [
+    "Koningsplein 3B",
+    "Koningsplein 3A",
+    "Koningsplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 3B",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963802"
+    },
+    {
+     "address": "Koningsplein 3A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963462"
+    },
+    {
+     "address": "Koningsplein 3",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012092513"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11160879682,
+     "lngLat": [
+      4.8894113,
+      52.3669876
+     ],
+     "tags": {
+      "check_date": "2025-02-23",
+      "name": "Wescents",
+      "shop": "perfumery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

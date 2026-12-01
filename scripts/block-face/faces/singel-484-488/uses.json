@@ -1,0 +1,178 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175026",
+   "addresses": [
+    "Singel 488",
+    "Singel 488A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 488",
+     "use": "kantoorfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000810416"
+    },
+    {
+     "address": "Singel 488A",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012123644"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3050596750,
+     "lngLat": [
+      4.8899331,
+      52.3669284
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "488",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "check_date": "2024-08-19",
+      "contact:facebook": "https://facebook.com/pages/Ice-Bakery/759417734170800",
+      "email": "info@thebakerycompany.nl",
+      "name": "The Bakery Company",
+      "old_name": "Marañon Hammocks",
+      "opening_hours": "Su-Fr 08:00-20:00; Sa 08:00-21:00",
+      "phone": "+31 6 42978412",
+      "shop": "bakery",
+      "website": "https://thebakerycompany.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176253",
+   "addresses": [
+    "Singel 486"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 486-H",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001006825"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176255",
+   "addresses": [
+    "Singel 484",
+    "Singel 484A",
+    "Singel 484B",
+    "Singel 484C",
+    "Singel 484E",
+    "Singel 484D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 484A",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012085072"
+    },
+    {
+     "address": "Singel 484B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085073"
+    },
+    {
+     "address": "Singel 484C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012085074"
+    },
+    {
+     "address": "Singel 484E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012085076"
+    },
+    {
+     "address": "Singel 484D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012085075"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914132,
+     "lngLat": [
+      4.8897794,
+      52.3669665
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "484",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "brand": "Henri Willig",
+      "contact:website": "https://www.cheesefarms.com/nl/hoeve-winkels/henri-willig-singel",
+      "level": "0",
+      "name": "Henri Willig Cheese Shop",
+      "opening_hours": "Mo-Su,PH 09:00-19:00; Dec-Feb Mo-Su,PH 10:00-18:00",
+      "operator": "Henri Willig Kaas B.V.",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5660403824,
+     "lngLat": [
+      4.8897695,
+      52.36697
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "484",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "brand": "Henri Willig",
+      "contact:website": "https://www.cheesefarms.com/nl/hoeve-winkels/henri-willig-singel",
+      "fee": "no",
+      "level": "1",
+      "museum": "agriculture",
+      "name": "Henri's Little Cheese Museum",
+      "opening_hours": "Mo-Su,PH 09:00-19:00; Dec-Feb Mo-Su,PH 10:00-18:00",
+      "operator": "Henri Willig Kaas B.V.",
+      "operator:type": "private",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "museum",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

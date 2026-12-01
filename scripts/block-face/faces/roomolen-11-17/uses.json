@@ -1,0 +1,80 @@
+{
+ "street": "Roomolenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185840",
+   "addresses": [
+    "Roomolenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001039874"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168208",
+   "addresses": [
+    "Roomolenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 13-H",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010000796441"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168209",
+   "addresses": [
+    "Roomolenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001016350"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168214",
+   "addresses": [
+    "Roomolenstraat 17A",
+    "Roomolenstraat 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001013374"
+    },
+    {
+     "address": "Roomolenstraat 17B",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010001013375"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

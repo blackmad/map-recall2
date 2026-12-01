@@ -1,0 +1,495 @@
+{
+ "street": "Beulingstraat",
+ "seed": "0363100012176843",
+ "members": [
+  "0363100012176843",
+  "0363100012176841",
+  "0363100012176840",
+  "0363100012177605",
+  "0363100012177607",
+  "0363100012177606",
+  "0363100012177604",
+  "0363100012171745",
+  "0363100012171678",
+  "0363100012171677",
+  "0363100012176538"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012176843 (face continues: 176839)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165085",
+   "reason": "frontage 69.9 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012165080",
+   "reason": "frontage 107.1 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012165081",
+   "reason": "frontage 98.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012165082",
+   "reason": "frontage 117.8 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012165084",
+   "reason": "frontage 120.1 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171676",
+   "reason": "sightline to Beulingstraat crosses 0363100012171677"
+  },
+  {
+   "pandId": "0363100012171679",
+   "reason": "sightline to Beulingstraat crosses 0363100012171809"
+  },
+  {
+   "pandId": "0363100012171733",
+   "reason": "frontage 37.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171734",
+   "reason": "frontage 62.6 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171735",
+   "reason": "frontage 67.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171736",
+   "reason": "frontage 71.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171737",
+   "reason": "frontage 39.8 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171738",
+   "reason": "frontage 45.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171739",
+   "reason": "frontage 78.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171740",
+   "reason": "frontage 81.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171741",
+   "reason": "frontage 57.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171742",
+   "reason": "frontage 49.3 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171743",
+   "reason": "sightline to Beulingstraat crosses 0363100012176840"
+  },
+  {
+   "pandId": "0363100012171744",
+   "reason": "sightline to Beulingstraat crosses 0363100012171676"
+  },
+  {
+   "pandId": "0363100012171746",
+   "reason": "frontage 32.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171747",
+   "reason": "sightline to Beulingstraat crosses 0363100012171676"
+  },
+  {
+   "pandId": "0363100012171748",
+   "reason": "frontage 74.4 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171749",
+   "reason": "frontage 69.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171807",
+   "reason": "frontage 37.1 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171808",
+   "reason": "frontage 37.1 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171810",
+   "reason": "frontage 56.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171812",
+   "reason": "frontage 46.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171813",
+   "reason": "frontage 47.8 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171814",
+   "reason": "frontage 45.1 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171815",
+   "reason": "frontage 60.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171816",
+   "reason": "frontage 73.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171817",
+   "reason": "frontage 48.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171818",
+   "reason": "frontage 94.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171819",
+   "reason": "frontage 61.9 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171820",
+   "reason": "frontage 44.9 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012175030",
+   "reason": "frontage 98.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012175033",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012175034",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012175505",
+   "reason": "frontage 62.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176250",
+   "reason": "frontage 113.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176301",
+   "reason": "frontage 54.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176302",
+   "reason": "frontage 42.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176462",
+   "reason": "frontage 64.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176463",
+   "reason": "frontage 52.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176464",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176471",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176472",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176523",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176524",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176526",
+   "reason": "frontage 47.9 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176527",
+   "reason": "frontage 37.3 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176529",
+   "reason": "sightline to Beulingstraat crosses 0363100012176538"
+  },
+  {
+   "pandId": "0363100012176530",
+   "reason": "sightline to Beulingstraat crosses 0363100012171809"
+  },
+  {
+   "pandId": "0363100012176595",
+   "reason": "frontage 77.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176596",
+   "reason": "frontage 75.6 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176658",
+   "reason": "frontage 80.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012176842",
+   "reason": "sightline to Beulingstraat crosses 0363100012176839"
+  },
+  {
+   "pandId": "0363100012176844",
+   "reason": "sightline to Beulingstraat crosses 0363100012176839"
+  },
+  {
+   "pandId": "0363100012176845",
+   "reason": "sightline to Beulingstraat crosses 0363100012176919"
+  },
+  {
+   "pandId": "0363100012176920",
+   "reason": "sightline to Beulingstraat crosses 0363100012176919"
+  },
+  {
+   "pandId": "0363100012177199",
+   "reason": "frontage 70.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177201",
+   "reason": "frontage 50.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177202",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177203",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177204",
+   "reason": "frontage 60.6 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177205",
+   "reason": "frontage 68.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177206",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177207",
+   "reason": "frontage 65.6 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177208",
+   "reason": "no frontage on Beulingstraat: No footprint edge faces Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177209",
+   "reason": "frontage 62.2 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177381",
+   "reason": "frontage 72.1 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177382",
+   "reason": "frontage 70.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177599",
+   "reason": "frontage 64.7 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177600",
+   "reason": "frontage 66.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177601",
+   "reason": "frontage 55.8 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177602",
+   "reason": "frontage 85.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012177603",
+   "reason": "sightline to Beulingstraat crosses 0363100012177606"
+  },
+  {
+   "pandId": "0363100012177608",
+   "reason": "sightline to Beulingstraat crosses 0363100012171676"
+  },
+  {
+   "pandId": "0363100012177610",
+   "reason": "frontage 61.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012185920",
+   "reason": "sightline to Beulingstraat crosses 0363100012176839"
+  },
+  {
+   "pandId": "0363100012253807",
+   "reason": "frontage 117.5 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012253902",
+   "reason": "frontage 37.0 m from Beulingstraat"
+  },
+  {
+   "pandId": "0363100012171750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176919",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177609",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176843",
+   "alongM": 0,
+   "widthM": 8.93,
+   "eavesM": 10.92,
+   "roofMaxM": 12.98,
+   "storeys3dbag": 4,
+   "builtYear": 1790,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176841",
+   "alongM": 6.84,
+   "widthM": 4.75,
+   "eavesM": 10.08,
+   "roofMaxM": 14.41,
+   "storeys3dbag": 4,
+   "builtYear": 1716,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176840",
+   "alongM": 11.68,
+   "widthM": 4.65,
+   "eavesM": 11.78,
+   "roofMaxM": 11.79,
+   "storeys3dbag": 0,
+   "builtYear": 1907,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012177605",
+   "alongM": 16.44,
+   "widthM": 4.87,
+   "eavesM": 7.88,
+   "roofMaxM": 11.93,
+   "storeys3dbag": 4,
+   "builtYear": 1763,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177607",
+   "alongM": 21.21,
+   "widthM": 4.66,
+   "eavesM": 10.55,
+   "roofMaxM": 14.28,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177606",
+   "alongM": 25.73,
+   "widthM": 4.38,
+   "eavesM": 9.76,
+   "roofMaxM": 14.06,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177604",
+   "alongM": 30.48,
+   "widthM": 5.1,
+   "eavesM": 10.38,
+   "roofMaxM": 12.09,
+   "storeys3dbag": 4,
+   "builtYear": 1691,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171745",
+   "alongM": 37.16,
+   "widthM": 8.25,
+   "eavesM": 11.7,
+   "roofMaxM": 14.18,
+   "storeys3dbag": 4,
+   "builtYear": 1741,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171678",
+   "alongM": 44.32,
+   "widthM": 6.08,
+   "eavesM": 11.1,
+   "roofMaxM": 11.16,
+   "storeys3dbag": 4,
+   "builtYear": 1963,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171677",
+   "alongM": 50.18,
+   "widthM": 5.63,
+   "eavesM": 11.15,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1653,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176538",
+   "alongM": 56.36,
+   "widthM": 6.72,
+   "eavesM": 12.89,
+   "roofMaxM": 16.7,
+   "storeys3dbag": 5,
+   "builtYear": 1649,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175555",
+   "addresses": [
+    "Reguliersdwarsstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 51",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000789139"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914141,
+     "lngLat": [
+      4.8911575,
+      52.3664161
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-H",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "source": "BAG, local knowledge",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "node",
+     "id": 13951051301,
+     "lngLat": [
+      4.8912631,
+      52.3664007
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2026-06-19",
+      "name": "The Italian Fast Food"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175554",
+   "addresses": [
+    "Reguliersdwarsstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 53-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000789141"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914329,
+     "lngLat": [
+      4.8913277,
+      52.3663982
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53-H",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "fast_food",
+      "check_date": "2026-06-19",
+      "name": "Snackbar Menna",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

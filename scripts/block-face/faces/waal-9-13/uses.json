@@ -1,0 +1,111 @@
+{
+ "street": "Oude Waal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171911",
+   "addresses": [
+    "Oude Waal 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 13-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000767176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171909",
+   "addresses": [
+    "Oude Waal 11",
+    "Oude Waal 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000767169"
+    },
+    {
+     "address": "Oude Waal 12-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961657"
+    },
+    {
+     "address": "Oude Waal 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012117416"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725793336,
+     "lngLat": [
+      4.9034695,
+      52.3731621
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1011BZ",
+      "addr:street": "Oude Waal",
+      "amenity": "restaurant",
+      "delivery": "no",
+      "diet:halal": "no",
+      "diet:lactose_free": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "dog": "no",
+      "indoor_seating": "yes",
+      "name": "hemelse modder",
+      "outdoor_seating": "no",
+      "payment:cards": "yes",
+      "payment:cash": "no",
+      "payment:qr_code": "no",
+      "phone": "+31 20 624 3203",
+      "reservation": "recommended",
+      "service:electricity": "no",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "no",
+      "website": "https://www.hemelsemodder.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171843",
+   "addresses": [
+    "Oude Waal 9",
+    "Oude Waal 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Waal 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000767161"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

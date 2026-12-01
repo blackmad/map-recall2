@@ -1,0 +1,109 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167962",
+   "addresses": [
+    "Herengracht 473",
+    "Herengracht 475"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 475",
+     "use": "kantoorfunctie",
+     "areaM2": 940,
+     "bagId": "0363010000962915"
+    },
+    {
+     "address": "Herengracht 473",
+     "use": "kantoorfunctie",
+     "areaM2": 521,
+     "bagId": "0363010000968285"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168394",
+   "addresses": [
+    "Herengracht 477"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 477",
+     "use": "kantoorfunctie",
+     "areaM2": 1807,
+     "bagId": "0363010000665076"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168393",
+   "addresses": [
+    "Herengracht 479"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 479",
+     "use": "kantoorfunctie",
+     "areaM2": 467,
+     "bagId": "0363010000665078"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168345",
+   "addresses": [
+    "Herengracht 481",
+    "Herengracht 483"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 483",
+     "use": "kantoorfunctie",
+     "areaM2": 472,
+     "bagId": "0363010000665080"
+    },
+    {
+     "address": "Herengracht 483",
+     "use": "kantoorfunctie",
+     "areaM2": 960,
+     "bagId": "0363010012066066"
+    },
+    {
+     "address": "Herengracht 481",
+     "use": "kantoorfunctie",
+     "areaM2": 460,
+     "bagId": "0363010012066067"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168335",
+   "addresses": [
+    "Herengracht 485"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 485",
+     "use": "woonfunctie",
+     "areaM2": 300,
+     "bagId": "0363010001005406"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

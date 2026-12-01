@@ -1,0 +1,41 @@
+{
+ "street": "Roomolenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175331",
+   "addresses": [
+    "Roomolenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 97,
+     "bagId": "0363010000796431"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175356",
+   "addresses": [
+    "Roomolenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roomolenstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000796434"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

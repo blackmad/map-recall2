@@ -1,0 +1,134 @@
+{
+ "street": "Recht Boomssloot",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182406",
+   "addresses": [
+    "Recht Boomssloot 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 1-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000946363"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182408",
+   "addresses": [
+    "Recht Boomssloot 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 3",
+     "use": "woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000941501"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171482",
+   "addresses": [
+    "Recht Boomssloot 5",
+    "Recht Boomssloot 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 5",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001964132"
+    },
+    {
+     "address": "Recht Boomssloot 7-1",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001964133"
+    },
+    {
+     "address": "Recht Boomssloot 7-3",
+     "use": "industriefunctie",
+     "areaM2": 144,
+     "bagId": "0363010001964135"
+    },
+    {
+     "address": "Nieuwe Ridderstraat 6",
+     "use": "industriefunctie",
+     "areaM2": 399,
+     "bagId": "0363010011951143"
+    },
+    {
+     "address": "Nieuwe Ridderstraat 6",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012109517"
+    },
+    {
+     "address": "Nieuwe Ridderstraat 8",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012109518"
+    },
+    {
+     "address": "Nieuwe Ridderstraat 10",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012109519"
+    },
+    {
+     "address": "Nieuwe Ridderstraat 12",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012109520"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13234201688,
+     "lngLat": [
+      4.9016594,
+      52.3732622
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "covered": "no",
+      "fee": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171483",
+   "addresses": [
+    "Recht Boomssloot 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 9-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010011951142"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

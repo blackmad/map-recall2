@@ -1,0 +1,485 @@
+{
+ "street": "Sint Jorisstraat",
+ "seed": "0363100012175811",
+ "members": [
+  "0363100012175566",
+  "0363100012168396",
+  "0363100012168480",
+  "0363100012175811"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175566 (face continues: 175565)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165083",
+   "reason": "frontage 67.1 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012165086",
+   "reason": "frontage 58.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167500",
+   "reason": "frontage 51.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167501",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167502",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167503",
+   "reason": "frontage 79.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167504",
+   "reason": "frontage 77.7 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167510",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012167960",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012167961"
+  },
+  {
+   "pandId": "0363100012167961",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168395"
+  },
+  {
+   "pandId": "0363100012167962",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012185924"
+  },
+  {
+   "pandId": "0363100012168331",
+   "reason": "frontage 31.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168332",
+   "reason": "frontage 44.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168333",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168334"
+  },
+  {
+   "pandId": "0363100012168334",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168479"
+  },
+  {
+   "pandId": "0363100012168341",
+   "reason": "frontage 77.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168342",
+   "reason": "frontage 64.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168343",
+   "reason": "frontage 48.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168344",
+   "reason": "frontage 94.8 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168345",
+   "reason": "frontage 58.8 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168393",
+   "reason": "frontage 46.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168394",
+   "reason": "frontage 32.1 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168395",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012175565"
+  },
+  {
+   "pandId": "0363100012168471",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012175812"
+  },
+  {
+   "pandId": "0363100012168472",
+   "reason": "frontage 69.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168473",
+   "reason": "frontage 31.1 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168475",
+   "reason": "frontage 36.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168476",
+   "reason": "frontage 56.1 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168477",
+   "reason": "frontage 60.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168478",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012175560"
+  },
+  {
+   "pandId": "0363100012168479",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012175809"
+  },
+  {
+   "pandId": "0363100012168482",
+   "reason": "frontage 86.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168483",
+   "reason": "frontage 75.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168484",
+   "reason": "frontage 75.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168485",
+   "reason": "frontage 75.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168533",
+   "reason": "frontage 62.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168534",
+   "reason": "frontage 92.2 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012168535",
+   "reason": "frontage 76.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175026",
+   "reason": "frontage 41.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175027",
+   "reason": "frontage 36.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175028",
+   "reason": "frontage 32.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175029",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168333"
+  },
+  {
+   "pandId": "0363100012165047",
+   "reason": "frontage 94.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012165080",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012171671",
+   "reason": "frontage 82.2 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012171672",
+   "reason": "frontage 73.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012171674",
+   "reason": "frontage 90.7 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012171675",
+   "reason": "frontage 86.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175172",
+   "reason": "frontage 99.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175551",
+   "reason": "frontage 38.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175552",
+   "reason": "frontage 32.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175553",
+   "reason": "frontage 57.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175554",
+   "reason": "frontage 62.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175555",
+   "reason": "frontage 58.1 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175556",
+   "reason": "frontage 70.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175557",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012175564"
+  },
+  {
+   "pandId": "0363100012175558",
+   "reason": "frontage 46.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175559",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168478"
+  },
+  {
+   "pandId": "0363100012175561",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168478"
+  },
+  {
+   "pandId": "0363100012175562",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012168478"
+  },
+  {
+   "pandId": "0363100012175564",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012185924"
+  },
+  {
+   "pandId": "0363100012175622",
+   "reason": "frontage 47.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175623",
+   "reason": "frontage 41.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175624",
+   "reason": "frontage 51.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175625",
+   "reason": "frontage 56.2 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175626",
+   "reason": "frontage 66.8 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175627",
+   "reason": "frontage 57.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175628",
+   "reason": "frontage 56.7 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175629",
+   "reason": "frontage 62.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175630",
+   "reason": "frontage 65.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175804",
+   "reason": "frontage 44.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175805",
+   "reason": "frontage 43.2 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175806",
+   "reason": "frontage 62.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175807",
+   "reason": "frontage 61.5 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175808",
+   "reason": "frontage 46.8 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175809",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012175811"
+  },
+  {
+   "pandId": "0363100012175810",
+   "reason": "frontage 62.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175813",
+   "reason": "frontage 63.2 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175814",
+   "reason": "frontage 49.4 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012175875",
+   "reason": "frontage 45.8 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176244",
+   "reason": "frontage 47.8 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176245",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012167961"
+  },
+  {
+   "pandId": "0363100012176246",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012167961"
+  },
+  {
+   "pandId": "0363100012176247",
+   "reason": "frontage 64.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176251",
+   "reason": "frontage 88.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176252",
+   "reason": "frontage 58.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176253",
+   "reason": "frontage 47.1 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176255",
+   "reason": "frontage 51.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176249",
+   "reason": "frontage 91.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176254",
+   "reason": "frontage 67.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176256",
+   "reason": "frontage 80.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012176257",
+   "reason": "frontage 84.7 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012185779",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012185839",
+   "reason": "frontage 72.3 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012185924",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012185925",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012253732",
+   "reason": "frontage 65.6 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012254543",
+   "reason": "no frontage on Sint Jorisstraat: No footprint edge faces Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012254673",
+   "reason": "frontage 59.9 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012570566",
+   "reason": "frontage 34.0 m from Sint Jorisstraat"
+  },
+  {
+   "pandId": "0363100012570567",
+   "reason": "sightline to Sint Jorisstraat crosses 0363100012185924"
+  },
+  {
+   "pandId": "0363100012175560",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175563",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012254082",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175566",
+   "alongM": -19.04,
+   "widthM": 7.22,
+   "eavesM": 6.42,
+   "roofMaxM": 12.59,
+   "storeys3dbag": 3,
+   "builtYear": 1751,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168396",
+   "alongM": -13.27,
+   "widthM": 4.31,
+   "eavesM": 7.77,
+   "roofMaxM": 10.05,
+   "storeys3dbag": 3,
+   "builtYear": 1700,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168480",
+   "alongM": -9.07,
+   "widthM": 4.09,
+   "eavesM": 8.29,
+   "roofMaxM": 11.48,
+   "storeys3dbag": 4,
+   "builtYear": 1722,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175811",
+   "alongM": 0,
+   "widthM": 14.06,
+   "eavesM": 15.74,
+   "roofMaxM": 18.56,
+   "storeys3dbag": 0,
+   "builtYear": 1916,
+   "uncertainty": []
+  }
+ ]
+}

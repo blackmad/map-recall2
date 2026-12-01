@@ -1,0 +1,318 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168343",
+   "addresses": [
+    "Singel 520"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 520-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000810465"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168475",
+   "addresses": [
+    "Singel 516",
+    "Singel 518A",
+    "Singel 518B",
+    "Singel 518C",
+    "Singel 518D",
+    "Singel 518E",
+    "Singel 518F",
+    "Singel 518G",
+    "Singel 518H",
+    "Singel 518K",
+    "Singel 518L",
+    "Singel 518M",
+    "Singel 518N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 518A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000810454"
+    },
+    {
+     "address": "Singel 518B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000810455"
+    },
+    {
+     "address": "Singel 518C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000810456"
+    },
+    {
+     "address": "Singel 518D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000810457"
+    },
+    {
+     "address": "Singel 518E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000810458"
+    },
+    {
+     "address": "Singel 518F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000810459"
+    },
+    {
+     "address": "Singel 518G",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000810460"
+    },
+    {
+     "address": "Singel 518H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000810461"
+    },
+    {
+     "address": "Singel 518K",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000810462"
+    },
+    {
+     "address": "Singel 518L",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000810463"
+    },
+    {
+     "address": "Singel 516",
+     "use": "winkelfunctie",
+     "areaM2": 194,
+     "bagId": "0363010001007135"
+    },
+    {
+     "address": "Singel 518N",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012080473"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5051590060,
+     "lngLat": [
+      4.8911613,
+      52.3667278
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "516-518",
+      "addr:postcode": "1017AX",
+      "addr:street": "Singel",
+      "brand": "Henri Willig",
+      "check_date": "2026-07-15",
+      "name": "De Kaaskelder",
+      "note": "2 cheese shops next to each other without connection, eventhough they seem to belong to the same company",
+      "opening_hours": "Mo-Th 10:00-18:00; Fr-Su 11:00-20:00",
+      "operator": "Henri Willig Kaas B.V.",
+      "phone": "+31 20 622 0135",
+      "shop": "cheese",
+      "website": "https://henriwillig.com/en/visit-us/cheesestore/amsterdam/the-kaaskelder/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5660403823,
+     "lngLat": [
+      4.8911111,
+      52.3667333
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "516",
+      "addr:postcode": "1017AX",
+      "addr:street": "Singel",
+      "name": "Henri Willig",
+      "note": "2 cheese shops next to each other without connection, eventhough they seem to belong to the same company",
+      "operator": "Henri Willig Kaas B.V.",
+      "shop": "cheese",
+      "website": "https://www.cheesefarms.com/en/cheeseshops/the-kaaskelder"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168473",
+   "addresses": [
+    "Singel 514"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 514",
+     "use": "woonfunctie",
+     "areaM2": 456,
+     "bagId": "0363010000992369"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914249,
+     "lngLat": [
+      4.8910154,
+      52.3667382
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "514",
+      "addr:postcode": "1017AX",
+      "addr:street": "Singel",
+      "check_date": "2026-07-15",
+      "contact:facebook": "TaHwaAmsterdam",
+      "email": "info@tahwa.nl",
+      "name": "Ta-Hwa",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "phone": "+31 20 626 3032",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://tahwa.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168471",
+   "addresses": [
+    "Singel 512"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 512",
+     "use": "kantoorfunctie",
+     "areaM2": 603,
+     "bagId": "0363010000992385"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012254082",
+   "addresses": [
+    "Singel 508",
+    "Singel 510"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 508-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010002005747"
+    },
+    {
+     "address": "Sint Jorisstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012149454"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914232,
+     "lngLat": [
+      4.8907024,
+      52.3667714
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "508-H",
+      "addr:postcode": "1017AX",
+      "addr:street": "Singel",
+      "check_date": "2023-06-18",
+      "contact:phone": "+31 20 421 0155",
+      "name": "Christmas Palace",
+      "shop": "christmas",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "was:website": "https://christmas-palace.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175812",
+   "addresses": [
+    "Singel 506"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 506-H",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000810442"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13190634309,
+     "lngLat": [
+      4.8906305,
+      52.3668236
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "charge": "2 EUR",
+      "check_date": "2025-10-03",
+      "coin:design_count": "3",
+      "coin:type": "5cent",
+      "indoor": "no",
+      "panoramax": "a4c59c5d-2c83-4d3a-b015-a60d961e4703",
+      "payment:coins": "yes",
+      "payment:coins:denominations": "1 EUR;2 EUR",
+      "vending": "elongated_coin",
+      "website": "http://elongated-coin.de/phpBB3/viewtopic.php?t=7090"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    }
+   ]
+  }
+ ]
+}

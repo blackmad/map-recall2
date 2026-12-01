@@ -1,0 +1,615 @@
+{
+ "street": "Roomolenstraat",
+ "seed": "0363100012175331",
+ "members": [
+  "0363100012175331",
+  "0363100012175356"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175331 (face continues: 175293 175337 175296 175295)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012185840 11.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167499",
+   "reason": "frontage 113.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167928",
+   "reason": "frontage 102.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167929",
+   "reason": "frontage 113.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167934",
+   "reason": "frontage 73.5 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167935",
+   "reason": "frontage 107.5 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167936",
+   "reason": "frontage 95.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167937",
+   "reason": "frontage 113.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167938",
+   "reason": "frontage 118.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167988",
+   "reason": "frontage 95.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167989",
+   "reason": "frontage 90.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167993",
+   "reason": "frontage 107.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168062",
+   "reason": "frontage 79.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168063",
+   "reason": "frontage 90.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171034",
+   "reason": "frontage 82.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171040",
+   "reason": "no frontage on Roomolenstraat: No footprint edge faces Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171069",
+   "reason": "no frontage on Roomolenstraat: No footprint edge faces Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171070",
+   "reason": "no frontage on Roomolenstraat: No footprint edge faces Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175292",
+   "reason": "frontage 79.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012167933",
+   "reason": "frontage 67.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168129",
+   "reason": "frontage 49.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168130",
+   "reason": "frontage 54.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168131",
+   "reason": "frontage 43.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168202",
+   "reason": "no frontage on Roomolenstraat: No footprint edge faces Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168210",
+   "reason": "sightline to Roomolenstraat crosses 0363100012168213"
+  },
+  {
+   "pandId": "0363100012168211",
+   "reason": "frontage 37.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012168212",
+   "reason": "sightline to Roomolenstraat crosses 0363100012168210"
+  },
+  {
+   "pandId": "0363100012168213",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175407"
+  },
+  {
+   "pandId": "0363100012169271",
+   "reason": "frontage 60.5 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012169273",
+   "reason": "frontage 60.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171072",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175361"
+  },
+  {
+   "pandId": "0363100012171073",
+   "reason": "sightline to Roomolenstraat crosses 0363100012171072"
+  },
+  {
+   "pandId": "0363100012171074",
+   "reason": "sightline to Roomolenstraat crosses 0363100012171072"
+  },
+  {
+   "pandId": "0363100012171075",
+   "reason": "sightline to Roomolenstraat crosses 0363100012171071"
+  },
+  {
+   "pandId": "0363100012171078",
+   "reason": "frontage 67.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171079",
+   "reason": "frontage 66.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171080",
+   "reason": "frontage 32.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171081",
+   "reason": "frontage 43.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171101",
+   "reason": "frontage 54.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171110",
+   "reason": "frontage 66.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012171111",
+   "reason": "frontage 48.5 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175291",
+   "reason": "sightline to Roomolenstraat crosses 0363100012168210"
+  },
+  {
+   "pandId": "0363100012175294",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175356"
+  },
+  {
+   "pandId": "0363100012175297",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175293"
+  },
+  {
+   "pandId": "0363100012175320",
+   "reason": "frontage 43.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175322",
+   "reason": "frontage 67.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175357",
+   "reason": "frontage 54.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175358",
+   "reason": "frontage 49.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175359",
+   "reason": "frontage 73.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175360",
+   "reason": "frontage 67.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175318",
+   "reason": "frontage 31.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175319",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175293"
+  },
+  {
+   "pandId": "0363100012175321",
+   "reason": "frontage 37.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175323",
+   "reason": "frontage 54.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175324",
+   "reason": "frontage 49.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175325",
+   "reason": "frontage 37.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175326",
+   "reason": "frontage 43.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175327",
+   "reason": "frontage 37.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175328",
+   "reason": "frontage 32.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175329",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175332"
+  },
+  {
+   "pandId": "0363100012175330",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175294"
+  },
+  {
+   "pandId": "0363100012175332",
+   "reason": "sightline to Roomolenstraat crosses 0363100012185840"
+  },
+  {
+   "pandId": "0363100012175333",
+   "reason": "sightline to Roomolenstraat crosses 0363100012168208"
+  },
+  {
+   "pandId": "0363100012175334",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175332"
+  },
+  {
+   "pandId": "0363100012175362",
+   "reason": "frontage 30.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175365",
+   "reason": "frontage 65.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175366",
+   "reason": "frontage 53.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175367",
+   "reason": "frontage 58.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175368",
+   "reason": "frontage 69.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175369",
+   "reason": "frontage 60.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175370",
+   "reason": "frontage 64.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175371",
+   "reason": "frontage 69.5 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175372",
+   "reason": "frontage 71.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175373",
+   "reason": "frontage 41.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175374",
+   "reason": "frontage 47.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175375",
+   "reason": "frontage 59.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175376",
+   "reason": "frontage 57.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175377",
+   "reason": "frontage 54.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175393",
+   "reason": "frontage 60.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175394",
+   "reason": "frontage 68.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175395",
+   "reason": "frontage 66.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175397",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175402"
+  },
+  {
+   "pandId": "0363100012175398",
+   "reason": "frontage 40.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175399",
+   "reason": "frontage 40.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175400",
+   "reason": "frontage 50.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175401",
+   "reason": "frontage 55.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179035",
+   "reason": "frontage 117.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179038",
+   "reason": "frontage 131.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179347",
+   "reason": "frontage 77.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179348",
+   "reason": "frontage 78.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179407",
+   "reason": "frontage 45.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179408",
+   "reason": "frontage 51.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179419",
+   "reason": "frontage 59.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179420",
+   "reason": "frontage 64.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179421",
+   "reason": "frontage 62.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179666",
+   "reason": "frontage 131.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179674",
+   "reason": "frontage 101.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179675",
+   "reason": "frontage 95.9 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179676",
+   "reason": "frontage 91.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179677",
+   "reason": "frontage 84.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179678",
+   "reason": "frontage 79.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179679",
+   "reason": "frontage 80.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179680",
+   "reason": "frontage 113.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179681",
+   "reason": "frontage 107.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179682",
+   "reason": "frontage 101.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179683",
+   "reason": "frontage 80.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179749",
+   "reason": "frontage 118.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179750",
+   "reason": "frontage 90.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179751",
+   "reason": "frontage 84.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012180440",
+   "reason": "frontage 113.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175402",
+   "reason": "sightline to Roomolenstraat crosses 0363100012253822"
+  },
+  {
+   "pandId": "0363100012175403",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175409"
+  },
+  {
+   "pandId": "0363100012175404",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175403"
+  },
+  {
+   "pandId": "0363100012175406",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175364"
+  },
+  {
+   "pandId": "0363100012175408",
+   "reason": "sightline to Roomolenstraat crosses 0363100012175364"
+  },
+  {
+   "pandId": "0363100012175410",
+   "reason": "frontage 34.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012175411",
+   "reason": "frontage 50.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179368",
+   "reason": "frontage 58.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179485",
+   "reason": "frontage 71.2 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179672",
+   "reason": "frontage 76.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179673",
+   "reason": "frontage 66.6 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179748",
+   "reason": "frontage 71.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179752",
+   "reason": "frontage 43.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179753",
+   "reason": "frontage 40.4 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179760",
+   "reason": "frontage 38.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179761",
+   "reason": "frontage 38.0 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179763",
+   "reason": "frontage 43.1 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179764",
+   "reason": "frontage 37.8 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179765",
+   "reason": "frontage 39.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179833",
+   "reason": "frontage 46.7 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179834",
+   "reason": "no frontage on Roomolenstraat: No footprint edge faces Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179836",
+   "reason": "frontage 65.5 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012179838",
+   "reason": "no frontage on Roomolenstraat: No footprint edge faces Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012185841",
+   "reason": "frontage 60.3 m from Roomolenstraat"
+  },
+  {
+   "pandId": "0363100012169274",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171071",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175335",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175336",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175361",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175363",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175405",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175409",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253822",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175331",
+   "alongM": 0,
+   "widthM": 4.2,
+   "eavesM": 11.66,
+   "roofMaxM": 17.03,
+   "storeys3dbag": 4,
+   "builtYear": 1787,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175356",
+   "alongM": 5.41,
+   "widthM": 6.63,
+   "eavesM": 10.83,
+   "roofMaxM": 15.52,
+   "storeys3dbag": 4,
+   "builtYear": 1740,
+   "uncertainty": []
+  }
+ ]
+}

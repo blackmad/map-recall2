@@ -1,0 +1,199 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172340",
+   "addresses": [
+    "Keizersgracht 401"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 401",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 1406,
+     "bagId": "0363010012085899"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1237228907,
+     "lngLat": [
+      4.8848369,
+      52.3676412
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "401",
+      "addr:postcode": "1016EK",
+      "addr:street": "Keizersgracht",
+      "alt_name": "Huis Marseille, Museum voor Fotografie",
+      "contact:instagram": "http://www.instagram.com/huismarseille",
+      "description": "photography museum in two 17th century monumental canal houses.",
+      "fee": "yes",
+      "internet_access": "wlan",
+      "museum": "art",
+      "name": "Huis Marseille",
+      "name:de": "Haus Marseille",
+      "name:en": "Marseille House",
+      "name:ja": "マルセイユの家",
+      "name:ko": "마르세유 하우스",
+      "name:nl": "Huis Marseille",
+      "name:zh": "馬賽之家",
+      "opening_hours": "Fr-We 10:00-18:00, Th 10:00-09:00; PH off",
+      "payment:apple_pay": "yes",
+      "payment:cards": "yes",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:credit_cards": "yes",
+      "payment:maestro": "yes",
+      "payment:museumkaart": "yes",
+      "payment:prepaid_ticket": "yes",
+      "payment:visa_debit": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1665",
+      "toilets": "yes",
+      "tourism": "museum",
+      "website": "https://www.huismarseille.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q2141968",
+      "wikipedia": "nl:Huis Marseille"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13672141873,
+     "lngLat": [
+      4.8849541,
+      52.3676297
+     ],
+     "tags": {
+      "tourism": "information"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13672141875,
+     "lngLat": [
+      4.8850628,
+      52.3676122
+     ],
+     "tags": {
+      "access": "customers",
+      "amenity": "toilets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13672141885,
+     "lngLat": [
+      4.8851352,
+      52.367618
+     ],
+     "tags": {
+      "artwork_type": "plafondschildering",
+      "name": "Jacob de Wit",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13672141887,
+     "lngLat": [
+      4.8849019,
+      52.3676295
+     ],
+     "tags": {
+      "shop": "art"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169442",
+   "addresses": [
+    "Keizersgracht 403"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 403-H",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000946433"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172277",
+   "addresses": [
+    "Keizersgracht 405"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 405-H",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000701077"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172280",
+   "addresses": [
+    "Keizersgracht 407"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 407",
+     "use": "woonfunctie",
+     "areaM2": 420,
+     "bagId": "0363010000701082"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172281",
+   "addresses": [
+    "Keizersgracht 409"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 409",
+     "use": "woonfunctie",
+     "areaM2": 447,
+     "bagId": "0363010000701084"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

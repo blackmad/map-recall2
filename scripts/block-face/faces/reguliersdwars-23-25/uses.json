@@ -1,0 +1,132 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176245",
+   "addresses": [
+    "Reguliersdwarsstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 23",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000789099"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741827384,
+     "lngLat": [
+      4.8899888,
+      52.3666351
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "Middl.Eat.Nl",
+      "contact:instagram": "middl.eat",
+      "cuisine": "mediterranean",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Middl Eat",
+      "opening_hours": "Mo-Fr 09:00-01:00; Sa-Su 09:00-03:00",
+      "phone": "+31 20 845 8144",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.middleat-amsterdam.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "node",
+     "id": 2340314926,
+     "lngLat": [
+      4.8900497,
+      52.3665961
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-04-10",
+      "contact:instagram": "tokyoramentakeichi.nl",
+      "cuisine": "ramen",
+      "diet:vegetarian": "yes",
+      "email": "info@takeichi-ramen.eu",
+      "level": "0",
+      "name": "Tokyo Ramen Takeichi",
+      "opening_hours": "Mo-Su 12:00-15:00, 17:00-21:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 7861281",
+      "source": "BAG",
+      "source:date": "2024-04-12",
+      "website": "https://takeichi-ramen.eu/locations/the-netherlands/flower-market",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176246",
+   "addresses": [
+    "Reguliersdwarsstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 25-H",
+     "use": "industriefunctie",
+     "areaM2": 38,
+     "bagId": "0363010011942514"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913981,
+     "lngLat": [
+      4.8901003,
+      52.3665727
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "description": "tattoo- en piercingstudio",
+      "name": "LunaNoire",
+      "phone": "+31 6 1180 46 48",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172447",
+   "addresses": [
+    "Leidsestraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 58",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000721740"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729941686,
+     "lngLat": [
+      4.8854637,
+      52.3655914
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58",
+      "addr:postcode": "1017PC",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-12-29",
+      "check_date:opening_hours": "2025-12-29",
+      "name": "Hartman",
+      "opening_hours": "Mo-Su 10:00-19:00",
+      "shop": "tobacco",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172446",
+   "addresses": [
+    "Leidsestraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 56",
+     "use": "winkelfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000721738"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729941434,
+     "lngLat": [
+      4.8855076,
+      52.3656095
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56",
+      "addr:postcode": "1017PC",
+      "addr:street": "Leidsestraat",
+      "name": "Trust Amsterdam",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

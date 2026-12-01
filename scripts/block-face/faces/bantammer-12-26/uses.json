@@ -1,0 +1,142 @@
+{
+ "street": "Binnen Bantammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181782",
+   "addresses": [
+    "Binnen Bantammerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000586563"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181778",
+   "addresses": [
+    "Binnen Bantammerstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001007291"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181779",
+   "addresses": [
+    "Binnen Bantammerstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000586560"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181780",
+   "addresses": [
+    "Binnen Bantammerstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000586556"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182979",
+   "addresses": [
+    "Binnen Bantammerstraat 16C",
+    "Binnen Bantammerstraat 16B",
+    "Binnen Bantammerstraat 16A",
+    "Binnen Bantammerstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 18",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000586551"
+    },
+    {
+     "address": "Binnen Bantammerstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000586546"
+    },
+    {
+     "address": "Binnen Bantammerstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000586545"
+    },
+    {
+     "address": "Binnen Bantammerstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000586544"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181784",
+   "addresses": [
+    "Binnen Bantammerstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012086507"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181783",
+   "addresses": [
+    "Binnen Bantammerstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000942915"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

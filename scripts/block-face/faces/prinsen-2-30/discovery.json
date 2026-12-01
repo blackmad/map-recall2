@@ -1,0 +1,672 @@
+{
+ "street": "Prinsenstraat",
+ "seed": "0363100012177545",
+ "members": [
+  "0363100012176556",
+  "0363100012176561",
+  "0363100012176560",
+  "0363100012176559",
+  "0363100012176607",
+  "0363100012176606",
+  "0363100012176563",
+  "0363100012165062",
+  "0363100012177247",
+  "0363100012177249",
+  "0363100012177536",
+  "0363100012177544",
+  "0363100012177545"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177545 (face continues: 177250)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167719",
+   "reason": "frontage 38.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167720",
+   "reason": "frontage 31.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167721",
+   "reason": "frontage 31.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167723",
+   "reason": "frontage 55.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167724",
+   "reason": "frontage 77.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167725",
+   "reason": "frontage 83.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167726",
+   "reason": "frontage 67.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167727",
+   "reason": "frontage 89.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167728",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176563"
+  },
+  {
+   "pandId": "0363100012167729",
+   "reason": "frontage 31.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167732",
+   "reason": "frontage 72.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167733",
+   "reason": "frontage 66.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167737",
+   "reason": "frontage 89.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175788",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012165058",
+   "reason": "frontage 66.7 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012165059",
+   "reason": "frontage 55.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012165060",
+   "reason": "frontage 61.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012165061",
+   "reason": "frontage 49.7 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167688",
+   "reason": "frontage 45.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167689",
+   "reason": "frontage 61.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167690",
+   "reason": "frontage 55.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167691",
+   "reason": "frontage 45.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167695",
+   "reason": "sightline to Prinsenstraat crosses 0363100012167707"
+  },
+  {
+   "pandId": "0363100012167696",
+   "reason": "frontage 77.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167698",
+   "reason": "frontage 81.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167701",
+   "reason": "frontage 50.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167702",
+   "reason": "frontage 57.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167703",
+   "reason": "frontage 54.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167704",
+   "reason": "frontage 45.7 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167705",
+   "reason": "frontage 52.0 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167706",
+   "reason": "frontage 48.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167707",
+   "reason": "sightline to Prinsenstraat crosses 0363100012177535"
+  },
+  {
+   "pandId": "0363100012167715",
+   "reason": "frontage 85.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167716",
+   "reason": "frontage 55.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167717",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167718",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012169010",
+   "reason": "frontage 97.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012169456",
+   "reason": "frontage 106.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175044",
+   "reason": "frontage 86.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175045",
+   "reason": "frontage 83.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175046",
+   "reason": "frontage 94.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175047",
+   "reason": "frontage 90.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175689",
+   "reason": "frontage 99.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175690",
+   "reason": "frontage 78.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175697",
+   "reason": "frontage 74.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175789",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175861",
+   "reason": "frontage 94.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012175862",
+   "reason": "frontage 99.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176552",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176555"
+  },
+  {
+   "pandId": "0363100012176553",
+   "reason": "frontage 31.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176554",
+   "reason": "frontage 31.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176555",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176556"
+  },
+  {
+   "pandId": "0363100012176558",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176607"
+  },
+  {
+   "pandId": "0363100012176562",
+   "reason": "frontage 33.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176623",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176629"
+  },
+  {
+   "pandId": "0363100012176630",
+   "reason": "frontage 61.0 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176686",
+   "reason": "frontage 49.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176687",
+   "reason": "frontage 40.7 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176688",
+   "reason": "frontage 54.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177245",
+   "reason": "frontage 55.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177246",
+   "reason": "frontage 31.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176488",
+   "reason": "frontage 72.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176489",
+   "reason": "frontage 78.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176490",
+   "reason": "frontage 78.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176491",
+   "reason": "frontage 94.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176493",
+   "reason": "frontage 89.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176541",
+   "reason": "frontage 94.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176545",
+   "reason": "frontage 66.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176546",
+   "reason": "frontage 78.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176548",
+   "reason": "frontage 72.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176549",
+   "reason": "frontage 66.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176550",
+   "reason": "frontage 61.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176551",
+   "reason": "frontage 72.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176614",
+   "reason": "frontage 32.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176617",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176610"
+  },
+  {
+   "pandId": "0363100012176619",
+   "reason": "frontage 43.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176620",
+   "reason": "frontage 38.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012176621",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176610"
+  },
+  {
+   "pandId": "0363100012176622",
+   "reason": "sightline to Prinsenstraat crosses 0363100012176611"
+  },
+  {
+   "pandId": "0363100012177248",
+   "reason": "sightline to Prinsenstraat crosses 0363100012177249"
+  },
+  {
+   "pandId": "0363100012177254",
+   "reason": "frontage 89.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177322",
+   "reason": "frontage 72.7 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177323",
+   "reason": "frontage 75.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177324",
+   "reason": "frontage 77.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177325",
+   "reason": "frontage 80.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177326",
+   "reason": "frontage 112.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177327",
+   "reason": "frontage 117.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177328",
+   "reason": "frontage 106.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177338",
+   "reason": "frontage 87.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177538",
+   "reason": "sightline to Prinsenstraat crosses 0363100012177250"
+  },
+  {
+   "pandId": "0363100012177539",
+   "reason": "frontage 32.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177540",
+   "reason": "frontage 33.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177541",
+   "reason": "frontage 66.9 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177542",
+   "reason": "frontage 56.4 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177251",
+   "reason": "sightline to Prinsenstraat crosses 0363100012177250"
+  },
+  {
+   "pandId": "0363100012177253",
+   "reason": "frontage 46.2 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177281",
+   "reason": "frontage 51.1 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177282",
+   "reason": "frontage 48.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177283",
+   "reason": "frontage 58.0 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177284",
+   "reason": "frontage 66.0 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177285",
+   "reason": "frontage 76.5 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177286",
+   "reason": "frontage 73.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177289",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177290",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177468",
+   "reason": "no frontage on Prinsenstraat: No footprint edge faces Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177531",
+   "reason": "frontage 69.6 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177532",
+   "reason": "frontage 54.3 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177533",
+   "reason": "frontage 50.7 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177534",
+   "reason": "frontage 46.0 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012177537",
+   "reason": "sightline to Prinsenstraat crosses 0363100012177250"
+  },
+  {
+   "pandId": "0363100012177543",
+   "reason": "sightline to Prinsenstraat crosses 0363100012177535"
+  },
+  {
+   "pandId": "0363100012239830",
+   "reason": "frontage 62.8 m from Prinsenstraat"
+  },
+  {
+   "pandId": "0363100012167692",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167693",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167708",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176608",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176609",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571468",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176556",
+   "alongM": -70.93,
+   "widthM": 5.94,
+   "eavesM": 16.95,
+   "roofMaxM": 18.88,
+   "storeys3dbag": 5,
+   "builtYear": 1789,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176561",
+   "alongM": -65.59,
+   "widthM": 4.73,
+   "eavesM": 12.54,
+   "roofMaxM": 14.87,
+   "storeys3dbag": 4,
+   "builtYear": 1754,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176560",
+   "alongM": -60.94,
+   "widthM": 4.59,
+   "eavesM": 10.21,
+   "roofMaxM": 13.18,
+   "storeys3dbag": 3,
+   "builtYear": 1752,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176559",
+   "alongM": -56.21,
+   "widthM": 4.89,
+   "eavesM": 8.23,
+   "roofMaxM": 11.25,
+   "storeys3dbag": 4,
+   "builtYear": 1755,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176607",
+   "alongM": -48.16,
+   "widthM": 11.21,
+   "eavesM": 10.23,
+   "roofMaxM": 15.05,
+   "storeys3dbag": 5,
+   "builtYear": 1972,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176606",
+   "alongM": -39.54,
+   "widthM": 6.03,
+   "eavesM": 10,
+   "roofMaxM": 12.13,
+   "storeys3dbag": 4,
+   "builtYear": 1724,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176563",
+   "alongM": -33.51,
+   "widthM": 6.03,
+   "eavesM": 12.9,
+   "roofMaxM": 17.47,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012165062",
+   "alongM": -27.59,
+   "widthM": 5.82,
+   "eavesM": 9.98,
+   "roofMaxM": 13.86,
+   "storeys3dbag": 4,
+   "builtYear": 1759,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177247",
+   "alongM": -21.91,
+   "widthM": 5.54,
+   "eavesM": 10.53,
+   "roofMaxM": 14.75,
+   "storeys3dbag": 4,
+   "builtYear": 1751,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012177249",
+   "alongM": -16.19,
+   "widthM": 5.92,
+   "eavesM": 13.16,
+   "roofMaxM": 13.35,
+   "storeys3dbag": 4,
+   "builtYear": 1719,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177536",
+   "alongM": -10.38,
+   "widthM": 5.7,
+   "eavesM": 13.41,
+   "roofMaxM": 13.5,
+   "storeys3dbag": 4,
+   "builtYear": 1738,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177544",
+   "alongM": -5.07,
+   "widthM": 4.91,
+   "eavesM": 6.98,
+   "roofMaxM": 11.38,
+   "storeys3dbag": 4,
+   "builtYear": 1687,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177545",
+   "alongM": 0,
+   "widthM": 5.24,
+   "eavesM": 6.1,
+   "roofMaxM": 6.36,
+   "storeys3dbag": 0,
+   "builtYear": 1698,
+   "uncertainty": []
+  }
+ ]
+}

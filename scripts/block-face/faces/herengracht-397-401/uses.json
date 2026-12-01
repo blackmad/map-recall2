@@ -1,0 +1,76 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171679",
+   "addresses": [
+    "Herengracht 397"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 397-H",
+     "use": "woonfunctie",
+     "areaM2": 234,
+     "bagId": "0363010000664994"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176530",
+   "addresses": [
+    "Herengracht 399A",
+    "Herengracht 399B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 399A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000948624"
+    },
+    {
+     "address": "Herengracht 399B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000948625"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176539",
+   "addresses": [
+    "Herengracht 401"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beulingstraat 16",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583605"
+    },
+    {
+     "address": "Herengracht 401-H",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000664998"
+    },
+    {
+     "address": "Herengracht 401-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012061089"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

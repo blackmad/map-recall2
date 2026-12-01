@@ -1,0 +1,444 @@
+{
+ "street": "Binnen Bantammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012183108",
+   "addresses": [
+    "Binnen Bantammerstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000586518"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725797636,
+     "lngLat": [
+      4.9019085,
+      52.3738894
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-H",
+      "addr:postcode": "1011CK",
+      "addr:street": "Binnen Bantammerstraat",
+      "name": "De Wijnerij",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171764",
+   "addresses": [
+    "Binnen Bantammerstraat 5"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 866385089,
+     "lngLat": [
+      4.9020243,
+      52.3739544
+     ],
+     "tags": {
+      "name": "Toko Sunrise",
+      "origin": "asian",
+      "shop": "convenience",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171763",
+   "addresses": [
+    "Binnen Bantammerstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 252,
+     "bagId": "0363010000586526"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171765",
+   "addresses": [
+    "Binnen Bantammerstraat 9A",
+    "Binnen Bantammerstraat 9B",
+    "Binnen Bantammerstraat 9C",
+    "Binnen Bantammerstraat 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 9A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001162805"
+    },
+    {
+     "address": "Binnen Bantammerstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001162806"
+    },
+    {
+     "address": "Binnen Bantammerstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001162807"
+    },
+    {
+     "address": "Binnen Bantammerstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001162808"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 866385078,
+     "lngLat": [
+      4.9022134,
+      52.3738722
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1011CH",
+      "addr:street": "Binnen Bantammerstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-03",
+      "cuisine": "indian",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Cuisine of India",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171755",
+   "addresses": [
+    "Binnen Bantammerstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000586535"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 866385091,
+     "lngLat": [
+      4.9022578,
+      52.3738399
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1011CH",
+      "addr:street": "Binnen Bantammerstraat",
+      "amenity": "restaurant",
+      "contact:instagram": "https://www.instagram.com/explore/locations/1308146/netherlands/amsterdam-netherlands/italia-oggi/",
+      "cuisine": "italian",
+      "name": "Italia Oggi",
+      "opening_hours": "Mo-Su 17:00-23:00",
+      "phone": "+31 6 2180 6400",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.italiaoggi.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171754",
+   "addresses": [
+    "Binnen Bantammerstraat 13A",
+    "Binnen Bantammerstraat 13D",
+    "Binnen Bantammerstraat 13C",
+    "Binnen Bantammerstraat 13B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 13A",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000991982"
+    },
+    {
+     "address": "Binnen Bantammerstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000991994"
+    },
+    {
+     "address": "Binnen Bantammerstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000991996"
+    },
+    {
+     "address": "Binnen Bantammerstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001994088"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181775",
+   "addresses": [
+    "Binnen Bantammerstraat 15",
+    "Binnen Bantammerstraat 15A",
+    "Binnen Bantammerstraat 15B",
+    "Binnen Bantammerstraat 15C",
+    "Binnen Bantammerstraat 15D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 15-H",
+     "use": "industriefunctie",
+     "areaM2": 147,
+     "bagId": "0363010000586542"
+    },
+    {
+     "address": "Binnen Bantammerstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012572955"
+    },
+    {
+     "address": "Binnen Bantammerstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012572956"
+    },
+    {
+     "address": "Binnen Bantammerstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012572957"
+    },
+    {
+     "address": "Binnen Bantammerstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012572958"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181774",
+   "addresses": [
+    "Binnen Bantammerstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000586547"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182980",
+   "addresses": [
+    "Binnen Bantammerstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000586552"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181787",
+   "addresses": [
+    "Binnen Bantammerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 21-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000586557"
+    },
+    {
+     "address": "Binnen Bantammerstraat 21-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009569"
+    },
+    {
+     "address": "Binnen Bantammerstraat 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012065096"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181790",
+   "addresses": [
+    "Binnen Bantammerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000586561"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181789",
+   "addresses": [
+    "Binnen Bantammerstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000586562"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183032",
+   "addresses": [
+    "Binnen Bantammerstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000586564"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571669",
+   "addresses": [
+    "Binnen Bantammerstraat 29",
+    "Binnen Bantammerstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000586566"
+    },
+    {
+     "address": "Binnen Bantammerstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000586567"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725794647,
+     "lngLat": [
+      4.9028871,
+      52.3735954
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:postcode": "1011CJ",
+      "addr:street": "Binnen Bantammerstraat",
+      "amenity": "restaurant",
+      "changing_table": "no",
+      "check_date": "2025-01-21",
+      "check_date:toilets:wheelchair": "2025-01-21",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Captein & Co",
+      "opening_hours": "Mo-Fr 16:00-00:00; Sa, Su 12:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 627 8804",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://facebook.com/capteinenco",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

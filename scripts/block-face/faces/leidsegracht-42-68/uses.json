@@ -1,0 +1,398 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168820",
+   "addresses": [
+    "Leidsegracht 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 68-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000721276"
+    },
+    {
+     "address": "Leidsegracht 68-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721285"
+    },
+    {
+     "address": "Prinsengracht 667-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000785168"
+    },
+    {
+     "address": "Prinsengracht 667-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000785171"
+    },
+    {
+     "address": "Leidsegracht 68-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012093398"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1340087183,
+     "lngLat": [
+      4.8829961,
+      52.3664389
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "68",
+      "addr:postcode": "1016CP",
+      "addr:street": "Leidsegracht",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "cuisine": "peruvian",
+      "email": "info@casaperu.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Casa Peru",
+      "opening_hours": "Tu-Su 11:00-24:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 620 3749",
+      "website": "https://www.casaperu.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4807351125,
+     "lngLat": [
+      4.8829307,
+      52.3665236
+     ],
+     "tags": {
+      "check_date": "2023-05-25",
+      "health_facility:type": "office",
+      "health_specialty:physiotherapy": "yes",
+      "name": "Profysio",
+      "office": "therapist"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4807351126,
+     "lngLat": [
+      4.8830366,
+      52.3663614
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "check_date": "2023-05-25"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174584",
+   "addresses": [
+    "Leidsegracht 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 66-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001166528"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174588",
+   "addresses": [
+    "Leidsegracht 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 64",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000721272"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174589",
+   "addresses": [
+    "Leidsegracht 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 62",
+     "use": "woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010000721270"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174579",
+   "addresses": [
+    "Leidsegracht 60A",
+    "Leidsegracht 60B",
+    "Leidsegracht 60H",
+    "Leidsegracht 60G",
+    "Leidsegracht 60L",
+    "Leidsegracht 60K",
+    "Leidsegracht 60F",
+    "Leidsegracht 60C",
+    "Leidsegracht 60E",
+    "Leidsegracht 60D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 60A",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000721267"
+    },
+    {
+     "address": "Leidsegracht 60H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065075"
+    },
+    {
+     "address": "Leidsegracht 60G",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065076"
+    },
+    {
+     "address": "Leidsegracht 60L",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012065077"
+    },
+    {
+     "address": "Leidsegracht 60K",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065078"
+    },
+    {
+     "address": "Leidsegracht 60F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065079"
+    },
+    {
+     "address": "Leidsegracht 60C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065080"
+    },
+    {
+     "address": "Leidsegracht 60E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065082"
+    },
+    {
+     "address": "Leidsegracht 60D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012065083"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168819",
+   "addresses": [
+    "Leidsegracht 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 58",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000721263"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168816",
+   "addresses": [
+    "Leidsegracht 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 56",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000721258"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168817",
+   "addresses": [
+    "Leidsegracht 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 54",
+     "use": "woonfunctie",
+     "areaM2": 244,
+     "bagId": "0363010000721256"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168818",
+   "addresses": [
+    "Leidsegracht 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 52",
+     "use": "woonfunctie",
+     "areaM2": 247,
+     "bagId": "0363010000721254"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169703",
+   "addresses": [
+    "Leidsegracht 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 50",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000701716"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169702",
+   "addresses": [
+    "Leidsegracht 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 48",
+     "use": "woonfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000721242"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169056",
+   "addresses": [
+    "Leidsegracht 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 46-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000721239"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174764",
+   "addresses": [
+    "Leidsegracht 44A",
+    "Leidsegracht 44B",
+    "Leidsegracht 44C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 44A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001007929"
+    },
+    {
+     "address": "Leidsegracht 44B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001007930"
+    },
+    {
+     "address": "Leidsegracht 44C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001007931"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174761",
+   "addresses": [
+    "Leidsegracht 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 42-H",
+     "use": "woonfunctie",
+     "areaM2": 252,
+     "bagId": "0363010000721228"
+    },
+    {
+     "address": "Leidsegracht 42-O",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721229"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

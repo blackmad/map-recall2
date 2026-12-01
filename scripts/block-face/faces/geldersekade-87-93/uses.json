@@ -1,0 +1,206 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171492",
+   "addresses": [
+    "Geldersekade 87A",
+    "Geldersekade 87B",
+    "Geldersekade 87C",
+    "Geldersekade 87D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 87A",
+     "use": "industriefunctie",
+     "areaM2": 73,
+     "bagId": "0363010000642717"
+    },
+    {
+     "address": "Geldersekade 87B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000642718"
+    },
+    {
+     "address": "Geldersekade 87C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000642719"
+    },
+    {
+     "address": "Geldersekade 87D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000642720"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171491",
+   "addresses": [
+    "Geldersekade 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 89-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000642728"
+    },
+    {
+     "address": "Geldersekade 89-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012061240"
+    },
+    {
+     "address": "Geldersekade 89-O",
+     "use": "industriefunctie",
+     "areaM2": 74,
+     "bagId": "0363010012061241"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171761",
+   "addresses": [
+    "Geldersekade 91",
+    "Geldersekade 91C",
+    "Geldersekade 91B",
+    "Geldersekade 91A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000642732"
+    },
+    {
+     "address": "Geldersekade 91C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012588163"
+    },
+    {
+     "address": "Geldersekade 91B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012588162"
+    },
+    {
+     "address": "Geldersekade 91A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012588161"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251177431,
+     "lngLat": [
+      4.9017417,
+      52.3741288
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91-H",
+      "addr:postcode": "1011EL",
+      "addr:street": "Geldersekade",
+      "name": "Zeilmakerij Koster",
+      "shop": "outdoor",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171697",
+   "addresses": [
+    "Geldersekade 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 1-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000586514"
+    },
+    {
+     "address": "Geldersekade 93-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 229,
+     "bagId": "0363010000642736"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251177433,
+     "lngLat": [
+      4.9017078,
+      52.3740711
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93-H",
+      "addr:postcode": "1011EL",
+      "addr:street": "Geldersekade",
+      "amenity": "restaurant",
+      "name": "Piccolo Mondo",
+      "official_name": "Ristorante Italiano Piccolo Mondo",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 806014558,
+     "lngLat": [
+      4.9018899,
+      52.3739914
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1-H",
+      "addr:postcode": "1011CH",
+      "addr:street": "Binnen Bantammerstraat",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "O-Cha",
+      "opening_hours": "Tu-Su 16:00-22:00",
+      "phone": "+31 20 625 9958",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

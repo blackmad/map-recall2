@@ -1,0 +1,114 @@
+{
+ "street": "Binnen Bantammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171756",
+   "addresses": [
+    "Binnen Bantammerstraat 10B",
+    "Binnen Bantammerstraat 10C",
+    "Binnen Bantammerstraat 10D",
+    "Binnen Bantammerstraat 10A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000586531"
+    },
+    {
+     "address": "Binnen Bantammerstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000586533"
+    },
+    {
+     "address": "Binnen Bantammerstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000586534"
+    },
+    {
+     "address": "Binnen Bantammerstraat 10A",
+     "use": "industriefunctie",
+     "areaM2": 17,
+     "bagId": "0363010000738833"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171757",
+   "addresses": [
+    "Binnen Bantammerstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000586528"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725797636,
+     "lngLat": [
+      4.9019085,
+      52.3738894
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-H",
+      "addr:postcode": "1011CK",
+      "addr:street": "Binnen Bantammerstraat",
+      "name": "De Wijnerij",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171489",
+   "addresses": [
+    "Binnen Bantammerstraat 6A",
+    "Binnen Bantammerstraat 6B",
+    "Binnen Bantammerstraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnen Bantammerstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000953576"
+    },
+    {
+     "address": "Binnen Bantammerstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000953577"
+    },
+    {
+     "address": "Binnen Bantammerstraat 6C",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000953578"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

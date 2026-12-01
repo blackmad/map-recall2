@@ -1,0 +1,578 @@
+{
+ "street": "Binnen Bantammerstraat",
+ "seed": "0363100012181783",
+ "members": [
+  "0363100012181782",
+  "0363100012181778",
+  "0363100012181779",
+  "0363100012181780",
+  "0363100012182979",
+  "0363100012181784",
+  "0363100012181783"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181782 (face continues: 183030 571668 571667 571666)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012171756 6.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165696",
+   "reason": "frontage 37.2 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012165697",
+   "reason": "frontage 43.8 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012165698",
+   "reason": "frontage 49.6 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012170938",
+   "reason": "frontage 52.1 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171324",
+   "reason": "frontage 57.4 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171481",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181783"
+  },
+  {
+   "pandId": "0363100012171482",
+   "reason": "frontage 40.2 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171491",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171697"
+  },
+  {
+   "pandId": "0363100012171492",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171491"
+  },
+  {
+   "pandId": "0363100012171696",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171491"
+  },
+  {
+   "pandId": "0363100012171758",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181788"
+  },
+  {
+   "pandId": "0363100012171759",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171758"
+  },
+  {
+   "pandId": "0363100012171761",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171697"
+  },
+  {
+   "pandId": "0363100012171762",
+   "reason": "frontage 33.0 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171912",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171481"
+  },
+  {
+   "pandId": "0363100012172015",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181769",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012183108"
+  },
+  {
+   "pandId": "0363100012181771",
+   "reason": "frontage 84.2 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181772",
+   "reason": "frontage 79.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181773",
+   "reason": "frontage 62.1 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181776",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012182979"
+  },
+  {
+   "pandId": "0363100012181777",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181779"
+  },
+  {
+   "pandId": "0363100012171478",
+   "reason": "frontage 90.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171479",
+   "reason": "frontage 110.4 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171483",
+   "reason": "frontage 51.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171484",
+   "reason": "frontage 89.6 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171485",
+   "reason": "frontage 98.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171486",
+   "reason": "frontage 89.0 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171698",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171699",
+   "reason": "frontage 59.7 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171751",
+   "reason": "frontage 37.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171752",
+   "reason": "frontage 38.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171753",
+   "reason": "frontage 34.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171760",
+   "reason": "frontage 41.7 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171843",
+   "reason": "frontage 42.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012171909",
+   "reason": "frontage 50.4 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181781",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012571666"
+  },
+  {
+   "pandId": "0363100012181785",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181783"
+  },
+  {
+   "pandId": "0363100012181786",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181784"
+  },
+  {
+   "pandId": "0363100012181788",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181787"
+  },
+  {
+   "pandId": "0363100012181796",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181782"
+  },
+  {
+   "pandId": "0363100012181797",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181778"
+  },
+  {
+   "pandId": "0363100012182249",
+   "reason": "frontage 53.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182250",
+   "reason": "frontage 40.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182251",
+   "reason": "frontage 36.7 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182294",
+   "reason": "frontage 45.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "frontage 34.8 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182365",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "frontage 70.1 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182367",
+   "reason": "frontage 73.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182369",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "frontage 68.2 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "frontage 73.7 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "frontage 54.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "frontage 64.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "frontage 64.7 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "frontage 63.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182406",
+   "reason": "frontage 55.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182407",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171488"
+  },
+  {
+   "pandId": "0363100012182408",
+   "reason": "frontage 47.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182409",
+   "reason": "frontage 49.4 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182410",
+   "reason": "frontage 36.2 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182473",
+   "reason": "frontage 54.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "frontage 48.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182475",
+   "reason": "frontage 47.4 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182476",
+   "reason": "frontage 52.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181791",
+   "reason": "frontage 30.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181792",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012183031"
+  },
+  {
+   "pandId": "0363100012181793",
+   "reason": "frontage 37.0 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012181794",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012571664"
+  },
+  {
+   "pandId": "0363100012181809",
+   "reason": "frontage 91.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182401",
+   "reason": "frontage 85.8 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182403",
+   "reason": "frontage 93.0 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182404",
+   "reason": "frontage 86.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "frontage 51.2 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182480",
+   "reason": "frontage 59.0 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012182978",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012183030"
+  },
+  {
+   "pandId": "0363100012183031",
+   "reason": "no frontage on Binnen Bantammerstraat: No footprint edge faces Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183033",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181778"
+  },
+  {
+   "pandId": "0363100012183091",
+   "reason": "frontage 65.4 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183092",
+   "reason": "frontage 70.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183093",
+   "reason": "frontage 75.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183094",
+   "reason": "frontage 58.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183095",
+   "reason": "frontage 53.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "frontage 48.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183098",
+   "reason": "frontage 32.5 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183099",
+   "reason": "frontage 33.3 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183100",
+   "reason": "frontage 34.0 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183101",
+   "reason": "frontage 34.7 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183102",
+   "reason": "frontage 44.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183103",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171763"
+  },
+  {
+   "pandId": "0363100012183104",
+   "reason": "frontage 31.9 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183105",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171754"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "frontage 30.6 m from Binnen Bantammerstraat"
+  },
+  {
+   "pandId": "0363100012183107",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171491"
+  },
+  {
+   "pandId": "0363100012238836",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012181776"
+  },
+  {
+   "pandId": "0363100012571648",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012171488"
+  },
+  {
+   "pandId": "0363100012571664",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012571667"
+  },
+  {
+   "pandId": "0363100012571665",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012571667"
+  },
+  {
+   "pandId": "0363100012571670",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012571669"
+  },
+  {
+   "pandId": "0363100012571671",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012183032"
+  },
+  {
+   "pandId": "0363100012183029",
+   "reason": "sightline to Binnen Bantammerstraat crosses 0363100012183031"
+  },
+  {
+   "pandId": "0363100012171697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171755",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171763",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181774",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181775",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181787",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182980",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571669",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181782",
+   "alongM": -36.4,
+   "widthM": 4.69,
+   "eavesM": 8.56,
+   "roofMaxM": 11.44,
+   "storeys3dbag": 3,
+   "builtYear": 1775,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181778",
+   "alongM": -31.77,
+   "widthM": 4.54,
+   "eavesM": 7.99,
+   "roofMaxM": 10.83,
+   "storeys3dbag": 3,
+   "builtYear": 1850,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181779",
+   "alongM": -27.76,
+   "widthM": 3.49,
+   "eavesM": 8.8,
+   "roofMaxM": 11.74,
+   "storeys3dbag": 3,
+   "builtYear": 1850,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181780",
+   "alongM": -24.12,
+   "widthM": 3.78,
+   "eavesM": 9.42,
+   "roofMaxM": 11.88,
+   "storeys3dbag": 3,
+   "builtYear": 1775,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182979",
+   "alongM": -13.94,
+   "widthM": 16.58,
+   "eavesM": 12.63,
+   "roofMaxM": 12.65,
+   "storeys3dbag": 4,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181784",
+   "alongM": -3.89,
+   "widthM": 3.53,
+   "eavesM": 10.89,
+   "roofMaxM": 10.97,
+   "storeys3dbag": 3,
+   "builtYear": 1856,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181783",
+   "alongM": 0,
+   "widthM": 4.26,
+   "eavesM": 10.11,
+   "roofMaxM": 10.25,
+   "storeys3dbag": 3,
+   "builtYear": 1884,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+{
+ "street": "Prinsenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176556",
+   "addresses": [
+    "Prinsenstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000785860"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 312068096,
+     "lngLat": [
+      4.8865655,
+      52.3780177
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1015DD",
+      "addr:street": "Prinsenstraat",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Kikkie",
+      "opening_hours": "Mo-Th 12:00-24:00, Fr 12:00-02:00, Sa 11:00-02:00, Su 12:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 224 6022",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.kikkie.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176561",
+   "addresses": [
+    "Prinsenstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 28-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000785859"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721358476,
+     "lngLat": [
+      4.886628,
+      52.3779995
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28-H",
+      "addr:postcode": "1015DD",
+      "addr:street": "Prinsenstraat",
+      "name": "Comme des Garcons Pocket",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176560",
+   "addresses": [
+    "Prinsenstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000785853"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721358220,
+     "lngLat": [
+      4.8866879,
+      52.3779753
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26-H",
+      "addr:postcode": "1015DD",
+      "addr:street": "Prinsenstraat",
+      "name": "Likestationery",
+      "shop": "stationery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176559",
+   "addresses": [
+    "Prinsenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000785849"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721357738,
+     "lngLat": [
+      4.8867522,
+      52.3779539
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1015DD",
+      "addr:street": "Prinsenstraat",
+      "amenity": "restaurant",
+      "name": "Café de Klepel",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176607",
+   "addresses": [
+    "Prinsenstraat 20",
+    "Prinsenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000785845"
+    },
+    {
+     "address": "Prinsenstraat 20-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001040060"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176606",
+   "addresses": [
+    "Prinsenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 18-H",
+     "use": "kantoorfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000785831"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11748009252,
+     "lngLat": [
+      4.8869771,
+      52.3778923
+     ],
+     "tags": {
+      "name": "Oska",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176563",
+   "addresses": [
+    "Prinsenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000785826"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721355179,
+     "lngLat": [
+      4.8870577,
+      52.3778753
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16-1",
+      "addr:postcode": "1015DC",
+      "addr:street": "Prinsenstraat",
+      "name": "Oslo",
+      "opening_hours": "Mo-Sa 09:00-17:00, Su 10:00-17:00",
+      "shop": "deli",
+      "source": "BAG, visit",
+      "source:date": "2014-02-11",
+      "website": "https://www.olso.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165062",
+   "addresses": [
+    "Prinsenstraat 12C",
+    "Prinsenstraat 12A",
+    "Prinsenstraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 12C",
+     "use": "winkelfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000785813"
+    },
+    {
+     "address": "Prinsenstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000785814"
+    },
+    {
+     "address": "Prinsenstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000785815"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747981968,
+     "lngLat": [
+      4.887117,
+      52.3778362
+     ],
+     "tags": {
+      "name": "De laatste kruimel",
+      "shop": "pastry",
+      "website": "https://delaatstekruimel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177247",
+   "addresses": [
+    "Prinsenstraat 10A",
+    "Prinsenstraat 10B",
+    "Prinsenstraat 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 10A",
+     "use": "winkelfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000960338"
+    },
+    {
+     "address": "Prinsenstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000960339"
+    },
+    {
+     "address": "Prinsenstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000960340"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4926201921,
+     "lngLat": [
+      4.8871881,
+      52.3778058
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015DC",
+      "addr:street": "Prinsenstraat",
+      "amenity": "restaurant",
+      "cuisine": "french",
+      "name": "Bistro-Brasserie Bleu",
+      "website": "https://restaurantbleu.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177249",
+   "addresses": [
+    "Prinsenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001172179"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177536",
+   "addresses": [
+    "Prinsenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000785796"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11748006863,
+     "lngLat": [
+      4.8873359,
+      52.3777636
+     ],
+     "tags": {
+      "name": "Margriet Nannings",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177544",
+   "addresses": [
+    "Prinsenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 4",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000785793"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747996244,
+     "lngLat": [
+      4.8874194,
+      52.377742
+     ],
+     "tags": {
+      "name": "Vintage detective",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177545",
+   "addresses": [
+    "Prinsenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenstraat 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000785792"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11748006610,
+     "lngLat": [
+      4.8874769,
+      52.377721
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Vennington"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

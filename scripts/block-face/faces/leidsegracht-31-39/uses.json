@@ -1,0 +1,114 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172215",
+   "addresses": [
+    "Leidsegracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 31",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000721210"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172150",
+   "addresses": [
+    "Leidsegracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 33-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010003720877"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172224",
+   "addresses": [
+    "Leidsegracht 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 35-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000721214"
+    },
+    {
+     "address": "Leidsegracht 35-O",
+     "use": "kantoorfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000721215"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13705151203,
+     "lngLat": [
+      4.8843456,
+      52.3666213
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "yes",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "3"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169243",
+   "addresses": [
+    "Leidsegracht 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 37",
+     "use": "woonfunctie",
+     "areaM2": 350,
+     "bagId": "0363010000721223"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169053",
+   "addresses": [
+    "Leidsegracht 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 39-H",
+     "use": "kantoorfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000721225"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

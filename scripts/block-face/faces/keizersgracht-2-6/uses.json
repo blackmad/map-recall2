@@ -1,0 +1,63 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176027",
+   "addresses": [
+    "Keizersgracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 6-H",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000954797"
+    },
+    {
+     "address": "Keizersgracht 6-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000954798"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176028",
+   "addresses": [
+    "Keizersgracht 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 4-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000700340"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176120",
+   "addresses": [
+    "Keizersgracht 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 2-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000700335"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

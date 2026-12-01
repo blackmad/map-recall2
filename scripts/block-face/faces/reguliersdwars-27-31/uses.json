@@ -1,0 +1,154 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167961",
+   "addresses": [
+    "Reguliersdwarsstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000789102"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913989,
+     "lngLat": [
+      4.8901735,
+      52.3665573
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "contact:facebook": "garlicqueen",
+      "contact:instagram": "https://instagram.com/explore/locations/3855598",
+      "contact:twitter": "garlicqueen2",
+      "cuisine": "french",
+      "email": "info@garlicqueen.nl",
+      "indoor_seating": "yes",
+      "name": "Garlic Queen",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 422 6426",
+      "smoking": "no",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-02-11",
+      "start_date": "1997",
+      "website": "https://www.garlicqueen.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168395",
+   "addresses": [
+    "Reguliersdwarsstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000789106"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725913998,
+     "lngLat": [
+      4.8902393,
+      52.3665552
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "cafe",
+      "check_date": "2025-03-15",
+      "contact:facebook": "EasyTimesAmsterdam",
+      "contact:instagram": "easytimesamsterdam",
+      "cuisine": "soft_drugs",
+      "email": "info@easytimes.nl",
+      "name": "Easy Times",
+      "opening_hours": "Mo-Su 08:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://easytimes.amsterdam",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175565",
+   "addresses": [
+    "Reguliersdwarsstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 31",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 17,
+     "bagId": "0363010000789108"
+    },
+    {
+     "address": "Sint Jorisstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000817717"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741835157,
+     "lngLat": [
+      4.8903128,
+      52.3665466
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "lgbtq": "welcome",
+      "name": "La Casa di Madonna",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://casadimadonna.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

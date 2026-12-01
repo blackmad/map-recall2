@@ -1,0 +1,209 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176529",
+   "addresses": [
+    "Herengracht 405"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 405",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000665017"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171676",
+   "addresses": [
+    "Herengracht 407"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 407",
+     "use": "woonfunctie,kantoorfunctie",
+     "areaM2": 334,
+     "bagId": "0363010001007582"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171747",
+   "addresses": [
+    "Herengracht 409"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 409",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000665023"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171744",
+   "addresses": [
+    "Herengracht 411"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 411",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000665025"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177608",
+   "addresses": [
+    "Herengracht 413"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 413-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000665026"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4710530261,
+     "lngLat": [
+      4.8873758,
+      52.3676498
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "413",
+      "addr:postcode": "1017BP",
+      "addr:street": "Herengracht",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "cuisine": "regional",
+      "name": "Johannes",
+      "old_name": "Zuid Zeeland",
+      "website": "https://www.restaurantjohannes.nl/413",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171743",
+   "addresses": [
+    "Herengracht 415"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 415",
+     "use": "onderwijsfunctie",
+     "areaM2": 504,
+     "bagId": "0363010000665029"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171746",
+   "addresses": [
+    "Herengracht 417"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 417",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000665033"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171737",
+   "addresses": [
+    "Herengracht 419A",
+    "Herengracht 419B",
+    "Herengracht 419C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 419A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001042145"
+    },
+    {
+     "address": "Herengracht 419B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001042146"
+    },
+    {
+     "address": "Herengracht 419C",
+     "use": "woonfunctie",
+     "areaM2": 207,
+     "bagId": "0363010001042147"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171738",
+   "addresses": [
+    "Herengracht 421",
+    "Herengracht 421A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 421A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012164157"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171742",
+   "addresses": [
+    "Herengracht 423"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 423",
+     "use": "woonfunctie",
+     "areaM2": 310,
+     "bagId": "0363010000665039"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "street": "Kromme Waal",
+ "seed": "0363100012182256",
+ "members": [
+  "0363100012182435",
+  "0363100012182436",
+  "0363100012182256"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012182434 6.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012182256 (face continues: 182253 182254 182255 182445 182446 182443 571672 182444 182438 182439)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165692",
+   "reason": "frontage 90.0 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012165694",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012165696",
+   "reason": "frontage 38.7 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012165697",
+   "reason": "sightline to Kromme Waal crosses 0363100012183094"
+  },
+  {
+   "pandId": "0363100012165698",
+   "reason": "sightline to Kromme Waal crosses 0363100012183094"
+  },
+  {
+   "pandId": "0363100012171492",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012171696",
+   "reason": "frontage 42.8 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012171762",
+   "reason": "frontage 40.5 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012171915",
+   "reason": "sightline to Kromme Waal crosses 0363100012181770"
+  },
+  {
+   "pandId": "0363100012171917",
+   "reason": "sightline to Kromme Waal crosses 0363100012182439"
+  },
+  {
+   "pandId": "0363100012171919",
+   "reason": "sightline to Kromme Waal crosses 0363100012171916"
+  },
+  {
+   "pandId": "0363100012171921",
+   "reason": "frontage 30.7 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012171923",
+   "reason": "sightline to Kromme Waal crosses 0363100012171918"
+  },
+  {
+   "pandId": "0363100012171924",
+   "reason": "sightline to Kromme Waal crosses 0363100012182440"
+  },
+  {
+   "pandId": "0363100012181773",
+   "reason": "sightline to Kromme Waal crosses 0363100012183092"
+  },
+  {
+   "pandId": "0363100012182248",
+   "reason": "sightline to Kromme Waal crosses 0363100012181771"
+  },
+  {
+   "pandId": "0363100012182249",
+   "reason": "sightline to Kromme Waal crosses 0363100012183094"
+  },
+  {
+   "pandId": "0363100012182257",
+   "reason": "sightline to Kromme Waal crosses 0363100012182255"
+  },
+  {
+   "pandId": "0363100012182258",
+   "reason": "sightline to Kromme Waal crosses 0363100012182255"
+  },
+  {
+   "pandId": "0363100012182259",
+   "reason": "sightline to Kromme Waal crosses 0363100012182443"
+  },
+  {
+   "pandId": "0363100012182260",
+   "reason": "sightline to Kromme Waal crosses 0363100012182259"
+  },
+  {
+   "pandId": "0363100012182261",
+   "reason": "sightline to Kromme Waal crosses 0363100012182442"
+  },
+  {
+   "pandId": "0363100012182262",
+   "reason": "sightline to Kromme Waal crosses 0363100012182438"
+  },
+  {
+   "pandId": "0363100012182263",
+   "reason": "sightline to Kromme Waal crosses 0363100012182438"
+  },
+  {
+   "pandId": "0363100012182264",
+   "reason": "sightline to Kromme Waal crosses 0363100012182253"
+  },
+  {
+   "pandId": "0363100012182361",
+   "reason": "sightline to Kromme Waal crosses 0363100012182254"
+  },
+  {
+   "pandId": "0363100012182362",
+   "reason": "sightline to Kromme Waal crosses 0363100012182434"
+  },
+  {
+   "pandId": "0363100012182383",
+   "reason": "frontage 92.9 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182433",
+   "reason": "sightline to Kromme Waal crosses 0363100012171920"
+  },
+  {
+   "pandId": "0363100012182437",
+   "reason": "sightline to Kromme Waal crosses 0363100012182438"
+  },
+  {
+   "pandId": "0363100012182441",
+   "reason": "frontage 31.1 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182442",
+   "reason": "sightline to Kromme Waal crosses 0363100012182444"
+  },
+  {
+   "pandId": "0363100012182447",
+   "reason": "frontage 34.2 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182448",
+   "reason": "sightline to Kromme Waal crosses 0363100012182256"
+  },
+  {
+   "pandId": "0363100012182449",
+   "reason": "sightline to Kromme Waal crosses 0363100012182435"
+  },
+  {
+   "pandId": "0363100012182469",
+   "reason": "frontage 94.8 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182470",
+   "reason": "frontage 96.5 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182471",
+   "reason": "frontage 96.0 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182531",
+   "reason": "frontage 95.7 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182532",
+   "reason": "frontage 95.4 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182533",
+   "reason": "frontage 95.2 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182534",
+   "reason": "frontage 94.4 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182535",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182536",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182537",
+   "reason": "frontage 108.6 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182539",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182550",
+   "reason": "frontage 104.2 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182596",
+   "reason": "sightline to Kromme Waal crosses 0363100012171922"
+  },
+  {
+   "pandId": "0363100012182597",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182598",
+   "reason": "frontage 35.2 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182600",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182636",
+   "reason": "frontage 106.3 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182639",
+   "reason": "frontage 98.0 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182640",
+   "reason": "frontage 97.4 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182706",
+   "reason": "frontage 96.9 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182713",
+   "reason": "frontage 104.2 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182722",
+   "reason": "frontage 113.6 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182822",
+   "reason": "frontage 88.4 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012182824",
+   "reason": "frontage 88.5 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012183104",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100012244270",
+   "reason": "frontage 72.4 m from Kromme Waal"
+  },
+  {
+   "pandId": "0363100012571658",
+   "reason": "no frontage on Kromme Waal: No footprint edge faces Kromme Waal"
+  },
+  {
+   "pandId": "0363100100092374",
+   "reason": "sightline to Kromme Waal crosses 0363100012182253"
+  },
+  {
+   "pandId": "0363100012183095",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182435",
+   "alongM": -12.17,
+   "widthM": 6.64,
+   "eavesM": 13.01,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1778,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182436",
+   "alongM": -5.99,
+   "widthM": 5.72,
+   "eavesM": 11.98,
+   "roofMaxM": 14.13,
+   "storeys3dbag": 4,
+   "builtYear": 1702,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182256",
+   "alongM": 0,
+   "widthM": 6.25,
+   "eavesM": 14.57,
+   "roofMaxM": 14.76,
+   "storeys3dbag": 4,
+   "builtYear": 1685,
+   "uncertainty": []
+  }
+ ]
+}

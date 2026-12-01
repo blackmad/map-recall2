@@ -1,0 +1,117 @@
+{
+ "street": "Molenpad",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168795",
+   "addresses": [
+    "Molenpad 22",
+    "Molenpad 24",
+    "Molenpad 26",
+    "Molenpad 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 24",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000745294"
+    },
+    {
+     "address": "Molenpad 26",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000745295"
+    },
+    {
+     "address": "Molenpad 28",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000745296"
+    },
+    {
+     "address": "Prinsengracht 663",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000785165"
+    },
+    {
+     "address": "Molenpad 22",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000745293"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168823",
+   "addresses": [
+    "Molenpad 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 20-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000745284"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174767",
+   "addresses": [
+    "Molenpad 10",
+    "Molenpad 12",
+    "Molenpad 14",
+    "Molenpad 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 10",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000745276"
+    },
+    {
+     "address": "Molenpad 12",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000745280"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174678",
+   "addresses": [
+    "Molenpad 2",
+    "Molenpad 4",
+    "Molenpad 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molenpad 2",
+     "use": "kantoorfunctie",
+     "areaM2": 1469,
+     "bagId": "0363010001166509"
+    },
+    {
+     "address": "Molenpad 6-H",
+     "use": "kantoorfunctie",
+     "areaM2": 350,
+     "bagId": "0363010012068235"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

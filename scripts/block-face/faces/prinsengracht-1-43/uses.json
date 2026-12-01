@@ -1,0 +1,477 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177419",
+   "addresses": [
+    "Prinsengracht 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000783671"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167758",
+   "addresses": [
+    "Prinsengracht 3D",
+    "Prinsengracht 3C",
+    "Prinsengracht 3B",
+    "Prinsengracht 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 3D",
+     "use": "kantoorfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000783677"
+    },
+    {
+     "address": "Prinsengracht 3C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000783676"
+    },
+    {
+     "address": "Prinsengracht 3B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000783675"
+    },
+    {
+     "address": "Prinsengracht 3A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783674"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177420",
+   "addresses": [
+    "Prinsengracht 5B",
+    "Prinsengracht 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 5B",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000783680"
+    },
+    {
+     "address": "Prinsengracht 5A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000783679"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167759",
+   "addresses": [
+    "Prinsengracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 7-H",
+     "use": "industriefunctie",
+     "areaM2": 262,
+     "bagId": "0363010000953588"
+    },
+    {
+     "address": "Brouwersgracht 87",
+     "use": "industriefunctie",
+     "areaM2": 115,
+     "bagId": "0363010012061201"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177342",
+   "addresses": [
+    "Prinsengracht 9"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177341",
+   "addresses": [
+    "Prinsengracht 11A",
+    "Prinsengracht 11B",
+    "Prinsengracht 11C",
+    "Prinsengracht 11D",
+    "Prinsengracht 11E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 11A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000783693"
+    },
+    {
+     "address": "Prinsengracht 11B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000783694"
+    },
+    {
+     "address": "Prinsengracht 11C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000783695"
+    },
+    {
+     "address": "Prinsengracht 11E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012061460"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169220",
+   "addresses": [
+    "Prinsengracht 13A",
+    "Prinsengracht 13B",
+    "Prinsengracht 13C",
+    "Prinsengracht 15A",
+    "Prinsengracht 15B",
+    "Prinsengracht 15C",
+    "Prinsengracht 15D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 15A",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001006436"
+    },
+    {
+     "address": "Prinsengracht 15B",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001006437"
+    },
+    {
+     "address": "Prinsengracht 15C",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010001006438"
+    },
+    {
+     "address": "Prinsengracht 15D",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001006439"
+    },
+    {
+     "address": "Prinsengracht 13A",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001020685"
+    },
+    {
+     "address": "Prinsengracht 13B",
+     "use": "kantoorfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001020686"
+    },
+    {
+     "address": "Prinsengracht 13C",
+     "use": "kantoorfunctie",
+     "areaM2": 177,
+     "bagId": "0363010001020687"
+    },
+    {
+     "address": "Keizersgracht 8",
+     "use": "kantoorfunctie",
+     "areaM2": 400,
+     "bagId": "0363010001166731"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177409",
+   "addresses": [
+    "Prinsengracht 17A",
+    "Prinsengracht 17B",
+    "Prinsengracht 17C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 17A",
+     "use": "kantoorfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001020519"
+    },
+    {
+     "address": "Prinsengracht 17B",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001020520"
+    },
+    {
+     "address": "Prinsengracht 17C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001020521"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177417",
+   "addresses": [
+    "Prinsengracht 19A",
+    "Prinsengracht 19B",
+    "Prinsengracht 19C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 19A",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000946548"
+    },
+    {
+     "address": "Prinsengracht 19B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000946549"
+    },
+    {
+     "address": "Prinsengracht 19C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000946550"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177416",
+   "addresses": [
+    "Prinsengracht 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 21-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000783708"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177410",
+   "addresses": [
+    "Prinsengracht 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 23",
+     "use": "woonfunctie",
+     "areaM2": 356,
+     "bagId": "0363010000783716"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177411",
+   "addresses": [
+    "Prinsengracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 25-H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000783718"
+    },
+    {
+     "address": "Prinsengracht 25-O",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010001042747"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177415",
+   "addresses": [
+    "Prinsengracht 27A",
+    "Prinsengracht 27B",
+    "Prinsengracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 27A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001166506"
+    },
+    {
+     "address": "Prinsengracht 27B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001166507"
+    },
+    {
+     "address": "Prinsengracht 27",
+     "use": "woonfunctie",
+     "areaM2": 338,
+     "bagId": "0363010011872109"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177421",
+   "addresses": [
+    "Prinsengracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 29-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000969613"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177414",
+   "addresses": [
+    "Prinsengracht 31",
+    "Prinsengracht 33",
+    "Prinsengracht 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 35",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000937409"
+    },
+    {
+     "address": "Prinsengracht 31",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000937410"
+    },
+    {
+     "address": "Prinsengracht 33",
+     "use": "woonfunctie",
+     "areaM2": 425,
+     "bagId": "0363010000937411"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167738",
+   "addresses": [
+    "Prinsengracht 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 37-H",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000783738"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167730",
+   "addresses": [
+    "Prinsengracht 39A",
+    "Prinsengracht 39B",
+    "Prinsengracht 39C",
+    "Prinsengracht 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 39A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001164263"
+    },
+    {
+     "address": "Prinsengracht 39B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001164264"
+    },
+    {
+     "address": "Prinsengracht 39C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001164265"
+    },
+    {
+     "address": "Prinsengracht 39D",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001170219"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167731",
+   "addresses": [
+    "Prinsengracht 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 41",
+     "use": "woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010001040808"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

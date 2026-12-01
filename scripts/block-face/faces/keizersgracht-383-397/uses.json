@@ -1,0 +1,294 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172345",
+   "addresses": [
+    "Keizersgracht 383"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 383",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000701050"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172344",
+   "addresses": [
+    "Keizersgracht 385A",
+    "Keizersgracht 385B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 385A",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010001172591"
+    },
+    {
+     "address": "Keizersgracht 385B",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001172592"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185770",
+   "addresses": [
+    "Keizersgracht 387",
+    "Keizersgracht 387A",
+    "Keizersgracht 387B",
+    "Keizersgracht 387C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 387",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000701055"
+    },
+    {
+     "address": "Keizersgracht 387A",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012075457"
+    },
+    {
+     "address": "Keizersgracht 387B",
+     "use": "kantoorfunctie",
+     "areaM2": 248,
+     "bagId": "0363010012075458"
+    },
+    {
+     "address": "Keizersgracht 387C",
+     "use": "woonfunctie",
+     "areaM2": 266,
+     "bagId": "0363010012075459"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185771",
+   "addresses": [
+    "Keizersgracht 389A",
+    "Keizersgracht 389B",
+    "Keizersgracht 389C",
+    "Keizersgracht 389D",
+    "Keizersgracht 389E",
+    "Keizersgracht 389F",
+    "Keizersgracht 389G",
+    "Keizersgracht 389H",
+    "Keizersgracht 389K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 389A",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000635161"
+    },
+    {
+     "address": "Keizersgracht 389B",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012116727"
+    },
+    {
+     "address": "Keizersgracht 389G",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012116732"
+    },
+    {
+     "address": "Keizersgracht 389H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012116733"
+    },
+    {
+     "address": "Keizersgracht 389K",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012116734"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172336",
+   "addresses": [
+    "Keizersgracht 391A",
+    "Keizersgracht 391B",
+    "Keizersgracht 391G",
+    "Keizersgracht 391E",
+    "Keizersgracht 391C",
+    "Keizersgracht 391D",
+    "Keizersgracht 391F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 391A",
+     "use": "kantoorfunctie",
+     "areaM2": 734,
+     "bagId": "0363010003695451"
+    },
+    {
+     "address": "Keizersgracht 391B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010003695452"
+    },
+    {
+     "address": "Keizersgracht 391G",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012072856"
+    },
+    {
+     "address": "Keizersgracht 391A",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012072857"
+    },
+    {
+     "address": "Keizersgracht 391E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012072859"
+    },
+    {
+     "address": "Keizersgracht 391C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012072860"
+    },
+    {
+     "address": "Keizersgracht 391D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012072861"
+    },
+    {
+     "address": "Keizersgracht 391F",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012073169"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172290",
+   "addresses": [
+    "Keizersgracht 393A",
+    "Keizersgracht 393B",
+    "Keizersgracht 393C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 393A",
+     "use": "woonfunctie",
+     "areaM2": 241,
+     "bagId": "0363010000942263"
+    },
+    {
+     "address": "Keizersgracht 393B",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000942264"
+    },
+    {
+     "address": "Keizersgracht 393C",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000942265"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185769",
+   "addresses": [
+    "Keizersgracht 395A",
+    "Keizersgracht 395B",
+    "Keizersgracht 395C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 395A",
+     "use": "woonfunctie",
+     "areaM2": 244,
+     "bagId": "0363010012121963"
+    },
+    {
+     "address": "Keizersgracht 395B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012121964"
+    },
+    {
+     "address": "Keizersgracht 395C",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012121965"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172342",
+   "addresses": [
+    "Keizersgracht 397",
+    "Keizersgracht 397A",
+    "Keizersgracht 397B",
+    "Keizersgracht 397C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 397",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003695369"
+    },
+    {
+     "address": "Keizersgracht 397A",
+     "use": "woonfunctie",
+     "areaM2": 257,
+     "bagId": "0363010012118563"
+    },
+    {
+     "address": "Keizersgracht 397B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012118564"
+    },
+    {
+     "address": "Keizersgracht 397C",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010012118565"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

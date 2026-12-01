@@ -1,0 +1,600 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179671",
+   "addresses": [
+    "Herengracht 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 38",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000664376"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179684",
+   "addresses": [
+    "Herengracht 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 36-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000664367"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168139",
+   "addresses": [
+    "Herengracht 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 34",
+     "use": "onderwijsfunctie",
+     "areaM2": 954,
+     "bagId": "0363010000664365"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8812013101,
+     "lngLat": [
+      4.8907374,
+      52.3783053
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "check_date": "2024-12-14",
+      "name": "Kinderzwerfboek-station"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13430642513,
+     "lngLat": [
+      4.8906555,
+      52.3783279
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1015BL",
+      "addr:street": "Herengracht",
+      "amenity": "school",
+      "education": "school",
+      "email": "burght@obsburght.nl",
+      "isced:level": "0;1",
+      "name": "De Burght",
+      "official_name": "Openbare basisschool de Burght",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 624 6947",
+      "school": "primary",
+      "website": "https://www.obsburght.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168069",
+   "addresses": [
+    "Herengracht 32A",
+    "Herengracht 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 32A",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000664362"
+    },
+    {
+     "address": "Herengracht 32B",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000664363"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168138",
+   "addresses": [
+    "Herengracht 30",
+    "Herengracht 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 30A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012153633"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179837",
+   "addresses": [
+    "Herengracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 28-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 268,
+     "bagId": "0363010000664358"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179836",
+   "addresses": [
+    "Herengracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 26-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977432"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179838",
+   "addresses": [
+    "Herengracht 24",
+    "Herengracht 24A",
+    "Herengracht 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 24",
+     "use": "woonfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000664348"
+    },
+    {
+     "address": "Herengracht 24A",
+     "use": "woonfunctie",
+     "areaM2": 1550,
+     "bagId": "0363010012155312"
+    },
+    {
+     "address": "Herengracht 24B",
+     "use": "woonfunctie",
+     "areaM2": 1550,
+     "bagId": "0363010012155313"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179752",
+   "addresses": [
+    "Herengracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 22",
+     "use": "onderwijsfunctie",
+     "areaM2": 896,
+     "bagId": "0363010000664344"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179753",
+   "addresses": [
+    "Herengracht 20A",
+    "Herengracht 20B",
+    "Herengracht 20C",
+    "Herengracht 20D",
+    "Herengracht 20E",
+    "Herengracht 20F",
+    "Herengracht 20G",
+    "Herengracht 20H",
+    "Herengracht 20L",
+    "Herengracht 20M",
+    "Herengracht 20N",
+    "Herengracht 20P",
+    "Herengracht 20R",
+    "Herengracht 20K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 20A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000664320"
+    },
+    {
+     "address": "Herengracht 20B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990115"
+    },
+    {
+     "address": "Herengracht 20C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990116"
+    },
+    {
+     "address": "Herengracht 20D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990117"
+    },
+    {
+     "address": "Herengracht 20E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990118"
+    },
+    {
+     "address": "Herengracht 20F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990119"
+    },
+    {
+     "address": "Herengracht 20G",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990120"
+    },
+    {
+     "address": "Herengracht 20H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990121"
+    },
+    {
+     "address": "Herengracht 20L",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990122"
+    },
+    {
+     "address": "Herengracht 20M",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990123"
+    },
+    {
+     "address": "Herengracht 20N",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990124"
+    },
+    {
+     "address": "Herengracht 20P",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990125"
+    },
+    {
+     "address": "Herengracht 20R",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990126"
+    },
+    {
+     "address": "Herengracht 20K",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990127"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179760",
+   "addresses": [
+    "Herengracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 18",
+     "use": "woonfunctie",
+     "areaM2": 232,
+     "bagId": "0363010000664318"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179761",
+   "addresses": [
+    "Herengracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 16",
+     "use": "woonfunctie",
+     "areaM2": 280,
+     "bagId": "0363010000664317"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179764",
+   "addresses": [
+    "Herengracht 14A",
+    "Herengracht 14B",
+    "Herengracht 14C",
+    "Herengracht 14D",
+    "Herengracht 14E",
+    "Herengracht 14F",
+    "Herengracht 14G",
+    "Herengracht 14H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 14A",
+     "use": "woonfunctie",
+     "areaM2": 239,
+     "bagId": "0363010000807361"
+    },
+    {
+     "address": "Herengracht 14B",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000807362"
+    },
+    {
+     "address": "Herengracht 14C",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000807363"
+    },
+    {
+     "address": "Herengracht 14D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000807364"
+    },
+    {
+     "address": "Herengracht 14E",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000807365"
+    },
+    {
+     "address": "Herengracht 14G",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000807367"
+    },
+    {
+     "address": "Herengracht 14H",
+     "use": "kantoorfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000807369"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179765",
+   "addresses": [
+    "Herengracht 12E",
+    "Herengracht 12B",
+    "Herengracht 12A",
+    "Herengracht 12C",
+    "Herengracht 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 12E",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001172327"
+    },
+    {
+     "address": "Herengracht 12B",
+     "use": "kantoorfunctie",
+     "areaM2": 588,
+     "bagId": "0363010001172326"
+    },
+    {
+     "address": "Herengracht 12A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012062270"
+    },
+    {
+     "address": "Herengracht 12C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012062272"
+    },
+    {
+     "address": "Herengracht 12D",
+     "use": "kantoorfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012062273"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179763",
+   "addresses": [
+    "Herengracht 10A",
+    "Herengracht 10B",
+    "Herengracht 10C",
+    "Herengracht 10D",
+    "Herengracht 10E",
+    "Herengracht 10F",
+    "Herengracht 10G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 10A",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000955225"
+    },
+    {
+     "address": "Herengracht 10B",
+     "use": "woonfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000955226"
+    },
+    {
+     "address": "Herengracht 10C",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000955227"
+    },
+    {
+     "address": "Herengracht 10D",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000955228"
+    },
+    {
+     "address": "Herengracht 10F",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000955230"
+    },
+    {
+     "address": "Herengracht 10G",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000955231"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179833",
+   "addresses": [
+    "Herengracht 8A",
+    "Herengracht 8B",
+    "Herengracht 8C",
+    "Herengracht 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 8A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000682535"
+    },
+    {
+     "address": "Herengracht 8B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000682536"
+    },
+    {
+     "address": "Herengracht 8C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000682537"
+    },
+    {
+     "address": "Herengracht 8D",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000682538"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179834",
+   "addresses": [
+    "Herengracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 6",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000664302"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168202",
+   "addresses": [
+    "Herengracht 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 4",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000664298"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100100091828",
+   "addresses": [
+    "Herengracht 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 2",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000664295"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

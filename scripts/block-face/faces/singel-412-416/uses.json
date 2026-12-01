@@ -1,0 +1,118 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171815",
+   "addresses": [
+    "Singel 414",
+    "Singel 416"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 414-H",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000810328"
+    },
+    {
+     "address": "Singel 416-H",
+     "use": "winkelfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000978939"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722192421,
+     "lngLat": [
+      4.887478,
+      52.3686186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "416-H",
+      "addr:postcode": "1016AK",
+      "addr:street": "Singel",
+      "check_date": "2023-04-10",
+      "contact:instagram": "amsterdamvintagewatches",
+      "name": "Amsterdam Vintage Watches",
+      "phone": "+31 6 27171439",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://amsterdamvintagewatches.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177382",
+   "addresses": [
+    "Singel 412"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 412",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000810323"
+    },
+    {
+     "address": "Singel 412",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012103821"
+    },
+    {
+     "address": "Wijde Heisteeg 1A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012103822"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722191360,
+     "lngLat": [
+      4.887352,
+      52.3687089
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1-H",
+      "addr:postcode": "1016AS",
+      "addr:street": "Wijde Heisteeg",
+      "amenity": "fast_food",
+      "check_date": "2025-12-05",
+      "cuisine": "lebanese",
+      "drive_through": "no",
+      "name": "The Lebanese Sajeria",
+      "opening_hours": "Mo-Su 11:30-20:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 737 3386",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://thesajeria.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

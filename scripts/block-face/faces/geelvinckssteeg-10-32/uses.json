@@ -1,0 +1,161 @@
+{
+ "street": "Geelvinckssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175553",
+   "addresses": [
+    "Geelvinckssteeg 30",
+    "Geelvinckssteeg 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geelvinckssteeg 30",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000642014"
+    },
+    {
+     "address": "Geelvinckssteeg 32",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000642015"
+    },
+    {
+     "address": "Reguliersdwarsstraat 57",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000976603"
+    },
+    {
+     "address": "Openhartsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012076627"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914340,
+     "lngLat": [
+      4.8913863,
+      52.3663983
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57",
+      "addr:postcode": "1017BK",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-02-13",
+      "cuisine": "burger",
+      "diet:vegetarian": "limited",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "name": "Café Geelvink",
+      "opening_hours": "Mo-Th,Su 11:00-01:00; Fr-Sa 11:00-03:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://cafegeelvink.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5580837742,
+     "lngLat": [
+      4.8915822,
+      52.3663476
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "bottle": "yes",
+      "man_made": "water_tap",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175556",
+   "addresses": [
+    "Geelvinckssteeg 10",
+    "Geelvinckssteeg 10A",
+    "Geelvinckssteeg 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geelvinckssteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000642011"
+    },
+    {
+     "address": "Geelvinckssteeg 10A",
+     "use": "industriefunctie",
+     "areaM2": 16,
+     "bagId": "0363010012116512"
+    },
+    {
+     "address": "Geelvinckssteeg 10B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012116513"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039078295,
+     "lngLat": [
+      4.8915025,
+      52.3665156
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1017BE",
+      "addr:street": "Geelvinckssteeg",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "contact:instagram": "baibuathaiseethuis",
+      "cuisine": "thai",
+      "email": "info@baibuathaiseethuis.nl",
+      "name": "Baibua",
+      "opening_hours": "Tu-Su 13:00-22:00",
+      "phone": "+31 20 528 9228",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://baibuathaiseethuis.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

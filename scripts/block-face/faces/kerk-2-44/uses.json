@@ -1,0 +1,547 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172143",
+   "addresses": [
+    "Kerkstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 64",
+     "use": "winkelfunctie",
+     "areaM2": 177,
+     "bagId": "0363010001007120"
+    },
+    {
+     "address": "Kerkstraat 44",
+     "use": "kantoorfunctie",
+     "areaM2": 545,
+     "bagId": "0363010003692238"
+    },
+    {
+     "address": "Kerkstraat 44-4",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012591423"
+    },
+    {
+     "address": "Kerkstraat 44-3",
+     "use": "kantoorfunctie",
+     "areaM2": 129,
+     "bagId": "0363010012591422"
+    },
+    {
+     "address": "Kerkstraat 44-2",
+     "use": "kantoorfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012591421"
+    },
+    {
+     "address": "Kerkstraat 44-1",
+     "use": "kantoorfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012591420"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2469808933,
+     "lngLat": [
+      4.8851917,
+      52.3655162
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "check_date": "2025-03-16",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    },
+    {
+     "type": "node",
+     "id": 10803900341,
+     "lngLat": [
+      4.8851711,
+      52.3655271
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date": "2026-04-23",
+      "recycling:glass_bottles": "yes",
+      "recycling:waste": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172141",
+   "addresses": [
+    "Kerkstraat 42",
+    "Kerkstraat 42A",
+    "Kerkstraat 42B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 42-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 279,
+     "bagId": "0363010000702684"
+    },
+    {
+     "address": "Kerkstraat 42-1",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000702685"
+    },
+    {
+     "address": "Kerkstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001171657"
+    },
+    {
+     "address": "Kerkstraat 42B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001171658"
+    },
+    {
+     "address": "Kerkstraat 42",
+     "use": "logiesfunctie",
+     "areaM2": 270,
+     "bagId": "0363010012095198"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172147",
+   "addresses": [
+    "Kerkstraat 40A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001965023"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172148",
+   "addresses": [
+    "Kerkstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000702675"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172149",
+   "addresses": [
+    "Kerkstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000702673"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172442",
+   "addresses": [
+    "Kerkstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000775710"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253908",
+   "addresses": [
+    "Kerkstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 32-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000702667"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169101",
+   "addresses": [
+    "Kerkstraat 28",
+    "Kerkstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 28-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001166732"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169245",
+   "addresses": [
+    "Kerkstraat 20A",
+    "Kerkstraat 20B",
+    "Kerkstraat 20D",
+    "Kerkstraat 20C",
+    "Kerkstraat 22A",
+    "Kerkstraat 22B",
+    "Kerkstraat 22C",
+    "Kerkstraat 24A",
+    "Kerkstraat 24B",
+    "Kerkstraat 24C",
+    "Kerkstraat 24D",
+    "Kerkstraat 26A",
+    "Kerkstraat 26B",
+    "Kerkstraat 26C",
+    "Kerkstraat 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000702630"
+    },
+    {
+     "address": "Kerkstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000702631"
+    },
+    {
+     "address": "Kerkstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000702633"
+    },
+    {
+     "address": "Kerkstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000702635"
+    },
+    {
+     "address": "Kerkstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000702636"
+    },
+    {
+     "address": "Kerkstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000702638"
+    },
+    {
+     "address": "Kerkstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000702639"
+    },
+    {
+     "address": "Kerkstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000702648"
+    },
+    {
+     "address": "Kerkstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000702649"
+    },
+    {
+     "address": "Kerkstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000702651"
+    },
+    {
+     "address": "Kerkstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000702652"
+    },
+    {
+     "address": "Kerkstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000702653"
+    },
+    {
+     "address": "Kerkstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000702654"
+    },
+    {
+     "address": "Kerkstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012567127"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169050",
+   "addresses": [
+    "Kerkstraat 18A",
+    "Kerkstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000990508"
+    },
+    {
+     "address": "Kerkstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000990510"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174577",
+   "addresses": [
+    "Kerkstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 219,
+     "bagId": "0363010001024148"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174576",
+   "addresses": [
+    "Kerkstraat 14B",
+    "Kerkstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000990505"
+    },
+    {
+     "address": "Kerkstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010000990504"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174665",
+   "addresses": [
+    "Kerkstraat 12A",
+    "Kerkstraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000990502"
+    },
+    {
+     "address": "Kerkstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000990503"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174664",
+   "addresses": [
+    "Kerkstraat 6",
+    "Kerkstraat 8",
+    "Kerkstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010001039197"
+    },
+    {
+     "address": "Kerkstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010001039198"
+    },
+    {
+     "address": "Kerkstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010001039200"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174663",
+   "addresses": [
+    "Kerkstraat 4B",
+    "Kerkstraat 4A",
+    "Kerkstraat 4C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000700574"
+    },
+    {
+     "address": "Kerkstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000702613"
+    },
+    {
+     "address": "Kerkstraat 4C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000702614"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729940361,
+     "lngLat": [
+      4.8839483,
+      52.3662362
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1017GL",
+      "addr:street": "Kerkstraat",
+      "amenity": "bar",
+      "check_date": "2025-03-16",
+      "contact:facebook": "spijkerbaramsterdam",
+      "contact:instagram": "spijkerbar",
+      "email": "info@spijkerbar.nl",
+      "lgbtq": "primary",
+      "lgbtq:gay": "primary",
+      "lgbtq:signed": "yes",
+      "name": "Spijker Bar",
+      "name:en": "Spijker Bar",
+      "opening_hours": "Tu 19:00-01:00; We,Th 16:00-01:00; Fr,Sa 16:00-03:00; Su 16:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.spijkerbar.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012242471",
+   "addresses": [
+    "Kerkstraat 2",
+    "Kerkstraat 2A",
+    "Kerkstraat 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000949535"
+    },
+    {
+     "address": "Kerkstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012079802"
+    },
+    {
+     "address": "Kerkstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012079803"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

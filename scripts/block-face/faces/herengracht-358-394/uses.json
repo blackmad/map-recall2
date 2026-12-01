@@ -1,0 +1,365 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176537",
+   "addresses": [
+    "Herengracht 386"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 386",
+     "use": "kantoorfunctie",
+     "areaM2": 952,
+     "bagId": "0363010001993886"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4909411075,
+     "lngLat": [
+      4.8862198,
+      52.3678921
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "386",
+      "addr:postcode": "1016CJ",
+      "addr:street": "Herengracht",
+      "alt_name": "Museum Het Grachtenhuis",
+      "fee": "yes",
+      "name": "Grachtenhuis",
+      "name:en": "Museum of the Canals",
+      "name:fr": "Musée des canaux",
+      "name:nl": "Grachtenhuis",
+      "opening_hours": "Tu-Su 10:00-17:00",
+      "payment:museumkaart": "yes",
+      "phone": "+31 20 421 1656",
+      "tourism": "museum",
+      "website": "https://grachten.museum/",
+      "wheelchair": "yes",
+      "wikipedia": "nl:Grachtenmuseum Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176531",
+   "addresses": [
+    "Herengracht 384C",
+    "Herengracht 384D",
+    "Herengracht 384E",
+    "Herengracht 384G",
+    "Herengracht 384F",
+    "Herengracht 384A",
+    "Herengracht 384B",
+    "Herengracht 384H",
+    "Herengracht 384K",
+    "Herengracht 384L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 384K",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012114973"
+    },
+    {
+     "address": "Herengracht 384L",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012114974"
+    }
+   ],
+   "units": 37,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169506",
+   "addresses": [
+    "Herengracht 380"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 380",
+     "use": "kantoorfunctie",
+     "areaM2": 2919,
+     "bagId": "0363010001044655"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722023232,
+     "lngLat": [
+      4.8863164,
+      52.3680936
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "380",
+      "addr:postcode": "1016CJ",
+      "addr:street": "Herengracht",
+      "amenity": "library",
+      "name": "NIOD Instituut voor Oorlogs-, Holocaust- en Genocidestudies",
+      "name:en": "NIOD Institute for War, Holocaust, and Genocide Studies",
+      "name:nl": "NIOD Instituut voor Oorlogs-, Holocaust- en Genocidestudies",
+      "opening_hours": "Tu-Fr 09:00-17:30",
+      "short_name": "NIOD",
+      "short_name:en": "NIOD",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.niod.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q474823"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176532",
+   "addresses": [
+    "Herengracht 378"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 378",
+     "use": "woonfunctie",
+     "areaM2": 264,
+     "bagId": "0363010000664982"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176533",
+   "addresses": [
+    "Herengracht 372",
+    "Herengracht 374",
+    "Herengracht 376"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 376",
+     "use": "woonfunctie",
+     "areaM2": 727,
+     "bagId": "0363010000664976"
+    },
+    {
+     "address": "Herengracht 372",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965346"
+    },
+    {
+     "address": "Herengracht 372",
+     "use": "kantoorfunctie",
+     "areaM2": 937,
+     "bagId": "0363010012100688"
+    },
+    {
+     "address": "Herengracht 372",
+     "use": "kantoorfunctie",
+     "areaM2": 503,
+     "bagId": "0363010012166951"
+    },
+    {
+     "address": "Herengracht 374",
+     "use": "kantoorfunctie",
+     "areaM2": 375,
+     "bagId": "0363010012166952"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176534",
+   "addresses": [
+    "Herengracht 370"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 370",
+     "use": "woonfunctie",
+     "areaM2": 790,
+     "bagId": "0363010000886018"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169510",
+   "addresses": [
+    "Herengracht 366"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 366",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1669,
+     "bagId": "0363010002005081"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039056397,
+     "lngLat": [
+      4.8861373,
+      52.3685064
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "368",
+      "addr:postcode": "1016CH",
+      "addr:street": "Herengracht",
+      "email": "mail@artzoo.com",
+      "fee": "yes",
+      "name": "Art Zoo Museum",
+      "opening_hours": "Mo-Su 10:00-17:00; Jan 1 off; Apr 27 off; Dec 25 off",
+      "phone": "+31 88 518 5001",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "tourism": "museum",
+      "website": "https://www.artzoo.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11026082932,
+     "lngLat": [
+      4.8863308,
+      52.3685023
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "368",
+      "addr:postcode": "1016CH",
+      "addr:street": "Herengracht",
+      "amenity": "arts_centre",
+      "name": "De Vrije Academie",
+      "office": "educational_institution",
+      "phone": "+31 88 518 5000",
+      "website": "https://www.vrijeacademie.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176599",
+   "addresses": [
+    "Herengracht 362",
+    "Herengracht 364"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 364",
+     "use": "woonfunctie",
+     "areaM2": 439,
+     "bagId": "0363010003696877"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176540",
+   "addresses": [
+    "Herengracht 360A",
+    "Herengracht 360B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 360A",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000664955"
+    },
+    {
+     "address": "Herengracht 360B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000664956"
+    },
+    {
+     "address": "Huidenstraat 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000958610"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176585",
+   "addresses": [
+    "Herengracht 358A",
+    "Herengracht 358B",
+    "Herengracht 358C",
+    "Herengracht 358D",
+    "Herengracht 358E",
+    "Herengracht 358F",
+    "Herengracht 358G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 358C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990134"
+    },
+    {
+     "address": "Herengracht 358D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990135"
+    },
+    {
+     "address": "Herengracht 358E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990136"
+    },
+    {
+     "address": "Herengracht 358F",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990137"
+    },
+    {
+     "address": "Herengracht 358G",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990138"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

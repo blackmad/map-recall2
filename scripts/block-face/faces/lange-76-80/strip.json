@@ -1,0 +1,99 @@
+{
+ "face": "lange-76-80",
+ "image": "staging/block-face/lange-76-80/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 866,
+ "height": 741,
+ "groundNAP": 0.677,
+ "heightM": 18.52,
+ "frame": {
+  "midRD": [
+   121216.43293750001,
+   487822.9916666667
+  ],
+  "uRD": [
+   0.5372322435342547,
+   0.8434343581495546
+  ],
+  "nRD": [
+   0.8434343581495546,
+   -0.5372322435342547
+  ]
+ },
+ "x0M": -8.71,
+ "x1M": 12.93,
+ "date": "2024-12-11",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012180439",
+   "x0M": -8.71,
+   "x1M": -3.81,
+   "px": [
+    0,
+    196
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179036",
+   "x0M": -3.81,
+   "x1M": 1.08,
+   "px": [
+    196,
+    392
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179588",
+   "x0M": 2.33,
+   "x1M": 12.93,
+   "px": [
+    441,
+    865
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-08-31": 0,
+  "2020-01-10": 0,
+  "2017-03-27": 0,
+  "2023-01-16": 0,
+  "2024-12-11": 0,
+  "2019-05-13": 0,
+  "2025-06-16": 0,
+  "2019-01-15": 0,
+  "2016-08-17": 0,
+  "2022-12-15": 0,
+  "2024-12-03": 0,
+  "2019-01-10": 0,
+  "2022-09-05": 0,
+  "2019-01-14": 0,
+  "2020-01-08": 0,
+  "2020-04-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012180439",
+   "0363100012179036",
+   "0363100012179588"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 180439, 179036, 179588"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

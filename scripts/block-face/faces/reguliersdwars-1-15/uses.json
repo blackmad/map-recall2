@@ -1,0 +1,375 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176254",
+   "addresses": [
+    "Reguliersdwarsstraat 1",
+    "Reguliersdwarsstraat 1A",
+    "Reguliersdwarsstraat 1B",
+    "Reguliersdwarsstraat 1C",
+    "Reguliersdwarsstraat 1D",
+    "Reguliersdwarsstraat 1E",
+    "Reguliersdwarsstraat 3",
+    "Reguliersdwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koningsplein 5",
+     "use": "winkelfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000710258"
+    },
+    {
+     "address": "Reguliersdwarsstraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000789083"
+    },
+    {
+     "address": "Koningsplein 7",
+     "use": "winkelfunctie",
+     "areaM2": 306,
+     "bagId": "0363010011909632"
+    },
+    {
+     "address": "Reguliersdwarsstraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011909633"
+    },
+    {
+     "address": "Koningsplein 7",
+     "use": "winkelfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124637"
+    },
+    {
+     "address": "Reguliersdwarsstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012124638"
+    },
+    {
+     "address": "Reguliersdwarsstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012124639"
+    },
+    {
+     "address": "Reguliersdwarsstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012124640"
+    },
+    {
+     "address": "Reguliersdwarsstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012124641"
+    },
+    {
+     "address": "Reguliersdwarsstraat 1E",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124642"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1492346705,
+     "lngLat": [
+      4.8894711,
+      52.3668154
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-H",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-02-23",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Rossini",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://rossini-amsterdam.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725914394,
+     "lngLat": [
+      4.889259,
+      52.3669325
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017BB",
+      "addr:street": "Koningsplein",
+      "brand": "Samsonite",
+      "brand:wikidata": "Q1203426",
+      "check_date": "2025-02-23",
+      "name": "Samsonite",
+      "opening_hours": "Tu,We,Fr,Sa 10:00-18:00; Mo 12:00-18:00; Th 10:00-19:00; Su 12:00-19:00",
+      "shop": "bag",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176252",
+   "addresses": [
+    "Reguliersdwarsstraat 7",
+    "Reguliersdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000654471"
+    },
+    {
+     "address": "Reguliersdwarsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 298,
+     "bagId": "0363010000789088"
+    },
+    {
+     "address": "Singel 480",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001042741"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2270405447,
+     "lngLat": [
+      4.8896963,
+      52.3669967
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "480",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "amenity": "cafe",
+      "brand": "Starbucks",
+      "brand:wikidata": "Q37158",
+      "brand:wikipedia": "en:Starbucks",
+      "cuisine": "coffee_shop",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Starbucks",
+      "official_name": "Starbucks Coffee",
+      "opening_hours": "Mo-Fr 09:00-16:30; Sa-Su 10:00-17:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 320 0057",
+      "takeaway": "yes",
+      "website": "https://www.starbucks.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725914398,
+     "lngLat": [
+      4.8895319,
+      52.3667949
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Verona",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://veronaristorante.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168332",
+   "addresses": [
+    "Reguliersdwarsstraat 11",
+    "Reguliersdwarsstraat 13",
+    "Reguliersdwarsstraat 15",
+    "Reguliersdwarsstraat 15B",
+    "Reguliersdwarsstraat 15C",
+    "Reguliersdwarsstraat 15D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 13-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000789090"
+    },
+    {
+     "address": "Reguliersdwarsstraat 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000789094"
+    },
+    {
+     "address": "Reguliersdwarsstraat 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000987041"
+    },
+    {
+     "address": "Reguliersdwarsstraat 13-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012123643"
+    },
+    {
+     "address": "Reguliersdwarsstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012126211"
+    },
+    {
+     "address": "Reguliersdwarsstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012126212"
+    },
+    {
+     "address": "Reguliersdwarsstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012126213"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1492346704,
+     "lngLat": [
+      4.8896227,
+      52.366767
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "diet:gluten_free": "yes",
+      "indoor_seating": "yes",
+      "name": "Phutakun",
+      "opening_hours": "Mo,We-Fr,Su 15:00-22:30; Sa 14:00-22:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 428 1887",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://phutakun.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725913939,
+     "lngLat": [
+      4.889753,
+      52.366715
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-15",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "ilprimoristorante",
+      "contact:instagram": "https://instagram.com/explore/locations/267396886/il-primo",
+      "cuisine": "italian",
+      "email": "info@ilprimoristorante.nl",
+      "indoor_seating": "yes",
+      "name": "Il Primo",
+      "opening_hours": "Mo-Su 11:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 331 9370",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://ilprimoristorante.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6053976376,
+     "lngLat": [
+      4.8898874,
+      52.3666626
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-19",
+      "addr:postcode": "1017BJ",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "contact:facebook": "thebigapple.nl",
+      "contact:instagram": "thebigapple_amsterdam",
+      "cuisine": "american;grill;international",
+      "email": "info@thebigapple.nl",
+      "indoor_seating": "yes",
+      "name": "The Big Apple",
+      "opening_hours": "Mo-Su 11:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 223 8172",
+      "smoking": "no",
+      "website": "https://thebigapple.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  }
+ ]
+}

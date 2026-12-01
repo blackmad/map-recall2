@@ -1,0 +1,238 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175030",
+   "addresses": [
+    "Singel 464"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 464-H",
+     "use": "kantoorfunctie",
+     "areaM2": 369,
+     "bagId": "0363010003684836"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171818",
+   "addresses": [
+    "Singel 462"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 462",
+     "use": "logiesfunctie",
+     "areaM2": 533,
+     "bagId": "0363010000810398"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914110,
+     "lngLat": [
+      4.8888928,
+      52.3674843
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "462",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "name": "Agora Hotel",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "http://www.hotelagora.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171740",
+   "addresses": [
+    "Singel 460",
+    "Singel 460A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 460",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1744,
+     "bagId": "0363010000810397"
+    },
+    {
+     "address": "Singel 460",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1218,
+     "bagId": "0363010012102714"
+    },
+    {
+     "address": "Singel 460A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 347,
+     "bagId": "0363010012102715"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3689052292,
+     "lngLat": [
+      4.8888594,
+      52.3675346
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "460",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "amenity": "bar",
+      "facebook": "https://www.facebook.com/flyingdutchmencocktails",
+      "name": "Flying Dutchmen Cocktails",
+      "name:en": "Flying Dutchmen Cocktails",
+      "website": "https://www.flyingdutchmencocktails.shop/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4281624690,
+     "lngLat": [
+      4.8888202,
+      52.3675498
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "460",
+      "addr:street": "Singel",
+      "amenity": "pub",
+      "name": "Hoppa!"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171739",
+   "addresses": [
+    "Singel 458"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 458",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000810396"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914107,
+     "lngLat": [
+      4.8887741,
+      52.3675917
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "458",
+      "addr:postcode": "1017AW",
+      "addr:street": "Singel",
+      "name": "Waterfront Hotel",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.hotelwaterfront.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171748",
+   "addresses": [
+    "Singel 456",
+    "Singel 456B",
+    "Singel 456A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 456",
+     "use": "industriefunctie",
+     "areaM2": 360,
+     "bagId": "0363010000810395"
+    },
+    {
+     "address": "Singel 456B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012607746"
+    },
+    {
+     "address": "Singel 456A",
+     "use": "winkelfunctie",
+     "areaM2": 274,
+     "bagId": "0363010012607745"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171749",
+   "addresses": [
+    "Singel 454"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 454",
+     "use": "kantoorfunctie",
+     "areaM2": 314,
+     "bagId": "0363010000810393"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177610",
+   "addresses": [
+    "Singel 452"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 452",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000810392"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253902",
+   "addresses": [
+    "Singel 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 424",
+     "use": "winkelfunctie",
+     "areaM2": 314,
+     "bagId": "0363010000810358"
+    },
+    {
+     "address": "Singel 424",
+     "use": "winkelfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012590710"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171808",
+   "addresses": [
+    "Singel 422A",
+    "Singel 422B",
+    "Singel 422C",
+    "Singel 422D",
+    "Singel 422E",
+    "Singel 422F",
+    "Singel 422G",
+    "Singel 422H",
+    "Singel 422K",
+    "Singel 422"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 422A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000810344"
+    },
+    {
+     "address": "Singel 422B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000810345"
+    },
+    {
+     "address": "Singel 422C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000810346"
+    },
+    {
+     "address": "Singel 422D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000810347"
+    },
+    {
+     "address": "Singel 422E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000810348"
+    },
+    {
+     "address": "Singel 422F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000810353"
+    },
+    {
+     "address": "Singel 422G",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000810354"
+    },
+    {
+     "address": "Singel 422H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000810355"
+    },
+    {
+     "address": "Singel 422K",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000810356"
+    },
+    {
+     "address": "Singel 422",
+     "use": "kantoorfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012590709"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171817",
+   "addresses": [
+    "Singel 420"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 420-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012582770"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

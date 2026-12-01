@@ -1,0 +1,92 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172282",
+   "addresses": [
+    "Keizersgracht 411"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 411",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 271,
+     "bagId": "0363010000701086"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172270",
+   "addresses": [
+    "Keizersgracht 413A",
+    "Keizersgracht 413B",
+    "Keizersgracht 413C",
+    "Keizersgracht 413D",
+    "Keizersgracht 413E",
+    "Keizersgracht 413F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 413A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000701088"
+    },
+    {
+     "address": "Keizersgracht 413B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000701089"
+    },
+    {
+     "address": "Keizersgracht 413C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000701090"
+    },
+    {
+     "address": "Keizersgracht 413D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000701091"
+    },
+    {
+     "address": "Keizersgracht 413E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000701092"
+    },
+    {
+     "address": "Keizersgracht 413F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000701093"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172271",
+   "addresses": [
+    "Keizersgracht 415"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 415",
+     "use": "woonfunctie",
+     "areaM2": 199,
+     "bagId": "0363010000701101"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

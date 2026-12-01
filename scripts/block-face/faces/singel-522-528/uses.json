@@ -1,0 +1,94 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168472",
+   "addresses": [
+    "Singel 528"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 528-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000810479"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168342",
+   "addresses": [
+    "Singel 526"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 526-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000810477"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168477",
+   "addresses": [
+    "Singel 524"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 524-H",
+     "use": "winkelfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000810472"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168476",
+   "addresses": [
+    "Singel 522A",
+    "Singel 522B",
+    "Singel 522C",
+    "Singel 522D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 522A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000810468"
+    },
+    {
+     "address": "Singel 522B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000810469"
+    },
+    {
+     "address": "Singel 522C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000810470"
+    },
+    {
+     "address": "Singel 522D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000810471"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

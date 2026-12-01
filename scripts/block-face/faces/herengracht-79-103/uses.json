@@ -1,0 +1,288 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168064",
+   "addresses": [
+    "Herengracht 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 79",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000664476"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179665",
+   "addresses": [
+    "Herengracht 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 81",
+     "use": "woonfunctie",
+     "areaM2": 284,
+     "bagId": "0363010000664488"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179664",
+   "addresses": [
+    "Herengracht 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 83",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000713299"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179601",
+   "addresses": [
+    "Herengracht 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 85",
+     "use": "woonfunctie",
+     "areaM2": 299,
+     "bagId": "0363010000664491"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179594",
+   "addresses": [
+    "Herengracht 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 87",
+     "use": "woonfunctie",
+     "areaM2": 567,
+     "bagId": "0363010000664493"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180438",
+   "addresses": [
+    "Herengracht 89A",
+    "Herengracht 89B",
+    "Herengracht 89C",
+    "Herengracht 89D",
+    "Herengracht 89E",
+    "Herengracht 89F",
+    "Herengracht 89G",
+    "Herengracht 89H",
+    "Herengracht 89K",
+    "Herengracht 89L",
+    "Herengracht 89M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 89H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000664501"
+    },
+    {
+     "address": "Herengracht 89K",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000664502"
+    },
+    {
+     "address": "Herengracht 89L",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000664503"
+    },
+    {
+     "address": "Herengracht 89M",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000664504"
+    },
+    {
+     "address": "Langestraat 82",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011118393"
+    },
+    {
+     "address": "Langestraat 84",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 43,
+     "bagId": "0363010011118394"
+    },
+    {
+     "address": "Langestraat 86",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 42,
+     "bagId": "0363010011118395"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180437",
+   "addresses": [
+    "Herengracht 91A",
+    "Herengracht 91B",
+    "Herengracht 91C",
+    "Herengracht 91D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 91A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000664505"
+    },
+    {
+     "address": "Herengracht 91B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000664506"
+    },
+    {
+     "address": "Herengracht 91C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000664507"
+    },
+    {
+     "address": "Herengracht 91D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000664508"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179049",
+   "addresses": [
+    "Herengracht 93A",
+    "Herengracht 93B",
+    "Herengracht 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 88",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003761624"
+    },
+    {
+     "address": "Herengracht 93A",
+     "use": "kantoorfunctie",
+     "areaM2": 202,
+     "bagId": "0363010003761625"
+    },
+    {
+     "address": "Herengracht 93B",
+     "use": "woonfunctie",
+     "areaM2": 330,
+     "bagId": "0363010003761626"
+    },
+    {
+     "address": "Herengracht 95",
+     "use": "woonfunctie",
+     "areaM2": 486,
+     "bagId": "0363010003761627"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179050",
+   "addresses": [
+    "Herengracht 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 97-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000664525"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179047",
+   "addresses": [
+    "Herengracht 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 99-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 224,
+     "bagId": "0363010001040417"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179048",
+   "addresses": [
+    "Herengracht 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 101-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000664538"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179051",
+   "addresses": [
+    "Herengracht 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 103",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000664555"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

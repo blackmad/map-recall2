@@ -1,0 +1,496 @@
+{
+ "street": "Reguliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175172",
+   "addresses": [
+    "Reguliersdwarsstraat 50",
+    "Reguliersdwarsstraat 52",
+    "Reguliersdwarsstraat 54",
+    "Reguliersdwarsstraat 56",
+    "Reguliersdwarsstraat 58",
+    "Reguliersdwarsstraat 58A",
+    "Reguliersdwarsstraat 58D",
+    "Reguliersdwarsstraat 58C",
+    "Reguliersdwarsstraat 58B",
+    "Reguliersdwarsstraat 60",
+    "Reguliersdwarsstraat 62",
+    "Reguliersdwarsstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 50",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000789138"
+    },
+    {
+     "address": "Reguliersdwarsstraat 52",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 2357,
+     "bagId": "0363010000789140"
+    },
+    {
+     "address": "Reguliersdwarsstraat 54",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000789143"
+    },
+    {
+     "address": "Reguliersdwarsstraat 56",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000789144"
+    },
+    {
+     "address": "Reguliersdwarsstraat 58",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000789145"
+    },
+    {
+     "address": "Reguliersdwarsstraat 60",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000789147"
+    },
+    {
+     "address": "Reguliersdwarsstraat 62",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000789148"
+    },
+    {
+     "address": "Reguliersdwarsstraat 64",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000789149"
+    },
+    {
+     "address": "Reguliersdwarsstraat 58A",
+     "use": "kantoorfunctie",
+     "areaM2": 947,
+     "bagId": "0363010012131420"
+    },
+    {
+     "address": "Reguliersdwarsstraat 58D",
+     "use": "kantoorfunctie",
+     "areaM2": 444,
+     "bagId": "0363010012131421"
+    },
+    {
+     "address": "Reguliersdwarsstraat 58C",
+     "use": "kantoorfunctie",
+     "areaM2": 765,
+     "bagId": "0363010012131422"
+    },
+    {
+     "address": "Reguliersdwarsstraat 58B",
+     "use": "kantoorfunctie",
+     "areaM2": 897,
+     "bagId": "0363010012131423"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914333,
+     "lngLat": [
+      4.8919469,
+      52.3661579
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "check_date": "2025-03-15",
+      "contact:facebook": "whocares.vijzelstraat",
+      "contact:instagram": "whocares.amsterdam",
+      "email": "info@whocaressalon.com",
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "Who Cares",
+      "opening_hours": "Tu-We, Sa 10:00-19:00; Th 10:00-21:00; Fr 10:00-20:00",
+      "phone": "+31 20 625 8224",
+      "shop": "hairdresser",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-02-11",
+      "website": "https://www.whocaressalon.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725914380,
+     "lngLat": [
+      4.8925792,
+      52.3660707
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "check_date": "2025-03-15",
+      "name": "Shirt Shop",
+      "opening_hours": "Mo-Su 13:00-19:00",
+      "phone": "+31 20 423 2088",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.shirtshopamsterdam.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11296002122,
+     "lngLat": [
+      4.8918275,
+      52.3661809
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "building",
+      "name": "Fietsenstalling Reguliers",
+      "opening_hours": "Th-Sa 00:00-24:00; Su-We 07:00-23:00",
+      "website": "https://www.amsterdam.nl/verkeer-vervoer/fiets/fietsenstallingen/#hb8fa7075-ee94-4b3a-bb6a-aaa763fd0f73"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11296002123,
+     "lngLat": [
+      4.8918101,
+      52.3661875
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "name": "Secret Village",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13517128480,
+     "lngLat": [
+      4.8919997,
+      52.3661515
+     ],
+     "tags": {
+      "amenity": "community_centre",
+      "check_date": "2026-02-01",
+      "community_centre:for": "lgbtq",
+      "lgbtq": "primary",
+      "lgbtq:signed": "yes",
+      "name": "Rita Community Center",
+      "opening_hours": "We-Sa 12:00-18:00",
+      "website": "https://www.ritacommunity.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168341",
+   "addresses": [
+    "Reguliersdwarsstraat 44",
+    "Reguliersdwarsstraat 46A",
+    "Reguliersdwarsstraat 46B",
+    "Reguliersdwarsstraat 46C",
+    "Reguliersdwarsstraat 46D",
+    "Reguliersdwarsstraat 46E",
+    "Reguliersdwarsstraat 46F",
+    "Reguliersdwarsstraat 46G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 44",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 375,
+     "bagId": "0363010001005197"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001005198"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001005199"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001005200"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001005201"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46E",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001005202"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001005203"
+    },
+    {
+     "address": "Reguliersdwarsstraat 46G",
+     "use": "woonfunctie",
+     "areaM2": 224,
+     "bagId": "0363010001005204"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741897815,
+     "lngLat": [
+      4.8914911,
+      52.3662189
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "pub",
+      "check_date": "2025-02-12",
+      "contact:facebook": "BlendXLams",
+      "lgbtq": "primary",
+      "name": "BLEND XL",
+      "opening_hours": "Su, We-Th 19:00-01:00; Fr-Sa 19:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 6 29557092",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-02-11",
+      "website": "https://barblend.nl/Blend-XL/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10838723726,
+     "lngLat": [
+      4.8917113,
+      52.3661979
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "pub",
+      "contact:facebook": "BFemmeNL",
+      "contact:instagram": "BFemme__",
+      "lgbtq": "primary",
+      "name": "B'Femme",
+      "opening_hours": "Fr-Sa 18:00-03:00; Su, Th 18:00-01:00",
+      "phone": "+31 6 55810020"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175806",
+   "addresses": [
+    "Reguliersdwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 42",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 600,
+     "bagId": "0363010000947417"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4500739326,
+     "lngLat": [
+      4.891309,
+      52.3662281
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "42",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "nightclub",
+      "check_date": "2025-02-12",
+      "email": "info@clubnyx.nl",
+      "lgbtq": "primary",
+      "name": "Club NYX",
+      "opening_hours": "Th 23:00-04:00; Fr-Sa 23:00-05:00; Mo-Tu off; Su 11:00-17:00",
+      "website": "https://clubnyx.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5028417622,
+     "lngLat": [
+      4.8913243,
+      52.3662696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "42",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "bar",
+      "contact:facebook": "ExitAmsterdam",
+      "contact:instagram": "exitamsterdam",
+      "description": "It used to be Exit Café and quite popular. Now it looks like a ski-hut (so far for the chique, even if it is après) and still is popular.",
+      "lgbtq": "primary",
+      "name": "Exit Café",
+      "name:en": "Bar Exit",
+      "opening_hours": "Sa-Th 19:00-04:00; Fr 19:00-05:00",
+      "phone": "+31 6 82363649",
+      "website": "https://exitamsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175625",
+   "addresses": [
+    "Reguliersdwarsstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 40",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003720930"
+    },
+    {
+     "address": "Reguliersdwarsstraat 40",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 505,
+     "bagId": "0363010012156010"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725914034,
+     "lngLat": [
+      4.8911676,
+      52.3662625
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:postcode": "1017BM",
+      "addr:street": "Reguliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-02-12",
+      "contact:facebook": "secretgarden020",
+      "contact:instagram": "secretgarden_amsterdam",
+      "email": "info@secretgardenamsterdam.com",
+      "name": "Secret Garden",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 247 4060",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.secretgardenamsterdam.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175624",
+   "addresses": [
+    "Reguliersdwarsstraat 38",
+    "Reguliersdwarsstraat 38A",
+    "Reguliersdwarsstraat 38B",
+    "Reguliersdwarsstraat 38C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersdwarsstraat 38",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 686,
+     "bagId": "0363010000946382"
+    },
+    {
+     "address": "Reguliersdwarsstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012156011"
+    },
+    {
+     "address": "Reguliersdwarsstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012156012"
+    },
+    {
+     "address": "Reguliersdwarsstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012156013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

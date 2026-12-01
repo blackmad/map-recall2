@@ -1,0 +1,148 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175362",
+   "addresses": [
+    "Langestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 14",
+     "use": "industriefunctie",
+     "areaM2": 128,
+     "bagId": "0363010003761553"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175399",
+   "addresses": [
+    "Langestraat 12",
+    "Langestraat 12A",
+    "Langestraat 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 12",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010003721264"
+    },
+    {
+     "address": "Langestraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012164097"
+    },
+    {
+     "address": "Langestraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012164098"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175410",
+   "addresses": [
+    "Langestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 13",
+     "use": "logiesfunctie",
+     "areaM2": 718,
+     "bagId": "0363010001955827"
+    },
+    {
+     "address": "Herengracht 13",
+     "use": "logiesfunctie",
+     "areaM2": 840,
+     "bagId": "0363010012113516"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4356201546,
+     "lngLat": [
+      4.8921727,
+      52.3788703
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-19",
+      "addr:street": "Herengracht",
+      "check_date": "2025-07-09",
+      "name": "Max Brown Hotel",
+      "phone": "+31 20 522 2345",
+      "tourism": "hotel",
+      "website": "https://maxbrownhotels.com/",
+      "wikidata": "Q111410289"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175400",
+   "addresses": [
+    "Langestraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 8-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012145469"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175401",
+   "addresses": [
+    "Langestraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000717507"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175369",
+   "addresses": [
+    "Langestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 4",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000717505"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

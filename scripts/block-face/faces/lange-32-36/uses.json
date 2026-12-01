@@ -1,0 +1,78 @@
+{
+ "street": "Langestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175333",
+   "addresses": [
+    "Langestraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 36-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000717573"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175334",
+   "addresses": [
+    "Langestraat 34",
+    "Langestraat 34A",
+    "Langestraat 34C",
+    "Langestraat 34B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 34-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000717571"
+    },
+    {
+     "address": "Langestraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012100689"
+    },
+    {
+     "address": "Langestraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012100690"
+    },
+    {
+     "address": "Langestraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012100691"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175332",
+   "addresses": [
+    "Langestraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langestraat 32-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000717566"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

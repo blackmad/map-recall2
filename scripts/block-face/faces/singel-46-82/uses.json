@@ -1,0 +1,692 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175246",
+   "addresses": [
+    "Singel 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korsjespoortsteeg 2",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010000710595"
+    },
+    {
+     "address": "Singel 82-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000809783"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167993",
+   "addresses": [
+    "Singel 78A",
+    "Singel 78B",
+    "Singel 78C",
+    "Singel 78D",
+    "Singel 78E",
+    "Singel 78F",
+    "Singel 80A",
+    "Singel 80B",
+    "Singel 80C",
+    "Singel 80D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 78A",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010001023502"
+    },
+    {
+     "address": "Singel 78B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001023503"
+    },
+    {
+     "address": "Singel 78C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001023504"
+    },
+    {
+     "address": "Singel 78D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001023505"
+    },
+    {
+     "address": "Singel 78E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001023506"
+    },
+    {
+     "address": "Singel 78F",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001023507"
+    },
+    {
+     "address": "Korsjespoortsteeg 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001041619"
+    },
+    {
+     "address": "Singel 80A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 175,
+     "bagId": "0363010001041757"
+    },
+    {
+     "address": "Singel 80B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001041758"
+    },
+    {
+     "address": "Singel 80C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001041759"
+    },
+    {
+     "address": "Singel 80D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001041760"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523163,
+     "lngLat": [
+      4.8918086,
+      52.3772302
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80A",
+      "addr:postcode": "1015AC",
+      "addr:street": "Singel",
+      "amenity": "events_venue",
+      "name": "Meeting Venue Singel80",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167988",
+   "addresses": [
+    "Singel 76",
+    "Singel 76A",
+    "Singel 76B",
+    "Singel 76C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 76",
+     "use": "industriefunctie",
+     "areaM2": 428,
+     "bagId": "0363010000809772"
+    },
+    {
+     "address": "Singel 76A-1",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010012096084"
+    },
+    {
+     "address": "Singel 76A-2",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012096085"
+    },
+    {
+     "address": "Singel 76A-3",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010012096086"
+    },
+    {
+     "address": "Singel 76A-4",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010012096087"
+    },
+    {
+     "address": "Singel 76B-1",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010012096088"
+    },
+    {
+     "address": "Singel 76B-2",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010012096089"
+    },
+    {
+     "address": "Singel 76B-3",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010012096090"
+    },
+    {
+     "address": "Singel 76B-4",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010012096091"
+    },
+    {
+     "address": "Singel 76C",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010012096092"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167989",
+   "addresses": [
+    "Singel 74A",
+    "Singel 74B",
+    "Singel 74C",
+    "Singel 74D",
+    "Singel 74E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 74A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000809766"
+    },
+    {
+     "address": "Singel 74B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000809767"
+    },
+    {
+     "address": "Singel 74C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000809768"
+    },
+    {
+     "address": "Singel 74D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809769"
+    },
+    {
+     "address": "Singel 74E",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000809770"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168062",
+   "addresses": [
+    "Singel 70A",
+    "Singel 70C",
+    "Singel 70D",
+    "Singel 70B",
+    "Singel 72D",
+    "Singel 72A",
+    "Singel 72B",
+    "Singel 72C",
+    "Singel 72E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 70A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010011944124"
+    },
+    {
+     "address": "Singel 70C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011944125"
+    },
+    {
+     "address": "Singel 70D",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010011944126"
+    },
+    {
+     "address": "Singel 72D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010011944129"
+    },
+    {
+     "address": "Singel 72A",
+     "use": "woonfunctie",
+     "areaM2": 311,
+     "bagId": "0363010011944131"
+    },
+    {
+     "address": "Singel 70B",
+     "use": "kantoorfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011944127"
+    },
+    {
+     "address": "Singel 72B",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011944132"
+    },
+    {
+     "address": "Singel 72C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010011944128"
+    },
+    {
+     "address": "Singel 72E",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010011944130"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175359",
+   "addresses": [
+    "Singel 68",
+    "Singel 68A",
+    "Singel 68B",
+    "Singel 68C",
+    "Singel 68D",
+    "Singel 68E",
+    "Singel 68F",
+    "Singel 68G",
+    "Singel 68H",
+    "Singel 68K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 68",
+     "use": "kantoorfunctie",
+     "areaM2": 566,
+     "bagId": "0363010000809754"
+    },
+    {
+     "address": "Singel 68A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012131725"
+    },
+    {
+     "address": "Singel 68B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012131726"
+    },
+    {
+     "address": "Singel 68C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012131727"
+    },
+    {
+     "address": "Singel 68D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012131728"
+    },
+    {
+     "address": "Singel 68E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012131729"
+    },
+    {
+     "address": "Singel 68F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012131730"
+    },
+    {
+     "address": "Singel 68G",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012131731"
+    },
+    {
+     "address": "Singel 68H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012131732"
+    },
+    {
+     "address": "Singel 68K",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012131733"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175360",
+   "addresses": [
+    "Singel 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 66",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000639067"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185841",
+   "addresses": [
+    "Singel 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 64",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 620,
+     "bagId": "0363010000638975"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175357",
+   "addresses": [
+    "Singel 62"
+   ],
+   "groundUnits": [],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175358",
+   "addresses": [
+    "Singel 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 60-H",
+     "use": "kantoorfunctie",
+     "areaM2": 388,
+     "bagId": "0363010000809745"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175320",
+   "addresses": [
+    "Singel 58A",
+    "Singel 58C",
+    "Singel 58E",
+    "Singel 58F",
+    "Singel 58B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 58A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000809739"
+    },
+    {
+     "address": "Singel 58C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000809741"
+    },
+    {
+     "address": "Singel 58E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000809743"
+    },
+    {
+     "address": "Singel 58F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000809744"
+    },
+    {
+     "address": "Singel 58B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001165194"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175321",
+   "addresses": [
+    "Singel 56A",
+    "Singel 56B",
+    "Singel 56C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 56A",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001040879"
+    },
+    {
+     "address": "Singel 56B",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010001040880"
+    },
+    {
+     "address": "Singel 56C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001040881"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175318",
+   "addresses": [
+    "Singel 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 54",
+     "use": "woonfunctie",
+     "areaM2": 296,
+     "bagId": "0363010000809722"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175319",
+   "addresses": [
+    "Singel 52E",
+    "Singel 52A",
+    "Singel 52B",
+    "Singel 52C",
+    "Singel 52D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 52E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000941205"
+    },
+    {
+     "address": "Singel 52A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000941201"
+    },
+    {
+     "address": "Singel 52B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000941202"
+    },
+    {
+     "address": "Singel 52C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000941203"
+    },
+    {
+     "address": "Singel 52D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941204"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175297",
+   "addresses": [
+    "Singel 50A",
+    "Singel 50B",
+    "Singel 50C",
+    "Singel 50D",
+    "Singel 50E",
+    "Singel 50F",
+    "Singel 50H",
+    "Singel 50G",
+    "Singel 50K",
+    "Singel 50L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 50A",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000941438"
+    },
+    {
+     "address": "Singel 50B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000941439"
+    },
+    {
+     "address": "Singel 50C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000941440"
+    },
+    {
+     "address": "Singel 50D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000941441"
+    },
+    {
+     "address": "Singel 50E",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000941442"
+    },
+    {
+     "address": "Singel 50F",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000941443"
+    },
+    {
+     "address": "Singel 50H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000941444"
+    },
+    {
+     "address": "Singel 50G",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000941445"
+    },
+    {
+     "address": "Singel 50K",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000941446"
+    },
+    {
+     "address": "Singel 50L",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000941447"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175293",
+   "addresses": [
+    "Singel 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 46",
+     "use": "kantoorfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012128589"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

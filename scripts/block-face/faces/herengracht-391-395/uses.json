@@ -1,0 +1,92 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171733",
+   "addresses": [
+    "Herengracht 391A",
+    "Herengracht 391B",
+    "Herengracht 391D",
+    "Herengracht 391C",
+    "Herengracht 393"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 391A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000955232"
+    },
+    {
+     "address": "Herengracht 393",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000955233"
+    },
+    {
+     "address": "Herengracht 391B",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000955234"
+    },
+    {
+     "address": "Herengracht 391D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000955235"
+    },
+    {
+     "address": "Herengracht 391C",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000955236"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722192284,
+     "lngLat": [
+      4.8870907,
+      52.3684384
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "389",
+      "addr:postcode": "1016BC",
+      "addr:street": "Herengracht",
+      "name": "De Knopenwinkel",
+      "second_hand": "only",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176527",
+   "addresses": [
+    "Herengracht 395"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 395",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000664992"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "street": "Recht Boomssloot",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182150",
+   "addresses": [
+    "Recht Boomssloot 71B",
+    "Recht Boomssloot 71C",
+    "Recht Boomssloot 71E",
+    "Recht Boomssloot 71D",
+    "Recht Boomssloot 71A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 71B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000947013"
+    },
+    {
+     "address": "Recht Boomssloot 71C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000947014"
+    },
+    {
+     "address": "Recht Boomssloot 71E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000947016"
+    },
+    {
+     "address": "Recht Boomssloot 71D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000947015"
+    },
+    {
+     "address": "Recht Boomssloot 71A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000947012"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182151",
+   "addresses": [
+    "Recht Boomssloot 73B",
+    "Recht Boomssloot 73A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 73B",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010001014496"
+    },
+    {
+     "address": "Recht Boomssloot 73A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001014249"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182152",
+   "addresses": [
+    "Recht Boomssloot 75",
+    "Recht Boomssloot 75C",
+    "Recht Boomssloot 75A",
+    "Recht Boomssloot 75B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 75-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001008076"
+    },
+    {
+     "address": "Recht Boomssloot 75C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010011211299"
+    },
+    {
+     "address": "Recht Boomssloot 75A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010011211300"
+    },
+    {
+     "address": "Recht Boomssloot 75B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010011211301"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171475",
+   "addresses": [
+    "Recht Boomssloot 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 77-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000788792"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171476",
+   "addresses": [
+    "Recht Boomssloot 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 79-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000788799"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171474",
+   "addresses": [
+    "Recht Boomssloot 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 81",
+     "use": "woonfunctie",
+     "areaM2": 189,
+     "bagId": "0363010001020871"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165626",
+   "addresses": [
+    "Recht Boomssloot 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 83-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000788807"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165627",
+   "addresses": [
+    "Recht Boomssloot 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 85-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000963139"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182105",
+   "addresses": [
+    "Recht Boomssloot 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 87-H",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010000788815"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182106",
+   "addresses": [
+    "Recht Boomssloot 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 89-H",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010000788819"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182078",
+   "addresses": [
+    "Recht Boomssloot 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 91",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000788828"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182077",
+   "addresses": [
+    "Recht Boomssloot 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 93-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000788829"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182076",
+   "addresses": [
+    "Recht Boomssloot 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 95-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000788833"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182075",
+   "addresses": [
+    "Recht Boomssloot 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 97-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000788837"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182074",
+   "addresses": [
+    "Recht Boomssloot 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 99-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000788841"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182086",
+   "addresses": [
+    "Recht Boomssloot 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Recht Boomssloot 101",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000788845"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}
