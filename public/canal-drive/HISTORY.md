@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Westerkerk tower colours (2026-12-02)
+
+The tower was cleaned in the 2023–24 restoration and no longer matches the uncleaned nave, so `westerkerk-builder.ts` now gives it its own palette names. `towerStone` (`greyBrick`) covers the quoins, string courses, arches, the stone stage, its cornices and balustrades, and the clock surrounds. `towerBrick` (`ochre`) covers the shaft. Both are tagged from 22 rectified crops (2022–2025), of which only those from 2024-11 onward count:
+- the dressings measured `#75716b` and are drawn `#837e78` (before: pale `#cfc5ae`);
+- the shaft measured `#9c8878` and is drawn `#b19a88` (before: orange-red `#b5614d`).
+
+The two camera systems disagree on hue (2024 warm, 2025 cool), so the tags rest on in-frame ratios: the dressings sit at 0.74–0.92 of the brick's lightness, the brick is 1.42–1.53× the neighbouring house's brick, and its chroma is 0.08–0.34. Treat the absolute lightness as ±15 %.
+
+The split exposed a 0.11 m² coplanar patch where a nave cornice meets a tower quoin. Total z-fight went from 1.2 to 1.4 m², under the 2 m² line; widening the quoins only moved the patch. Nieuwe Kerk, Krasnapolsky and Munttoren got crops on hand-picked edges but no tags (see TODO).
+
 ## De Balie, the Singelkerk strip and the palace pilasters (2026-12-02)
 
 - **Lane landmark-r6 (e5d55684c6, b2cd01e253, fb1ae51179):**

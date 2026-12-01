@@ -3,6 +3,32 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "The Westerkerk tower shows its restored colours",
+      "text": "The Westerkerk tower now has grey stone quoins and bands on a muted brown brick shaft, measured from street photos taken after the 2023–24 restoration. Before, it was orange-red brick with pale cream trim. The nave keeps its darker red brick.",
+      "where": [
+        4.8838,
+        52.3747
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-westerkerk-tower.jpg",
+          "alt": "The Westerkerk seen across the Prinsengracht in the game, before and after",
+          "caption": "Before | after, from across the Prinsengracht.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.27,
+              0,
+              0.22,
+              0.9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "De Balie and the Singelkerk look like themselves",
       "text": "De Balie now has rectangular mullioned windows under brick relieving arches with stone keystones, a taller cornice, a steep slate roof with pointed dormers, and pavilions that step forward, instead of round dark holes. Beside the Singelkerk, the pale slot next to Singel 452 is now brick over a cream stucco ground floor with an arched door. On the Royal Palace's Dam front, the pilasters are slightly darker than the walls between them, as in the photos.",
       "images": [
@@ -81,7 +107,7 @@
             "gutter": 0,
             "target": [
               0.3,
-              0.0,
+              0,
               0.4,
               0.85
             ]
