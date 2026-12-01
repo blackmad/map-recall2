@@ -164,9 +164,11 @@ function polygon(m: MeshArrays, rings: readonly (readonly Vec2[])[], height: Hei
  * exactly as before. `budget`: triangles before street tiers are dropped (Infinity keeps every street); `skipBridges`:
  * no bridge ways (a flat band at the relief would disagree with the deck the full cell draws: the stand-in leaves the
  * gap); `drapeStreets`: street bands take a vertex every FAR_RAIL_STEP_M, never under the land mesh (as the rails),
- * since a stand-in is seen from the saddle, not from 2 km.
+ * since a stand-in is seen from the saddle, not from 2 km; `streetsOnly`: no land grid, green or water (the 50 m land
+ * grid stands above a canal's water polygon where its banks are higher: a stand-in drew ~60 m of land over the
+ * Singelgracht; the overview layer under it already has the water).
  */
-export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean }
+export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean; streetsOnly?: boolean }
 
 export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOURS, options: FarBuildOptions = {}): BuiltFar {
   const t0 = Date.now();
@@ -188,7 +190,7 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
     const meshes = input.cells.map(() => emptyMesh(true));
     const byLayer: Record<string, number> = { land: 0, water: 0, green: 0, street: 0 };
     const count = (k: string, m: MeshArrays, before: number) => { byLayer[k] += (m.indices.length - before) / 3; };
-    input.cells.forEach((c, i) => {
+    if (!options.streetsOnly) input.cells.forEach((c, i) => {
       const m = meshes[i], [x0, y0, x1, y1] = c.rect;
       let n = m.indices.length;
       // Land: the relief grid over the sub-cell.

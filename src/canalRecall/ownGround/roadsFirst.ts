@@ -4,9 +4,9 @@
 // A ground cell draws only once its whole build installs: the cell and its 3x3 neighbourhood's relief, OSM, roads,
 // water, parks, decks and cuts loaded and planned in a ground worker, ~1-4 s of worker time a cell, one cell per worker
 // at a time. Until then the view shows the flat overview (or, from the air, a far block whose streets the budget
-// thinned). A stand-in is the far ring's build of that one cell (farRing.ts buildFarBlock): the relief as a 50 m land
-// grid, the water and green, and every street as a flat band of its mapped width, from the cell's own OSM, water and
-// relief only. It is drawn as soon as it is built and dissolves under the full cell like a far part does: the full
+// thinned). A stand-in is the far ring's build of that one cell's streets (farRing.ts buildFarBlock `streetsOnly`):
+// every street and cycle path as a band of its mapped width draped on the relief, from the cell's own OSM and relief
+// only, over the overview layer's land and water (no land fill: it never puts land over water). It is drawn as soon as it is built and dissolves under the full cell like a far part does: the full
 // cell fades in over it, then the stand-in goes. It never disagrees with the final corridor: no bridge ways (a gap
 // over the water, not a deck at the wrong height), no tunnels, nothing at a street-name level (no labels).
 //
@@ -21,9 +21,13 @@ export function roadsFirstFlag(search?: string): boolean {
   return !/[?&]roadsFirst=0\b/.test(search ?? g.location?.search ?? '');
 }
 
-/** A stand-in: the far build of one cell, every street tier kept, bridges left out, streets draped on the land. */
+/**
+ * A stand-in: the far build of one cell's streets and cycle paths only (every tier kept, bridges left out, draped on
+ * the relief) and its rails. No land, green or water: the far land grid stood over narrow water (a stand-in drew ~60 m
+ * of land across the Singelgracht at Ferdinand Bolstraat); the overview layer beneath already draws the water.
+ */
 export function buildRoadsStandIn(input: FarBlockInput, colours: FarColours = FAR_COLOURS): BuiltFar {
-  return buildFarBlock(input, colours, { budget: Infinity, skipBridges: true, drapeStreets: true });
+  return buildFarBlock(input, colours, { budget: Infinity, skipBridges: true, drapeStreets: true, streetsOnly: true });
 }
 
 /**

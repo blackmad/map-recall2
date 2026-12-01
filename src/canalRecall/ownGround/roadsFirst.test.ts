@@ -101,3 +101,17 @@ test('nextRoads hands the roads pump the best-ranked stand-in only, never a cell
   assert.equal(q.size, 2);
   assert.equal(q.next()?.key, 'c1');
 });
+
+test('a stand-in draws streets only: never land (or green, or water) over the overview layer\'s water', () => {
+  const ways = [street(1, [[100, 300], [900, 300]]), street(2, [[500, 50], [520, 950]], { highway: 'cycleway' })];
+  const withWater = input(ways);
+  withWater.cells[0].water = { polygons: [[[[0, 400], [1000, 400], [1000, 460], [0, 460]]]] } as never;
+  const b = buildRoadsStandIn(withWater);
+  assert.equal(b.stats.byLayer.land, 0);
+  assert.equal(b.stats.byLayer.green, 0);
+  assert.equal(b.stats.byLayer.water, 0);
+  assert.ok(b.stats.byLayer.street > 0);
+  assert.equal(b.stats.triangles, b.stats.byLayer.street);
+  // The far ring itself still fills the land.
+  assert.ok(buildFarBlock(withWater).stats.byLayer.land > 0);
+});
