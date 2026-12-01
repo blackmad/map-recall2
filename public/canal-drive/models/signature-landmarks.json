@@ -144705,20 +144705,20 @@
         "depthMetres": 18.681191444396973,
         "depthCoverage": 1.004365131419192
       },
-      "triangles": 8830,
-      "bytes": 98228,
+      "triangles": 8822,
+      "bytes": 97960,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "cca519f15af8e210",
+        "sourceHash": "3c76a3d3c80e18d0",
         "buildVersion": 2,
-        "bytes": 34564,
-        "triangles": 1455
+        "bytes": 34176,
+        "triangles": 1441
       },
       "lod2": {
-        "sourceHash": "cca519f15af8e210",
+        "sourceHash": "3c76a3d3c80e18d0",
         "buildVersion": 6,
-        "bytes": 6632,
-        "triangles": 174
+        "bytes": 6536,
+        "triangles": 173
       }
     },
     "kleine-trippenhuis": {

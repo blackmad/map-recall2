@@ -27,6 +27,7 @@
   - **Herengracht 502:** parked, because a tree hides the front in the 2024 panorama.
   - **De Gecroonde Raep:** dropped. Zandhoek 7 is not that house.
 - **Kit gaps:** figure sculpture, carved capitals, lettering and baluster shapes.
+- **Shown in the game, not as elevations (same day):** David asked whether the flat elevation pictures were what the game shows. They were not, so the note now carries eye-level in-game frames from the far quay. Those frames exposed a brick-coloured wedge above 476's balustrade: the kept 3DBAG roof dome (19.7 m, 8 m back), which the builder only capped within 1.2 m of the front. 476 now flattens the shell above 16.2 m within 15 m of the front. `ingame-capture.ts` can't pose an eye-level camera (chase lens, pitch capped at 75), so eye frames use the `fpsPose` maths that `house:frames` uses.
 
 ## Point layers drawn in the building frame; trees out of the canals (2026-12-01)
 

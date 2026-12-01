@@ -2462,13 +2462,13 @@
       "dateSource": "asset-update"
     },
     "felix-meritis.lod1": {
-      "updatedAt": "2026-10-13T19:25:19.695Z",
-      "version": "fc138847b8c90c46",
+      "updatedAt": "2026-12-01T08:23:38.495Z",
+      "version": "48fc4e3c8b4a0cbc",
       "dateSource": "asset-update"
     },
     "felix-meritis.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.148Z",
-      "version": "693fff6eadc100f9",
+      "updatedAt": "2026-12-01T08:23:39.459Z",
+      "version": "5ed42b7b38d031e2",
       "dateSource": "asset-update"
     },
     "figure-decoupee": {
@@ -3294,6 +3294,36 @@
     "herengracht-179.lod2": {
       "updatedAt": "2026-11-29T01:23:57.369Z",
       "version": "4144c80c0210ace3",
+      "dateSource": "asset-update"
+    },
+    "herengracht-475": {
+      "updatedAt": "2026-12-01T07:36:35.956Z",
+      "version": "d87447cc88d3af35",
+      "dateSource": "asset-update"
+    },
+    "herengracht-475.lod1": {
+      "updatedAt": "2026-12-01T08:23:38.523Z",
+      "version": "fc74c9731668f254",
+      "dateSource": "asset-update"
+    },
+    "herengracht-475.lod2": {
+      "updatedAt": "2026-12-01T08:23:39.770Z",
+      "version": "05722b7e35f6ffe4",
+      "dateSource": "asset-update"
+    },
+    "herengracht-476": {
+      "updatedAt": "2026-12-01T09:52:48.969Z",
+      "version": "3c76a3d3c80e18d0",
+      "dateSource": "asset-update"
+    },
+    "herengracht-476.lod1": {
+      "updatedAt": "2026-12-01T08:23:38.538Z",
+      "version": "80503b0bd8265725",
+      "dateSource": "asset-update"
+    },
+    "herengracht-476.lod2": {
+      "updatedAt": "2026-12-01T08:23:39.910Z",
+      "version": "556bba5ccf0ad677",
       "dateSource": "asset-update"
     },
     "herepoort-bergpoort": {
@@ -4324,6 +4354,16 @@
     "kleine-komedie.lod2": {
       "updatedAt": "2026-11-07T14:08:58.165Z",
       "version": "9acb396c97f9275c",
+      "dateSource": "asset-update"
+    },
+    "kleine-trippenhuis": {
+      "updatedAt": "2026-12-01T07:38:27.389Z",
+      "version": "7043e5b0b0e7bf34",
+      "dateSource": "asset-update"
+    },
+    "kleine-trippenhuis.lod2": {
+      "updatedAt": "2026-12-01T08:23:39.952Z",
+      "version": "edf4444d6d04edd3",
       "dateSource": "asset-update"
     },
     "klimhal": {
@@ -9039,21 +9079,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
-      "dateSource": "asset-update"
-    },
-    "herengracht-475": {
-      "updatedAt": "2026-12-01T07:36:35.956Z",
-      "version": "d87447cc88d3af35",
-      "dateSource": "asset-update"
-    },
-    "herengracht-476": {
-      "updatedAt": "2026-12-01T07:22:52.178Z",
-      "version": "cca519f15af8e210",
-      "dateSource": "asset-update"
-    },
-    "kleine-trippenhuis": {
-      "updatedAt": "2026-12-01T07:38:27.389Z",
-      "version": "7043e5b0b0e7bf34",
       "dateSource": "asset-update"
     }
   }

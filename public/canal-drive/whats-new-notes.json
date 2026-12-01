@@ -36,30 +36,30 @@
       "text": "Herengracht 475, the grandest house in the Golden Bend, with its stone front, stoop and sculpted crest; Herengracht 476 with its six giant pilasters and eagle; and the Kleine Trippenhuis on the Kloveniersburgwal, the 2.4-metre-wide house said to have been built for the Trip family's coachman, with its scrolled crown. Each is built from the city's street photos and monument records.",
       "images": [
         {
-          "src": "whats-new/2026-12-01-herengracht-475.jpg",
-          "alt": "Herengracht 473–475: street photo, model front, and the two overlaid",
+          "src": "whats-new/2026-12-01-herengracht-475-ingame.jpg",
+          "alt": "Herengracht 473–475: street photo beside the same front in the game, from across the canal",
           "caption": "Herengracht 475",
           "guard": {
             "kind": "single",
-            "reason": "photo beside the model's front, not a before/after"
+            "reason": "photo beside the in-game frame, not a before/after"
           }
         },
         {
-          "src": "whats-new/2026-12-01-herengracht-476.jpg",
-          "alt": "Herengracht 476: street photo, model front, and the two overlaid",
+          "src": "whats-new/2026-12-01-herengracht-476-ingame.jpg",
+          "alt": "Herengracht 476: street photo beside the same front in the game, from across the canal",
           "caption": "Herengracht 476",
           "guard": {
             "kind": "single",
-            "reason": "photo beside the model's front, not a before/after"
+            "reason": "photo beside the in-game frame, not a before/after"
           }
         },
         {
-          "src": "whats-new/2026-12-01-kleine-trippenhuis.jpg",
-          "alt": "Kleine Trippenhuis: street photo, model front, and the two overlaid",
+          "src": "whats-new/2026-12-01-kleine-trippenhuis-ingame.jpg",
+          "alt": "Kleine Trippenhuis: street photo beside the same front in the game, from across the canal",
           "caption": "Kleine Trippenhuis",
           "guard": {
             "kind": "single",
-            "reason": "photo beside the model's front, not a before/after"
+            "reason": "photo beside the in-game frame, not a before/after"
           }
         }
       ]

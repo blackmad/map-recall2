@@ -43,8 +43,13 @@ const depth = (x: number, z: number) => (x - F.origin[0]) * F.n[0] + (z - F.orig
 const at = (t: number, d: number): [number, number] => [F.origin[0] + F.tangent[0] * t + F.n[0] * d, F.origin[1] + F.tangent[1] * t + F.n[1] * d];
 
 export function buildHerengracht476(_w: number, _d: number, b: BuildingTools) {
-  // shell: the front stops at the attic coping within 1.2 m of the front
-  const capped = reshapeShell(src.surfaces, {compress: [{inside: (x, z) => depth(x, z) > -1.2, y0: Y.attic, s: 0}]});
+  // shell: the front stops at the attic coping within 1.2 m of the front; behind it, nothing of the 3DBAG roof (its dome
+  // reached 19.7 m 8 m back and drew as a brick wedge over the balustrade from the opposite quay, 2026-12-01 in-game
+  // frame) rises above 16.2 m within 15 m of the front: from the far quay only statues and urns show against the sky.
+  const capped = reshapeShell(src.surfaces, {compress: [
+    {inside: (x, z) => depth(x, z) > -1.2, y0: Y.attic, s: 0},
+    {inside: (x, z) => depth(x, z) > -15, y0: 16.2, s: 0},
+  ]});
   const toLine = (p: number[]) => { const o = depth(p[0], p[2]); return Math.abs(o) < 0.3 ? [p[0] - F.n[0] * o, p[1], p[2] - F.n[1] * o] : p; };
   const flat = capped.map(s => ({...s, rings: s.rings.map(r => r.map(toLine))}));
   const onFront = (s: Surface) => {
