@@ -3,6 +3,28 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "Landmarks take their colours from the street photos",
+      "text": "The Royal Palace on the Dam now has its dark weathered stone and darker cornices. De Balie is red-brown brick with sandstone trim instead of a cream block. De Bijenkorf's brick is dull brown instead of orange, the Keizersgrachtkerk is white with brown-red bands, and the house in front of the Singelkerk is dark brick.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-landmark-tone-de-balie.jpg",
+          "alt": "De Balie in the game, before (cream) and after (red-brown brick)",
+          "caption": "De Balie, before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 4,
+            "target": [
+              0.15,
+              0.15,
+              0.7,
+              0.8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Darker window glass",
       "text": "Window panes on the block-face rows and measured landmarks now draw dark, the way they read in street photos, about a third to half as bright as the window frames. The white frames stand out again. Glass with no measured colour keeps the standard pane, and coloured doors keep their colour.",
       "images": [

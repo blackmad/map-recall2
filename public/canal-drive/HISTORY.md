@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Landmark tone round 3 (2026-12-02)
+
+- **Lane landmark-tone3 (41fcebf3e1, 6e54da65dc):** colours from rectified data.amsterdam.nl panoramas against a white reference, checked in game at each panorama's camera.
+  - Royal Palace: sandstone #857b6e, cornices and surrounds #6c655b (the soot reads as darker bands); glass #b9bcbc (curtained panes are the brightest part of the front).
+  - Keizersgrachtkerk: painted white plaster #e0ded8, brick #826d63.
+  - Singelkerk (Singel 452): brick #685a4f.
+  - De Balie: the builder painted everything `stone`; walls and stepped gables are now `brick` #81645a with sandstone trim #a49c8b (palette names only, geometry unchanged).
+  - De Bijenkorf: brick #826e63, stone #c5b8a6.
+- **Checked and left pale:** Nieuw Engeland and Broekmans (really cream/white).
+- **Builder passes needed:** Singel 454 does not draw beside the Singelkerk; De Balie's windows are round-headed holes where the photo has mullioned windows under relieving arches; the palace pilasters share the wall material.
+
 ## Window glass draws dark (2026-12-02)
 
 - **Why:** David delegated the dark-glass call (2026-12-01). Panes read 0.3–0.5 of the white frames in street photos; the game drew them at about 0.5, washing out the frames.
