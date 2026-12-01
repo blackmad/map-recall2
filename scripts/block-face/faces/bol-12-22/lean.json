@@ -1,0 +1,156 @@
+{
+ "face": "bol-12-22",
+ "startedAt": "2026-12-01T22:21:35.748Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012153030",
+     "address": "Ferdinand Bolstraat 22",
+     "year": 1875,
+     "widthM": 7.05,
+     "eaves": {
+      "bagM": 12.4,
+      "skylineM": 13.22,
+      "useM": 13.22,
+      "why": "strip skyline 13.22 m (3DBAG 12.40)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#58453e",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012167250",
+     "address": "Ferdinand Bolstraat 20",
+     "year": 1875,
+     "widthM": 7.9,
+     "eaves": {
+      "bagM": 11.86,
+      "skylineM": 12.6,
+      "useM": 12.6,
+      "why": "strip skyline 12.6 m (3DBAG 11.86)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#3e3b3c",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012159231",
+     "address": "Ferdinand Bolstraat 18",
+     "year": 1900,
+     "widthM": 6.8,
+     "eaves": {
+      "bagM": 11.77,
+      "skylineM": 12.35,
+      "useM": 12.35,
+      "why": "strip skyline 12.35 m (3DBAG 11.77)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#302e2f",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012156424",
+     "address": "Ferdinand Bolstraat 16D",
+     "year": 1875,
+     "widthM": 7.8,
+     "eaves": {
+      "bagM": 12.17,
+      "skylineM": 13.4,
+      "useM": 13.4,
+      "why": "strip skyline 13.4 m (3DBAG 12.17)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#3d3a3b",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012164618",
+     "address": "Ferdinand Bolstraat 14",
+     "year": 1875,
+     "widthM": 6.71,
+     "eaves": {
+      "bagM": 11.73,
+      "skylineM": 12.32,
+      "useM": 12.32,
+      "why": "strip skyline 12.32 m (3DBAG 11.73)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#4b3e36",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156333",
+     "address": "Ferdinand Bolstraat 12",
+     "year": 1875,
+     "widthM": 6.24,
+     "eaves": {
+      "bagM": 11.78,
+      "skylineM": 12.45,
+      "useM": 12.45,
+      "why": "strip skyline 12.45 m (3DBAG 11.78)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#52443e",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#6a6863",
+   "#65635e",
+   "#5d5c57",
+   "#58534e",
+   "#56514a",
+   "#635f5d"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "5 plot(s) carry a retail-template shopfront the chunk would replace: 153030, 167250, 159231, 156424, 156333",
+ "tokens": 0,
+ "seconds": 4
+}

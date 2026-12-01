@@ -1,0 +1,134 @@
+{
+ "face": "baerle-164-172",
+ "startedAt": "2026-12-01T22:21:43.241Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012150713",
+     "address": "Van Baerlestraat 172",
+     "year": 1923,
+     "widthM": 4.99,
+     "eaves": {
+      "bagM": 16.87,
+      "skylineM": 17.52,
+      "useM": 17.52,
+      "why": "strip skyline 17.52 m (3DBAG 16.87)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 6
+     },
+     "cols": 1,
+     "rows": 5,
+     "wall": "#9d7653",
+     "ground": "residential",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012108582",
+     "address": "Van Baerlestraat 170",
+     "year": 1923,
+     "widthM": 9.03,
+     "eaves": {
+      "bagM": 16.23,
+      "skylineM": 16.88,
+      "useM": 16.88,
+      "why": "strip skyline 16.88 m (3DBAG 16.23)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#9f7854",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012109125",
+     "address": "Van Baerlestraat 168",
+     "year": 1923,
+     "widthM": 9.78,
+     "eaves": {
+      "bagM": 16.24,
+      "skylineM": 16.85,
+      "useM": 16.85,
+      "why": "strip skyline 16.85 m (3DBAG 16.24)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#886643",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012076302",
+     "address": "Van Baerlestraat 166",
+     "year": 1923,
+     "widthM": 9.7,
+     "eaves": {
+      "bagM": 16.25,
+      "skylineM": 16.77,
+      "useM": 16.77,
+      "why": "strip skyline 16.77 m (3DBAG 16.25)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 6
+     },
+     "cols": 4,
+     "rows": 5,
+     "wall": "#a07652",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012076301",
+     "address": "Van Baerlestraat 164",
+     "year": 1923,
+     "widthM": 3.68,
+     "eaves": {
+      "bagM": 16.86,
+      "skylineM": 17.45,
+      "useM": 17.45,
+      "why": "strip skyline 17.45 m (3DBAG 16.86)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#7e613f",
+     "ground": "other",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#817158",
+   "#86735c",
+   "#7e6e55",
+   "#817157",
+   "#87745d"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "2 plot(s) carry a retail-template shopfront the chunk would replace: 150713, 076302",
+ "tokens": 0,
+ "seconds": 4
+}
