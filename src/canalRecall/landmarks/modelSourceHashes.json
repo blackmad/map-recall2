@@ -1,5 +1,5 @@
 {
-  "toolchain": "84412943e0f049c2de312b25605b2e2e6d9a18b590dc346d6c58d3f6693f69b9",
+  "toolchain": "8993af9cfc986ab9e42d13f3f8ddfd7fd9e99ad56066971d225688b3cdcad41e",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -364,7 +364,7 @@
     "multatuli": "c702d102da7c839da15b151493bcf408b84272474b0fde9a6013752ebb926992",
     "multatuli-standbeeld": "f343c1a7cec9655556fad2486c08f13931ace88f66923db3f1bf1139fff217f3",
     "muntplein-1": "88388f93f3155a2299b284661e0e4ac42ebd5e5c18aa8590293b8b569aa980bf",
-    "munttoren-amsterdam": "5af69d5d93726207e4527a001e71e12794d460b55c051cfb98aba7b8549cc6c9",
+    "munttoren-amsterdam": "e20916c1f8c524c41749debbbc280506f20487258438c8b8ac165f4354f2a387",
     "museum-amsterdam-noord": "2c93d87da02948974a2b5b28a9e65b3ced9c3ff08df4242e3407c2c7d231645b",
     "museum-van-loon": "2da09529609023799d4daaef76ab17a41a10e6d2a2d8935856b70dd4ac99b06a",
     "muziekgebouw-bimhuis": "fb385c33822c1fa21b69c7ec3a5b45421eec78ae2d28eab6135853eb50fce7e8",

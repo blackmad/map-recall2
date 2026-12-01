@@ -5317,8 +5317,8 @@
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam": {
-      "updatedAt": "2026-10-20T10:13:08.590Z",
-      "version": "45c6b9a10742979b",
+      "updatedAt": "2026-12-01T22:44:05.131Z",
+      "version": "94954a90302e22f0",
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam.lod1": {
@@ -8687,13 +8687,13 @@
       "dateSource": "asset-update"
     },
     "westerkerk.lod1": {
-      "updatedAt": "2026-12-01T21:53:49.964Z",
-      "version": "27cbfccd3696cbf1",
+      "updatedAt": "2026-12-01T21:54:43.007Z",
+      "version": "a13cec8271a3d847",
       "dateSource": "asset-update"
     },
     "westerkerk.lod2": {
-      "updatedAt": "2026-12-01T21:53:49.966Z",
-      "version": "2942cfd438f587ac",
+      "updatedAt": "2026-12-01T21:54:44.465Z",
+      "version": "0ce94988e65efdb2",
       "dateSource": "asset-update"
     },
     "westermoskee": {
