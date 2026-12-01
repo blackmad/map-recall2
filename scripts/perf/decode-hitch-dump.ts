@@ -14,7 +14,7 @@
 // `--causes` (with --union) adds the cause table (freeRideHitches.ts causeTable): per mark kind calls and ms a minute,
 // p50/p90/max and long-frame share; the unmarked frame steps; late starts. `--json` carries it as `causes`.
 // `--range a-b` (seconds since page load; `20-` is open-ended) clips each load before classifying, so the load stretch
-// and steady riding rank apart. `--frames` lists every frame >= 34 ms with the marks inside it (ms, bytes, id).
+// and steady riding rank apart. `--period P` overrides the learned display period. `--frames` lists every frame >= 34 ms with the marks inside it (ms, bytes, id).
 import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
@@ -23,13 +23,17 @@ import { causeTable, frameArrivals } from './freeRideHitches.ts';
 
 const argv = process.argv.slice(2);
 const nAt = argv.indexOf('--hitches');
-const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1) && !(argv[i - 1] === '--range'));
+const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1) && !(argv[i - 1] === '--range') && !(argv[i - 1] === '--period'));
 if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]'); process.exit(2); }
 const asJson = argv.includes('--json'), union = argv.includes('--union'), withCauses = argv.includes('--causes');
 const nHitches = Number(argv[nAt + 1]) || 12;
 const rAt = argv.indexOf('--range');
 const range: [number, number] | null = rAt >= 0 ? (() => { const [a, b] = argv[rAt + 1].split('-'); return [Number(a || 0) * 1000, b ? Number(b) * 1000 : Infinity]; })() : null;
 const withFrames = argv.includes('--frames');
+// --period P: classify on a known display period (ms) instead of the dump's learned one. The harness's timer-paced
+// 120 Hz pump can teach the recorder 10 ms (or more), which snaps ordinary 2-period holds to 25+ ms ("pacing").
+const pAt = argv.indexOf('--period'), periodOverride = pAt >= 0 ? Number(argv[pAt + 1]) : null;
+const evOf = (d: Parameters<typeof evidenceOf>[0]) => { const e = evidenceOf(d); if (periodOverride) e.period = periodOverride; return e; };
 
 interface Found { label: string; dump: string; machine?: unknown; text?: string; wall?: number | null }
 const wallOf = (o: any): number | null => {
@@ -94,7 +98,7 @@ if (!found.length) { console.error('no "hr1:" dump found'); process.exit(1); }
 const results = [];
 if (union) {
   const inputs: UnionInput[] = [];
-  for (const f of found) { const d = await decodeDump(f.dump); inputs.push({ label: f.label, header: d.header, evidence: evidenceOf(d), wall: f.wall ?? null }); }
+  for (const f of found) { const d = await decodeDump(f.dump); inputs.push({ label: f.label, header: d.header, evidence: evOf(d), wall: f.wall ?? null }); }
   for (const load of unionByLoad(inputs, undefined, range)) {
     const s = load.summary;
     const at = load.origin != null ? new Date(load.origin).toISOString() : 'unknown (no wall time)';
@@ -115,7 +119,7 @@ if (union) {
   }
 } else for (const f of found) {
   const d = await decodeDump(f.dump);
-  const s = classifyHitches(evidenceOf(d));
+  const s = classifyHitches(evOf(d));
   results.push({ label: f.label, header: d.header, chars: f.dump.length, summary: { ...s, hitchList: s.hitchList.slice(0, nHitches) } });
   if (!asJson) print(f, { ...d.header }, s);
 }
