@@ -109,7 +109,12 @@ export function planFaceGround(face: BlockFaceIntent, facts: BuildingFacts[], ma
   const intents = houseIntents(face), measured: Record<string, Record<string, number>> = {};
   for (const m of measuredList) {
     const i = index.get(m.pand)!, aboveStrip = (strip!.heightPx - m.stripRow) / strip!.pixelsPerMetre;
-    const value = cm(aboveStrip + strip!.groundNAP - facts[i].heights.groundNAP + shiftsM[i]);
+    // Every pand is drawn from the chunk's street level (y = 0, the `grounded` gate). A pand left unshifted on a shared street
+    // (its 3DBAG ground more than 1 m off the median) still stands there, so its photo eaves are metres above the shared
+    // level, not above its own 3DBAG ground (koninginneweg-5-13 162397, 2026-12-02: ground +0.11 against -0.92 NAP, the 9.9 m
+    // cornice drawn at 8.87 m, 1.03 m under the photo). Shifted and level pands keep their conversion (byte-identical).
+    const offShared = face.continuity.streetLevel === 'shared' && !shiftsM[i] && Math.abs(facts[i].heights.groundNAP - sharedNapM) > 0.01;
+    const value = cm(aboveStrip + strip!.groundNAP - (offShared ? sharedNapM : facts[i].heights.groundNAP - shiftsM[i]));
     for (const fr of intents[i].fronts) if (m.front === undefined || m.front === fr.id) (measured[m.pand] ??= {})[fr.id] = value;
   }
   // Row coherence: a typed row's cornice is one line and its roof one ridge (blockFace/rowCoherence.ts). Runs after the

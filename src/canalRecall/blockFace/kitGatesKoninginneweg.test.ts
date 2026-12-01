@@ -37,6 +37,13 @@ test('Koninginneweg 5-13: roof under the crown on the chord-squared attic (16239
   assert.ok(pair.pass);
   assert.deepEqual(r.gates.filter(g => !g.pass), []);
   assert.deepEqual(r.interference.filter(x => !x.pass), []);
+  // 162397's 3DBAG ground is +0.11 NAP on a -0.92 street (not shifted: over 1 m off), but it is drawn from the street
+  // like every pand: its strip cornice (row 329, 9.9 m over the strip ground) is 9.9 m over the street, not 8.87 m.
+  assert.equal(r.ground.shiftsM[0], 0);
+  const stripM = (s.height - 329) / s.pixelsPerMetre;
+  const p = r.perPand.find(x => x.pand.endsWith('162397'))!;
+  assert.ok(Math.abs(p.eavesM - stripM) <= 0.02, `162397 eaves ${p.eavesM} vs strip ${stripM}`);
+  for (const q of r.perPand.slice(1)) assert.ok([9.9, 13.3, 13.31].includes(q.eavesM), `${q.pand} eaves ${q.eavesM} unchanged`);
 });
 
 /** A face from scripts/block-face/faces as compileFace builds it (strip scale for measured eaves, shared terrain). */
