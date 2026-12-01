@@ -10,6 +10,9 @@ import { doorSpan, windowSpans } from '../src/canalRecall/facadeOrnaments.ts';
 import { buildChunk, type MeshBuilding } from '../src/canalRecall/threeBuildingMesh.ts';
 import type { FacadeStyle } from '../src/canalRecall/genericFacades.ts';
 import { resetStructurePriorFlag } from '../src/canalRecall/houseSpec/structurePrior.ts';
+import { resetWallPaletteFlag } from '../src/canalRecall/look/wallFamilies.ts';
+import { BAY_ENTRIES, bayVariant, paintedLayers } from '../src/canalRecall/bayLook.ts';
+import { bayVariantOpenings } from '../src/canalRecall/facadeOpenings.ts';
 
 const STYLES: FacadeStyle[] = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'];
 const wall = (style: ExtraContext['style'], id = 'h1', over: Partial<ExtraContext> = {}): ExtraContext => ({
@@ -69,8 +72,11 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
   const ll = (x: number, y: number) => [ORIGIN.lng + x / kx, ORIGIN.lat + y / 110540];
   // The expected axes are the 2-bay painter's; PR1's column prior (default on since round 126) gives this
   // 7 m fixture 3 columns, so the regression pins the prior off for this block.
+  // The expected axis is also the brick c19 door cell's. Wall palette v4 (look/wallFamilies.ts) draws this fixture a
+  // painted family, which takes the painted c19 preset's smooth door cell, a different but equally consistent door
+  // (checked below); so the brick regression pins the v3 palette, as it pins the prior.
   const priorEnv = process.env.STRUCTURE_PRIOR;
-  process.env.STRUCTURE_PRIOR = '0'; resetStructurePriorFlag();
+  process.env.STRUCTURE_PRIOR = '0'; resetStructurePriorFlag(); resetWallPaletteFlag(false);
   const feature = { type: 'Feature' as const, properties: { id: 'double-door-regression', height: 14, minHeight: 0, facade: 'c19-priorBrickRed', facadeStyle: 'c19', constructionYear: 1890, shopQuiet: true }, geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(7, 0), ll(7, 12), ll(0, 12), ll(0, 0)]] } };
   try {
     for (const look of ['photo'] as const) {
@@ -87,10 +93,19 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
         assert.ok(!sink.tris.some(t => t.p.every(p => p[2] > c.base + 0.8 && p[2] < d.z1 - 0.1) && Math.min(...t.p.map(p => p[0])) < d.x && Math.max(...t.p.map(p => p[0])) > d.x), 'entrance trim does not add another opaque door leaf');
       }
     }
+    // Palette v4: the painted door cell, and the extras still follow the painter.
+    resetWallPaletteFlag(true);
+    const contexts: ExtraContext[] = [];
+    extraUsage.record = c => { if (c.layout.doorBays.length) contexts.push(c); };
+    buildFeatureChunk([feature], 'photo', 'extras', new Float32Array([-20, -4, 20, -4]));
+    const cell = BAY_ENTRIES[paintedLayers('c19')!.groundDoor];
+    const paintedDoor = bayVariantOpenings({ ...bayVariant(cell), kind: 'upper' }, 'photo').door;
+    assert.ok(contexts.length, 'v4: entrance context reached the extras builder');
+    for (const c of contexts) assert.ok(Math.abs(c.openings!.door.axis - paintedDoor.axis) < 1e-9 && Math.abs(c.openings!.door.width - paintedDoor.width) < 1e-9, 'v4: entrance details align with the painted door cell');
   } finally {
     extraUsage.record = null;
     if (priorEnv === undefined) delete process.env.STRUCTURE_PRIOR; else process.env.STRUCTURE_PRIOR = priorEnv;
-    resetStructurePriorFlag();
+    resetStructurePriorFlag(); resetWallPaletteFlag();
   }
 }
 
