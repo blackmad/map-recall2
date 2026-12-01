@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Faces round 5 and seven new rows (2026-12-02)
+
+The author kept missing things the kit could already draw, so the kit digest and the revise prompt now name them: several gables on one front (`crownGroups`), a wide/narrow bay rhythm (`bayWidths`), a dark base or light ground floor (`paintedStoreys`, `groundFront`), and an arched gateway (`doorArch`). `faceR4.test.ts` checks that both prompts name them.
+
+Two revise passes on heije-41-53 gave it its twin gables and raised centre block. bilderdijkkade-52-58 moved only on plot 1 and ran over its token cap.
+
+**Storey counter.** `storeyProfile` now joins a 0.30 m gap only when one part is shorter than a window run (0.6 m), or when the joined run stays at or under 3 m. A single run taller than 3 m with no gap leaves the pand unread. On 16 faces it makes no check or verdict worse, and it fixes two: nassau-145-152, which now stages, and bloemgracht 239635. It replaces the round-4 `<=` rule, which regressed hooch and schuyt.
+
+**Kit.** `ENTABLATURE.maxCapM` goes from 0.7 to 1.0, and jamb blocks draw only their front face (2 triangles instead of 10). The output is byte-identical over 118 lane faces. Van Lennepkade 19–43 plots 10–13 drop from 3.3–3.6k to 2.7–3.0k triangles, and every compile gate now passes.
+
+**Seven new faces** were authored from scratch on that pipeline (~920k subscription tokens). Roofline, gables, colour and bay rhythm usually come out right on the first pass. Every brick row draws big single panes where the photo has white sashes. No revise pass ran: the author plus repair costs ~100k, so a revise never fits the cap.
+
+`fit.ts`: a `dormerAt` span ending at `to: 1` could round past the end of the front and throw at compile after the tokens were spent. It is now clipped only when the span overshoots (`dormerAtEdge.test.ts`).
+
 ## Westerkerk tower colours (2026-12-02)
 
 The tower was cleaned in the 2023–24 restoration and no longer matches the uncleaned nave, so `westerkerk-builder.ts` now gives it its own palette names. `towerStone` (`greyBrick`) covers the quoins, string courses, arches, the stone stage, its cornices and balustrades, and the clock surrounds. `towerBrick` (`ochre`) covers the shaft. Both are tagged from 22 rectified crops (2022–2025), of which only those from 2024-11 onward count:
