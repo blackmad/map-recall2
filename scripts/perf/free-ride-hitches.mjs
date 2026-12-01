@@ -20,8 +20,15 @@
 //   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker|centre] [--speed max|<px/s>]
 //     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--cpu 4] [--aerial] [--aerial-zoom 0.12] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
 //     [--tilt 20 | --tilt 0,20 [--tilt-period 4]] [--zoom 1.43]
-//     [--real | --trees-like-david] [--from-spawn] [--stops 45:5] [--tree-probe]
-// --real: David's recorded ride (see REAL below): ride5 path from the spawn, landing included, his window and camera pose.
+//     [--legacy-pose] [--from-spawn] [--stops 45:5] [--tree-probe] [--dumps <dir>]
+// Default pose (since lane real-pose-ranking 2026-11-30; `--real` before): David's recorded ride (see REAL below): ride5
+// path from the spawn, landing included, his window and camera pose. --legacy-pose rides the pose every figure before
+// 2026-11-30 was taken at (pijp-kinker, teleport + settle, chase pitch 60 at zoom 0.65, 1512 x 900).
+// Every recorder poll also saves the in-game dump (`__canalHitch.dump(20)`, the H key's format) to --dumps (default
+// <out>.dumps/), so `decode-hitch-dump.ts <dir>/*.txt --union` reads the harness exactly as David's presses are read.
+// log.reach: arrival work (landmark/chunk add, parse, level, chunk stage/install, baked/far install) and GLB bytes by
+// distance from the eye at the time (freeRideHitches.ts reachSummary), with the landmark reach in force; to compare
+// reaches, add the game's own flag: --qs landmarkReach=1000.
 // It logs log.treeFromLoad / treeRide / treeWindows (tree-rebuild marks by id from page load, as his dumps are read),
 // treeTop (largest tree marks), treeResident (placed trees, instances, zoom, pitch), treeZoomCrossings (z18) and
 // treeProbe (every cells sync and idle slice, below the recorder's 0.5 ms store threshold too).
@@ -36,7 +43,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, roadsSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
+import { poseIsReal, placeOfMark, reachSummary, aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, roadsSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -52,8 +59,10 @@ const has = k => argv.includes(`--${k}`);
 // the view centre. That pose is what makes his tree load: the view reaches the horizon, so ~6x the trees are placed
 // (pitch 60 at zoom 0.65, the default the harness rode before, holds ~800). Each piece is its own option too
 // (--from-spawn, --stops 45:5, --route ride5, --w/--h, --speed, --max, --tilt, --zoom); an explicit option wins over
-// --real's default. Without --real nothing changes, so older runs stay comparable.
-const REAL = has('real') || has('trees-like-david');
+// the default. With --legacy-pose nothing changes from the harness before 2026-11-30, so older runs stay comparable.
+// Since lane real-pose-ranking (2026-11-30) this pose is the default; --legacy-pose turns it off (freeRideHitches.ts poseIsReal).
+let REAL;
+try { REAL = poseIsReal(argv); } catch (e) { console.error(String(e.message ?? e)); process.exit(2); }
 const optR = (k, real, d) => opt(k, REAL ? real : d);
 const FROM_SPAWN = REAL || has('from-spawn');
 // --zoom m: the chase camera's zoom multiplier (game.camera.zoom, the mouse-wheel zoom) from the start of riding. David's
@@ -65,6 +74,12 @@ const STOPS = optR('stops', '45:5', null)?.split(':').map(Number) ?? null;
 const DPR = Number(opt('dpr', '2')), W = Number(optR('w', '1352', '1512')), H = Number(optR('h', '761', '900')), HZ = Number(opt('hz', '120'));
 const HITCH = Number(opt('hitch', '25')), SETTLE = Number(opt('settle', '60')), MAX = Number(optR('max', '330', '240'));
 const GL = !has('no-gl'), TRACE = has('trace'), CALLS = has('calls');
+// --threads (lane real-pose-ranking 2026-11-30, David's ride 7: the load stretch is the worst, steal p90 9.9 ms with
+// every lane paused): a CDP trace from before page load that keeps only each renderer/GPU thread's top-level task time
+// in 250 ms bins (log.threads: main, every DedicatedWorker, GPU), so worker busy time can be set against the recorder's
+// main-thread steal. Not with --trace (one trace per target).
+const THREADS = has('threads');
+if (THREADS && TRACE) { console.error('--threads and --trace cannot be combined'); process.exit(2); }
 const origin = process.env.ORIGIN || `http://127.0.0.1:${process.env.PORT || 4831}`;
 const T0 = Date.now(), say = m => console.error(`[${((Date.now() - T0) / 1000).toFixed(0)}s] ${m}`);
 setTimeout(() => { console.error('watchdog: giving up'); process.exit(3); }, Number(opt('watchdog', '900')) * 1000).unref();
@@ -135,6 +150,7 @@ await context.addInitScript(({ hz }) => {
     window.requestAnimationFrame = cb => { const id = next++; queue.set(id, cb); arm(); return id; };
     window.cancelAnimationFrame = id => { queue.delete(id); };
   }
+  window.__canalRecallLandmarkRequests = [];
   const R = window.__hz = { on: false, phases: [], loaf: [], worker: [], pr: [], landmarks: [], res: [] };
   // Main-thread worker message handlers: the installs that follow a worker's build.
   const kindOf = d => { try { return String(d?.type ?? d?.kind ?? d?.mode ?? (d && typeof d === 'object' ? Object.keys(d).slice(0, 2).join(',') : typeof d)); } catch { return '?'; } };
@@ -144,7 +160,8 @@ await context.addInitScript(({ hz }) => {
     try { return fn.call(this, ev); } finally { const ms = performance.now() - t; if (ms > 2) R.worker.push({ t, ms, kind: kindOf(ev?.data), url: (this.__url || '').split('/').pop() }); }
   };
   const OrigWorker = window.Worker;
-  window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); return w; };
+  window.__workersMade = [];
+  window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); window.__workersMade.push({ t: performance.now(), url: String(url).split('/').pop().replace(/\?.*/, '') }); return w; };
   window.Worker.prototype = OrigWorker.prototype;
   const ael = OrigWorker.prototype.addEventListener;
   const wrapped = new WeakMap();
@@ -179,8 +196,16 @@ const cdp = await context.newCDPSession(page);
 // The in-page flight recorder (engine/hitchRecorder.ts, P-A): its rings hold ~68 s, so it is read every 15 s and merged.
 const recorder = { rafs: [], marks: [], loaf: [], canary: [], heap: [], lastT: -Infinity, lastM: -Infinity, lastL: -Infinity, period: null, on: true };
 const machineLoad = async () => { try { const r = await fetch(`${origin}/api/machine-load`); return r.ok ? await r.json() : null; } catch { return null; } };
+const DUMPS = opt('dumps', out.replace(/\.json$/, '') + '.dumps');
+fs.mkdirSync(DUMPS, { recursive: true });
+let dumpN = 0;
+const saveDump = async () => {
+  const d = await page.evaluate(() => window.__canalHitch?.dump?.(20) ?? null).catch(() => null);
+  if (typeof d === 'string' && d.startsWith('hr1:')) fs.writeFileSync(path.join(DUMPS, `${String(++dumpN).padStart(3, '0')}.txt`), d);
+};
 const pollRecorder = async () => {
   if (!recorder.on) return;
+  await saveDump();
   const ev = await page.evaluate(() => window.__canalHitch?.evidence?.(20) ?? null).catch(() => null);
   if (!ev) { if (recorder.armed) recorder.on = false; return; }
   for (const r of ev.rafs) if (r.t > recorder.lastT) { recorder.rafs.push(r); recorder.lastT = r.t; }
@@ -192,6 +217,23 @@ const pollRecorder = async () => {
   recorder.period = ev.period ?? recorder.period;
 };
 const qs = `?ride=free&travel=car&framePhases=1${GL ? '&glCounters=1' : ''}${qsExtra ? `&${qsExtra.replace(/^[?&]/, '')}` : ''}`;
+// --threads: per-thread top-level task ms in 250 ms bins from before load (see THREADS above).
+const threadBins = new Map(), threadNames = new Map(); let threadSync = null, threadsDone = null;
+if (THREADS) {
+  cdp.on('Tracing.dataCollected', e => {
+    for (const ev of e.value) {
+      if (ev.ph === 'M' && ev.name === 'thread_name') { threadNames.set(`${ev.pid}:${ev.tid}`, ev.args?.name); continue; }
+      if (ev.name === 'TimeStamp' && ev.args?.data?.message === 'hitch-sync') { threadSync = ev.ts / 1000; continue; }
+      if (ev.ph !== 'X' || ev.dur == null || !String(ev.cat).includes('toplevel')) continue;
+      const k = `${ev.pid}:${ev.tid}`; let bins = threadBins.get(k); if (!bins) threadBins.set(k, bins = new Map());
+      // Split the task over the 250 ms bins it spans.
+      let a = ev.ts / 1000; const b = a + ev.dur / 1000;
+      while (a < b) { const bin = Math.floor(a / 250), end = Math.min(b, (bin + 1) * 250); bins.set(bin, (bins.get(bin) ?? 0) + end - a); a = end; }
+    }
+  });
+  threadsDone = new Promise(r => cdp.once('Tracing.tracingComplete', r));
+  await cdp.send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['toplevel', 'devtools.timeline'] } });
+}
 const tLoad = Date.now();
 await page.goto(`${origin}${process.env.GAME_PATH ?? '/canal-drive/'}${qs}`, { waitUntil: 'commit' });
 // --from-spawn: the recorder is read from page load (its rings hold ~68 s; read every 15 s), and the ride is armed as soon
@@ -438,11 +480,21 @@ for (;;) {
     // The trees layer each second (lane hitch-street-trees): resident tiles, placed trees and instances, the camera.
     let trees = null;
     try { const t = v?.extras?.trees; if (t) { const cam = t.camera; trees = { tiles: t.tiles.size, pending: t.pending.size, queued: t.cellQueue.length + (t.cellJob ? 1 : 0), placed: t.debugTrees ?? 0, instances: t.cellSet?.instances ?? 0, zoom: +cam.zoom().toFixed(2), pitch: +cam.pitch().toFixed(1), cells: !!t.cellsActive, camZoom: +(window.canalRecallGame.camera.zoom ?? 0).toFixed(3) }; try { const c = v.cameraMap.camera, e = c.frame().eye; trees.eyeM = Math.round(Math.hypot(e[0], e[1])); trees.eyeH = Math.round(c.eye().altitudeM); } catch { /* no frame */ } try { const r = t.debugReach?.(); if (r) trees.reach = r; } catch { /* no reach */ } } } catch { trees = null; }
-    return { done: window.__hz.done, ridden: window.__hz.ridden, t: performance.now(), buildings: tb?.lastFeatures?.length ?? 0, tiles: city?.cache?.size ?? 0, ground, trees };
+    // Far reach (lane real-pose-ranking): the camera eye on the ground, the resident landmark/chunk models and the reach,
+    // and with ?glCounters=1 the resident GPU MB and the cumulative triangles drawn (log.reachSamples).
+    let reach = null;
+    try {
+      const e = v.cameraMap.camera.eye(), sl = v._signatureLandmarks, gl = window.__canalPerf?.gl?.report?.();
+      reach = { eye: [+e.lng.toFixed(6), +e.lat.toFixed(6)], eyeH: Math.round(e.altitudeM), models: sl?._entries?.length ?? null, reachM: sl?.reachM ?? null,
+        gpuMB: gl ? +gl.resident.totalMB.toFixed(1) : null, tris: gl ? gl.total.triangles : null, draws: gl ? gl.total.draws : null, frames: window.__hz.frames?.length ?? 0,
+        lastTris: v.host?.renderer?.info?.render?.triangles ?? null };
+    } catch { reach = null; }
+    return { done: window.__hz.done, ridden: window.__hz.ridden, t: performance.now(), buildings: tb?.lastFeatures?.length ?? 0, tiles: city?.cache?.size ?? 0, ground, trees, reach };
   });
   if (st.ground) groundSamples.push({ t: st.t, ...st.ground });
   residentSamples.push({ t: st.t, buildings: st.buildings, tiles: st.tiles });
   if (st.trees) (log.treeSamples ??= []).push({ t: Math.round(st.t), ...st.trees });
+  if (st.reach) (log.reachSamples ??= []).push({ t: Math.round(st.t), ...st.reach });
   const s = (Date.now() - tRide) / 1000;
   if (s - lastSay >= 15) { lastSay = s; say(`riding ${s.toFixed(0)} s, ${Math.round(st.ridden / 3)} m`); }
   if (st.done || s > MAX) break;
@@ -533,6 +585,46 @@ log.groundStart = groundStartSummary(await page.evaluate(() => window.__groundSt
   if (roads?.rows) { log.roads = roadsSummary(roads); if (has('raw')) raw.roads = roads; }
 }
 if (recorder.rafs.length) log.aerialShare = aerialShareRows(recorder.rafs.filter(r => r.t >= raw.t0));
+// Far reach (lane real-pose-ranking 2026-11-30): arrival work and GLB bytes over the ride by distance from the eye at the
+// time (freeRideHitches.ts reachSummary). Anchors and model URLs come from the landmark source's whole model list.
+if (recorder.marks.length && log.reachSamples?.length) {
+  const cat = await page.evaluate(() => {
+    const sl = canalRecallGame.vectorMap._signatureLandmarks;
+    const models = (sl?.models ?? []).map(s => ({ id: s.id, anchor: s.surveyed?.anchor ?? s.footprint?.centre ?? null, url: typeof s.modelUrl === 'string' ? s.modelUrl : null, chunk: s.buildingCategory ?? null }));
+    const gl = window.__canalPerf?.gl?.report?.();
+    return { models, reachM: sl?.reachM ?? null, requests: (window.__canalRecallLandmarkRequests ?? []).map(r => ({ t: r.t, id: r.id })), gl: gl ? { residentMB: gl.resident.totalMB, byOwner: gl.byOwner?.slice(0, 12) ?? null } : null };
+  }).catch(() => null);
+  if (cat) {
+    const anchors = new Map(cat.models.filter(m => Array.isArray(m.anchor)).map(m => [m.id, m.anchor]));
+    const stems = new Map(cat.models.filter(m => m.url).map(m => [m.url.split('/').pop().replace(/\.[^.]*$/, '').replace(/\?.*/, ''), m.id]));
+    const resourceId = name => { if (!/\.glb(\?|$)/.test(name)) return null; const b = name.split('/').pop().replace(/\?.*/, '').replace(/\.glb$/, ''); for (const [stem, id] of stems) if (stem && b.startsWith(stem)) return id; return null; };
+    const end = Math.max(recorder.lastT, ...recorder.marks.map(m => m.t));
+    const kinds = new Set(['landmark-parse', 'landmark-add', 'landmark-level', 'chunk-stage', 'chunk-install', 'baked-install', 'far-install']);
+    const eyes = log.reachSamples.map(r => ({ t: r.t, lng: r.eye[0], lat: r.eye[1] }));
+    log.reach = { reachM: cat.reachM, models: cat.models.length, anchored: anchors.size,
+      ...reachSummary(recorder.marks, eyes, (k, id) => placeOfMark(k, id, anchors), { from: raw.t0, to: end, kinds, resources: raw.res, requests: cat.requests, resourceId }),
+      glbKbRide: Math.round(raw.res.filter(r => r.t >= raw.t0 && /\.glb(\?|$)/.test(r.name)).reduce((a, r) => a + r.kb, 0)),
+      gpuMBEnd: cat.gl?.residentMB ?? null, glByOwner: cat.gl?.byOwner ?? null };
+    const rs = log.reachSamples.filter(r => r.t >= raw.t0), med = a => { const x = a.filter(v => v != null).sort((p, q) => p - q); return x.length ? x[Math.floor(x.length / 2)] : null; };
+    // Triangles a frame: the cumulative GL counter's step between samples over the frames between them (glCounters only).
+    const perFrame = []; for (let i = 1; i < rs.length; i++) { const a = rs[i - 1], b = rs[i]; if (a.tris != null && b.tris != null && b.frames > a.frames) perFrame.push((b.tris - a.tris) / (b.frames - a.frames)); }
+    Object.assign(log.reach, { modelsP50: med(rs.map(r => r.models)), modelsMax: Math.max(0, ...rs.map(r => r.models ?? 0)), gpuMBP50: med(rs.map(r => r.gpuMB)), gpuMBMax: Math.max(0, ...rs.map(r => r.gpuMB ?? 0)), trisPerFrameP50: perFrame.length ? Math.round(med(perFrame)) : null, lastPassTrisP50: med(rs.map(r => r.lastTris)) });
+  }
+}
+if (THREADS) {
+  const sync = await page.evaluate(() => window.__hz.sync).catch(() => null);
+  await cdp.send('Tracing.end'); await threadsDone;
+  log.workersMade = await page.evaluate(() => window.__workersMade ?? []).catch(() => []);
+  // Trace ms -> page ms: the ride-start timeStamp ('hitch-sync') against R.sync.
+  const offset = threadSync != null && sync != null ? threadSync - sync : null;
+  const rows = [];
+  for (const [k, bins] of threadBins) {
+    const name = threadNames.get(k) ?? '?';
+    if (!/CrRendererMain|DedicatedWorker|CrGpuMain|VizCompositor|Compositor/.test(name)) continue;
+    rows.push({ thread: name, key: k, bins: [...bins].sort((a, b) => a[0] - b[0]).map(([bin, ms]) => [offset == null ? null : Math.round(bin * 250 - offset), +ms.toFixed(1)]) });
+  }
+  log.threads = { offset, binMs: 250, rows };
+}
 log.machineAtEnd = await machineLoad();
 log.hitches = log.summary.hitchList;
 delete log.summary.hitchList;
@@ -566,5 +658,5 @@ if (has('stale')) {
 }
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, roads: log.roads ? { start: log.roads.starts, ride: log.roads.ride, cells: log.roads.cells } : null, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, roads: log.roads ? { start: log.roads.starts, ride: log.roads.ride, cells: log.roads.cells } : null, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, reach: log.reach ? { ...log.reach, glByOwner: undefined } : null, dumps: dumpN, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

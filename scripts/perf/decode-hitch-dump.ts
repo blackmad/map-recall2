@@ -1,6 +1,6 @@
 // Decode a hitch recorder dump (engine/hitchRecorder.ts, smoothness P-A) and print the one classifier's summary.
 //
-//   npx tsx scripts/perf/decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]
+//   npx tsx scripts/perf/decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union] [--causes] [--range a-b] [--period ms] [--frames] [--ride-hold[=<log>]]
 //
 // <file> is any of: a raw "hr1:..." string; a dev-server dump (artifacts/perf/hitch-dumps/<iso>.json, `{ dump, machine }`);
 // a feedback note (`context.hitch`), or the feedback queue's JSON (an array of notes, or `{ notes: [...] }`): every
@@ -11,6 +11,10 @@
 // per load. Dump v1 (before 2026-11-30) recycled its 256 label slots, so its LoAF and mark names may be stale; v2 interns them.
 // Dump v3 adds the machine: the share of time in each Compute Pressure state and the main-thread steal median/p90/max,
 // printed as `machine:` (older dumps print "machine: not recorded").
+// `--causes` (with --union) adds the cause table (freeRideHitches.ts causeTable): per mark kind calls and ms a minute,
+// p50/p90/max and long-frame share; the unmarked frame steps; late starts. `--json` carries it as `causes`.
+// `--range a-b` (seconds since page load; `20-` is open-ended) clips each load before classifying, so the load stretch
+// and steady riding rank apart. `--period P` overrides the learned display period. `--frames` lists every frame >= 34 ms with the marks inside it (ms, bytes, id).
 // `--ride-hold[=<log>]` (2026-11-30) says for each dump (or, with --union, each window) whether the ride hold covered its
 // wall-clock window, from the ride watcher's log (default /tmp/canal-ride-hold.log, scripts/ride-watch/): `covered` means
 // no queued lane job started then and every timed run was stopped; `partly` / `not covered` mean lane work may have run.
@@ -19,13 +23,15 @@ import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { loadOriginOf, unionByLoad, type UnionInput } from './hitchUnion.ts';
+import { causeTable, frameArrivals } from './freeRideHitches.ts';
 import { holdCoverage, parseHoldLog, type HoldInterval } from '../ride-watch/rideWatch.ts';
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const argv = process.argv.slice(2);
 const nAt = argv.indexOf('--hitches');
-const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1));
-if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union] [--ride-hold[=<log>]]'); process.exit(2); }
+const valued = new Set(['--hitches', '--range', '--period']);
+const files = argv.filter((a, i) => !a.startsWith('--') && !valued.has(argv[i - 1]));
+if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union] [--causes] [--range a-b] [--period ms] [--frames] [--ride-hold[=<log>]]'); process.exit(2); }
 const holdArg = argv.find(a => a === '--ride-hold' || a.startsWith('--ride-hold='));
 const holdLog = holdArg ? (holdArg.split('=')[1] || '/tmp/canal-ride-hold.log') : null;
 let holds: HoldInterval[] | null = null;
@@ -41,8 +47,15 @@ function holdVerdict(from: number | null, to: number | null) {
   return { verdict: c.verdict, coveredS: r1(c.coveredMs / 1000), windowS: r1(c.windowMs / 1000), from: new Date(from).toISOString(), to: new Date(to).toISOString() };
 }
 const holdText = (v: ReturnType<typeof holdVerdict>) => !v ? '' : 'windowS' in v ? `${v.verdict} (${v.coveredS} of ${v.windowS} s, ${v.from} – ${v.to})` : v.verdict;
-const asJson = argv.includes('--json'), union = argv.includes('--union');
+const asJson = argv.includes('--json'), union = argv.includes('--union'), withCauses = argv.includes('--causes');
 const nHitches = Number(argv[nAt + 1]) || 12;
+const rAt = argv.indexOf('--range');
+const range: [number, number] | null = rAt >= 0 ? (() => { const [a, b] = argv[rAt + 1].split('-'); return [Number(a || 0) * 1000, b ? Number(b) * 1000 : Infinity]; })() : null;
+const withFrames = argv.includes('--frames');
+// --period P: classify on a known display period (ms) instead of the dump's learned one. The harness's timer-paced
+// 120 Hz pump can teach the recorder 10 ms (or more), which snaps ordinary 2-period holds to 25+ ms ("pacing").
+const pAt = argv.indexOf('--period'), periodOverride = pAt >= 0 ? Number(argv[pAt + 1]) : null;
+const evOf = (d: Parameters<typeof evidenceOf>[0]) => { const e = evidenceOf(d); if (periodOverride) e.period = periodOverride; return e; };
 
 interface Found { label: string; dump: string; machine?: unknown; text?: string; wall?: number | null }
 const wallOf = (o: any): number | null => {
@@ -106,18 +119,29 @@ if (!found.length) { console.error('no "hr1:" dump found'); process.exit(1); }
 const results = [];
 if (union) {
   const inputs: UnionInput[] = [];
-  for (const f of found) { const d = await decodeDump(f.dump); inputs.push({ label: f.label, header: d.header, evidence: evidenceOf(d), wall: f.wall ?? null }); }
-  for (const load of unionByLoad(inputs)) {
+  for (const f of found) { const d = await decodeDump(f.dump); inputs.push({ label: f.label, header: d.header, evidence: evOf(d), wall: f.wall ?? null }); }
+  for (const load of unionByLoad(inputs, undefined, range)) {
     const s = load.summary;
     const at = load.origin != null ? new Date(load.origin).toISOString() : 'unknown (no wall time)';
     const rideHold = load.windows.map(w => holdVerdict(load.origin == null ? null : load.origin + w.fromS * 1000, load.origin == null ? null : load.origin + w.toS * 1000));
     const label = `load at ${at}: ${load.labels.length} dumps, windows ${load.windows.map((w, i) => `${w.fromS}-${w.toS} s${holds ? ` [ride hold ${holdText(rideHold[i])}]` : ''}`).join(', ')}`;
-    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, ...(holds ? { rideHold } : {}), summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) } });
+    const causes = withCauses ? causeTable(s, load.evidence.marks) : null;
+    const frames = withFrames ? frameArrivals(s.hitchList, load.evidence.marks, load.evidence.rafs) : null;
+    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, range, ...(holds ? { rideHold } : {}), summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) }, causes, frames });
     if (!asJson) print({ label, dump: '' }, { ...(inputs.find(x => x.label === load.labels[0])?.header ?? {}), keyTimes: undefined }, s);
+    if (!asJson && causes) {
+      console.log(`   causes over ${causes.minutes} min (${causes.longMsPerMin} long-frame ms a minute): kind  calls/min  ms/min  p50  p90  max  long ms/min  long share`);
+      for (const r of causes.marks) console.log(`     ${r.kind.padEnd(16)} ${String(r.perMin).padStart(7)} ${String(r.msPerMin).padStart(7)} ${String(r.p50).padStart(5)} ${String(r.p90).padStart(5)} ${String(r.max).padStart(6)} ${String(r.longMsPerMin).padStart(7)} ${(r.longShare * 100).toFixed(1).padStart(6)} %`);
+      for (const f of causes.frames) console.log(`     ${f.what.padEnd(34)} ${f.n} frames, ${f.perMin}/min, ${f.msPerMin} ms/min, max ${f.maxMs} ms, ${(f.share * 100).toFixed(1)} % of long-frame ms`);
+    }
+    if (!asJson && frames) {
+      console.log(`   frames >= 34 ms with what landed in them (s after load, ms, cause, idle, marks ms: kind ms [bytes] id):`);
+      for (const f of frames) console.log(`     ${String(f.atLoadS).padStart(6)} s ${String(f.ms).padStart(6)} ms  ${f.cause.slice(0, 40).padEnd(40)} idle ${f.idle}  marks ${f.marksMs}: ${f.marks.slice(0, 6).map(m => `${m.kind} ${m.ms}${m.bytes ? ` [${(m.bytes / 1e6).toFixed(1)} MB]` : ''}${m.id ? ` ${m.id}` : ''}`).join(', ')}`);
+    }
   }
 } else for (const f of found) {
   const d = await decodeDump(f.dump);
-  const ev = evidenceOf(d);
+  const ev = evOf(d);
   const s = classifyHitches(ev);
   let rideHold: ReturnType<typeof holdVerdict>;
   if (holds) {

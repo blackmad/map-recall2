@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aerialShare, crossings, durationStats, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
+import { frameArrivals, causeTable, bandOf, eyeAt, placeDistanceM, placeOfMark, poseIsReal, reachSummary, aerialShare, crossings, durationStats, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
+import { clipEvidence } from './hitchUnion.ts';
+import * as coarse from '../../src/canalRecall/coarseSplit.ts';
+import { coarseBoxOf as coarseBoxHere, tileBoxOf as tileBoxHere } from './freeRideHitches.ts';
 
 const steady = (n: number, from = 0, ms = 8.3): [number, number][] => Array.from({ length: n }, (_, i) => [from + (i + 1) * ms, ms] as [number, number]);
 
@@ -154,6 +157,112 @@ test('durationStats: rates per minute and the share the recorder would store', (
   const d = durationStats([0.2, 0.3, 0.6, 1.0], 2)!;
   assert.deepEqual(d, { n: 4, perMin: 2, p50: 0.6, p90: 1, max: 1, msPerMin: 1, stored: 2, storedPerMin: 1 });
   assert.equal(durationStats([], 1), null);
+});
+
+test('poseIsReal: David\'s pose is the default; --legacy-pose keeps the old one; both is an error', () => {
+  assert.equal(poseIsReal(['out.json']), true);
+  assert.equal(poseIsReal(['out.json', '--real']), true);
+  assert.equal(poseIsReal(['out.json', '--trees-like-david']), true);
+  assert.equal(poseIsReal(['out.json', '--legacy-pose']), false);
+  assert.throws(() => poseIsReal(['out.json', '--legacy-pose', '--real']));
+});
+
+test('distance bands and places', () => {
+  assert.equal(bandOf(0), '0-500');
+  assert.equal(bandOf(499), '0-500');
+  assert.equal(bandOf(500), '500-1000');
+  assert.equal(bandOf(1499), '1000-1500');
+  assert.equal(bandOf(4000), '>=1500');
+  // ~1 km north of the eye: a point, and a box whose nearest edge is that point.
+  const eye = [4.9, 52.37] as const, north = [4.9, 52.37 + 1000 / 111_320] as const;
+  assert.ok(Math.abs(placeDistanceM(eye, { at: north }) - 1000) < 1);
+  assert.ok(Math.abs(placeDistanceM(eye, { box: [4.89, north[1], 4.91, 52.4] }) - 1000) < 1);
+  assert.equal(placeDistanceM(eye, { box: [4.89, 52.36, 4.91, 52.38] }), 0);
+});
+
+test('eyeAt picks the nearest sample in time', () => {
+  const s = [{ t: 0, lng: 0, lat: 0 }, { t: 1000, lng: 1, lat: 1 }, { t: 2000, lng: 2, lat: 2 }];
+  assert.equal(eyeAt(s, 400)?.t, 0);
+  assert.equal(eyeAt(s, 600)?.t, 1000);
+  assert.equal(eyeAt(s, 5000)?.t, 2000);
+  assert.equal(eyeAt([], 5), null);
+});
+
+test('placeOfMark reads landmark anchors, building-tile keys and cell keys', () => {
+  const anchors = new Map([['westerkerk', [4.884, 52.374] as const]]);
+  assert.deepEqual(placeOfMark('landmark-add', 'westerkerk', anchors), { at: [4.884, 52.374] });
+  assert.equal(placeOfMark('landmark-add', 'unknown', anchors), null);
+  const z14 = placeOfMark('chunk-stage', '8415/5385', anchors) as { box: number[] };
+  assert.ok(z14.box[0] < 4.9 && z14.box[2] > 4.9);
+  const near = placeOfMark('chunk-install', 'near:33660/21541', anchors) as { box: number[] };
+  assert.ok(near.box[2] - near.box[0] < z14.box[2] - z14.box[0]);
+  assert.ok('box' in (placeOfMark('baked-install', '0_0', anchors) ?? {}));
+  assert.equal(placeOfMark('baked-install', 'bad', anchors), null);
+  assert.equal(placeOfMark('tiles-publish', 'style', anchors), null);
+});
+
+test('reachSummary bins arrival work by distance from the eye at the time', () => {
+  const eyes = [{ t: 0, lng: 4.9, lat: 52.37 }, { t: 60_000, lng: 4.9, lat: 52.37 }];
+  const anchors = new Map<string, readonly [number, number]>([['near', [4.9, 52.371]], ['far', [4.9, 52.39]]]);
+  const marks = [
+    { t: 1000, ms: 2, kind: 'landmark-add', id: 'near' }, { t: 2000, ms: 10, kind: 'landmark-add', id: 'far' },
+    { t: 3000, ms: 4, kind: 'landmark-parse', id: 'far' }, { t: 4000, ms: 1, kind: 'tree-rebuild', id: 'cells' },
+    { t: 5000, ms: 3, kind: 'landmark-add', id: null }, { t: 90_000, ms: 50, kind: 'landmark-add', id: 'far' },
+  ];
+  const r = reachSummary(marks, eyes, (k, id) => placeOfMark(k, id, anchors), {
+    from: 0, to: 60_000, kinds: new Set(['landmark-add', 'landmark-parse']),
+    resources: [{ t: 2500, name: '/models/far.glb', kb: 900 }, { t: 2600, name: '/x.json', kb: 5 }],
+    requests: [{ t: 100, id: 'far' }, { t: 200, id: 'near' }],
+    resourceId: n => (n.includes('far') ? 'far' : null),
+  });
+  assert.equal(r.minutes, 1);
+  assert.equal(r.marks['landmark-add']['0-500'].n, 1);
+  assert.equal(r.marks['landmark-add']['>=1500'].msPerMin, 10);
+  assert.equal(r.marks['landmark-add'].unplaced.n, 1);
+  assert.equal(r.total['>=1500'].ms, 14);
+  assert.equal(r.total['>=1500'].maxMs, 10);
+  assert.equal(r.bytes['>=1500'].kb, 900);
+  assert.equal(r.requests['>=1500'].n, 1);
+  assert.equal(r.requests['0-500'].n, 1);
+});
+
+test('causeTable: mark kinds by ms a minute, frame steps by name, late starts', () => {
+  const h = (ms: number, cls: string, detail: string, idle = 0) => ({ atS: 0, ms, holdMs: ms, class: cls, detail, cause: `${cls} ${detail}`, parts: { arrival: {}, submit: 0, frame: 0, unnamed: 0, idle }, basis: 'proxy' }) as any;
+  const t = causeTable({ minutes: 2, longMs: 1000, byKindLong: { 'tree-rebuild': 100 }, hitchList: [h(300, 'frame', 'game frame'), h(200, 'unknown', '', 150), h(100, 'arrival', 'tree-rebuild'), h(50, 'busy', '')] },
+    [{ t: 0, ms: 2, kind: 'tree-rebuild', id: 'cells' }, { t: 1, ms: 4, kind: 'tree-rebuild', id: 'cells-idle' }, { t: 2, ms: 1, kind: 'label-place' }]);
+  assert.equal(t.longMsPerMin, 500);
+  assert.deepEqual(t.marks[0], { kind: 'tree-rebuild', perMin: 1, msPerMin: 3, p50: 4, p90: 4, max: 4, longMsPerMin: 50, longShare: 0.1 });
+  assert.equal(t.frames[0].what, 'frame: game frame');
+  assert.equal(t.frames[0].share, 0.3);
+  assert.equal(t.frames.find(f => f.what.startsWith('late'))?.n, 1);
+  assert.equal(t.frames.find(f => f.what === 'class busy')?.msPerMin, 25);
+  assert.equal(t.frames.some(f => f.what.includes('arrival')), false);
+});
+
+test('frameArrivals anchors each long frame on its rAF interval and lists the marks inside it', () => {
+  const rafs = [{ t: 1000 }, { t: 1008 }, { t: 1108 }, { t: 1116 }];
+  const h = { atS: 0.1, ms: 100, holdMs: 100, class: 'arrival', detail: 'chunk-install', cause: 'arrival chunk-install', parts: { arrival: {}, submit: 0, frame: 0, unnamed: 0, idle: 2 }, basis: 'proxy' } as any;
+  const marks = [{ t: 1020, ms: 60, kind: 'chunk-install', bytes: 22e6, id: 'near:1/2' }, { t: 1090, ms: 12, kind: 'features-set' }, { t: 1110, ms: 5, kind: 'tiles-publish', id: 'flush' }];
+  const [f] = frameArrivals([h], marks, rafs);
+  assert.equal(f.atLoadS, 1.1);
+  assert.deepEqual(f.marks.map(m => m.kind), ['chunk-install', 'features-set']);
+  assert.equal(f.marks[0].bytes, 22e6);
+  assert.equal(f.marksMs, 72);
+});
+
+test('clipEvidence keeps the range and the pressure state in force at its start', () => {
+  const e = { t0: 0, rafs: [{ t: 5 }, { t: 15 }, { t: 25 }], marks: [{ t: 14, ms: 1, kind: 'x' }], pressure: [{ t: 1, state: 'fair' }, { t: 12, state: 'critical' }, { t: 30, state: 'nominal' }], steal: [{ t: 9, med: 1, max: 2, n: 4 }, { t: 19, med: 3, max: 9, n: 4 }] } as any;
+  const c = clipEvidence(e, 10, 20);
+  assert.deepEqual(c.rafs.map((r: any) => r.t), [15]);
+  assert.equal(c.marks.length, 1);
+  assert.deepEqual(c.pressure, [{ t: 10, state: 'fair' }, { t: 12, state: 'critical' }]);
+  assert.deepEqual(c.steal?.map(x => x.t), [19]);
+});
+
+test('the restated tile and coarse-key readers match coarseSplit.ts', () => {
+  for (const t of ['8415/5385', '8416/5384']) assert.deepEqual(tileBoxHere(t), coarse.tileBoxOf(t));
+  assert.deepEqual(tileBoxHere('33660/21541', 16), coarse.tileBoxOf('33660/21541', 16));
+  for (const k of ['coarse:8415/5385', 'coarse:8415/5385~0_0', 'coarse:8415/5385~-3_2', 'near:1/2']) assert.deepEqual(coarseBoxHere(k), coarse.coarseBoxOf(k));
 });
 
 test('roads summary: time to roads per start, roads ahead while riding, and the install split', async () => {

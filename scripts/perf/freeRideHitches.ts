@@ -3,8 +3,9 @@
 // recorder's mark kinds; `summariseHitches` is `classifyHitches(evidenceFromCapture(c))`, so the harness and the in-game
 // dump classify the same way. Re-runnable over a saved `--raw` capture.
 
-import { classifyHitches, learnPeriod, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
+import { classifyHitches, learnPeriod, type Hitch, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { HR_FLAG } from '../../src/canalRecall/engine/hitchRecorder.ts';
+import { cellBounds, parseCellKey } from '../../src/canalRecall/world/cellGrid.ts';
 
 export type { Hitch, HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
 
@@ -265,6 +266,216 @@ export function durationStats(values: readonly number[], minutes: number, storeM
   const r2 = (x: number) => Math.round(x * 100) / 100, per = (x: number) => (minutes > 0 ? Math.round(x / minutes) : 0);
   const stored = s.filter(v => v >= storeMs).length;
   return { n: s.length, perMin: per(s.length), p50: r2(q(0.5)), p90: r2(q(0.9)), max: r2(s[s.length - 1]), msPerMin: per(s.reduce((a, b) => a + b, 0)), stored, storedPerMin: per(stored) };
+}
+
+// ------------------------------------------------------------------ pose (lane real-pose-ranking 2026-11-30)
+/**
+ * The harness's pose. Since lane real-pose-ranking (2026-11-30) David's recorded pose (`--real`: ride 5 from the spawn,
+ * pitch 75 at zoom x1.43, his window, stops) is the default; `--legacy-pose` rides the pose every number before
+ * 2026-11-30 was taken at (pijp-kinker, teleport + settle, chase pitch 60 at zoom 0.65, 1512 x 900). `--real` and
+ * `--trees-like-david` are still accepted (no-ops now). Asking for both is an error.
+ */
+export function poseIsReal(argv: readonly string[]): boolean {
+  const legacy = argv.includes('--legacy-pose'), real = argv.includes('--real') || argv.includes('--trees-like-david');
+  if (legacy && real) throw Error('--legacy-pose and --real both given');
+  return !legacy;
+}
+
+// ------------------------------------------------------------------ far reach (lane real-pose-ranking 2026-11-30)
+export type LngLat = readonly [number, number];
+export type Box = readonly [west: number, south: number, east: number, north: number];
+/** Where an arrival is: a point (a landmark or street chunk's anchor) or a box (a building tile, a baked cell). */
+export type Place = { at: LngLat } | { box: Box };
+export interface EyeSample { t: number; lng: number; lat: number }
+
+/** Ground metres between two lng/lat points (equirectangular, as landmarkResidency.ts anchorDistanceM). */
+export function groundM(a: LngLat, b: LngLat): number {
+  const cos = Math.cos((((a[1] + b[1]) / 2) * Math.PI) / 180);
+  return Math.hypot((a[0] - b[0]) * cos, a[1] - b[1]) * 111_320;
+}
+/** Metres from `p` to a place: to a point, or to the nearest point of a box (0 inside it). */
+export function placeDistanceM(p: LngLat, place: Place): number {
+  if ('at' in place) return groundM(p, place.at);
+  const [w, s, e, n] = place.box;
+  return groundM(p, [Math.max(w, Math.min(e, p[0])), Math.max(s, Math.min(n, p[1]))]);
+}
+/** The eye sample nearest in time to `t` (samples sorted by t), or null. */
+export function eyeAt(samples: readonly EyeSample[], t: number): EyeSample | null {
+  if (!samples.length) return null;
+  let lo = 0, hi = samples.length - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (samples[mid].t < t) lo = mid + 1; else hi = mid; }
+  const b = samples[lo], a = samples[lo - 1];
+  return a && t - a.t < b.t - t ? a : b;
+}
+
+/** Distance bands from the eye, metres: [0, 500), [500, 1000), [1000, 1500), [1500, inf). */
+export const REACH_BANDS = [0, 500, 1000, 1500] as const;
+export const bandOf = (m: number): string => {
+  let k = 0;
+  for (let i = 0; i < REACH_BANDS.length; i++) if (m >= REACH_BANDS[i]) k = i;
+  return k === REACH_BANDS.length - 1 ? `>=${REACH_BANDS[k]}` : `${REACH_BANDS[k]}-${REACH_BANDS[k + 1]}`;
+};
+export const BAND_UNPLACED = 'unplaced';
+
+export interface ReachCell { n: number; ms: number; perMin: number; msPerMin: number; maxMs: number }
+export interface ReachSummary {
+  minutes: number;
+  /** kind -> band -> calls and ms (per minute over the window). */
+  marks: Record<string, Record<string, ReachCell>>;
+  /** All arrival kinds together, by band. */
+  total: Record<string, ReachCell>;
+  /** Bytes fetched by band (resources attributed to a placed id): kB and kB a minute. */
+  bytes: Record<string, { kb: number; kbPerMin: number; n: number }>;
+  /** Landmark/chunk requests by band. */
+  requests: Record<string, { n: number; perMin: number }>;
+}
+
+/**
+ * Arrival work by distance from the eye at the time it ran (lane real-pose-ranking: David asked why buildings 2 km out
+ * load at full detail). `placeOf` resolves a mark's id to its place for its kind; marks with no place count as
+ * BAND_UNPLACED. Only marks in [from, to] count; rates are over that window.
+ */
+export function reachSummary(
+  marks: readonly { t: number; ms: number; kind: string; id?: string | null }[],
+  eyes: readonly EyeSample[],
+  placeOf: (kind: string, id: string) => Place | null,
+  { from, to, kinds, resources = [], requests = [], resourceId = () => null }: {
+    from: number; to: number; kinds: ReadonlySet<string>;
+    resources?: readonly { t: number; name: string; kb: number }[];
+    requests?: readonly { t: number; id: string }[];
+    resourceId?: (name: string) => string | null;
+  },
+): ReachSummary {
+  const minutes = Math.max(1e-9, (to - from) / 60000), r1 = (v: number) => Math.round(v * 10) / 10;
+  const bandAt = (kind: string, id: string | null | undefined, t: number): string => {
+    if (!id) return BAND_UNPLACED;
+    const place = placeOf(kind, id), eye = eyeAt(eyes, t);
+    return place && eye ? bandOf(placeDistanceM([eye.lng, eye.lat], place)) : BAND_UNPLACED;
+  };
+  const cell = (): ReachCell => ({ n: 0, ms: 0, perMin: 0, msPerMin: 0, maxMs: 0 });
+  const add = (c: ReachCell, ms: number) => { c.n++; c.ms += ms; c.maxMs = Math.max(c.maxMs, ms); };
+  const out: ReachSummary = { minutes: r1(minutes), marks: {}, total: {}, bytes: {}, requests: {} };
+  for (const m of marks) {
+    if (m.t < from || m.t > to || !kinds.has(m.kind)) continue;
+    const band = bandAt(m.kind, m.id, m.t);
+    add((out.marks[m.kind] ??= {})[band] ??= cell(), m.ms);
+    add(out.total[band] ??= cell(), m.ms);
+  }
+  const finish = (c: ReachCell) => { c.ms = r1(c.ms); c.maxMs = r1(c.maxMs); c.perMin = r1(c.n / minutes); c.msPerMin = r1(c.ms / minutes); };
+  for (const k of Object.values(out.marks)) Object.values(k).forEach(finish);
+  Object.values(out.total).forEach(finish);
+  for (const r of resources) {
+    if (r.t < from || r.t > to) continue;
+    const id = resourceId(r.name);
+    if (!id) continue;
+    const b = out.bytes[bandAt('landmark-parse', id, r.t)] ??= { kb: 0, kbPerMin: 0, n: 0 };
+    b.kb += r.kb; b.n++;
+  }
+  for (const b of Object.values(out.bytes)) b.kbPerMin = Math.round(b.kb / minutes);
+  for (const q of requests) {
+    if (q.t < from || q.t > to) continue;
+    (out.requests[bandAt('landmark-add', q.id, q.t)] ??= { n: 0, perMin: 0 }).n++;
+  }
+  for (const q of Object.values(out.requests)) q.perMin = r1(q.n / minutes);
+  return out;
+}
+
+// The harness runs under plain node (type stripping, no tsx resolver), so coarseSplit.ts (its `./world/cellGrid.js`
+// import) cannot be loaded here: its two key readers are restated, tested against it in freeRideHitches.test.ts.
+/** [west, south, east, north] of tile `x/y` at `zoom` (coarseSplit.ts tileBoxOf). */
+export function tileBoxOf(tile: string, zoom = 14): Box | null {
+  const [x, y] = tile.split('/').map(Number);
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  const n = 2 ** zoom, latOf = (t: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * t) / n))) * 180) / Math.PI;
+  return [(x / n) * 360 - 180, latOf(y + 1), ((x + 1) / n) * 360 - 180, latOf(y)];
+}
+/** The ground of a coarse key `coarse:x/y[~i_j]`: its z14 tile cut to its world cell (coarseSplit.ts coarseBoxOf). */
+export function coarseBoxOf(key: string): Box | null {
+  if (!key.startsWith('coarse:')) return null;
+  const rest = key.slice(7), at = rest.indexOf('~');
+  const box = tileBoxOf(at < 0 ? rest : rest.slice(0, at));
+  if (!box || at < 0) return box;
+  let c: Box;
+  try { const [i, j] = parseCellKey(rest.slice(at + 1)); c = cellBounds(i, j); } catch { return box; }
+  const out: Box = [Math.max(box[0], c[0]), Math.max(box[1], c[1]), Math.min(box[2], c[2]), Math.min(box[3], c[3])];
+  return out[0] <= out[2] && out[1] <= out[3] ? out : box;
+}
+
+/** Building-tile chunk keys (threeBuildingsBrowser.ts): `x/y` (z14), `near:` and `extras:` (z16 desktop), `boats:` (z14), `coarse:`. */
+const DETAIL_TILE_ZOOM = 16;
+/**
+ * The place an arrival mark's id names, by kind: landmark kinds look up `anchors` (spec id -> anchor); chunk-stage and
+ * chunk-install read the building-tile key; baked-install and far-install read the 1 km world cell key.
+ */
+export function placeOfMark(kind: string, id: string, anchors: ReadonlyMap<string, LngLat>): Place | null {
+  if (kind.startsWith('landmark-')) { const at = anchors.get(id); return at ? { at } : null; }
+  if (kind === 'baked-install' || kind === 'far-install') {
+    try { const [i, j] = parseCellKey(id); return { box: cellBounds(i, j) }; } catch { return null; }
+  }
+  if (kind === 'chunk-stage' || kind === 'chunk-install') {
+    let box: Box | null = null;
+    if (id.startsWith('coarse:')) box = coarseBoxOf(id);
+    else if (id.startsWith('near:')) box = tileBoxOf(id.slice(5), DETAIL_TILE_ZOOM);
+    else if (id.startsWith('extras:')) box = tileBoxOf(id.slice(7), DETAIL_TILE_ZOOM);
+    else if (id.startsWith('boats:')) box = tileBoxOf(id.slice(6));
+    else if (/^\d+\/\d+$/.test(id)) box = tileBoxOf(id);
+    return box ? { box } : null;
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------ cause table (lane real-pose-ranking 2026-11-30)
+export interface CauseRow { kind: string; perMin: number; msPerMin: number; p50: number; p90: number; max: number; longMsPerMin: number; longShare: number }
+export interface FrameRow { what: string; n: number; perMin: number; msPerMin: number; maxMs: number; share: number }
+export interface CauseTable { minutes: number; longMsPerMin: number; marks: CauseRow[]; frames: FrameRow[] }
+/**
+ * One ride's causes side by side with another's (decode-hitch-dump.ts --causes): every mark kind's calls and ms a
+ * minute, p50/p90/max, and its ms inside long frames a minute and as a share of all long-frame ms; then the frame-level
+ * classes that carry no single mark: the game-frame and beforeRender steps by name, late starts (a hitch whose `idle`
+ * part, the main thread waiting, is over half its length: the browser, GPU process or machine), and every other
+ * non-arrival class (unknown, busy, stacked, gpu ...) as `class <name>`.
+ */
+export function causeTable(s: Pick<HitchSummary, 'minutes' | 'longMs' | 'byKindLong' | 'hitchList'>, marks: readonly { t: number; ms: number; kind: string; id?: string | null }[]): CauseTable {
+  const min = Math.max(1e-9, s.minutes), r1 = (v: number) => Math.round(v * 10) / 10, share = (v: number) => (s.longMs > 0 ? +(v / s.longMs).toFixed(4) : 0);
+  const stats = markStats(marks, -Infinity, min, new Set());
+  const rows: CauseRow[] = Object.entries(stats).map(([kind, m]) => ({ kind, perMin: m.perMin, msPerMin: r1(m.sum / min), p50: m.p50, p90: m.p90, max: m.max, longMsPerMin: r1((s.byKindLong[kind] ?? 0) / min), longShare: share(s.byKindLong[kind] ?? 0) }));
+  rows.sort((a, b) => b.msPerMin - a.msPerMin);
+  const by = new Map<string, { n: number; ms: number; max: number }>();
+  for (const h of s.hitchList) {
+    const idle = Number((h.parts as { idle?: number }).idle ?? 0);
+    const what = idle > h.ms / 2 ? 'late start (idle > half)' : h.class === 'frame' ? `frame: ${h.detail}` : h.class === 'arrival' ? null : `class ${h.class}`;
+    if (!what) continue;
+    const t = by.get(what) ?? { n: 0, ms: 0, max: 0 }; t.n++; t.ms += h.ms; t.max = Math.max(t.max, h.ms); by.set(what, t);
+  }
+  const frames = [...by].map(([what, t]) => ({ what, n: t.n, perMin: r1(t.n / min), msPerMin: r1(t.ms / min), maxMs: r1(t.max), share: share(t.ms) })).sort((a, b) => b.msPerMin - a.msPerMin);
+  return { minutes: r1(min * 100) / 100, longMsPerMin: Math.round(s.longMs / min), marks: rows, frames };
+}
+
+/**
+ * What landed inside each long frame (decode-hitch-dump.ts --frames): every mark overlapping the frame, its ms, its bytes
+ * (chunk-install / far-install carry the chunk's bytes, baked-install its uploads) and id, largest first. `firstRafT` is
+ * the union evidence's first rAF stamp (a hitch's atS counts from it). For the load stretch: what a 22 MB chunk install,
+ * or tiles-publish + features-set together, cost the frame they landed in.
+ */
+export interface FrameArrivals { atLoadS: number; ms: number; cause: string; idle: number; marks: { kind: string; ms: number; bytes?: number; id?: string }[]; marksMs: number }
+export function frameArrivals(hitches: readonly Hitch[], marks: readonly Mark[], rafs: readonly { t: number }[], minMs = 34): FrameArrivals[] {
+  const r1 = (v: number) => Math.round(v * 10) / 10, firstRafT = rafs[0]?.t ?? 0;
+  // atS is rounded to 0.1 s: anchor on the rAF interval of the same length nearest the estimate.
+  const anchor = (h: Hitch): number => {
+    const est = firstRafT + h.atS * 1000;
+    let best = est, d = Infinity;
+    for (let i = 1; i < rafs.length; i++) {
+      const dt = rafs[i].t - rafs[i - 1].t, off = Math.abs(rafs[i].t - est);
+      if (Math.abs(dt - h.ms) <= 0.6 && off < d && off <= 200) { d = off; best = rafs[i].t; }
+    }
+    return best;
+  };
+  return hitches.filter(h => h.ms >= minMs).map(h => {
+    const end = anchor(h), start = end - h.ms;
+    const inside = marks.filter(m => m.t + m.ms > start && m.t < end && m.ms > 0).sort((a, b) => b.ms - a.ms)
+      .map(m => ({ kind: m.kind, ms: r1(m.ms), ...(m.bytes ? { bytes: m.bytes } : {}), ...(m.id ? { id: m.id } : {}) }));
+    return { atLoadS: r1(end / 1000), ms: r1(h.ms), cause: h.cause, idle: r1(Number(h.parts.idle ?? 0)), marks: inside, marksMs: r1(inside.reduce((a, m) => a + m.ms, 0)) };
+  }).sort((a, b) => a.atLoadS - b.atLoadS);
 }
 
 /**
