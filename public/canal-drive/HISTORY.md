@@ -1,5 +1,40 @@
 # Canal Recall — what is built
 
+## Wall palette v4: brick walls from a panorama survey (2026-12-01, #407)
+
+- **David:** "way too grey". Johannes Vermeerstraat 43 (1912) is warm orange-red brick with white bands, but was drawn dark brown-grey.
+- **Measured cause:** the mesher's chosen wall colours were read for every building within 150 m. The citywide-v3 palette only colours buildings with no facade, so it barely mattered. The real cause was the measured wall pool, built from dark, cool panorama readings (blue-tinted rigs, flat exposure, mortar).
+  - **Johannes Vermeerstraat:** median L* 43, C* 7.8.
+  - **Brouwersgracht:** median C* 3.5, with 94 % of walls below C* 10.
+  - **Pool off:** C* 18 and 12.6.
+  - **Roofs:** they really are slate grey in the orthophoto.
+  - **Lighting:** it only darkens by about 8 L*.
+- **What changed:**
+  - **New reading:** `src/canalRecall/look/wallFamilies.ts` and `panoWallReading.ts`, survey `scripts/look/wall-family-survey.ts`. It reads 869 buildings from 5,009 crops. It corrects each capture's colour cast from the street pixels, balances white on light trim, reads brick from brick pixels, and lifts exposure to sunlit.
+  - **Family table:** the result is a period × area table of wall families: red, brown, dark and buff brick; light and dark paint; grey render.
+  - **Who draws from it:** pre-1945 canal, 19th-century and school houses, replacing the pool draw. A building with its own reading keeps it.
+  - **Judged values:** `BRICK_CHROMA_LIFT=2` and `LIGHT_PAINT_MIN_L=84` were set by judgement, not measured.
+  - **Reverting:** `?palette=v3` reverts near buildings. Baked and far tiers need a `WALL_PALETTE=v3` compile.
+- **Result:** wall colour strength rose at both of David's poses:
+
+  | Pose | Before | After |
+  |---|---|---|
+  | Johannes Vermeerstraat | L* 34.7, C* 9 | L* 52.9, C* 16.1 |
+  | Brouwersgracht | C* 3.3 | C* 8 |
+
+  The aerial view is still mostly grey, because the slate roofs are measured. The world was recompiled with `--shell`.
+- **Own-reading coverage:** only about 2 % of centre pre-1945 buildings have their own reading. A full-centre survey would be about 6.8k buildings.
+
+## Real-pose hitch ranking (2026-12-01)
+
+- **Harness:** the free-ride harness now starts at David's pose by default; `--legacy-pose` gives the old start. The decoder gained `--causes`, `--range`, `--period` and `--frames`, and the harness gained `--threads`. Full write-up: `docs/handoffs/real-pose-ranking-20261130.md`.
+- **Steady riding:** the harness reproduces David's rides within ±30 %. It under-counts his load stretch (118 against 205 frames ≥34 ms a minute), shadow and labels.
+- **Ranked fixes:**
+  1. Load-stretch time-slicing: ground-slice waydecks, tree-rebuild cells and bases-baked, 11.4 s a minute of his load.
+  2. Far landmark reach: about 370 ms a minute at 2 km.
+  3. Splitting the publish wave.
+- **Worker threads:** they cause at most about a third of load steal.
+
 ## Roads first: a streets-only stand-in until a cell's full ground arrives (2026-12-01)
 
 - **David:** "I really want us to page in the road faster"; roads popped in late and he "saw water first".

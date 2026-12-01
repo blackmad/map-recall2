@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-01",
+      "title": "Brick walls are brick-coloured again",
+      "text": "Older houses had come out a flat grey-brown, because their colours were read from street photos taken in dull light by a bluish camera. A new survey of 869 buildings corrects for the light and the camera, so pre-war streets now show the red, brown and buff brick and painted fronts you see on the street. Roofs stay slate grey, as the aerial photos show them.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-01-brick-walls-before.jpg",
+          "alt": "Johannes Vermeerstraat from above: dark grey-brown walls",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-01-brick-walls-after.jpg",
+          "alt": "The same view: red and brown brick walls and one light painted front",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
       "title": "Roads appear first when you arrive somewhere new",
       "text": "When you jump or teleport to a part of the city that has not loaded yet, the streets and cycle paths now appear under the bike in about a fifth of a second, instead of after about three seconds of flat map and water. A light stand-in shows just the roads, and the full ground fades in over it a moment later.",
       "images": [

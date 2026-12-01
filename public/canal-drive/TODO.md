@@ -20,18 +20,24 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs/handoffs/faces-and-smoothness-brief-20261129.md`. Executor: the faces-and-smoothness Opus session (worktree `faces-smoothness-20261129-3f82af`, port 4471). Fable only at the plan's five checkpoints. No API-billed model calls (`claude -p` on the subscription, local ollama, Jev within its caps).
 
 - **2026-11-30 evening: the Fable planner is closed (David: "stop eating through my fable credits").** The executor reports to David directly. It no longer spawns Fable for plan checkpoints, decides the face-tier cell format and rankings itself, and asks David before adding a description schema, a renderer or a perf metric the plan does not name. It also checks main's CI after each push.
-- **Overnight queue, 2026-11-30 → 12-01 (David asleep: "use good judgement"; surveys, landmarks and systemic browsing are welcome):**
-  - **Running:**
-    - the ring buurt survey and intake (`lane/ring-survey-20261130`, nice 15, stops at 35 GB free);
-    - road pop-in;
-    - grey world;
-    - the pose ranking (needs load under 6).
-  - **After the ranking's ALLDONE:**
-    - Felix Meritis (approved);
-    - landmark lane(s) for unmodelled famous or ornate canal and ring houses. The catalogue lacks the Gouden Bocht's Herengracht 475/476, the Kleine Trippenhuis, De Gecroonde Raep and Herengracht 502; verify each and rank by ride;
-    - a systemic-issues browse lane (ride the game at David's pose and look for city-wide rendering or measurement faults);
-    - plan step 3 (the schuyt blind rubric, ruysch instancing);
-    - restage hals.
+- **Lanes running, 2026-12-01 morning** (the overnight pose ranking, grey world and road pop-in are merged; see HISTORY):
+  - **Ring buurt survey and intake** (`lane/ring-survey-20261130`). It paused for the ranking, with 2 buurten done (Nes e.o. and AD05, 64 faces intaken). It resumed at 07:45 with buurt 3 of 160. Each buurt takes about 13 min and 0.8 GB of panoramas, and the lane stops at 35 GB free.
+  - **Felix Meritis** (`lane/felix-meritis-20261201`, approved "after ranking"): measure the real hall, rebuild the drum with articulation, and sweep the other round-drum builders.
+  - **Famous canal houses** (`lane/famous-houses-20261201`): Herengracht 475/476, the Kleine Trippenhuis, De Gecroonde Raep and Herengracht 502, or peers. Three to five done well, each verified as unmodelled.
+  - **Systemic browse** (`lane/systemic-browse-20261201`): an audit at David's pose in 12+ places. The report goes to `docs/handoffs/systemic-browse-20261201.md`.
+  - **Load stretch** (`lane/load-stretch-20261201`): fix lane 1 from `docs/handoffs/real-pose-ranking-20261130.md`. It time-slices ground-slice waydecks, tree-rebuild cells and bases-baked, which take 11.4 s a minute in David's load and push it to 205 frames ≥34 ms a minute against 140 while riding.
+  - **Next by ms a minute:**
+    - far landmark reach (about 370 ms a minute and 21 MB a minute of GLB at 2 km; it needs a skyline sign-off from David);
+    - splitting the publish wave (features-set plus tiles-publish, in 37 % of his long load frames);
+    - staging `__kit` over idle frames;
+    - sub-marks in the game frame.
+  - **Still queued:** plan step 3 (the schuyt blind rubric, ruysch instancing) and restaging hals.
+  - **Wall colour calls for David** (palette v4 shipped, `?palette=v3` reverts):
+    - warm the slate roofs, which are now the main grey from the air?
+    - keep v4 as the default for every pre-1945 house?
+    - extend the panorama survey to the whole centre, about 6.8k buildings and hours of fetching?
+
+    One light red-brick front on Johannes Vermeerstraat reads pale pink.
   - **Not without David:** the first batch, or any new schema, renderer or metric.
 - **Ring coverage, ordered plan (2026-11-30):**
   1. ~~Pilot bug lane~~ merged c5fe04d244 (see HISTORY). Koninginneweg's compile failure moved to step 2.
