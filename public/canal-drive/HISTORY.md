@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Window glass draws dark (2026-12-02)
+
+- **Why:** David delegated the dark-glass call (2026-12-01). Panes read 0.3–0.5 of the white frames in street photos; the game drew them at about 0.5, washing out the frames.
+- **Lane dark-glass (06b205d9b4, 7397c709dc, 6213258b70, 8911dd662d):**
+  - `MEASURED_GLASS_MIN_L = 0.40` (`look/palette.ts`, the 2026-10-14 floor) is gone: measured glass draws as measured.
+  - Explicit glass slots with their own colour (face kit `2a3a42_glass`, recipes, kits) now draw that colour (`glassSlotTint`), no lighter than the stock pane. Pale low-chroma colours fall back to the stock pane. High-chroma colours on a glass slot are door joinery the kit put there and draw unchanged (Van Baerlestraat iittala and Pearle doors).
+  - `writeTile.ts` follows the same rule; baked building-type kits darken on the next world compile.
+  - Glass found only by material name keeps the stock pane (the unmeasured floor, 0.46–0.50 of frames).
+  - Herengracht 475's glass tag is #5a6066 (pane/frame 0.45 against the photo's 0.44); the Haparandaweg landmarks got explicit glass slot tags.
+- **Measured (pane/frame, photo → before → after):** Herengracht 476 0.31 → 0.49 → 0.34; Nassaukade 310 0.40 → 0.50 → 0.38; Schuytstraat 20 0.46 → 0.58 → 0.48. Only pane pixels changed in the frames.
+- **Open for David:** large recipes measured from overcast photos now draw dark (Waagdragerhof, which he called lighter-better on 2026-10-14); whether the unmeasured floor should come down to about 0.40.
+
 ## Face pipeline guards and the eaves datum (2026-12-02)
 
 - **Koninginneweg kit gates (lane kon-kit-gates, f1246f10fc, 1a72b0184a):**

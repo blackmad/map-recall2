@@ -2,6 +2,28 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-02",
+      "title": "Darker window glass",
+      "text": "Window panes on the block-face rows and measured landmarks now draw dark, the way they read in street photos, about a third to half as bright as the window frames. The white frames stand out again. Glass with no measured colour keeps the standard pane, and coloured doors keep their colour.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-dark-glass-nassaukade.jpg",
+          "alt": "Nassaukade 310: street photo, before and after",
+          "caption": "Nassaukade 310: photo, before, after. The panes in the outlined house are darker.",
+          "guard": {
+            "panels": 3,
+            "gutter": 6,
+            "target": [
+              0.4,
+              0.07,
+              0.18,
+              0.52
+            ]
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "title": "Tuschinski gets its towers",
       "text": "The Tuschinski cinema on the Reguliersbreestraat was a plain brown box with a red door. It is now built from the city's street photos: two towers with copper domes and gilt spires, the openwork copper fan railing between them, the bow window and arch in the middle, and the THEATER TUSCHINSKI and PATHE signs over the entrance, in the dark brown-grey stone of the real building.",
