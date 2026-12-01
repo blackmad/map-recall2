@@ -52,16 +52,37 @@ export function entablatureProblems(f: FrontIntent, at: string): string[] {
   return p;
 }
 
-/** The recipe cornice of a front with an entablature, its top at `eaves` across `width` metres. */
-export function entablatureCornice(e: EntablatureIntent, eaves: number, width: number): Cornice {
-  const capDepth = e.capDepth ?? ENTABLATURE.capDepthM, arch = e.architrave ?? 0, bottom = r(eaves - e.rise);
+/**
+ * The heavy console entablature (`cornice: heavy` with an `entablature` that names `consoles`; lennepkade-1-17, 2026-12-01),
+ * ported from the landmark builders' console cornices (herengracht-475-builder.ts: a 0.42 m console plate standing on
+ * the architrave through the frieze, a console block 0.5 x 0.35 m and 0.3 m deep under a corona projecting 0.62 m).
+ * Per console: a scrolled block hanging from the cap (`blockM` of the frieze, at most `maxBlockM` tall, `consoleM` wide,
+ * `blockDepthK` of the corona deep) and a flat plate (`plateM` wide, `plateDepthM` proud) from the frieze foot to the
+ * block; the corona projects at least `capDepthM`. Any other cornice style keeps the plain entablature, byte-identical.
+ */
+export const HEAVY_ENTABLATURE = {capDepthM: 0.6, consoleM: 0.32, blockK: 0.55, maxBlockM: 0.5, blockDepthK: 0.8, plateM: 0.22, plateDepthM: 0.1} as const;
+
+/** The recipe cornice of a front with an entablature, its top at `eaves` across `width` metres (`heavy`: HEAVY_ENTABLATURE). */
+export function entablatureCornice(e: EntablatureIntent, eaves: number, width: number, heavyStyle = false): Cornice {
+  // Only an entablature that names its consoles turns heavy: dapper-1882 and helmers-1889 state `cornice: heavy` over a
+  // console-less entablature and stay byte-identical.
+  const heavy = heavyStyle && (e.consoles ?? 0) >= 2;
+  const capDepth = heavy ? Math.max(e.capDepth ?? ENTABLATURE.capDepthM, HEAVY_ENTABLATURE.capDepthM) : e.capDepth ?? ENTABLATURE.capDepthM, arch = e.architrave ?? 0, bottom = r(eaves - e.rise);
   const friezeBottom = r(bottom + arch), friezeH = r(eaves - e.cap - friezeBottom);
   const layers: Cornice['layers'] = [{bottomM: r(eaves - e.cap), heightM: e.cap, depthM: capDepth, underside: {riseM: r(e.cap * 0.4), insetM: r(capDepth * 0.5)}}];
   if (e.frieze === 'trim') layers.push({bottomM: friezeBottom, heightM: friezeH, depthM: ENTABLATURE.friezeDepthM});
   if (arch > 0) layers.push({bottomM: bottom, heightM: arch, depthM: ENTABLATURE.architraveDepthM});
   const cornice: Cornice = {bottomM: bottom, heightM: e.rise, depthM: capDepth, brackets: 0, layers};
   const n = e.consoles ?? 0, w = ENTABLATURE.consoleWidthM, span = width - 2 * ENTABLATURE.consoleInsetM - w;
-  if (n >= 2 && span > 0) cornice.accents = Array.from({length: n}, (_, k) => ({id: `entablature-console-${k}`, kind: 'slab' as const,
+  if (heavy && n >= 2) {
+    const H = HEAVY_ENTABLATURE, cw = H.consoleM, cspan = width - 2 * ENTABLATURE.consoleInsetM - cw;
+    const blockH = r(Math.min(H.maxBlockM, friezeH * H.blockK)), blockBottom = r(eaves - e.cap - blockH);
+    if (cspan > 0) cornice.accents = Array.from({length: n}, (_, k) => {
+      const left = ENTABLATURE.consoleInsetM + cspan * k / (n - 1);
+      return [{id: `entablature-console-${k}`, kind: 'slab' as const, leftM: r(left), bottomM: blockBottom, widthM: cw, heightM: blockH, depthM: r(capDepth * H.blockDepthK), surface: 'stone' as const, profile: 'console' as const},
+        ...(blockBottom - friezeBottom > 0.05 ? [{id: `entablature-plate-${k}`, kind: 'slab' as const, leftM: r(left + (cw - H.plateM) / 2), bottomM: friezeBottom, widthM: H.plateM, heightM: r(blockBottom - friezeBottom), depthM: H.plateDepthM, surface: 'stone' as const}] : [])];
+    }).flat();
+  } else if (n >= 2 && span > 0) cornice.accents = Array.from({length: n}, (_, k) => ({id: `entablature-console-${k}`, kind: 'slab' as const,
     leftM: r(ENTABLATURE.consoleInsetM + span * k / (n - 1)), bottomM: friezeBottom, widthM: w, heightM: friezeH,
     depthM: r(capDepth * 0.8), surface: 'stone' as const, profile: 'console' as const}));
   // `dentils` (Keizersgracht 616A, 610: the modillion row under the cap): small blocks at `pitch` hanging from the cap.

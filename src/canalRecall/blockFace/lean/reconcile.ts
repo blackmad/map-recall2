@@ -294,9 +294,14 @@ export function dormerHeightM(c: Obj): number {
  * (median of roof max - eaves over the design's plots), at least to the dormers, and `roof.dormerFloor` lets the band's
  * top carry the drawn dormers over the survey caps. Designs without dormers are untouched: the roof mass stays the
  * front's ("roofs from the front, not 3DBAG").
+ * A LOW ROOF the author states (`LOW_DORMER_ROOF`: pitchDeg and rise at or under its limits, lennepkade-1-17 2026-12-01:
+ * every plot's strip shows sky beside the dormers just over a 1.3 m cornice, sky 0.73-0.81, slate 0-0.02 in skyRoof.ts's
+ * band) is the photo's own evidence and is kept: the dormers stand proud against the sky as the photo shows them.
  */
+export const LOW_DORMER_ROOF = {maxPitchDeg: 35, maxRise: 0.4} as const;
 export function dormerRoofNeed(a: AuthorAnswer, plots: ReadPlot[]): {rise: number; read: string; drawn: string} | null {
   const front = a.design.fronts[0] as unknown as Obj, roof = (a.design.roof ?? {}) as unknown as Obj;
+  if (typeof roof.pitchDeg === 'number' && roof.pitchDeg <= LOW_DORMER_ROOF.maxPitchDeg && typeof roof.rise === 'number' && roof.rise <= LOW_DORMER_ROOF.maxRise) return null;
   // A `saddle` form on a cornice front has no crown outline to pitch under and draws the attic face (frontRoofSpecs.ts),
   // so it is carried like the attic (bilder-236022-167243 plot 1, Bilderdijkstraat 135: saddle, rise 0.6, 2.3 m dormers).
   if (roof.hip || roof.form === 'flat' || roof.dormerFloor) return null;

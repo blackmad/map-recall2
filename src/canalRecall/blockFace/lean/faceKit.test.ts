@@ -1,0 +1,108 @@
+/**
+ * Face-kit lane (lennepkade-1-17, 2026-12-01): the painted ground storey of a `wall` ground front, stone stripes clipped
+ * into a gable, the author's low roof under proud dormers, and the author's revision pass prompt.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {groundPaint} from '../../buildingRecipe/intent.ts';
+import {brickStripeBlocks, crownSpansAt, GABLE_STRIPE} from '../../buildingRecipe/brickStripes.ts';
+import {LOW_DORMER_ROOF, measuredFixes, type ReadPlot} from './reconcile.ts';
+import {patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
+import type {AuthorAnswer} from './author.ts';
+import {dormersOnRoofCheck} from './selfCheck.ts';
+
+test('a wall ground front with a colour paints the ground storey; other ground fronts and paintedStoreys are unchanged', () => {
+  assert.deepEqual(groundPaint({groundFront: {kind: 'wall', bays: ['window', 'door'], colour: 'cream-painted'}}), {storeys: [0], colour: '#d9ccaa'});
+  assert.deepEqual(groundPaint({groundFront: {kind: 'wall', bays: ['door'], colour: '#e3d6b8'}}), {storeys: [0], colour: '#e3d6b8'});
+  assert.equal(groundPaint({groundFront: {kind: 'wall', bays: ['door']}}), undefined, 'no colour: the brick stays');
+  assert.equal(groundPaint({groundFront: {kind: 'pui', bays: ['door'], colour: '#2a2a2a'}}), undefined, 'a pui colour paints its posts, not the wall');
+  const ps = {storeys: [1], colour: '#ffffff'};
+  assert.equal(groundPaint({paintedStoreys: ps, groundFront: {kind: 'wall', bays: ['door'], colour: 'cream-painted'}}), ps, 'paintedStoreys wins');
+  assert.equal(groundPaint({}), undefined);
+  assert.equal(groundPaint({groundFront: {kind: 'wall', bays: ['door'], colour: '#1f2322'}}), undefined, 'kinker-49-63: a dark colour names the joinery');
+  assert.equal(groundPaint({groundFront: {kind: 'wall', bays: ['panel'], colour: '#604b32'}}), undefined, 'evertsen-43-57');
+});
+
+test('stripes under the eaves are byte-identical; stripes in a point gable are clipped to its outline', () => {
+  const id = (x: number) => x;
+  const zone = [{rise: [1, 4] as [number, number], pitch: 1, stripe: 0.3}];
+  // No gable passed, or a zone under the eaves with one: the same blocks.
+  const plain = brickStripeBlocks(zone, 6, id), withGable = brickStripeBlocks(zone, 6, id, {eavesM: 10, profile: [[0, 10], [3, 13], [6, 10]]});
+  assert.deepEqual(withGable, plain);
+  assert.equal(plain.length, 3); assert.ok(plain.every(b => b.widthM === 6 && b.leftM === 0));
+  // A point gable 6 m wide rising 3 m over 10 m eaves (45 degree rakes): stripes at 10.2, 11.0, 11.8, 12.6 m.
+  const g = brickStripeBlocks([{rise: [10.2, 13] as [number, number], pitch: 0.8, stripe: 0.3}], 6, id, {eavesM: 10, profile: [[0, 10], [3, 13], [6, 10]]});
+  const h = (x: number) => 13 - Math.abs(x - 3);
+  for (const b of g) {
+    const top = b.bottomM + b.heightM;
+    // Inside the outline with the inset at both ends, and narrower as they climb.
+    assert.ok(h(b.leftM) >= top + GABLE_STRIPE.insetM - 1e-6 && h(b.leftM + b.widthM) >= top + GABLE_STRIPE.insetM - 1e-6, JSON.stringify(b));
+    assert.equal(b.surface, 'accent');
+  }
+  assert.deepEqual(g.map(b => b.bottomM), [10.2, 11, 11.8]);
+  for (let i = 1; i < g.length; i++) assert.ok(g[i].widthM < g[i - 1].widthM);
+  // The topmost stripe (12.6-12.9 m) leaves under 0.3 m inside the apex: dropped, not squeezed.
+  assert.ok(!g.some(b => b.bottomM === 12.6));
+  // Two peaks (a crown on two parts of the front): one stripe per peak.
+  assert.equal(crownSpansAt([[0, 10], [2, 12], [3, 10], [4, 10], [5, 12], [7, 10]], 7, 10.6).length, 2);
+});
+
+const dormered = (roof: Record<string, unknown>) => ({id: 'd', design: {fronts: [{gable: 'cornice', cornice: 'bracketed', storeys: 3, storeyHeights: [3.8, 3.4, 3.3], dormers: 1, dormerStyle: 'pediment', dormerBody: 'stone', dormerSize: {sill: 0.4, rise: 2, setback: 0.6}}],
+  roof: {material: 'slate', source: 'front', ...roof}, palette: {}}, plots: [{n: 3}]} as unknown as AuthorAnswer);
+// lennepkade-1-17 plot 3: strip eaves 13.68 m, 3DBAG max 16.5 m; the strip shows sky beside the dormer.
+const lennep: ReadPlot[] = [{n: 3, use: 'residential', eavesM: 13.68, roofMaxM: 16.5}];
+
+test('an author-stated low roof under proud dormers is kept; an unstated one still rises to the dormers', () => {
+  const low = measuredFixes('d', dormered({pitchDeg: 30, rise: 0.3}), lennep, () => []);
+  assert.equal(low.receipts.length, 0);
+  assert.deepEqual(low.answer.design.roof, {material: 'slate', source: 'front', pitchDeg: 30, rise: 0.3});
+  const steep = measuredFixes('d', dormered({pitchDeg: LOW_DORMER_ROOF.maxPitchDeg + 10, rise: 0.3}), lennep, () => []);
+  assert.equal((steep.answer.design.roof as any).dormerFloor, true, 'a steep stated roof is no low roof');
+  const unstated = measuredFixes('d', dormered({rise: 0.3}), lennep, () => []);
+  assert.equal((unstated.answer.design.roof as any).dormerFloor, true, 'hals-69-79 rule unchanged without a stated pitch');
+});
+
+test('the revision pass prompt names the pass and the feel; the compare prompt is unchanged without it', () => {
+  const base = {street: 'Jacob van Lennepkade', plots: 9, images: ['overview'], designs: '{}', digest: 'D', round: 2};
+  const plain = patchPrompt(base);
+  assert.match(plain, /Compare round 2\./);
+  assert.doesNotMatch(plain, /revision pass/i);
+  const rev = patchPrompt({...base, revise: {pass: 2, of: REVISE.passes}});
+  assert.match(rev, /Revision pass 2\./);
+  assert.ok(rev.includes(reviseFocus(2, 3)));
+  assert.match(rev, /entablature/); assert.match(rev, /pitchDeg 25-35/);
+  assert.equal(REVISE.passes, 3);
+});
+
+test('a dormer proud over a stated low roof passes within the 3DBAG max; unstated, steep or beyond the max still holds', () => {
+  // lennepkade-1-17 plot 2 (158679): dormer top 17.01 m over a 15.33 m crown, 3DBAG max 16.48 m.
+  const d = (statedRoof: Record<string, unknown> | undefined, factsMaxM = 16.48) => [{pand: '0363100012158679', dormers: {topM: 17.01, roofTopM: 15.33, factsMaxM, ...(statedRoof ? {statedRoof} : {})}}];
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3})).pass, true);
+  assert.match(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3})).detail, /proud over a stated low roof/);
+  assert.equal(dormersOnRoofCheck(d(undefined)).pass, false, 'hals-69-79: no stated pitch');
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 50, rise: 0.3})).pass, false);
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3, dormerFloor: true})).pass, false);
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3}, 15.5)).pass, false, 'over the measured building: air');
+});
+
+test('cornice heavy over an entablature with consoles: scrolled console blocks under a deeper corona; other styles unchanged', async () => {
+  const {entablatureCornice, HEAVY_ENTABLATURE, ENTABLATURE} = await import('../../buildingRecipe/entablature.ts');
+  // lennepkade-1-17 d3: rise 1.6, cap 0.35, architrave 0.12, five consoles across a 6.2 m front.
+  const e = {rise: 1.6, cap: 0.35, frieze: 'trim' as const, architrave: 0.12, consoles: 5};
+  assert.deepEqual(entablatureCornice(e, 14, 6.2, false), entablatureCornice(e, 14, 6.2), 'the plain entablature is the default');
+  const plain = entablatureCornice(e, 14, 6.2), heavy = entablatureCornice(e, 14, 6.2, true);
+  assert.equal(plain.layers[0].depthM, ENTABLATURE.capDepthM);
+  assert.equal(heavy.layers[0].depthM, HEAVY_ENTABLATURE.capDepthM);
+  const consoles = heavy.accents!.filter(a => a.profile === 'console'), plates = heavy.accents!.filter(a => a.id.startsWith('entablature-plate'));
+  assert.equal(consoles.length, 5); assert.equal(plates.length, 5);
+  for (const c of consoles) {
+    assert.equal(c.widthM, HEAVY_ENTABLATURE.consoleM);
+    assert.ok(Math.abs(c.bottomM + c.heightM - (14 - e.cap)) < 1e-6, 'hangs from the corona');
+    assert.ok(c.depthM > plain.accents![0].depthM, 'projects further than the plain console');
+  }
+  const bare = {rise: 1.6, cap: 0.35, frieze: 'trim' as const};
+  assert.deepEqual(entablatureCornice(bare, 14, 6.2, true), entablatureCornice(bare, 14, 6.2), 'dapper-1882: heavy without consoles is the plain entablature');
+  for (const p of plates) assert.ok(p.bottomM >= 14 - e.rise - 1e-6 && p.depthM === HEAVY_ENTABLATURE.plateDepthM);
+  // Every accent stays inside the cornice band (the recipe throws otherwise).
+  for (const a of heavy.accents!) assert.ok(a.bottomM >= heavy.bottomM - 1e-6 && a.bottomM + a.heightM <= heavy.bottomM + heavy.heightM + 1e-6 && a.leftM >= 0 && a.leftM + a.widthM <= 6.2 + 1e-6, a.id);
+});

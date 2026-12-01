@@ -4,6 +4,7 @@
  *   node --import tsx scripts/block-face/lean/run-face.ts --face=<id> [--author-model=claude-sonnet-5-5] [--judge-model=claude-sonnet-5-5]
  *        [--partition-model=claude-haiku-5-5] [--no-judge] [--patch-rounds=2] [--retail=allow|hold] [--ledger-face=<face>#2 (a rerun's own cap account)]
  *        [--no-front-read] [--read-model=claude-sonnet-5-5] [--compare-rounds=2] [--compare-model=claude-sonnet-5-5] [--verdict=legacy]
+ *        [--revise-passes=3 (author passes in all: render beside the photo, author patches; 1 = the old single pass)]
  *   Round 3 adds stage 1b (front read: cornice line and wall family by eye, front-read.ts) and stage 5b (the compare
  *   loop, compare.ts, only on a face the judge holds). The cap is env FACE_CAP_TOKENS (250000 for round 3), else 150k.
  *
@@ -27,7 +28,7 @@ import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/mod
 import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {compareRound} from './compare.ts';
-import {applyPatches} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
+import {applyPatches, REVISE} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
 import {partitionFace} from './partition.ts';
 import {authorFace} from './author.ts';
@@ -56,7 +57,9 @@ export interface RunOptions { authorModel?: string; authorBackend?: Backend; jud
   frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string;
   /** Recalibration (2026-11-30): `recal` (default) stages by stageVerdict.ts (named defects hold, the rest a repair list,
    *  the judge sampled twice); `legacy` is the old rule (every failing check, any judge-held plot). */
-  verdict?: 'recal' | 'legacy' }
+  verdict?: 'recal' | 'legacy';
+  /** Author passes in all (comparePatch.ts REVISE, default 3): the first authoring plus revision passes on the render. */
+  revisePasses?: number }
 
 export type LeanStatus = 'staged' | 'held:strip' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
 
@@ -291,6 +294,38 @@ export async function runFace(face: string, o: RunOptions = {}) {
     intent = expandToIntent(fd);
     console.log(`${face}: colour patch x${ratio.toFixed(3)} (bar ${lo}-${hi})`);
   }
+  // 5a. The author's revision passes (comparePatch.ts REVISE, face-kit lane 2026-12-01): the render beside the photo, one
+  // call returns patches for structure and feel, the accepted ones are applied and the face recompiled; up to
+  // `revisePasses` passes in all (the first is the authoring above), stopping on an empty patch list or the token reserve.
+  const passes = o.revisePasses ?? REVISE.passes, revise: any[] = [];
+  for (let pass = 2; pass <= passes; pass++) {
+    const prev = rounds.at(-1)!;
+    const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: revise.filter(c => c.tokens).at(-1)?.tokens});
+    if (!fits.ok) { revise.push({pass, stopped: 'reserve', why: fits.why}); break; }
+    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes}},
+      {model: o.authorModel, ledgerFace});
+    const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
+    revise.push({pass, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
+    console.log(`${face} revise p${pass}: ${applied.length} applied, ${refused.length} refused${cr.error ? ` (${cr.error})` : ''}; ${cr.answer?.note ?? ''}`);
+    if (!applied.length) break;
+    const before = JSON.parse(JSON.stringify({designs: fd.designs, plots: fd.plots}));
+    fd.designs = cr.fd.designs; fd.plots = cr.fd.plots;
+    keepFamilies();
+    intent = expandToIntent(fd);
+    let run: SelfCheckRun | null = null;
+    try { run = await selfCheck(ff, intent, designOf, `p${pass}`, rowEaves, splits); }
+    catch (e) { revise.push({pass, compileError: (e as Error).message.split('\n')[0], rolledBack: applied.length}); }
+    if (!run) { fd.designs = before.designs; fd.plots = before.plots; intent = expandToIntent(fd); break; }
+    rounds.push(run);
+    fd.authoring = {...(fd.authoring ?? {}), passes: pass} as any;
+  }
+  if (revise.length) state.stages.revise = revise;
+  if (fd.authoring && (fd.authoring as any).passes > 1) {
+    fd.authoring.note = `${fd.authoring.note ?? ''}; ${(fd.authoring as any).passes - 1} revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE)`;
+    intent = expandToIntent(fd);
+    // The staged intent carries the pass count: the last round's intent file is rewritten with it.
+    fs.writeFileSync(path.join(rounds.at(-1)!.dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
+  }
   const last = rounds.at(-1)!;
   state.stages.selfCheck = rounds.map(r => ({dir: path.relative(process.cwd(), r.dir), checks: r.checks.map(c => ({id: c.id, pass: c.pass, detail: c.detail, ...(c.design ? {design: c.design} : {})})), triangles: r.report.triangles?.chunk, instancing: {groups: r.instancing.groups.map((g: any) => g.members.map((m: string) => number(m))), savedPercent: r.instancing.savedPercent}}));
 
@@ -401,5 +436,5 @@ if (process.argv[1]?.endsWith('lean/run-face.ts')) {
   const face = arg('face');
   if (!face) throw Error('Use --face=<id>');
   await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
-    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), revisePasses: arg('revise-passes') ? +arg('revise-passes')! : undefined, verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
 }

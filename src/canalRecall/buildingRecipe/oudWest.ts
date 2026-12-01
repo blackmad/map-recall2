@@ -23,7 +23,7 @@
 import * as T from 'three';
 import type {CanalHouseRecipe} from '../canalhouseRecipes.ts';
 import type {FitReport} from './fit.ts';
-import type {CanalHouseIntent} from './intent.ts';
+import {groundPaint, type CanalHouseIntent} from './intent.ts';
 import {prism} from './amsterdamSchool.ts';
 import {BALUSTER, guardRun, type BoxFn, type LevelRun} from './ironRailing.ts';
 
@@ -167,7 +167,8 @@ export function paintStoreys(group: T.Group, intent: CanalHouseIntent): number {
   let painted = 0;
   for (const f of intent.fronts) {
     const facade = group.getObjectByName(`elevation/${f.id}`);
-    if (!(f.paintedStoreys || f.renderedGable) || !facade) continue;
+    const ps = groundPaint(f);
+    if (!(ps || f.renderedGable) || !facade) continue;
     let paint: T.Material | null = null, render: T.Material | null = null, board: T.Material | null = null;
     const panels = new Map<number, T.Material>();
     facade.traverse(o => {
@@ -192,8 +193,8 @@ export function paintStoreys(group: T.Group, intent: CanalHouseIntent): number {
         o.material = panels.get(k) ?? (panels.set(k, c), c); painted++;
         return;
       }
-      if (!f.paintedStoreys || !/(?:^|\/)facadeDetail\/bands\/painted-storey-s\d+\//.test(o.name)) return;
-      if (!paint) { const c = (o.material as T.MeshStandardMaterial).clone(); c.color.set(f.paintedStoreys!.colour); c.userData = {...o.material.userData, tintSource: 'measured'}; paint = c; }
+      if (!ps || !/(?:^|\/)facadeDetail\/bands\/painted-storey-s\d+\//.test(o.name)) return;
+      if (!paint) { const c = (o.material as T.MeshStandardMaterial).clone(); c.color.set(ps.colour); c.userData = {...o.material.userData, tintSource: 'measured'}; paint = c; }
       o.material = paint; painted++;
     });
   }
@@ -203,7 +204,7 @@ export function paintStoreys(group: T.Group, intent: CanalHouseIntent): number {
 /** Every Oud-West pass, or null when the house uses none of the set (nothing is touched). */
 export function applyOudWest(group: T.Group, intent: CanalHouseIntent, recipe: CanalHouseRecipe, fit: FitReport) {
   const painted = intent.palette.wallMaterial === 'painted-brick' || intent.palette.wallTint === 'measured', paintedStone = intent.palette.stoneMaterial === 'painted';
-  const storeys = intent.fronts.some(f => f.paintedStoreys || f.renderedGable);
+  const storeys = intent.fronts.some(f => groundPaint(f) || f.renderedGable);
   if (!painted && !paintedStone && !storeys && !fit.fronts.some(f => f.timberBalconies?.length || f.erker?.finish)) return null;
   const dark = painted && intent.fronts.some(f => f.windowHead?.tympanum === 'dark');
   // Painted storeys first: their own measured paint, which the whole-wall mark below then leaves alone.

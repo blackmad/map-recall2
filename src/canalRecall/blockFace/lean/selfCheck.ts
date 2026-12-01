@@ -11,6 +11,7 @@
  * - The compile's own gates and interference.
  */
 import {srgbToLinear} from '../../look/sunny.ts';
+import {LOW_DORMER_ROOF} from './reconcile.ts';
 
 export const SELF_CHECK = {overDrawn: [0.8, 1.25] as const, eavesM: 0.6, consensus: 0.6} as const;
 
@@ -118,8 +119,23 @@ export function wallTowardPhoto(hex: string, photo: number[], model: number[]): 
  * air in the front view. Fails the face when any dormer stands more than `SELF_CHECK_DORMER_M` over its roof.
  */
 export const SELF_CHECK_DORMER_M = 0.05;
-export function dormersOnRoofCheck(perPand: {pand: string; dormers?: {topM: number; roofTopM: number}}[]): CheckResult {
-  const withD = perPand.filter(p => p.dormers), bad = withD.filter(p => p.dormers!.topM > p.dormers!.roofTopM + SELF_CHECK_DORMER_M);
+/**
+ * lennepkade-1-17 (2026-12-01): the author read a low roof (pitchDeg <= 35, rise <= 0.4, no dormerFloor; the same bound
+ * reconcile.ts keeps, LOW_DORMER_ROOF) and the strip shows sky beside every dormer. Such a dormer passes when its top
+ * stays within `toFactsM` of the 3DBAG max: the measured building reaches it, so it is the dormer, not air. hals-69-79
+ * stated no pitch and still holds.
+ */
+export const STATED_LOW_ROOF = {...LOW_DORMER_ROOF, toFactsM: 1};
+type DormerRecord = {topM: number; roofTopM: number; factsMaxM?: number; statedRoof?: {pitchDeg?: number; rise?: number; dormerFloor?: boolean}};
+const proudOnLowRoof = (d: DormerRecord) => {
+  const r = d.statedRoof;
+  return !!r && r.pitchDeg !== undefined && r.pitchDeg <= STATED_LOW_ROOF.maxPitchDeg && (r.rise ?? 0) <= STATED_LOW_ROOF.maxRise && !r.dormerFloor
+    && d.factsMaxM !== undefined && d.topM <= d.factsMaxM + STATED_LOW_ROOF.toFactsM;
+};
+export function dormersOnRoofCheck(perPand: {pand: string; dormers?: DormerRecord}[]): CheckResult {
+  const withD = perPand.filter(p => p.dormers), over = withD.filter(p => p.dormers!.topM > p.dormers!.roofTopM + SELF_CHECK_DORMER_M);
+  const bad = over.filter(p => !proudOnLowRoof(p.dormers!)), proud = over.filter(p => proudOnLowRoof(p.dormers!));
+  const note = proud.length ? `; ${proud.length} proud over a stated low roof, within the 3DBAG max (${proud.map(p => p.pand.slice(-6)).join(', ')})` : '';
   return {id: 'dormers-on-roof', pass: !bad.length, pands: bad.map(p => p.pand),
-    detail: !withD.length ? 'no dormers drawn' : bad.length ? `dormers over their roof: ${bad.map(p => `${p.pand.slice(-6)} dormer top ${p.dormers!.topM} m, roof ${p.dormers!.roofTopM} m`).join('; ')}` : `${withD.length} dormered pands, every dormer under its roof's top`};
+    detail: !withD.length ? 'no dormers drawn' : bad.length ? `dormers over their roof: ${bad.map(p => `${p.pand.slice(-6)} dormer top ${p.dormers!.topM} m, roof ${p.dormers!.roofTopM} m`).join('; ')}${note}` : `${withD.length} dormered pands, every dormer under its roof's top${note}`};
 }

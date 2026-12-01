@@ -890,6 +890,8 @@ export interface FrontIntent {
    * apron of `apron` (0..1.2) in the dormer front, whatever the body material; `tall` (0.3..2, optional) is the window's own height, a brick head wall closing the rest of the dormer body above it (Djambistraat: a 0.85 m window under 1.1 m cheeks); absent, the window runs to the top of the body. Absent = the body's own front (timber: the
    * TIMBER_DORMER apron and posts; brick/stone/trim: the opening is the whole front), byte-identical.
    */
+  /* With `dormerBody: "stone"` and `dormerStyle: "pediment"` the front is a stone aedicule (lennepkade-1-17, 2026-12-01):
+   * pilasters on its corners and an entablature ledge under the pediment (canalhouseRecipes.ts DORMER_AEDICULE). */
   dormerWindow?: {light: number; apron: number; tall?: number};
   /**
    * Lights in every dormer window (1..8, 1 = a single undivided light: Den Texstraat; Vogelbuurt-Noord 1918 box dormers 5-6 narrow lights, the 1921 rows 4): the window's
@@ -1020,9 +1022,37 @@ export interface GroundFrontIntent {
   transom?: number;
   /** Vertical lights in each window bay (2..6; Rapenburg 99's shop window: four mullioned lights). Absent = the stock bar. */
   lights?: number;
+  /**
+   * Paint of the ground front: on `arcade`/`pui` its piers, posts and beam; on `wall` (lennepkade-1-17, 2026-12-01: the
+   * cream stucco ground storey of Jacob van Lennepkade 1, 7, 9 under brick upper storeys) the ground storey's wall itself,
+   * laid as the painted-storey facing (`groundPaint`). A `wall` front without `colour` keeps the brick, byte-identical.
+   */
   colour?: string;
   shutterColour?: string;
   evidence?: string;
+}
+
+/**
+ * The painted storeys a front draws: its own `paintedStoreys`, else a `wall` ground front's `colour` as a painted ground
+ * storey (the field was read but not drawn before 2026-12-01; the colour resolved through `swatch`). Undefined = none.
+ */
+export function groundPaint(f: Pick<FrontIntent, 'paintedStoreys' | 'groundFront'>): {storeys: number[]; colour: string; from?: number; panels?: PaintedPanel[]; axes?: [number, number]} | undefined {
+  if (f.paintedStoreys) return f.paintedStoreys;
+  const g = f.groundFront;
+  if (g?.kind !== 'wall' || !g.colour) return undefined;
+  const colour = swatch(g.colour);
+  return paintLightness(colour) >= GROUND_PAINT_MIN_L ? {storeys: [0], colour} : undefined;
+}
+/**
+ * A wall ground front's colour paints the storey only when it reads as paint or stucco (CIE L* >= 60, cream #d9ccaa is
+ * 83). Dark colours on wall fronts (kinker-49-63 #1f2322, kinker-363-371 #2a2a2a, evertsen-43-57 #604b32) name the
+ * joinery, and those faces stay byte-identical.
+ */
+export const GROUND_PAINT_MIN_L = 60;
+function paintLightness(hex: string): number {
+  const lin = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  const y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  return y > 216 / 24389 ? 116 * Math.cbrt(y) - 16 : y * 24389 / 27;
 }
 
 /**
