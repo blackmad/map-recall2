@@ -810,11 +810,20 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     // face that bends a few degrees the middle houses stand more than 1 m behind the frame line (Nassaukade 312-307).
     const detail = (a: Tri[], k: number) => a.filter(t => !(isWall(t.slot) || ['roofTile', 'slate', 'bitumen'].includes(t.slot)) && t.p.some(v => v[2] > frontZ[k] - 1));
     // Signed distance across the contact line, positive towards the right-hand house.
-    const across = (v: number[]) => front ? ((v[0] - front.ox) * -front.dz + (v[2] - front.oz) * front.dx) * sideSign : v[0] - xLine;
+    const acrossBag = (v: number[]) => front ? ((v[0] - front.ox) * -front.dz + (v[2] - front.oz) * front.dx) * sideSign : v[0] - xLine;
     // Which side of the line is the right-hand house: its street frontage midpoint (z = 0), not its footprint centroid,
     // which lies on the LEFT of the line when the right pand wraps behind its neighbour (Kinkerstraat 64-66 behind 68-70).
     const rMid = (chunk.pands[i + 1].frontage.x0 + chunk.pands[i + 1].frontage.x1) / 2;
     const sideSign = front ? Math.sign((rMid - front.ox) * -front.dz + (0 - front.oz) * front.dx) || 1 : 1;
+    // A front slit closed between the pair (closeFrontSlits) moved both front corners to their midpoint, up to half of
+    // 15 cm off the BAG party line: both houses are built to that corner, so details flush with their own frontage end
+    // are measured from it, not from BAG (koninginneweg-5-13 159961|163144, 2026-12-02: a 5.5 cm slit, the corner 2.7 cm
+    // into 159961's BAG ring, 163144's bands and cornice "over" by 3.8 cm while ending on the shared corner). Other
+    // pairs keep the BAG line.
+    const slitClosed = slits.closed.some(c => c.left === face.houses[i].pandId && c.right === face.houses[i + 1].pandId);
+    const slitCorner = slitClosed ? ringToFrame([ground.facts[i + 1].fronts[0].endpointsRD[0]], frame)[0] : null;
+    const slitShift = slitCorner ? acrossBag([slitCorner[0], 0, slitCorner[1]]) : 0;
+    const across = (v: number[]) => acrossBag(v) - slitShift;
     const overL = Math.max(0, ...detail(L, i).flatMap(t => t.p.map(v => across(v)))), overR = Math.max(0, ...detail(R, i + 1).flatMap(t => t.p.map(v => -across(v))));
     const near = (a: Tri[]) => a.filter(t => t.p.some(v => Math.abs(v[0] - xLine) < 1.5));
     // Facade z-fighting fails at 1 dm2; roof planes (3DBAG partitions that overlap by centimetres at the party line) at 5 dm2.
