@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Face kit learns from the landmark builders: Lennepkade 1–17 (2026-12-01)
+
+- **David** rejected the first batch of 8 faces ("not really capturing the feel"). The diagnosis: the lean intents already named the console cornices, stone dormers, stone banding and stucco grounds, but the kit drew each thin and generic. The author ran one pass and never compared its render to the photo.
+- **Lane face-kit-lennepkade (6db16af5db … 4e5106fd23):**
+  - `entablature.ts`: `cornice: heavy` over an entablature that names consoles draws scrolled console blocks under a 0.6 m corona (ported from `herengracht-475-builder.ts`).
+  - `DORMER_AEDICULE`: stone + pediment + `dormerWindow` dormers get a ledge and pilasters (from the landmark dormer aediculae).
+  - `groundPaint`: a light `groundFront.colour` on a wall ground now paints the ground storey (it was read but never drawn); dark colours still name the joinery.
+  - `brickStripes`: zones above the eaves are clipped to the crown instead of throwing.
+  - `reconcile.ts` / `selfCheck.ts`: an author-stated low roof (pitch ≤ 35°, rise ≤ 0.4 m) is no longer forced up to carry its dormers; unstated roofs keep the hals-69-79 rule.
+  - Author revise loop: up to 3 render → compare → revise passes (`--revise-passes`), each re-self-checked, rolled back on compile error.
+- **Byte-identical:** 322 of 325 faces with intents. The three Den Texstraat faces (tex-1-59-r1/r2, tex-8-58-r1) gain the aedicule, which their own description supports; accepted. They change on the next world recompile.
+- **Result:** lennepkade-1-17 staged (not installed). Plots 2–6 read right on cornice, dormers and grounds; plots 3–4 carry the red/cream courses and jamb blocks. Still short: light glass, plainer windows, tan gable stripes, no arched door on painted grounds.
+
 ## The full facade regroup is sliced (2026-12-01)
 
 - **Ranked cause:** the publish-wave split left one unbounded `features-set` call. It ran 20–67 ms when the whole resident set regrouped.

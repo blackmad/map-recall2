@@ -42,6 +42,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - `features-set` leftovers after the sliced regroup (see HISTORY): warm slices that overrun at 12–66 ms, rarely, in both arms, inside single small features (likely GC; confirm with a CDP trace); one sliced-diff frame of 5–12 ms after a large resident change (`changedBySegments` could split);
     - staging `__kit` over idle frames;
     - sub-marks in the game frame.
+  - **First batch held (David 2026-12-01, "not really capturing the feel"):** the kit now draws console cornices, stone dormers, painted grounds (see HISTORY, Lennepkade). Next: restage the other 7 with it and judge against the photos; dark measured glass; window-width misreads (wide multi-light read as narrow pairs). Kit still can't say: cream stone gable stripes, smooth/rusticated stucco, dormer scroll consoles/acroteria, a dentil course within budget, arched door on a painted ground, erker balustrade aprons.
   - **Souterrains and stoops** (lane merged, see HISTORY): Koninginneweg 5–13 now draws its souterrains, stoop, street doors, white base and cornices, and flat roof. The judge passes every plot. It is held only on two kit gates: roof-under-crown 0.05 m on 162397, where the attic is squared to the chord; and a 0.04 m overhang at the 3.21 m eaves step between 159961 and 163144. A kit lane should loosen or fix those two gates.
     - **Schema gaps for David** (each needs approval):
       - souterrain light sill and height (fixed at 0.3/0.58);
