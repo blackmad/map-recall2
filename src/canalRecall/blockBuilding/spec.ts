@@ -225,9 +225,15 @@ export interface RecessBand { floors: [number, number]; bays: [number, number]; 
 export interface Rule { at?: [number, number]; r?: number; bearing?: [number, number]; system: string; maxWidth?: number; minWidth?: number }
 export interface Sign { text: string; at: [number, number]; /** baseline height (m) */ v: number; height: number; slot: Slot; /** fraction of panel width used */ span?: number; /** horizontal stretch of each glyph */ stretch?: number; offset?: number; letterSpacing?: number; font?: string }
 
+/** A palette name's declared material slot (`slot` is a look/palette.ts MaterialSlot; `measured` a #rrggbb tint read from open imagery). */
+export interface PaletteSlotTag { slot: 'brick' | 'stucco' | 'accent' | 'stone' | 'frame' | 'door' | 'glass' | 'roofTile' | 'slate' | 'bitumen' | 'paint'; why: string; measured?: string }
+
 export interface BlockSpec {
   id: string; pandId: string; name: string;
   palette: Record<Slot, string>;
+  /** Material slot declared per palette name (glass, frame, ...), written into the GLB material extras as the landmark
+   *  builders' material-slot-tags.ts does, so the city look can reskin it (opt-in; absent: byte-identical GLB). */
+  slotTags?: Record<Slot, PaletteSlotTag>;
   levels: { groundM: number; storeyM: number; first?: number; /** explicit floor lines above ground [0, g, ...]; the last is the wall top (opt-in) */ lines?: number[] };
   systems: Record<string, System>;
   default: string;

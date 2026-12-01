@@ -14,7 +14,7 @@ let bad = 0;
 for (const f of fs.readdirSync('scripts/haparandaweg/specs').filter(n => n.endsWith('.json')).sort()) {
   const id = f.replace(/\.json$/, ''), { spec, set } = loadSpec(id);
   const out = `artifacts/haparandaweg/${id}`;
-  await writeGlb(compose(set, spec, { shaper }).mesh, spec.palette, id, out);
+  await writeGlb(compose(set, spec, { shaper }).mesh, spec.palette, id, out, true, spec.slotTags);
   const installed = `public/canal-drive/models/${id}.glb`;
   const same = fs.existsSync(installed) && Buffer.compare(fs.readFileSync(`${out}/model.min.glb`), fs.readFileSync(installed)) === 0;
   console.log(`${same ? 'identical' : allowed.has(id) ? 'DIFFERS (allowed)' : 'DIFFERS'}  ${id}`);
