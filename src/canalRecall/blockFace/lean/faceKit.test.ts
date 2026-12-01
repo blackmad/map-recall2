@@ -117,3 +117,40 @@ test('revise patch: a field written as fronts[k].<path> targets front k (hals-69
   assert.equal(r.field, 'dormerWindow.light');
   assert.equal(r.front, null);
 });
+
+test('revise patches leave the window lane\'s measured front split, bayWidths and eaves alone unless they cite new evidence (schuyt-18-34 plot 1)', async () => {
+  const {applyPatches, describeForPatch, measuredOf} = await import('./comparePatch.ts');
+  const {designsFromIntent} = await import('./designs.ts');
+  const fs = await import('node:fs');
+  const fd = designsFromIntent(JSON.parse(fs.readFileSync(new URL('./fixtures/schuyt-18-34-measured-split.json', import.meta.url), 'utf8')));
+  const m = measuredOf(fd).get(0)!;
+  assert.equal(m.split, 4);
+  assert.deepEqual(m.bayWidthFronts, [3]);
+  assert.equal(m.eaves, true);
+  assert.match(describeForPatch(fd), /MEASURED .*plot 1: front split \(4 fronts/);
+  const shares = () => (designsOfPlot(fd1(), 0)).map(f => f.share);
+  let cur = fd;
+  const fd1 = () => cur;
+  const designsOfPlot = (x: typeof fd, i: number) => x.designs.find(d => d.id === x.plots[i].design)!.design!.fronts as unknown as {share: number; bays: number; bayWidths?: number[]; storeyHeights: number[]}[];
+  const before = shares();
+  // What the 2026-12-02 revision pass sent (revise-p2.json) and its like: a re-split, equal shares, bays over measured
+  // bayWidths, a storey that lifts the eaves.
+  const patches = [
+    {op: 'split', plot: 1, houses: 4, why: 'four house fronts'},
+    {op: 'set', plot: 1, design: null, front: 0, scope: 'front', field: 'share', valueJson: '0.25', why: 'equal fronts'},
+    {op: 'set', plot: 1, design: null, front: 3, scope: 'front', field: 'bays', valueJson: '3', why: 'three windows'},
+    {op: 'set', plot: 1, design: null, front: 1, scope: 'front', field: 'storeyHeights', valueJson: '[4.5, 3.7, 3.7]', why: 'a taller ground storey'},
+    {op: 'set', plot: 1, design: null, front: 1, scope: 'front', field: 'balconies', valueJson: 'null', why: 'no balconies on the second front'},
+  ] as never[];
+  const r = applyPatches(fd, patches);
+  cur = r.fd;
+  const by = (k: number) => r.outcomes.find(o => o.patch === patches[k])!;
+  assert.deepEqual(patches.map((_, k) => by(k).applied), [false, false, false, false, true], JSON.stringify(r.outcomes.map(o => o.why)));
+  assert.match(by(0).why!, /measured/);
+  assert.match(by(3).why!, /eaves/);
+  assert.deepEqual(shares(), before);
+  assert.deepEqual(designsOfPlot(cur, 0)[3].bayWidths, [3.3, 2.68]);
+  // With new evidence the patch is weighed like any other.
+  const e = applyPatches(fd, [{op: 'set', plot: 1, design: null, front: 3, scope: 'front', field: 'bays', valueJson: '3', why: 'three windows', newEvidence: 'the strip shows a third window column at 15.2 m the measurement read as wall'} as never]);
+  assert.doesNotMatch(e.outcomes[0].why ?? '', /measured/);
+});
