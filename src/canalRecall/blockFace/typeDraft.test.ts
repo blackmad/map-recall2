@@ -101,6 +101,18 @@ test('storeyProfile joins a transom gap of exactly mergeM (0.30 m) whatever the 
   const wide = new Uint8Array(cols * rows);
   fill(wide, 28, 45); fill(wide, 56, 63); fill(wide, 68, 76); fill(wide, 84, 101);
   assert.notEqual(storeyProfile({mask: wide, cols, rows, cell, topM: 15, eavesM: 14, isOpen: v => v === 1})?.sillM.length, 3);
+  // two full storey runs (1.8 m each) 0.30 m apart stay two storeys: together they would be a 3.9 m window (Nassau 145, 161422)
+  const tight = new Uint8Array(cols * rows);
+  fill(tight, 28, 45); fill(tight, 49, 66); fill(tight, 84, 101);
+  for (const topM of [14.37, 15]) assert.equal(storeyProfile({mask: tight, cols, rows, cell, topM, eavesM: topM - 1, isOpen: v => v === 1})?.sillM.length, 3, `tight at ${topM}`);
+});
+
+test('storeyProfile leaves a pand unread when one run is taller than a window (storeys the mask could not part)', () => {
+  // Hoochstraat 095224: 9.5-14 m read as one run, so the pand counted 2 upper storeys where the photo has 3 and an attic
+  const cols = 50, rows = 150, cell = 0.1, mask = new Uint8Array(cols * rows), diag: {why?: string} = {};
+  for (const [a, b] of [[10, 55], [70, 85]]) for (let j = a; j <= b; j++) for (let i = 5; i < 45; i++) if (i % 12 < 6) mask[j * cols + i] = 1;
+  assert.equal(storeyProfile({mask, cols, rows, cell, topM: 15, eavesM: 14.5, isOpen: v => v === 1, diag}), null);
+  assert.match(diag.why ?? '', /taller than a storey/);
 });
 
 /** One self-test: the deltas between a draft and the authored type, asserted within the stated tolerances and printed. */

@@ -139,12 +139,12 @@ export function clusterFamilies(pands: PandRecord[], o: {yearBin?: number; befor
  * Per-storey reading from an opening mask (`measureFacade` mask: 255 unusable, opening cells per `isOpen`), row 0 at
  * `topM`. The share of opening cells per row is smoothed over 0.3 m; rows above half the way from its 10th to its 90th
  * percentile (unsmoothed: a 0.2 m lintel gap is a storey boundary), between `fromM` (3.7 m: the ground storey's top, the strip's ground reads up to 0.3 m off) and `topMarginM` under the eaves, are window rows;
- * runs at most `mergeM` apart (a transom) are one window, and a run of at least `minRunM` is one storey's windows. The
+ * runs at most `mergeM` apart (a transom) are one window when either is shorter than `minRunM` or together they stay within `maxWindowM` (3 m), and a run of at least `minRunM` is one storey's windows (one unbroken run over `maxWindowM` leaves the pand unread). The
  * number of runs is the number of window storeys above the ground storey (the 3DBAG count includes an attic the
  * windows do not show); 2..6 runs or the pand is not read (null). Floor lines sit midway between a head and the sill
  * above; the first floor line is one median half-gap under the lowest sill; the last storey runs to the eaves.
  */
-export function storeyProfile(a: {mask: ArrayLike<number>; cols: number; rows: number; cell: number; topM: number; eavesM: number; isOpen: (v: number) => boolean; fromM?: number; topMarginM?: number; minRunM?: number; mergeM?: number; smooth?: number; diag?: {why?: string; runs?: number}}): StoreyProfile | null {
+export function storeyProfile(a: {mask: ArrayLike<number>; cols: number; rows: number; cell: number; topM: number; eavesM: number; isOpen: (v: number) => boolean; fromM?: number; topMarginM?: number; minRunM?: number; mergeM?: number; maxWindowM?: number; smooth?: number; diag?: {why?: string; runs?: number}}): StoreyProfile | null {
   const {cols, rows, cell} = a, fromM = a.fromM ?? 3.7, topMargin = a.topMarginM ?? 0.7, minRun = a.minRunM ?? 0.6, merge = a.mergeM ?? 0.3;
   const no = (why: string) => { if (a.diag) a.diag.why = why; return null; };
   if (cols < 4) return no('narrow');
@@ -169,12 +169,26 @@ export function storeyProfile(a: {mask: ArrayLike<number>; cols: number; rows: n
     if (on && start < 0) start = j;
     if (!on && start >= 0) { raws.push({sill: vOf(start) - cell / 2, head: vOf(j + 1) + cell / 2}); start = -1; }
   }
+  // Transoms (Nassau 146, 160704; face-r4 round 5): a gap under `merge` joins as before. A gap of exactly `merge` (3 cells
+  // of 0.1 m; the float lands either side of 0.3, hence 1 mm either way) joins only when the two can be one window: either
+  // part shorter than a window run (`minRun`), or the joined run at most `maxWindowM` (3 m). Two full-height runs 0.3 m
+  // apart are two storeys (Nassau 145, 161422).
+  const maxWin = a.maxWindowM ?? 3, eps = 1e-3;
+  // first the unambiguous joins (gaps under `merge`), then the exact-`merge` gaps between the whole segments
+  const segs: {sill: number; head: number}[] = [];
+  for (const r of raws) { const l = segs[segs.length - 1]; if (l && r.sill - l.head < merge - eps) l.head = r.head; else segs.push({...r}); }
   const runs: {sill: number; head: number}[] = [];
-  // a gap of exactly `merge` (3 cells of 0.1 m) is a transom: the float difference lands either side of 0.3 with the eaves
-  // line (nassau 146, 160704, read one window row as two), so the test is <= with a 1 mm tolerance
-  for (const r of raws) { const l = runs[runs.length - 1]; if (l && r.sill - l.head <= merge + 1e-3) l.head = r.head; else runs.push({...r}); }
+  for (const r of segs) {
+    const l = runs[runs.length - 1];
+    const oneWindow = !!l && r.sill - l.head <= merge + eps && (l.head - l.sill < minRun || r.head - r.sill < minRun || r.head - l.sill <= maxWin);
+    if (oneWindow) l.head = r.head; else runs.push({...r});
+  }
   const real = runs.filter(r => r.head - r.sill >= minRun), upper = real.length;
   if (a.diag) a.diag.runs = upper;
+  // One unbroken run taller than a window (over `maxWindowM`, before any transom join) is storeys the mask could not part
+  // (Hoochstraat 095224: 9.5-14 m with no gap); counting it as one storey under-reads the pand, so it is not read. Runs
+  // joined across transoms are left alone (Hoochstraat 122594 reads right with a 3.7 m joined run).
+  if (raws.some(r => r.head - r.sill > maxWin + eps)) return no('unbroken window run taller than a storey');
   if (upper < 2 || upper > 6) return no(`${upper} window runs`);
   const floor: number[] = [];
   for (let i = 1; i < upper; i++) floor[i] = (real[i - 1].head + real[i].sill) / 2;
