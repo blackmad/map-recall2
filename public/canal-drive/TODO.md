@@ -31,13 +31,11 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - **Herengracht 502 (Burgemeesterswoning):** parked in `artifacts/famous-houses/burgemeesterswoning/held/`, with a tree in the 2024 panorama.
     - **De Gecroonde Raep:** dropped. Zandhoek 7 is not it, and the Zandhoek is off the belt.
     - **Kit gaps:** figure sculpture, carved capitals and reliefs, lettering, and baluster shapes.
-  - **Systemic browse (merged cc3b8a69e5; report `docs/handoffs/systemic-browse-20261201.md`).** The top fault is that point layers and buildings are drawn in two frames.
-    - **What:** trees, furniture, landmarks and the rider use exact Mercator; buildings and ground use the linear local frame.
-    - **How far apart:** the points are drawn 0.2–4 m north of the buildings, growing away from 52.37.
-    - **Effect:** trees drawn on water go from 1,997 to 4,479.
-    - **Fix lane:** `lane/point-frame-20261201`, which also drops trees standing on water in the data.
+  - **Systemic browse (merged cc3b8a69e5; report `docs/handoffs/systemic-browse-20261201.md`).** 
+    - **Fixed** (merged 2187329565, see HISTORY): the point layers, and trees standing on water.
     - **Queued after it:**
       - fade tree crowns that sit between the camera and the rider (in 2 of 22 frames a crown hid the rider; `cameraClearance.ts` only clears buildings);
+      - the leftover exact-Mercator paths (`sharedFrame.ts` fog and shadow focus, `nodeFrame/frame.ts` for house:frames, `sculptureLayer`);
       - frame and fix 60 of 1,580 bridge decks whose ends float;
       - reconcile `height` against 3DBAG ridge and eaves (10 % of drawn tops are more than 2 m high, 8 % more than 2 m low);
       - the four OSM buildings at the 3 m base cap;

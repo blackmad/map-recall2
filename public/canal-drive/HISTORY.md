@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Point layers drawn in the building frame; trees out of the canals (2026-12-01)
+
+- **Found by:** the systemic browse (`docs/handoffs/systemic-browse-20261201.md`).
+- **The fault:**
+  - Buildings and ground used a linear local frame, while trees, furniture, GLB landmarks, the rider, labels and picks used exact Mercator.
+  - The points were drawn north of the buildings, by an amount growing with the square of the distance from 52.37: 0.23 m at Westerdok, 0.48 m in the Pijp, 0.89 m in Zuid, 4 m in Zuidoost. The Ziggo Dome sat 4.01 m off its footprint.
+  - Trees drawn on water rose from 1,997 to 4,479.
+- **The fix:**
+  - `rendererShared/worldFrame.ts` is the one conversion. `cameraMap.ts`, the `ownWorldView` MercatorCoordinate shim, `overviewLayer` and the highlight marker use it, so every point layer follows.
+  - Drift is 0.00 m at every pin; the gate is `engine/pointFrame.test.ts`.
+- **Wet trees:** `wet-trees.json`, built by `scripts/trees/build-wet-trees.ts`, drops 1,996 of 311,544 trees that stand on water in the data itself. Trees on bridge decks are kept; `?wetTrees=1` restores the rest. No furniture was dropped (most of it is lamps on bridges).
+
 ## Load-stretch slicing (2026-12-01)
 
 - **Why:** the real-pose ranking ranked the first 10–20 s after load first. Ground-slice, tree-rebuild cells and bases-baked took 11.4 s a minute in David's load.

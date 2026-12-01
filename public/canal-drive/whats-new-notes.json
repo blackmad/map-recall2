@@ -3,6 +3,43 @@
   "notes": [
     {
       "date": "2026-12-01",
+      "title": "Trees and lamps stand where they belong",
+      "text": "Trees, street lamps, landmarks and your bike were drawn a little north of the buildings and streets, by half a metre in the Pijp and up to four metres in Zuidoost, so rows of trees stood in ditches and crowns sat on roofs. They now line up exactly. About 2,000 trees that stand in canals in the city's own tree data are also left out.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-01-trees-in-place.jpg",
+          "alt": "Zuidoost: a tree row in a ditch and a crown on a roof (left), the same trees on the bank and behind the building (right)",
+          "caption": "Zuidoost, before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 0,
+            "target": [
+              0.5,
+              0.3,
+              0.5,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-01-trees-out-of-canals.jpg",
+          "alt": "Jan van Galenbrug: a tree row standing in the canal (left) is gone (right)",
+          "caption": "Kostverlorenvaart, before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 0,
+            "target": [
+              0.31,
+              0.31,
+              0.1,
+              0.1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
       "title": "Brick walls are brick-coloured again",
       "text": "Older houses had come out a flat grey-brown, because their colours were read from street photos taken in dull light by a bluish camera. A new survey of 869 buildings corrects for the light and the camera, so pre-war streets now show the red, brown and buff brick and painted fronts you see on the street. Roofs stay slate grey, as the aerial photos show them.",
       "images": [
