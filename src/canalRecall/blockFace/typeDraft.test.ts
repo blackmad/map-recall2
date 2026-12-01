@@ -86,6 +86,23 @@ test('storeyProfile reads window storeys from an opening mask, and returns null 
   assert.equal(storeyProfile({mask: new Uint8Array(cols * rows), cols, rows, cell: 0.1, topM: 15, eavesM: 14, isOpen: v => v === 1}), null);
 });
 
+test('storeyProfile joins a transom gap of exactly mergeM (0.30 m) whatever the float rounding of the eaves line', () => {
+  // Nassau 146 (160704): one window row read as two. Three upper storeys, the middle window broken by a 3-cell (0.30 m)
+  // transom; at eaves 14.37/14.38 the float gap came out >= 0.3 and the `< mergeM` test split it (the profile then failed).
+  const cols = 50, rows = 150, cell = 0.1, mask = new Uint8Array(cols * rows);
+  const fill = (m: Uint8Array, a: number, b: number) => { for (let j = a; j <= b; j++) for (let i = 5; i < 45; i++) if (i % 12 < 6) m[j * cols + i] = 1; };
+  fill(mask, 28, 45); fill(mask, 56, 63); fill(mask, 67, 73); fill(mask, 84, 101);
+  for (const topM of [14.37, 14.38, 15, 15.6]) {
+    const p = storeyProfile({mask, cols, rows, cell, topM, eavesM: topM - 1, isOpen: v => v === 1});
+    assert.ok(p, `profile at ${topM}`);
+    assert.equal(p.sillM.length, 3, `${topM}: ${JSON.stringify(p.sillM)}`);
+  }
+  // a 0.4 m gap stays two rows
+  const wide = new Uint8Array(cols * rows);
+  fill(wide, 28, 45); fill(wide, 56, 63); fill(wide, 68, 76); fill(wide, 84, 101);
+  assert.notEqual(storeyProfile({mask: wide, cols, rows, cell, topM: 15, eavesM: 14, isOpen: v => v === 1})?.sillM.length, 3);
+});
+
 /** One self-test: the deltas between a draft and the authored type, asserted within the stated tolerances and printed. */
 function selfTest(name: string, fixtureFile: string, authoredId: string, family: string, tol: {years: number; eaves: number; width: number; wall: number; frame: number; cornice: number; windowH: number}) {
   test(`self-test ${name}: drafting from the pands of ${authoredId} lands within tolerance of its authored numbers`, () => {

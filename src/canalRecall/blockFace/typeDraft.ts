@@ -139,7 +139,7 @@ export function clusterFamilies(pands: PandRecord[], o: {yearBin?: number; befor
  * Per-storey reading from an opening mask (`measureFacade` mask: 255 unusable, opening cells per `isOpen`), row 0 at
  * `topM`. The share of opening cells per row is smoothed over 0.3 m; rows above half the way from its 10th to its 90th
  * percentile (unsmoothed: a 0.2 m lintel gap is a storey boundary), between `fromM` (3.7 m: the ground storey's top, the strip's ground reads up to 0.3 m off) and `topMarginM` under the eaves, are window rows;
- * runs closer than `mergeM` (a transom) are one window, and a run of at least `minRunM` is one storey's windows. The
+ * runs at most `mergeM` apart (a transom) are one window, and a run of at least `minRunM` is one storey's windows. The
  * number of runs is the number of window storeys above the ground storey (the 3DBAG count includes an attic the
  * windows do not show); 2..6 runs or the pand is not read (null). Floor lines sit midway between a head and the sill
  * above; the first floor line is one median half-gap under the lowest sill; the last storey runs to the eaves.
@@ -170,7 +170,9 @@ export function storeyProfile(a: {mask: ArrayLike<number>; cols: number; rows: n
     if (!on && start >= 0) { raws.push({sill: vOf(start) - cell / 2, head: vOf(j + 1) + cell / 2}); start = -1; }
   }
   const runs: {sill: number; head: number}[] = [];
-  for (const r of raws) { const l = runs[runs.length - 1]; if (l && r.sill - l.head < merge) l.head = r.head; else runs.push({...r}); }
+  // a gap of exactly `merge` (3 cells of 0.1 m) is a transom: the float difference lands either side of 0.3 with the eaves
+  // line (nassau 146, 160704, read one window row as two), so the test is <= with a 1 mm tolerance
+  for (const r of raws) { const l = runs[runs.length - 1]; if (l && r.sill - l.head <= merge + 1e-3) l.head = r.head; else runs.push({...r}); }
   const real = runs.filter(r => r.head - r.sill >= minRun), upper = real.length;
   if (a.diag) a.diag.runs = upper;
   if (upper < 2 || upper > 6) return no(`${upper} window runs`);
