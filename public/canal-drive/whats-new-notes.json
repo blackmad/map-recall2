@@ -3,6 +3,28 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "De Balie and the Singelkerk look like themselves",
+      "text": "De Balie now has rectangular mullioned windows under brick relieving arches with stone keystones, a taller cornice, a steep slate roof with pointed dormers, and pavilions that step forward, instead of round dark holes. Beside the Singelkerk, the pale slot next to Singel 452 is now brick over a cream stucco ground floor with an arched door. On the Royal Palace's Dam front, the pilasters are slightly darker than the walls between them, as in the photos.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-de-balie-windows.jpg",
+          "alt": "De Balie in the game, before with round dark windows and after with mullioned windows under relieving arches",
+          "caption": "De Balie, before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.25,
+              0.1,
+              0.5,
+              0.75
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Landmarks take their colours from the street photos",
       "text": "The Royal Palace on the Dam now has its dark weathered stone and darker cornices. De Balie is red-brown brick with sandstone trim instead of a cream block. De Bijenkorf's brick is dull brown instead of orange, the Keizersgrachtkerk is white with brown-red bands, and the house in front of the Singelkerk is dark brick.",
       "images": [
