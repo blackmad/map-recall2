@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-01",
+      "title": "Felix Meritis has its concert hall back",
+      "text": "From the Prinsengracht, Felix Meritis used to show a bare, windowless brick cylinder standing in a gap in the canal row. The real oval concert hall sits inside the block: only its windowed drum, white cornice and dormered slate roof show above the houses at Prinsengracht 471–473, which were missing and are now built. The Keizersgracht front is redrawn at its true width with its columns, pediment and lettering.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-01-felix-meritis-prinsengracht.jpg",
+          "alt": "From the Prinsengracht: a bare brick cylinder on a lawn (left); the canal block with the hall's windowed drum and dormered roof behind it (right)",
+          "caption": "Before and after",
+          "guard": {
+            "panels": 2
+          }
+        },
+        {
+          "src": "whats-new/2026-12-01-felix-meritis-ingame.jpg",
+          "alt": "In the game from across the Prinsengracht: the hall's dome above the canal row",
+          "caption": "In the game",
+          "guard": {
+            "kind": "single",
+            "reason": "after-only frame in the game"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Three famous canal houses",
+      "text": "Herengracht 475, the grandest house in the Golden Bend, with its stone front, stoop and sculpted crest; Herengracht 476 with its six giant pilasters and eagle; and the Kleine Trippenhuis on the Kloveniersburgwal, the 2.4-metre-wide house said to have been built for the Trip family's coachman, with its scrolled crown. Each is built from the city's street photos and monument records.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-01-herengracht-475.jpg",
+          "alt": "Herengracht 473–475: street photo, model front, and the two overlaid",
+          "caption": "Herengracht 475",
+          "guard": {
+            "kind": "single",
+            "reason": "photo beside the model's front, not a before/after"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-01-herengracht-476.jpg",
+          "alt": "Herengracht 476: street photo, model front, and the two overlaid",
+          "caption": "Herengracht 476",
+          "guard": {
+            "kind": "single",
+            "reason": "photo beside the model's front, not a before/after"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-01-kleine-trippenhuis.jpg",
+          "alt": "Kleine Trippenhuis: street photo, model front, and the two overlaid",
+          "caption": "Kleine Trippenhuis",
+          "guard": {
+            "kind": "single",
+            "reason": "photo beside the model's front, not a before/after"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
       "title": "Trees and lamps stand where they belong",
       "text": "Trees, street lamps, landmarks and your bike were drawn a little north of the buildings and streets, by half a metre in the Pijp and up to four metres in Zuidoost, so rows of trees stood in ditches and crowns sat on roofs. They now line up exactly. About 2,000 trees that stand in canals in the city's own tree data are also left out.",
       "images": [

@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Felix Meritis rebuilt; Herengracht 475/476 and the Kleine Trippenhuis (2026-12-01)
+
+- **David:** "these windowless cylinders look weird", about the Felix Meritis concert hall seen from the Prinsengracht.
+- **What was wrong:** BAG pand 0363100012168556 also contains Prinsengracht 471–473. The 2026-10-23 model drew a garden there, which left a gap in the canal row with a bare 19 m cylinder standing in it.
+- **Felix Meritis rebuild:**
+  - **The hall:** the drum rises to eaves at 20.8 m, with round-headed windows and a white cornice, under a concave slate roof with two tiers of dormers up to 28 m. The new kit is `ovalDrum.ts`.
+  - **The canal block:** 471–473 is now built.
+  - **The Keizersgracht front:** redrawn at its true 18.6 m width (the old one was 22.9 m), with five bays, a pediment at 23 m, and its lettering.
+  - **Placement:** surveyed. The lod2 error bound is 0.25 m.
+  - **Other drums:** a sweep of every other `CylinderGeometry` drum found no other bare tubes.
+- **Three canal houses:**
+  - **Built:** Herengracht 475 (with 473), Herengracht 476 and the Kleine Trippenhuis, measured from panoramas and the RCE register.
+  - **New kit:** `canal-front-kit.ts` adds relief as flat plates (scroll, swag, drop and cartouche). The first pass drew stacked ellipsoid blobs and was sent back.
+  - **Kleine Trippenhuis shop data:** its `shop-templates` entry reaches only the ordinary building tiles, which the landmark suppresses, so the shopfront is not drawn twice.
+- **Not built:**
+  - **Herengracht 502:** parked, because a tree hides the front in the 2024 panorama.
+  - **De Gecroonde Raep:** dropped. Zandhoek 7 is not that house.
+- **Kit gaps:** figure sculpture, carved capitals, lettering and baluster shapes.
+
 ## Point layers drawn in the building frame; trees out of the canals (2026-12-01)
 
 - **Found by:** the systemic browse (`docs/handoffs/systemic-browse-20261201.md`).
