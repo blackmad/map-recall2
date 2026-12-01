@@ -170,3 +170,78 @@ test('author settlement: a shouldered gable scaled by the strip stays in the kit
   assert.equal(g.length, GROUND_FRONT_MAX_BAYS);
   assert.equal(g.indexOf('door'), GROUND_FRONT_MAX_BAYS - 1);
 });
+
+test('frontage probe: a plain intent the validator accepts; only frontage refusals hold (helmers-14-26 155585, 2026-12-02)', async () => {
+  const {frontageRefusal, probeIntent} = await import('./frontageProbe.ts');
+  const {validateBlockFace} = await import('../intent.ts');
+  const plot = (id: string, use: string) => ({pandId: `03631000121${id}`, slug: `x-${id}`, address: `X ${id}`, ground: {use, bag: ['woonfunctie'], agreement: 'bag-only'}});
+  const ff = {face: 'probe-test', street: 'Tweede Helmersstraat', stripDate: '2024-11-12', pixelsPerMetre: 40, strip: {width: 1, height: 1, heightM: 17, image: 'strip.jpg'},
+    plots: [plot('55585', 'residential'), plot('55586', 'shop')]} as never;
+  assert.doesNotThrow(() => validateBlockFace(JSON.parse(JSON.stringify(probeIntent(ff)))));
+  assert.match(frontageRefusal('0363100012155585: Grouped frontage is not a straight surveyed wall')!, /frontage of 155585/);
+  assert.ok(frontageRefusal('Unsupported principal facade outset'));
+  assert.equal(frontageRefusal('Invalid block face x: front front0.hoist must be boolean'), null);
+  assert.equal(frontageRefusal('Dormer escapes surveyed footprint'), null);
+});
+
+test('revise roofline: a low roof is asked only on plots whose strip shows sky over the cornice (hals-69-79, ruysch-307-393)', async () => {
+  const {roofline} = await import('./comparePatch.ts');
+  const {skyOverCornice} = await import('./skyRoof.ts');
+  assert.deepEqual(skyOverCornice([{sky: 0.9, leaf: 0, roof: 0.05, read: 0.9}, {sky: 0.3, leaf: 0, roof: 0.6, read: 0.9}, {sky: 0.9, leaf: 0, roof: 0, read: 0.2}]), [1]);
+  assert.match(roofline([]), /keep the roof mass as drawn/);
+  assert.doesNotMatch(roofline([]), /rise 0\.3/);
+  assert.match(roofline([1, 4]), /plot\(s\) 1, 4 .*rise 0\.3/);
+  assert.match(roofline(), /rise 0\.3/);
+  assert.ok(reviseFocus(2, 3, []).includes(roofline([])));
+});
+
+test('triangle budget by front width: 375 per metre, 3000..6000 per front (bilder-236022-167243 236022 at 4692 over 17.8 m)', async () => {
+  const {frontTriangleBudget, FRONT_BUDGET} = await import('../../buildingRecipe/gates.ts');
+  assert.equal(FRONT_BUDGET.perMetre, 375);
+  assert.equal(frontTriangleBudget([6]), 3000); // a narrow house keeps today's flat budget
+  assert.equal(frontTriangleBudget([17.764]), 6000); // round(6661) capped at the ceiling
+  assert.ok(4692 <= frontTriangleBudget([17.764]));
+  assert.equal(frontTriangleBudget([10]), 3750);
+  assert.equal(frontTriangleBudget([4, 30]), 9000); // per front, summed
+  assert.ok(3539 > frontTriangleBudget([6.0])); // helmers-79-97 d2 still over: a real cost
+});
+
+test('exposure: opening-rows and colour are unread, not pass or hold, on strips the exposure check flags (helmers-79-97, bilder-236022-167243 r2)', async () => {
+  const {exposureUnread, exposureFlagged} = await import('./stageVerdict.ts');
+  // Exposures and checks as recorded on round 2 (inlined so the test does not need the artifacts).
+  const P = (s: string) => `0363100012${s}`;
+  const helmers = {
+    plots: ['166780', '158584', '153134', '152281', '159566', '166425', '162865', '156928', '158996', '165956'].map(s => ({pandId: P(s)})),
+    exposure: [[206.7, .413], [193.7, .394], [199.8, .479], [193.1, .409], [206.7, .494], [207.3, .539], [211, .511], [189.9, .308], [149.9, .177], [112.3, .055]].map(([meanLuma, clippedShare]) => ({meanLuma, clippedShare})),
+    checks: [
+      {id: 'opening-rows', design: 'd2', pass: false, detail: 'strip 2 vs model 4', pands: ['158584', '153134', '152281', '159566', '166425', '162865'].map(P)},
+      {id: 'opening-rows', design: 'd3', pass: false, detail: 'strip 2 vs model 3', pands: ['156928', '158996', '165956'].map(P)},
+      {id: 'colour', pass: false, detail: 'median 6.888'},
+      {id: 'eaves', pass: false, detail: 'kept'},
+    ],
+    colourRatios: Object.fromEntries([['166780', 5.343], ['158584', 6.503], ['153134', 7.521], ['152281', 6.888], ['159566', 7.439], ['166425', 7.604], ['162865', 7.315], ['156928', 2.587], ['158996', 1.494], ['165956', 2.159]].map(([p, v]) => [P(p as string), v as number])),
+  };
+  const h = exposureUnread(helmers);
+  assert.deepEqual(h.unread.map(c => `${c.id}/${c.design ?? ''}`), ['opening-rows/d2', 'opening-rows/d3', 'colour/']);
+  assert.deepEqual(h.checks.map(c => c.id), ['eaves'], 'other failing checks still gate');
+  assert.match(h.unread[2].detail, /^unread \(9 of 10 plots flagged/);
+  const bilder = {
+    plots: ['236022', '159868', '236711', '162572', '237294', '236474', '167243'].map(s => ({pandId: P(s)})),
+    exposure: [49.1, 44.8, 44.5, 49.5, 51.3, 71.6, 51.5].map(meanLuma => ({meanLuma, clippedShare: 0})),
+    checks: [
+      {id: 'opening-rows', design: 'd1', pass: false, detail: 'strip 2 vs model 3', pands: [P('236022')]},
+      {id: 'opening-rows', design: 'd5', pass: false, detail: 'strip 2 vs model 3', pands: [P('236474')]},
+      {id: 'colour', pass: false, detail: 'median 0.502'},
+    ],
+    colourRatios: {[P('236022')]: 0.486, [P('236474')]: 0.534, [P('167243')]: 0.578},
+  };
+  const b = exposureUnread(bilder);
+  assert.deepEqual(b.unread.map(c => `${c.id}/${c.design ?? ''}`), ['opening-rows/d1', 'colour/'], 'crushed walls (luma < 70) are unread');
+  assert.deepEqual(b.checks.map(c => `${c.id}/${c.design}`), ['opening-rows/d5'], 'plot 6 reads at luma 71.6: its row count still gates');
+  // Well-exposed majority: the colour ratio is re-read on the exposed plots and gates on that.
+  const ok = exposureUnread({...bilder, exposure: bilder.exposure.map(e => ({...e, meanLuma: 120})), checks: [bilder.checks[2]]});
+  assert.equal(ok.unread.length, 0); assert.equal(ok.checks[0].pass, false); assert.match(ok.checks[0].detail, /median 0\.534 on 3 well-exposed/);
+  assert.equal(exposureFlagged(null), false); assert.equal(exposureFlagged({meanLuma: 120, clippedShare: 0.2}), true);
+  // Passing checks and a run with no exposure are untouched.
+  assert.deepEqual(exposureUnread({...helmers, exposure: undefined}).checks.length, 4);
+});

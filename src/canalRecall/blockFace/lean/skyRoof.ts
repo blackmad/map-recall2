@@ -43,6 +43,11 @@ export function skyBand(img: {rgb: ArrayLike<number>; width: number; height: num
   return n ? {sky: +(sky / n).toFixed(2), leaf: +(leaf / n).toFixed(2), roof: +(roof / n).toFixed(2), read: +(n / Math.max(1, all)).toFixed(2)} : {sky: 0, leaf: 0, roof: 0, read: 0};
 }
 
+/** 1-based plots whose read band over the cornice shows sky, not roof (no roof share over `maxRoof`, enough read). */
+export function skyOverCornice(bands: readonly Omit<SkyBand, 'pandId'>[], r = SKY_ROOF): number[] {
+  return bands.map((b, i) => b.read >= r.minRead && b.roof < r.maxRoof && b.sky > b.roof ? i + 1 : 0).filter(n => n > 0);
+}
+
 type Obj = Record<string, unknown>;
 const GABLED = new Set(['step', 'neck', 'bell', 'point', 'spout', 'shouldered', 'pediment', 'gable', 'dutch', 'clock']);
 

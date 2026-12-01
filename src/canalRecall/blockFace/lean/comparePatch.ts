@@ -80,20 +80,30 @@ Answer only with JSON matching the schema.`;
  * that carry the feel at the review sheet's scale, each with its existing field (kitDigest.ts LIKENESS).
  */
 export const REVISE = {passes: 3} as const;
-export function reviseFocus(pass: number, of: number): string {
+/**
+ * The roofline line of the revision focus (integrator 2026-12-02, on hals-69-79 and ruysch-307-393: the low-roof ask put
+ * dormers 1.2-2.2 m over the 3DBAG max). A low roof is asked for only on the plots where the strip shows sky directly
+ * above the cornice (skyRoof.ts skyOverCornice); `undefined` = not measured (the old wording, kept for the compare loop).
+ */
+export function roofline(skyPlots?: readonly number[]): string {
+  if (!skyPlots) return '- the roofline: dormers standing proud against the sky where the photo shows sky beside them (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null); a grey slate face only where the photo shows one;';
+  if (!skyPlots.length) return '- the roofline: the strip shows roof, not sky, directly above the cornice on every plot: keep the roof mass as drawn (do not lower it so dormers stand proud); dormers no taller than the photo shows;';
+  return `- the roofline: only on plot(s) ${skyPlots.join(', ')} does the strip show sky directly above the cornice: there dormers may stand proud against the sky (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null), no taller than the photo shows; on the other plots keep the roof mass as drawn, a grey slate face where the photo shows one;`;
+}
+export function reviseFocus(pass: number, of: number, skyPlots?: readonly number[]): string {
   return `This is the author's own revision pass ${pass} of ${of}: the description was rendered and is shown beside the photo. Fix structure first, then the FEEL a passer-by sees at this scale, most visible first:
 - the share of cream/white against brick on each front: deep cream cornices (entablature with its rise), cream stone stripes across the piers (bands painted + bandLines + bandHeights, pierBlocks), painted ground storeys (groundFront colour or paintedStoreys);
-- the roofline: dormers standing proud against the sky where the photo shows sky beside them (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null); a grey slate face only where the photo shows one;
+${roofline(skyPlots)}
 - dormers: their body material and window size (dormerBody, dormerWindow, dormerSize);
 - gable finish (renderedGable; brickStripes reaching into the gable);
 - window widths and lights per bay as the photo shows them (one wide multi-light window is not two narrow ones).
 If the render already reads like the photo, return an empty patch list.`;
 }
 
-export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number; revise?: {pass: number; of: number}}): string {
+export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number; revise?: {pass: number; of: number; skyPlots?: readonly number[]}}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right. ${a.revise ? `Revision pass ${a.revise.pass}.` : `Compare round ${a.round}.`}
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-${a.revise ? reviseFocus(a.revise.pass, a.revise.of) + '\n' : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
+${a.revise ? reviseFocus(a.revise.pass, a.revise.of, a.revise.skyPlots) + '\n' : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
 CURRENT DESCRIPTION (designs, and per plot its design, crown/ground variant and placement):
 ${a.designs}
 

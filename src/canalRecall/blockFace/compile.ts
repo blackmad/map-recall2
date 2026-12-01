@@ -17,7 +17,7 @@ import {pointInRing, trustFactsGround} from '../buildingRecipe/facts.ts';
 import type {TerrainAt} from '../bag3dCityJson.ts';
 import {fitIntent, splitChain} from '../buildingRecipe/fit.ts';
 import type {CompiledBuilding} from '../buildingRecipe/compile.ts';
-import {BUDGET_TRIANGLES} from '../buildingRecipe/gates.ts';
+import {BUDGET_TRIANGLES, FRONT_BUDGET, frontTriangleBudget} from '../buildingRecipe/gates.ts';
 import {frontFrame, ringToFrame, type FrontFrame} from '../buildingRecipe/instances.ts';
 import {compileChunk, chunkFrame} from '../streetChunks/compileChunk.ts';
 import {findContacts} from '../streetChunks/party.ts';
@@ -738,8 +738,9 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const roof = t.filter(x => ['roofTile', 'slate', 'bitumen'].includes(x.slot)).flatMap(x => x.p.map(v => v[1]));
     const roofMax = roof.length ? Math.max(...roof) : NaN, factsMax = fit.facts.heights.roofMaxM, allowance = fit.report.roofAllowanceM ?? 0;
     // A pand with several historic fronts (one owner behind four facades) gets the house budget per front.
-    const budget = BUDGET_TRIANGLES * intent.fronts.length;
-    g(pand, 'triangle-budget', t.length <= budget, t.length, `<= ${BUDGET_TRIANGLES} per front (${intent.fronts.length})`);
+    // By front width (gates.ts frontTriangleBudget): 375 per metre, 3000..6000 per front.
+    const widths = fit.report.fronts.map(f => f.widthM), budget = frontTriangleBudget(widths.length ? widths : intent.fronts.map(() => 0));
+    g(pand, 'triangle-budget', t.length <= budget, t.length, `<= ${budget}: ${FRONT_BUDGET.perMetre} per metre of front, ${FRONT_BUDGET.floor}..${FRONT_BUDGET.ceiling} per front (${widths.map(w => `${w} m`).join(', ') || intent.fronts.length})`);
     const recipe = ground.facts[i].roofSource;
     if (recipe?.kind === 'front') {
       // A front roof is bounded by its crown line (the gable top, the attic cap, a tower on the cornice), not by LoD2.2;

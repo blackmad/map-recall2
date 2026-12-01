@@ -221,3 +221,40 @@ export function legacyVerdict(i: Pick<StageInput, 'checks' | 'judge'>): {verdict
   else if (j.verdict === 'hold') why.push(`judge ${j.holds.join(',')}: ${j.tags.join(',')}`);
   return {verdict: why.length ? 'hold' : 'stage', why};
 }
+
+/** A strip wall the exposure check flags: clipped past `clippedMax` or mean luma outside `lumaMin..lumaMax`. */
+export function exposureFlagged(e: Exposure | null | undefined, r: StageRules = STAGE_RULES): boolean {
+  return !!e && (e.clippedShare > r.exposure.clippedMax || e.meanLuma < r.exposure.lumaMin || e.meanLuma > r.exposure.lumaMax);
+}
+
+/**
+ * Integrator 2026-12-02 (round 3, item 4): with no judge (`--no-judge`) the self-check alone decides, and the strip's
+ * opening-row counter and colour ratio cannot be read off a strip the exposure check flags (helmers-79-97: walls 30-54 %
+ * clipped, ratio 6.9; bilder: luma 45-52, ratio 0.50). Such a failing check is "unread", neither pass nor hold:
+ * - `opening-rows` per design, when at least half its plots are flagged;
+ * - `colour`, when fewer than `colourReadShare` of its brick plots are well exposed; otherwise its median is re-read on
+ *   the well-exposed plots alone and gates on that.
+ * Returns the checks that still gate and the unread ones (with the exposure that made them so).
+ */
+export function exposureUnread(i: {plots: {pandId: string}[]; checks: CheckResult[]; exposure?: (Exposure | null)[]; colourRatios?: Record<string, number>}, r: StageRules = STAGE_RULES): {checks: CheckResult[]; unread: CheckResult[]} {
+  const expOf = (pand: string) => i.exposure?.[i.plots.findIndex(p => p.pandId === pand)] ?? null;
+  const say = (pands: string[]) => pands.map(p => { const e = expOf(p); return e ? `${p.slice(-6)} luma ${Math.round(e.meanLuma)} clip ${Math.round(e.clippedShare * 100)} %` : `${p.slice(-6)} unread`; }).join(', ');
+  const checks: CheckResult[] = [], unread: CheckResult[] = [];
+  for (const c of i.checks) {
+    if (c.pass || !i.exposure) { checks.push(c); continue; }
+    if (c.id === 'opening-rows') {
+      const pands = c.pands ?? [], flagged = pands.filter(p => exposureFlagged(expOf(p), r));
+      if (pands.length && flagged.length * 2 >= pands.length) unread.push({...c, detail: `unread (${flagged.length}/${pands.length} plots flagged by exposure: ${say(flagged)}): ${c.detail}`});
+      else checks.push(c);
+    } else if (c.id === 'colour' && i.colourRatios) {
+      const all = Object.entries(i.colourRatios), read = all.filter(([p]) => { const e = expOf(p); return !!e && !exposureFlagged(e, r); });
+      if (!all.length) checks.push(c);
+      else if (read.length / all.length < r.colourReadShare) unread.push({...c, detail: `unread (${all.length - read.length} of ${all.length} plots flagged by exposure: ${say(all.filter(([p]) => !read.some(([q]) => q === p)).map(([p]) => p))}): ${c.detail}`});
+      else {
+        const med = median(read.map(([, v]) => v)), [lo, hi] = r.overDrawn;
+        checks.push({...c, pass: med >= lo && med <= hi, detail: `strip over drawn (linear) median ${med.toFixed(3)} on ${read.length} well-exposed plots of ${all.length}, bar ${lo}-${hi}`});
+      }
+    } else checks.push(c);
+  }
+  return {checks, unread};
+}

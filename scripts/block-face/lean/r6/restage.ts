@@ -6,6 +6,8 @@
  *        [--judge-from=<lean.json of the run that staged it>] (its judge samples, reused because the intent is unchanged)
  *        [--windows] settle window size on this render (windowSize.ts) and recompile when it changes anything: the intent
  *        then differs from the staged one, so the judge samples are not reused ("not judged")
+ *        [--no-judge] decide as run-face.ts --no-judge does: every gating self-check, with opening-rows and colour unread
+ *        on strips the exposure check flags (stageVerdict.exposureUnread); writes `numeric` beside the verdict
  *
  * Recompiles and self-checks the source round's intent.json byte for byte (round dir artifacts/lean-faces/<face>/<round>),
  * scores the stage verdict with the source run's judge samples, and writes verdict.json there.
@@ -18,8 +20,8 @@ import {selfCheck} from '../selfCheck.ts';
 import {designsFromIntent, expandToIntent} from '../../../../src/canalRecall/blockFace/lean/designs.ts';
 import {settleFaceWindows} from '../../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/blockFace/intent.ts';
-import {isParapetFront} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
-import {stageVerdict} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import {isParapetFront, RECAL_CHECKS} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {exposureUnread, stageVerdict} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../../src/canalRecall/blockFace/lean/judge.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
@@ -63,5 +65,10 @@ const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts
 const v = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: run.checks, judge: samples, exposure: run.exposure, colourRatios: run.colour.ratios, parapetPlots,
   eaves: run.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
 const judgeNote = samples.length ? `${samples.length} judge sample(s) of the staging run, reused (intent unchanged)` : changed ? 'not judged: the intent changed (windows settled)' : 'not judged';
-fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, windows, judge: samples}, null, 1) + '\n');
+const exp = exposureUnread({plots: ff.plots, checks: run.checks, exposure: run.exposure, colourRatios: run.colour.ratios});
+const numeric = {verdict: exp.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass) ? 'stage' : 'hold',
+  holds: exp.checks.filter(c => !c.pass && !RECAL_CHECKS.includes(c.id)).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`),
+  unread: exp.unread.map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`)};
+fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, windows, judge: samples, numeric}, null, 1) + '\n');
+if (process.argv.includes('--no-judge')) console.log(`${face} (no judge): ${numeric.verdict}${numeric.holds.length ? `\n  holds: ${numeric.holds.join('; ')}` : ''}${numeric.unread.length ? `\n  unread: ${numeric.unread.join('; ')}` : ''}`);
 console.log(`${face}: ${v.verdict} (${judgeNote})${v.holds.length ? `\n  holds: ${v.holds.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ')}` : ''}\n  repairs: ${v.repairs.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ') || '-'}`);
