@@ -66,7 +66,10 @@ export function shiftStoreys(f: Obj): string[] {
     else if (STOREY_RECORDS.includes(k) && plain(v)) { f[k] = rekey(v); changed.push(k); }
     else if (PER_STOREY.includes(k) && Array.isArray(v)) { f[k] = v.slice(1); changed.push(k); }
     else if (plain(v) && Array.isArray(v.storeys)) {
-      const s = shiftList(v.storeys) as number[];
+      let s = shiftList(v.storeys) as number[];
+      // A single-bay erker may not stand on the ground storey (intent.ts: storeys 1..; only a multi-bay timber oriel
+      // may): the old bel-etage storey of a converted front drops out of it (162397's corner bay, read, not drawn).
+      if (k === 'bayWindows' && !(v.oriel && v.bays !== undefined)) s = s.filter(x => x > 0);
       changed.push(k);
       if (!s.length) { delete f[k]; continue; }
       v.storeys = s;

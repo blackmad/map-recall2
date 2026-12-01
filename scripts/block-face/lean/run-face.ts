@@ -156,7 +156,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
-  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>();
+  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>(), baseChanged = false, baseWindowsSettled = false;
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
     let run: SelfCheckRun;
     // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
@@ -221,10 +221,23 @@ export async function runFace(face: string, o: RunOptions = {}) {
         state.stages.entrances = {error: foot.error, tokens: foot.usage.total, settled: entrances};
         for (const e of entrances.filter(x => x.mode === 'read-not-drawn')) schemaLimits.push({component: 'stoop', what: e.receipt});
       }
+      // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
+      baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
       if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
-        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}; recompiling`);
+        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
+        k--; continue;
+      }
+    }
+    if (k === 0 && windowsSettled && baseChanged && !baseWindowsSettled) {
+      baseWindowsSettled = true;
+      const sb = settleFaceWindows(fd, houseIntents(intent), run.windows);
+      state.stages.windows = [...(state.stages.windows ?? []), ...sb.map(a => ({design: a.design, front: a.front, where: `${a.where} (after the souterrain)`, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
+      if (sb.some(a => Object.keys(a.changes).length)) {
+        keepFamilies();
+        intent = expandToIntent(fd);
+        console.log(`${face}: window size settled again over the souterrain (${sb.filter(a => Object.keys(a.changes).length).map(a => `${a.design} (${Object.keys(a.changes).join(', ')})`).join(', ')}); recompiling`);
         k--; continue;
       }
     }
