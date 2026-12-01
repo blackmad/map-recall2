@@ -23,7 +23,14 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Lanes running, 2026-12-01 morning** (the overnight pose ranking, grey world and road pop-in are merged; see HISTORY):
   - **Ring buurt survey and intake** (`lane/ring-survey-20261130`). It paused for the ranking, with 2 buurten done (Nes e.o. and AD05, 64 faces intaken). It resumed at 07:45 with buurt 3 of 160. Each buurt takes about 13 min and 0.8 GB of panoramas, and the lane stops at 35 GB free.
   - **Felix Meritis** (`lane/felix-meritis-20261201`, approved "after ranking"): measure the real hall, rebuild the drum with articulation, and sweep the other round-drum builders.
-  - **Famous canal houses** (`lane/famous-houses-20261201`): Herengracht 475/476, the Kleine Trippenhuis, De Gecroonde Raep and Herengracht 502, or peers. Three to five done well, each verified as unmodelled.
+  - **Famous canal houses** (`lane/famous-houses-20261201`, 4b59646d50): accepted, waiting to integrate with Felix in one landmark round. The round covers the bundle, LODs, covers and What's New.
+    - **Herengracht 475 (+473):** v4 has flat-plate relief.
+    - **Herengracht 476:** accepted as built.
+    - **Kleine Trippenhuis:** v2 has a scroll crown. It needs a check on its `shopfronts.json` entry for a double-drawn front.
+    - **Integration:** add `canal-front-kit.test.ts` to `test:landmark-kits`.
+    - **Herengracht 502 (Burgemeesterswoning):** parked in `artifacts/famous-houses/burgemeesterswoning/held/`, with a tree in the 2024 panorama.
+    - **De Gecroonde Raep:** dropped. Zandhoek 7 is not it, and the Zandhoek is off the belt.
+    - **Kit gaps:** figure sculpture, carved capitals and reliefs, lettering, and baluster shapes.
   - **Systemic browse (merged cc3b8a69e5; report `docs/handoffs/systemic-browse-20261201.md`).** The top fault is that point layers and buildings are drawn in two frames.
     - **What:** trees, furniture, landmarks and the rider use exact Mercator; buildings and ground use the linear local frame.
     - **How far apart:** the points are drawn 0.2–4 m north of the buildings, growing away from 52.37.
