@@ -52,7 +52,11 @@ const designOf = new Map(fd.plots.map(p => [p.pandId, p.design] as const));
 // The author's `eaves: row` (as r6/windows.ts): a plot the source round held to the row line read another strip eaves.
 const srcCheck = fs.existsSync(path.join(from, 'self-check.json')) ? JSON.parse(fs.readFileSync(path.join(from, 'self-check.json'), 'utf8')) : {};
 const srcReadings: {pandId: string; stripEavesM: number}[] = srcCheck.readings ?? [];
-const rowEaves = new Set(srcReadings.filter(r => { const p = ff.plots.find(x => x.pandId === r.pandId); return p && Math.abs(r.stripEavesM - p.eaves.useM) > 0.05; }).map(r => r.pandId));
+// The source round's strip eaves are the reference (helmers-79-97 165956: this checkout's facts read 14.1 m where the
+// source read 14.0 m, so a 0.05 m tolerance put it on the 15.5 m row line and the eaves check newly held): each plot
+// takes its source reading, and no plot is re-derived to the row line.
+for (const r of srcReadings) { const p = ff.plots.find(x => x.pandId === r.pandId); if (p && Number.isFinite(r.stripEavesM)) p.eaves = {...p.eaves, useM: r.stripEavesM}; }
+const rowEaves = new Set<string>();
 const eavesOf = (p: string) => srcReadings.find(r => r.pandId === p)?.stripEavesM ?? ff.plots.find(x => x.pandId === p)!.eaves.useM;
 const raw = await readRaw(ff.strip.image);
 const {settled, rows} = settleFromRound(raw, {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesOf(p.pandId)})), ppm: ff.pixelsPerMetre, fd, fc: fc0, report: report0});
