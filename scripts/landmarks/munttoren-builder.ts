@@ -2,6 +2,15 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './munttoren-footprints.json';
 type Colour=Parameters<BuildingTools['add']>[1];
+/** The octagonal stone stage above the brick tower (13-24 m: the clock storey and the lantern base), its bands and window
+ * surrounds: weathered neutral grey, about as light as the tower brick in every Muntplein crop, not the pale cream of the
+ * shared `stone`. Palette name only (`greyBrick`), tagged in material-slot-tags.ts (lane landmark-r6-20261202). The lantern
+ * posts, rods and finial base keep `stone`. */
+const stageStone='greyBrick' as Colour;
+/** The brick of the round tower itself (the Regulierspoort base), a muted grey-brown, lighter and less red than the 1887
+ * Muntgebouw brick around it. Palette name only (`ochre`), tagged in material-slot-tags.ts; the Muntgebouw keeps `brick`. */
+const towerBrick='ochre' as Colour;
+const TOWER_PARTS=new Set(['w751698384','w751683819']);
 /** Original Muntgebouw compound, historic round base and open bell lantern. */
 export function buildMunttoren(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
@@ -9,7 +18,7 @@ export function buildMunttoren(_w:number,_d:number,b:BuildingTools){
  function body(polys:number[][][][],base:number,h:number,c:Colour){for(const p of polys){const g=new T.ExtrudeGeometry(shape(p),{depth:h,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,base+h,0);add(g,c);}}
  function rod(a:T.Vector3,z:T.Vector3,r:number,c:Colour){const d=z.clone().sub(a),g=new T.CylinderGeometry(r,r,d.length(),6);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));const p=a.clone().add(z).multiplyScalar(.5);add(g,c,p.x,p.y,p.z);}
  function arch(x:number,y:number,z:number,w:number,h:number,a:number,c:Colour){const s=new T.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h-w/2);s.absarc(0,h-w/2,w/2,0,Math.PI,false);s.closePath();add(new T.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false,curveSegments:5}),c,x,y,z,a);}
- function window(x:number,y:number,z:number,w:number,h:number,a:number,c:Colour='dark'){const nx=Math.sin(a),nz=Math.cos(a);arch(x,y,z,w+.16,h+.1,a,'stone');arch(x+nx*.12,y+.05,z+nz*.12,w,h,a,c);box(x+nx*.24,y+.1,z+nz*.24,.07,h-w/2,.1,'white',a);box(x+nx*.24,y+h*.46,z+nz*.24,w,.07,.1,'white',a);}
+ function window(x:number,y:number,z:number,w:number,h:number,a:number,c:Colour='dark',surround:Colour='stone'){const nx=Math.sin(a),nz=Math.cos(a);arch(x,y,z,w+.16,h+.1,a,surround);arch(x+nx*.12,y+.05,z+nz*.12,w,h,a,c);box(x+nx*.24,y+.1,z+nz*.24,.07,h-w/2,.1,'white',a);box(x+nx*.24,y+h*.46,z+nz*.24,w,.07,.1,'white',a);}
  function band(ring:number[][],y:number,h:number,d:number,c:Colour){for(let i=0;i<ring.length-1;i++){const a=ring[i],q=ring[i+1],dx=q[0]-a[0],dz=q[1]-a[1];box((a[0]+q[0])/2,y,(a[1]+q[1])/2,Math.hypot(dx,dz)+.025,h,d,c,-Math.atan2(dz,dx));}}
  function roof(part:typeof source.parts[number],eaves:number,top:number,c:Colour){
   const [x0,z0,x1,z1]=part.bounds,cx=(x0+x1)/2,cz=(z0+z1)/2;
@@ -28,12 +37,12 @@ export function buildMunttoren(_w:number,_d:number,b:BuildingTools){
  body(source.residualParentPolygons,0,6,'brick');
  for(const part of source.parts){
   const tags=part.properties as Record<string,string>,base=Number(tags.min_height||0),top=Number(tags.height),eaves=top-Number(tags['roof:height']||0),stone=base>=13;
-  body(part.localPolygons,base,eaves-base,stone?'stone':'brick');
-  for(const poly of part.localPolygons){const ring=poly[0];band(ring,eaves-.2,.25,.22,'stone');if(stone)band(ring,base,.25,.25,'stone');
+  body(part.localPolygons,base,eaves-base,stone?stageStone:TOWER_PARTS.has(part.osmId)?towerBrick:'brick');
+  for(const poly of part.localPolygons){const ring=poly[0];band(ring,eaves-.2,.25,.22,stone?stageStone:'stone');if(stone)band(ring,base,.25,.25,stageStone);
    const winding=Math.sign(ring.slice(0,-1).reduce((sum,a,i)=>sum+a[0]*ring[i+1][1]-ring[i+1][0]*a[1],0))||1;
    for(let i=0;i<ring.length-1;i++){const a=ring[i],q=ring[i+1],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);if(len<1.15)continue;const angle=-Math.atan2(dz,dx)+(winding>0?Math.PI:0),nx=Math.sin(angle),nz=Math.cos(angle),n=Math.max(1,Math.floor(len/2.5));
     for(let j=0;j<n;j++){const t=(j+.5)/n,x=a[0]+dx*t+nx*.11,z=a[1]+dz*t+nz*.11;
-     if(stone)window(x,base+.55,z,Math.min(1.05,len*.6),eaves-base-1.05,angle,'slate');
+     if(stone)window(x,base+.55,z,Math.min(1.05,len*.6),eaves-base-1.05,angle,'slate',stageStone);
      else if(part.osmId==='w751683820'){window(x,1.1,z,1.05,2.65,angle);window(x,4.9,z,.9,2.3,angle);}
      else if(part.osmId==='w751698384')window(x,8.1,z,.8,2.4,angle);
     }
