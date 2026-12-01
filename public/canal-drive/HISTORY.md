@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Roads first: a streets-only stand-in until a cell's full ground arrives (2026-12-01)
+
+- **David:** "I really want us to page in the road faster"; roads popped in late and he "saw water first".
+- **Measured:** a cell's own work is quick (about 0.7–0.8 s data-in, 0.35 s build, 1 ms install). Most of the 3–6 s wait is the cell queuing for a free ground worker. At cruise, roads were never late; after a jump or at start they were.
+- **What:** each wanted cell that isn't drawn yet gets a stand-in built from the far-ring code for that one cell.
+  - It keeps every street and cycle-path tier, draped on the relief, and draws no land, green or water, so the overview's water shows through.
+  - Bridges are left out, and there are no labels.
+  - It builds in about 5 ms, in its own worker loop beside the cell builds.
+  - The off switch is `?roadsFirst=0`.
+- **Result:** after a jump, roads appear at the rider in 0.17–0.21 s instead of 2.8–3.1 s. The cost is that full ground arrives 0.4–2 s later after a jump. Frame counts were neutral within noise.
+- **The first version drew a 50 m land grid over the Singelgracht.** It was caught in review and fixed by drawing streets only.
+
 ## Lean face checks recalibrated to David's 12 marks (2026-11-30)
 
 - **Why:** the round-6 checks held 8 of the 9 faces he marked good. He holds a face for a defect he can see, not for a threshold.

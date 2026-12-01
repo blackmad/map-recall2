@@ -2,6 +2,23 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-01",
+      "title": "Roads appear first when you arrive somewhere new",
+      "text": "When you jump or teleport to a part of the city that has not loaded yet, the streets and cycle paths now appear under the bike in about a fifth of a second, instead of after about three seconds of flat map and water. A light stand-in shows just the roads, and the full ground fades in over it a moment later.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-01-roads-first-before.jpg",
+          "alt": "One second after a jump to Ferdinand Bolstraat: only a flat map under the bike",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-01-roads-first-after.jpg",
+          "alt": "One second after the same jump: road bands and red cycle paths under the bike",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-11-30",
       "title": "Corner shops checked against street photos",
       "text": "Shop windows that wrap round a street corner were checked against the newest street photos. Four side walls that are really blank brick, a painted gable or ordinary house windows, on Van Baerlestraat and Cornelis Schuytstraat, no longer show shop glass. Seven others now stop where the real shop ends, like Louis Vuitton on PC Hooftstraat and the Brood bakery on Eerste Van der Helststraat."
