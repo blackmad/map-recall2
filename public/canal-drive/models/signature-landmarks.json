@@ -3924,16 +3924,16 @@
       "bytes": 82436,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d128fa40815d1320",
+        "sourceHash": "0a5d571ffb1f304c",
         "buildVersion": 2,
-        "bytes": 18696,
-        "triangles": 708
+        "bytes": 26544,
+        "triangles": 1188
       },
       "lod2": {
-        "sourceHash": "d128fa40815d1320",
+        "sourceHash": "0a5d571ffb1f304c",
         "buildVersion": 6,
-        "bytes": 6308,
-        "triangles": 136
+        "bytes": 27100,
+        "triangles": 1545
       }
     },
     "kleine-komedie": {
@@ -144528,7 +144528,19 @@
       },
       "triangles": 14470,
       "bytes": 182280,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d87447cc88d3af35",
+        "buildVersion": 2,
+        "bytes": 55504,
+        "triangles": 2412
+      },
+      "lod2": {
+        "sourceHash": "d87447cc88d3af35",
+        "buildVersion": 6,
+        "bytes": 9768,
+        "triangles": 289
+      }
     },
     "herengracht-476": {
       "id": "herengracht-476",
@@ -144695,7 +144707,19 @@
       },
       "triangles": 8830,
       "bytes": 98228,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "cca519f15af8e210",
+        "buildVersion": 2,
+        "bytes": 34564,
+        "triangles": 1455
+      },
+      "lod2": {
+        "sourceHash": "cca519f15af8e210",
+        "buildVersion": 6,
+        "bytes": 6632,
+        "triangles": 174
+      }
     },
     "kleine-trippenhuis": {
       "id": "kleine-trippenhuis",
@@ -144829,7 +144853,13 @@
       },
       "triangles": 2560,
       "bytes": 41648,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "7043e5b0b0e7bf34",
+        "buildVersion": 6,
+        "bytes": 4500,
+        "triangles": 51
+      }
     }
   }
 }
