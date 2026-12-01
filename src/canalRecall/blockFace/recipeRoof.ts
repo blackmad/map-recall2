@@ -101,6 +101,8 @@ export interface FrontRoofSpec {
   hip?: 'front';
 }
 
+/** A chord-squared attic extends its leading face over a facade corner standing more than this in front of the chord (m; recipeRoofFacts). */
+export const CHORD_LEAD_M = 0.005;
 /** How far an attic band's top stands over the highest dormer top it carries (`FrontRoofSpec.floorM`). */
 export const DORMER_FLOOR_MARGIN_M = 0.15;
 
@@ -678,6 +680,9 @@ export function recipeRoofFacts(facts: BuildingFacts, input: RecipeRoofInput, op
     notes.push(`falls to ${input.sideFronts.map(sf => `${sf.id} (eaves ${r3(sf.eavesM)} m)`).join(', ')} too: a hip at the corner`);
   }
   const footTris = polys.flatMap(poly => footprintTriangles(poly));
+  // How far the most forward corner of a `lead` triangle (one not cut at the frontage) stands in front of it: a chord-squared
+  // attic over a facade that bows out more than `CHORD_LEAD_M` extends its leading face (below).
+  const LEAD_M = -0.02, leadOut = squareToChord ? -Math.min(0, ...footTris.map(t => Math.min(...t.map(depth))).filter(d => d > LEAD_M)) : 0;
   // Main body: footprint triangles cut at the profile knots; a footprint corner in front of the frontage stays at the eaves.
   const wingCut = mainDepth < plotDepth ? mainDepth : Infinity;
   for (const [bi, band] of shaped.entries()) {
@@ -727,7 +732,7 @@ export function recipeRoofFacts(facts: BuildingFacts, input: RecipeRoofInput, op
       }
       // An outline that wanders a few mm either side of the frontage line is not cut there: the cut would leave a
       // metres-long mm-wide sliver along the front that the snaps turn into overlaps (marnix-124-138 at 30 degrees).
-      const lead = Math.min(...tri.map(depth)) > -0.02;
+      const lead = Math.min(...tri.map(depth)) > LEAD_M;
       const crossG = band.form === 'attic' ? band.spec?.crossGables : undefined;
       /**
        * Cross roofs (`FrontRoofSpec.crossGables`): within each half of a crown the roof is the higher of the crown's rake
@@ -760,14 +765,20 @@ export function recipeRoofFacts(facts: BuildingFacts, input: RecipeRoofInput, op
       for (let k = 0; k + 1 < knots.length; k++) {
         const lo = k === 0 && lead ? -Infinity : knots[k], hi = k + 2 === knots.length ? wingCut : knots[k + 1];
         if (hi - lo < 1e-9) continue;
-        const hk = (p: number[]) => heightIn(k, Math.max(knots[k], Math.min(depth(p), knots[k + 1])));
+        // A roof squared to the frontage chord (koninginneweg-5-13 162397, 2026-12-02): a facade corner standing 5 mm to 2 cm
+        // in front of the chord (a `lead` piece, not cut) takes the first face's plane extended, not the eaves: clamped to
+        // the eaves it tilted the piece, and the attic rose along the facade line from that corner (5 cm over the crown 5 mm
+        // inside it, against 1.5 cm on the chord; hooft-80-112 158320 6 cm). Only a squared roof's leading rise, and only where
+        // a lead corner stands more than `CHORD_LEAD_M` out: every other roof is byte-identical (a facade within 5 mm keeps the eaves).
+        const extend = k === 0 && lead && squareToChord === true && profile[1][1] > profile[0][1] + 1e-9 && leadOut > CHORD_LEAD_M;
+        const hk = (p: number[]) => heightIn(k, extend ? Math.min(depth(p), knots[k + 1]) : Math.max(knots[k], Math.min(depth(p), knots[k + 1])));
         // Cross roofs run back from the front only: on the rear face the rake would stand over the falling attic again.
         const piece = clipBand(tri, depth, lo, hi);
         // The flat gutter in front of a cross-gabled attic is one plane with the outline strip in front of the frontage:
         // one key, so they merge instead of meeting in millimetre slivers along the eaves.
         const gutter = k === 0 && Math.abs(profile[1][1] - profile[0][1]) < 1e-9;
         if (crossG?.length && profile[k + 1][1] >= profile[k][1] - 1e-9) pushCross(piece, hk, gutter ? `front-${tag}` : `main-${tag}-${k}`);
-        else push(piece, p => heightIn(k, Math.max(knots[k], Math.min(depth(p), knots[k + 1]))), `main-${tag}-${k}`);
+        else push(piece, hk, `main-${tag}-${k}`);
       }
     }
     void bi;

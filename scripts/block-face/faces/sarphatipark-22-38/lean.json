@@ -1,0 +1,197 @@
+{
+ "face": "sarphatipark-22-38",
+ "startedAt": "2026-12-01T19:26:35.640Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012159215",
+     "address": "Sarphatipark 36",
+     "year": 1889,
+     "widthM": 11.49,
+     "eaves": {
+      "bagM": 15.18,
+      "skylineM": 16.25,
+      "useM": 16.25,
+      "why": "strip skyline 16.25 m (3DBAG 15.18)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 5,
+     "rows": null,
+     "wall": "#423733",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159196",
+     "address": "Sarphatipark 34",
+     "year": 1889,
+     "widthM": 6.38,
+     "eaves": {
+      "bagM": 15.25,
+      "skylineM": 16.1,
+      "useM": 16.1,
+      "why": "strip skyline 16.1 m (3DBAG 15.25)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#39332f",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012161012",
+     "address": "Sarphatipark 32",
+     "year": 1889,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 15.51,
+      "skylineM": 16.48,
+      "useM": 16.48,
+      "why": "strip skyline 16.48 m (3DBAG 15.51)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#3c2e2b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161013",
+     "address": "Sarphatipark 30",
+     "year": 1889,
+     "widthM": 6.11,
+     "eaves": {
+      "bagM": 17,
+      "skylineM": 17.98,
+      "useM": 17.98,
+      "why": "strip skyline 17.98 m (3DBAG 17.00)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#39312e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012153650",
+     "address": "Sarphatipark 28",
+     "year": 1891,
+     "widthM": 6.01,
+     "eaves": {
+      "bagM": 16.67,
+      "skylineM": 17.82,
+      "useM": 17.82,
+      "why": "strip skyline 17.82 m (3DBAG 16.67)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#403633",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163683",
+     "address": "Sarphatipark 26",
+     "year": 1891,
+     "widthM": 5.98,
+     "eaves": {
+      "bagM": 17.05,
+      "skylineM": 17.88,
+      "useM": 17.88,
+      "why": "strip skyline 17.88 m (3DBAG 17.05)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#382f2e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012152792",
+     "address": "Sarphatipark 24",
+     "year": 1890,
+     "widthM": 5.91,
+     "eaves": {
+      "bagM": 16.93,
+      "skylineM": 17.98,
+      "useM": 17.98,
+      "why": "strip skyline 17.98 m (3DBAG 16.93)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#37302e",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012166511",
+     "address": "Sarphatipark 22",
+     "year": 1890,
+     "widthM": 5.6,
+     "eaves": {
+      "bagM": 16.65,
+      "skylineM": 17.9,
+      "useM": 17.9,
+      "why": "strip skyline 17.9 m (3DBAG 16.65)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#3e3431",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#5a5b57",
+   "#5a5552",
+   "#595858",
+   "#453d3d",
+   "#453e3d",
+   "#514945",
+   "#484240",
+   "#4e4745"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "3 plot(s) carry a retail-template shopfront the chunk would replace: 159196, 152792, 166511",
+ "tokens": 0,
+ "seconds": 5
+}

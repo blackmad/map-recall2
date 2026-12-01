@@ -1,0 +1,439 @@
+{
+ "face": "egelantiersgracht-3-43",
+ "startedAt": "2026-12-01T19:02:12.058Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012169252",
+     "address": "Egelantiersgracht 3",
+     "year": 1865,
+     "widthM": 8.69,
+     "eaves": {
+      "bagM": 10.02,
+      "skylineM": 14.55,
+      "useM": 10.02,
+      "why": "3DBAG (skyline 14.55 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#7d6d55",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012174780",
+     "address": "Egelantiersgracht 5A",
+     "year": 1846,
+     "widthM": 8.38,
+     "eaves": {
+      "bagM": 11.43,
+      "skylineM": 13.75,
+      "useM": 13.75,
+      "why": "strip skyline 13.75 m (3DBAG 11.43)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": null,
+     "wall": "#ae8e6e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174779",
+     "address": "Egelantiersgracht 7",
+     "year": 1927,
+     "widthM": 6.28,
+     "eaves": {
+      "bagM": 15.99,
+      "skylineM": 17.48,
+      "useM": 17.48,
+      "why": "strip skyline 17.48 m (3DBAG 15.99)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#9e896d",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174778",
+     "address": "Egelantiersgracht 9",
+     "year": 1855,
+     "widthM": 2,
+     "eaves": {
+      "bagM": 14.63,
+      "skylineM": 15.45,
+      "useM": 15.45,
+      "why": "strip skyline 15.45 m (3DBAG 14.63)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#72624a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174703",
+     "address": "Egelantiersgracht 11",
+     "year": 1904,
+     "widthM": 5.28,
+     "eaves": {
+      "bagM": 12.78,
+      "skylineM": 12.28,
+      "useM": 12.28,
+      "why": "strip skyline 12.28 m (3DBAG 12.78)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#584d37",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174775",
+     "address": "Egelantiersgracht 13",
+     "year": 1897,
+     "widthM": 5.12,
+     "eaves": {
+      "bagM": 12.51,
+      "skylineM": 12.82,
+      "useM": 12.82,
+      "why": "strip skyline 12.82 m (3DBAG 12.51)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#9e8563",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174704",
+     "address": "Egelantiersgracht 15",
+     "year": 1725,
+     "widthM": 5.8,
+     "eaves": {
+      "bagM": 12.01,
+      "skylineM": 16.07,
+      "useM": 12.01,
+      "why": "3DBAG (skyline 16.07 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#976649",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174967",
+     "address": "Egelantiersgracht 17",
+     "year": 1890,
+     "widthM": 4.62,
+     "eaves": {
+      "bagM": 13.8,
+      "skylineM": 16.1,
+      "useM": 16.1,
+      "why": "strip skyline 16.1 m (3DBAG 13.80)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": 4,
+     "wall": "#a8805d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174965",
+     "address": "Egelantiersgracht 19",
+     "year": 1875,
+     "widthM": 4.55,
+     "eaves": {
+      "bagM": 10.45,
+      "skylineM": 12.28,
+      "useM": 12.28,
+      "why": "strip skyline 12.28 m (3DBAG 10.45)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#908266",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174781",
+     "address": "Egelantiersgracht 21",
+     "year": 1897,
+     "widthM": 4.45,
+     "eaves": {
+      "bagM": 8.21,
+      "skylineM": 9.3,
+      "useM": 9.3,
+      "why": "strip skyline 9.3 m (3DBAG 8.21)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#a68d71",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174968",
+     "address": "Egelantiersgracht 23",
+     "year": 1903,
+     "widthM": 4.51,
+     "eaves": {
+      "bagM": 7.26,
+      "skylineM": 8.63,
+      "useM": 8.63,
+      "why": "strip skyline 8.63 m (3DBAG 7.26)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#9b8469",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174977",
+     "address": "Egelantiersgracht 25",
+     "year": 1871,
+     "widthM": 4.68,
+     "eaves": {
+      "bagM": 10.69,
+      "skylineM": 11.32,
+      "useM": 11.32,
+      "why": "strip skyline 11.32 m (3DBAG 10.69)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#5e614c",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174976",
+     "address": "Egelantiersgracht 27C",
+     "year": 1981,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 12.68,
+      "skylineM": 13.82,
+      "useM": 13.82,
+      "why": "strip skyline 13.82 m (3DBAG 12.68)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#b49579",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174975",
+     "address": "Egelantiersgracht 29",
+     "year": 1928,
+     "widthM": 4.27,
+     "eaves": {
+      "bagM": 12.56,
+      "skylineM": 14.82,
+      "useM": 14.82,
+      "why": "strip skyline 14.82 m (3DBAG 12.56)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#8d7056",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174974",
+     "address": "Egelantiersgracht 31",
+     "year": 1940,
+     "widthM": 3.92,
+     "eaves": {
+      "bagM": 12.41,
+      "skylineM": 14.8,
+      "useM": 14.8,
+      "why": "strip skyline 14.8 m (3DBAG 12.41)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#5b5340",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174972",
+     "address": "Egelantiersgracht 33A",
+     "year": 1981,
+     "widthM": 3.97,
+     "eaves": {
+      "bagM": 9.05,
+      "skylineM": 9.45,
+      "useM": 9.45,
+      "why": "strip skyline 9.45 m (3DBAG 9.05)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 0,
+     "rows": null,
+     "wall": "#c2a484",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174979",
+     "address": "Egelantiersgracht 35A",
+     "year": 1750,
+     "widthM": 9.46,
+     "eaves": {
+      "bagM": 9.2,
+      "skylineM": 10.25,
+      "useM": 10.25,
+      "why": "strip skyline 10.25 m (3DBAG 9.20)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 5,
+     "rows": null,
+     "wall": "#55513d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174978",
+     "address": "Egelantiersgracht 41",
+     "year": 1894,
+     "widthM": 4.17,
+     "eaves": {
+      "bagM": 14.38,
+      "skylineM": 14,
+      "useM": 14,
+      "why": "strip skyline 14 m (3DBAG 14.38)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#525242",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165000",
+     "address": "Egelantiersgracht 43B",
+     "year": 1841,
+     "widthM": 5.64,
+     "eaves": {
+      "bagM": 6.12,
+      "skylineM": 7.67,
+      "useM": 7.67,
+      "why": "strip skyline 7.67 m (3DBAG 6.12)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#474736",
+     "ground": "other",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#897659",
+   "#ada590",
+   "#9e9077",
+   "#cdb096",
+   "#86866e",
+   "#aeac94",
+   "#a8a190",
+   "#9b856a",
+   "#bfbb98",
+   "#b18e73",
+   "#a28e74",
+   "#bdb698",
+   "#c7ac79",
+   "#9d977e",
+   "#b69975",
+   "#a6987e",
+   "#aba685",
+   "#a7a182",
+   "#d2b598"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 169252",
+ "tokens": 0,
+ "seconds": 6
+}

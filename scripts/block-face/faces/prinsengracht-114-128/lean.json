@@ -1,0 +1,175 @@
+{
+ "face": "prinsengracht-114-128",
+ "startedAt": "2026-12-01T19:00:30.901Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012174970",
+     "address": "Prinsengracht 128A",
+     "year": 1855,
+     "widthM": 7.1,
+     "eaves": {
+      "bagM": 13.75,
+      "skylineM": 14.7,
+      "useM": 14.7,
+      "why": "strip skyline 14.7 m (3DBAG 13.75)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#424244",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012174969",
+     "address": "Prinsengracht 126",
+     "year": 1755,
+     "widthM": 5.71,
+     "eaves": {
+      "bagM": 13.91,
+      "skylineM": 15.72,
+      "useM": 15.72,
+      "why": "strip skyline 15.72 m (3DBAG 13.91)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#61554d",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012174971",
+     "address": "Prinsengracht 124",
+     "year": 1790,
+     "widthM": 5.96,
+     "eaves": {
+      "bagM": 14.77,
+      "skylineM": 16.38,
+      "useM": 16.38,
+      "why": "strip skyline 16.38 m (3DBAG 14.77)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": 4,
+     "wall": "#5b4e45",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012174776",
+     "address": "Prinsengracht 122",
+     "year": 1744,
+     "widthM": 5.78,
+     "eaves": {
+      "bagM": 11.01,
+      "skylineM": 13.2,
+      "useM": 13.2,
+      "why": "strip skyline 13.2 m (3DBAG 11.01)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#564e49",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174777",
+     "address": "Prinsengracht 120A",
+     "year": 1877,
+     "widthM": 6.18,
+     "eaves": {
+      "bagM": 15.03,
+      "skylineM": 16.45,
+      "useM": 16.45,
+      "why": "strip skyline 16.45 m (3DBAG 15.03)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#5e544e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012174699",
+     "address": "Prinsengracht 116",
+     "year": 1927,
+     "widthM": 8.59,
+     "eaves": {
+      "bagM": 17.66,
+      "skylineM": null,
+      "useM": 17.66,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 4,
+     "rows": null,
+     "wall": "#5f5550",
+     "ground": "office",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012169253",
+     "address": "Prinsengracht 114",
+     "year": 1860,
+     "widthM": 4.17,
+     "eaves": {
+      "bagM": 15.26,
+      "skylineM": 15.13,
+      "useM": 15.13,
+      "why": "strip skyline 15.13 m (3DBAG 15.26)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#68544d",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#777469",
+   "#9b9a8c",
+   "#7e807e",
+   "#655c57",
+   "#87827b",
+   "#6e5e5c",
+   "#90877b"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "5 plot(s) carry a retail-template shopfront the chunk would replace: 174970, 174969, 174971, 174699, 169253",
+ "tokens": 0,
+ "seconds": 13
+}

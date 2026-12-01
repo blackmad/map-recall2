@@ -1,0 +1,1022 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "schuyt-18-34",
+ "street": "Cornelis Schuytstraat",
+ "sources": [
+  {
+   "id": "strip-2022-03-21",
+   "kind": "street-panorama",
+   "capturedAt": "2022-03-21",
+   "image": "staging/block-face/schuyt-18-34/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-sonnet-5-5)",
+  "passes": 1,
+  "startedAt": "2026-11-30T19:25:24.906Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "schuyt-18-34-d2",
+   "description": "Stepped-gable house, 3 axes, relieving-arched windows with white block bands, centre iron balconies, shop ground; plot 2 a residential glazed pui",
+   "body": {
+    "storeys": 3,
+    "storeyHeights": [
+     4,
+     3.2,
+     3.2
+    ],
+    "bays": 3,
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "relieving",
+     "tympanum": "band",
+     "archRing": {
+      "colour": "wall",
+      "style": "solid"
+     }
+    },
+    "bands": "painted",
+    "bandLines": [
+     "transom"
+    ],
+    "bandTransomAt": 0.7,
+    "bandHeights": {
+     "transom": 0.12
+    },
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "guard",
+     "projecting": true
+    },
+    "windowHeights": [
+     0.62,
+     0.58,
+     0.65
+    ],
+    "headLines": [
+     0.82,
+     0.8,
+     0.7
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "step",
+     "hoist": false,
+     "crownSteps": 3,
+     "crownRise": 1,
+     "atticWindows": 1,
+     "cornice": "simple",
+     "crownStepCap": "point"
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": null,
+     "shopfront": {
+      "colour": "#1c1c1a",
+      "fascia": true,
+      "entrance": "right",
+      "glazing": "single",
+      "stallriser": "low",
+      "evidence": "dark shopfront with green fabric awning",
+      "awning": {
+       "style": "fabric-straight",
+       "colour": "#2a3a32"
+      }
+     }
+    },
+    "white": {
+     "shopfront": {
+      "colour": "#f0f0ec",
+      "fascia": true,
+      "fasciaColour": "#f0f0ec",
+      "entrance": "right",
+      "glazing": "single",
+      "stallriser": "low",
+      "stallriserColour": "#f0f0ec",
+      "evidence": "white-painted shopfront with tall fascia and lettering, display left, door right",
+      "sign": {
+       "mount": "fascia",
+       "text": "VNTV",
+       "textColour": "#2a2a2a",
+       "align": "centre"
+      }
+     }
+    },
+    "house-2": {
+     "doorBay": 0,
+     "basement": "none",
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "door",
+       "window",
+       "window"
+      ],
+      "evidence": "plot 2 ground shows display glazing beside the door, residential per BAG"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "wallMaterial": "brick",
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "brick": "#886454",
+     "wallTint": "measured",
+     "whitePoint": "#baaa95"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop / glazed pui | first: 3 | second: 3 | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "shopfront on plot 5, glazed residential pui on plot 2",
+    "signage": "fascia lettering on plot 5",
+    "roofline": "stepped gable with sloping lower flanks over full width, flat cap",
+    "citation": "strip.jpg 2022-03-21 plot 5 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   },
+   "evidence": [
+    {
+     "face": "schuyt-18-34",
+     "pands": [
+      "157345",
+      "166878"
+     ],
+     "citation": "strip.jpg 2022-03-21, plots 2, 5"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 0.9 m vs drawn 0.92 m (median over 1 plot(s): 166878), within 12 % or no consensus; kept; storey 1: strip window 0.6 of the storey (head 0.74) vs drawn 0.58 (1 plot(s): 166878); kept; storey 2: strip window 0.66 of the storey (head 0.7) vs drawn 0.55 (1 plot(s): 166878)"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "schuyt-18-34-d3",
+   "description": "Orange-brick cornice house, 3 axes, relieving-arched windows with white block bands, centre console balconies, white ornate dormer on a bracketed cornice, shop ground",
+   "body": {
+    "storeys": 3,
+    "storeyHeights": [
+     4,
+     3.3,
+     3.3
+    ],
+    "bays": 3,
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "relieving",
+     "tympanum": "band",
+     "archRing": {
+      "colour": "wall",
+      "style": "solid"
+     }
+    },
+    "bands": "painted",
+    "bandLines": [
+     "transom"
+    ],
+    "bandTransomAt": 0.7,
+    "bandHeights": {
+     "transom": 0.12
+    },
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "windowHeights": [
+     0.62,
+     0.75,
+     0.56
+    ],
+    "headLines": [
+     0.82,
+     0.9,
+     0.78
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "bracketed",
+     "dormers": 1,
+     "dormerStyle": "flat",
+     "dormerBody": "timber",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 1.6,
+      "setback": 0.4
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": null,
+     "shopfront": {
+      "colour": "#1c1c1a",
+      "fascia": true,
+      "entrance": "centre",
+      "glazing": "single",
+      "stallriser": "low",
+      "evidence": "dark shopfront under green fabric awning",
+      "awning": {
+       "style": "fabric-straight",
+       "colour": "#2a3a32"
+      }
+     }
+    },
+    "white": {
+     "shopfront": {
+      "colour": "#f0f0ec",
+      "fascia": true,
+      "fasciaColour": "#f0f0ec",
+      "entrance": "left",
+      "glazing": "single",
+      "stallriser": "low",
+      "evidence": "white-painted shopfront, wide display window"
+     }
+    },
+    "dark": {
+     "shopfront": {
+      "colour": "#1c1c1a",
+      "fascia": true,
+      "fasciaColour": "#1c1c1a",
+      "entrance": "centre-recessed",
+      "glazing": "single",
+      "stallriser": "low",
+      "evidence": "dark shopfront with lettered fascia sign"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "wallMaterial": "brick",
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "brick": "#a66e4f",
+     "wallTint": "measured",
+     "whitePoint": "#b8ab97"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 1.53,
+    "dormerFloor": true,
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "shopfront",
+    "signage": "fascia sign on plot 6",
+    "roofline": "bracketed cornice with a white ornate crested dormer centred",
+    "citation": "strip.jpg 2022-03-21 plot 6 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "schuyt-18-34",
+     "pands": [
+      "160258",
+      "235947",
+      "158893"
+     ],
+     "citation": "strip.jpg 2022-03-21, plots 3, 4, 6"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 0.8 m vs drawn 0.92 m (median over 1 plot(s): 158893), within 12 % or no consensus; kept; storey 1: strip window 0.75 of the storey (head 1) vs drawn 0.57 (1 plot(s): 158893); storey 2: strip window 0.59 of the storey (head 0.78) vs drawn 0.54 (1 plot(s): 158893); kept"
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012237370",
+   "slug": "schuyt-237370",
+   "address": "Cornelis Schuytstraat 30",
+   "design": {
+    "fronts": [
+     {
+      "id": "h0",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7,
+       3.7
+      ],
+      "bays": 1,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "cornice",
+      "cornice": "simple",
+      "balconies": {
+       "storeys": [
+        2
+       ],
+       "bays": [
+        0
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "bayWindows": {
+       "bays": {
+        "from": 0,
+        "to": 0
+       },
+       "storeys": [
+        1
+       ],
+       "finish": "painted",
+       "cap": "flat"
+      },
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
+      },
+      "share": 0.22
+     },
+     {
+      "id": "h1",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7
+      ],
+      "bays": 2,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "cornice",
+      "cornice": "simple",
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
+      },
+      "share": 0.247
+     },
+     {
+      "id": "h2",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7
+      ],
+      "bays": 1,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "bell",
+      "crownAt": {
+       "from": 0.2,
+       "to": 0.8
+      },
+      "crownRise": 0.6,
+      "atticWindows": 1,
+      "cornice": "simple",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        0
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
+      },
+      "share": 0.178,
+      "windowShare": 0.74
+     },
+     {
+      "id": "h3",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7
+      ],
+      "bays": 2,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "cornice",
+      "cornice": "simple",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        0
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
+      },
+      "share": 0.355,
+      "bayWidths": [
+       3.3,
+       2.68
+      ],
+      "bayFill": [
+       0.76,
+       0.3
+      ]
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "source": "front"
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ece9e0",
+     "cornice": "#a49a85",
+     "brick": "#775749",
+     "wallTint": "measured",
+     "whitePoint": "#b8b199"
+    },
+    "notes": [
+     "lean front split (windowSize.ts fitFrontSplit): edges 3.7, 7.85, 10.85 m (author 4.23, 8.41, 12.60) from BAG chain vertices [0, 0.07, 0.98, 3.57, 3.83, 10.58, 16.83] and strip wall gaps; window groups per front 1/1/1/2 vs bays 1/2/1/2 (author's split 1/1/2/1); shares 0.22/0.247/0.178/0.355",
+     "lean window size, front 2 (strip openings, windowSize.ts): windowShare 0.74 (each plot's windows of 2.2 m over its front): strip window 2.2 m vs drawn 1.32 m (median over 1 plot(s): 237370); storey 1: strip window 0.59 of the storey (head 0.85) vs drawn 0.79 (1 plot(s): 237370); kept",
+     "lean window size, front 3 (strip openings, windowSize.ts): bayWidths 3.3/2.68 with bayFill 0.76/0.3: the strip's windows 2.5 m, 0.8 m on one plot (237370) vs drawn 1.62 m each; storey 1: strip window 0.61 of the storey (head 0.9) vs drawn 0.58 (1 plot(s): 237370); kept; storey 2: strip window 0.46 of the storey (head 0.68) vs drawn 0.55 (1 plot(s): 237370); kept"
+    ]
+   },
+   "groundFloor": {
+    "use": "other",
+    "bag": [
+     "winkelfunctie,woonfunctie",
+     "woonfunctie",
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "7 axes, centre pair wide",
+    "windowsPerStorey": "ground: shops | first: 7 with white erker left | second: 7",
+    "symmetry": "none",
+    "groundFloor": "dark shop puis, olive awning right",
+    "signage": "awning lettering",
+    "roofline": "simple cornice, small pointed gable with one window over the centre; left corner house rises a storey higher",
+    "citation": "strip.jpg 2022-03-21 plot 1 (lean pipeline)",
+    "photoRows": [
+     3,
+     7,
+     7,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012157345",
+   "slug": "schuyt-157345",
+   "address": "Cornelis Schuytstraat 28",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Cornelis Schuytstraat",
+      "storeys": 3,
+      "storeyHeights": [
+       4,
+       3.2,
+       3.2
+      ],
+      "bays": 3,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "bands": "painted",
+      "bandLines": [
+       "transom"
+      ],
+      "bandTransomAt": 0.7,
+      "bandHeights": {
+       "transom": 0.12
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "gable": "step",
+      "hoist": false,
+      "crownSteps": 3,
+      "crownRise": 0.9,
+      "atticWindows": 1,
+      "cornice": "simple",
+      "doorBay": 0,
+      "basement": "none",
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "right",
+       "glazing": "single",
+       "stallriser": "low",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#2a3a32"
+       }
+      },
+      "crownStepCap": "point",
+      "windowHeights": [
+       0.62,
+       0.58,
+       0.65
+      ],
+      "headLines": [
+       0.82,
+       0.8,
+       0.7
+      ]
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "source": "front"
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "brick": "#775749",
+     "wallTint": "measured",
+     "whitePoint": "#baaa95"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): width: strip window 0.8 m vs drawn 0.92 m (median over 1 plot(s): 157345), within 12 % or no consensus; kept; storey 1: strip window 0.66 of the storey (head 0.8) vs drawn 0.58 (1 plot(s): 157345); kept; storey 2: strip window 0.66 of the storey (head 0.7) vs drawn 0.55 (1 plot(s): 157345)"
+    ]
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "none"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "photo-only",
+    "note": "lean compare loop: Plot 2's ground floor in the photo is a dark shopfront with an awning, not a house door with windows."
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop / glazed pui | first: 3 | second: 3 | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "shopfront on plot 5, glazed residential pui on plot 2",
+    "signage": "fascia lettering on plot 5",
+    "roofline": "stepped gable with sloping lower flanks over full width, flat cap",
+    "citation": "strip.jpg 2022-03-21 plot 2 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012160258",
+   "slug": "schuyt-160258",
+   "address": "Cornelis Schuytstraat 26",
+   "type": {
+    "type": "schuyt-18-34-d3",
+    "paletteOverrides": {
+     "brick": "#9f6d50",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012235947",
+   "slug": "schuyt-235947",
+   "address": "Cornelis Schuytstraat 24",
+   "type": {
+    "type": "schuyt-18-34-d3",
+    "ground": "white",
+    "doorBay": null,
+    "paletteOverrides": {
+     "brick": "#a16f52",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 4 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012166878",
+   "slug": "schuyt-166878",
+   "address": "Cornelis Schuytstraat 22",
+   "type": {
+    "type": "schuyt-18-34-d2",
+    "ground": "white",
+    "doorBay": null
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 5 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012158893",
+   "slug": "schuyt-158893",
+   "address": "Cornelis Schuytstraat 20",
+   "type": {
+    "type": "schuyt-18-34-d3",
+    "ground": "dark",
+    "doorBay": null,
+    "paletteOverrides": {
+     "brick": "#966448",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 6 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012236596",
+   "slug": "schuyt-236596",
+   "address": "Cornelis Schuytstraat 18",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.3,
+       3.3
+      ],
+      "bays": 2,
+      "doorBay": null,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "bands": "painted",
+      "bandLines": [
+       "transom"
+      ],
+      "bandTransomAt": 0.7,
+      "bandHeights": {
+       "transom": 0.12
+      },
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "flat",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 1.6,
+       "setback": 0.4
+      },
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "fasciaColour": "#e8e6de",
+       "entrance": "centre-recessed",
+       "glazing": "single",
+       "stallriser": "low",
+       "evidence": "dark glazed shopfront under a white fascia beam"
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.81,
+     "dormerFloor": true,
+     "source": "front"
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "brick": "#af7b5e",
+     "wallTint": "measured",
+     "whitePoint": "#bbaf9a"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "2 axes",
+    "windowsPerStorey": "ground: shop | first: 2 | second: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "shopfront",
+    "signage": "small fascia lettering",
+    "roofline": "cornice with white ornate dormer",
+    "citation": "strip.jpg 2022-03-21 plot 7 (lean pipeline)",
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
+    "photoGables": 0
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "per-section storeys",
+   "what": "plot 1 left corner house has an extra attic storey with a window and its own bracketed eave above the row cornice (plots 1)"
+  },
+  {
+   "component": "gable",
+   "what": "gable has plain sloping lower flanks with steps only near the top (plots 2, 5) (plots 2, 5)"
+  },
+  {
+   "component": "crownStepCap",
+   "what": "stepped gable ends in a flat cap, not a point (plots 2, 5) (plots 2, 5)"
+  },
+  {
+   "component": "balconies.rail",
+   "what": "plot 6 balconies have a stone balustrade instead of an iron rail (plots 3, 4, 6)"
+  },
+  {
+   "component": "dormerStyle",
+   "what": "white dormer with an ornate scrolled crest over a pediment (plots 3, 4, 6) (plots 3, 4, 6)"
+  },
+  {
+   "component": "shopfront.sign.text",
+   "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space (plots 3, 4, 6)"
+  },
+  {
+   "component": "shopfront.sign.text",
+   "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space (plots 3, 4, 6)"
+  },
+  {
+   "component": "dormerStyle",
+   "what": "white dormer with an ornate scrolled crest over a pediment (plot 7) (plots 7)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012237370",
+    "stripRow": 315,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 11 m (median of the face; skyline 13.18 m and 3DBAG 11.29 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012157345",
+    "stripRow": 315,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 11 m (median of the face; skyline 12.07 m and 3DBAG 11.93 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012235947",
+    "stripRow": 315,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 11 m (median of 2 plots of this run; 3DBAG 14.34 m)"
+   },
+   {
+    "pand": "0363100012166878",
+    "stripRow": 315,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 11 m (median of the face; skyline 12 m and 3DBAG 13.4 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012158893",
+    "stripRow": 315,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 11 m (median of 1 plots of this run; 3DBAG 13.41 m)"
+   },
+   {
+    "pand": "0363100012236596",
+    "stripRow": 315,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 11 m (median of 1 plots of this run; 3DBAG 13.46 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012157345",
+     "0363100012166878"
+    ],
+    "evidence": "lean pipeline: design d2, one row; its roof behind the cornice is one line on strip.jpg 2022-03-21"
+   },
+   {
+    "pands": [
+     "0363100012160258",
+     "0363100012235947",
+     "0363100012158893"
+    ],
+    "evidence": "lean pipeline: design d3, one row; its roof behind the cornice is one line on strip.jpg 2022-03-21"
+   }
+  ]
+ }
+}

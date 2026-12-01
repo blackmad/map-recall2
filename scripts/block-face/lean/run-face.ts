@@ -42,6 +42,7 @@ import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/l
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {measureSplits, readRaw} from './windowSize.ts';
+import {recordedStripHold, spanGreyShare} from '../../../src/canalRecall/blockFace/strip.ts';
 import {hasSouterrain, settleFromRound, skyRoofFromStrip} from './openingRows.ts';
 import {footRead} from './foot-read.ts';
 import {settleEntrances} from '../../../src/canalRecall/blockFace/lean/entrance.ts';
@@ -86,6 +87,13 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // any model call: the author would read a grey plot, or another building through a blocked view.
   const stripRecord = JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8'));
   if (stripRecord.held?.status === 'held:strip') return stop('held:strip', stripRecord.held.why);
+  // The same on the recorded strip (strip.ts recordedStripHold): plots grey or seen only far off square (laurierdwars-19-97).
+  const stripImage = path.resolve(stripRecord.image ?? path.join('staging/block-face', face, 'strip.jpg'));
+  if (fs.existsSync(stripImage) && Array.isArray(stripRecord.spans)) {
+    const raw = await readRaw(stripImage);
+    const rec = recordedStripHold(stripRecord.spans, stripRecord.spans.map((sp: any) => Array.isArray(sp.px) ? spanGreyShare(raw.rgb, raw.width, raw.height, sp.px) : null));
+    if (rec.hold) { state.stages.recordedStrip = {unseen: rec.unseen, oblique: rec.oblique}; return stop('held:strip', rec.hold); }
+  }
   // 1. Seed.
   const ff = await faceFacts(face);
   state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};
@@ -318,6 +326,24 @@ export async function runFace(face: string, o: RunOptions = {}) {
     if (!run) { fd.designs = before.designs; fd.plots = before.plots; intent = expandToIntent(fd); break; }
     rounds.push(run);
     fd.authoring = {...(fd.authoring ?? {}), passes: pass} as any;
+    // A plot the pass split into equal fronts (schuyt-18-34 plot 1, restage 2026-12-02) takes the split measured on the
+    // strip (windowSize.ts fitFrontSplit), as an authored split does after r0, and is recompiled once.
+    const splitPands = new Set(applied.filter((x: any) => x.op === 'split').map((x: any) => ff.plots[x.plot - 1]?.pandId).filter(Boolean));
+    if (splitPands.size) {
+      const unsplit = JSON.stringify(fd.designs);
+      const ms = measureSplits(await readRaw(ff.strip.image), {face, strip: JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8')),
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
+      const fresh = ms.log.filter(l => splitPands.has(l.pand));
+      if (fresh.length) state.stages.frontSplits = [...(state.stages.frontSplits ?? []), ...fresh.map(l => ({design: l.design, pand: l.pand, receipt: `revise p${pass}: ${l.receipt}`}))];
+      for (const [k, v] of ms.measured) splits.set(k, v);
+      if (fresh.some(l => l.split && !l.split.confirmed)) {
+        keepFamilies();
+        intent = expandToIntent(fd);
+        console.log(`${face} revise p${pass}: front split measured on ${fresh.map(l => l.pand.slice(-6)).join(', ')}; recompiling`);
+        try { rounds.push(await selfCheck(ff, intent, designOf, `p${pass}s`, rowEaves, splits)); }
+        catch (e) { revise.push({pass, compileError: `after the measured split: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsplit); intent = expandToIntent(fd); }
+      }
+    }
   }
   if (revise.length) state.stages.revise = revise;
   if (fd.authoring && (fd.authoring as any).passes > 1) {

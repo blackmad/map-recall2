@@ -1,0 +1,65 @@
+{
+ "face": "nassaukade-378-381",
+ "startedAt": "2026-12-01T19:10:42.714Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012236744",
+     "address": "Nassaukade 380",
+     "year": 1925,
+     "widthM": 15.35,
+     "eaves": {
+      "bagM": 16.37,
+      "skylineM": 17.35,
+      "useM": 17.35,
+      "why": "strip skyline 17.35 m (3DBAG 16.37)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": 4,
+     "wall": "#836642",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012237312",
+     "address": "Nassaukade 378",
+     "year": 1925,
+     "widthM": 24.68,
+     "eaves": {
+      "bagM": 16.36,
+      "skylineM": 17.48,
+      "useM": 17.48,
+      "why": "strip skyline 17.48 m (3DBAG 16.36)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 6,
+     "rows": 4,
+     "wall": "#be7a44",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#f9bc4f",
+   "#f9e368"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 237312",
+ "tokens": 0,
+ "seconds": 24
+}

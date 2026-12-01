@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {groundPaint} from '../../buildingRecipe/intent.ts';
 import {brickStripeBlocks, crownSpansAt, GABLE_STRIPE} from '../../buildingRecipe/brickStripes.ts';
 import {LOW_DORMER_ROOF, measuredFixes, type ReadPlot} from './reconcile.ts';
-import {patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
+import {normalisePatch, patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
 import type {AuthorAnswer} from './author.ts';
 import {dormersOnRoofCheck} from './selfCheck.ts';
 
@@ -105,4 +105,68 @@ test('cornice heavy over an entablature with consoles: scrolled console blocks u
   for (const p of plates) assert.ok(p.bottomM >= 14 - e.rise - 1e-6 && p.depthM === HEAVY_ENTABLATURE.plateDepthM);
   // Every accent stays inside the cornice band (the recipe throws otherwise).
   for (const a of heavy.accents!) assert.ok(a.bottomM >= heavy.bottomM - 1e-6 && a.bottomM + a.heightM <= heavy.bottomM + heavy.heightM + 1e-6 && a.leftM >= 0 && a.leftM + a.widthM <= 6.2 + 1e-6, a.id);
+});
+
+test('revise patch: a field written as fronts[k].<path> targets front k (hals-69-79 restage, 2026-12-02)', () => {
+  const p = normalisePatch({op: 'set', plot: 1, design: null, front: null, scope: 'front', field: 'fronts[0].dormerWindow', valueJson: '{"light":0.8}', why: ''} as never) as {field: string; front: number | null};
+  assert.equal(p.field, 'dormerWindow');
+  assert.equal(p.front, 0);
+  const q = normalisePatch({op: 'set', plot: 1, design: null, front: 2, scope: 'front', field: 'fronts[0].bays', valueJson: '3', why: ''} as never) as {field: string; front: number | null};
+  assert.equal(q.front, 2, 'an explicit front wins');
+  const r = normalisePatch({op: 'set', plot: 1, scope: 'front', field: 'dormerWindow.light', valueJson: '1', why: ''} as never) as {field: string; front: number | null};
+  assert.equal(r.field, 'dormerWindow.light');
+  assert.equal(r.front, null);
+});
+
+test('revise patches leave the window lane\'s measured front split, bayWidths and eaves alone unless they cite new evidence (schuyt-18-34 plot 1)', async () => {
+  const {applyPatches, describeForPatch, measuredOf} = await import('./comparePatch.ts');
+  const {designsFromIntent} = await import('./designs.ts');
+  const fs = await import('node:fs');
+  const fd = designsFromIntent(JSON.parse(fs.readFileSync(new URL('./fixtures/schuyt-18-34-measured-split.json', import.meta.url), 'utf8')));
+  const m = measuredOf(fd).get(0)!;
+  assert.equal(m.split, 4);
+  assert.deepEqual(m.bayWidthFronts, [3]);
+  assert.equal(m.eaves, true);
+  assert.match(describeForPatch(fd), /MEASURED .*plot 1: front split \(4 fronts/);
+  const shares = () => (designsOfPlot(fd1(), 0)).map(f => f.share);
+  let cur = fd;
+  const fd1 = () => cur;
+  const designsOfPlot = (x: typeof fd, i: number) => x.designs.find(d => d.id === x.plots[i].design)!.design!.fronts as unknown as {share: number; bays: number; bayWidths?: number[]; storeyHeights: number[]}[];
+  const before = shares();
+  // What the 2026-12-02 revision pass sent (revise-p2.json) and its like: a re-split, equal shares, bays over measured
+  // bayWidths, a storey that lifts the eaves.
+  const patches = [
+    {op: 'split', plot: 1, houses: 4, why: 'four house fronts'},
+    {op: 'set', plot: 1, design: null, front: 0, scope: 'front', field: 'share', valueJson: '0.25', why: 'equal fronts'},
+    {op: 'set', plot: 1, design: null, front: 3, scope: 'front', field: 'bays', valueJson: '3', why: 'three windows'},
+    {op: 'set', plot: 1, design: null, front: 1, scope: 'front', field: 'storeyHeights', valueJson: '[4.5, 3.7, 3.7]', why: 'a taller ground storey'},
+    {op: 'set', plot: 1, design: null, front: 1, scope: 'front', field: 'balconies', valueJson: 'null', why: 'no balconies on the second front'},
+  ] as never[];
+  const r = applyPatches(fd, patches);
+  cur = r.fd;
+  const by = (k: number) => r.outcomes.find(o => o.patch === patches[k])!;
+  assert.deepEqual(patches.map((_, k) => by(k).applied), [false, false, false, false, true], JSON.stringify(r.outcomes.map(o => o.why)));
+  assert.match(by(0).why!, /measured/);
+  assert.match(by(3).why!, /eaves/);
+  assert.deepEqual(shares(), before);
+  assert.deepEqual(designsOfPlot(cur, 0)[3].bayWidths, [3.3, 2.68]);
+  // With new evidence the patch is weighed like any other.
+  const e = applyPatches(fd, [{op: 'set', plot: 1, design: null, front: 3, scope: 'front', field: 'bays', valueJson: '3', why: 'three windows', newEvidence: 'the strip shows a third window column at 15.2 m the measurement read as wall'} as never]);
+  assert.doesNotMatch(e.outcomes[0].why ?? '', /measured/);
+});
+
+test('author settlement: a shouldered gable scaled by the strip stays in the kit\'s ranges, a refused skyline scales nothing, a wide trading ground front keeps 8 bays (toussaint-53-71, lairesse-7-19)', async () => {
+  const {measuredCrown, settleRefusals, GROUND_FRONT_MAX_BAYS} = await import('./author.ts');
+  const plot = (skylineM: number, bagM: number) => ({crown: {widthM: 4, riseM: 4}, eaves: {skylineM, bagM, useM: bagM, why: ''}}) as never;
+  const crown = {gable: 'shouldered', shouldered: {shoulder: 0.3, rise: 3.6, flatTop: 0.9}};
+  // Skyline 13 m + 4 m crown over a 10 m line: 7 m measured, 1.8x: rise 6.5 would leave the kit's 0.3..5.
+  const r = measuredCrown(crown, [plot(13, 12)], 10, 3);
+  assert.deepEqual((r.crown as typeof crown).shouldered, {shoulder: 0.54, rise: 5, flatTop: 0.9});
+  // The same skyline 4 m over 3DBAG was refused for the eaves: the authored gable stands.
+  assert.equal(measuredCrown(crown, [plot(16, 12)], 10, 3).crown, crown);
+  const answer = {design: {fronts: [{bays: 10, doorBay: 9}]}, plots: [{n: 6}], grounds: {}} as never;
+  const s = settleRefusals(answer, ['house 061581: other ground floor needs a shopfront (or a historic groundFront)'], () => 6);
+  const g = (s.answer.grounds as Record<string, {groundFront: {bays: string[]}}>)['plain-6'].groundFront.bays;
+  assert.equal(g.length, GROUND_FRONT_MAX_BAYS);
+  assert.equal(g.indexOf('door'), GROUND_FRONT_MAX_BAYS - 1);
 });
