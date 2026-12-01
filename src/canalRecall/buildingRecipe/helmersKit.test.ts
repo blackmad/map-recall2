@@ -58,7 +58,7 @@ test('jamb blocks: count a jamb, evenly spaced, both sides; validation; drawn on
   const m = meshes(built.group, /^jamb-blocks\//);
   assert.equal(m.length, 1);
   assert.equal(m[0].userData.surface, 'stone');
-  assert.ok(m[0].geometry.getAttribute('position').count / 30 >= 3 * 3 * 2 * 2, 'three blocks a jamb on at least two storeys of three windows');
+  assert.ok(m[0].geometry.getAttribute('position').count / 6 >= 3 * 3 * 2 * 2, 'three blocks a jamb on at least two storeys of three windows (each block its front face, 6 vertices)');
   const without = await compileBuilding(house('helmers-1893-jamb-blocks', '0363100012157518', fr => { delete fr.jambBlocks; }), f);
   assert.equal(meshes(without.group, /^jamb-blocks/).length, 0);
 });
