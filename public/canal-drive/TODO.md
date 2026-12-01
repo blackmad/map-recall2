@@ -39,7 +39,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - David's 91 ms bases-baked, which the harness never reproduced;
       - a harness mode that rides from first paint.
   - **Next by ms a minute:**
-    - one `features-set` call is still unbounded when the whole resident set regroups (20–67 ms): slice the context loop or build the context index incrementally (the publish-wave split left this);
+    - `features-set` leftovers after the sliced regroup (see HISTORY): warm slices that overrun at 12–66 ms, rarely, in both arms, inside single small features (likely GC; confirm with a CDP trace); one sliced-diff frame of 5–12 ms after a large resident change (`changedBySegments` could split);
     - staging `__kit` over idle frames;
     - sub-marks in the game frame.
   - **Souterrains and stoops** (lane merged, see HISTORY): Koninginneweg 5–13 now draws its souterrains, stoop, street doors, white base and cornices, and flat roof. The judge passes every plot. It is held only on two kit gates: roof-under-crown 0.05 m on 162397, where the attic is squared to the chord; and a 0.04 m overhang at the 3.21 m eaves step between 159961 and 163144. A kit lane should loosen or fix those two gates.

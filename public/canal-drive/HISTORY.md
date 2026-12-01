@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## The full facade regroup is sliced (2026-12-01)
+
+- **Ranked cause:** the publish-wave split left one unbounded `features-set` call. It ran 20–67 ms when the whole resident set regrouped.
+- **Lane regroup-slice (808e13cd65 … fbcb0f4af4):**
+  - The call now only plans and merges. The resident diff, the context index (`BuildingContextIndex` `sliced`/`fill(deadline)`) and each group's neighbours run 3 ms a frame after it.
+  - Tiles are grouped ahead in the warm stage. `BakedCoarse.previewCovers` lets the baked gate's first plan find its tiles already grouped.
+  - Resident cells are counted per cell instead of rebuilt per call.
+  - The settle hold counts the job, and `hurryAtlas` finishes it.
+  - On by default as `?loadSlice=regroup`; `?loadSlice=ground,trees,publish` is the old default. Node tests keep the one-call path.
+- **Measured:** six interleaved pairs at David's pose on the final code. Largest regroup work in one frame fell from 23–38 ms to 3–6 ms. Frames with 16 ms or more of it fell from 2–5 a ride to 0. Regroup plus detail-regroup main-thread time fell about 30 %. Frame counts are inside the noise (ride ≥34: 629 → 571 summed), so no frame claim until David rides it.
+- **Tradeoff:** a rebuild caused by a regroup lands a few frames later. On a big arrival it can wait up to about 20 frames. Settled frames at Westerkerk and Oosterparkkerk (desktop and phone) show the same buildings.
+- **Tests:** `regroupSlice.test.ts` checks that the sliced result equals the one-call path, including interrupted calls and gate changes.
+
 ## The publish wave is split across frames (2026-12-01)
 
 - **Ranked cause:** features-set (10–26 ms) and tiles-publish (3–9 ms) ran in one frame. They were in 31 of David's 84 long load frames (37 %).
