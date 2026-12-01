@@ -26,7 +26,15 @@
         {
           "src": "whats-new/2026-12-01-roads-first-before.jpg",
           "alt": "One second after a jump to Ferdinand Bolstraat: only a flat map under the bike",
-          "caption": "Before"
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.55,
+              0.25,
+              0.45
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-01-roads-first-after.jpg",
