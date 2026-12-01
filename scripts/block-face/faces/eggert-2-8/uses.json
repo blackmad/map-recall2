@@ -1,0 +1,227 @@
+{
+ "street": "Eggertstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169014",
+   "addresses": [
+    "Eggertstraat 6",
+    "Eggertstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eggertstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000629840"
+    },
+    {
+     "address": "Eggertstraat 8",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 426,
+     "bagId": "0363010000629841"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1908174088,
+     "lngLat": [
+      4.8921362,
+      52.3737404
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012NN",
+      "addr:street": "Eggertstraat",
+      "amenity": "cafe",
+      "check_date": "2026-07-13",
+      "name": "'t Nieuwe Kafé",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.nieuwe-kafe.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11119002205,
+     "lngLat": [
+      4.892189,
+      52.3737445
+     ],
+     "tags": {
+      "amenity": "toilets",
+      "check_date": "2026-07-13"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169079",
+   "addresses": [
+    "Eggertstraat 2",
+    "Eggertstraat 4",
+    "Eggertstraat 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 12",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 3412,
+     "bagId": "0363010000614575"
+    },
+    {
+     "address": "Eggertstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 14,
+     "bagId": "0363010000629838"
+    },
+    {
+     "address": "Eggertstraat 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 14,
+     "bagId": "0363010000629839"
+    },
+    {
+     "address": "Gravenstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 14,
+     "bagId": "0363010000650337"
+    },
+    {
+     "address": "Gravenstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 15,
+     "bagId": "0363010000650341"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 143",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961580"
+    },
+    {
+     "address": "Eggertstraat 4A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 15,
+     "bagId": "0363010012091829"
+    },
+    {
+     "address": "Gravenstraat 17",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012091830"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 125",
+     "use": "winkelfunctie",
+     "areaM2": 15,
+     "bagId": "0363010000758517"
+    },
+    {
+     "address": "Gravenstraat 17A",
+     "use": "winkelfunctie",
+     "areaM2": 3,
+     "bagId": "0363010003761660"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722615,
+     "lngLat": [
+      4.8922526,
+      52.374164
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "contact:facebook": "https://www.facebook.com/DeDrieMonnikjes.TheThreeLittleMonks/",
+      "name": "De Drie Monnikjes",
+      "opening_hours": "Tu 11:00-18:00; Th-Sa 11:00-18:00",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721722707,
+     "lngLat": [
+      4.8923724,
+      52.3740779
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012NN",
+      "addr:street": "Eggertstraat",
+      "name": "Museumfoto",
+      "shop": "photo",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4672250949,
+     "lngLat": [
+      4.8916924,
+      52.3739231
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012NP",
+      "addr:street": "Dam",
+      "check_date": "2026-07-13",
+      "fee": "yes",
+      "name": "Nieuwe Kerk",
+      "name:de": "Neue Kirche",
+      "name:en": "New Church",
+      "name:es": "Iglesia Nueva",
+      "name:nl": "Nieuwe Kerk",
+      "name:ru": "Новая церковь",
+      "name:zh": "新教堂",
+      "opening_hours": "Mo-Su 10:00-17:00",
+      "payment:museumkaart": "yes",
+      "toilets:wheelchair": "yes",
+      "tourism": "museum",
+      "website": "https://www.nieuwekerk.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q1419675",
+      "wikimedia_commons": "Category:Nieuwe Kerk (Amsterdam)",
+      "wikipedia": "nl:Nieuwe Kerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

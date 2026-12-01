@@ -1,0 +1,147 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168261",
+   "addresses": [
+    "Nieuwendijk 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 186",
+     "use": "winkelfunctie",
+     "areaM2": 1194,
+     "bagId": "0363010003716761"
+    },
+    {
+     "address": "Nieuwendijk 186",
+     "use": "winkelfunctie",
+     "areaM2": 1021,
+     "bagId": "0363010012147980"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168265",
+   "addresses": [
+    "Nieuwendijk 182",
+    "Nieuwendijk 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 182",
+     "use": "winkelfunctie",
+     "areaM2": 2007,
+     "bagId": "0363010000752350"
+    },
+    {
+     "address": "Nieuwendijk 182",
+     "use": "winkelfunctie",
+     "areaM2": 97,
+     "bagId": "0363010011211027"
+    },
+    {
+     "address": "Nieuwendijk 184",
+     "use": "winkelfunctie",
+     "areaM2": 1910,
+     "bagId": "0363010011211028"
+    },
+    {
+     "address": "Nieuwendijk 182",
+     "use": "winkelfunctie",
+     "areaM2": 2002,
+     "bagId": "0363010012149197"
+    },
+    {
+     "address": "Sint Nicolaasstraat 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 6,
+     "bagId": "0363010012149201"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 467096042,
+     "lngLat": [
+      4.8938798,
+      52.3747988
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "182-184",
+      "addr:postcode": "1012MV",
+      "addr:street": "Nieuwendijk",
+      "brand": "Etos",
+      "brand:website": "https://www.etos.nl/",
+      "brand:wikidata": "Q2609459",
+      "brand:wikipedia": "nl:Etos",
+      "check_date": "2025-02-13",
+      "name": "Etos",
+      "opening_hours": "Mo-We,Fr 09:15-19:00; Th 09:15-21:00; Sa 09:15-18:30; Su 12:00-18:30",
+      "phone": "+31 20 626 7144",
+      "ref": "7763",
+      "shop": "chemist",
+      "website": "https://www.etos.nl/winkels/amsterdam/nieuwendijk-182-184-7763/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 792621134,
+     "lngLat": [
+      4.8939615,
+      52.3748659
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "182",
+      "addr:postcode": "1012MV",
+      "addr:street": "Nieuwendijk",
+      "brand": "Albert Heijn to go",
+      "brand:wikidata": "Q77971185",
+      "brand:wikipedia": "en:Albert Heijn",
+      "check_date": "2025-02-13",
+      "name": "Albert Heijn to go",
+      "official_name": "AH to go",
+      "opening_hours": "Mo-We 08:30-19:00; Th 08:30-21:00; Fr,Sa 08:30-19:00; Su 10:00-19:00",
+      "phone": "+31 20 623 6092",
+      "ref": "5614",
+      "shop": "convenience",
+      "website": "https://www.ah.nl/winkel/5614",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3458361064,
+     "lngLat": [
+      4.8940368,
+      52.3749285
+     ],
+     "tags": {
+      "name": "Amsterdam Cheese Company",
+      "shop": "cheese"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  }
+ ]
+}

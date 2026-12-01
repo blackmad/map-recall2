@@ -1,0 +1,203 @@
+{
+ "street": "Gravenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175421",
+   "addresses": [
+    "Gravenstraat 18",
+    "Gravenstraat 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 18",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000650338"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1886938076,
+     "lngLat": [
+      4.8921822,
+      52.3742929
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "email": "info@lanactinaamsterdam.nl",
+      "name": "La Cantina",
+      "phone": "+31 20 786 7211",
+      "website": "https://lacantinaamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 1886938082,
+     "lngLat": [
+      4.8923128,
+      52.3743114
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "amenity": "bar",
+      "name": "De Drie Fleschjes",
+      "opening_hours": "Mo-Sa 14:00-20:30; Su 15:00-19:00",
+      "phone": "+31 20 624 8443",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.dedriefleschjes.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175420",
+   "addresses": [
+    "Gravenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 14",
+     "use": "logiesfunctie",
+     "areaM2": 1635,
+     "bagId": "0363010000650336"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1886938081,
+     "lngLat": [
+      4.8924485,
+      52.3743295
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "12-16",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "brand": "Best Western",
+      "brand:wikidata": "Q830334",
+      "brand:wikipedia": "en:Best Western",
+      "name": "Dam Square Inn",
+      "operator": "Best Western",
+      "phone": "+31 20 623 3716",
+      "tourism": "hotel",
+      "website": "https://bestwesterndamsquareinn.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175422",
+   "addresses": [
+    "Gravenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012067228"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 717804018,
+     "lngLat": [
+      4.8925504,
+      52.3743377
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housename": "Amsterdam Seed Center",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "designation": "Cannabis Seed Shop",
+      "name": "Amsterdam Seed Center",
+      "shop": "cannabis",
+      "website": "https://www.amsterdamseedcenter.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721722559,
+     "lngLat": [
+      4.8925618,
+      52.3742135
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "amenity": "restaurant",
+      "name": "Dal Migliore",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 2721723327,
+     "lngLat": [
+      4.8926204,
+      52.3742317
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "name": "Barraka",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "street": "Damrak",
+ "seed": "0363100012179219",
+ "members": [
+  "0363100012168118",
+  "0363100012179219"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012168118 (face continues: 168115 168114 168117)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179219 (face continues: 179225 179227)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165687",
+   "reason": "frontage 45.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012167972",
+   "reason": "sightline to Damrak crosses 0363100012253910"
+  },
+  {
+   "pandId": "0363100012167973",
+   "reason": "frontage 59.6 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "frontage 63.5 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "frontage 62.3 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "frontage 60.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "frontage 61.4 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168051",
+   "reason": "frontage 74.3 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168119",
+   "reason": "frontage 76.3 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168120",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012168121",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012168258",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012168261",
+   "reason": "frontage 67.8 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168262",
+   "reason": "frontage 36.7 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168263",
+   "reason": "frontage 33.0 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168264",
+   "reason": "frontage 32.9 m from Damrak"
+  },
+  {
+   "pandId": "0363100012168265",
+   "reason": "frontage 67.3 m from Damrak"
+  },
+  {
+   "pandId": "0363100012169014",
+   "reason": "frontage 83.0 m from Damrak"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "frontage 88.6 m from Damrak"
+  },
+  {
+   "pandId": "0363100012169080",
+   "reason": "frontage 128.0 m from Damrak"
+  },
+  {
+   "pandId": "0363100012169215",
+   "reason": "frontage 63.9 m from Damrak"
+  },
+  {
+   "pandId": "0363100012170980",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175387",
+   "reason": "frontage 59.0 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175389",
+   "reason": "frontage 58.7 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175390",
+   "reason": "frontage 59.0 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175391",
+   "reason": "frontage 58.5 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175392",
+   "reason": "frontage 58.7 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175414",
+   "reason": "frontage 36.4 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175415",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "frontage 60.6 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175417",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175418",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175419",
+   "reason": "frontage 132.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175420",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175422",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175430",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175431",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175432",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175433",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175456",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012175457",
+   "reason": "frontage 99.3 m from Damrak"
+  },
+  {
+   "pandId": "0363100012175459",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012179184",
+   "reason": "frontage 38.2 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179186",
+   "reason": "frontage 35.7 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179187",
+   "reason": "frontage 44.5 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179188",
+   "reason": "frontage 32.7 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179189",
+   "reason": "frontage 40.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179190",
+   "reason": "frontage 36.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179191",
+   "reason": "frontage 32.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179193",
+   "reason": "sightline to Damrak crosses 0363100012179228"
+  },
+  {
+   "pandId": "0363100012179194",
+   "reason": "sightline to Damrak crosses 0363100012179193"
+  },
+  {
+   "pandId": "0363100012179220",
+   "reason": "sightline to Damrak crosses 0363100012179219"
+  },
+  {
+   "pandId": "0363100012179221",
+   "reason": "sightline to Damrak crosses 0363100012179219"
+  },
+  {
+   "pandId": "0363100012179222",
+   "reason": "sightline to Damrak crosses 0363100012179219"
+  },
+  {
+   "pandId": "0363100012179223",
+   "reason": "frontage 33.1 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179224",
+   "reason": "sightline to Damrak crosses 0363100012179219"
+  },
+  {
+   "pandId": "0363100012179226",
+   "reason": "frontage 65.5 m from Damrak"
+  },
+  {
+   "pandId": "0363100012179275",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012179276",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012179277",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012179280",
+   "reason": "no frontage on Damrak: No footprint edge faces Damrak"
+  },
+  {
+   "pandId": "0363100012252714",
+   "reason": "frontage 67.8 m from Damrak"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "sightline to Damrak crosses 0363100012168115"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168118",
+   "alongM": -10.66,
+   "widthM": 11.17,
+   "eavesM": 13.47,
+   "roofMaxM": 17.01,
+   "storeys3dbag": 0,
+   "builtYear": 1728,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179219",
+   "alongM": 0,
+   "widthM": 10.15,
+   "eavesM": 11.28,
+   "roofMaxM": 17.1,
+   "storeys3dbag": 0,
+   "builtYear": 1754,
+   "uncertainty": []
+  }
+ ]
+}

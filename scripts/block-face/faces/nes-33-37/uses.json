@@ -1,0 +1,105 @@
+{
+ "street": "Nes",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179136",
+   "addresses": [
+    "Nes 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 33-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000749383"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11296528669,
+     "lngLat": [
+      4.893735,
+      52.3717183
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Bar Jones",
+      "opening_hours": "Tu-Th 16:00-01:00; Fr,Sa 16:00-02:30",
+      "website": "https://www.barjones.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179135",
+   "addresses": [
+    "Nes 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 35-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000985034"
+    },
+    {
+     "address": "Nes 35-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 236,
+     "bagId": "0363010012118205"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179131",
+   "addresses": [
+    "Nes 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 37-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000951440"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250148,
+     "lngLat": [
+      4.8937139,
+      52.3716225
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1012KC",
+      "addr:street": "Nes",
+      "amenity": "bar",
+      "name": "Bubbles & Wine",
+      "opening_hours": "Mo-Sa 15:30-01:00; Su 14:00-21:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://bubblesandwine.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

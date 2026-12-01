@@ -1,0 +1,99 @@
+{
+ "street": "Grimburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168376",
+   "addresses": [
+    "Grimburgwal 13A",
+    "Grimburgwal 13B",
+    "Grimburgwal 13C",
+    "Grimburgwal 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grimburgwal 13A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001039744"
+    },
+    {
+     "address": "Grimburgwal 13B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001039745"
+    },
+    {
+     "address": "Grimburgwal 13C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001039746"
+    },
+    {
+     "address": "Grimburgwal 13D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001039747"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12189764272,
+     "lngLat": [
+      4.8937623,
+      52.369298
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "4"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168377",
+   "addresses": [
+    "Grimburgwal 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grimburgwal 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000650882"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105646891,
+     "lngLat": [
+      4.8938332,
+      52.3693
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "2",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  }
+ ]
+}

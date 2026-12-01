@@ -1,0 +1,107 @@
+{
+ "street": "Grimburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179478",
+   "addresses": [
+    "Grimburgwal 4",
+    "Grimburgwal 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grimburgwal 4",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011259292"
+    },
+    {
+     "address": "Grimburgwal 6",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011259293"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974758,
+     "lngLat": [
+      4.8935292,
+      52.3693922
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1012GA",
+      "addr:street": "Grimburgwal",
+      "amenity": "restaurant",
+      "check_date": "2025-08-24",
+      "name": "Eetcafé 't Gasthuys",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.gasthuys.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179477",
+   "addresses": [
+    "Grimburgwal 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grimburgwal 2-O",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000650869"
+    },
+    {
+     "address": "Grimburgwal 2-1",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000650870"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1886938107,
+     "lngLat": [
+      4.8934207,
+      52.3693052
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012GA",
+      "addr:street": "Grimburgwal",
+      "amenity": "cafe",
+      "cuisine": "pancake",
+      "name": "Pannenkoekenhuis Upstairs",
+      "opening_hours": "We-Sa 12:00-18:00, Su 12:00-17:00",
+      "reservation": "yes",
+      "website": "https://upstairspannenkoeken.nl",
+      "wheelchair": "no",
+      "wikimedia_commons": "Category:Upstairs Pannenkoekenhuis, Grimburgwal, Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

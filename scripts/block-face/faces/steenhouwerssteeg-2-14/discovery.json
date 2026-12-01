@@ -1,0 +1,455 @@
+{
+ "street": "Steenhouwerssteeg",
+ "seed": "0363100012180140",
+ "members": [
+  "0363100012180217",
+  "0363100012180140"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180217 (face continues: 180145 180144 180138)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180140 (face continues: 167916)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165129",
+   "reason": "frontage 81.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012165293",
+   "reason": "frontage 30.7 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012165369",
+   "reason": "frontage 80.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012165372",
+   "reason": "frontage 96.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167472",
+   "reason": "frontage 31.6 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167473",
+   "reason": "frontage 67.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167906",
+   "reason": "frontage 48.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167907",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167916"
+  },
+  {
+   "pandId": "0363100012167909",
+   "reason": "frontage 59.1 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167910",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167914"
+  },
+  {
+   "pandId": "0363100012167911",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167910"
+  },
+  {
+   "pandId": "0363100012167912",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167913",
+   "reason": "frontage 88.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167914",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167917",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167916"
+  },
+  {
+   "pandId": "0363100012167918",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167916"
+  },
+  {
+   "pandId": "0363100012167919",
+   "reason": "frontage 31.0 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167920",
+   "reason": "frontage 53.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167921",
+   "reason": "frontage 37.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167922",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167914"
+  },
+  {
+   "pandId": "0363100012168529",
+   "reason": "frontage 80.9 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012168531",
+   "reason": "frontage 94.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012168532",
+   "reason": "frontage 33.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171201",
+   "reason": "frontage 63.7 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171202",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171203",
+   "reason": "frontage 58.9 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171238",
+   "reason": "frontage 68.5 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171239",
+   "reason": "frontage 45.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171240",
+   "reason": "frontage 48.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012171241",
+   "reason": "frontage 42.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012178753",
+   "reason": "frontage 56.5 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012178825",
+   "reason": "frontage 74.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012178918",
+   "reason": "frontage 92.6 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012178922",
+   "reason": "frontage 112.1 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179125",
+   "reason": "frontage 62.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179126",
+   "reason": "frontage 50.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179127",
+   "reason": "frontage 61.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179128",
+   "reason": "frontage 68.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179130",
+   "reason": "frontage 75.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179131",
+   "reason": "frontage 52.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179132",
+   "reason": "frontage 49.6 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179133",
+   "reason": "frontage 45.1 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179134",
+   "reason": "frontage 32.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179135",
+   "reason": "frontage 60.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179136",
+   "reason": "frontage 57.5 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179137",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179138",
+   "reason": "frontage 62.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179139",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179140",
+   "reason": "frontage 46.5 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179141",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179174",
+   "reason": "frontage 66.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179175",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012167910"
+  },
+  {
+   "pandId": "0363100012179176",
+   "reason": "frontage 45.1 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179177",
+   "reason": "frontage 42.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179178",
+   "reason": "frontage 34.6 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179179",
+   "reason": "frontage 31.0 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179180",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179181",
+   "reason": "frontage 73.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179182",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179957",
+   "reason": "frontage 84.2 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012179958",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180032"
+  },
+  {
+   "pandId": "0363100012179959",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012179960",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180029"
+  },
+  {
+   "pandId": "0363100012180029",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180030"
+  },
+  {
+   "pandId": "0363100012180030",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180138"
+  },
+  {
+   "pandId": "0363100012180031",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180030"
+  },
+  {
+   "pandId": "0363100012180032",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180214"
+  },
+  {
+   "pandId": "0363100012180033",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180214"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180221"
+  },
+  {
+   "pandId": "0363100012180036",
+   "reason": "frontage 60.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180037",
+   "reason": "frontage 57.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180038",
+   "reason": "frontage 46.5 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180039",
+   "reason": "frontage 45.0 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180139",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180140"
+  },
+  {
+   "pandId": "0363100012180141",
+   "reason": "frontage 52.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180143",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180147",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180148",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180212",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180213",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180214",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180217"
+  },
+  {
+   "pandId": "0363100012180215",
+   "reason": "frontage 47.0 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180216",
+   "reason": "frontage 52.0 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180218",
+   "reason": "frontage 42.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180219",
+   "reason": "sightline to Steenhouwerssteeg crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180220",
+   "reason": "frontage 52.4 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180316",
+   "reason": "frontage 48.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180317",
+   "reason": "frontage 47.6 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180384",
+   "reason": "frontage 47.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180385",
+   "reason": "frontage 52.3 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012180386",
+   "reason": "frontage 33.0 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012243483",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012250980",
+   "reason": "frontage 86.8 m from Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012253948",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012254471",
+   "reason": "no frontage on Steenhouwerssteeg: No footprint edge faces Steenhouwerssteeg"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180217",
+   "alongM": -10.75,
+   "widthM": 17.12,
+   "eavesM": 4.55,
+   "roofMaxM": 9.34,
+   "storeys3dbag": 3,
+   "builtYear": 1803,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180140",
+   "alongM": 0,
+   "widthM": 4.38,
+   "eavesM": 4.14,
+   "roofMaxM": 4.32,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  }
+ ]
+}

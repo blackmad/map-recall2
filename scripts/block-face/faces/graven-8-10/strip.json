@@ -1,0 +1,93 @@
+{
+ "face": "graven-8-10",
+ "image": "staging/block-face/graven-8-10/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 396,
+ "height": 822,
+ "groundNAP": 1.756,
+ "heightM": 20.55,
+ "frame": {
+  "midRD": [
+   121323.8346875,
+   487494.84675
+  ],
+  "uRD": [
+   0.9904015621595553,
+   0.13821991778290252
+  ],
+  "nRD": [
+   0.13821991778290252,
+   -0.9904015621595553
+  ]
+ },
+ "x0M": -4.48,
+ "x1M": 5.42,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012175456",
+   "x0M": -4.48,
+   "x1M": -0.47,
+   "px": [
+    0,
+    161
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175457",
+   "x0M": -0.47,
+   "x1M": 5.42,
+   "px": [
+    161,
+    396
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-15": 0,
+  "2020-04-21": 0,
+  "2018-05-14": 0,
+  "2019-12-20": 0,
+  "2021-03-11": 0,
+  "2022-12-15": 0,
+  "2019-05-10": 0,
+  "2022-06-27": 0,
+  "2025-01-20": 0,
+  "2019-01-15": 0,
+  "2021-12-29": 0,
+  "2016-08-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012175456": [
+    "TMX7316010203-001659_pano_0000_000328 2020-04-21 0/5",
+    "TMX7316010203-000720_pano_0000_000096 2018-05-15 0/5",
+    "TMX7316010203-001659_pano_0000_000336 2020-04-21 0/5",
+    "TMX7316010203-000720_pano_0000_000097 2018-05-15 0/5",
+    "TMX7316010203-001659_pano_0000_000329 2020-04-21 0/5"
+   ],
+   "0363100012175457": [
+    "TMX7316010203-001659_pano_0000_000337 2020-04-21 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012175456",
+   "0363100012175457"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 175456, 175457"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

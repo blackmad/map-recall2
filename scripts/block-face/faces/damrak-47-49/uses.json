@@ -1,0 +1,124 @@
+{
+ "street": "Damrak",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179893",
+   "addresses": [
+    "Damrak 49",
+    "Damrak 49B",
+    "Damrak 49A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 49",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000635689"
+    },
+    {
+     "address": "Damrak 49B",
+     "use": "winkelfunctie",
+     "areaM2": 263,
+     "bagId": "0363010012085149"
+    },
+    {
+     "address": "Damrak 49B",
+     "use": "winkelfunctie",
+     "areaM2": 268,
+     "bagId": "0363010012064420"
+    },
+    {
+     "address": "Damrak 49A",
+     "use": "logiesfunctie",
+     "areaM2": 855,
+     "bagId": "0363010012064421"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212536386,
+     "lngLat": [
+      4.8956943,
+      52.3754262
+     ],
+     "tags": {
+      "name": "Popcult",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179635",
+   "addresses": [
+    "Damrak 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 47",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 285,
+     "bagId": "0363010001173314"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251147179,
+     "lngLat": [
+      4.8957562,
+      52.3754934
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "47-48",
+      "addr:postcode": "1012LL",
+      "addr:street": "Damrak",
+      "check_date": "2024-05-10",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Hotel Manofa",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.manofa-hotel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721772804,
+     "lngLat": [
+      4.8957493,
+      52.3754671
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1012LL",
+      "addr:street": "Damrak",
+      "amenity": "restaurant",
+      "name": "De Markies",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

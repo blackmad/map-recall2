@@ -1,0 +1,63 @@
+{
+ "street": "Dirk van Hasseltssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180244",
+   "addresses": [
+    "Dirk van Hasseltssteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk van Hasseltssteeg 1",
+     "use": "kantoorfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000624321"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180242",
+   "addresses": [
+    "Dirk van Hasseltssteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk van Hasseltssteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000977858"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772414,
+     "lngLat": [
+      4.8948493,
+      52.3758408
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012NE",
+      "addr:street": "Dirk van Hasseltssteeg",
+      "name": "Tibet Massage",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

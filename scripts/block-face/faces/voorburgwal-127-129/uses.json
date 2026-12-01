@@ -1,0 +1,113 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175576",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 127",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012076291"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175575",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 129",
+    "Nieuwezijds Voorburgwal 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 131",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966382"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 129",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012076292"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722580,
+     "lngLat": [
+      4.8914362,
+      52.3741326
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "127",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "note": "Geen naamsaanduiding",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721722582,
+     "lngLat": [
+      4.8913756,
+      52.3741212
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "old_name": "Marcel Barlag’s Eyedentity",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3117010421,
+     "lngLat": [
+      4.8912754,
+      52.3740644
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Het Koffie Cultuur Centrum",
+      "opening_hours": "Mo-Su 10:00-17:00",
+      "phone": "+31 20 627 7599",
+      "shop": "coffee",
+      "website": "https://www.hetkoffiecultuurcentrum.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  }
+ ]
+}

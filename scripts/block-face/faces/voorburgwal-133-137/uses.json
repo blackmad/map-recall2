@@ -1,0 +1,173 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175579",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 133",
+    "Nieuwezijds Voorburgwal 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 133",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000758534"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 135",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000758537"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722582,
+     "lngLat": [
+      4.8913756,
+      52.3741212
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "old_name": "Marcel Barlag’s Eyedentity",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 3117010421,
+     "lngLat": [
+      4.8912754,
+      52.3740644
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Het Koffie Cultuur Centrum",
+      "opening_hours": "Mo-Su 10:00-17:00",
+      "phone": "+31 20 627 7599",
+      "shop": "coffee",
+      "website": "https://www.hetkoffiecultuurcentrum.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12299316687,
+     "lngLat": [
+      4.891222,
+      52.3740486
+     ],
+     "tags": {
+      "name": "Stefan Witjes",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175577",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 137",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000758540"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722611,
+     "lngLat": [
+      4.8910651,
+      52.3738946
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "check_date": "2026-02-18",
+      "check_date:currency:XBT": "2026-02-18",
+      "contact:facebook": "mellys.stroopwafels",
+      "contact:instagram": "mellys.stroopwafels",
+      "currency:XBT": "yes",
+      "email": "info@mellyscookiebar.nl",
+      "name": "Melly's Stroopwafels",
+      "opening_hours": "Mo-Su 09:00-19:00",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "no",
+      "phone": "+31 20 423 4797",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://mellysstroopwafels.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 3117006706,
+     "lngLat": [
+      4.8911471,
+      52.3739798
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137",
+      "addr:postcode": "1012RJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "cafe",
+      "check_date": "2026-02-18",
+      "check_date:currency:XBT": "2026-07-15",
+      "contact:email": "info@mellyscookiebar.nl",
+      "contact:facebook": "mellyscookiebar",
+      "contact:instagram": "mellyscookiebar",
+      "currency:XBT": "yes",
+      "name": "Melly's Cookie Bar",
+      "opening_hours": "Mo-Su 08:30-19:00",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "no",
+      "phone": "+31 20 423 4797",
+      "survey:date": "2024-02-18",
+      "website": "https://mellyscookiebar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

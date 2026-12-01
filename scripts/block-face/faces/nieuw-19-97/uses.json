@@ -1,0 +1,591 @@
+{
+ "street": "Nieuwe Nieuwstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179273",
+   "addresses": [
+    "Nieuwe Nieuwstraat 19A",
+    "Nieuwe Nieuwstraat 19D",
+    "Nieuwe Nieuwstraat 19C",
+    "Nieuwe Nieuwstraat 19B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000958139"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 19D",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000757294"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000958141"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000958140"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752358421,
+     "lngLat": [
+      4.893358,
+      52.3752832
+     ],
+     "tags": {
+      "amenity": "bicycle_rental",
+      "name": "Discount Bike Rental"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752358425,
+     "lngLat": [
+      4.8934781,
+      52.3752787
+     ],
+     "tags": {
+      "name": "Highland House",
+      "tourism": "apartment"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179272",
+   "addresses": [
+    "Nieuwe Nieuwstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000757301"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722753,
+     "lngLat": [
+      4.8932844,
+      52.3752677
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "amenity": "locker",
+      "locker": "luggage",
+      "name": "Luggage Depot",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13271939501,
+     "lngLat": [
+      4.8932859,
+      52.3752671
+     ],
+     "tags": {
+      "addr:housenumber": "21",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "name": "KILLACUTZ Records",
+      "opening_hours": "We-Mo 10:00-18:00; Tu 02:00-18:00",
+      "shop": "music",
+      "website": "https://killacutz.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179271",
+   "addresses": [
+    "Nieuwe Nieuwstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 23-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000757305"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179274",
+   "addresses": [
+    "Nieuwe Nieuwstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000757323"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722830,
+     "lngLat": [
+      4.8931375,
+      52.3752671
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "name": "Cannabis Seed Bank",
+      "shop": "growshop",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168330",
+   "addresses": [
+    "Nieuwe Nieuwstraat 27B",
+    "Nieuwe Nieuwstraat 27A",
+    "Nieuwe Nieuwstraat 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000945559"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000980971"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 27C",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000980972"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179571",
+   "addresses": [
+    "Nieuwe Nieuwstraat 29",
+    "Nieuwe Nieuwstraat 31",
+    "Nieuwe Nieuwstraat 33",
+    "Nieuwe Nieuwstraat 35",
+    "Nieuwe Nieuwstraat 37",
+    "Nieuwe Nieuwstraat 39",
+    "Nieuwe Nieuwstraat 41",
+    "Nieuwe Nieuwstraat 43",
+    "Nieuwe Nieuwstraat 45",
+    "Nieuwe Nieuwstraat 47",
+    "Nieuwe Nieuwstraat 49",
+    "Nieuwe Nieuwstraat 51",
+    "Nieuwe Nieuwstraat 53",
+    "Nieuwe Nieuwstraat 55",
+    "Nieuwe Nieuwstraat 57",
+    "Nieuwe Nieuwstraat 59",
+    "Nieuwe Nieuwstraat 61",
+    "Nieuwe Nieuwstraat 63",
+    "Nieuwe Nieuwstraat 65",
+    "Nieuwe Nieuwstraat 67",
+    "Nieuwe Nieuwstraat 69",
+    "Nieuwe Nieuwstraat 71",
+    "Nieuwe Nieuwstraat 73",
+    "Nieuwe Nieuwstraat 75",
+    "Nieuwe Nieuwstraat 77",
+    "Nieuwe Nieuwstraat 79",
+    "Nieuwe Nieuwstraat 81",
+    "Nieuwe Nieuwstraat 83",
+    "Nieuwe Nieuwstraat 85",
+    "Nieuwe Nieuwstraat 87",
+    "Nieuwe Nieuwstraat 89",
+    "Nieuwe Nieuwstraat 91",
+    "Nieuwe Nieuwstraat 93",
+    "Nieuwe Nieuwstraat 95",
+    "Nieuwe Nieuwstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000937551"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000937552"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000937553"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000937554"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000937555"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000937556"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000937557"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000937558"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000937559"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000937560"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000937562"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000937563"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000937564"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000937565"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000937567"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000937568"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000937569"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937570"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000937571"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000937572"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937573"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937574"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000937575"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937577"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000937578"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000937580"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000937581"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000937582"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000937583"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000937584"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000937585"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 85",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000937586"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 69",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000937587"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 47",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000937588"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 29",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000937589"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000937566"
+    }
+   ],
+   "units": 36,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722854,
+     "lngLat": [
+      4.8929465,
+      52.3752757
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "29",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "email": "support@watchme-amsterdam.com",
+      "name": "Watchme Amsterdam",
+      "opening_hours": "Tu-Fr 10:00-17:30; Sa 11:00-17:00",
+      "phone": "+31 6 81085752",
+      "shop": "watches",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://watchme-amsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721723074,
+     "lngLat": [
+      4.8927556,
+      52.3752749
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "email": "info@vitaminadviceshop.nl",
+      "name": "Vitamin Advice Shop",
+      "phone": "+31 20 427 4747",
+      "shop": "nutrition_supplements",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.vitaminadviceshop.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721723237,
+     "lngLat": [
+      4.8925941,
+      52.3752742
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "69",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "note": "Geen naamsaanduiding",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4492981870,
+     "lngLat": [
+      4.8924534,
+      52.3751984
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "argentinian;italian",
+      "name": "Casa del Toro",
+      "website": "https://casadeltoro.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752358430,
+     "lngLat": [
+      4.8925329,
+      52.3752457
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Casa del Toro"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

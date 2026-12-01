@@ -1,0 +1,78 @@
+{
+ "face": "jacobsz-22-30",
+ "image": "staging/block-face/jacobsz-22-30/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 559,
+ "height": 641,
+ "groundNAP": 1.012,
+ "heightM": 16.02,
+ "frame": {
+  "midRD": [
+   121448.08925,
+   487206.0589166667
+  ],
+  "uRD": [
+   -0.9511049293298516,
+   0.30886795464155536
+  ],
+  "nRD": [
+   0.30886795464155536,
+   0.9511049293298516
+  ]
+ },
+ "x0M": -7.42,
+ "x1M": 6.57,
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012167919",
+   "x0M": -7.42,
+   "x1M": -2.26,
+   "px": [
+    0,
+    206
+   ],
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167472",
+   "x0M": -2.26,
+   "x1M": 2.68,
+   "px": [
+    206,
+    403
+   ],
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179134",
+   "x0M": 2.68,
+   "x1M": 6.57,
+   "px": [
+    404,
+    560
+   ],
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {},
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012167919",
+   "0363100012167472",
+   "0363100012179134"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 167919, 167472, 179134"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

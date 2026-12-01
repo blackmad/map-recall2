@@ -1,0 +1,442 @@
+{
+ "street": "Langebrugsteeg",
+ "seed": "0363100012168319",
+ "members": [
+  "0363100012168319",
+  "0363100012175258",
+  "0363100012175259",
+  "0363100012168321",
+  "0363100012175260",
+  "0363100012168325",
+  "0363100012168378"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165109",
+   "reason": "frontage 67.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165686",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168320"
+  },
+  {
+   "pandId": "0363100012168195",
+   "reason": "frontage 76.4 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168196",
+   "reason": "frontage 64.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168200",
+   "reason": "frontage 71.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168201",
+   "reason": "frontage 95.3 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168288",
+   "reason": "frontage 52.3 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168289",
+   "reason": "frontage 63.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168322",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168321"
+  },
+  {
+   "pandId": "0363100012168323",
+   "reason": "frontage 87.4 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168324",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168378"
+  },
+  {
+   "pandId": "0363100012168326",
+   "reason": "frontage 69.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168327",
+   "reason": "frontage 59.7 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168346",
+   "reason": "frontage 105.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168347",
+   "reason": "frontage 72.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168348",
+   "reason": "no frontage on Langebrugsteeg: No footprint edge faces Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168349",
+   "reason": "frontage 51.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168350",
+   "reason": "frontage 58.7 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168375",
+   "reason": "frontage 33.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168376",
+   "reason": "frontage 35.7 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168377",
+   "reason": "frontage 39.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168380",
+   "reason": "frontage 31.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168381",
+   "reason": "frontage 40.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168383",
+   "reason": "frontage 62.2 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168384",
+   "reason": "frontage 40.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168462",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168378"
+  },
+  {
+   "pandId": "0363100012168463",
+   "reason": "frontage 89.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175266",
+   "reason": "frontage 54.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175267",
+   "reason": "frontage 57.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012167994",
+   "reason": "frontage 106.2 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168055",
+   "reason": "frontage 76.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168056",
+   "reason": "frontage 73.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168057",
+   "reason": "no frontage on Langebrugsteeg: No footprint edge faces Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168058",
+   "reason": "frontage 96.6 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168059",
+   "reason": "frontage 79.2 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168172",
+   "reason": "frontage 47.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175268",
+   "reason": "frontage 92.2 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175270",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168319"
+  },
+  {
+   "pandId": "0363100012175271",
+   "reason": "frontage 38.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175272",
+   "reason": "frontage 45.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175463",
+   "reason": "frontage 83.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175464",
+   "reason": "frontage 83.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175490",
+   "reason": "frontage 70.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175670",
+   "reason": "frontage 71.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175726",
+   "reason": "frontage 70.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175728",
+   "reason": "frontage 74.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012176765",
+   "reason": "frontage 88.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012176766",
+   "reason": "frontage 92.6 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012176770",
+   "reason": "frontage 78.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012176771",
+   "reason": "frontage 83.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179474",
+   "reason": "no frontage on Langebrugsteeg: No footprint edge faces Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179475",
+   "reason": "frontage 45.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179476",
+   "reason": "no frontage on Langebrugsteeg: No footprint edge faces Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179477",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012179474"
+  },
+  {
+   "pandId": "0363100012179478",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012179474"
+  },
+  {
+   "pandId": "0363100012179526",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012179474"
+  },
+  {
+   "pandId": "0363100012179528",
+   "reason": "frontage 55.3 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179529",
+   "reason": "frontage 67.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179530",
+   "reason": "no frontage on Langebrugsteeg: No footprint edge faces Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179531",
+   "reason": "no frontage on Langebrugsteeg: No footprint edge faces Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179532",
+   "reason": "frontage 63.3 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179533",
+   "reason": "frontage 42.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179534",
+   "reason": "frontage 49.4 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179535",
+   "reason": "frontage 30.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179536",
+   "reason": "frontage 46.2 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179540",
+   "reason": "frontage 71.0 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179542",
+   "reason": "frontage 85.1 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179543",
+   "reason": "frontage 74.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179544",
+   "reason": "frontage 78.3 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179545",
+   "reason": "frontage 82.3 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012179546",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168382"
+  },
+  {
+   "pandId": "0363100012185506",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168382"
+  },
+  {
+   "pandId": "0363100012253950",
+   "reason": "sightline to Langebrugsteeg crosses 0363100012168319"
+  },
+  {
+   "pandId": "0363100012253951",
+   "reason": "frontage 63.9 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012253961",
+   "reason": "frontage 54.4 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012253962",
+   "reason": "frontage 52.8 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175735",
+   "reason": "frontage 101.5 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012175738",
+   "reason": "frontage 99.6 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012253551",
+   "reason": "frontage 105.6 m from Langebrugsteeg"
+  },
+  {
+   "pandId": "0363100012168320",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175263",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175264",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175265",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168319",
+   "alongM": 0,
+   "widthM": 7.48,
+   "eavesM": 11.35,
+   "roofMaxM": 16.75,
+   "storeys3dbag": 0,
+   "builtYear": 1746,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175258",
+   "alongM": 5.74,
+   "widthM": 4,
+   "eavesM": 12.38,
+   "roofMaxM": 12.47,
+   "storeys3dbag": 4,
+   "builtYear": 1775,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175259",
+   "alongM": 9.74,
+   "widthM": 4,
+   "eavesM": 12.55,
+   "roofMaxM": 12.62,
+   "storeys3dbag": 0,
+   "builtYear": 1762,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168321",
+   "alongM": 13.78,
+   "widthM": 4.08,
+   "eavesM": 9.26,
+   "roofMaxM": 11.45,
+   "storeys3dbag": 3,
+   "builtYear": 1777,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175260",
+   "alongM": 17.79,
+   "widthM": 4.01,
+   "eavesM": 9.3,
+   "roofMaxM": 11.04,
+   "storeys3dbag": 0,
+   "builtYear": 1776,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168325",
+   "alongM": 23.17,
+   "widthM": 6.89,
+   "eavesM": 3.35,
+   "roofMaxM": 11.85,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168378",
+   "alongM": 29.16,
+   "widthM": 5.27,
+   "eavesM": 13.93,
+   "roofMaxM": 17.22,
+   "storeys3dbag": 5,
+   "builtYear": 1737,
+   "uncertainty": []
+  }
+ ]
+}

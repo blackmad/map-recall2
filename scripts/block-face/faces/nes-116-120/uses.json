@@ -1,0 +1,48 @@
+{
+ "street": "Nes",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179535",
+   "addresses": [
+    "Nes 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 120-H",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000749418"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168384",
+   "addresses": [
+    "Nes 116",
+    "Nes 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 116",
+     "use": "kantoorfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000749416"
+    },
+    {
+     "address": "Nes 118",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000749417"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

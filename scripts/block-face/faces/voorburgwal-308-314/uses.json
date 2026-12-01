@@ -1,0 +1,113 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179545",
+   "addresses": [
+    "Oudezijds Voorburgwal 310A",
+    "Oudezijds Voorburgwal 310B",
+    "Oudezijds Voorburgwal 310C",
+    "Oudezijds Voorburgwal 312",
+    "Oudezijds Voorburgwal 314"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 312",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000941677"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 310A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979396"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 310B",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000979397"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 310C",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000979399"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 314",
+     "use": "woonfunctie",
+     "areaM2": 360,
+     "bagId": "0363010000979400"
+    },
+    {
+     "address": "Kuiperssteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000979422"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105629072,
+     "lngLat": [
+      4.8942813,
+      52.3698658
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0053"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179527",
+   "addresses": [
+    "Oudezijds Voorburgwal 308"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 308",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000759793"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105645247,
+     "lngLat": [
+      4.8943501,
+      52.3701116
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "street": "Pieter Jacobszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167907",
+   "addresses": [
+    "Pieter Jacobszstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000775081"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167918",
+   "addresses": [
+    "Pieter Jacobszstraat 15A",
+    "Pieter Jacobszstraat 15B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000989170"
+    },
+    {
+     "address": "Pieter Jacobszstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000989171"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180139",
+   "addresses": [
+    "Pieter Jacobszstraat 17A",
+    "Pieter Jacobszstraat 17B",
+    "Pieter Jacobszstraat 19",
+    "Pieter Jacobszstraat 21A",
+    "Pieter Jacobszstraat 21B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001023653"
+    },
+    {
+     "address": "Pieter Jacobszstraat 21B",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010001023654"
+    },
+    {
+     "address": "Pieter Jacobszstraat 17A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001165484"
+    },
+    {
+     "address": "Pieter Jacobszstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001165519"
+    },
+    {
+     "address": "Pieter Jacobszstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001006721"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180033",
+   "addresses": [
+    "Pieter Jacobszstraat 23A",
+    "Pieter Jacobszstraat 23B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 23A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001023655"
+    },
+    {
+     "address": "Pieter Jacobszstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001023656"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10879528277,
+     "lngLat": [
+      4.8948216,
+      52.3716879
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012HL",
+      "addr:street": "Pieter Jacobszstraat",
+      "name": "Massagepraktijk RUST.",
+      "phone": "+31 6 15521518",
+      "shop": "massage",
+      "website": "https://www.rustmassage.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180032",
+   "addresses": [
+    "Pieter Jacobszstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000775093"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180031",
+   "addresses": [
+    "Pieter Jacobszstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001013449"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

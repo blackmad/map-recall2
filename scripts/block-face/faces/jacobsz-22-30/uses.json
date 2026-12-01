@@ -1,0 +1,78 @@
+{
+ "street": "Pieter Jacobszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167919",
+   "addresses": [
+    "Pieter Jacobszstraat 26",
+    "Pieter Jacobszstraat 28",
+    "Pieter Jacobszstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001171827"
+    },
+    {
+     "address": "Pieter Jacobszstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001171828"
+    },
+    {
+     "address": "Pieter Jacobszstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001171829"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167472",
+   "addresses": [
+    "Pieter Jacobszstraat 24A",
+    "Pieter Jacobszstraat 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010001025141"
+    },
+    {
+     "address": "Pieter Jacobszstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010001025142"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179134",
+   "addresses": [
+    "Pieter Jacobszstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775090"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

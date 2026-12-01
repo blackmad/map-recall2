@@ -1,0 +1,2109 @@
+{
+ "street": "Nieuwe Nieuwstraat",
+ "seed": "0363100012179273",
+ "members": [
+  "0363100012179273",
+  "0363100012179272",
+  "0363100012179271",
+  "0363100012179274",
+  "0363100012168330",
+  "0363100012179571"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012179265 7.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165687",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165051",
+   "reason": "frontage 129.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165052",
+   "reason": "frontage 51.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165053",
+   "reason": "frontage 59.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165054",
+   "reason": "frontage 141.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165055",
+   "reason": "frontage 132.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165087",
+   "reason": "frontage 116.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165088",
+   "reason": "frontage 125.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012165746",
+   "reason": "frontage 60.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167497",
+   "reason": "frontage 161.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167963",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167965",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167971",
+   "reason": "frontage 112.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167973",
+   "reason": "frontage 157.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167986",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012167987",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168027",
+   "reason": "frontage 122.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168032",
+   "reason": "frontage 68.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "frontage 117.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "frontage 133.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "frontage 152.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "frontage 139.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168051",
+   "reason": "frontage 118.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168113",
+   "reason": "frontage 169.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168114",
+   "reason": "frontage 162.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168115",
+   "reason": "frontage 168.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168117",
+   "reason": "frontage 126.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168118",
+   "reason": "frontage 144.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168119",
+   "reason": "frontage 109.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168120",
+   "reason": "frontage 46.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168121",
+   "reason": "frontage 49.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168258",
+   "reason": "frontage 43.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168259",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012168261",
+   "reason": "frontage 41.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168262",
+   "reason": "frontage 53.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168263",
+   "reason": "frontage 49.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168264",
+   "reason": "frontage 44.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168265",
+   "reason": "frontage 42.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168267",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179271"
+  },
+  {
+   "pandId": "0363100012168328",
+   "reason": "frontage 32.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168329",
+   "reason": "frontage 34.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168397",
+   "reason": "frontage 109.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168398",
+   "reason": "frontage 103.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168399",
+   "reason": "frontage 65.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168400",
+   "reason": "frontage 63.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168401",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168402",
+   "reason": "frontage 76.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168403",
+   "reason": "frontage 68.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168404",
+   "reason": "frontage 70.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168407",
+   "reason": "frontage 79.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168408",
+   "reason": "frontage 80.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168409",
+   "reason": "frontage 82.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168410",
+   "reason": "frontage 83.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168467",
+   "reason": "frontage 78.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168468",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168469",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168537",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168538",
+   "reason": "frontage 66.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168539",
+   "reason": "frontage 42.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168540",
+   "reason": "frontage 82.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168541",
+   "reason": "frontage 63.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012168542",
+   "reason": "frontage 63.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169014",
+   "reason": "frontage 154.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "frontage 124.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169080",
+   "reason": "frontage 54.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169081",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169082",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169084",
+   "reason": "frontage 30.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169143",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169144",
+   "reason": "frontage 92.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169145",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169146",
+   "reason": "frontage 101.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169147",
+   "reason": "frontage 98.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169148",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169149",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012169215",
+   "reason": "frontage 68.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170939",
+   "reason": "frontage 145.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170940",
+   "reason": "frontage 146.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170941",
+   "reason": "frontage 114.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170942",
+   "reason": "frontage 181.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170943",
+   "reason": "frontage 143.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170945",
+   "reason": "frontage 148.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170946",
+   "reason": "frontage 147.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170947",
+   "reason": "frontage 162.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170949",
+   "reason": "frontage 157.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170953",
+   "reason": "frontage 167.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170958",
+   "reason": "frontage 175.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170959",
+   "reason": "frontage 178.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170980",
+   "reason": "frontage 42.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170981",
+   "reason": "frontage 34.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170982",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170983",
+   "reason": "frontage 38.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170984",
+   "reason": "frontage 35.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170985",
+   "reason": "frontage 36.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170986",
+   "reason": "frontage 57.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170987",
+   "reason": "frontage 54.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170988",
+   "reason": "frontage 36.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170989",
+   "reason": "frontage 38.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170990",
+   "reason": "frontage 52.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170991",
+   "reason": "frontage 42.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170992",
+   "reason": "frontage 46.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170993",
+   "reason": "frontage 133.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170994",
+   "reason": "frontage 121.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170995",
+   "reason": "frontage 130.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170996",
+   "reason": "frontage 96.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012170997",
+   "reason": "frontage 100.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171000",
+   "reason": "frontage 139.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171001",
+   "reason": "frontage 160.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171026",
+   "reason": "frontage 150.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171027",
+   "reason": "frontage 153.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171028",
+   "reason": "frontage 104.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171029",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171030",
+   "reason": "frontage 114.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171031",
+   "reason": "frontage 129.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171032",
+   "reason": "frontage 111.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171033",
+   "reason": "frontage 168.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171065",
+   "reason": "frontage 140.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171067",
+   "reason": "frontage 140.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171068",
+   "reason": "frontage 140.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171794",
+   "reason": "frontage 193.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171799",
+   "reason": "frontage 196.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171952",
+   "reason": "frontage 188.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171953",
+   "reason": "frontage 187.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171954",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171955",
+   "reason": "frontage 85.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171956",
+   "reason": "frontage 109.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171957",
+   "reason": "frontage 108.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171958",
+   "reason": "frontage 96.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171959",
+   "reason": "frontage 98.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171960",
+   "reason": "frontage 64.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 78.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012172025",
+   "reason": "frontage 110.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012172038",
+   "reason": "frontage 141.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175107",
+   "reason": "frontage 58.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175108",
+   "reason": "frontage 90.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175109",
+   "reason": "frontage 76.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175110",
+   "reason": "frontage 81.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175111",
+   "reason": "frontage 72.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175112",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175113",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175114",
+   "reason": "frontage 76.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175115",
+   "reason": "frontage 80.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175116",
+   "reason": "frontage 68.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175117",
+   "reason": "frontage 45.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175118",
+   "reason": "frontage 48.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175119",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175120",
+   "reason": "frontage 72.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175121",
+   "reason": "frontage 46.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175122",
+   "reason": "frontage 115.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175123",
+   "reason": "frontage 103.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175124",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175125",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175126",
+   "reason": "frontage 115.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175127",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175128",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175173",
+   "reason": "frontage 91.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175174",
+   "reason": "frontage 104.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175175",
+   "reason": "frontage 106.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175176",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175177",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175178",
+   "reason": "frontage 104.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175179",
+   "reason": "frontage 106.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175180",
+   "reason": "frontage 111.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175181",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175182",
+   "reason": "frontage 87.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175183",
+   "reason": "frontage 83.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175184",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175185",
+   "reason": "frontage 74.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175186",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175187",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175188",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175189",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175190",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175191",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175192",
+   "reason": "frontage 117.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175193",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175194",
+   "reason": "frontage 64.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175195",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175196",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175233",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175234",
+   "reason": "frontage 64.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175235",
+   "reason": "frontage 50.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175236",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175237",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175238",
+   "reason": "frontage 99.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175239",
+   "reason": "frontage 108.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175240",
+   "reason": "frontage 72.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175244",
+   "reason": "frontage 159.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175245",
+   "reason": "frontage 157.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175247",
+   "reason": "frontage 155.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175248",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175249",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175251",
+   "reason": "frontage 142.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175279",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175280",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175281",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175282",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175283",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175284",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175285",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175286",
+   "reason": "frontage 159.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175287",
+   "reason": "frontage 138.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175288",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175289",
+   "reason": "frontage 157.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175388",
+   "reason": "frontage 187.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175389",
+   "reason": "frontage 184.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175390",
+   "reason": "frontage 175.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175391",
+   "reason": "frontage 178.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175392",
+   "reason": "frontage 163.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175414",
+   "reason": "frontage 188.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175415",
+   "reason": "frontage 118.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "frontage 142.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175417",
+   "reason": "frontage 83.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175418",
+   "reason": "frontage 81.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175419",
+   "reason": "frontage 71.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175420",
+   "reason": "frontage 90.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175421",
+   "reason": "frontage 100.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175422",
+   "reason": "frontage 98.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175423",
+   "reason": "frontage 83.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175424",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175425",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175426",
+   "reason": "frontage 73.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175427",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175428",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175429",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175430",
+   "reason": "frontage 117.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175431",
+   "reason": "frontage 117.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175432",
+   "reason": "frontage 121.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175433",
+   "reason": "frontage 119.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175456",
+   "reason": "frontage 92.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175457",
+   "reason": "frontage 90.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175458",
+   "reason": "frontage 105.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175459",
+   "reason": "frontage 30.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175460",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012175462",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012175460"
+  },
+  {
+   "pandId": "0363100012175496",
+   "reason": "frontage 124.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175567",
+   "reason": "frontage 128.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175568",
+   "reason": "frontage 132.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175569",
+   "reason": "frontage 116.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175573",
+   "reason": "frontage 163.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175575",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175576",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175577",
+   "reason": "frontage 172.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175578",
+   "reason": "frontage 177.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175579",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175580",
+   "reason": "frontage 187.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175581",
+   "reason": "frontage 165.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175582",
+   "reason": "frontage 164.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175583",
+   "reason": "frontage 166.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175584",
+   "reason": "frontage 162.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175746",
+   "reason": "frontage 135.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175747",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175815",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175817",
+   "reason": "frontage 73.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175819",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175820",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175821",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175824",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175825",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175826",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175828",
+   "reason": "frontage 100.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012175829",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012176224",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012178248",
+   "reason": "frontage 111.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012178315",
+   "reason": "frontage 103.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179033",
+   "reason": "frontage 185.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179039",
+   "reason": "frontage 168.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179040",
+   "reason": "frontage 180.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179043",
+   "reason": "frontage 170.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179044",
+   "reason": "frontage 198.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179184",
+   "reason": "frontage 109.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179185",
+   "reason": "frontage 116.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179186",
+   "reason": "frontage 94.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179187",
+   "reason": "frontage 120.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179188",
+   "reason": "frontage 106.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179189",
+   "reason": "frontage 121.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179190",
+   "reason": "frontage 122.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179191",
+   "reason": "frontage 123.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179192",
+   "reason": "frontage 112.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179193",
+   "reason": "frontage 125.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179194",
+   "reason": "frontage 124.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179219",
+   "reason": "frontage 128.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179220",
+   "reason": "frontage 133.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179221",
+   "reason": "frontage 131.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179222",
+   "reason": "frontage 130.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179223",
+   "reason": "frontage 129.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179224",
+   "reason": "frontage 134.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179225",
+   "reason": "frontage 140.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179226",
+   "reason": "frontage 110.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179227",
+   "reason": "frontage 137.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179228",
+   "reason": "frontage 128.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179235",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179237"
+  },
+  {
+   "pandId": "0363100012179236",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179238"
+  },
+  {
+   "pandId": "0363100012179264",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179265"
+  },
+  {
+   "pandId": "0363100012179266",
+   "reason": "frontage 35.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179267",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179283"
+  },
+  {
+   "pandId": "0363100012179268",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179233"
+  },
+  {
+   "pandId": "0363100012179269",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179270",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179264"
+  },
+  {
+   "pandId": "0363100012179275",
+   "reason": "frontage 41.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179276",
+   "reason": "frontage 52.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179277",
+   "reason": "frontage 41.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179278",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179279",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179280",
+   "reason": "frontage 42.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179281",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012168266"
+  },
+  {
+   "pandId": "0363100012179282",
+   "reason": "frontage 41.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179284",
+   "reason": "frontage 70.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179285",
+   "reason": "frontage 48.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179286",
+   "reason": "frontage 118.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179309",
+   "reason": "frontage 121.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179310",
+   "reason": "frontage 73.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179311",
+   "reason": "frontage 80.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179312",
+   "reason": "frontage 87.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179313",
+   "reason": "frontage 71.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179314",
+   "reason": "frontage 71.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179315",
+   "reason": "frontage 60.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179316",
+   "reason": "frontage 63.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179319",
+   "reason": "frontage 51.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179320",
+   "reason": "frontage 69.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179321",
+   "reason": "frontage 70.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179322",
+   "reason": "frontage 49.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179323",
+   "reason": "frontage 49.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179324",
+   "reason": "frontage 50.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179325",
+   "reason": "frontage 50.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179326",
+   "reason": "frontage 51.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179349",
+   "reason": "frontage 165.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179350",
+   "reason": "frontage 160.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179351",
+   "reason": "frontage 161.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179352",
+   "reason": "frontage 155.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179353",
+   "reason": "frontage 151.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179354",
+   "reason": "frontage 146.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179355",
+   "reason": "frontage 147.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179357",
+   "reason": "frontage 169.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179358",
+   "reason": "frontage 144.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179359",
+   "reason": "frontage 151.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179360",
+   "reason": "frontage 158.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179361",
+   "reason": "frontage 172.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179363",
+   "reason": "frontage 162.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179364",
+   "reason": "frontage 165.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179366",
+   "reason": "frontage 167.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179367",
+   "reason": "frontage 157.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179562",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012179565",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012179566",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179567",
+   "reason": "frontage 41.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179569",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012175460"
+  },
+  {
+   "pandId": "0363100012179572",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179581",
+   "reason": "frontage 193.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179584",
+   "reason": "frontage 190.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179585",
+   "reason": "frontage 185.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179586",
+   "reason": "frontage 181.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179587",
+   "reason": "frontage 174.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179595",
+   "reason": "frontage 176.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179596",
+   "reason": "frontage 162.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179597",
+   "reason": "frontage 165.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179598",
+   "reason": "frontage 169.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179599",
+   "reason": "frontage 173.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179635",
+   "reason": "frontage 57.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179636",
+   "reason": "frontage 66.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179637",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179704"
+  },
+  {
+   "pandId": "0363100012179638",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179703"
+  },
+  {
+   "pandId": "0363100012179639",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179703"
+  },
+  {
+   "pandId": "0363100012179640",
+   "reason": "frontage 30.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179701",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179637"
+  },
+  {
+   "pandId": "0363100012179702",
+   "reason": "frontage 31.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179704",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179705",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179706",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179707",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179708",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179705"
+  },
+  {
+   "pandId": "0363100012179709",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179710",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179704"
+  },
+  {
+   "pandId": "0363100012179711",
+   "reason": "frontage 30.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179712",
+   "reason": "frontage 33.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179713",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179703"
+  },
+  {
+   "pandId": "0363100012179714",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179891"
+  },
+  {
+   "pandId": "0363100012179715",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179891",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179892",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179893",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179894",
+   "reason": "frontage 87.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179961",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179962",
+   "reason": "frontage 114.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179963",
+   "reason": "frontage 112.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179964",
+   "reason": "frontage 112.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179965",
+   "reason": "frontage 111.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179966",
+   "reason": "frontage 111.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179967",
+   "reason": "frontage 105.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179968",
+   "reason": "frontage 115.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179969",
+   "reason": "frontage 106.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179970",
+   "reason": "frontage 103.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179971",
+   "reason": "frontage 104.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179972",
+   "reason": "frontage 108.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179973",
+   "reason": "frontage 107.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179974",
+   "reason": "frontage 107.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179975",
+   "reason": "frontage 108.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179976",
+   "reason": "frontage 96.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012179977",
+   "reason": "frontage 111.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180166",
+   "reason": "frontage 107.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180167",
+   "reason": "frontage 71.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180168",
+   "reason": "frontage 86.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180169",
+   "reason": "frontage 86.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180170",
+   "reason": "frontage 98.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180235",
+   "reason": "frontage 99.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180236",
+   "reason": "frontage 72.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180237",
+   "reason": "frontage 55.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180238",
+   "reason": "frontage 89.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180239",
+   "reason": "frontage 62.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180240",
+   "reason": "frontage 66.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180241",
+   "reason": "frontage 94.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180242",
+   "reason": "frontage 50.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180243",
+   "reason": "frontage 49.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180244",
+   "reason": "frontage 49.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180245",
+   "reason": "frontage 122.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180246",
+   "reason": "frontage 125.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180247",
+   "reason": "frontage 123.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180248",
+   "reason": "frontage 125.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180249",
+   "reason": "frontage 126.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180261",
+   "reason": "frontage 86.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180262",
+   "reason": "frontage 82.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180264",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180265",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180266",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180273",
+   "reason": "frontage 109.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180274",
+   "reason": "frontage 105.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180275",
+   "reason": "frontage 96.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180276",
+   "reason": "frontage 91.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180277",
+   "reason": "frontage 85.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180279",
+   "reason": "frontage 130.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180280",
+   "reason": "frontage 129.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180281",
+   "reason": "frontage 132.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180282",
+   "reason": "frontage 122.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180283",
+   "reason": "frontage 84.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180284",
+   "reason": "frontage 56.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180285",
+   "reason": "frontage 83.8 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180286",
+   "reason": "frontage 106.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180287",
+   "reason": "frontage 173.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180288",
+   "reason": "frontage 150.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180295",
+   "reason": "frontage 159.3 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180296",
+   "reason": "frontage 161.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180297",
+   "reason": "frontage 174.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180298",
+   "reason": "frontage 173.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180342",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180343",
+   "reason": "frontage 103.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180344",
+   "reason": "frontage 96.0 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180357",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180358",
+   "reason": "frontage 95.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180359",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180360",
+   "reason": "frontage 178.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180361",
+   "reason": "frontage 164.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180362",
+   "reason": "frontage 146.6 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180364",
+   "reason": "frontage 165.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180396",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180397",
+   "reason": "frontage 44.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180398",
+   "reason": "frontage 38.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180399",
+   "reason": "frontage 38.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180400",
+   "reason": "frontage 43.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180401",
+   "reason": "frontage 48.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180421",
+   "reason": "frontage 79.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180422",
+   "reason": "frontage 80.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180429",
+   "reason": "frontage 152.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180430",
+   "reason": "frontage 164.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180431",
+   "reason": "frontage 160.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180432",
+   "reason": "frontage 153.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180433",
+   "reason": "frontage 138.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180434",
+   "reason": "frontage 150.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180435",
+   "reason": "frontage 150.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012180436",
+   "reason": "frontage 81.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012240392",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012240393",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012246628",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012246977",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012252714",
+   "reason": "frontage 66.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253736",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012179234"
+  },
+  {
+   "pandId": "0363100012253841",
+   "reason": "frontage 125.9 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253843",
+   "reason": "frontage 30.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253861",
+   "reason": "frontage 170.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253870",
+   "reason": "frontage 42.5 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "frontage 157.7 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253914",
+   "reason": "frontage 183.4 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012253987",
+   "reason": "frontage 81.1 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012571549",
+   "reason": "frontage 108.2 m from Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012571550",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012571551",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100012571552",
+   "reason": "no frontage on Nieuwe Nieuwstraat: No footprint edge faces Nieuwe Nieuwstraat"
+  },
+  {
+   "pandId": "0363100100092535",
+   "reason": "sightline to Nieuwe Nieuwstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012165747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168268",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169083",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179229",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179231",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179232",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179233",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179234",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179237",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179238",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179564",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179703",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012179273",
+   "alongM": 0,
+   "widthM": 5.92,
+   "eavesM": 11.3,
+   "roofMaxM": 15.46,
+   "storeys3dbag": 4,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179272",
+   "alongM": 5.3,
+   "widthM": 4.68,
+   "eavesM": 10.76,
+   "roofMaxM": 14.05,
+   "storeys3dbag": 4,
+   "builtYear": 1829,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179271",
+   "alongM": 10.35,
+   "widthM": 5.42,
+   "eavesM": 10.91,
+   "roofMaxM": 15.56,
+   "storeys3dbag": 4,
+   "builtYear": 1821,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179274",
+   "alongM": 15.92,
+   "widthM": 5.73,
+   "eavesM": 12.53,
+   "roofMaxM": 15,
+   "storeys3dbag": 4,
+   "builtYear": 1789,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012168330",
+   "alongM": 21.26,
+   "widthM": 4.96,
+   "eavesM": 13.05,
+   "roofMaxM": 15.15,
+   "storeys3dbag": 4,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179571",
+   "alongM": 39.8,
+   "widthM": 32.12,
+   "eavesM": 11.39,
+   "roofMaxM": 20.6,
+   "storeys3dbag": 0,
+   "builtYear": 1991,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

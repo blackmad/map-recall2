@@ -1,0 +1,83 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168050",
+   "addresses": [
+    "Nieuwendijk 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 206",
+     "use": "winkelfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000752363"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11893126339,
+     "lngLat": [
+      4.8930204,
+      52.3740356
+     ],
+     "tags": {
+      "name": "Louisa",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168048",
+   "addresses": [
+    "Nieuwendijk 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 204",
+     "use": "winkelfunctie",
+     "areaM2": 352,
+     "bagId": "0363010000752362"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361056,
+     "lngLat": [
+      4.8930618,
+      52.3740791
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "204",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "brand": "Manfield",
+      "brand:wikidata": "Q58328872",
+      "brand:wikipedia": "nl:Manfield schoenen",
+      "name": "Manfield",
+      "opening_hours": "Mo,Su 11:00-19:00; Tu-We,Fr-Sa 10:00-19:00; Th 10:00-21:00",
+      "phone": "+31 20 423 1350",
+      "shop": "shoes",
+      "website": "https://www.manfield.com/winkels/manfield-amsterdam-nieuwendijk-204/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

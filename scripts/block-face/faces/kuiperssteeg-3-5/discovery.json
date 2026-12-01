@@ -1,0 +1,399 @@
+{
+ "street": "Kuiperssteeg",
+ "seed": "0363100012179543",
+ "members": [
+  "0363100012179543",
+  "0363100012179544"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179543 (face continues: 179540)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179544 (face continues: 179545)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165130",
+   "reason": "frontage 81.5 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168319",
+   "reason": "frontage 76.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168320",
+   "reason": "frontage 74.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168321",
+   "reason": "frontage 63.8 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168322",
+   "reason": "frontage 61.6 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168323",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168324",
+   "reason": "frontage 42.8 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168325",
+   "reason": "frontage 52.5 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168326",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168383"
+  },
+  {
+   "pandId": "0363100012168327",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168383"
+  },
+  {
+   "pandId": "0363100012168375",
+   "reason": "frontage 32.2 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168376",
+   "reason": "frontage 53.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168377",
+   "reason": "frontage 55.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168378",
+   "reason": "frontage 57.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168379",
+   "reason": "frontage 32.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168380",
+   "reason": "frontage 47.7 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168381",
+   "reason": "frontage 51.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168382",
+   "reason": "frontage 51.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168384",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168383"
+  },
+  {
+   "pandId": "0363100012168462",
+   "reason": "frontage 50.5 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168463",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168383"
+  },
+  {
+   "pandId": "0363100012168464",
+   "reason": "frontage 57.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168465",
+   "reason": "frontage 31.2 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168466",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168525",
+   "reason": "frontage 69.2 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168526",
+   "reason": "frontage 39.4 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168527",
+   "reason": "frontage 39.2 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168528",
+   "reason": "frontage 75.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168529",
+   "reason": "frontage 100.6 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175258",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175259",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175260",
+   "reason": "frontage 69.6 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175261",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175262",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175265",
+   "reason": "frontage 78.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175270",
+   "reason": "frontage 57.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175271",
+   "reason": "frontage 37.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012175272",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179122",
+   "reason": "frontage 58.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179123",
+   "reason": "frontage 58.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179124",
+   "reason": "frontage 49.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179474",
+   "reason": "frontage 68.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179475",
+   "reason": "frontage 55.5 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179476",
+   "reason": "frontage 74.4 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179477",
+   "reason": "frontage 67.6 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179478",
+   "reason": "frontage 66.8 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179526",
+   "reason": "frontage 75.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179527",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012179545"
+  },
+  {
+   "pandId": "0363100012179528",
+   "reason": "frontage 35.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179530",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012179529"
+  },
+  {
+   "pandId": "0363100012179531",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012179529"
+  },
+  {
+   "pandId": "0363100012179532",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012179529"
+  },
+  {
+   "pandId": "0363100012179533",
+   "reason": "frontage 41.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179534",
+   "reason": "frontage 31.7 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179535",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168384"
+  },
+  {
+   "pandId": "0363100012179537",
+   "reason": "frontage 33.6 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179538",
+   "reason": "frontage 35.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179539",
+   "reason": "frontage 35.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179541",
+   "reason": "frontage 31.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179542",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168383"
+  },
+  {
+   "pandId": "0363100012179546",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012179536"
+  },
+  {
+   "pandId": "0363100012179547",
+   "reason": "frontage 102.5 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179548",
+   "reason": "frontage 74.5 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179784",
+   "reason": "frontage 52.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179785",
+   "reason": "frontage 53.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179856",
+   "reason": "frontage 38.0 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179857",
+   "reason": "frontage 36.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179858",
+   "reason": "frontage 35.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179859",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179860",
+   "reason": "frontage 43.2 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179861",
+   "reason": "frontage 40.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179863",
+   "reason": "frontage 60.9 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179951",
+   "reason": "frontage 42.8 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179953",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179954",
+   "reason": "frontage 33.8 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012179955",
+   "reason": "frontage 35.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012180197",
+   "reason": "frontage 89.4 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012180205",
+   "reason": "frontage 85.1 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012180210",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012180211",
+   "reason": "frontage 44.3 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012185506",
+   "reason": "frontage 43.8 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 90.6 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012253950",
+   "reason": "frontage 63.4 m from Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012253951",
+   "reason": "sightline to Kuiperssteeg crosses 0363100012168383"
+  },
+  {
+   "pandId": "0363100012253961",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012253962",
+   "reason": "no frontage on Kuiperssteeg: No footprint edge faces Kuiperssteeg"
+  },
+  {
+   "pandId": "0363100012168383",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179529",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179536",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179543",
+   "alongM": 0,
+   "widthM": 6.07,
+   "eavesM": 14.35,
+   "roofMaxM": 18.81,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179544",
+   "alongM": 9.03,
+   "widthM": 12,
+   "eavesM": 11.97,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

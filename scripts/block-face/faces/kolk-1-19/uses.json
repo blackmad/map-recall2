@@ -1,0 +1,446 @@
+{
+ "street": "Nieuwezijds Kolk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179894",
+   "addresses": [
+    "Nieuwezijds Kolk 1A",
+    "Nieuwezijds Kolk 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 1A",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000756324"
+    },
+    {
+     "address": "Nieuwezijds Kolk 1B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000756325"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 359249111,
+     "lngLat": [
+      4.8951567,
+      52.3761636
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012PT",
+      "addr:street": "Kolksteeg",
+      "amenity": "pub",
+      "brewery": "various",
+      "contact:facebook": "https://facebook.com/BierproeflokaalIndeWildeman",
+      "contact:instagram": "https://www.instagram.com/indewildeman/",
+      "name": "In de Wildeman",
+      "opening_hours": "Mo-Th 12:00-00:00; Fr-Sa 12:00-01:00",
+      "phone": "+31 20 638 2348",
+      "website": "https://www.indewildeman.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180285",
+   "addresses": [
+    "Nieuwezijds Kolk 3",
+    "Nieuwezijds Kolk 5A",
+    "Nieuwezijds Kolk 5B",
+    "Nieuwezijds Kolk 5C",
+    "Nieuwezijds Kolk 7C",
+    "Nieuwezijds Kolk 7B",
+    "Nieuwezijds Kolk 7A",
+    "Nieuwezijds Kolk 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 3",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000953843"
+    },
+    {
+     "address": "Nieuwezijds Kolk 5A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000953844"
+    },
+    {
+     "address": "Nieuwezijds Kolk 5B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000953845"
+    },
+    {
+     "address": "Nieuwezijds Kolk 5C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000953846"
+    },
+    {
+     "address": "Nieuwezijds Kolk 7C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000953850"
+    },
+    {
+     "address": "Nieuwezijds Kolk 7B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000953851"
+    },
+    {
+     "address": "Nieuwezijds Kolk 7A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000953852"
+    },
+    {
+     "address": "Nieuwezijds Kolk 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000953853"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772005,
+     "lngLat": [
+      4.894934,
+      52.3761468
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "name": "Ava Thomas",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721773577,
+     "lngLat": [
+      4.8948459,
+      52.3761464
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "name": "La Colina",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180283",
+   "addresses": [
+    "Nieuwezijds Kolk 11",
+    "Nieuwezijds Kolk 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000953854"
+    },
+    {
+     "address": "Nieuwezijds Kolk 13",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000953855"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771226,
+     "lngLat": [
+      4.8947431,
+      52.376146
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "name": "Tandoori Bites",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165747",
+   "addresses": [
+    "Nieuwezijds Kolk 15",
+    "Nieuwezijds Kolk 17",
+    "Nieuwezijds Kolk 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 17",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1994,
+     "bagId": "0363010000953857"
+    },
+    {
+     "address": "Nieuwendijk 158A",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000979342"
+    },
+    {
+     "address": "Nieuwendijk 158B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000979343"
+    },
+    {
+     "address": "Nieuwendijk 158C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000979344"
+    },
+    {
+     "address": "Nieuwendijk 158D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979345"
+    },
+    {
+     "address": "Nieuwendijk 158E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000979346"
+    },
+    {
+     "address": "Dirk van Hasseltssteeg 9",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000979347"
+    },
+    {
+     "address": "Nieuwezijds Kolk 19",
+     "use": "logiesfunctie",
+     "areaM2": 7987,
+     "bagId": "0363010001166733"
+    },
+    {
+     "address": "Nieuwendijk 160",
+     "use": "winkelfunctie",
+     "areaM2": 568,
+     "bagId": "0363010001002086"
+    },
+    {
+     "address": "Nieuwendijk 154A",
+     "use": "winkelfunctie",
+     "areaM2": 1769,
+     "bagId": "0363010001002087"
+    },
+    {
+     "address": "Nieuwendijk 156A",
+     "use": "winkelfunctie",
+     "areaM2": 392,
+     "bagId": "0363010001002088"
+    },
+    {
+     "address": "Nieuwendijk 156B",
+     "use": "winkelfunctie",
+     "areaM2": 936,
+     "bagId": "0363010001002089"
+    },
+    {
+     "address": "Nieuwezijds Kolk 15",
+     "use": "sportfunctie",
+     "areaM2": 1743,
+     "bagId": "0363010001009066"
+    },
+    {
+     "address": "Nieuwendijk 154",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 3983,
+     "bagId": "0363010012572526"
+    },
+    {
+     "address": "Dirk van Hasseltssteeg 9-H",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012061038"
+    },
+    {
+     "address": "Nieuwezijds Kolk 15",
+     "use": "winkelfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012122790"
+    },
+    {
+     "address": "Nieuwezijds Kolk 19",
+     "use": "logiesfunctie",
+     "areaM2": 9425,
+     "bagId": "0363010012122791"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1894994043,
+     "lngLat": [
+      4.8947456,
+      52.3753742
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "hiking": "yes",
+      "information": "guidepost",
+      "name": "Nieuwendijk",
+      "note": "Information sign displays a QR code and short URL for this location on the IJdijken cycle & hiking route",
+      "note:url": "URL requires mobile User-Agent",
+      "tourism": "information",
+      "url": "http://onh.nl/ndijk",
+      "website": "http://www.ijdijkenroute.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721771441,
+     "lngLat": [
+      4.8945522,
+      52.3761452
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "cuisine": "barbecue",
+      "name": "Five Bells",
+      "opening_hours": "Su-Th 11:00-01:00; Fr-Sa 11:00-03:00",
+      "phone": "+31 20 638 6088",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://fivebellsamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3258052462,
+     "lngLat": [
+      4.8947476,
+      52.3754162
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "160",
+      "addr:postcode": "1012MS",
+      "addr:street": "Nieuwendijk",
+      "brand": "Kruidvat",
+      "brand:website": "https://www.kruidvat.nl",
+      "brand:wikidata": "Q2226366",
+      "brand:wikipedia": "nl:Kruidvat",
+      "name": "Kruidvat",
+      "opening_hours": "Mo 12:00-19:00; Tu-We,Fr 10:00-19:00; Th 10:00-20:00; Sa 10:00-19:00; Su 12:00-19:00; PH off",
+      "operator": "Kruidvat",
+      "ref": "7076",
+      "shop": "chemist",
+      "source": "AS Watson BNL",
+      "website": "https://www.kruidvat.nl/store/drogisterij-kruidvat-7076",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3258052465,
+     "lngLat": [
+      4.8947966,
+      52.3755065
+     ],
+     "tags": {
+      "brand": "New Yorker",
+      "brand:wikidata": "Q706421",
+      "brand:wikipedia": "en:New Yorker (clothing)",
+      "check_date": "2025-03-16",
+      "name": "New Yorker",
+      "opening_hours": "Mo 11:00-19:00; Tu-We 10:00-19:00; Th 10:00-21:00; Fr-Sa 10:00-20:00; Su 12:00-19:00",
+      "phone": "+31 20 623 9625",
+      "shop": "clothes",
+      "website": "https://www.newyorker.de/nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3833995606,
+     "lngLat": [
+      4.894514,
+      52.3761695
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "name": "Inntel Hotels Amsterdam Centre",
+      "name:nl": "Inntel Hotels Amsterdam Centre",
+      "phone": "+31 20 530 1818",
+      "tourism": "hotel",
+      "website": "https://www.inntelhotelsamsterdamcentre.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

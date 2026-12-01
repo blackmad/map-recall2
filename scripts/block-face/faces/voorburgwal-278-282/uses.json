@@ -1,0 +1,127 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168531",
+   "addresses": [
+    "Oudezijds Voorburgwal 282A",
+    "Oudezijds Voorburgwal 282B",
+    "Oudezijds Voorburgwal 282C",
+    "Oudezijds Voorburgwal 282D",
+    "Oudezijds Voorburgwal 282E",
+    "Oudezijds Voorburgwal 282F",
+    "Oudezijds Voorburgwal 282G",
+    "Oudezijds Voorburgwal 282H",
+    "Oudezijds Voorburgwal 282"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 282A",
+     "use": "kantoorfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012092403"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282B",
+     "use": "kantoorfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012092404"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282C",
+     "use": "kantoorfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012092405"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282D",
+     "use": "kantoorfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012092406"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282E",
+     "use": "kantoorfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012092407"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282F",
+     "use": "kantoorfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012092408"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282G",
+     "use": "kantoorfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012092409"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282H",
+     "use": "kantoorfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012092410"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 282",
+     "use": "kantoorfunctie",
+     "areaM2": 1030,
+     "bagId": "0363010000759783"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167913",
+   "addresses": [
+    "Oudezijds Voorburgwal 280B",
+    "Oudezijds Voorburgwal 280C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 280B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000759781"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 280C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759782"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179957",
+   "addresses": [
+    "Oudezijds Voorburgwal 278",
+    "Oudezijds Voorburgwal 280A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 278",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000759779"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 280A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000759780"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

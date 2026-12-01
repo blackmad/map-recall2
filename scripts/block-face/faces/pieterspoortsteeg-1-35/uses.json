@@ -1,0 +1,345 @@
+{
+ "street": "Sint Pieterspoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179130",
+   "addresses": [
+    "Sint Pieterspoortsteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 41",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000828730"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1083659913,
+     "lngLat": [
+      4.8937076,
+      52.3715399
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1012KC",
+      "addr:street": "Nes",
+      "amenity": "restaurant",
+      "check_date": "2026-06-23",
+      "cuisine": "regional",
+      "name": "van Kerkwijk",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://www.caferestaurantvankerkwijk.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179128",
+   "addresses": [
+    "Sint Pieterspoortsteeg 3",
+    "Sint Pieterspoortsteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nes 39",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000944734"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001987467"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001987469"
+    },
+    {
+     "address": "Nes 39A",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012153011"
+    },
+    {
+     "address": "Nes 39B",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012153012"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179127",
+   "addresses": [
+    "Sint Pieterspoortsteeg 7",
+    "Sint Pieterspoortsteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000951399"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001015326"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179133",
+   "addresses": [
+    "Sint Pieterspoortsteeg 19",
+    "Sint Pieterspoortsteeg 21",
+    "Sint Pieterspoortsteeg 23A",
+    "Sint Pieterspoortsteeg 23B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 19",
+     "use": "kantoorfunctie",
+     "areaM2": 279,
+     "bagId": "0363010000817858"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 21",
+     "use": "kantoorfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000817859"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 23A",
+     "use": "kantoorfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000817860"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 23B",
+     "use": "kantoorfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000817861"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179126",
+   "addresses": [
+    "Sint Pieterspoortsteeg 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 25-H",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000817862"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179132",
+   "addresses": [
+    "Sint Pieterspoortsteeg 27A",
+    "Sint Pieterspoortsteeg 27B",
+    "Sint Pieterspoortsteeg 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 27A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001024121"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 27B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001024122"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 27C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001024123"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167906",
+   "addresses": [
+    "Sint Pieterspoortsteeg 29",
+    "Sint Pieterspoortsteeg 29A",
+    "Sint Pieterspoortsteeg 29B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012171866"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 29A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012171867"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 29B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012171868"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250049,
+     "lngLat": [
+      4.894502,
+      52.3714084
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1012HM",
+      "addr:street": "Sint Pieterspoortsteeg",
+      "amenity": "bar",
+      "facebook": "https://www.facebook.com/Cafedebuurvrouw",
+      "name": "De Buurvrouw",
+      "opening_hours": "Su-Th 22:00-03:00; Fr-Sa 22:00-04:00",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://debuurvrouw.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167920",
+   "addresses": [
+    "Sint Pieterspoortsteeg 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 31",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010003702353"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180141",
+   "addresses": [
+    "Sint Pieterspoortsteeg 33A",
+    "Sint Pieterspoortsteeg 33B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Pieterspoortsteeg 33A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000958051"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 33B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000958052"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6557446871,
+     "lngLat": [
+      4.8946432,
+      52.3713859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1012HM",
+      "addr:street": "Sint Pieterspoortsteeg",
+      "amenity": "theatre",
+      "name": "Torpedo Theater",
+      "website": "https://www.torpedotheater.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180220",
+   "addresses": [
+    "Sint Pieterspoortsteeg 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 272",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000664917"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 272",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012568428"
+    },
+    {
+     "address": "Sint Pieterspoortsteeg 35-H",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010012568429"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

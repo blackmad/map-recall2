@@ -1,0 +1,323 @@
+{
+ "street": "Gravenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175428",
+   "addresses": [
+    "Gravenstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 30",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000650352"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722863,
+     "lngLat": [
+      4.8917388,
+      52.374273
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "name": "Rainbow",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175429",
+   "addresses": [
+    "Gravenstraat 28",
+    "Gravenstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 28",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000650351"
+    },
+    {
+     "address": "Gravenstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012593569"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175427",
+   "addresses": [
+    "Gravenstraat 26",
+    "Gravenstraat 28",
+    "Gravenstraat 66",
+    "Gravenstraat 68",
+    "Gravenstraat 70",
+    "Gravenstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000650349"
+    },
+    {
+     "address": "Gravenstraat 28",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000650351"
+    },
+    {
+     "address": "Gravenstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012593568"
+    },
+    {
+     "address": "Gravenstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012593569"
+    },
+    {
+     "address": "Gravenstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012593567"
+    },
+    {
+     "address": "Gravenstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012593566"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175424",
+   "addresses": [
+    "Gravenstraat 50",
+    "Gravenstraat 52",
+    "Gravenstraat 54",
+    "Gravenstraat 56",
+    "Gravenstraat 58",
+    "Gravenstraat 60",
+    "Gravenstraat 62",
+    "Gravenstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 50",
+     "use": "industriefunctie",
+     "areaM2": 122,
+     "bagId": "0363010000724623"
+    },
+    {
+     "address": "Gravenstraat 52",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000757997"
+    },
+    {
+     "address": "Gravenstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758018"
+    },
+    {
+     "address": "Gravenstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000758019"
+    },
+    {
+     "address": "Gravenstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000758020"
+    },
+    {
+     "address": "Gravenstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758021"
+    },
+    {
+     "address": "Gravenstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000758022"
+    },
+    {
+     "address": "Gravenstraat 64",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000758023"
+    },
+    {
+     "address": "Blaeustraat 5",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758024"
+    },
+    {
+     "address": "Blaeustraat 7",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000758025"
+    },
+    {
+     "address": "Blaeustraat 9",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758026"
+    },
+    {
+     "address": "Blaeustraat 11",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000758027"
+    },
+    {
+     "address": "Blaeustraat 13",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000758028"
+    },
+    {
+     "address": "Blaeustraat 15",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758029"
+    },
+    {
+     "address": "Blaeustraat 17",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758086"
+    },
+    {
+     "address": "Blaeustraat 19",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758087"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 364040518,
+     "lngLat": [
+      4.8919511,
+      52.3742998
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "amenity": "restaurant",
+      "name": "Eethuis Sie-Joe"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721722615,
+     "lngLat": [
+      4.8922526,
+      52.374164
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "contact:facebook": "https://www.facebook.com/DeDrieMonnikjes.TheThreeLittleMonks/",
+      "name": "De Drie Monnikjes",
+      "opening_hours": "Tu 11:00-18:00; Th-Sa 11:00-18:00",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 15.4
+    },
+    {
+     "type": "node",
+     "id": 2721723086,
+     "lngLat": [
+      4.8920615,
+      52.3743103
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "50",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "branch": "Amsterdam Center",
+      "brand": "Rejoes",
+      "brand:website": "https://rejoes.com/",
+      "brand:wikidata": "Q134722154",
+      "check_date": "2025-05-25",
+      "name": "Rejoes",
+      "opening_hours": "Mo 10:00-18:00; Tu-Sa 10:00-19:00; Su 11:00-18:00",
+      "second_hand": "only",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://rejoes.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752399165,
+     "lngLat": [
+      4.8918953,
+      52.3742928
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "St. Paul's"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

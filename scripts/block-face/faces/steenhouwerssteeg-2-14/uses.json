@@ -1,0 +1,73 @@
+{
+ "street": "Steenhouwerssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180217",
+   "addresses": [
+    "Steenhouwerssteeg 10",
+    "Steenhouwerssteeg 12",
+    "Steenhouwerssteeg 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Steenhouwerssteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000980318"
+    },
+    {
+     "address": "Steenhouwerssteeg 14",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012090487"
+    },
+    {
+     "address": "Steenhouwerssteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001010053"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180140",
+   "addresses": [
+    "Steenhouwerssteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Steenhouwerssteeg 2-H",
+     "use": "industriefunctie",
+     "areaM2": 22,
+     "bagId": "0363010000821471"
+    },
+    {
+     "address": "Steenhouwerssteeg 2-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000821472"
+    },
+    {
+     "address": "Steenhouwerssteeg 2-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000821473"
+    },
+    {
+     "address": "Steenhouwerssteeg 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012090485"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

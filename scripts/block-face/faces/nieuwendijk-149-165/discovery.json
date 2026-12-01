@@ -1,0 +1,575 @@
+{
+ "street": "Nieuwendijk",
+ "seed": "0363100012180401",
+ "members": [
+  "0363100012180401",
+  "0363100012180400",
+  "0363100012180399",
+  "0363100012179712",
+  "0363100012179711",
+  "0363100012179708",
+  "0363100012179706",
+  "0363100012179705",
+  "0363100012179704"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180401 (face continues: 165052)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179704 (face continues: 179703 179891)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170987",
+   "reason": "sightline to Nieuwendijk crosses 0363100012168264"
+  },
+  {
+   "pandId": "0363100012170990",
+   "reason": "sightline to Nieuwendijk crosses 0363100012170988"
+  },
+  {
+   "pandId": "0363100012171032",
+   "reason": "frontage 85.8 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012171954",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165053"
+  },
+  {
+   "pandId": "0363100012171955",
+   "reason": "sightline to Nieuwendijk crosses 0363100012180236"
+  },
+  {
+   "pandId": "0363100012171956",
+   "reason": "sightline to Nieuwendijk crosses 0363100012171957"
+  },
+  {
+   "pandId": "0363100012171957",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165087"
+  },
+  {
+   "pandId": "0363100012171958",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179976"
+  },
+  {
+   "pandId": "0363100012171959",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179976"
+  },
+  {
+   "pandId": "0363100012171960",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165053"
+  },
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 77.6 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012172025",
+   "reason": "sightline to Nieuwendijk crosses 0363100012171956"
+  },
+  {
+   "pandId": "0363100012178237",
+   "reason": "frontage 37.2 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012178248",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165087"
+  },
+  {
+   "pandId": "0363100012178309",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165055"
+  },
+  {
+   "pandId": "0363100012178310",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165055"
+  },
+  {
+   "pandId": "0363100012178311",
+   "reason": "sightline to Nieuwendijk crosses 0363100012178245"
+  },
+  {
+   "pandId": "0363100012178312",
+   "reason": "frontage 36.8 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012178313",
+   "reason": "frontage 32.0 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012178315",
+   "reason": "frontage 38.9 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012178316",
+   "reason": "frontage 41.9 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012178318",
+   "reason": "frontage 34.7 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012178319",
+   "reason": "sightline to Nieuwendijk crosses 0363100012178236"
+  },
+  {
+   "pandId": "0363100012179229",
+   "reason": "frontage 47.5 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179231",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179233",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179234",
+   "reason": "frontage 45.1 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179268",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179311",
+   "reason": "frontage 92.1 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179312",
+   "reason": "frontage 96.2 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179313",
+   "reason": "frontage 84.3 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179314",
+   "reason": "frontage 83.7 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179316",
+   "reason": "frontage 84.8 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179319",
+   "reason": "frontage 59.5 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179320",
+   "reason": "frontage 74.1 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179321",
+   "reason": "frontage 70.0 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179326",
+   "reason": "frontage 80.1 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179635",
+   "reason": "sightline to Nieuwendijk crosses 0363100012165052"
+  },
+  {
+   "pandId": "0363100012179636",
+   "reason": "frontage 32.3 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179637",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179706"
+  },
+  {
+   "pandId": "0363100012179638",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179703"
+  },
+  {
+   "pandId": "0363100012179639",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179703"
+  },
+  {
+   "pandId": "0363100012179640",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179704"
+  },
+  {
+   "pandId": "0363100012179701",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179637"
+  },
+  {
+   "pandId": "0363100012179702",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179705"
+  },
+  {
+   "pandId": "0363100012179707",
+   "reason": "frontage 30.6 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179709",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179714"
+  },
+  {
+   "pandId": "0363100012179710",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179705"
+  },
+  {
+   "pandId": "0363100012179713",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179703"
+  },
+  {
+   "pandId": "0363100012179715",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179714"
+  },
+  {
+   "pandId": "0363100012179892",
+   "reason": "frontage 31.6 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179893",
+   "reason": "frontage 31.4 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179894",
+   "reason": "frontage 30.4 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179961",
+   "reason": "frontage 43.1 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179962",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179963",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179964",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179965",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179966",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179967",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179969"
+  },
+  {
+   "pandId": "0363100012179968",
+   "reason": "frontage 32.9 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179969",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179972"
+  },
+  {
+   "pandId": "0363100012179970",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179971",
+   "reason": "frontage 33.4 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012179972",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179975"
+  },
+  {
+   "pandId": "0363100012179973",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179972"
+  },
+  {
+   "pandId": "0363100012179974",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179972"
+  },
+  {
+   "pandId": "0363100012180166",
+   "reason": "sightline to Nieuwendijk crosses 0363100012180286"
+  },
+  {
+   "pandId": "0363100012180168",
+   "reason": "sightline to Nieuwendijk crosses 0363100012180167"
+  },
+  {
+   "pandId": "0363100012180170",
+   "reason": "sightline to Nieuwendijk crosses 0363100012180169"
+  },
+  {
+   "pandId": "0363100012180238",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179976"
+  },
+  {
+   "pandId": "0363100012180241",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179976"
+  },
+  {
+   "pandId": "0363100012180242",
+   "reason": "sightline to Nieuwendijk crosses 0363100012170992"
+  },
+  {
+   "pandId": "0363100012180244",
+   "reason": "sightline to Nieuwendijk crosses 0363100012170992"
+  },
+  {
+   "pandId": "0363100012180245",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180246",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180247",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180248",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180249",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180279",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180280",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180282",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180283",
+   "reason": "frontage 46.5 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180284",
+   "reason": "sightline to Nieuwendijk crosses 0363100012180237"
+  },
+  {
+   "pandId": "0363100012180285",
+   "reason": "frontage 37.2 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180396",
+   "reason": "sightline to Nieuwendijk crosses 0363100012179714"
+  },
+  {
+   "pandId": "0363100012180397",
+   "reason": "frontage 34.7 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012180398",
+   "reason": "frontage 30.1 m from Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012253736",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012253841",
+   "reason": "no frontage on Nieuwendijk: No footprint edge faces Nieuwendijk"
+  },
+  {
+   "pandId": "0363100012165747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168265",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170941",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170991",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179230",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179282",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180167",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180169",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180235",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180237",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180240",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180243",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180401",
+   "alongM": 0,
+   "widthM": 4.27,
+   "eavesM": 11.04,
+   "roofMaxM": 14.07,
+   "storeys3dbag": 0,
+   "builtYear": 1702,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180400",
+   "alongM": 4.44,
+   "widthM": 4.53,
+   "eavesM": 13.91,
+   "roofMaxM": 16.67,
+   "storeys3dbag": 0,
+   "builtYear": 1691,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180399",
+   "alongM": 10.07,
+   "widthM": 6.75,
+   "eavesM": 12.13,
+   "roofMaxM": 19.78,
+   "storeys3dbag": 0,
+   "builtYear": 1695,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179712",
+   "alongM": 16.14,
+   "widthM": 5.46,
+   "eavesM": 12.09,
+   "roofMaxM": 14.33,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179711",
+   "alongM": 21.27,
+   "widthM": 4.85,
+   "eavesM": 12.75,
+   "roofMaxM": 13.96,
+   "storeys3dbag": 0,
+   "builtYear": 1982,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179708",
+   "alongM": 26.29,
+   "widthM": 5.24,
+   "eavesM": 12.5,
+   "roofMaxM": 14.64,
+   "storeys3dbag": 0,
+   "builtYear": 1755,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179706",
+   "alongM": 31.77,
+   "widthM": 5.61,
+   "eavesM": 12.41,
+   "roofMaxM": 16.34,
+   "storeys3dbag": 0,
+   "builtYear": 1649,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179705",
+   "alongM": 37.39,
+   "widthM": 5.67,
+   "eavesM": 14.1,
+   "roofMaxM": 15.3,
+   "storeys3dbag": 4,
+   "builtYear": 1839,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179704",
+   "alongM": 42.59,
+   "widthM": 4.73,
+   "eavesM": 15.55,
+   "roofMaxM": 15.61,
+   "storeys3dbag": 0,
+   "builtYear": 1730,
+   "uncertainty": []
+  }
+ ]
+}

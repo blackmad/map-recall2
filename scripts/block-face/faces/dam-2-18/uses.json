@@ -1,0 +1,374 @@
+{
+ "street": "Damstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167922",
+   "addresses": [
+    "Damstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 18",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 283,
+     "bagId": "0363010000614805"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249424,
+     "lngLat": [
+      4.8946257,
+      52.3721729
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/Restaurantdragoncity.nl/",
+      "cuisine": "chinese",
+      "name": "Dragon City",
+      "phone": "+31 20 623 1529",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.restaurantdragoncity.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167910",
+   "addresses": [
+    "Damstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 297,
+     "bagId": "0363010000614802"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167911",
+   "addresses": [
+    "Damstraat 14",
+    "Damstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 14",
+     "use": "winkelfunctie",
+     "areaM2": 301,
+     "bagId": "0363010001045048"
+    },
+    {
+     "address": "Damstraat 14A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001045049"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249320,
+     "lngLat": [
+      4.8944929,
+      52.3722263
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "name": "The Old Man",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.theoldman.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179180",
+   "addresses": [
+    "Damstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 12",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000614794"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249295,
+     "lngLat": [
+      4.8944339,
+      52.372253
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "name": "La Stego",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179179",
+   "addresses": [
+    "Damstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011266482"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249238,
+     "lngLat": [
+      4.8943899,
+      52.3722528
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/TheMexicanAmsterdam",
+      "contact:instagram": "https://instagram.com/themexicanamsterdam",
+      "cuisine": "mexican",
+      "name": "The Mexican",
+      "phone": "+31 20 330 3990",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.the-mexican.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179178",
+   "addresses": [
+    "Damstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 8",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010011266481"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250323,
+     "lngLat": [
+      4.8943309,
+      52.3722705
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "fast_food",
+      "name": "Chipsy King",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179175",
+   "addresses": [
+    "Damstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 6",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000614791"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 614686062,
+     "lngLat": [
+      4.8939788,
+      52.3722257
+     ],
+     "tags": {
+      "email": "info@rhohotel.com",
+      "name": "Rho Hotel",
+      "phone": "+31 20 6207371",
+      "tourism": "hotel",
+      "website": "https://www.rhohotel.com/",
+      "wheelchair": "limited",
+      "wheelchair:description": "Rezeption ist durch den Park Garage problemlos zu erreichen aber die Badezimmer sind nicht Rollstuhlgerecht ausgestattet. Sonst ist die Frühstückszimmer mühelos erreichen und das Personal sind sehr freundlich."
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724250275,
+     "lngLat": [
+      4.894272,
+      52.3722883
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "name": "Star Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179177",
+   "addresses": [
+    "Damstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 4",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000614789"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4474373131,
+     "lngLat": [
+      4.8942162,
+      52.3723233
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "pub",
+      "name": "café op de Dam",
+      "old_name": "Cafe de Dam, Louis Bar",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179140",
+   "addresses": [
+    "Damstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 2A",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000614787"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250062,
+     "lngLat": [
+      4.894154,
+      52.3723327
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2A",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

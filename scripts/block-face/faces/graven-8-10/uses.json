@@ -1,0 +1,146 @@
+{
+ "street": "Gravenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175456",
+   "addresses": [
+    "Gravenstraat 10A",
+    "Gravenstraat 10B",
+    "Gravenstraat 10C",
+    "Gravenstraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 10A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001988758"
+    },
+    {
+     "address": "Gravenstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001988759"
+    },
+    {
+     "address": "Gravenstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001988760"
+    },
+    {
+     "address": "Gravenstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001988761"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723327,
+     "lngLat": [
+      4.8926204,
+      52.3742317
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "name": "Barraka",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 5752399160,
+     "lngLat": [
+      4.89263,
+      52.3743038
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "De Nieuwe Pilserij"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175457",
+   "addresses": [
+    "Gravenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 331,
+     "bagId": "0363010000650332"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723083,
+     "lngLat": [
+      4.8927232,
+      52.3742322
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "amenity": "restaurant",
+      "cuisine": "pancake",
+      "name": "De Pannenkoekerij",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 2721723271,
+     "lngLat": [
+      4.8927076,
+      52.374313
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "name": "Tulashi",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

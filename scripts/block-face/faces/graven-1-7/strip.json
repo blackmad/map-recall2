@@ -1,0 +1,114 @@
+{
+ "face": "graven-1-7",
+ "image": "staging/block-face/graven-1-7/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1555,
+ "height": 921,
+ "groundNAP": 1.771,
+ "heightM": 23.03,
+ "frame": {
+  "midRD": [
+   121338.43546874999,
+   487490.674875
+  ],
+  "uRD": [
+   -0.999999604297864,
+   -0.0008896089676749845
+  ],
+  "nRD": [
+   -0.0008896089676749845,
+   0.999999604297864
+  ]
+ },
+ "x0M": -21.78,
+ "x1M": 17.08,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012168047",
+   "x0M": -21.78,
+   "x1M": -12.35,
+   "px": [
+    0,
+    377
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012168051",
+   "x0M": -12.38,
+   "x1M": -4.48,
+   "px": [
+    376,
+    692
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175431",
+   "x0M": 8.5,
+   "x1M": 12.7,
+   "px": [
+    1211,
+    1379
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175430",
+   "x0M": 12.7,
+   "x1M": 17.08,
+   "px": [
+    1379,
+    1554
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-21": 0,
+  "2018-05-15": 0,
+  "2018-05-14": 0,
+  "2019-12-20": 0,
+  "2021-03-11": 0,
+  "2022-12-15": 0,
+  "2019-05-10": 0,
+  "2022-06-27": 0,
+  "2025-01-20": 0,
+  "2019-01-15": 0,
+  "2021-12-29": 0,
+  "2016-08-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012168047": [
+    "TMX7316010203-000716_pano_0000_001531 2018-05-14 0/5",
+    "TMX7316010203-000716_pano_0000_001530 2018-05-14 0/5",
+    "TMX7316010203-000716_pano_0000_001529 2018-05-14 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012168047",
+   "0363100012168051",
+   "0363100012175431",
+   "0363100012175430"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "4 plot(s) have no panorama with a clear sight line: 168047, 168051, 175431, 175430"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

@@ -1,0 +1,117 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168268",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 67",
+     "use": "logiesfunctie",
+     "areaM2": 5602,
+     "bagId": "0363010003716772"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 237904893,
+     "lngLat": [
+      4.8929255,
+      52.3755058
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "67",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "check_date": "2025-09-20",
+      "name": "INK Hotel Amsterdam",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721773361,
+     "lngLat": [
+      4.8930753,
+      52.3756268
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63-H",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Verona",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179564",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 73",
+    "Nieuwezijds Voorburgwal 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 75",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000961571"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 73",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001024147"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723237,
+     "lngLat": [
+      4.8925941,
+      52.3752742
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "69",
+      "addr:postcode": "1012NG",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "note": "Geen naamsaanduiding",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179976",
+   "addresses": [
+    "Nieuwendijk 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 131",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 243,
+     "bagId": "0363010003702196"
+    },
+    {
+     "address": "Oudebrugsteeg 29A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012597857"
+    },
+    {
+     "address": "Oudebrugsteeg 29B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012597858"
+    },
+    {
+     "address": "Nieuwendijk 131",
+     "use": "winkelfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012597856"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771342,
+     "lngLat": [
+      4.8956284,
+      52.3760036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-11-13",
+      "name": "Glow Gallery",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180236",
+   "addresses": [
+    "Nieuwendijk 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 141",
+     "use": "winkelfunctie",
+     "areaM2": 1472,
+     "bagId": "0363010000752310"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11097128863,
+     "lngLat": [
+      4.8954803,
+      52.3758884
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2023-08-07",
+      "name": "Kingdom of sweets",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2023-08-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165053",
+   "addresses": [
+    "Nieuwendijk 143",
+    "Nieuwendijk 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 143",
+     "use": "winkelfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000752312"
+    },
+    {
+     "address": "Nieuwendijk 145",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000752317"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771379,
+     "lngLat": [
+      4.8953346,
+      52.3757799
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721771384,
+     "lngLat": [
+      4.8952908,
+      52.3757528
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "145",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "check_date": "2023-08-07",
+      "name": "De Vergulde Lantaarn",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4806984897,
+     "lngLat": [
+      4.8952219,
+      52.3756966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147",
+      "addr:postcode": "1012ME",
+      "addr:street": "Nieuwendijk",
+      "alt_name": "Dunkin' Donuts",
+      "amenity": "fast_food",
+      "brand": "Dunkin'",
+      "brand:wikidata": "Q847743",
+      "brand:wikipedia": "en:Dunkin' Donuts",
+      "cuisine": "donut;coffee_shop",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Dunkin'",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "outdoor_seating": "no",
+      "phone": "+31 88 377 8801",
+      "takeaway": "yes",
+      "website": "https://www.dunkin.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,637 @@
+{
+ "street": "Sint Nicolaasstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175459",
+   "addresses": [
+    "Sint Nicolaasstraat 50",
+    "Sint Nicolaasstraat 52",
+    "Sint Nicolaasstraat 54",
+    "Sint Nicolaasstraat 56",
+    "Sint Nicolaasstraat 58",
+    "Sint Nicolaasstraat 60",
+    "Sint Nicolaasstraat 62",
+    "Sint Nicolaasstraat 64",
+    "Sint Nicolaasstraat 66",
+    "Sint Nicolaasstraat 68",
+    "Sint Nicolaasstraat 70",
+    "Sint Nicolaasstraat 72",
+    "Sint Nicolaasstraat 74",
+    "Sint Nicolaasstraat 76",
+    "Sint Nicolaasstraat 78",
+    "Sint Nicolaasstraat 80",
+    "Sint Nicolaasstraat 82",
+    "Sint Nicolaasstraat 84",
+    "Sint Nicolaasstraat 88",
+    "Sint Nicolaasstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 87A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000758470"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 87C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758472"
+    },
+    {
+     "address": "Sint Geertruidensteeg 16",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817622"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 87F",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000758475"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 87D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000758473"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 87B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000758471"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 87E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000758474"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 89",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000758476"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 91",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000758480"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 93",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000758482"
+    },
+    {
+     "address": "Sint Nicolaasstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000817816"
+    },
+    {
+     "address": "Sint Nicolaasstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000817815"
+    },
+    {
+     "address": "Sint Nicolaasstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000817813"
+    },
+    {
+     "address": "Sint Nicolaasstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817812"
+    },
+    {
+     "address": "Sint Nicolaasstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000817814"
+    },
+    {
+     "address": "Sint Nicolaasstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000817811"
+    },
+    {
+     "address": "Sint Nicolaasstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817808"
+    },
+    {
+     "address": "Sint Nicolaasstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000817806"
+    },
+    {
+     "address": "Sint Nicolaasstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817804"
+    },
+    {
+     "address": "Sint Nicolaasstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000817810"
+    },
+    {
+     "address": "Sint Nicolaasstraat 68",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000817802"
+    },
+    {
+     "address": "Sint Nicolaasstraat 66",
+     "use": "kantoorfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000817800"
+    },
+    {
+     "address": "Sint Nicolaasstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000817798"
+    },
+    {
+     "address": "Sint Nicolaasstraat 50",
+     "use": "kantoorfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000817782"
+    },
+    {
+     "address": "Sint Nicolaasstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000817786"
+    },
+    {
+     "address": "Sint Nicolaasstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817794"
+    },
+    {
+     "address": "Sint Nicolaasstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817784"
+    },
+    {
+     "address": "Sint Nicolaasstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817788"
+    },
+    {
+     "address": "Sint Nicolaasstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000817796"
+    },
+    {
+     "address": "Sint Nicolaasstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000817792"
+    }
+   ],
+   "units": 30,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723103,
+     "lngLat": [
+      4.8924955,
+      52.3748963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "54",
+      "addr:postcode": "1012NK",
+      "addr:street": "Sint Nicolaasstraat",
+      "name": "Galerie Carolien O'Breen",
+      "opening_hours": "We-Fr 12:00-18:00; Sa 13:00-18:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "gallery",
+      "website": "https://carolineobreen.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721723333,
+     "lngLat": [
+      4.8921137,
+      52.3748947
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "91",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Donia travel",
+      "office": "travel_agent",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3117033741,
+     "lngLat": [
+      4.8920513,
+      52.3748541
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "name": "St George",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3117037032,
+     "lngLat": [
+      4.8921529,
+      52.3749624
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "89",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "bar",
+      "name": "Big Shots"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179569",
+   "addresses": [
+    "Sint Nicolaasstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 44-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000817775"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175462",
+   "addresses": [
+    "Sint Nicolaasstraat 40",
+    "Sint Nicolaasstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 40-H",
+     "use": "winkelfunctie",
+     "areaM2": 146,
+     "bagId": "0363010003716762"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179562",
+   "addresses": [
+    "Sint Nicolaasstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 38-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000950569"
+    },
+    {
+     "address": "Sint Geertruidensteeg 13",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012068336"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012246977",
+   "addresses": [
+    "Sint Nicolaasstraat 34",
+    "Sint Nicolaasstraat 36",
+    "Sint Nicolaasstraat 36A",
+    "Sint Nicolaasstraat 36B",
+    "Sint Nicolaasstraat 36C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 34",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000817765"
+    },
+    {
+     "address": "Sint Nicolaasstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000817767"
+    },
+    {
+     "address": "Sint Nicolaasstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012105058"
+    },
+    {
+     "address": "Sint Nicolaasstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012105059"
+    },
+    {
+     "address": "Sint Nicolaasstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012105060"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168259",
+   "addresses": [
+    "Sint Nicolaasstraat 32A",
+    "Sint Nicolaasstraat 32B",
+    "Sint Nicolaasstraat 32C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 32A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001041953"
+    },
+    {
+     "address": "Sint Nicolaasstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001041954"
+    },
+    {
+     "address": "Sint Nicolaasstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001041955"
+    },
+    {
+     "address": "Sint Nicolaasstraat 32A",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012078261"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100100092535",
+   "addresses": [
+    "Sint Nicolaasstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012078262"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179278",
+   "addresses": [
+    "Sint Nicolaasstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000817755"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722640,
+     "lngLat": [
+      4.8932147,
+      52.3749169
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1012NJ",
+      "addr:street": "Sint Nicolaasstraat",
+      "name": "Vilson Vasquez",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179279",
+   "addresses": [
+    "Sint Nicolaasstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 20-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000817751"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722640,
+     "lngLat": [
+      4.8932147,
+      52.3749169
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1012NJ",
+      "addr:street": "Sint Nicolaasstraat",
+      "name": "Vilson Vasquez",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179269",
+   "addresses": [
+    "Sint Nicolaasstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 18-H",
+     "use": "industriefunctie",
+     "areaM2": 36,
+     "bagId": "0363010000817748"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168267",
+   "addresses": [
+    "Sint Nicolaasstraat 16",
+    "Sint Nicolaasstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Geertruidensteeg 2",
+     "use": "winkelfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000817617"
+    },
+    {
+     "address": "Sint Nicolaasstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012118573"
+    },
+    {
+     "address": "Sint Nicolaasstraat 24",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012118574"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179270",
+   "addresses": [
+    "Sint Nicolaasstraat 12",
+    "Sint Nicolaasstraat 12A",
+    "Sint Nicolaasstraat 12D",
+    "Sint Nicolaasstraat 12E",
+    "Sint Nicolaasstraat 12C",
+    "Sint Nicolaasstraat 12B",
+    "Sint Nicolaasstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 12",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 259,
+     "bagId": "0363010000817741"
+    },
+    {
+     "address": "Sint Nicolaasstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000817742"
+    },
+    {
+     "address": "Sint Nicolaasstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012080531"
+    },
+    {
+     "address": "Sint Nicolaasstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012080532"
+    },
+    {
+     "address": "Sint Nicolaasstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012080533"
+    },
+    {
+     "address": "Sint Nicolaasstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012095900"
+    },
+    {
+     "address": "Sint Nicolaasstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012095899"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

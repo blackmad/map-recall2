@@ -1,0 +1,83 @@
+{
+ "street": "Pieter Jacobszdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167916",
+   "addresses": [
+    "Pieter Jacobszdwarsstraat 11B",
+    "Pieter Jacobszdwarsstraat 11C",
+    "Pieter Jacobszdwarsstraat 11A",
+    "Pieter Jacobszdwarsstraat 13",
+    "Pieter Jacobszdwarsstraat 15",
+    "Pieter Jacobszdwarsstraat 15A",
+    "Pieter Jacobszdwarsstraat 15B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszdwarsstraat 13",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000775075"
+    },
+    {
+     "address": "Pieter Jacobszdwarsstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001170286"
+    },
+    {
+     "address": "Pieter Jacobszdwarsstraat 11C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001170287"
+    },
+    {
+     "address": "Pieter Jacobszdwarsstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011211306"
+    },
+    {
+     "address": "Pieter Jacobszdwarsstraat 15",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 136,
+     "bagId": "0363010012113073"
+    },
+    {
+     "address": "Pieter Jacobszdwarsstraat 15A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012118558"
+    },
+    {
+     "address": "Pieter Jacobszdwarsstraat 15B",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012118559"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167917",
+   "addresses": [
+    "Pieter Jacobszdwarsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszdwarsstraat 17-H",
+     "use": "industriefunctie",
+     "areaM2": 27,
+     "bagId": "0363010000775076"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

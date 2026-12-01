@@ -1,0 +1,144 @@
+{
+ "face": "nicolaas-15-41",
+ "image": "staging/block-face/nicolaas-15-41/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2008,
+ "height": 678,
+ "groundNAP": 1.057,
+ "heightM": 16.96,
+ "frame": {
+  "midRD": [
+   121348.31472321428,
+   487564.8464285713
+  ],
+  "uRD": [
+   -0.9873068845482352,
+   -0.15882416605686214
+  ],
+  "nRD": [
+   -0.15882416605686214,
+   0.9873068845482352
+  ]
+ },
+ "x0M": -18.03,
+ "x1M": 32.17,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012179277",
+   "x0M": -18.03,
+   "x1M": -14.32,
+   "px": [
+    0,
+    148
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179275",
+   "x0M": -14.34,
+   "x1M": -10.68,
+   "px": [
+    148,
+    294
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179280",
+   "x0M": -10.68,
+   "x1M": -6.75,
+   "px": [
+    294,
+    451
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012170980",
+   "x0M": -6.75,
+   "x1M": -1.6,
+   "px": [
+    451,
+    657
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012168258",
+   "x0M": -1.6,
+   "x1M": 3.67,
+   "px": [
+    657,
+    868
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012168120",
+   "x0M": 3.67,
+   "x1M": 22.62,
+   "px": [
+    868,
+    1626
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012168121",
+   "x0M": 22.62,
+   "x1M": 32.17,
+   "px": [
+    1626,
+    2008
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2021-12-29": 0,
+  "2020-04-21": 0,
+  "2025-01-20": 0,
+  "2018-05-15": 0,
+  "2018-05-14": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012179275": [
+    "TMX7316010203-001659_pano_0000_000411 2020-04-21 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012179277",
+   "0363100012179275",
+   "0363100012179280",
+   "0363100012170980",
+   "0363100012168258",
+   "0363100012168120",
+   "0363100012168121"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "7 plot(s) have no panorama with a clear sight line: 179277, 179275, 179280, 170980, 168258, 168120, 168121"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

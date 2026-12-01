@@ -1,0 +1,132 @@
+{
+ "street": "Nieuwe Nieuwstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179237",
+   "addresses": [
+    "Nieuwe Nieuwstraat 32C",
+    "Nieuwe Nieuwstraat 32A",
+    "Nieuwe Nieuwstraat 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 32C",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000757333"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000757334"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000757335"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752358429,
+     "lngLat": [
+      4.8935905,
+      52.3753565
+     ],
+     "tags": {
+      "amenity": "cannabis",
+      "name": "El Guapo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179238",
+   "addresses": [
+    "Nieuwe Nieuwstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012078484"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003702424"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752358423,
+     "lngLat": [
+      4.8936537,
+      52.3753616
+     ],
+     "tags": {
+      "shop": "dry_cleaning"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179239",
+   "addresses": [
+    "Nieuwe Nieuwstraat 28A",
+    "Nieuwe Nieuwstraat 28B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001044609"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001044610"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752358432,
+     "lngLat": [
+      4.8937029,
+      52.3753631
+     ],
+     "tags": {
+      "amenity": "locker",
+      "locker": "luggage",
+      "name": "Lock"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

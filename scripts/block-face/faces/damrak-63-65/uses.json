@@ -1,0 +1,70 @@
+{
+ "street": "Damrak",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170990",
+   "addresses": [
+    "Damrak 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 65",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000614663"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723196,
+     "lngLat": [
+      4.8949489,
+      52.3748077
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65",
+      "addr:postcode": "1012LM",
+      "addr:street": "Damrak",
+      "name": "Royal Delft",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170988",
+   "addresses": [
+    "Damrak 63",
+    "Damrak 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 64",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977363"
+    },
+    {
+     "address": "Damrak 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 877,
+     "bagId": "0363010003713714"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

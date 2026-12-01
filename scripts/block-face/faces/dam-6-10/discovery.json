@@ -1,0 +1,295 @@
+{
+ "street": "Dam",
+ "seed": "0363100012175387",
+ "members": [
+  "0363100012175388",
+  "0363100012175387"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012167972 25.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167965",
+   "reason": "frontage 80.0 m from Dam"
+  },
+  {
+   "pandId": "0363100012167973",
+   "reason": "frontage 41.4 m from Dam"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "frontage 55.4 m from Dam"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "frontage 70.1 m from Dam"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "frontage 47.3 m from Dam"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "frontage 65.5 m from Dam"
+  },
+  {
+   "pandId": "0363100012168051",
+   "reason": "frontage 88.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012168114",
+   "reason": "frontage 52.5 m from Dam"
+  },
+  {
+   "pandId": "0363100012168115",
+   "reason": "frontage 35.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012168117",
+   "reason": "frontage 59.1 m from Dam"
+  },
+  {
+   "pandId": "0363100012168118",
+   "reason": "frontage 65.6 m from Dam"
+  },
+  {
+   "pandId": "0363100012168119",
+   "reason": "frontage 98.5 m from Dam"
+  },
+  {
+   "pandId": "0363100012168469",
+   "reason": "frontage 91.9 m from Dam"
+  },
+  {
+   "pandId": "0363100012169082",
+   "reason": "frontage 86.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012169215",
+   "reason": "frontage 94.0 m from Dam"
+  },
+  {
+   "pandId": "0363100012175389",
+   "reason": "sightline to Dam crosses 0363100012175387"
+  },
+  {
+   "pandId": "0363100012175390",
+   "reason": "sightline to Dam crosses 0363100012175387"
+  },
+  {
+   "pandId": "0363100012175391",
+   "reason": "sightline to Dam crosses 0363100012175387"
+  },
+  {
+   "pandId": "0363100012175392",
+   "reason": "sightline to Dam crosses 0363100012175387"
+  },
+  {
+   "pandId": "0363100012175414",
+   "reason": "sightline to Dam crosses 0363100012167972"
+  },
+  {
+   "pandId": "0363100012175415",
+   "reason": "frontage 75.1 m from Dam"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "frontage 53.2 m from Dam"
+  },
+  {
+   "pandId": "0363100012175420",
+   "reason": "frontage 79.2 m from Dam"
+  },
+  {
+   "pandId": "0363100012175421",
+   "reason": "frontage 78.1 m from Dam"
+  },
+  {
+   "pandId": "0363100012175422",
+   "reason": "frontage 84.0 m from Dam"
+  },
+  {
+   "pandId": "0363100012175424",
+   "reason": "frontage 80.0 m from Dam"
+  },
+  {
+   "pandId": "0363100012175425",
+   "reason": "frontage 79.3 m from Dam"
+  },
+  {
+   "pandId": "0363100012175427",
+   "reason": "frontage 80.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012175428",
+   "reason": "frontage 80.2 m from Dam"
+  },
+  {
+   "pandId": "0363100012175429",
+   "reason": "frontage 80.5 m from Dam"
+  },
+  {
+   "pandId": "0363100012175430",
+   "reason": "frontage 79.5 m from Dam"
+  },
+  {
+   "pandId": "0363100012175431",
+   "reason": "frontage 81.4 m from Dam"
+  },
+  {
+   "pandId": "0363100012175432",
+   "reason": "frontage 69.9 m from Dam"
+  },
+  {
+   "pandId": "0363100012175433",
+   "reason": "no frontage on Dam: No footprint edge faces Dam"
+  },
+  {
+   "pandId": "0363100012175456",
+   "reason": "frontage 86.3 m from Dam"
+  },
+  {
+   "pandId": "0363100012175457",
+   "reason": "frontage 88.9 m from Dam"
+  },
+  {
+   "pandId": "0363100012175575",
+   "reason": "frontage 66.3 m from Dam"
+  },
+  {
+   "pandId": "0363100012175576",
+   "reason": "frontage 66.2 m from Dam"
+  },
+  {
+   "pandId": "0363100012175577",
+   "reason": "frontage 61.3 m from Dam"
+  },
+  {
+   "pandId": "0363100012175579",
+   "reason": "frontage 58.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012176224",
+   "reason": "sightline to Dam crosses 0363100012169079"
+  },
+  {
+   "pandId": "0363100012179184",
+   "reason": "frontage 95.5 m from Dam"
+  },
+  {
+   "pandId": "0363100012179185",
+   "reason": "frontage 101.4 m from Dam"
+  },
+  {
+   "pandId": "0363100012179187",
+   "reason": "frontage 94.8 m from Dam"
+  },
+  {
+   "pandId": "0363100012179188",
+   "reason": "frontage 107.0 m from Dam"
+  },
+  {
+   "pandId": "0363100012179189",
+   "reason": "frontage 94.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012179190",
+   "reason": "frontage 94.6 m from Dam"
+  },
+  {
+   "pandId": "0363100012179191",
+   "reason": "frontage 94.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012179219",
+   "reason": "frontage 76.2 m from Dam"
+  },
+  {
+   "pandId": "0363100012179220",
+   "reason": "frontage 84.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012179221",
+   "reason": "frontage 84.6 m from Dam"
+  },
+  {
+   "pandId": "0363100012179222",
+   "reason": "frontage 84.7 m from Dam"
+  },
+  {
+   "pandId": "0363100012179223",
+   "reason": "frontage 85.8 m from Dam"
+  },
+  {
+   "pandId": "0363100012179226",
+   "reason": "frontage 101.6 m from Dam"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "frontage 53.4 m from Dam"
+  },
+  {
+   "pandId": "0363100012253914",
+   "reason": "no frontage on Dam: No footprint edge faces Dam"
+  },
+  {
+   "pandId": "0363100012167579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169014",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253823",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175388",
+   "alongM": -7.84,
+   "widthM": 4.3,
+   "eavesM": 19.24,
+   "roofMaxM": 24.48,
+   "storeys3dbag": 0,
+   "builtYear": 1913,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175387",
+   "alongM": 0,
+   "widthM": 7.78,
+   "eavesM": 13.96,
+   "roofMaxM": 18.83,
+   "storeys3dbag": 0,
+   "builtYear": 1887,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

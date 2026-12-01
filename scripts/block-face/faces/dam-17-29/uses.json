@@ -1,0 +1,301 @@
+{
+ "street": "Dam",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179174",
+   "addresses": [
+    "Dam 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 17",
+     "use": "winkelfunctie",
+     "areaM2": 344,
+     "bagId": "0363010000614579"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249408,
+     "lngLat": [
+      4.8938007,
+      52.3724121
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "name": "Dam Square Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179181",
+   "addresses": [
+    "Dam 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 19",
+     "use": "kantoorfunctie",
+     "areaM2": 393,
+     "bagId": "0363010000614580"
+    },
+    {
+     "address": "Hermietenstraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 2585,
+     "bagId": "0363010001015275"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249544,
+     "lngLat": [
+      4.8936977,
+      52.3724297
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "name": "100% Holland",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165129",
+   "addresses": [
+    "Dam 21",
+    "Dam 25",
+    "Dam 27",
+    "Dam 29",
+    "Dam 31",
+    "Dam 33",
+    "Dam 35",
+    "Dam 37",
+    "Dam 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 21",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 1861,
+     "bagId": "0363010000614582"
+    },
+    {
+     "address": "Dam 33",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000703420"
+    },
+    {
+     "address": "Dam 37",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000715034"
+    },
+    {
+     "address": "Dam 39",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000715035"
+    },
+    {
+     "address": "Rokin 1",
+     "use": "winkelfunctie",
+     "areaM2": 650,
+     "bagId": "0363010000715036"
+    },
+    {
+     "address": "Dam 35",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000714908"
+    },
+    {
+     "address": "Dam 25",
+     "use": "winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000662232"
+    },
+    {
+     "address": "Dam 27",
+     "use": "kantoorfunctie",
+     "areaM2": 2434,
+     "bagId": "0363010000662233"
+    },
+    {
+     "address": "Dam 29",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000662234"
+    },
+    {
+     "address": "Dam 31",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000662235"
+    },
+    {
+     "address": "Dam 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1292,
+     "bagId": "0363010012120119"
+    },
+    {
+     "address": "Dam 29",
+     "use": "logiesfunctie",
+     "areaM2": 1792,
+     "bagId": "0363010012120120"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249215,
+     "lngLat": [
+      4.8931408,
+      52.3724968
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012KK",
+      "addr:street": "Rokin",
+      "check_date": "2024-05-10",
+      "name": "Gassan Diamonds",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.gassan.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724249689,
+     "lngLat": [
+      4.8935798,
+      52.3724741
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "check_date:opening_hours": "2026-04-14",
+      "email": "info@ripleysamsterdam.com",
+      "fee": "yes",
+      "name": "Ripley's Believe It or Not",
+      "opening_hours": "Mo-Su 10:00-21:00",
+      "phone": "+31 20 369 7120",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "yes",
+      "tourism": "museum",
+      "website": "https://www.ripleys.com/amsterdam",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866292205,
+     "lngLat": [
+      4.8933754,
+      52.372499
+     ],
+     "tags": {
+      "name": "SVNRS",
+      "shop": "gift",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6192682978,
+     "lngLat": [
+      4.8932522,
+      52.3725106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:street": "Dam",
+      "amenity": "restaurant",
+      "name": "Bougainville",
+      "opening_hours": "Mo-Sa 19:00-22:00",
+      "reservation": "required",
+      "stars": "1",
+      "website": "https://www.restaurantbougainville.com/en/",
+      "website:booking": "https://www.restaurantbougainville.com/",
+      "wikidata": "Q106204199",
+      "wikipedia": "nl:Bougainville (restaurant)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10983185489,
+     "lngLat": [
+      4.8932903,
+      52.372498
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "email": "info@hoteltwentyseven.com",
+      "name": "Hotel Twenty Seven",
+      "phone": "+31 20 218 2180",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.twentysevenhotel.nl",
+      "wikidata": "Q112014701"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

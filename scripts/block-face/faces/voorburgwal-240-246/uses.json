@@ -1,0 +1,225 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180146",
+   "addresses": [
+    "Oudezijds Voorburgwal 246"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 246-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759735"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974731,
+     "lngLat": [
+      4.8953952,
+      52.3718033
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Rock Planet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212708437,
+     "lngLat": [
+      4.8953393,
+      52.3717623
+     ],
+     "tags": {
+      "name": "Smartshop",
+      "shop": "smartshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180147",
+   "addresses": [
+    "Oudezijds Voorburgwal 244B",
+    "Oudezijds Voorburgwal 244A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 244B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001173827"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 244A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001173828"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212708436,
+     "lngLat": [
+      4.8954098,
+      52.3718453
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Bredero's Cafe"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180148",
+   "addresses": [
+    "Oudezijds Voorburgwal 242A",
+    "Oudezijds Voorburgwal 242B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 242A",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001963816"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 242B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001963817"
+    },
+    {
+     "address": "Damstraat 42",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000614822"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212708434,
+     "lngLat": [
+      4.8954564,
+      52.371872
+     ],
+     "tags": {
+      "name": "Tobacco King",
+      "shop": "e-cigarette"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13361063361,
+     "lngLat": [
+      4.8954083,
+      52.3719303
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "crepes;churro;waffle",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Top Churros",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180219",
+   "addresses": [
+    "Oudezijds Voorburgwal 240"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 240",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010011291297"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250239,
+     "lngLat": [
+      4.895451,
+      52.3719067
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "fast_food",
+      "brand": "Wok to Walk",
+      "brand:wikidata": "Q4020634",
+      "cuisine": "asian",
+      "indoor_seating": "yes",
+      "name": "Wok to Walk",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "node",
+     "id": 4474373132,
+     "lngLat": [
+      4.8955062,
+      52.3719051
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "name": "Royal Queen Seeds",
+      "shop": "growshop",
+      "website": "https://www.royalqueenseeds.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

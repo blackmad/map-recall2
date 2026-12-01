@@ -1,0 +1,227 @@
+{
+ "street": "Eggertstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175392",
+   "addresses": [
+    "Eggertstraat 15A",
+    "Eggertstraat 15B",
+    "Eggertstraat 15C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eggertstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000940057"
+    },
+    {
+     "address": "Eggertstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000940058"
+    },
+    {
+     "address": "Eggertstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000940059"
+    },
+    {
+     "address": "Nieuwendijk 220",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000940060"
+    },
+    {
+     "address": "Nieuwendijk 218",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 779,
+     "bagId": "0363010000940061"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34032851,
+     "lngLat": [
+      4.8927282,
+      52.3737828
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "218",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "brand": "Burger King",
+      "brand:wikidata": "Q177054",
+      "brand:wikipedia": "en:Burger King",
+      "check_date": "2025-11-13",
+      "cuisine": "burger",
+      "description": "BK Nieuwendijk :: Amsterdam, Nieuwendijk 218",
+      "name": "Burger King",
+      "note": "odbl clean: geen copyright op winkelgegevens aangetroffen",
+      "operator": "Burger King",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721722766,
+     "lngLat": [
+      4.8926847,
+      52.3737287
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "220",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "brand": "FEBO",
+      "brand:wikidata": "Q582245",
+      "brand:wikipedia": "nl:Febo (snackbar)",
+      "check_date": "2025-03-16",
+      "cuisine": "friture",
+      "name": "FEBO",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175390",
+   "addresses": [
+    "Eggertstraat 17",
+    "Eggertstraat 19A",
+    "Eggertstraat 19B",
+    "Eggertstraat 19C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eggertstraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000629842"
+    },
+    {
+     "address": "Nieuwendijk 224",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 168,
+     "bagId": "0363010012080222"
+    },
+    {
+     "address": "Eggertstraat 19A",
+     "use": "kantoorfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012080223"
+    },
+    {
+     "address": "Eggertstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012080224"
+    },
+    {
+     "address": "Eggertstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012080225"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722772,
+     "lngLat": [
+      4.892568,
+      52.3736563
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "224",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "cuisine": "turkish",
+      "level": "0",
+      "name": "Simit Sarayi",
+      "outdoor_seating": "yes",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "website": "https://www.simitsarayi.com/en"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175389",
+   "addresses": [
+    "Eggertstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 226",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000752379"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722776,
+     "lngLat": [
+      4.8925391,
+      52.3736202
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "226",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "brand": "Cheese & More",
+      "name": "Cheese & More",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://henriwillig.com/bezoek-ons/kaaswinkels/amsterdam/nieuwendijk-226/",
+      "website:de": "https://henriwillig.com/de/besuche-uns/kasegeschafte/amsterdam/nieuwendijk-226/",
+      "website:en": "https://henriwillig.com/en/visit-us/cheesestore/amsterdam/nieuwendijk-226/",
+      "website:fr": "https://henriwillig.com/fr/visitez-nous/nos-fromageries/amsterdam/cheese-amp-more-nieuwendijk-226/",
+      "website:nl": "https://henriwillig.com/bezoek-ons/kaaswinkels/amsterdam/nieuwendijk-226/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

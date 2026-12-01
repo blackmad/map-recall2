@@ -1,0 +1,62 @@
+{
+ "street": "Kuiperssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179543",
+   "addresses": [
+    "Kuiperssteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuiperssteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 252,
+     "bagId": "0363010000701620"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179544",
+   "addresses": [
+    "Kuiperssteeg 5A",
+    "Kuiperssteeg 5C",
+    "Kuiperssteeg 5D",
+    "Kuiperssteeg 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuiperssteeg 5A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000723237"
+    },
+    {
+     "address": "Kuiperssteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000723267"
+    },
+    {
+     "address": "Kuiperssteeg 5D",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000723268"
+    },
+    {
+     "address": "Kuiperssteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001018219"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

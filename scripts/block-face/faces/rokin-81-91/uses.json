@@ -1,0 +1,280 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168527",
+   "addresses": [
+    "Rokin 81",
+    "Rokin 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cellebroerssteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000603555"
+    },
+    {
+     "address": "Rokin 81",
+     "use": "kantoorfunctie",
+     "areaM2": 1486,
+     "bagId": "0363010000795803"
+    },
+    {
+     "address": "Nes 96",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010010953179"
+    },
+    {
+     "address": "Rokin 83",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 674,
+     "bagId": "0363010010953180"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4648726260,
+     "lngLat": [
+      4.8930936,
+      52.3703553
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1012KL",
+      "addr:street": "Rokin",
+      "amenity": "restaurant",
+      "name": "Café de Paris",
+      "name:en": "Cafe de Paris",
+      "name:nl": "Café de Paris",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168526",
+   "addresses": [
+    "Rokin 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 85-1",
+     "use": "kantoorfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000961989"
+    },
+    {
+     "address": "Rokin 85-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000975901"
+    },
+    {
+     "address": "Nes 98",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000749400"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168463",
+   "addresses": [
+    "Rokin 87B",
+    "Rokin 87C",
+    "Rokin 87D",
+    "Rokin 87E",
+    "Rokin 87F",
+    "Rokin 87G",
+    "Rokin 87A",
+    "Rokin 87K",
+    "Rokin 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 87B",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010001017961"
+    },
+    {
+     "address": "Rokin 87C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 207,
+     "bagId": "0363010001017962"
+    },
+    {
+     "address": "Rokin 87D",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001017963"
+    },
+    {
+     "address": "Rokin 87E",
+     "use": "kantoorfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001017964"
+    },
+    {
+     "address": "Rokin 87F",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001017965"
+    },
+    {
+     "address": "Rokin 87G",
+     "use": "kantoorfunctie",
+     "areaM2": 300,
+     "bagId": "0363010001017966"
+    },
+    {
+     "address": "Nes 100A",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001017968"
+    },
+    {
+     "address": "Nes 100B",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001017969"
+    },
+    {
+     "address": "Nes 100D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001017971"
+    },
+    {
+     "address": "Rokin 87A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 264,
+     "bagId": "0363010000984512"
+    },
+    {
+     "address": "Rokin 89",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001017967"
+    },
+    {
+     "address": "Rokin 89",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 685,
+     "bagId": "0363010012577266"
+    },
+    {
+     "address": "Rokin 87K",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012066160"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974709,
+     "lngLat": [
+      4.8931552,
+      52.370214
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "The Tara"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168323",
+   "addresses": [
+    "Rokin 91",
+    "Rokin 91A",
+    "Rokin 91B",
+    "Rokin 91C",
+    "Rokin 91D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 91",
+     "use": "woonfunctie",
+     "areaM2": 426,
+     "bagId": "0363010000795812"
+    },
+    {
+     "address": "Kalfsvelsteeg 1",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012165446"
+    },
+    {
+     "address": "Rokin 91A",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 196,
+     "bagId": "0363010012143221"
+    },
+    {
+     "address": "Rokin 91B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012143222"
+    },
+    {
+     "address": "Rokin 91C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012143223"
+    },
+    {
+     "address": "Rokin 91D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012143224"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724220545,
+     "lngLat": [
+      4.8928893,
+      52.3700733
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "93-H",
+      "addr:postcode": "1012KM",
+      "addr:street": "Rokin",
+      "amenity": "restaurant",
+      "name": "Adam & Siam",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

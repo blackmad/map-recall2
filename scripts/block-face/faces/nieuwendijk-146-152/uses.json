@@ -1,0 +1,190 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170989",
+   "addresses": [
+    "Nieuwendijk 152A",
+    "Nieuwendijk 152B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 152A",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000953893"
+    },
+    {
+     "address": "Nieuwendijk 152B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000953894"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4843940196,
+     "lngLat": [
+      4.8949368,
+      52.3756532
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "152",
+      "addr:postcode": "1012MS",
+      "addr:street": "Nieuwendijk",
+      "name": "Buy 'N Fly",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170991",
+   "addresses": [
+    "Nieuwendijk 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 150",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000752323"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771402,
+     "lngLat": [
+      4.8949539,
+      52.3756795
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "150",
+      "addr:postcode": "1012MS",
+      "addr:street": "Nieuwendijk",
+      "name": "Just in Case",
+      "shop": "mobile_phone",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170992",
+   "addresses": [
+    "Nieuwendijk 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 148",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000752319"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771387,
+     "lngLat": [
+      4.8949975,
+      52.3757156
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "148",
+      "addr:postcode": "1012MS",
+      "addr:street": "Nieuwendijk",
+      "name": "Souvenirs",
+      "shop": "bag",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180243",
+   "addresses": [
+    "Nieuwendijk 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 146",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000752318"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771383,
+     "lngLat": [
+      4.895105,
+      52.3757934
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "144-H",
+      "addr:postcode": "1012MS",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2023-08-07",
+      "name": "Zoete Inval",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 2721771385,
+     "lngLat": [
+      4.8950266,
+      52.3757427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "146",
+      "addr:postcode": "1012MS",
+      "addr:street": "Nieuwendijk",
+      "name": "Solo",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

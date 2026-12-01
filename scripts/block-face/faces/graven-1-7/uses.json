@@ -1,0 +1,392 @@
+{
+ "street": "Gravenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168047",
+   "addresses": [
+    "Gravenstraat 3A",
+    "Gravenstraat 3B",
+    "Gravenstraat 3C",
+    "Gravenstraat 3D",
+    "Gravenstraat 3E",
+    "Gravenstraat 3F",
+    "Gravenstraat 3G",
+    "Gravenstraat 3H",
+    "Gravenstraat 3K",
+    "Gravenstraat 3L",
+    "Gravenstraat 3M",
+    "Gravenstraat 3N",
+    "Gravenstraat 3P",
+    "Gravenstraat 3R",
+    "Gravenstraat 3S",
+    "Gravenstraat 3T"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001021996"
+    },
+    {
+     "address": "Gravenstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001021997"
+    },
+    {
+     "address": "Gravenstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001021998"
+    },
+    {
+     "address": "Gravenstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001021999"
+    },
+    {
+     "address": "Gravenstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010001022001"
+    },
+    {
+     "address": "Gravenstraat 3F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001022003"
+    },
+    {
+     "address": "Gravenstraat 3G",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001022010"
+    },
+    {
+     "address": "Gravenstraat 3H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001022012"
+    },
+    {
+     "address": "Gravenstraat 3K",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001022014"
+    },
+    {
+     "address": "Gravenstraat 3L",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010001022015"
+    },
+    {
+     "address": "Gravenstraat 3M",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001022016"
+    },
+    {
+     "address": "Gravenstraat 3N",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001022017"
+    },
+    {
+     "address": "Gravenstraat 3P",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001022018"
+    },
+    {
+     "address": "Gravenstraat 3R",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001022052"
+    },
+    {
+     "address": "Gravenstraat 3S",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001022055"
+    },
+    {
+     "address": "Gravenstraat 3T",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001022058"
+    },
+    {
+     "address": "Nieuwendijk 202",
+     "use": "winkelfunctie",
+     "areaM2": 730,
+     "bagId": "0363010001022063"
+    },
+    {
+     "address": "Nieuwendijk 200",
+     "use": "winkelfunctie",
+     "areaM2": 235,
+     "bagId": "0363010001022066"
+    },
+    {
+     "address": "Nieuwendijk 202",
+     "use": "winkelfunctie",
+     "areaM2": 997,
+     "bagId": "0363010012134166"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722721,
+     "lngLat": [
+      4.8931786,
+      52.3742161
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "200",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "brand": "Calzedonia",
+      "brand:wikidata": "Q1027874",
+      "brand:wikipedia": "en:Calzedonia",
+      "name": "Calzedonia",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721722723,
+     "lngLat": [
+      4.8931352,
+      52.374153
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "202",
+      "addr:postcode": "1012MX",
+      "addr:street": "Nieuwendijk",
+      "branch": "Amsterdam Nieuwendijk",
+      "brand": "Foot Locker",
+      "brand:website": "https://www.footlocker.nl",
+      "brand:wikidata": "Q63335",
+      "name": "Foot Locker",
+      "phone": "+31 20 809 0379",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://stores.footlocker.nl/nl/nl-nh/amsterdam/nieuwendijk-202-47_31_01223.html"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752399164,
+     "lngLat": [
+      4.8928936,
+      52.3742355
+     ],
+     "tags": {
+      "craft": "shoemaker",
+      "name": "De Amsterdamsche Schoenmaker"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168051",
+   "addresses": [
+    "Gravenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001022109"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1886938068,
+     "lngLat": [
+      4.8930894,
+      52.3743146
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "amenity": "pub",
+      "brewery": "various",
+      "contact:facebook": "https://www.facebook.com/www.cafebelgique.nl",
+      "email": "belgique@xs4all.nl",
+      "last_checked": "2023-04-25",
+      "name": "Café Belgique",
+      "opening_hours": "Su-We 16:00-23:00; Th-Sa 16:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafebelgique.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175431",
+   "addresses": [
+    "Gravenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 5",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000650328"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723083,
+     "lngLat": [
+      4.8927232,
+      52.3742322
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "amenity": "restaurant",
+      "cuisine": "pancake",
+      "name": "De Pannenkoekerij",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721723271,
+     "lngLat": [
+      4.8927076,
+      52.374313
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012NM",
+      "addr:street": "Gravenstraat",
+      "name": "Tulashi",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "node",
+     "id": 5752399162,
+     "lngLat": [
+      4.8928402,
+      52.3743176
+     ],
+     "tags": {
+      "name": "Pop Up Store Marcous Vintage",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175430",
+   "addresses": [
+    "Gravenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 7",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000650331"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723243,
+     "lngLat": [
+      4.8926644,
+      52.3742319
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "name": "Tattoo & Art",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752399160,
+     "lngLat": [
+      4.89263,
+      52.3743038
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "De Nieuwe Pilserij"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "street": "Nes",
+ "seed": "0363100012179136",
+ "members": [
+  "0363100012179136",
+  "0363100012179135",
+  "0363100012179131"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179136 (face continues: 179176 179175 168532 253948 179137)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179131 (face continues: 179128 179130)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165126",
+   "reason": "frontage 73.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012165129",
+   "reason": "sightline to Nes crosses 0363100012179174"
+  },
+  {
+   "pandId": "0363100012165293",
+   "reason": "frontage 32.6 m from Nes"
+  },
+  {
+   "pandId": "0363100012167472",
+   "reason": "frontage 54.2 m from Nes"
+  },
+  {
+   "pandId": "0363100012167906",
+   "reason": "frontage 59.7 m from Nes"
+  },
+  {
+   "pandId": "0363100012167907",
+   "reason": "frontage 52.7 m from Nes"
+  },
+  {
+   "pandId": "0363100012167910",
+   "reason": "frontage 44.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012167911",
+   "reason": "sightline to Nes crosses 0363100012179175"
+  },
+  {
+   "pandId": "0363100012167912",
+   "reason": "sightline to Nes crosses 0363100012179141"
+  },
+  {
+   "pandId": "0363100012167913",
+   "reason": "frontage 69.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012167914",
+   "reason": "frontage 47.7 m from Nes"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "frontage 61.6 m from Nes"
+  },
+  {
+   "pandId": "0363100012167916",
+   "reason": "frontage 56.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012167917",
+   "reason": "frontage 53.9 m from Nes"
+  },
+  {
+   "pandId": "0363100012167918",
+   "reason": "frontage 56.2 m from Nes"
+  },
+  {
+   "pandId": "0363100012167919",
+   "reason": "frontage 59.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012167920",
+   "reason": "frontage 64.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012167921",
+   "reason": "frontage 41.9 m from Nes"
+  },
+  {
+   "pandId": "0363100012167922",
+   "reason": "frontage 50.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012168531",
+   "reason": "frontage 58.9 m from Nes"
+  },
+  {
+   "pandId": "0363100012175311",
+   "reason": "frontage 66.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012175312",
+   "reason": "frontage 66.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012175343",
+   "reason": "frontage 70.6 m from Nes"
+  },
+  {
+   "pandId": "0363100012175344",
+   "reason": "frontage 71.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012175348",
+   "reason": "frontage 69.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012175351",
+   "reason": "frontage 68.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012175352",
+   "reason": "frontage 66.7 m from Nes"
+  },
+  {
+   "pandId": "0363100012175353",
+   "reason": "frontage 66.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012175354",
+   "reason": "frontage 66.2 m from Nes"
+  },
+  {
+   "pandId": "0363100012175378",
+   "reason": "frontage 80.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012175381",
+   "reason": "frontage 77.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012175384",
+   "reason": "frontage 77.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012179126",
+   "reason": "frontage 49.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012179127",
+   "reason": "sightline to Nes crosses 0363100012179128"
+  },
+  {
+   "pandId": "0363100012179132",
+   "reason": "frontage 55.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012179133",
+   "reason": "frontage 31.6 m from Nes"
+  },
+  {
+   "pandId": "0363100012179134",
+   "reason": "frontage 50.6 m from Nes"
+  },
+  {
+   "pandId": "0363100012179140",
+   "reason": "sightline to Nes crosses 0363100012179176"
+  },
+  {
+   "pandId": "0363100012179141",
+   "reason": "sightline to Nes crosses 0363100012179138"
+  },
+  {
+   "pandId": "0363100012179177",
+   "reason": "sightline to Nes crosses 0363100012179176"
+  },
+  {
+   "pandId": "0363100012179178",
+   "reason": "sightline to Nes crosses 0363100012179175"
+  },
+  {
+   "pandId": "0363100012179179",
+   "reason": "frontage 32.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012179180",
+   "reason": "frontage 36.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012179181",
+   "reason": "sightline to Nes crosses 0363100012179174"
+  },
+  {
+   "pandId": "0363100012179182",
+   "reason": "no frontage on Nes: No footprint edge faces Nes"
+  },
+  {
+   "pandId": "0363100012179957",
+   "reason": "frontage 71.0 m from Nes"
+  },
+  {
+   "pandId": "0363100012179958",
+   "reason": "frontage 64.2 m from Nes"
+  },
+  {
+   "pandId": "0363100012179959",
+   "reason": "frontage 90.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012179960",
+   "reason": "frontage 87.0 m from Nes"
+  },
+  {
+   "pandId": "0363100012180029",
+   "reason": "frontage 87.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012180030",
+   "reason": "frontage 84.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012180031",
+   "reason": "frontage 82.9 m from Nes"
+  },
+  {
+   "pandId": "0363100012180032",
+   "reason": "frontage 80.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012180033",
+   "reason": "frontage 76.0 m from Nes"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "frontage 69.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "frontage 85.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "frontage 74.0 m from Nes"
+  },
+  {
+   "pandId": "0363100012180138",
+   "reason": "frontage 91.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012180139",
+   "reason": "frontage 60.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012180140",
+   "reason": "frontage 71.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012180141",
+   "reason": "frontage 69.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "frontage 99.0 m from Nes"
+  },
+  {
+   "pandId": "0363100012180144",
+   "reason": "frontage 97.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012180145",
+   "reason": "frontage 100.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012180146",
+   "reason": "frontage 96.5 m from Nes"
+  },
+  {
+   "pandId": "0363100012180214",
+   "reason": "frontage 73.7 m from Nes"
+  },
+  {
+   "pandId": "0363100012180215",
+   "reason": "frontage 65.0 m from Nes"
+  },
+  {
+   "pandId": "0363100012180216",
+   "reason": "frontage 80.2 m from Nes"
+  },
+  {
+   "pandId": "0363100012180217",
+   "reason": "frontage 76.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012180220",
+   "reason": "frontage 75.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "frontage 85.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "frontage 93.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012180316",
+   "reason": "frontage 87.4 m from Nes"
+  },
+  {
+   "pandId": "0363100012180386",
+   "reason": "frontage 51.3 m from Nes"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 95.6 m from Nes"
+  },
+  {
+   "pandId": "0363100012253866",
+   "reason": "frontage 67.1 m from Nes"
+  },
+  {
+   "pandId": "0363100012253931",
+   "reason": "frontage 67.8 m from Nes"
+  },
+  {
+   "pandId": "0363100012167909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179174",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243483",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012254471",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179136",
+   "alongM": 0,
+   "widthM": 4.99,
+   "eavesM": 8.08,
+   "roofMaxM": 12.63,
+   "storeys3dbag": 4,
+   "builtYear": 1810,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179135",
+   "alongM": 4.78,
+   "widthM": 4.57,
+   "eavesM": 12.62,
+   "roofMaxM": 14.35,
+   "storeys3dbag": 4,
+   "builtYear": 1814,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179131",
+   "alongM": 9.57,
+   "widthM": 5.01,
+   "eavesM": 13.99,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 4,
+   "builtYear": 1801,
+   "uncertainty": []
+  }
+ ]
+}

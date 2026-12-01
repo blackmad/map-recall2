@@ -1,0 +1,430 @@
+{
+ "street": "Nieuwe Nieuwstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179283",
+   "addresses": [
+    "Nieuwe Nieuwstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000757319"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771792,
+     "lngLat": [
+      4.8938265,
+      52.3753696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1012NH",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "name": "Vaping & More",
+      "shop": "e-cigarette",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179233",
+   "addresses": [
+    "Nieuwe Nieuwstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000975207"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5682605321,
+     "lngLat": [
+      4.8938773,
+      52.3753991
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012NH",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "amenity": "restaurant",
+      "name": "La Zoccola del Pacioccone"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179234",
+   "addresses": [
+    "Nieuwe Nieuwstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 20-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000757299"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771699,
+     "lngLat": [
+      4.893945,
+      52.3753635
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "20H",
+      "addr:postcode": "1012NH",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "amenity": "restaurant",
+      "capacity": "50",
+      "check_date": "2026-03-06",
+      "contact:facebook": "CuddlePub",
+      "cuisine": "burger;regional",
+      "delivery": "yes",
+      "description": "Food & Drink & Cocktail & Music & Play",
+      "email": "cuddle.pub@gmail.com",
+      "name": "Cuddle Pub",
+      "opening_hours": "Mo-Th 00:00-01:15,12:00-24:00; Fr,Sa 00:00-03:00,12:00-24:00; Su 00:00-01:00,12:00-24:00",
+      "outdoor_seating": "terrace",
+      "phone": "+31 20 846 4680",
+      "smoking": "separated",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.cuddlepub.com/",
+      "website:menu": "https://www.cuddlepub.com/menu-1",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179229",
+   "addresses": [
+    "Nieuwe Nieuwstraat 16",
+    "Nieuwe Nieuwstraat 18A",
+    "Nieuwe Nieuwstraat 18B",
+    "Nieuwe Nieuwstraat 18D",
+    "Nieuwe Nieuwstraat 18E",
+    "Nieuwe Nieuwstraat 18F",
+    "Nieuwe Nieuwstraat 18G",
+    "Nieuwe Nieuwstraat 18C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000955119"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000955120"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000955122"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 18E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000955123"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 18F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000955124"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 18G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000955125"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 16",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000955126"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000955121"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179231",
+   "addresses": [
+    "Nieuwe Nieuwstraat 2A",
+    "Nieuwe Nieuwstraat 2B",
+    "Nieuwe Nieuwstraat 2C",
+    "Nieuwe Nieuwstraat 2D",
+    "Nieuwe Nieuwstraat 2E",
+    "Nieuwe Nieuwstraat 4A",
+    "Nieuwe Nieuwstraat 4B",
+    "Nieuwe Nieuwstraat 4C",
+    "Nieuwe Nieuwstraat 4F",
+    "Nieuwe Nieuwstraat 4E",
+    "Nieuwe Nieuwstraat 4D",
+    "Nieuwe Nieuwstraat 4G",
+    "Nieuwe Nieuwstraat 4H",
+    "Nieuwe Nieuwstraat 6C",
+    "Nieuwe Nieuwstraat 6B",
+    "Nieuwe Nieuwstraat 6A",
+    "Nieuwe Nieuwstraat 6D",
+    "Nieuwe Nieuwstraat 6E",
+    "Nieuwe Nieuwstraat 6F",
+    "Nieuwe Nieuwstraat 6H",
+    "Nieuwe Nieuwstraat 6G",
+    "Nieuwe Nieuwstraat 12",
+    "Nieuwe Nieuwstraat 14A",
+    "Nieuwe Nieuwstraat 14B",
+    "Nieuwe Nieuwstraat 14C",
+    "Nieuwe Nieuwstraat 14D",
+    "Nieuwe Nieuwstraat 14E",
+    "Nieuwe Nieuwstraat 14F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000953814"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000953815"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000953816"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000953817"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000953818"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000953819"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000953820"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000953821"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000953822"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000953823"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000953824"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000953825"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000953826"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000953827"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000953828"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000953829"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000953830"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000953831"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000953832"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000953833"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 6G",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000953834"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 12",
+     "use": "winkelfunctie",
+     "areaM2": 146,
+     "bagId": "0363010001033363"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001033365"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001033367"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001033370"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001033373"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001033374"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 14F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001034277"
+    }
+   ],
+   "units": 28,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771252,
+     "lngLat": [
+      4.8942084,
+      52.3753708
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012NH",
+      "addr:street": "Nieuwe Nieuwstraat",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

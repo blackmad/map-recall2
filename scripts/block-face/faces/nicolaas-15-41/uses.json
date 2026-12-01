@@ -1,0 +1,252 @@
+{
+ "street": "Sint Nicolaasstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179277",
+   "addresses": [
+    "Sint Nicolaasstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817743"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179275",
+   "addresses": [
+    "Sint Nicolaasstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 17-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817745"
+    },
+    {
+     "address": "Sint Nicolaasstraat 17-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000817746"
+    },
+    {
+     "address": "Sint Nicolaasstraat 17-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817747"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722640,
+     "lngLat": [
+      4.8932147,
+      52.3749169
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1012NJ",
+      "addr:street": "Sint Nicolaasstraat",
+      "name": "Vilson Vasquez",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179280",
+   "addresses": [
+    "Sint Nicolaasstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 19",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817750"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170980",
+   "addresses": [
+    "Sint Nicolaasstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 180,
+     "bagId": "0363010000817753"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168258",
+   "addresses": [
+    "Sint Nicolaasstraat 23A",
+    "Sint Nicolaasstraat 23B",
+    "Sint Nicolaasstraat 23C",
+    "Sint Nicolaasstraat 23D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001019671"
+    },
+    {
+     "address": "Sint Nicolaasstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001019672"
+    },
+    {
+     "address": "Sint Nicolaasstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001019673"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168120",
+   "addresses": [
+    "Sint Nicolaasstraat 27A",
+    "Sint Nicolaasstraat 27B",
+    "Sint Nicolaasstraat 27C",
+    "Sint Nicolaasstraat 27D",
+    "Sint Nicolaasstraat 29",
+    "Sint Nicolaasstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 31",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000956832"
+    },
+    {
+     "address": "Sint Nicolaasstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001021162"
+    },
+    {
+     "address": "Sint Nicolaasstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001021163"
+    },
+    {
+     "address": "Sint Nicolaasstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001021164"
+    },
+    {
+     "address": "Sint Nicolaasstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001021165"
+    },
+    {
+     "address": "Sint Nicolaasstraat 29",
+     "use": "woonfunctie,overige gebruiksfunctie",
+     "areaM2": 211,
+     "bagId": "0363010000956833"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168121",
+   "addresses": [
+    "Sint Nicolaasstraat 33",
+    "Sint Nicolaasstraat 35",
+    "Sint Nicolaasstraat 37",
+    "Sint Nicolaasstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000825104"
+    },
+    {
+     "address": "Sint Nicolaasstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000947688"
+    },
+    {
+     "address": "Sint Nicolaasstraat 41",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000947690"
+    },
+    {
+     "address": "Sint Nicolaasstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000978470"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723103,
+     "lngLat": [
+      4.8924955,
+      52.3748963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "54",
+      "addr:postcode": "1012NK",
+      "addr:street": "Sint Nicolaasstraat",
+      "name": "Galerie Carolien O'Breen",
+      "opening_hours": "We-Fr 12:00-18:00; Sa 13:00-18:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "gallery",
+      "website": "https://carolineobreen.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  }
+ ]
+}

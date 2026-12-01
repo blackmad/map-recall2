@@ -1,0 +1,167 @@
+{
+ "street": "Kolksteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180170",
+   "addresses": [
+    "Kolksteeg 1B",
+    "Kolksteeg 1C",
+    "Kolksteeg 1D",
+    "Kolksteeg 1E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kolksteeg 1C",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012088851"
+    },
+    {
+     "address": "Kolksteeg 1D",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012088852"
+    },
+    {
+     "address": "Kolksteeg 1E",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012136453"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 355241869,
+     "lngLat": [
+      4.8953344,
+      52.3762173
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012PT",
+      "addr:street": "Kolksteeg",
+      "amenity": "fast_food",
+      "brand": "Wok to Walk",
+      "brand:wikidata": "Q4020634",
+      "cuisine": "asian",
+      "designation": "Quality Asian Fast Food",
+      "name": "Wok to Walk",
+      "note": "Adres bestaat niet meer volgens de BAG, wordt wel gebruikt door het bedrijf.",
+      "takeaway": "yes",
+      "website": "https://www.woktowalk.com/nl/restaurants/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    },
+    {
+     "type": "node",
+     "id": 2721771568,
+     "lngLat": [
+      4.8952866,
+      52.3761392
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1B",
+      "addr:postcode": "1012PT",
+      "addr:street": "Kolksteeg",
+      "name": "Q&Q",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752358422,
+     "lngLat": [
+      4.895255,
+      52.3762297
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Nude Burger Club"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180168",
+   "addresses": [
+    "Kolksteeg 3B",
+    "Kolksteeg 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kolksteeg 3B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000953836"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 359249111,
+     "lngLat": [
+      4.8951567,
+      52.3761636
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012PT",
+      "addr:street": "Kolksteeg",
+      "amenity": "pub",
+      "brewery": "various",
+      "contact:facebook": "https://facebook.com/BierproeflokaalIndeWildeman",
+      "contact:instagram": "https://www.instagram.com/indewildeman/",
+      "name": "In de Wildeman",
+      "opening_hours": "Mo-Th 12:00-00:00; Fr-Sa 12:00-01:00",
+      "phone": "+31 20 638 2348",
+      "website": "https://www.indewildeman.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721771251,
+     "lngLat": [
+      4.8951532,
+      52.3762465
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012PT",
+      "addr:street": "Kolksteeg",
+      "amenity": "pub",
+      "name": "Café Frits Mooy",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "face": "kuiperssteeg-3-5",
+ "image": "staging/block-face/kuiperssteeg-3-5/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 723,
+ "height": 832,
+ "groundNAP": 0.624,
+ "heightM": 20.81,
+ "frame": {
+  "midRD": [
+   121398.97025,
+   487008.02400000003
+  ],
+  "uRD": [
+   0.9920100751481785,
+   -0.12615867312438422
+  ],
+  "nRD": [
+   -0.12615867312438422,
+   -0.9920100751481785
+  ]
+ },
+ "x0M": -7.55,
+ "x1M": 10.52,
+ "date": "2025-01-14",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012179543",
+   "x0M": -7.55,
+   "x1M": -1.48,
+   "px": [
+    0,
+    243
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179544",
+   "x0M": -1.48,
+   "x1M": 10.52,
+   "px": [
+    243,
+    723
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-01-10": 0,
+  "2017-03-27": 0,
+  "2021-09-15": 0,
+  "2025-01-08": 0,
+  "2025-06-16": 0,
+  "2016-06-09": 0,
+  "2022-06-27": 0,
+  "2019-01-11": 0,
+  "2020-04-21": 0,
+  "2019-05-10": 0,
+  "2021-03-08": 0,
+  "2025-06-30": 0,
+  "2018-05-07": 0,
+  "2018-05-14": 0,
+  "2017-03-29": 0,
+  "2022-04-25": 0,
+  "2025-01-14": 0,
+  "2023-01-13": 0,
+  "2021-01-25": 0,
+  "2023-03-27": 0,
+  "2017-07-06": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012179543",
+   "0363100012179544"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 179543, 179544"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

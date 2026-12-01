@@ -1,0 +1,100 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179186",
+   "addresses": [
+    "Nieuwendijk 203",
+    "Nieuwendijk 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 203",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000752361"
+    },
+    {
+     "address": "Nieuwendijk 207",
+     "use": "winkelfunctie",
+     "areaM2": 272,
+     "bagId": "0363010000752364"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722729,
+     "lngLat": [
+      4.8936169,
+      52.3744156
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "207",
+      "addr:postcode": "1012MH",
+      "addr:street": "Nieuwendijk",
+      "branch": "Amsterdam (Nieuwendijk)",
+      "brand": "Ecco",
+      "brand:website": "https://nl.ecco.com",
+      "brand:wikidata": "Q1280255",
+      "brand:wikipedia": "nl:ECCO",
+      "name": "Ecco",
+      "phone": "+31 85 114 9121",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.ecco.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179188",
+   "addresses": [
+    "Nieuwendijk 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 209",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000752366"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722732,
+     "lngLat": [
+      4.8935587,
+      52.3743705
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "209",
+      "addr:postcode": "1012MH",
+      "addr:street": "Nieuwendijk",
+      "clothes": "underwear",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

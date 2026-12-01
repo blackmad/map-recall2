@@ -1,0 +1,378 @@
+{
+ "street": "Eggertstraat",
+ "seed": "0363100012169079",
+ "members": [
+  "0363100012169014",
+  "0363100012169079"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167579",
+   "reason": "frontage 30.2 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012167578",
+   "reason": "frontage 114.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012167963",
+   "reason": "frontage 80.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012167965",
+   "reason": "frontage 44.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012167971",
+   "reason": "frontage 88.6 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012167972",
+   "reason": "sightline to Eggertstraat crosses 0363100012175389"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "sightline to Eggertstraat crosses 0363100012168047"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "sightline to Eggertstraat crosses 0363100012168047"
+  },
+  {
+   "pandId": "0363100012168051",
+   "reason": "frontage 38.5 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012168113",
+   "reason": "sightline to Eggertstraat crosses 0363100012175392"
+  },
+  {
+   "pandId": "0363100012168117",
+   "reason": "frontage 50.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012168119",
+   "reason": "frontage 47.0 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012168467",
+   "reason": "frontage 52.6 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012168468",
+   "reason": "frontage 51.4 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012168469",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012169080",
+   "reason": "frontage 42.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012169082",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012169215",
+   "reason": "frontage 30.1 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175387",
+   "reason": "sightline to Eggertstraat crosses 0363100012175388"
+  },
+  {
+   "pandId": "0363100012175391",
+   "reason": "sightline to Eggertstraat crosses 0363100012175390"
+  },
+  {
+   "pandId": "0363100012175414",
+   "reason": "sightline to Eggertstraat crosses 0363100012175391"
+  },
+  {
+   "pandId": "0363100012175415",
+   "reason": "sightline to Eggertstraat crosses 0363100012175432"
+  },
+  {
+   "pandId": "0363100012175417",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175418",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175419",
+   "reason": "frontage 39.0 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175422",
+   "reason": "sightline to Eggertstraat crosses 0363100012175420"
+  },
+  {
+   "pandId": "0363100012175423",
+   "reason": "frontage 35.6 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175424",
+   "reason": "sightline to Eggertstraat crosses 0363100012175421"
+  },
+  {
+   "pandId": "0363100012175425",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175426",
+   "reason": "frontage 35.8 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175427",
+   "reason": "frontage 35.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175428",
+   "reason": "frontage 42.2 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175429",
+   "reason": "frontage 39.3 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175430",
+   "reason": "sightline to Eggertstraat crosses 0363100012175415"
+  },
+  {
+   "pandId": "0363100012175431",
+   "reason": "sightline to Eggertstraat crosses 0363100012175415"
+  },
+  {
+   "pandId": "0363100012175433",
+   "reason": "sightline to Eggertstraat crosses 0363100012175432"
+  },
+  {
+   "pandId": "0363100012175456",
+   "reason": "sightline to Eggertstraat crosses 0363100012175420"
+  },
+  {
+   "pandId": "0363100012175457",
+   "reason": "sightline to Eggertstraat crosses 0363100012175420"
+  },
+  {
+   "pandId": "0363100012175458",
+   "reason": "frontage 46.4 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175496",
+   "reason": "frontage 87.6 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175567",
+   "reason": "frontage 87.8 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175568",
+   "reason": "frontage 88.4 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175569",
+   "reason": "frontage 87.8 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175570",
+   "reason": "frontage 118.2 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175571",
+   "reason": "frontage 120.0 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175572",
+   "reason": "frontage 116.1 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175573",
+   "reason": "frontage 111.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175574",
+   "reason": "frontage 113.2 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175575",
+   "reason": "frontage 63.6 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175576",
+   "reason": "frontage 59.3 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175577",
+   "reason": "frontage 79.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175578",
+   "reason": "frontage 105.5 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175579",
+   "reason": "frontage 71.5 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175580",
+   "reason": "frontage 110.8 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175581",
+   "reason": "frontage 109.4 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175582",
+   "reason": "frontage 105.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175583",
+   "reason": "frontage 99.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175584",
+   "reason": "frontage 97.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175585",
+   "reason": "frontage 115.4 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012175746",
+   "reason": "frontage 92.0 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012176224",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012176226",
+   "reason": "frontage 132.0 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012176227",
+   "reason": "frontage 128.3 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012176228",
+   "reason": "frontage 124.1 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012252714",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012253823",
+   "reason": "frontage 52.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012253910",
+   "reason": "frontage 50.7 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "frontage 38.0 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012571549",
+   "reason": "no frontage on Eggertstraat: No footprint edge faces Eggertstraat"
+  },
+  {
+   "pandId": "0363100012571550",
+   "reason": "frontage 48.3 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012571551",
+   "reason": "frontage 36.2 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012571552",
+   "reason": "frontage 38.9 m from Eggertstraat"
+  },
+  {
+   "pandId": "0363100012167973",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175420",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175421",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175432",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169014",
+   "alongM": -13.08,
+   "widthM": 14.52,
+   "eavesM": 3.11,
+   "roofMaxM": 19.33,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169079",
+   "alongM": 0,
+   "widthM": 12.1,
+   "eavesM": 2.73,
+   "roofMaxM": 37.55,
+   "storeys3dbag": 0,
+   "builtYear": 1380,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

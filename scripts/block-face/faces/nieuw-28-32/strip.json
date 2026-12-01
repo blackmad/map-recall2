@@ -1,0 +1,87 @@
+{
+ "face": "nieuw-28-32",
+ "image": "staging/block-face/nieuw-28-32/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 499,
+ "height": 726,
+ "groundNAP": 1.371,
+ "heightM": 18.14,
+ "frame": {
+  "midRD": [
+   121390.83043749999,
+   487611.7461666667
+  ],
+  "uRD": [
+   0.9992965468314841,
+   0.037502153147138395
+  ],
+  "nRD": [
+   0.037502153147138395,
+   -0.9992965468314841
+  ]
+ },
+ "x0M": -6.14,
+ "x1M": 6.33,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012179237",
+   "x0M": -6.14,
+   "x1M": -2.08,
+   "px": [
+    0,
+    162
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179238",
+   "x0M": -2.08,
+   "x1M": 1.99,
+   "px": [
+    162,
+    325
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179239",
+   "x0M": 1.99,
+   "x1M": 6.33,
+   "px": [
+    325,
+    499
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-15": 0,
+  "2025-01-20": 0,
+  "2020-04-21": 0,
+  "2021-12-29": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012179237",
+   "0363100012179238",
+   "0363100012179239"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 179237, 179238, 179239"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

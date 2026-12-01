@@ -1,0 +1,154 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012571550",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 101",
+     "use": "kantoorfunctie",
+     "areaM2": 397,
+     "bagId": "0363010000587280"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3117026151,
+     "lngLat": [
+      4.8918003,
+      52.3745904
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1012RG",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "bicycle_rental",
+      "name": "Green Budget Bikes",
+      "website": "http://www.greenbudgetbikes.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175458",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 103",
+     "use": "kantoorfunctie",
+     "areaM2": 374,
+     "bagId": "0363010000587281"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 103-1",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001170145"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 103-5",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001170149"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 103-O",
+     "use": "industriefunctie",
+     "areaM2": 88,
+     "bagId": "0363010012085229"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 103-H",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012085230"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752399166,
+     "lngLat": [
+      4.8917662,
+      52.3745475
+     ],
+     "tags": {
+      "check_date": "2025-03-17",
+      "name": "Sense",
+      "shop": "beauty",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012571549",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 105-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000758507"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 495320684,
+     "lngLat": [
+      4.8916595,
+      52.3744155
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Seafood Grill",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "node",
+     "id": 5752399161,
+     "lngLat": [
+      4.8916859,
+      52.3744807
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "La Casa"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

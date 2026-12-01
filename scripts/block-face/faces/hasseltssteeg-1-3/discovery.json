@@ -1,0 +1,681 @@
+{
+ "street": "Dirk van Hasseltssteeg",
+ "seed": "0363100012180244",
+ "members": [
+  "0363100012180244",
+  "0363100012180242"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180244 (face continues: 180243)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180242 (face continues: 165747)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165052",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012165054",
+   "reason": "frontage 86.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012165055",
+   "reason": "frontage 80.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012165087",
+   "reason": "frontage 63.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012165088",
+   "reason": "frontage 71.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012168264",
+   "reason": "frontage 98.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012168266",
+   "reason": "frontage 55.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170939",
+   "reason": "frontage 89.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170940",
+   "reason": "frontage 90.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170941",
+   "reason": "frontage 59.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170943",
+   "reason": "frontage 88.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170945",
+   "reason": "frontage 93.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170946",
+   "reason": "frontage 91.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170947",
+   "reason": "frontage 106.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170949",
+   "reason": "frontage 102.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170953",
+   "reason": "frontage 112.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170981",
+   "reason": "frontage 45.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170984",
+   "reason": "frontage 52.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170985",
+   "reason": "frontage 56.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170988",
+   "reason": "frontage 87.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012170989",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012170991"
+  },
+  {
+   "pandId": "0363100012170991",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012170992"
+  },
+  {
+   "pandId": "0363100012170992",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012180243"
+  },
+  {
+   "pandId": "0363100012171031",
+   "reason": "frontage 92.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171032",
+   "reason": "frontage 58.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171065",
+   "reason": "frontage 85.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171068",
+   "reason": "frontage 85.2 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171954",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165053"
+  },
+  {
+   "pandId": "0363100012171955",
+   "reason": "frontage 35.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171956",
+   "reason": "frontage 59.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171957",
+   "reason": "frontage 57.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171958",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171959",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012171960",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165053"
+  },
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 85.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012172025",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012172038",
+   "reason": "frontage 87.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178236",
+   "reason": "frontage 96.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178237",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178245",
+   "reason": "frontage 90.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178246",
+   "reason": "frontage 86.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178247",
+   "reason": "frontage 102.2 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178248",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178312",
+   "reason": "frontage 61.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178313",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178315",
+   "reason": "frontage 58.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012178316",
+   "reason": "frontage 65.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179229",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179230",
+   "reason": "frontage 64.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179231",
+   "reason": "frontage 37.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179232",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179233",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179234",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179235",
+   "reason": "frontage 63.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179236",
+   "reason": "frontage 58.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179237",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179238",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179239",
+   "reason": "frontage 63.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179264",
+   "reason": "frontage 91.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179265",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179266",
+   "reason": "frontage 92.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179267",
+   "reason": "frontage 51.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179268",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179270",
+   "reason": "frontage 95.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179281",
+   "reason": "frontage 66.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179282",
+   "reason": "frontage 97.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179283",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179284",
+   "reason": "frontage 39.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179309",
+   "reason": "frontage 89.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179310",
+   "reason": "frontage 41.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179311",
+   "reason": "frontage 44.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179312",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179313",
+   "reason": "frontage 36.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179314",
+   "reason": "frontage 38.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179315",
+   "reason": "frontage 44.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179316",
+   "reason": "frontage 36.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179319",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165747"
+  },
+  {
+   "pandId": "0363100012179320",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165747"
+  },
+  {
+   "pandId": "0363100012179321",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165747"
+  },
+  {
+   "pandId": "0363100012179323",
+   "reason": "frontage 49.2 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179324",
+   "reason": "frontage 44.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179325",
+   "reason": "frontage 39.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179326",
+   "reason": "frontage 34.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179635",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165052"
+  },
+  {
+   "pandId": "0363100012179636",
+   "reason": "frontage 32.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179637",
+   "reason": "frontage 38.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179638",
+   "reason": "frontage 66.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179639",
+   "reason": "frontage 61.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179640",
+   "reason": "frontage 59.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179701",
+   "reason": "frontage 51.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179702",
+   "reason": "frontage 54.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179703",
+   "reason": "frontage 54.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179704",
+   "reason": "frontage 49.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179705",
+   "reason": "frontage 43.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179706",
+   "reason": "frontage 38.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179707",
+   "reason": "frontage 86.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179708",
+   "reason": "frontage 33.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179709",
+   "reason": "frontage 81.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179710",
+   "reason": "frontage 45.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179711",
+   "reason": "frontage 31.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179712",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165052"
+  },
+  {
+   "pandId": "0363100012179713",
+   "reason": "frontage 56.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179714",
+   "reason": "frontage 69.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179715",
+   "reason": "frontage 70.2 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179891",
+   "reason": "frontage 59.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179892",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179893",
+   "reason": "frontage 33.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179894",
+   "reason": "frontage 32.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179961",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179962",
+   "reason": "frontage 59.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179963",
+   "reason": "frontage 57.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179964",
+   "reason": "frontage 57.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179965",
+   "reason": "frontage 57.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179966",
+   "reason": "frontage 57.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179967",
+   "reason": "frontage 51.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179968",
+   "reason": "frontage 61.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179969",
+   "reason": "frontage 52.1 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179970",
+   "reason": "frontage 47.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179971",
+   "reason": "frontage 50.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179972",
+   "reason": "frontage 52.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179973",
+   "reason": "frontage 52.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179974",
+   "reason": "frontage 52.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179975",
+   "reason": "frontage 53.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179976",
+   "reason": "frontage 43.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012179977",
+   "reason": "frontage 58.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180166",
+   "reason": "frontage 55.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180167",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012180237"
+  },
+  {
+   "pandId": "0363100012180168",
+   "reason": "frontage 32.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180169",
+   "reason": "frontage 31.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180170",
+   "reason": "frontage 44.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180235",
+   "reason": "frontage 43.7 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180236",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180238",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180239",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012180237"
+  },
+  {
+   "pandId": "0363100012180240",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012180237"
+  },
+  {
+   "pandId": "0363100012180241",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180245",
+   "reason": "frontage 69.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180246",
+   "reason": "frontage 70.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180247",
+   "reason": "frontage 70.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180248",
+   "reason": "frontage 70.9 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180249",
+   "reason": "frontage 71.2 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180279",
+   "reason": "frontage 74.8 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180280",
+   "reason": "frontage 75.4 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180281",
+   "reason": "frontage 78.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180282",
+   "reason": "frontage 69.6 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180283",
+   "reason": "frontage 30.2 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180285",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165747"
+  },
+  {
+   "pandId": "0363100012180286",
+   "reason": "frontage 53.0 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180396",
+   "reason": "frontage 74.3 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180397",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180398",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012180399",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165052"
+  },
+  {
+   "pandId": "0363100012180400",
+   "reason": "sightline to Dirk van Hasseltssteeg crosses 0363100012165052"
+  },
+  {
+   "pandId": "0363100012180401",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012253736",
+   "reason": "no frontage on Dirk van Hasseltssteeg: No footprint edge faces Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012253841",
+   "reason": "frontage 71.5 m from Dirk van Hasseltssteeg"
+  },
+  {
+   "pandId": "0363100012165053",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180237",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180284",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180244",
+   "alongM": 0,
+   "widthM": 4.15,
+   "eavesM": 9.59,
+   "roofMaxM": 9.88,
+   "storeys3dbag": 0,
+   "builtYear": 1834,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180242",
+   "alongM": 4.22,
+   "widthM": 4.29,
+   "eavesM": 10.77,
+   "roofMaxM": 11,
+   "storeys3dbag": 3,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

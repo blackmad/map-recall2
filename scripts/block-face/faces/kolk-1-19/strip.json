@@ -1,0 +1,109 @@
+{
+ "face": "kolk-1-19",
+ "image": "staging/block-face/kolk-1-19/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2146,
+ "height": 1208,
+ "groundNAP": 1.241,
+ "heightM": 30.2,
+ "frame": {
+  "midRD": [
+   121470.15781250001,
+   487703.771125
+  ],
+  "uRD": [
+   -0.9997858206577798,
+   0.020695719645620603
+  ],
+  "nRD": [
+   0.020695719645620603,
+   0.9997858206577798
+  ]
+ },
+ "x0M": -21.27,
+ "x1M": 32.37,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012179894",
+   "x0M": -21.27,
+   "x1M": -16.61,
+   "px": [
+    0,
+    187
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012180285",
+   "x0M": -11.26,
+   "x1M": 0.14,
+   "px": [
+    401,
+    857
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012180283",
+   "x0M": 0.28,
+   "x1M": 6.3,
+   "px": [
+    862,
+    1103
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012165747",
+   "x0M": 10.05,
+   "x1M": 32.37,
+   "px": [
+    1253,
+    2146
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2022-12-15": 0,
+  "2019-05-10": 0,
+  "2020-04-21": 0,
+  "2019-01-15": 0,
+  "2021-12-29": 0,
+  "2016-08-15": 0,
+  "2022-06-27": 0,
+  "2025-01-20": 0,
+  "2021-03-11": 0,
+  "2025-06-16": 0,
+  "2016-08-17": 0,
+  "2021-03-08": 0,
+  "2021-09-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012179894",
+   "0363100012180285",
+   "0363100012180283",
+   "0363100012165747"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "4 plot(s) have no panorama with a clear sight line: 179894, 180285, 180283, 165747"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

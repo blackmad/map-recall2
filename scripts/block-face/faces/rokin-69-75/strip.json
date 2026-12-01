@@ -1,0 +1,177 @@
+{
+ "face": "rokin-69-75",
+ "image": "staging/block-face/rokin-69-75/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1631,
+ "height": 1284,
+ "groundNAP": 0.421,
+ "heightM": 32.1,
+ "frame": {
+  "midRD": [
+   121343.44891666668,
+   487091.28458333324
+  ],
+  "uRD": [
+   -0.15163110063697605,
+   -0.9884371549671832
+  ],
+  "nRD": [
+   -0.9884371549671832,
+   0.15163110063697605
+  ]
+ },
+ "x0M": -16.65,
+ "x1M": 24.13,
+ "date": "2024-12-11",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012165130",
+   "x0M": -16.65,
+   "x1M": -7.95,
+   "px": [
+    0,
+    348
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00338",
+     "timestamp": "2024-12-11T11:05:17Z",
+     "distanceM": 18.1,
+     "obliquityDeg": 3.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00337",
+     "timestamp": "2024-12-11T11:05:16Z",
+     "distanceM": 18.3,
+     "obliquityDeg": 12.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00339",
+     "timestamp": "2024-12-11T11:05:18Z",
+     "distanceM": 19,
+     "obliquityDeg": 18.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168528",
+   "x0M": -4.09,
+   "x1M": -1.9,
+   "px": [
+    503,
+    590
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00336",
+     "timestamp": "2024-12-11T11:05:15Z",
+     "distanceM": 16.5,
+     "obliquityDeg": 2.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00335",
+     "timestamp": "2024-12-11T11:05:15Z",
+     "distanceM": 16.9,
+     "obliquityDeg": 13.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00337",
+     "timestamp": "2024-12-11T11:05:16Z",
+     "distanceM": 17.5,
+     "obliquityDeg": 18.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168464",
+   "x0M": 6.47,
+   "x1M": 24.13,
+   "px": [
+    925,
+    1631
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00332",
+     "timestamp": "2024-12-11T11:05:11Z",
+     "distanceM": 18.1,
+     "obliquityDeg": 0.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00333",
+     "timestamp": "2024-12-11T11:05:12Z",
+     "distanceM": 18.5,
+     "obliquityDeg": 14.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0954_Track19_Sphere_00331",
+     "timestamp": "2024-12-11T11:05:10Z",
+     "distanceM": 18.8,
+     "obliquityDeg": 15.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-05-16": 0,
+  "2018-05-14": 3,
+  "2016-06-09": 3,
+  "2020-04-21": 3,
+  "2024-12-11": 3,
+  "2021-03-08": 3,
+  "2018-05-07": 3,
+  "2019-01-11": 3,
+  "2025-06-16": 3,
+  "2020-01-08": 3,
+  "2021-12-27": 3,
+  "2022-04-25": 2,
+  "2017-03-29": 1,
+  "2025-01-14": 0,
+  "2019-01-15": 3,
+  "2020-01-10": 3,
+  "2020-08-31": 3,
+  "2019-05-13": 3,
+  "2022-12-14": 3,
+  "2020-02-14": 1,
+  "2025-06-19": 1,
+  "2025-01-08": 1,
+  "2022-06-23": 1,
+  "2021-09-15": 1,
+  "2019-05-10": 0,
+  "2025-06-30": 0,
+  "2022-01-27": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

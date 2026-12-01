@@ -1,0 +1,279 @@
+{
+ "street": "Langebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168320",
+   "addresses": [
+    "Langebrugsteeg 6",
+    "Langebrugsteeg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langebrugsteeg 8-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000717490"
+    },
+    {
+     "address": "Langebrugsteeg 6",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000942443"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 413449806,
+     "lngLat": [
+      4.8930721,
+      52.3692724
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/lamargaritamexicanamsterdam/",
+      "cuisine": "mexican",
+      "name": "La Margarita",
+      "phone": "+31 20 624 0529",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://mexican.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724219951,
+     "lngLat": [
+      4.8930859,
+      52.3693533
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "amenity": "cafe",
+      "cuisine": "cake;sandwich;italian_pizza",
+      "name": "Assaggio",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 2724219998,
+     "lngLat": [
+      4.8931704,
+      52.3693723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "13-H",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "check_date": "2025-08-24",
+      "name": "P.W. Akkerman",
+      "opening_hours": "Mo-Fr 09:30-18:00; Sa 10:00-17:00; Su 13:00-17:00; Jun-Aug Su off; PH off",
+      "shop": "stationery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 2724220416,
+     "lngLat": [
+      4.8929978,
+      52.369353
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "7A",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "check_date": "2025-08-24",
+      "name": "Kadinsky",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 2724220425,
+     "lngLat": [
+      4.8931064,
+      52.3692784
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-H",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "name": "Lyppens",
+      "opening_hours": "Tu-Sa 12:00-18:00",
+      "phone": "+31 20 627 0901",
+      "reservation": "required",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.lyppensamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175265",
+   "addresses": [
+    "Langebrugsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langebrugsteeg 4",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000717487"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724220287,
+     "lngLat": [
+      4.8929841,
+      52.369263
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "cafe": "yes",
+      "contact:facebook": "https://www.facebook.com/profile.php?id=100063113945191",
+      "contact:instagram": "https://www.instagram.com/delaatstekruimel/",
+      "email": "delaatstekruimel@gmail.com",
+      "level": "0",
+      "name": "De Laatste Kruimel",
+      "opening_hours": "Mo-Th 08:00-17:00; Fr-Su 08:00-18:00",
+      "phone": "+31 20 423 0499",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://delaatstekruimel.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724220416,
+     "lngLat": [
+      4.8929978,
+      52.369353
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "7A",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "check_date": "2025-08-24",
+      "name": "Kadinsky",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175262",
+   "addresses": [
+    "Langebrugsteeg 2B",
+    "Langebrugsteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Langebrugsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012571320"
+    },
+    {
+     "address": "Langebrugsteeg 2",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000717485"
+    },
+    {
+     "address": "Langebrugsteeg 2",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012571321"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724220306,
+     "lngLat": [
+      4.8928807,
+      52.3693165
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012GB",
+      "addr:street": "Langebrugsteeg",
+      "check_date": "2025-08-24",
+      "name": "Sigarenmagazijn",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  }
+ ]
+}

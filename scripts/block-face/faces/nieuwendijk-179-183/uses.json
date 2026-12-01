@@ -1,0 +1,105 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168264",
+   "addresses": [
+    "Nieuwendijk 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 179",
+     "use": "winkelfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000752347"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722653,
+     "lngLat": [
+      4.8943892,
+      52.3749581
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "179",
+      "addr:postcode": "1012MG",
+      "addr:street": "Nieuwendijk",
+      "name": "Chasin'",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168263",
+   "addresses": [
+    "Nieuwendijk 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 181",
+     "use": "winkelfunctie",
+     "areaM2": 325,
+     "bagId": "0363010000752349"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168262",
+   "addresses": [
+    "Nieuwendijk 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 183",
+     "use": "winkelfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000752351"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722669,
+     "lngLat": [
+      4.8942724,
+      52.3748947
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "183",
+      "addr:postcode": "1012MG",
+      "addr:street": "Nieuwendijk",
+      "description": "Known for its whipped cream",
+      "name": "Banketbakkerij Van der Linde",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stroller": "no",
+      "toilets": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

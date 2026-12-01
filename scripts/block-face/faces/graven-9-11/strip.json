@@ -1,0 +1,82 @@
+{
+ "face": "graven-9-11",
+ "image": "staging/block-face/graven-9-11/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 303,
+ "height": 828,
+ "groundNAP": 1.789,
+ "heightM": 20.7,
+ "frame": {
+  "midRD": [
+   121317.61634375,
+   487489.55137500004
+  ],
+  "uRD": [
+   -0.9647514662926793,
+   -0.26316270306813083
+  ],
+  "nRD": [
+   -0.26316270306813083,
+   0.9647514662926793
+  ]
+ },
+ "x0M": -3.9,
+ "x1M": 3.67,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012175415",
+   "x0M": -3.9,
+   "x1M": 0.12,
+   "px": [
+    0,
+    161
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175433",
+   "x0M": 0.11,
+   "x1M": 3.67,
+   "px": [
+    161,
+    303
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-21": 0,
+  "2018-05-15": 0,
+  "2018-05-14": 0,
+  "2019-12-20": 0,
+  "2022-12-15": 0,
+  "2019-05-10": 0,
+  "2021-03-11": 0,
+  "2019-01-15": 0,
+  "2022-06-27": 0,
+  "2025-01-20": 0,
+  "2016-08-15": 0,
+  "2021-12-29": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012175415",
+   "0363100012175433"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 175415, 175433"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

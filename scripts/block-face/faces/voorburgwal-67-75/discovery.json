@@ -1,0 +1,617 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "seed": "0363100012168268",
+ "members": [
+  "0363100012168268",
+  "0363100012179564"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012168328 25.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012179571 17.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165746",
+   "reason": "frontage 124.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012165747",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168120",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168121",
+   "reason": "frontage 46.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168258",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168259",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168261",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168262",
+   "reason": "frontage 124.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168263",
+   "reason": "frontage 124.6 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168264",
+   "reason": "frontage 125.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168265",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168266",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168267",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168329",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168330",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168468",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168538",
+   "reason": "frontage 47.9 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168539",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012169084"
+  },
+  {
+   "pandId": "0363100012168540",
+   "reason": "frontage 63.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168541",
+   "reason": "frontage 46.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168542",
+   "reason": "frontage 47.0 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012169080",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012169081",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012170980",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012170981",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012170983",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012170984",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012170985",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175108",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175110"
+  },
+  {
+   "pandId": "0363100012175111",
+   "reason": "frontage 48.6 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175112",
+   "reason": "frontage 65.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175113",
+   "reason": "frontage 66.9 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175114",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175120"
+  },
+  {
+   "pandId": "0363100012175115",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175109"
+  },
+  {
+   "pandId": "0363100012175117",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012169084"
+  },
+  {
+   "pandId": "0363100012175118",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012169145"
+  },
+  {
+   "pandId": "0363100012175123",
+   "reason": "frontage 49.8 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175124",
+   "reason": "frontage 49.6 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175127",
+   "reason": "frontage 77.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175173",
+   "reason": "frontage 70.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175174",
+   "reason": "frontage 80.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175175",
+   "reason": "frontage 83.6 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175176",
+   "reason": "frontage 64.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175177",
+   "reason": "frontage 50.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175178",
+   "reason": "frontage 76.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175179",
+   "reason": "frontage 76.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175180",
+   "reason": "frontage 84.0 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175181",
+   "reason": "frontage 76.8 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175182",
+   "reason": "frontage 65.9 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175183",
+   "reason": "frontage 61.8 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175185",
+   "reason": "frontage 48.9 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175187",
+   "reason": "frontage 58.5 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175188",
+   "reason": "frontage 49.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175189",
+   "reason": "frontage 49.5 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175190",
+   "reason": "frontage 50.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175191",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175193"
+  },
+  {
+   "pandId": "0363100012175193",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175195"
+  },
+  {
+   "pandId": "0363100012175194",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175195",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175235"
+  },
+  {
+   "pandId": "0363100012175196",
+   "reason": "frontage 50.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175238",
+   "reason": "frontage 75.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175239",
+   "reason": "frontage 83.8 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012175240",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175116"
+  },
+  {
+   "pandId": "0363100012175460",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012175462",
+   "reason": "frontage 32.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179229",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179230",
+   "reason": "frontage 79.7 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179231",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179232",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179233",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179234",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179235",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179236",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179237",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179238",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179239",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179264",
+   "reason": "frontage 62.4 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179265",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179266",
+   "reason": "frontage 101.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179267",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179268",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179269",
+   "reason": "frontage 64.6 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179270",
+   "reason": "frontage 72.1 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179271",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179272",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179273",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179274",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179275",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179276",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179277",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179278",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179279",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179280",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179281",
+   "reason": "frontage 92.9 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179282",
+   "reason": "frontage 104.5 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179283",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179313",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179314",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179319",
+   "reason": "frontage 35.7 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179320",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179321",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179322",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179324",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179325",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179326",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179562",
+   "reason": "frontage 32.2 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179565",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012179571"
+  },
+  {
+   "pandId": "0363100012179567",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012179568"
+  },
+  {
+   "pandId": "0363100012179569",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012179572",
+   "reason": "frontage 49.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012240392",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012240393",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012246628",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012175121"
+  },
+  {
+   "pandId": "0363100012246977",
+   "reason": "frontage 39.4 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012252714",
+   "reason": "frontage 85.8 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012253736",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012253870",
+   "reason": "sightline to Nieuwezijds Voorburgwal crosses 0363100012253843"
+  },
+  {
+   "pandId": "0363100012253987",
+   "reason": "frontage 63.3 m from Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100100092535",
+   "reason": "no frontage on Nieuwezijds Voorburgwal: No footprint edge faces Nieuwezijds Voorburgwal"
+  },
+  {
+   "pandId": "0363100012168401",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169083",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169144",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169145",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171028",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171029",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171030",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175107",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175116",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175120",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175234",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175235",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179566",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253843",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168268",
+   "alongM": 0,
+   "widthM": 28.71,
+   "eavesM": 14.39,
+   "roofMaxM": 21.42,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179564",
+   "alongM": 18.9,
+   "widthM": 9.14,
+   "eavesM": 8.67,
+   "roofMaxM": 14.78,
+   "storeys3dbag": 0,
+   "builtYear": 1634,
+   "uncertainty": []
+  }
+ ]
+}

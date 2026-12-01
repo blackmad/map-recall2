@@ -1,0 +1,1417 @@
+{
+ "street": "Sint Pieterspoortsteeg",
+ "seed": "0363100012179130",
+ "members": [
+  "0363100012179130",
+  "0363100012179128",
+  "0363100012179127",
+  "0363100012179133",
+  "0363100012179126",
+  "0363100012179132",
+  "0363100012167906",
+  "0363100012167920",
+  "0363100012180141",
+  "0363100012180220"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165121",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165122",
+   "reason": "frontage 166.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165123",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165124",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165125",
+   "reason": "frontage 106.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165126",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165127",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165128",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165129",
+   "reason": "frontage 90.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165130",
+   "reason": "frontage 81.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165291",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165292",
+   "reason": "frontage 109.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165293",
+   "reason": "frontage 94.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165369",
+   "reason": "frontage 141.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165370",
+   "reason": "frontage 206.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165372",
+   "reason": "frontage 157.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012165687",
+   "reason": "frontage 183.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167472",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179126"
+  },
+  {
+   "pandId": "0363100012167517",
+   "reason": "frontage 156.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167518",
+   "reason": "frontage 171.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167519",
+   "reason": "frontage 152.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167520",
+   "reason": "frontage 130.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167521",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167525",
+   "reason": "frontage 118.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167526",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167527",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167528",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167567",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167568",
+   "reason": "frontage 128.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167569",
+   "reason": "frontage 115.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167570",
+   "reason": "frontage 113.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167571",
+   "reason": "frontage 113.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167572",
+   "reason": "frontage 113.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167573",
+   "reason": "frontage 122.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167574",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167575",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167576",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167577",
+   "reason": "frontage 169.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167579",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167907",
+   "reason": "frontage 40.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167909",
+   "reason": "frontage 56.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167910",
+   "reason": "frontage 72.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167911",
+   "reason": "frontage 73.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167912",
+   "reason": "frontage 107.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167913",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012167473"
+  },
+  {
+   "pandId": "0363100012167914",
+   "reason": "frontage 70.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "frontage 68.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167916",
+   "reason": "frontage 53.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167917",
+   "reason": "frontage 49.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167918",
+   "reason": "frontage 39.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167919",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012167906"
+  },
+  {
+   "pandId": "0363100012167921",
+   "reason": "frontage 104.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167922",
+   "reason": "frontage 76.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168116",
+   "reason": "frontage 171.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168198",
+   "reason": "frontage 193.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168201",
+   "reason": "frontage 215.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168287",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168323",
+   "reason": "frontage 153.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168326",
+   "reason": "frontage 170.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168346",
+   "reason": "frontage 168.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168347",
+   "reason": "frontage 204.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168348",
+   "reason": "frontage 175.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168351",
+   "reason": "frontage 164.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168379",
+   "reason": "frontage 123.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168383",
+   "reason": "frontage 160.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168463",
+   "reason": "frontage 141.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168464",
+   "reason": "frontage 100.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168465",
+   "reason": "frontage 99.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168525",
+   "reason": "frontage 96.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168526",
+   "reason": "frontage 136.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168527",
+   "reason": "frontage 123.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168528",
+   "reason": "frontage 92.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168529",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012167473"
+  },
+  {
+   "pandId": "0363100012168530",
+   "reason": "frontage 40.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168531",
+   "reason": "frontage 31.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168532",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179126"
+  },
+  {
+   "pandId": "0363100012171166",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171167",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171170",
+   "reason": "frontage 127.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171174",
+   "reason": "frontage 130.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171179",
+   "reason": "frontage 172.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171181",
+   "reason": "frontage 122.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171201",
+   "reason": "frontage 70.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171202",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171203",
+   "reason": "frontage 119.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171238",
+   "reason": "frontage 74.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171239",
+   "reason": "frontage 79.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171240",
+   "reason": "frontage 84.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171241",
+   "reason": "frontage 63.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171797",
+   "reason": "frontage 200.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171798",
+   "reason": "frontage 201.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171800",
+   "reason": "frontage 213.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171803",
+   "reason": "frontage 201.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171804",
+   "reason": "frontage 221.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171870",
+   "reason": "frontage 201.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175268",
+   "reason": "frontage 183.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "frontage 191.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171180",
+   "reason": "frontage 130.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012171801",
+   "reason": "frontage 220.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175269",
+   "reason": "frontage 173.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175273",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175274",
+   "reason": "frontage 128.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175275",
+   "reason": "frontage 141.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175276",
+   "reason": "frontage 146.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175277",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175298",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175299",
+   "reason": "frontage 105.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175300",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175301",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175302",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175303",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175304",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175305",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175306",
+   "reason": "frontage 121.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175307",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175308",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175309",
+   "reason": "frontage 151.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175310",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175311",
+   "reason": "frontage 67.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175312",
+   "reason": "frontage 67.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175313",
+   "reason": "frontage 118.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175314",
+   "reason": "frontage 114.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175315",
+   "reason": "frontage 115.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175316",
+   "reason": "frontage 116.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175317",
+   "reason": "frontage 76.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175338",
+   "reason": "frontage 97.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175339",
+   "reason": "frontage 90.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175340",
+   "reason": "frontage 88.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175341",
+   "reason": "frontage 127.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175342",
+   "reason": "frontage 102.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175343",
+   "reason": "frontage 75.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175344",
+   "reason": "frontage 78.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175345",
+   "reason": "frontage 89.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175346",
+   "reason": "frontage 96.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175347",
+   "reason": "frontage 85.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175348",
+   "reason": "frontage 71.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175349",
+   "reason": "frontage 89.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175350",
+   "reason": "frontage 86.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175351",
+   "reason": "frontage 69.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175352",
+   "reason": "frontage 66.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175353",
+   "reason": "frontage 70.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175354",
+   "reason": "frontage 73.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175355",
+   "reason": "frontage 120.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175378",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175379",
+   "reason": "frontage 125.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175380",
+   "reason": "frontage 126.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175381",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175382",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175383",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175384",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175385",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175386",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175633",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175634",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175714",
+   "reason": "frontage 177.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175715",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175885",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175886",
+   "reason": "frontage 186.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175890",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175958",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012175961",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176142",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176143",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176144",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176145",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176146",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176219",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176220",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176221",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176222",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012176767",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177861",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177862",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177863",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177864",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177867",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177868",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177869",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012177870",
+   "reason": "frontage 156.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178653",
+   "reason": "frontage 114.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178654",
+   "reason": "frontage 121.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178655",
+   "reason": "frontage 119.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178661",
+   "reason": "frontage 94.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178662",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178738",
+   "reason": "frontage 114.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178739",
+   "reason": "frontage 121.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178740",
+   "reason": "frontage 122.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178741",
+   "reason": "frontage 128.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178751",
+   "reason": "frontage 105.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178753",
+   "reason": "frontage 89.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178754",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178755",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178824",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178825",
+   "reason": "frontage 80.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178827",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178912",
+   "reason": "frontage 183.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178913",
+   "reason": "frontage 178.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178918",
+   "reason": "frontage 152.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178922",
+   "reason": "frontage 172.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178925",
+   "reason": "frontage 200.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012178926",
+   "reason": "frontage 200.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179030",
+   "reason": "frontage 214.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179122",
+   "reason": "frontage 72.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179123",
+   "reason": "frontage 100.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179124",
+   "reason": "frontage 109.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179125",
+   "reason": "frontage 45.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179131",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179128"
+  },
+  {
+   "pandId": "0363100012179134",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012168532"
+  },
+  {
+   "pandId": "0363100012179135",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179128"
+  },
+  {
+   "pandId": "0363100012179136",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179128"
+  },
+  {
+   "pandId": "0363100012179137",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179128"
+  },
+  {
+   "pandId": "0363100012179138",
+   "reason": "frontage 114.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179139",
+   "reason": "frontage 118.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179140",
+   "reason": "frontage 95.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179141",
+   "reason": "frontage 111.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179174",
+   "reason": "frontage 84.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179175",
+   "reason": "frontage 76.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179176",
+   "reason": "frontage 92.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179177",
+   "reason": "frontage 90.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179178",
+   "reason": "frontage 90.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179179",
+   "reason": "frontage 88.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179180",
+   "reason": "frontage 87.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179181",
+   "reason": "frontage 86.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179182",
+   "reason": "frontage 120.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179183",
+   "reason": "frontage 181.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179527",
+   "reason": "frontage 136.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179537",
+   "reason": "frontage 132.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179538",
+   "reason": "frontage 125.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179539",
+   "reason": "frontage 126.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179540",
+   "reason": "frontage 142.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179541",
+   "reason": "frontage 136.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179542",
+   "reason": "frontage 150.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179543",
+   "reason": "frontage 156.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179544",
+   "reason": "frontage 158.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179545",
+   "reason": "frontage 142.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179547",
+   "reason": "frontage 58.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179548",
+   "reason": "frontage 95.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179779",
+   "reason": "frontage 131.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179780",
+   "reason": "frontage 126.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179781",
+   "reason": "frontage 121.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179782",
+   "reason": "frontage 117.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179862",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179863",
+   "reason": "frontage 127.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179951",
+   "reason": "frontage 137.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179952",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179953",
+   "reason": "frontage 115.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179956",
+   "reason": "frontage 100.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012179957",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012167473"
+  },
+  {
+   "pandId": "0363100012179958",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012180215"
+  },
+  {
+   "pandId": "0363100012179959",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012179958"
+  },
+  {
+   "pandId": "0363100012179960",
+   "reason": "frontage 36.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180029",
+   "reason": "frontage 40.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180030",
+   "reason": "frontage 44.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180031",
+   "reason": "frontage 37.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180032",
+   "reason": "frontage 38.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180033",
+   "reason": "frontage 38.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "frontage 67.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "frontage 72.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180036",
+   "reason": "frontage 65.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180037",
+   "reason": "frontage 62.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180038",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180039",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "frontage 65.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180138",
+   "reason": "frontage 48.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180139",
+   "reason": "frontage 39.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180140",
+   "reason": "frontage 59.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "frontage 68.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180143",
+   "reason": "frontage 73.0 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180144",
+   "reason": "frontage 52.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180145",
+   "reason": "frontage 56.4 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180146",
+   "reason": "frontage 62.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180147",
+   "reason": "frontage 66.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180148",
+   "reason": "frontage 70.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180210",
+   "reason": "frontage 120.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180211",
+   "reason": "frontage 146.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180212",
+   "reason": "frontage 68.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180213",
+   "reason": "frontage 74.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180214",
+   "reason": "frontage 50.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180215",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012180216"
+  },
+  {
+   "pandId": "0363100012180216",
+   "reason": "sightline to Sint Pieterspoortsteeg crosses 0363100012180220"
+  },
+  {
+   "pandId": "0363100012180217",
+   "reason": "frontage 57.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180218",
+   "reason": "frontage 61.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180219",
+   "reason": "frontage 74.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "frontage 64.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180278",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "frontage 63.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180316",
+   "reason": "frontage 111.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180317",
+   "reason": "frontage 109.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180384",
+   "reason": "frontage 108.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180385",
+   "reason": "frontage 112.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180386",
+   "reason": "frontage 101.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180388",
+   "reason": "frontage 203.7 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180390",
+   "reason": "frontage 202.8 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012180393",
+   "reason": "frontage 208.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012186196",
+   "reason": "frontage 44.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012243483",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012250980",
+   "reason": "frontage 70.6 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012250981",
+   "reason": "frontage 68.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012250982",
+   "reason": "frontage 84.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 35.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253738",
+   "reason": "frontage 77.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253747",
+   "reason": "frontage 122.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253748",
+   "reason": "frontage 124.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253832",
+   "reason": "frontage 136.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253837",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253838",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253858",
+   "reason": "frontage 176.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253866",
+   "reason": "frontage 67.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253867",
+   "reason": "frontage 84.5 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253924",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253931",
+   "reason": "frontage 68.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253948",
+   "reason": "frontage 41.1 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012253951",
+   "reason": "frontage 175.3 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012254471",
+   "reason": "no frontage on Sint Pieterspoortsteeg: No footprint edge faces Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012571538",
+   "reason": "frontage 161.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012571539",
+   "reason": "frontage 168.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012571560",
+   "reason": "frontage 124.2 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012571562",
+   "reason": "frontage 125.9 m from Sint Pieterspoortsteeg"
+  },
+  {
+   "pandId": "0363100012167473",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012179130",
+   "alongM": 0,
+   "widthM": 14.7,
+   "eavesM": 8.31,
+   "roofMaxM": 10.31,
+   "storeys3dbag": 4,
+   "builtYear": 1822,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179128",
+   "alongM": 11.83,
+   "widthM": 8.97,
+   "eavesM": 3.96,
+   "roofMaxM": 11.66,
+   "storeys3dbag": 4,
+   "builtYear": 1710,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179127",
+   "alongM": 18.52,
+   "widthM": 4.41,
+   "eavesM": 7.87,
+   "roofMaxM": 14.03,
+   "storeys3dbag": 4,
+   "builtYear": 1994,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179133",
+   "alongM": 30.36,
+   "widthM": 19.25,
+   "eavesM": 8.09,
+   "roofMaxM": 13.96,
+   "storeys3dbag": 0,
+   "builtYear": 1960,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179126",
+   "alongM": 42.2,
+   "widthM": 4.44,
+   "eavesM": 5.84,
+   "roofMaxM": 9.78,
+   "storeys3dbag": 3,
+   "builtYear": 1810,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179132",
+   "alongM": 46.53,
+   "widthM": 4.22,
+   "eavesM": 9.45,
+   "roofMaxM": 9.63,
+   "storeys3dbag": 3,
+   "builtYear": 1842,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167906",
+   "alongM": 51.12,
+   "widthM": 4.98,
+   "eavesM": 10.65,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 4,
+   "builtYear": 1824,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012167920",
+   "alongM": 56.12,
+   "widthM": 5.01,
+   "eavesM": 7.9,
+   "roofMaxM": 13.37,
+   "storeys3dbag": 3,
+   "builtYear": 1852,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180141",
+   "alongM": 61.65,
+   "widthM": 6.07,
+   "eavesM": 9.04,
+   "roofMaxM": 13.36,
+   "storeys3dbag": 3,
+   "builtYear": 1863,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180220",
+   "alongM": 72.98,
+   "widthM": 16.59,
+   "eavesM": 9.23,
+   "roofMaxM": 17.04,
+   "storeys3dbag": 5,
+   "builtYear": 1728,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

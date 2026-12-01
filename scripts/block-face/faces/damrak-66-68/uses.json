@@ -1,0 +1,158 @@
+{
+ "street": "Damrak",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170986",
+   "addresses": [
+    "Damrak 68",
+    "Damrak 68A",
+    "Damrak 68B",
+    "Damrak 68F",
+    "Damrak 68G",
+    "Damrak 68K",
+    "Damrak 68M",
+    "Damrak 68N",
+    "Damrak 68P",
+    "Damrak 68R"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 68",
+     "use": "kantoorfunctie",
+     "areaM2": 647,
+     "bagId": "0363010000614665"
+    },
+    {
+     "address": "Damrak 68A",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001963577"
+    },
+    {
+     "address": "Damrak 68",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001963607"
+    },
+    {
+     "address": "Damrak 68B",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012085011"
+    },
+    {
+     "address": "Damrak 68F",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012085012"
+    },
+    {
+     "address": "Damrak 68G",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012085013"
+    },
+    {
+     "address": "Damrak 68K",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012085026"
+    },
+    {
+     "address": "Damrak 68M",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012085027"
+    },
+    {
+     "address": "Damrak 68N",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012085028"
+    },
+    {
+     "address": "Damrak 68P",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012085029"
+    },
+    {
+     "address": "Damrak 68R",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012085030"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13241145701,
+     "lngLat": [
+      4.8949563,
+      52.3746538
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "stone",
+      "seats": "20"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170987",
+   "addresses": [
+    "Damrak 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 66",
+     "use": "winkelfunctie",
+     "areaM2": 1265,
+     "bagId": "0363010000614664"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723210,
+     "lngLat": [
+      4.8948907,
+      52.3747535
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "66",
+      "addr:postcode": "1012LM",
+      "addr:street": "Damrak",
+      "email": "amsterdam@bodyworlds.nl",
+      "fee": "yes",
+      "name": "Body Worlds",
+      "opening_hours": "Su-Fr 09:00-20:00; Sa 09:00-22:00",
+      "phone:NL": "0900 8411",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "yes",
+      "tourism": "museum",
+      "website": "https://bodyworlds.nl/en",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

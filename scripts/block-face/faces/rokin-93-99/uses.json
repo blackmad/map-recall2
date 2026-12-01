@@ -1,0 +1,179 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168383",
+   "addresses": [
+    "Rokin 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 93-H",
+     "use": "kantoorfunctie",
+     "areaM2": 837,
+     "bagId": "0363010000961990"
+    },
+    {
+     "address": "Rokin 93-2",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000975851"
+    },
+    {
+     "address": "Nes 110",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000968467"
+    },
+    {
+     "address": "Nes 104",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 692,
+     "bagId": "0363010000749414"
+    },
+    {
+     "address": "Rokin 93-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 973,
+     "bagId": "0363010012103359"
+    },
+    {
+     "address": "Rokin 93-1",
+     "use": "kantoorfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012103360"
+    },
+    {
+     "address": "Rokin 93-2",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012103361"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724220545,
+     "lngLat": [
+      4.8928893,
+      52.3700733
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "93-H",
+      "addr:postcode": "1012KM",
+      "addr:street": "Rokin",
+      "amenity": "restaurant",
+      "name": "Adam & Siam",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168326",
+   "addresses": [
+    "Rokin 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 95",
+     "use": "kantoorfunctie",
+     "areaM2": 648,
+     "bagId": "0363010000795815"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4901150825,
+     "lngLat": [
+      4.8928733,
+      52.3699816
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "95",
+      "addr:postcode": "1012KM",
+      "addr:street": "Rokin",
+      "amenity": "restaurant",
+      "name": "De Nissen",
+      "name:vi": "De Nissen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12098703101,
+     "lngLat": [
+      4.8928718,
+      52.3699985
+     ],
+     "tags": {
+      "addr:housenumber": "95",
+      "addr:street": "Rokin",
+      "amenity": "bar",
+      "cuisine": "fish;international;seafood",
+      "name": "Satchmo",
+      "opening_hours": "Mo-We 15:30-23:30; Su, Th 12:00-23:30; Fr-Sa 12:00-00:30",
+      "phone": "+31 20 8204472",
+      "website": "https://www.satchmoamsterdam.com/",
+      "website:menu": "https://www.satchmoamsterdam.com/menu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253951",
+   "addresses": [
+    "Rokin 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 97",
+     "use": "kantoorfunctie",
+     "areaM2": 290,
+     "bagId": "0363010000795817"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168327",
+   "addresses": [
+    "Rokin 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 99",
+     "use": "kantoorfunctie",
+     "areaM2": 1220,
+     "bagId": "0363010001971291"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

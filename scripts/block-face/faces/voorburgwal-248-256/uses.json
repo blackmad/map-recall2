@@ -1,0 +1,162 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180029",
+   "addresses": [
+    "Oudezijds Voorburgwal 256"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 256-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544772"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180030",
+   "addresses": [
+    "Oudezijds Voorburgwal 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 254-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000759751"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974786,
+     "lngLat": [
+      4.8952361,
+      52.3716626
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Susie's Saloon",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180138",
+   "addresses": [
+    "Oudezijds Voorburgwal 252"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 252-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001963810"
+    },
+    {
+     "address": "Steenhouwerssteeg 16",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012090488"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212708433,
+     "lngLat": [
+      4.8952721,
+      52.3717017
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Rick's Cafe",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180144",
+   "addresses": [
+    "Oudezijds Voorburgwal 250"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 250-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000759744"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180145",
+   "addresses": [
+    "Oudezijds Voorburgwal 248"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 248-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000759740"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974731,
+     "lngLat": [
+      4.8953952,
+      52.3718033
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Rock Planet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "node",
+     "id": 4212708437,
+     "lngLat": [
+      4.8953393,
+      52.3717623
+     ],
+     "tags": {
+      "name": "Smartshop",
+      "shop": "smartshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

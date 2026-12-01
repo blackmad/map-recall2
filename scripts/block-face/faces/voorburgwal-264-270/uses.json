@@ -1,0 +1,198 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180216",
+   "addresses": [
+    "Oudezijds Voorburgwal 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 270-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000984595"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180215",
+   "addresses": [
+    "Oudezijds Voorburgwal 268A",
+    "Oudezijds Voorburgwal 268B",
+    "Oudezijds Voorburgwal 268C",
+    "Oudezijds Voorburgwal 268D",
+    "Oudezijds Voorburgwal 268E",
+    "Oudezijds Voorburgwal 268F",
+    "Oudezijds Voorburgwal 268G",
+    "Oudezijds Voorburgwal 268H",
+    "Oudezijds Voorburgwal 268K",
+    "Oudezijds Voorburgwal 268L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 268A",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000759768"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759769"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000759770"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000759771"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000759772"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000759773"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268G",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000759774"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000759775"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268K",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759776"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 268L",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759777"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179958",
+   "addresses": [
+    "Oudezijds Voorburgwal 264",
+    "Oudezijds Voorburgwal 266C",
+    "Oudezijds Voorburgwal 266D",
+    "Oudezijds Voorburgwal 266A",
+    "Oudezijds Voorburgwal 266E",
+    "Oudezijds Voorburgwal 266F",
+    "Oudezijds Voorburgwal 266B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 264",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001041775"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 266C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001041776"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 266D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001041777"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 266A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001041778"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 266E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001041779"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 266F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001041780"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 266B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001041781"
+    },
+    {
+     "address": "Pieter Jacobszstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001041782"
+    },
+    {
+     "address": "Pieter Jacobszstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001041783"
+    },
+    {
+     "address": "Pieter Jacobszstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001041784"
+    },
+    {
+     "address": "Pieter Jacobszstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001041785"
+    },
+    {
+     "address": "Pieter Jacobszstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001041786"
+    },
+    {
+     "address": "Pieter Jacobszstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001041787"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "street": "Dam",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175388",
+   "addresses": [
+    "Dam 8",
+    "Dam 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 8",
+     "use": "kantoorfunctie",
+     "areaM2": 195,
+     "bagId": "0363010001171788"
+    },
+    {
+     "address": "Dam 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001171789"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722530,
+     "lngLat": [
+      4.8923043,
+      52.3736013
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012NP",
+      "addr:street": "Dam",
+      "amenity": "cafe",
+      "name": "Dam Good Coffee",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.facebook.com/pg/Dam-Good-Coffee-579044375548221"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721723269,
+     "lngLat": [
+      4.8923632,
+      52.3735925
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012NP",
+      "addr:street": "Dam",
+      "name": "360 Amsterdam",
+      "name:en": "360 Amsterdam",
+      "name:nl": "360 Amsterdam",
+      "office": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "information",
+      "website": "https://360amsterdamtours.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5232582063,
+     "lngLat": [
+      4.8923237,
+      52.3735938
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012NP",
+      "addr:street": "Dam",
+      "name": "Amsterdam nightlife ticket",
+      "opening_hours": "Mo-Su 10:00-19:00",
+      "phone": "+31 6 46590417",
+      "shop": "ticket",
+      "website": "https://amsterdamnightlifeticket.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175387",
+   "addresses": [
+    "Dam 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 6",
+     "use": "winkelfunctie",
+     "areaM2": 331,
+     "bagId": "0363010000614562"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723151,
+     "lngLat": [
+      4.8924368,
+      52.3735749
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012NP",
+      "addr:street": "Dam",
+      "brand": "Swarovski",
+      "brand:wikidata": "Q611115",
+      "brand:wikipedia": "en:Swarovski",
+      "name": "Swarovski",
+      "opening_hours": "Mo,Su 11:00-19:00; Tu-We,Fr-Sa 10:00-19:00; Th 10:00-21:00",
+      "phone": "+31 20 420 0220",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.swarovski.com/en-AA/store/0001823395/swarovski-store-dam-amsterdam-amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

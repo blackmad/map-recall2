@@ -1,0 +1,499 @@
+{
+ "street": "Gravenstraat",
+ "seed": "0363100012175457",
+ "members": [
+  "0363100012175456",
+  "0363100012175457"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175456 (face continues: 175421 175420 175422)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175457 (face continues: 169215 168119 179226)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165746",
+   "reason": "frontage 49.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012167972",
+   "reason": "frontage 78.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012167973",
+   "reason": "frontage 41.3 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "sightline to Gravenstraat crosses 0363100012168047"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "frontage 36.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "sightline to Gravenstraat crosses 0363100012168047"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "frontage 82.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168113",
+   "reason": "frontage 50.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168114",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168115",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168118",
+   "reason": "sightline to Gravenstraat crosses 0363100012168117"
+  },
+  {
+   "pandId": "0363100012168120",
+   "reason": "frontage 52.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168121",
+   "reason": "frontage 48.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168258",
+   "reason": "frontage 58.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168259",
+   "reason": "frontage 76.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168261",
+   "reason": "frontage 51.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168265",
+   "reason": "frontage 63.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168267",
+   "reason": "frontage 78.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168401",
+   "reason": "frontage 100.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168402",
+   "reason": "frontage 88.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168403",
+   "reason": "frontage 97.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168404",
+   "reason": "frontage 91.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168467",
+   "reason": "frontage 45.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168468",
+   "reason": "frontage 48.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168469",
+   "reason": "sightline to Gravenstraat crosses 0363100012167965"
+  },
+  {
+   "pandId": "0363100012169014",
+   "reason": "frontage 33.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012169080",
+   "reason": "frontage 37.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012169081",
+   "reason": "frontage 49.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012169082",
+   "reason": "sightline to Gravenstraat crosses 0363100012167965"
+  },
+  {
+   "pandId": "0363100012170980",
+   "reason": "frontage 59.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175387",
+   "reason": "frontage 70.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175388",
+   "reason": "frontage 66.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175389",
+   "reason": "frontage 64.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175390",
+   "reason": "frontage 54.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175391",
+   "reason": "frontage 59.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175392",
+   "reason": "frontage 46.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175414",
+   "reason": "frontage 73.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "sightline to Gravenstraat crosses 0363100012168047"
+  },
+  {
+   "pandId": "0363100012175417",
+   "reason": "sightline to Gravenstraat crosses 0363100012175422"
+  },
+  {
+   "pandId": "0363100012175418",
+   "reason": "sightline to Gravenstraat crosses 0363100012175457"
+  },
+  {
+   "pandId": "0363100012175419",
+   "reason": "frontage 36.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175423",
+   "reason": "frontage 31.0 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175426",
+   "reason": "frontage 33.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175458",
+   "reason": "frontage 32.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175459",
+   "reason": "frontage 63.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175460",
+   "reason": "frontage 86.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175462",
+   "reason": "frontage 70.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175575",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012175576",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012176224",
+   "reason": "frontage 54.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179184",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179185",
+   "reason": "frontage 32.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179186",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179187",
+   "reason": "sightline to Gravenstraat crosses 0363100012179184"
+  },
+  {
+   "pandId": "0363100012179188",
+   "reason": "sightline to Gravenstraat crosses 0363100012179184"
+  },
+  {
+   "pandId": "0363100012179189",
+   "reason": "sightline to Gravenstraat crosses 0363100012179184"
+  },
+  {
+   "pandId": "0363100012179190",
+   "reason": "sightline to Gravenstraat crosses 0363100012179184"
+  },
+  {
+   "pandId": "0363100012179191",
+   "reason": "frontage 30.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179192",
+   "reason": "frontage 38.0 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179193",
+   "reason": "frontage 39.3 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179194",
+   "reason": "frontage 35.0 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179219",
+   "reason": "sightline to Gravenstraat crosses 0363100012168117"
+  },
+  {
+   "pandId": "0363100012179220",
+   "reason": "frontage 36.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179221",
+   "reason": "frontage 32.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179222",
+   "reason": "sightline to Gravenstraat crosses 0363100012168117"
+  },
+  {
+   "pandId": "0363100012179223",
+   "reason": "sightline to Gravenstraat crosses 0363100012168117"
+  },
+  {
+   "pandId": "0363100012179224",
+   "reason": "frontage 40.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179225",
+   "reason": "frontage 46.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179227",
+   "reason": "frontage 46.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179228",
+   "reason": "frontage 44.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179230",
+   "reason": "frontage 83.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179264",
+   "reason": "frontage 98.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179266",
+   "reason": "frontage 87.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179269",
+   "reason": "frontage 80.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179270",
+   "reason": "frontage 81.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179275",
+   "reason": "frontage 61.3 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179276",
+   "reason": "frontage 62.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179277",
+   "reason": "frontage 67.9 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179278",
+   "reason": "frontage 79.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179279",
+   "reason": "frontage 79.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179280",
+   "reason": "frontage 60.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179282",
+   "reason": "frontage 89.5 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179562",
+   "reason": "frontage 72.3 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179565",
+   "reason": "frontage 88.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179569",
+   "reason": "frontage 69.8 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012179571",
+   "reason": "frontage 93.0 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012180261",
+   "reason": "frontage 75.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012180262",
+   "reason": "frontage 79.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012180264",
+   "reason": "frontage 97.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012180275",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012180276",
+   "reason": "frontage 68.3 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012240392",
+   "reason": "frontage 90.7 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012240393",
+   "reason": "frontage 92.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012246977",
+   "reason": "frontage 74.2 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012252714",
+   "reason": "frontage 39.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012253823",
+   "reason": "frontage 76.3 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012253910",
+   "reason": "frontage 83.1 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "frontage 36.4 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012253914",
+   "reason": "no frontage on Gravenstraat: No footprint edge faces Gravenstraat"
+  },
+  {
+   "pandId": "0363100012571549",
+   "reason": "sightline to Gravenstraat crosses 0363100012168469"
+  },
+  {
+   "pandId": "0363100012571550",
+   "reason": "frontage 38.0 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012571551",
+   "reason": "sightline to Gravenstraat crosses 0363100012175424"
+  },
+  {
+   "pandId": "0363100012571552",
+   "reason": "sightline to Gravenstraat crosses 0363100012175424"
+  },
+  {
+   "pandId": "0363100100092535",
+   "reason": "frontage 77.6 m from Gravenstraat"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168117",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175415",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175431",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175432",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175433",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175456",
+   "alongM": -4.95,
+   "widthM": 4.02,
+   "eavesM": 15.5,
+   "roofMaxM": 15.63,
+   "storeys3dbag": 5,
+   "builtYear": 1812,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175457",
+   "alongM": 0,
+   "widthM": 5.88,
+   "eavesM": 9.11,
+   "roofMaxM": 18.55,
+   "storeys3dbag": 4,
+   "builtYear": 1716,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

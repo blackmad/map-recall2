@@ -1,0 +1,233 @@
+{
+ "street": "Sint Nicolaasstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169081",
+   "addresses": [
+    "Sint Nicolaasstraat 45A",
+    "Sint Nicolaasstraat 45B",
+    "Sint Nicolaasstraat 45C",
+    "Sint Nicolaasstraat 45D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 45A",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010001167532"
+    },
+    {
+     "address": "Sint Nicolaasstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010001167547"
+    },
+    {
+     "address": "Sint Nicolaasstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001167548"
+    },
+    {
+     "address": "Sint Nicolaasstraat 45D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001167549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168468",
+   "addresses": [
+    "Sint Nicolaasstraat 47A",
+    "Sint Nicolaasstraat 47B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003721249"
+    },
+    {
+     "address": "Sint Nicolaasstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003721250"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168467",
+   "addresses": [
+    "Sint Nicolaasstraat 49",
+    "Sint Nicolaasstraat 51",
+    "Sint Nicolaasstraat 53",
+    "Sint Nicolaasstraat 55",
+    "Sint Nicolaasstraat 57",
+    "Sint Nicolaasstraat 59",
+    "Sint Nicolaasstraat 61",
+    "Sint Nicolaasstraat 63",
+    "Sint Nicolaasstraat 65",
+    "Sint Nicolaasstraat 67",
+    "Sint Nicolaasstraat 69",
+    "Sint Nicolaasstraat 71",
+    "Sint Nicolaasstraat 73",
+    "Sint Nicolaasstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Nicolaasstraat 49",
+     "use": "winkelfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000817781"
+    },
+    {
+     "address": "Sint Nicolaasstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000817783"
+    },
+    {
+     "address": "Sint Nicolaasstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817787"
+    },
+    {
+     "address": "Sint Nicolaasstraat 59",
+     "use": "industriefunctie",
+     "areaM2": 14,
+     "bagId": "0363010000817793"
+    },
+    {
+     "address": "Sint Nicolaasstraat 61",
+     "use": "industriefunctie",
+     "areaM2": 13,
+     "bagId": "0363010000817795"
+    },
+    {
+     "address": "Sint Nicolaasstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000817807"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 95",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000758501"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 97",
+     "use": "winkelfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000758504"
+    },
+    {
+     "address": "Sint Nicolaasstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000817803"
+    },
+    {
+     "address": "Sint Nicolaasstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000817809"
+    },
+    {
+     "address": "Sint Nicolaasstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817785"
+    },
+    {
+     "address": "Sint Nicolaasstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000817801"
+    },
+    {
+     "address": "Sint Nicolaasstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817791"
+    },
+    {
+     "address": "Sint Nicolaasstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000817799"
+    },
+    {
+     "address": "Sint Nicolaasstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000817805"
+    },
+    {
+     "address": "Sint Nicolaasstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000817797"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723352,
+     "lngLat": [
+      4.8919396,
+      52.3747052
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "95",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Original Dutch Fabric",
+      "shop": "fabric",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721723386,
+     "lngLat": [
+      4.8919106,
+      52.3746692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "97",
+      "addr:postcode": "1012RE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Quilt Shop",
+      "shop": "fabric",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

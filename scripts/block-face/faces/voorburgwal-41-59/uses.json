@@ -1,0 +1,440 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179311",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 41",
+    "Nieuwezijds Voorburgwal 43A",
+    "Nieuwezijds Voorburgwal 43B",
+    "Nieuwezijds Voorburgwal 43C",
+    "Nieuwezijds Voorburgwal 43D",
+    "Nieuwezijds Voorburgwal 43E",
+    "Nieuwezijds Voorburgwal 43F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 41",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001040769"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 43A",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010001040770"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 43B",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010001040771"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 43C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001040772"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 43D",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010001040773"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 43E",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001040774"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 43F",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001040775"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772649,
+     "lngLat": [
+      4.8938037,
+      52.3761061
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1012RD",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "name": "The King",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13174982401,
+     "lngLat": [
+      4.8937262,
+      52.3760856
+     ],
+     "tags": {
+      "addr:housenumber": "41-43",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "breakfast;burger;pancake",
+      "name": "OMG! Burger",
+      "opening_hours": "Sa-Su 08:00-04:00; Mo-Fr 08:00-03:00",
+      "website": "https://omg-burger.restranslate.com/",
+      "website:menu": "https://omg-burger.restranslate.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179310",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 45",
+    "Nieuwezijds Voorburgwal 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 45",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000758417"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 47",
+     "use": "winkelfunctie",
+     "areaM2": 11,
+     "bagId": "0363010000758420"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772868,
+     "lngLat": [
+      4.8936579,
+      52.3760066
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1012RD",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Partout",
+      "shop": "frame",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179284",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 49-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000758421"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 49-O",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758422"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772897,
+     "lngLat": [
+      4.8935806,
+      52.3759727
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-H",
+      "addr:postcode": "1012RD",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "check_date": "2025-07-14",
+      "check_date:currency:XBT": "2025-07-14",
+      "currency:XBT": "yes",
+      "email": "barbernadir@hotmail.com",
+      "name": "Barbershop Stardam",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "no",
+      "phone": "+31 6 48 39 40 06",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://barbershopstardam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752358431,
+     "lngLat": [
+      4.8936069,
+      52.3759888
+     ],
+     "tags": {
+      "name": "Wash Care",
+      "shop": "laundry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179316",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 51",
+    "Nieuwezijds Voorburgwal 51D",
+    "Nieuwezijds Voorburgwal 51A",
+    "Nieuwezijds Voorburgwal 51B",
+    "Nieuwezijds Voorburgwal 51C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 51-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000960365"
+    },
+    {
+     "address": "Dirk van Hasseltssteeg 42",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000960366"
+    },
+    {
+     "address": "Dirk van Hasseltssteeg 44",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000960367"
+    },
+    {
+     "address": "Dirk van Hasseltssteeg 46",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000960368"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 51-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003702396"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 51D",
+     "use": "winkelfunctie",
+     "areaM2": 129,
+     "bagId": "0363010012099201"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 51A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012099202"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 51B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012099203"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 51C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012099204"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179315",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 53-O",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758427"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 53-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000758426"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752358424,
+     "lngLat": [
+      4.8934517,
+      52.3758776
+     ],
+     "tags": {
+      "name": "All You Need",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752358428,
+     "lngLat": [
+      4.8934763,
+      52.375893
+     ],
+     "tags": {
+      "amenity": "bicycle_rental"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179323",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk van Hasseltssteeg 54",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000996089"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000758434"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773035,
+     "lngLat": [
+      4.8934108,
+      52.3758348
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55-H",
+      "addr:postcode": "1012RD",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Souvenir Supermarket",
+      "opening_hours": "Mo-We, Su 10:00-19:30; Th-Sa 10:00-21:00",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179285",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 57A",
+    "Nieuwezijds Voorburgwal 57B",
+    "Nieuwezijds Voorburgwal 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 59",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001027867"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 57A",
+     "use": "kantoorfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027868"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 57B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001027869"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773063,
+     "lngLat": [
+      4.8933081,
+      52.3757715
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1012RD",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "cafe",
+      "name": "Bagels Sandwich Village",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

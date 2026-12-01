@@ -1,0 +1,329 @@
+{
+ "street": "Grimburgwal",
+ "seed": "0363100012168382",
+ "members": [
+  "0363100012168382",
+  "0363100012185506"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012185506 (face continues: 168380 168376 168377 179475)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168319",
+   "reason": "sightline to Grimburgwal crosses 0363100012168321"
+  },
+  {
+   "pandId": "0363100012168320",
+   "reason": "no frontage on Grimburgwal: No footprint edge faces Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168321",
+   "reason": "sightline to Grimburgwal crosses 0363100012168325"
+  },
+  {
+   "pandId": "0363100012168322",
+   "reason": "sightline to Grimburgwal crosses 0363100012168321"
+  },
+  {
+   "pandId": "0363100012168323",
+   "reason": "frontage 87.4 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168324",
+   "reason": "sightline to Grimburgwal crosses 0363100012168378"
+  },
+  {
+   "pandId": "0363100012168325",
+   "reason": "sightline to Grimburgwal crosses 0363100012168378"
+  },
+  {
+   "pandId": "0363100012168326",
+   "reason": "frontage 70.1 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168327",
+   "reason": "frontage 60.3 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168346",
+   "reason": "frontage 114.3 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168347",
+   "reason": "frontage 93.9 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168375",
+   "reason": "frontage 33.3 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168378",
+   "reason": "no frontage on Grimburgwal: No footprint edge faces Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168379",
+   "reason": "frontage 96.1 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168381",
+   "reason": "sightline to Grimburgwal crosses 0363100012179475"
+  },
+  {
+   "pandId": "0363100012168383",
+   "reason": "frontage 62.2 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168384",
+   "reason": "frontage 40.8 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168462",
+   "reason": "sightline to Grimburgwal crosses 0363100012168378"
+  },
+  {
+   "pandId": "0363100012168463",
+   "reason": "frontage 89.8 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168465",
+   "reason": "frontage 95.9 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175258",
+   "reason": "sightline to Grimburgwal crosses 0363100012168321"
+  },
+  {
+   "pandId": "0363100012175259",
+   "reason": "sightline to Grimburgwal crosses 0363100012168321"
+  },
+  {
+   "pandId": "0363100012175260",
+   "reason": "sightline to Grimburgwal crosses 0363100012168325"
+  },
+  {
+   "pandId": "0363100012175261",
+   "reason": "sightline to Grimburgwal crosses 0363100012168320"
+  },
+  {
+   "pandId": "0363100012175262",
+   "reason": "sightline to Grimburgwal crosses 0363100012168320"
+  },
+  {
+   "pandId": "0363100012175263",
+   "reason": "frontage 48.0 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175264",
+   "reason": "frontage 56.2 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175265",
+   "reason": "no frontage on Grimburgwal: No footprint edge faces Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175268",
+   "reason": "frontage 110.6 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175269",
+   "reason": "no frontage on Grimburgwal: No footprint edge faces Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175270",
+   "reason": "no frontage on Grimburgwal: No footprint edge faces Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175271",
+   "reason": "frontage 41.2 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012175272",
+   "reason": "frontage 46.4 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179476",
+   "reason": "sightline to Grimburgwal crosses 0363100012179477"
+  },
+  {
+   "pandId": "0363100012179526",
+   "reason": "sightline to Grimburgwal crosses 0363100012179478"
+  },
+  {
+   "pandId": "0363100012179527",
+   "reason": "frontage 85.5 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179528",
+   "reason": "sightline to Grimburgwal crosses 0363100012168381"
+  },
+  {
+   "pandId": "0363100012179529",
+   "reason": "frontage 47.9 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168172",
+   "reason": "frontage 52.5 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012168238",
+   "reason": "frontage 53.2 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179530",
+   "reason": "sightline to Grimburgwal crosses 0363100012168381"
+  },
+  {
+   "pandId": "0363100012179531",
+   "reason": "frontage 38.2 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179532",
+   "reason": "frontage 43.1 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179533",
+   "reason": "sightline to Grimburgwal crosses 0363100012168381"
+  },
+  {
+   "pandId": "0363100012179534",
+   "reason": "sightline to Grimburgwal crosses 0363100012168381"
+  },
+  {
+   "pandId": "0363100012179535",
+   "reason": "frontage 30.9 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179536",
+   "reason": "frontage 41.8 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179537",
+   "reason": "frontage 96.3 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179538",
+   "reason": "frontage 96.3 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179539",
+   "reason": "frontage 96.4 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179540",
+   "reason": "frontage 67.0 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179541",
+   "reason": "frontage 95.9 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179542",
+   "reason": "frontage 84.9 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179543",
+   "reason": "frontage 65.6 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179544",
+   "reason": "frontage 65.0 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179545",
+   "reason": "frontage 63.6 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179546",
+   "reason": "sightline to Grimburgwal crosses 0363100012168382"
+  },
+  {
+   "pandId": "0363100012179856",
+   "reason": "frontage 30.0 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179857",
+   "reason": "frontage 34.7 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012179859",
+   "reason": "sightline to Grimburgwal crosses 0363100012168466"
+  },
+  {
+   "pandId": "0363100012179860",
+   "reason": "sightline to Grimburgwal crosses 0363100012179859"
+  },
+  {
+   "pandId": "0363100012179861",
+   "reason": "sightline to Grimburgwal crosses 0363100012179859"
+  },
+  {
+   "pandId": "0363100012253950",
+   "reason": "sightline to Grimburgwal crosses 0363100012168325"
+  },
+  {
+   "pandId": "0363100012253951",
+   "reason": "frontage 64.5 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012253961",
+   "reason": "frontage 55.3 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012253962",
+   "reason": "frontage 52.8 m from Grimburgwal"
+  },
+  {
+   "pandId": "0363100012165686",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180195",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168382",
+   "alongM": 0,
+   "widthM": 16.72,
+   "eavesM": 8.99,
+   "roofMaxM": 16.2,
+   "storeys3dbag": 4,
+   "builtYear": 1696,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185506",
+   "alongM": 13.31,
+   "widthM": 9.91,
+   "eavesM": 10.16,
+   "roofMaxM": 15.62,
+   "storeys3dbag": 4,
+   "builtYear": 1765,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

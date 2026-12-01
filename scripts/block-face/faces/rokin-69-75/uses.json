@@ -1,0 +1,389 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165130",
+   "addresses": [
+    "Rokin 69D",
+    "Rokin 69E",
+    "Rokin 69A",
+    "Rokin 69B",
+    "Rokin 69C",
+    "Rokin 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 69D",
+     "use": "woonfunctie",
+     "areaM2": 258,
+     "bagId": "0363010001042609"
+    },
+    {
+     "address": "Rokin 69E",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010001042610"
+    },
+    {
+     "address": "Rokin 69A",
+     "use": "woonfunctie",
+     "areaM2": 223,
+     "bagId": "0363010001042606"
+    },
+    {
+     "address": "Rokin 69B",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010001042607"
+    },
+    {
+     "address": "Rokin 69C",
+     "use": "woonfunctie",
+     "areaM2": 258,
+     "bagId": "0363010001042608"
+    },
+    {
+     "address": "Rokin 69",
+     "use": "kantoorfunctie",
+     "areaM2": 1240,
+     "bagId": "0363010012133093"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168528",
+   "addresses": [
+    "Rokin 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 73",
+     "use": "bijeenkomstfunctie,logiesfunctie",
+     "areaM2": 1171,
+     "bagId": "0363010001171590"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251528289,
+     "lngLat": [
+      4.8931309,
+      52.3706637
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1012KL",
+      "addr:street": "Rokin",
+      "name": "Hotel Rokin",
+      "source": "BAG",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168464",
+   "addresses": [
+    "Rokin 75",
+    "Rokin 75A",
+    "Rokin 75B",
+    "Rokin 75E",
+    "Rokin 75F",
+    "Rokin 75L",
+    "Rokin 75M",
+    "Rokin 75C",
+    "Rokin 75D",
+    "Rokin 75G",
+    "Rokin 75K",
+    "Rokin 75N",
+    "Rokin 75R",
+    "Rokin 75T",
+    "Rokin 75U",
+    "Rokin 75Z",
+    "Rokin 75P",
+    "Rokin 75S",
+    "Rokin 75V",
+    "Rokin 75W",
+    "Rokin 75Y",
+    "Rokin 77D",
+    "Rokin 77G",
+    "Rokin 77L",
+    "Rokin 77M",
+    "Rokin 77K",
+    "Rokin 77N",
+    "Rokin 77P",
+    "Rokin 77B",
+    "Rokin 77F",
+    "Rokin 77A",
+    "Rokin 77C",
+    "Rokin 77E",
+    "Rokin 77R",
+    "Rokin 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 75",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 4389,
+     "bagId": "0363010000791212"
+    },
+    {
+     "address": "Rokin 77D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010003696874"
+    },
+    {
+     "address": "Rokin 75",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 590,
+     "bagId": "0363010012090121"
+    },
+    {
+     "address": "Rokin 75A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010003696843"
+    },
+    {
+     "address": "Rokin 75B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003696844"
+    },
+    {
+     "address": "Rokin 75E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003696845"
+    },
+    {
+     "address": "Rokin 75F",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010003696846"
+    },
+    {
+     "address": "Rokin 75L",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010003696847"
+    },
+    {
+     "address": "Rokin 75M",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010003696848"
+    },
+    {
+     "address": "Rokin 75C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010003696849"
+    },
+    {
+     "address": "Rokin 75D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010003696850"
+    },
+    {
+     "address": "Rokin 75G",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010003696851"
+    },
+    {
+     "address": "Rokin 75K",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010003696852"
+    },
+    {
+     "address": "Rokin 75N",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010003696853"
+    },
+    {
+     "address": "Rokin 75R",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010003696854"
+    },
+    {
+     "address": "Rokin 75T",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010003696855"
+    },
+    {
+     "address": "Rokin 75U",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010003696856"
+    },
+    {
+     "address": "Rokin 75Z",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010003696857"
+    },
+    {
+     "address": "Rokin 75P",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003696858"
+    },
+    {
+     "address": "Rokin 75S",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010003696859"
+    },
+    {
+     "address": "Rokin 75V",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010003696860"
+    },
+    {
+     "address": "Rokin 75W",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010003696862"
+    },
+    {
+     "address": "Rokin 75Y",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003696863"
+    },
+    {
+     "address": "Rokin 77G",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010003696864"
+    },
+    {
+     "address": "Rokin 77L",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010003696865"
+    },
+    {
+     "address": "Rokin 77M",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010003696866"
+    },
+    {
+     "address": "Rokin 77K",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010003696867"
+    },
+    {
+     "address": "Rokin 77N",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010003696868"
+    },
+    {
+     "address": "Rokin 77P",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010003696869"
+    },
+    {
+     "address": "Rokin 77B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010003696870"
+    },
+    {
+     "address": "Rokin 77F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010003696871"
+    },
+    {
+     "address": "Rokin 77A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010003696872"
+    },
+    {
+     "address": "Rokin 77C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010003696873"
+    },
+    {
+     "address": "Rokin 77E",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010003696875"
+    },
+    {
+     "address": "Rokin 77R",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010003696878"
+    },
+    {
+     "address": "Rokin 79",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 184,
+     "bagId": "0363010003696879"
+    },
+    {
+     "address": "Nes 92",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 341,
+     "bagId": "0363010003696880"
+    },
+    {
+     "address": "Nes 86",
+     "use": "winkelfunctie",
+     "areaM2": 268,
+     "bagId": "0363010003696881"
+    }
+   ],
+   "units": 38,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4453223991,
+     "lngLat": [
+      4.8931137,
+      52.3705279
+     ],
+     "tags": {
+      "description": "offices of various small companies, many of them in the creative sector.",
+      "name": "Made.com",
+      "note": "Bierfabriek has moved to Nes 67.",
+      "shop": "furniture",
+      "website": "https://rokin75.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179266",
+   "addresses": [
+    "Nieuwendijk 178"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 178-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000752344"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179230",
+   "addresses": [
+    "Nieuwendijk 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Nieuwstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966352"
+    },
+    {
+     "address": "Nieuwe Nieuwstraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966353"
+    },
+    {
+     "address": "Nieuwendijk 174",
+     "use": "winkelfunctie",
+     "areaM2": 4953,
+     "bagId": "0363010000752343"
+    },
+    {
+     "address": "Nieuwendijk 174",
+     "use": "winkelfunctie",
+     "areaM2": 4974,
+     "bagId": "0363010012064221"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1699853738,
+     "lngLat": [
+      4.8942783,
+      52.3750726
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "174",
+      "addr:postcode": "1012MT",
+      "addr:street": "Nieuwendijk",
+      "brand": "HEMA",
+      "brand:wikidata": "Q903805",
+      "brand:wikipedia": "nl:HEMA",
+      "name": "HEMA",
+      "opening_hours": "Mo-Sa 09:00-19:00; Su 10:00-18:00",
+      "operator": "Hema",
+      "phone": "+31 20 623 4176",
+      "shop": "department_store",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://winkels.hema.nl/nl/amsterdam/hema-amsterdam-nieuwendijk",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4720714476,
+     "lngLat": [
+      4.8942106,
+      52.3751317
+     ],
+     "tags": {
+      "amenity": "toilets",
+      "changing_table": "yes",
+      "charge": "0.50 EUR",
+      "check_date": "2025-07-28",
+      "fee": "yes",
+      "level": "1",
+      "name": "Toiletten HEMA",
+      "toilets:disposal": "flush"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179281",
+   "addresses": [
+    "Nieuwendijk 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 172",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 229,
+     "bagId": "0363010000752341"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722643,
+     "lngLat": [
+      4.8944312,
+      52.375138
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "172",
+      "addr:postcode": "1012MT",
+      "addr:street": "Nieuwendijk",
+      "name": "The Boots",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

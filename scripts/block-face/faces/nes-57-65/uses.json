@@ -1,0 +1,182 @@
+{
+ "street": "Nes",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179122",
+   "addresses": [
+    "Nes 57B",
+    "Nes 57A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Enge Lombardsteeg 4",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000632828"
+    },
+    {
+     "address": "Nes 57B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000749388"
+    },
+    {
+     "address": "Nes 57A",
+     "use": "kantoorfunctie",
+     "areaM2": 5727,
+     "bagId": "0363010000749387"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12159741026,
+     "lngLat": [
+      4.8936555,
+      52.3706334
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57",
+      "addr:postcode": "1012KD",
+      "addr:street": "Nes",
+      "name": "De Gouden Vondst",
+      "opening_hours": "Mo-Fr 09:00-16:00",
+      "operator": "Gemeente Amsterdam",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "shop": "pawnbroker",
+      "website": "https://www.amsterdam.nl/sbl/winkel-gouden-vondst/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12159741027,
+     "lngLat": [
+      4.893768,
+      52.370635
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57",
+      "addr:postcode": "1012KD",
+      "addr:street": "Nes",
+      "amenity": "bank",
+      "atm": "no",
+      "drive_through": "no",
+      "name": "Stadsbank van Lening",
+      "operator": "Gemeente Amsterdam",
+      "website": "https://www.amsterdam.nl/sbl/",
+      "wikidata": "Q2342520",
+      "wikimedia_commons": "Category:Stadsbank van Lening",
+      "wikipedia": "nl:Stadsbank van Lening (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105622838,
+     "lngLat": [
+      4.893621,
+      52.3708452
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168465",
+   "addresses": [
+    "Nes 59",
+    "Nes 63",
+    "Nes 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 304",
+     "use": "kantoorfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000976451"
+    },
+    {
+     "address": "Nes 65",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976845"
+    },
+    {
+     "address": "Nes 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2213,
+     "bagId": "0363010000968466"
+    },
+    {
+     "address": "Nes 59-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000749390"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724220323,
+     "lngLat": [
+      4.8936502,
+      52.3703422
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:postcode": "1012KD",
+      "addr:street": "Nes",
+      "alt_name": "Theater Frascati",
+      "amenity": "theatre",
+      "check_date": "2026-07-15",
+      "name": "Frascati",
+      "name:nl": "Frascati",
+      "name:tr": "Tiyatro Frascati",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.frascatitheater.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4804287921,
+     "lngLat": [
+      4.8935577,
+      52.3705255
+     ],
+     "tags": {
+      "amenity": "bar",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.6
+    }
+   ]
+  }
+ ]
+}

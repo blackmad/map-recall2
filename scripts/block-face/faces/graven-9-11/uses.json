@@ -1,0 +1,102 @@
+{
+ "street": "Gravenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175415",
+   "addresses": [
+    "Gravenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000650333"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721723327,
+     "lngLat": [
+      4.8926204,
+      52.3742317
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "name": "Barraka",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752399160,
+     "lngLat": [
+      4.89263,
+      52.3743038
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "De Nieuwe Pilserij"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175433",
+   "addresses": [
+    "Gravenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gravenstraat 11",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000650334"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721722559,
+     "lngLat": [
+      4.8925618,
+      52.3742135
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012NL",
+      "addr:street": "Gravenstraat",
+      "amenity": "restaurant",
+      "name": "Dal Migliore",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

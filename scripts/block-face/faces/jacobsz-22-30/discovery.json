@@ -1,0 +1,410 @@
+{
+ "street": "Pieter Jacobszstraat",
+ "seed": "0363100012179134",
+ "members": [
+  "0363100012167919",
+  "0363100012167472",
+  "0363100012179134"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012167919 (face continues: 179959 179958)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012179137 35.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165129",
+   "reason": "frontage 54.4 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012165293",
+   "reason": "frontage 58.2 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012165369",
+   "reason": "frontage 106.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167473",
+   "reason": "frontage 39.1 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167906",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012167919"
+  },
+  {
+   "pandId": "0363100012167909",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179125"
+  },
+  {
+   "pandId": "0363100012167910",
+   "reason": "frontage 33.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167911",
+   "reason": "frontage 34.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167912",
+   "reason": "frontage 68.4 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167913",
+   "reason": "frontage 61.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167914",
+   "reason": "frontage 32.3 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "frontage 30.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167916",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012167917"
+  },
+  {
+   "pandId": "0363100012167917",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012167918"
+  },
+  {
+   "pandId": "0363100012167920",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179958"
+  },
+  {
+   "pandId": "0363100012167921",
+   "reason": "frontage 65.5 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167922",
+   "reason": "frontage 37.9 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012168529",
+   "reason": "frontage 51.9 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012168530",
+   "reason": "frontage 80.9 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012168531",
+   "reason": "frontage 67.2 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012171202",
+   "reason": "frontage 33.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012171203",
+   "reason": "frontage 85.1 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179125",
+   "reason": "no frontage on Pieter Jacobszstraat: No footprint edge faces Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179126",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012167472"
+  },
+  {
+   "pandId": "0363100012179127",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012168532"
+  },
+  {
+   "pandId": "0363100012179128",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179131"
+  },
+  {
+   "pandId": "0363100012179130",
+   "reason": "frontage 33.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179131",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012168532"
+  },
+  {
+   "pandId": "0363100012179132",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012167472"
+  },
+  {
+   "pandId": "0363100012179133",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012168532"
+  },
+  {
+   "pandId": "0363100012179135",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179136"
+  },
+  {
+   "pandId": "0363100012179136",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179137"
+  },
+  {
+   "pandId": "0363100012179140",
+   "reason": "frontage 55.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179141",
+   "reason": "frontage 71.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179174",
+   "reason": "frontage 44.1 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179175",
+   "reason": "frontage 37.2 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179176",
+   "reason": "frontage 52.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179177",
+   "reason": "frontage 51.1 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179178",
+   "reason": "frontage 51.2 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179179",
+   "reason": "frontage 49.1 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179180",
+   "reason": "frontage 48.5 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179181",
+   "reason": "frontage 48.0 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012179957",
+   "reason": "frontage 57.0 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180029",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180030",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012167916"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "frontage 36.4 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180038",
+   "reason": "frontage 32.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180039",
+   "reason": "frontage 34.5 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012180033"
+  },
+  {
+   "pandId": "0363100012180138",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180140",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012180139"
+  },
+  {
+   "pandId": "0363100012180141",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179958"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "frontage 33.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180143",
+   "reason": "frontage 38.4 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180144",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180145",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180146",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180147",
+   "reason": "frontage 32.0 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180148",
+   "reason": "frontage 36.2 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180212",
+   "reason": "frontage 33.7 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180213",
+   "reason": "frontage 39.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180214",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012180032"
+  },
+  {
+   "pandId": "0363100012180215",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179958"
+  },
+  {
+   "pandId": "0363100012180216",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179958"
+  },
+  {
+   "pandId": "0363100012180217",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012180032"
+  },
+  {
+   "pandId": "0363100012180218",
+   "reason": "frontage 36.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180219",
+   "reason": "frontage 39.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180220",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179958"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012180032"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "sightline to Pieter Jacobszstraat crosses 0363100012179960"
+  },
+  {
+   "pandId": "0363100012180316",
+   "reason": "frontage 75.9 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180317",
+   "reason": "frontage 74.8 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180384",
+   "reason": "frontage 73.6 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180385",
+   "reason": "frontage 77.9 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012180386",
+   "reason": "frontage 63.5 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012186196",
+   "reason": "no frontage on Pieter Jacobszstraat: No footprint edge faces Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012243483",
+   "reason": "frontage 45.0 m from Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "no frontage on Pieter Jacobszstraat: No footprint edge faces Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012254471",
+   "reason": "no frontage on Pieter Jacobszstraat: No footprint edge faces Pieter Jacobszstraat"
+  },
+  {
+   "pandId": "0363100012167907",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167918",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180031",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180033",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253948",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012167919",
+   "alongM": -9.46,
+   "widthM": 5.16,
+   "eavesM": 8.75,
+   "roofMaxM": 11.92,
+   "storeys3dbag": 4,
+   "builtYear": 1772,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167472",
+   "alongM": -4.41,
+   "widthM": 4.94,
+   "eavesM": 8.5,
+   "roofMaxM": 11.97,
+   "storeys3dbag": 4,
+   "builtYear": 1799,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179134",
+   "alongM": 0,
+   "widthM": 3.89,
+   "eavesM": 11,
+   "roofMaxM": 14.02,
+   "storeys3dbag": 3,
+   "builtYear": 1917,
+   "uncertainty": []
+  }
+ ]
+}

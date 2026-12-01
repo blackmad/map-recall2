@@ -1,0 +1,566 @@
+{
+ "street": "Sint Nicolaasstraat",
+ "seed": "0363100012169081",
+ "members": [
+  "0363100012169081",
+  "0363100012168468",
+  "0363100012168467"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012169081 (face continues: 169080)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167965",
+   "reason": "frontage 54.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012167971",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168027",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168032",
+   "reason": "frontage 86.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "frontage 71.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "frontage 87.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "frontage 103.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "frontage 93.0 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168051",
+   "reason": "frontage 74.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168117",
+   "reason": "frontage 85.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168118",
+   "reason": "frontage 98.2 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168119",
+   "reason": "frontage 67.4 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168268",
+   "reason": "frontage 42.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168330",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012168397",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168398",
+   "reason": "frontage 33.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168401",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168402",
+   "reason": "frontage 31.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168403",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168404",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168469",
+   "reason": "frontage 36.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168470",
+   "reason": "frontage 75.2 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012168537",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "frontage 62.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012169082",
+   "reason": "frontage 43.2 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012169215",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168121"
+  },
+  {
+   "pandId": "0363100012175415",
+   "reason": "frontage 68.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "frontage 92.0 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175417",
+   "reason": "frontage 32.2 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175418",
+   "reason": "frontage 32.0 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175419",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012169080"
+  },
+  {
+   "pandId": "0363100012175420",
+   "reason": "frontage 32.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175421",
+   "reason": "frontage 42.0 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175422",
+   "reason": "frontage 46.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175423",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012175424",
+   "reason": "frontage 32.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175425",
+   "reason": "frontage 40.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175426",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012175427",
+   "reason": "frontage 49.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175428",
+   "reason": "frontage 52.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175429",
+   "reason": "frontage 50.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175430",
+   "reason": "frontage 68.4 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175431",
+   "reason": "frontage 69.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175432",
+   "reason": "frontage 68.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175433",
+   "reason": "frontage 68.3 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175456",
+   "reason": "frontage 42.3 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175457",
+   "reason": "frontage 41.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175458",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012175460",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012175459"
+  },
+  {
+   "pandId": "0363100012175496",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175567",
+   "reason": "frontage 56.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175568",
+   "reason": "frontage 58.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175569",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175575",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175576",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175577",
+   "reason": "frontage 95.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175579",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175746",
+   "reason": "frontage 65.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175815",
+   "reason": "frontage 71.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175817",
+   "reason": "frontage 81.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175820",
+   "reason": "frontage 72.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175824",
+   "reason": "frontage 71.0 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175825",
+   "reason": "frontage 71.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175826",
+   "reason": "frontage 71.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175828",
+   "reason": "frontage 48.3 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012175829",
+   "reason": "frontage 44.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179184",
+   "reason": "frontage 66.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179186",
+   "reason": "frontage 48.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179187",
+   "reason": "frontage 77.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179188",
+   "reason": "frontage 60.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179219",
+   "reason": "frontage 85.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179223",
+   "reason": "frontage 84.3 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179226",
+   "reason": "frontage 70.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179235",
+   "reason": "frontage 51.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179237",
+   "reason": "frontage 42.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179264",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012179270"
+  },
+  {
+   "pandId": "0363100012179265",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012179264"
+  },
+  {
+   "pandId": "0363100012179271",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179272",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179273",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179274",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168267"
+  },
+  {
+   "pandId": "0363100012179276",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012179277"
+  },
+  {
+   "pandId": "0363100012179564",
+   "reason": "frontage 46.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179565",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012175462"
+  },
+  {
+   "pandId": "0363100012179566",
+   "reason": "frontage 63.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179567",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179568",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012179571",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012240392"
+  },
+  {
+   "pandId": "0363100012180264",
+   "reason": "frontage 47.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180266",
+   "reason": "frontage 71.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180273",
+   "reason": "frontage 50.6 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180274",
+   "reason": "frontage 49.3 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180275",
+   "reason": "frontage 30.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180277",
+   "reason": "frontage 93.8 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180342",
+   "reason": "frontage 76.5 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180343",
+   "reason": "frontage 83.0 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180344",
+   "reason": "frontage 80.7 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180357",
+   "reason": "frontage 73.9 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180358",
+   "reason": "frontage 86.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012180359",
+   "reason": "frontage 45.1 m from Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012240392",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012246977"
+  },
+  {
+   "pandId": "0363100012240393",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168259"
+  },
+  {
+   "pandId": "0363100012252714",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012179275"
+  },
+  {
+   "pandId": "0363100012253843",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012253870",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "no frontage on Sint Nicolaasstraat: No footprint edge faces Sint Nicolaasstraat"
+  },
+  {
+   "pandId": "0363100012571549",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012571550",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012571551",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012571552",
+   "reason": "sightline to Sint Nicolaasstraat crosses 0363100012168467"
+  },
+  {
+   "pandId": "0363100012168259",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168265",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175462",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179230",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179269",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179278",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179279",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179562",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179569",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180276",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246977",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100100092535",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169081",
+   "alongM": 0,
+   "widthM": 5.47,
+   "eavesM": 11.51,
+   "roofMaxM": 13.21,
+   "storeys3dbag": 4,
+   "builtYear": 1723,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168468",
+   "alongM": 4.72,
+   "widthM": 3.98,
+   "eavesM": 9.72,
+   "roofMaxM": 12.6,
+   "storeys3dbag": 4,
+   "builtYear": 1768,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012168467",
+   "alongM": 14.03,
+   "widthM": 14.65,
+   "eavesM": 9.21,
+   "roofMaxM": 19.24,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

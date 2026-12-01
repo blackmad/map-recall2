@@ -1,0 +1,673 @@
+{
+ "street": "Nieuwezijds Kolk",
+ "seed": "0363100012179320",
+ "members": [
+  "0363100012179320",
+  "0363100012179314",
+  "0363100012179313"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179320 (face continues: 179894 180285 180283 165747 179321)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165052",
+   "reason": "frontage 58.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012165053",
+   "reason": "frontage 48.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012165054",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179961"
+  },
+  {
+   "pandId": "0363100012168268",
+   "reason": "frontage 79.8 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012168328",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012168329",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012169144",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170941",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179968"
+  },
+  {
+   "pandId": "0363100012170943",
+   "reason": "frontage 38.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170981",
+   "reason": "frontage 57.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170982",
+   "reason": "frontage 78.8 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170983",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170984",
+   "reason": "frontage 60.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170985",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170989",
+   "reason": "frontage 58.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170991",
+   "reason": "frontage 54.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170992",
+   "reason": "frontage 51.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170993",
+   "reason": "frontage 75.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170995",
+   "reason": "frontage 77.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170996",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012170997",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171000",
+   "reason": "frontage 73.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171001",
+   "reason": "frontage 79.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171026",
+   "reason": "frontage 71.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171027",
+   "reason": "frontage 71.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171028",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171029",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171030",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171033",
+   "reason": "frontage 73.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171038",
+   "reason": "frontage 70.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171065",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012171067",
+   "reason": "frontage 32.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171068",
+   "reason": "frontage 30.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171960",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012172038",
+   "reason": "frontage 32.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175108",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175109",
+   "reason": "frontage 75.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175110",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175116",
+   "reason": "frontage 84.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175120",
+   "reason": "frontage 79.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175244",
+   "reason": "frontage 90.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175245",
+   "reason": "frontage 84.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175251",
+   "reason": "frontage 71.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012175252",
+   "reason": "frontage 100.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179229",
+   "reason": "frontage 74.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179231",
+   "reason": "frontage 79.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179232",
+   "reason": "frontage 82.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179233",
+   "reason": "frontage 82.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179234",
+   "reason": "frontage 84.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179235",
+   "reason": "frontage 86.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179236",
+   "reason": "frontage 84.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179237",
+   "reason": "frontage 92.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179238",
+   "reason": "frontage 88.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179239",
+   "reason": "frontage 87.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179267",
+   "reason": "frontage 80.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179268",
+   "reason": "frontage 79.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179283",
+   "reason": "frontage 84.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179284",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179310"
+  },
+  {
+   "pandId": "0363100012179285",
+   "reason": "frontage 63.8 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179286",
+   "reason": "frontage 33.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179310",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179311"
+  },
+  {
+   "pandId": "0363100012179311",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179312"
+  },
+  {
+   "pandId": "0363100012179312",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179315",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179316",
+   "reason": "frontage 35.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179319",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179320"
+  },
+  {
+   "pandId": "0363100012179322",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179323",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179324",
+   "reason": "frontage 46.8 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179325",
+   "reason": "frontage 40.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179326",
+   "reason": "frontage 37.8 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179349",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179350",
+   "reason": "frontage 71.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179351",
+   "reason": "frontage 51.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179352",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179353",
+   "reason": "frontage 46.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179354",
+   "reason": "frontage 42.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179355",
+   "reason": "frontage 43.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179357",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179358",
+   "reason": "frontage 30.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179359",
+   "reason": "frontage 37.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179360",
+   "reason": "frontage 43.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179361",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179362",
+   "reason": "frontage 58.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179363",
+   "reason": "frontage 47.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179364",
+   "reason": "frontage 49.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179365",
+   "reason": "frontage 62.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179366",
+   "reason": "frontage 52.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179367",
+   "reason": "frontage 48.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179564",
+   "reason": "frontage 126.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179635",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179637",
+   "reason": "frontage 89.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179701",
+   "reason": "frontage 102.0 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179704",
+   "reason": "frontage 98.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179705",
+   "reason": "frontage 92.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179706",
+   "reason": "frontage 88.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179708",
+   "reason": "frontage 83.8 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179710",
+   "reason": "frontage 96.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179711",
+   "reason": "frontage 82.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179712",
+   "reason": "frontage 77.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179892",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179893",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179961",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179967",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179971"
+  },
+  {
+   "pandId": "0363100012179968",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179969",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012179971",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012179973",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012179974",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012180167",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180168",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180169",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179894"
+  },
+  {
+   "pandId": "0363100012180170",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012180168"
+  },
+  {
+   "pandId": "0363100012180235",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012180168"
+  },
+  {
+   "pandId": "0363100012180236",
+   "reason": "frontage 41.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180237",
+   "reason": "frontage 40.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180239",
+   "reason": "frontage 36.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180240",
+   "reason": "frontage 32.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180242",
+   "reason": "frontage 46.1 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180243",
+   "reason": "frontage 49.4 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180244",
+   "reason": "frontage 47.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180245",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179965"
+  },
+  {
+   "pandId": "0363100012180246",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179963"
+  },
+  {
+   "pandId": "0363100012180247",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179966"
+  },
+  {
+   "pandId": "0363100012180248",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179964"
+  },
+  {
+   "pandId": "0363100012180249",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012180279",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012180280",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179961"
+  },
+  {
+   "pandId": "0363100012180281",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179961"
+  },
+  {
+   "pandId": "0363100012180282",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012171032"
+  },
+  {
+   "pandId": "0363100012180284",
+   "reason": "frontage 33.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180287",
+   "reason": "frontage 60.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180288",
+   "reason": "frontage 40.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180295",
+   "reason": "frontage 48.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180298",
+   "reason": "frontage 61.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180360",
+   "reason": "frontage 66.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180361",
+   "reason": "frontage 53.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180362",
+   "reason": "frontage 37.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180397",
+   "reason": "no frontage on Nieuwezijds Kolk: No footprint edge faces Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180398",
+   "reason": "frontage 98.6 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180399",
+   "reason": "frontage 71.5 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180400",
+   "reason": "frontage 66.9 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012180401",
+   "reason": "frontage 64.3 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012253736",
+   "reason": "frontage 77.7 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012253841",
+   "reason": "sightline to Nieuwezijds Kolk crosses 0363100012179961"
+  },
+  {
+   "pandId": "0363100012253861",
+   "reason": "frontage 57.2 m from Nieuwezijds Kolk"
+  },
+  {
+   "pandId": "0363100012171031",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179963",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179964",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179966",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179320",
+   "alongM": 0,
+   "widthM": 11.44,
+   "eavesM": 12.01,
+   "roofMaxM": 16.17,
+   "storeys3dbag": 5,
+   "builtYear": 1780,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179314",
+   "alongM": 8.53,
+   "widthM": 5.62,
+   "eavesM": 9.12,
+   "roofMaxM": 13.46,
+   "storeys3dbag": 4,
+   "builtYear": 1803,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179313",
+   "alongM": 14.26,
+   "widthM": 5.8,
+   "eavesM": 9.7,
+   "roofMaxM": 13.36,
+   "storeys3dbag": 4,
+   "builtYear": 1884,
+   "uncertainty": []
+  }
+ ]
+}

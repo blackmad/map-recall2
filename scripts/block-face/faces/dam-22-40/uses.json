@@ -1,0 +1,539 @@
+{
+ "street": "Damstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180143",
+   "addresses": [
+    "Damstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 40",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000614821"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10856181905,
+     "lngLat": [
+      4.8953729,
+      52.3719567
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "middle_eastern",
+      "name": "Middle East",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180212",
+   "addresses": [
+    "Damstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 38",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000614820"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250177,
+     "lngLat": [
+      4.8953183,
+      52.3719511
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "name": "Suriwood"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180142",
+   "addresses": [
+    "Damstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000614819"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250142,
+     "lngLat": [
+      4.8952741,
+      52.3719689
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "name": "The Mexican",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180315",
+   "addresses": [
+    "Damstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 34",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000936499"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250111,
+     "lngLat": [
+      4.8952151,
+      52.3719866
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "indoor_seating": "yes",
+      "name": "Argentinos",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 626 9455",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.argentinosgrill.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180221",
+   "addresses": [
+    "Damstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 32-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000614818"
+    },
+    {
+     "address": "Damstraat 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 148,
+     "bagId": "0363010003701850"
+    },
+    {
+     "address": "Steenhouwerssteeg 9",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010003701851"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250090,
+     "lngLat": [
+      4.8951416,
+      52.3719953
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32-H",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "brand": "Vans",
+      "brand:wikidata": "Q1135366",
+      "brand:wikipedia": "nl:Vans",
+      "name": "Vans",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14107651801,
+     "lngLat": [
+      4.8951535,
+      52.3720083
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32-H",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "name": "The Candy Lab",
+      "phone": "+31 6 83868715",
+      "shop": "confectionery",
+      "website": "http://thecandy-lab.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180035",
+   "addresses": [
+    "Damstraat 30",
+    "Damstraat 30C",
+    "Damstraat 30B",
+    "Damstraat 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 30",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000614815"
+    },
+    {
+     "address": "Damstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012068245"
+    },
+    {
+     "address": "Damstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012068246"
+    },
+    {
+     "address": "Damstraat 30A",
+     "use": "winkelfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012068247"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180040",
+   "addresses": [
+    "Damstraat 28",
+    "Damstraat 28B",
+    "Damstraat 28C",
+    "Damstraat 28D",
+    "Damstraat 28E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 28-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000614810"
+    },
+    {
+     "address": "Damstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012111953"
+    },
+    {
+     "address": "Damstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012111954"
+    },
+    {
+     "address": "Damstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012111955"
+    },
+    {
+     "address": "Damstraat 28E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012111956"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212710261,
+     "lngLat": [
+      4.8950378,
+      52.3720521
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Mas y Mas",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180034",
+   "addresses": [
+    "Damstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Steenhouwerssteeg 3",
+     "use": "logiesfunctie",
+     "areaM2": 165,
+     "bagId": "0363010012083842"
+    },
+    {
+     "address": "Damstraat 26-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 258,
+     "bagId": "0363010011872323"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212718389,
+     "lngLat": [
+      4.8949709,
+      52.372079
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Mas y Mas",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167915",
+   "addresses": [
+    "Damstraat 22",
+    "Damstraat 24",
+    "Damstraat 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Jacobszdwarsstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001017757"
+    },
+    {
+     "address": "Damstraat 22",
+     "use": "logiesfunctie",
+     "areaM2": 720,
+     "bagId": "0363010000614807"
+    },
+    {
+     "address": "Damstraat 24",
+     "use": "logiesfunctie",
+     "areaM2": 640,
+     "bagId": "0363010012064268"
+    },
+    {
+     "address": "Damstraat 24A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012064269"
+    },
+    {
+     "address": "Damstraat 22",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012064270"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 835847688,
+     "lngLat": [
+      4.8948195,
+      52.372083
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "email": "info@hotel-damsquare.com",
+      "name": "Hotel Damsquare",
+      "old_name": "Hotel De Gerstekorrel",
+      "phone": "+31 20 624 9771",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.hotel-damsquare.com/nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2545315912,
+     "lngLat": [
+      4.8948137,
+      52.3721242
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "fast_food",
+      "cuisine": "fries",
+      "name": "House of Fries",
+      "website": "https://www.houseoffries.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724249675,
+     "lngLat": [
+      4.8946845,
+      52.3721642
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "name": "Rene's Croissants",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 4212710260,
+     "lngLat": [
+      4.8948666,
+      52.3721089
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "amenity": "fast_food",
+      "brand": "New York Pizza",
+      "brand:website": "https://www.newyorkpizza.nl/",
+      "brand:wikidata": "Q2639128",
+      "brand:wikipedia": "nl:New York Pizza",
+      "cuisine": "pizza",
+      "name": "New York Pizza",
+      "opening_hours": "Mo-Th 11:00-20:00; Fr 16:00-20:00",
+      "phone": "+31 20 422 2123",
+      "takeaway": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://www.newyorkpizza.nl/vestigingen/pizza-bestellen-amsterdam-damstraat",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4315507754,
+     "lngLat": [
+      4.8947679,
+      52.3720554
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012JM",
+      "addr:street": "Damstraat",
+      "name": "Damstraat Rentabike",
+      "phone": "+31 20 625 5029",
+      "shop": "bicycle",
+      "website": "https://www.rentabike.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}
