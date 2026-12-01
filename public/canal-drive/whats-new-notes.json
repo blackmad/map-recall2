@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "The Munttoren, the Nieuwe Kerk and the Westerkerk nave lose their orange cast",
+      "text": "Three old landmarks now take colours measured on street panoramas from at least two dates. The Munttoren's stone stage under the clock is weathered grey instead of pale cream, and its round tower is a muted grey-brown, set apart from the red Mint building around it. The Nieuwe Kerk's south chapels read grey-brown instead of bright orange. The Westerkerk nave is a dark, uncleaned brown beside its restored tower.",
+      "where": [
+        4.8933,
+        52.3672
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-munttoren-tower.jpg",
+          "alt": "The Munttoren in the game, before and after",
+          "caption": "Munttoren, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.4,
+              0.05,
+              0.35,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-nieuwe-kerk.jpg",
+          "alt": "The Nieuwe Kerk south chapels in the game, before and after",
+          "caption": "Nieuwe Kerk south chapels, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.28,
+              0.02,
+              0.72,
+              0.72
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "The Westerkerk tower shows its restored colours",
       "text": "The Westerkerk tower now has grey stone quoins and bands on a muted brown brick shaft, measured from street photos taken after the 2023–24 restoration. Before, it was orange-red brick with pale cream trim. The nave keeps its darker red brick.",
       "where": [
