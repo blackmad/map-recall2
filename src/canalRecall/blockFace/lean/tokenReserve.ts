@@ -5,8 +5,12 @@
  * round's, else COMPARE_ROUND_GUESS) still leaves the reserve. Pure.
  */
 export const JUDGE_RESERVE = 25_000;
-/** A compare round on the pilot faces: 48-58k tokens (round 4 ledger). */
-export const COMPARE_ROUND_GUESS = 55_000;
+/**
+ * A compare round on the pilot faces: 48-58k tokens (round 4 ledger). Face round 8 (revise with the compact digest and
+ * the flagged-plot crops): 37.8-51.9k on seven ring faces, median 48.1k (one 124k outlier, hooch-30-48, read its images
+ * over several turns), so the guess is 50k.
+ */
+export const COMPARE_ROUND_GUESS = 50_000;
 
 export function compareRoundFits(a: {spent: number; cap: number; lastRound?: number; reserve?: number}): {ok: boolean; why: string} {
   const reserve = a.reserve ?? JUDGE_RESERVE, expect = a.lastRound && a.lastRound > 0 ? a.lastRound : COMPARE_ROUND_GUESS;
