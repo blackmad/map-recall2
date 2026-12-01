@@ -718,10 +718,17 @@ export class GroundStore {
           // Deterministic: each portal cell's plan scans with its own skip set (a pure function of the cell), and placeCuts
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
-          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, ...(loadSliceOn('ground') && pageFrameBudget() !== null ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
+          const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
+          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
-            if (r.done) { const planned = this.crossings ? this.crossings.cuts(r.value, this.crossingCutStats) : r.value; if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); } break; }
+            if (r.done) {
+              const planned = this.crossings ? this.crossings.cuts(r.value, this.crossingCutStats) : r.value;
+              // `?loadSlice` ground: the register's pass and the placing as two slices (one `cuts-end` of up to 13-19 ms).
+              if (fine) await pace('cuts-register');
+              if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); }
+              break;
+            }
             await pace();
           }
           // Deterministic: the ways this plan scanned are still recorded (diagnostics, the prepareOnly pin), never skipped.
@@ -1016,6 +1023,7 @@ export class GroundStore {
     if (!plan) {
       plan = (async () => {
         const cells = await Promise.all(GroundStore.neighbours(owner).map(k => this.roadCell(k)));
+        if (loadSliceOn('ground')) pageFrameBudget()?.resume(); // resumed from the fetch: timed from now (as `waited`)
         if (!cells.some(c => c)) return;
         const t0 = performance.now();
         const p = deck.profile, reach = Math.max(...p.halfWidth, ...(p.sides ?? [])) + 4, [x0, y0, x1, y1] = p.bbox;
@@ -1130,6 +1138,7 @@ export class GroundStore {
       await yieldToFrame('openings-in');
       const claimed = this.claimedBy(around), m = 30;
       const ways = bridgeWayInputs(osms, () => false, [rect[0] - m, rect[1] - m, rect[2] + m, rect[3] + m]);
+      if (loadSliceOn('ground')) await yieldToFrame('openings-setup'); // `?loadSlice` ground: the claims and bridge ways apart from the first way's test
       // A way with any station a measured deck or footprint carries is that bridge's (its end nodes can lie past the deck span).
       // Tested a way per step (#129 hand-back 16: the whole filter was one 18-32 ms task at 4x); same test, same order.
       const unclaimed: typeof ways = [], paceWays = pacer(this.options.paceMs, 'openings-ways');

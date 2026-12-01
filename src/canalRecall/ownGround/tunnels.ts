@@ -874,7 +874,9 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
     if (slot) cuts.push(slot);
     yield;
   }
+  if (opts?.fine) yield;
   mergeNeighbours(cuts, ground);
+  if (opts?.fine) yield;
   if (opts?.portalSanity) saneMouths(cuts, ways);
   return cuts;
 }
