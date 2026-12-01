@@ -1,0 +1,19 @@
+{
+ "face": "baerle-35-51",
+ "startedAt": "2026-12-01T22:24:29.050Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": false,
+   "error": "0363100012237149: Grouped frontage is not a straight surveyed wall"
+  }
+ },
+ "status": "held:frontage",
+ "why": "the kit refuses the surveyed frontage of 237149 with any design: 0363100012237149: Grouped frontage is not a straight surveyed wall",
+ "tokens": 0,
+ "seconds": 3
+}

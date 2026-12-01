@@ -1,0 +1,306 @@
+{
+ "face": "bellamy-127-141",
+ "startedAt": "2026-12-01T22:29:55.107Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012099202",
+     "address": "Bellamystraat 127",
+     "year": 1915,
+     "widthM": 5.6,
+     "eaves": {
+      "bagM": 13.34,
+      "skylineM": 13.18,
+      "useM": 13.18,
+      "why": "strip skyline 13.18 m (3DBAG 13.34)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#968678",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012075066",
+     "address": "Bellamystraat 129",
+     "year": 1915,
+     "widthM": 5.6,
+     "eaves": {
+      "bagM": 13.25,
+      "skylineM": 13.57,
+      "useM": 13.57,
+      "why": "strip skyline 13.57 m (3DBAG 13.25)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#5b5346",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012134227",
+     "address": "Bellamystraat 131",
+     "year": 1915,
+     "widthM": 13.86,
+     "eaves": {
+      "bagM": 13.25,
+      "skylineM": 14.25,
+      "useM": 14.25,
+      "why": "strip skyline 14.25 m (3DBAG 13.25)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 5,
+     "rows": 3,
+     "wall": "#36362e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012108097",
+     "address": "Bellamystraat 135",
+     "year": 1915,
+     "widthM": 13.69,
+     "eaves": {
+      "bagM": 13.18,
+      "skylineM": 14.7,
+      "useM": 14.7,
+      "why": "strip skyline 14.7 m (3DBAG 13.18)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#30342e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012081452",
+     "address": "Bellamystraat 139",
+     "year": 1915,
+     "widthM": 13.69,
+     "eaves": {
+      "bagM": 13.18,
+      "skylineM": 14.63,
+      "useM": 14.63,
+      "why": "strip skyline 14.63 m (3DBAG 13.18)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 5,
+     "rows": 3,
+     "wall": "#30342e",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      13.18,
+      13.4
+     ],
+     "wall": [
+      "#968678",
+      "#775749"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      13.57,
+      13.4
+     ],
+     "wall": [
+      "#5b5346",
+      "#6a4b3d"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.25,
+      13.4
+     ],
+     "wall": [
+      "#36362e",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      14.7,
+      13
+     ],
+     "wall": [
+      "#30342e",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      14.63,
+      13
+     ],
+     "wall": [
+      "#30342e",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Stucco bracketed cornice on right part at about 13.4 m. Washed-out photo. Plain triangular gable over the left part only.",
+    "2: Bracketed cornice on right part at about 13.4 m. Triangular gable over left part.",
+    "3: Bracketed cornice between two triangular gables at about 13.4 m. Dark, shaded brick. Window count includes partial edge windows.",
+    "4: Bracketed cornice at about 13.0 m, with dormers and a roof slope above. Two triangular gables. Bare trees obscure parts.",
+    "5: Bracketed cornice at about 13.0 m, with dormers and a roof slope above. Two triangular gables. Ground floor hidden by a yellow container."
+   ]
+  },
+  "corniceBands": [
+   "#adac9c",
+   "#737d74",
+   "#464c47",
+   "#1f2018",
+   "#232219"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012099202",
+      "0363100012075066"
+     ],
+     "crowns": [
+      [
+       "0363100012099202",
+       "0363100012075066"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012134227",
+      "0363100012108097",
+      "0363100012081452"
+     ],
+     "crowns": [
+      [
+       "0363100012134227",
+       "0363100012108097",
+       "0363100012081452"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 25216,
+     "cacheRead": 21726,
+     "output": 5835,
+     "total": 52781
+    },
+    "ms": 54593,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 13985,
+     "cacheRead": 2028,
+     "output": 1323,
+     "total": 17338
+    },
+    "ms": 10263,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [],
+   "receipts": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     3,
+     4,
+     5
+    ],
+    "firstErrors": [
+     "Invalid block face bellamy-127-141-d2:",
+     "Invalid intent bellamy-134227:",
+     "front front0.dormerAt[0]: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide",
+     "front front0.dormerAt[2]: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide"
+    ],
+    "errors": [],
+    "settled": []
+   }
+  ]
+ },
+ "status": "failed",
+ "why": "compile: 0363100012108097: Invalid observed dormer extent",
+ "tokens": 104524,
+ "seconds": 105
+}

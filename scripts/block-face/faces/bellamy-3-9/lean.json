@@ -1,0 +1,112 @@
+{
+ "face": "bellamy-3-9",
+ "startedAt": "2026-12-01T22:21:40.475Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012159378",
+     "address": "Bellamystraat 3",
+     "year": 1890,
+     "widthM": 5.08,
+     "eaves": {
+      "bagM": 10.36,
+      "skylineM": 10.5,
+      "useM": 10.5,
+      "why": "strip skyline 10.5 m (3DBAG 10.36)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#594234",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158150",
+     "address": "Bellamystraat 5",
+     "year": 1890,
+     "widthM": 5.08,
+     "eaves": {
+      "bagM": 11.72,
+      "skylineM": 10.15,
+      "useM": 10.15,
+      "why": "strip skyline 10.15 m (3DBAG 11.72)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#6f7464",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157043",
+     "address": "Bellamystraat 7",
+     "year": 1890,
+     "widthM": 5.05,
+     "eaves": {
+      "bagM": 10.91,
+      "skylineM": 10.38,
+      "useM": 10.38,
+      "why": "strip skyline 10.38 m (3DBAG 10.91)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#a5836f",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161934",
+     "address": "Bellamystraat 9",
+     "year": 1890,
+     "widthM": 5.04,
+     "eaves": {
+      "bagM": 13.55,
+      "skylineM": 13.28,
+      "useM": 13.28,
+      "why": "strip skyline 13.28 m (3DBAG 13.55)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#7f6e5c",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#888b7f",
+   "#93907c",
+   "#b7beb4",
+   "#8d8d7a"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 161934",
+ "tokens": 0,
+ "seconds": 2
+}
