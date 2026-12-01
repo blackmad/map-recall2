@@ -116,3 +116,24 @@ test('the incremental resident cells equal the whole-set cells the gate plans fr
   run(false, 0); run(true, 1);
   assert.deepEqual(planned[1], planned[0]);
 });
+
+test('grouped ahead against the previewed plan, the call that plans regroups no tile and equals the one-call path', () => {
+  const covered = new Set<string>();
+  const one = fresh(false, covered), sliced = fresh(true, covered);
+  const segs = bands(0, 8);
+  for (const tb of [one, sliced]) tb.setFeatures(joinSegments(segs));
+  drain(sliced);
+  // The next plan covers every other cell; the preview says so before it happens.
+  const cells = new Set<string>();
+  for (const f of one.lastFeatures) { const c = one.groupOf(f).cell; if (c) cells.add(c); }
+  const future = new Set([...cells].filter((_, i) => i % 2 === 0));
+  const planGate = (tb: any) => { tb.bakedGate = { plan() { for (const c of future) covered.add(c); }, covers: (c: string) => covered.has(c), previewCovers: () => (c: string) => future.has(c) }; };
+  planGate(one); planGate(sliced);
+  const next = joinSegments(segs.slice(0, -1).concat(bands(30, 31)));
+  while (!sliced.warmFeatures(next, 0)) { /* slices */ }
+  for (const tb of [one, sliced]) tb.setFeatures(next);
+  assert.equal(sliced.grouper.lastRegrouped, 0, 'every tile was grouped ahead for the planned coverage');
+  assert.ok(one.grouper.lastRegrouped > 3);
+  drain(sliced);
+  assert.deepEqual(snap(sliced), snap(one));
+});

@@ -549,3 +549,21 @@ test('refreshShellBases ?basesIdleSkip: a ground restart asks only the buildings
   for (const a of [off.quietAsked, off.changedAsked, off.carriedAsked]) assert.deepEqual(a, ['a', 'c'], 'off: every building, as before');
   assert.equal(off.stats.idleSkip, false);
 });
+
+test('BakedCoarse.previewCovers answers what plan then covers, and plans nothing itself', async () => {
+  const h = harness(['0_0', '1_0', '5_5', '2_1']);
+  const baked = new BakedCoarse(h.host, { now: () => NOW, budget: { cells: 2, triangles: 1e6 } });
+  baked.update(centre[0], centre[1], false);
+  const cells = (...k: string[]) => new Set(k);
+  for (const want of [cells('0_0', '1_0', '2_0'), cells('0_0', '1_0', '5_5', '2_1'), cells('5_5'), cells('5_5')]) {
+    const ask = ['0_0', '1_0', '2_0', '5_5', '2_1'];
+    const before = ask.map(c => baked.covers(c)), fetches = h.fetched.length;
+    const preview = baked.previewCovers(want);
+    await settle();
+    assert.deepEqual(ask.map(c => baked.covers(c)), before, 'the preview changed nothing');
+    assert.equal(h.fetched.length, fetches, 'and fetched nothing');
+    baked.plan(want);
+    assert.deepEqual(ask.map(preview), ask.map(c => baked.covers(c)));
+    await settle();
+  }
+});

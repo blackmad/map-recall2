@@ -164,7 +164,7 @@ export class SegmentedGrouper<T> {
   private counted = new Set<readonly T[]>();
   private countedHidden: ReadonlySet<string> | null = null;
   /** The resident cells of `segments`, kept incrementally. */
-  private residentCells(segments: readonly (readonly T[])[], hidden: ReadonlySet<string>): ReadonlySet<string> {
+  residentCells(segments: readonly (readonly T[])[], hidden: ReadonlySet<string>): ReadonlySet<string> {
     if (hidden !== this.countedHidden) { this.cellCounts.clear(); this.cellSet.clear(); this.counted = new Set(); this.countedHidden = hidden; }
     const next = new Set(segments);
     for (const s of this.counted) if (!next.has(s)) for (const c of this.cellsOf(s, hidden)) {

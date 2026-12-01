@@ -327,7 +327,7 @@ export type FarShellHostView = { THREE: any; scene: any; material: any; look: st
  * buildings' cells while grouping (`plan`), answers which cells it covers (their buildings build no runtime `coarse:`
  * chunk) and which it draws (the far tier hides those cells).
  */
-export interface BakedCoarseGate { plan(cells: ReadonlySet<string>): void; covers(cell: string): boolean; drawn(cell: string): boolean; /** Covered, not drawn, release on (BakedCoarse.holdsFar, lane R4-K). */ holdsFar?(cell: string): boolean; /** The GL context was lost: the meshes' CPU arrays are gone, fetch again. */ contextLost?(): void }
+export interface BakedCoarseGate { plan(cells: ReadonlySet<string>): void; covers(cell: string): boolean; /** What plan(cells) would cover, planning nothing (BakedCoarse.previewCovers). */ previewCovers?(cells: ReadonlySet<string>): (cell: string) => boolean; drawn(cell: string): boolean; /** Covered, not drawn, release on (BakedCoarse.holdsFar, lane R4-K). */ holdsFar?(cell: string): boolean; /** The GL context was lost: the meshes' CPU arrays are gone, fetch again. */ contextLost?(): void }
 /** What the baked coarse tier reads off the facade layer (ThreeBuildings.bakedCoarseHost). */
 export type BakedCoarseHostView = { THREE: any; scene: any; material: any; look: string; layerHash: string; fadeMaterial(value: number, source?: any): any | null; /** F1 (#380): a cell's record material (BakedCoarseHost.recordMaterial). */ recordMaterial(key: string, records: FacadeRecordSet, wallUnit: number): any | null; freeRecords(key: string): void; swapSlots(): boolean; attach(entry: BakedEntry & { applied?: Map<string, number> }): void; detach(entry: BakedEntry): void; groundBase(id: string): number | null | undefined; /** Lane F4: the relief the wall feet drape to, or null. */ groundFoot(): HeightFn | null; /** Changes when a groundBase that was undefined may become known: the feature list's identity. */ baseToken(): unknown; regroup(): void; setGate(gate: BakedCoarseGate | null): void; /** Per drawn frame (the dissolves), from the render, not the game's sync. */ setFrame(fn: (() => void) | null): void };
 const BOAT_PREFIX = 'boats:';
@@ -1022,25 +1022,53 @@ export class ThreeBuildings {
    * Whole tiles (the streamer's segments) are skipped by identity once warm; each warm tile's baked-plan cell list too.
    */
   warmFeatures(features: readonly Feature[], budgetMs: number): boolean {
-    const deadline = performance.now() + budgetMs;
+    const t0 = performance.now(), deadline = t0 + budgetMs;
+    const spent = { feat: 0, cells: 0, prepare: 0 };
+    const done = this.warmNow(features, deadline, spent);
+    const ms = performance.now() - t0;
+    // Diagnostics: a slice well over its budget, by part (regroupLog; not for an unbounded warm). At David's pose these
+    // were single small features taking 12-47 ms in the feature loop (lane regroup-slice, 2026-12-01): pauses, not work.
+    if (budgetMs !== Infinity && ms > budgetMs + 5) this.noteRegroup(t0, { warm: ms }, 0, 0, true, spent);
+    return done;
+  }
+  private warmNow(features: readonly Feature[], deadline: number, spent: { feat: number; cells: number; prepare: number }): boolean {
     const segments = segmentsOf(features) ?? [features];
     for (const s of segments) {
       if (this.warmed.has(s)) continue;
       let i = this.warmAt.list === s ? this.warmAt.i : 0;
+      const tf = performance.now();
       for (; i < s.length; i++) {
         const f = s[i];
         this.groupOf(f);
         this.boundsFor(f);
-        if ((i & 15) === 15 && performance.now() > deadline) { this.warmAt = { list: s, i: i + 1 }; return false; }
+        if ((i & 15) === 15 && performance.now() > deadline) { this.warmAt = { list: s, i: i + 1 }; spent.feat += performance.now() - tf; return false; }
       }
+      const tc = performance.now();
+      spent.feat += tc - tf;
       if (this.tilesPublish && s !== features) this.segmentGrouper().warm(s, KIT_HIDE_SET);
       this.warmed.add(s);
+      spent.cells += performance.now() - tc;
     }
     this.warmAt = { list: null, i: 0 };
     // `?loadSlice=regroup`: the tiles grouped ahead as the gate covers now (setFeatures regroups whichever its plan changes).
-    if (this.regroupSliced && this.tilesPublish && segmentsOf(features) && !this.segmentGrouper().prepare(segments, this.groupingInputs(), deadline)) return false;
+    if (this.regroupSliced && this.tilesPublish && segmentsOf(features)) {
+      const tp = performance.now();
+      const inputs = this.groupingInputs(), gate = inputs.gate as BakedCoarseGate | null;
+      // Against the coverage the call's plan will give these tiles (the first plan at load turned every tile over: 24 ms).
+      if (gate?.previewCovers) {
+        if (this.previewFor !== features) { this.previewFor = features; this.preview = gate.previewCovers(this.segmentGrouper().residentCells(segments, KIT_HIDE_SET)); }
+        const covers = this.preview!;
+        inputs.gate = { plan() {}, covers };
+      }
+      const ok = this.segmentGrouper().prepare(segments, inputs, deadline);
+      spent.prepare += performance.now() - tp;
+      if (!ok) return false;
+    }
     return true;
   }
+  /** The baked plan's coverage for `previewFor`, as the grouping ahead assumes it. */
+  private previewFor: readonly Feature[] | null = null;
+  private preview: ((cell: string) => boolean) | null = null;
   /** What a grouping pass reads besides the features (setFeaturesNow and the grouping ahead). */
   private groupingInputs(): GroupingInputs {
     const gate = this.bakedGate && this.look === 'photo' ? this.bakedGate : null;
@@ -1053,6 +1081,7 @@ export class ThreeBuildings {
   private regroupCoverage(): void {
     if (!this.regroupSliced || !this.tilesPublish || !segmentsOf(this.lastFeatures) || this.installHurried) { this.setFeatures(this.lastFeatures); return; }
     this.coverageRegroup = 'ahead';
+    this.previewFor = null; // the plan already ran: group ahead against what it covers now
     this.scheduleRegroup();
   }
   /** A coverage regroup is owed: its tiles being grouped ahead, then the call (any setFeatures call settles it). */
