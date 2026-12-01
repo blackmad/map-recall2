@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {groundPaint} from '../../buildingRecipe/intent.ts';
 import {brickStripeBlocks, crownSpansAt, GABLE_STRIPE} from '../../buildingRecipe/brickStripes.ts';
 import {LOW_DORMER_ROOF, measuredFixes, type ReadPlot} from './reconcile.ts';
-import {patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
+import {normalisePatch, patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
 import type {AuthorAnswer} from './author.ts';
 import {dormersOnRoofCheck} from './selfCheck.ts';
 
@@ -105,4 +105,15 @@ test('cornice heavy over an entablature with consoles: scrolled console blocks u
   for (const p of plates) assert.ok(p.bottomM >= 14 - e.rise - 1e-6 && p.depthM === HEAVY_ENTABLATURE.plateDepthM);
   // Every accent stays inside the cornice band (the recipe throws otherwise).
   for (const a of heavy.accents!) assert.ok(a.bottomM >= heavy.bottomM - 1e-6 && a.bottomM + a.heightM <= heavy.bottomM + heavy.heightM + 1e-6 && a.leftM >= 0 && a.leftM + a.widthM <= 6.2 + 1e-6, a.id);
+});
+
+test('revise patch: a field written as fronts[k].<path> targets front k (hals-69-79 restage, 2026-12-02)', () => {
+  const p = normalisePatch({op: 'set', plot: 1, design: null, front: null, scope: 'front', field: 'fronts[0].dormerWindow', valueJson: '{"light":0.8}', why: ''} as never) as {field: string; front: number | null};
+  assert.equal(p.field, 'dormerWindow');
+  assert.equal(p.front, 0);
+  const q = normalisePatch({op: 'set', plot: 1, design: null, front: 2, scope: 'front', field: 'fronts[0].bays', valueJson: '3', why: ''} as never) as {field: string; front: number | null};
+  assert.equal(q.front, 2, 'an explicit front wins');
+  const r = normalisePatch({op: 'set', plot: 1, scope: 'front', field: 'dormerWindow.light', valueJson: '1', why: ''} as never) as {field: string; front: number | null};
+  assert.equal(r.field, 'dormerWindow.light');
+  assert.equal(r.front, null);
 });

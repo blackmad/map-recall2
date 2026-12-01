@@ -183,7 +183,10 @@ function applyToFront(front: Record<string, unknown>, field: string, value: unkn
 /** A model leaves optional keys out where the schema says null: plot/design/front absent means null. */
 export function normalisePatch(p: Patch): Patch {
   if (p.op !== 'set') return p;
-  return {...p, plot: p.plot ?? null, design: p.design ?? null, front: p.front ?? null, scope: p.scope ?? 'front', valueJson: p.valueJson ?? 'null'};
+  // A field written with its front in the path (`fronts[0].dormerWindow`, hals-69-79 restage 2026-12-02) landed as a
+  // literal `fronts[0]` key inside the front, which the kit ignores: the index moves to `front`, the path keeps the rest.
+  const m = /^fronts\[(\d+)\]\.(.+)$/.exec(p.field ?? '');
+  return {...p, ...(m ? {field: m[2]} : {}), plot: p.plot ?? null, design: p.design ?? null, front: p.front ?? (m ? +m[1] : null), scope: p.scope ?? 'front', valueJson: p.valueJson ?? 'null'};
 }
 
 /** Placement fields of a plot on a shared type (a named crown or ground variant, the mirror). */
