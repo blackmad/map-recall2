@@ -13,7 +13,9 @@
  *   facade layer's per-building cache warmed in slices, then the facade regroup, the pyramidal roofs and the overview
  *   footprints one frame each, instead of `features-set` and `tiles-publish deliver` in one frame.
  *
- * Default: `ground` and `trees` (harness at David's pose, 4 interleaved pairs: the largest ground slice 23-42 ms off,
+ * Default: `ground`, `trees` and `publish` (publish since 2026-12-01: 3 quiet interleaved pairs at David's pose, the wave per
+ * frame p90 11-13 ms off, 4-6 ms on; long frames holding features-set and tiles-publish together 45-85 off, 10-13 on; frame
+ * counts inside the noise, settled frames unchanged). `ground` and `trees`: (harness at David's pose, 4 interleaved pairs: the largest ground slice 23-42 ms off,
  * 13-18 ms on; the largest tree rebuild 7-51 ms off, 4-6 ms on). `bases` is opt-in: its largest slice did not fall
  * (5-8 ms off, 5-11 ms on, inside the noise). `?loadSlice=0` (or `window.__canalRecallLoadSlice = false`) turns every
  * part off; `?loadSlice=all` every part on; `?loadSlice=ground,bases` exactly the listed parts. A worker has no query
@@ -22,7 +24,7 @@
 export type LoadSlicePart = 'ground' | 'trees' | 'bases' | 'publish';
 const PARTS: readonly LoadSlicePart[] = ['ground', 'trees', 'bases', 'publish'];
 /** The parts on when nothing says otherwise. */
-export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees'];
+export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees', 'publish'];
 
 /** The parts on for `search` (and a page override `w`, false or a part list). */
 export function loadSliceParts(search: string, w?: unknown): Set<LoadSlicePart> {
