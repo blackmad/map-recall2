@@ -91,7 +91,12 @@ export function roofline(skyPlots?: readonly number[]): string {
   return `- the roofline: only on plot(s) ${skyPlots.join(', ')} does the strip show sky directly above the cornice: there dormers may stand proud against the sky (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null), no taller than the photo shows; on the other plots keep the roof mass as drawn, a grey slate face where the photo shows one;`;
 }
 export function reviseFocus(pass: number, of: number, skyPlots?: readonly number[]): string {
-  return `This is the author's own revision pass ${pass} of ${of}: the description was rendered and is shown beside the photo. Fix structure first, then the FEEL a passer-by sees at this scale, most visible first:
+  return `This is the author's own revision pass ${pass} of ${of}: the description was rendered and is shown beside the photo. Fix structure first, then the FEEL a passer-by sees at this scale, most visible first.
+STRUCTURE (face-r4: the misses unaided authors left that the kit already draws), plot by plot against the photo:
+- the outline: count the gables on each plot. Two or more gables on one front = crownGroups [{from, to}] (bay axes, inclusive) under one gable type, never one broad gable over the whole width; a flat-topped block (a cornice line, sky above it) between gabled plots is gable flat or cornice, never a pitched gable;
+- the bay rhythm: unequal axes (wide-narrow-narrow-wide, a wide window beside a pair of narrow ones) = bayWidths weights per bay, counted by the brick piers between windows;
+- a dark base storey (stone, tile or dark brick under a lighter wall) = paintedStoreys {storeys: [0], colour}; a light painted ground = groundFront wall colour;
+- an arched entrance or gateway on the ground storey up to 2.6 m wide = doorArch {span, apex} on its doorBay; a wider carriage arch the kit cannot draw: name it in the note, and never draw a gable or tower for it;
 - the share of cream/white against brick on each front: deep cream cornices (entablature with its rise), cream stone stripes across the piers (bands painted + bandLines + bandHeights, pierBlocks), painted ground storeys (groundFront colour or paintedStoreys);
 ${roofline(skyPlots)}
 - dormers: their body material and window size (dormerBody, dormerWindow, dormerSize);
