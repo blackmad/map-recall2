@@ -1064,7 +1064,7 @@ export class ThreeBuildings {
       let done = true;
       if (segments) {
         hitchBegin();
-        try { done = this.segmentGrouper().prepare(segments, this.groupingInputs(), performance.now() + budgetMs); } finally { hitchEnd('features-set', 0, 'regroup ahead'); }
+        try { done = this.warmFeatures(this.lastFeatures, budgetMs); } finally { hitchEnd('features-set', 0, 'regroup ahead'); }
       }
       if (done) this.coverageRegroup = 'call';
       if (budgetMs !== Infinity) { this.scheduleRegroup(); return; }
@@ -1153,6 +1153,8 @@ export class ThreeBuildings {
     for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (!groups.has(key)) { this.dropChunk(key, true); this.inflight.delete(key); this.inflightOptions.delete(key); this.gens.set(key, (this.gens.get(key) ?? 0) + 1); }
     for(const key of this.contextGroups.keys()) if(!groups.has(key)) this.contextGroups.delete(key);
     const regrouped = this.grouper?.lastRegrouped ?? 0;
+    let cold = 0;
+    if (segments) for (const s of segments) if (!this.warmed.has(s)) cold++;
     if (sliced) {
       // Groups whose own buildings changed first: they rebuild whatever their context, and one whose cells the baked gate
       // just gave back has nothing drawn until it does. The rest only check whether a neighbour came or went.
@@ -1163,7 +1165,7 @@ export class ThreeBuildings {
       }
       this.regroupJob = { diffs, changes: null, entries: changed.concat(rest), i: 0, contexts: new Map() };
       const t3 = performance.now();
-      this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true, segments ? this.grouper?.lastPhases : undefined);
+      this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true, segments ? { ...this.grouper?.lastPhases, cold, tiles: segments.length } : undefined);
       if (this.installHurried) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
       return;
     }
@@ -1173,7 +1175,7 @@ export class ThreeBuildings {
     for (const k of [...this.contextCache.keys()]) if (!contexts.has(k)) this.contextCache.delete(k);
     const t4 = performance.now();
     this.pump();
-    this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2, contexts: t4 - t3 }, groups.size, regrouped, false, segments ? this.grouper?.lastPhases : undefined);
+    this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2, contexts: t4 - t3 }, groups.size, regrouped, false, segments ? { ...this.grouper?.lastPhases, cold, tiles: segments.length } : undefined);
   }
   /** One group: its context (deduplicated by context key), and a rebuild unless its list and context are unchanged. */
   private regroupEntry(key: string, list: Feature[], contexts: Map<string, Feature[]>): void {

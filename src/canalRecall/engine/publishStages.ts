@@ -33,6 +33,11 @@ export interface PublishStageDeps {
 export const PUBLISH_SLICE_MS = 3;
 /** Frames a slice stage may take for one value before the stages after it run anyway. */
 export const PUBLISH_MAX_SLICE_FRAMES = 8;
+/**
+ * With `?loadSlice=regroup` the warm stage also groups tiles ahead, and a regroup call that finds tiles cold computes
+ * them in its own frame (7-15 ms at David's pose, round 3 of lane regroup-slice): the warm may take this many frames.
+ */
+export const PUBLISH_MAX_SLICE_FRAMES_REGROUP = 24;
 
 const NONE: unique symbol = Symbol('none');
 

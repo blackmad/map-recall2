@@ -53,7 +53,7 @@ import { GovernorExcuse } from './governorExcuse';
 import { GpuBurn, gpuBurnFromQuery } from './gpuBurn';
 import { RenderGovernor, applyGovernorStep } from '../renderGovernor';
 import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
-import { StagedPublish } from './publishStages';
+import { PUBLISH_MAX_SLICE_FRAMES, PUBLISH_MAX_SLICE_FRAMES_REGROUP, PUBLISH_SLICE_MS, StagedPublish } from './publishStages';
 import { loadSliceOn } from './loadSlice';
 import { AERIAL_EYE_MIN_M, eyeHeightM, isAerialView } from '../rendererShared/aerialView';
 import { AerialPower, aerialLeversFromQuery } from './aerialPower';
@@ -801,7 +801,7 @@ export class OwnWorldView implements WorldViewOracles {
         { name: 'facades', run: facades },
         { name: 'roofs', run: features => { hitchBegin(); try { this.extras.setBuildingFeatures(features); } finally { hitchEnd('tiles-publish', 0, 'deliver roofs'); } } },
         { name: 'overview', run: features => { hitchBegin(); try { this._overview?.setFootprints(features); } finally { hitchEnd('tiles-publish', 0, 'deliver overview'); } } },
-      ], { frame: cb => requestAnimationFrame(cb), hurried: () => this.cameraMap.idleWaiting }) : null;
+      ], { frame: cb => requestAnimationFrame(cb), hurried: () => this.cameraMap.idleWaiting }, PUBLISH_SLICE_MS, loadSliceOn('regroup') ? PUBLISH_MAX_SLICE_FRAMES_REGROUP : PUBLISH_MAX_SLICE_FRAMES) : null;
       this._publishStages = stages;
       const deliverFeatures = stages ? (features: any[]) => { this._tileFeatures = features; stages.push(features); } : (features: any[]) => {
         this._tileFeatures = features;
