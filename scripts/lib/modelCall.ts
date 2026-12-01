@@ -181,6 +181,20 @@ async function callOllama(req: ModelCallRequest) {
 }
 
 /** Makes one model call (or serves it from the cache), records it in the ledger and returns the parsed answer. */
+/**
+ * A claude -p call's tokens before it is made (cacheCreation + cacheRead + output, as the ledger counts them). Fitted on
+ * the round-6 ring face ledger (40 calls, within -12 % / +8 % per stage): a call without images costs about 1.5k plus
+ * 0.46 a character of system + prompt + schema (JSON-heavy text, written to the cache once); a call with images reads
+ * them through the Read tool in a second turn, so the prompt is counted twice: about 4k + 0.9 a character + 2.5k an
+ * image. Plus `outputGuess` for the answer. Pure.
+ */
+export const CALL_ESTIMATE = {text: {base: 1500, perChar: 0.46}, images: {base: 4000, perChar: 0.9, perImage: 2500}, outputGuess: 3000} as const;
+export function estimateCallTokens(req: Pick<ModelCallRequest, 'system' | 'prompt' | 'schema' | 'images'>, e = CALL_ESTIMATE): number {
+  const chars = req.system.length + req.prompt.length + (req.schema ? JSON.stringify(req.schema).length : 0), n = req.images?.length ?? 0;
+  const input = n ? e.images.base + chars * e.images.perChar + n * e.images.perImage : e.text.base + chars * e.text.perChar;
+  return Math.round(input + e.outputGuess);
+}
+
 export async function modelCall<T = unknown>(req: ModelCallRequest): Promise<ModelCallResult<T>> {
   // Calls run from a neutral working directory: an image path must be absolute or the model cannot open it.
   if (req.images?.length) req = {...req, images: req.images.map(p => path.resolve(p))};
@@ -200,6 +214,10 @@ export async function modelCall<T = unknown>(req: ModelCallRequest): Promise<Mod
   if (req.face) {
     const cap = req.faceCapTokens ?? faceCapTokens(), spent = faceTokens(req.face);
     if (spent >= cap) return record({ok: false, raw: '', error: `face ${req.face} is at ${spent} tokens, cap ${cap}: stopped, not retried`, usage: ZERO, ms: 0, cached: false, key});
+    // Face round 7: the cap holds across a call, not only before it. A call whose estimate would carry the face past the
+    // cap is refused before it is made (claude only; ollama is free).
+    const est = req.backend === 'claude' ? estimateCallTokens(req) : 0;
+    if (spent + est > cap) return record({ok: false, raw: '', error: `face ${req.face} is at ${spent} tokens; this call is estimated at ${est}, cap ${cap}: not made`, usage: ZERO, ms: 0, cached: false, key});
   }
   const out = req.backend === 'claude' ? await callClaude(req) : await callOllama(req);
   // A schema call that came back as prose (the model refused or could not read an image) is a failure, never cached.

@@ -14,6 +14,7 @@ import {modelCall, type Backend, type Usage} from '../../lib/modelCall.ts';
 import {measuredFixes, readMismatches, reconcileInCode, reconcileRepairPrompt, type ReadMismatch, type ReadPlot, type ReadReceipt} from '../../../src/canalRecall/blockFace/lean/reconcile.ts';
 import path from 'node:path';
 import {plotCrop, STAGING} from './facts.ts';
+import {compactDigest, keysOf} from '../../../src/canalRecall/blockFace/lean/kitDigest.ts';
 
 const labelled = (face: string) => path.resolve(STAGING, face, 'strip-labelled.png');
 
@@ -125,9 +126,23 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
   };
   const state = new Map(designs.map(d => [d.id, {answer: answers.get(d.id), ...check(d, answers.get(d.id)), first: [] as string[]}]));
   for (const st of state.values()) st.first = st.errors;
+  // Face round 7 (budget): the refusals with one exact fix are settled in code first; the repair call (17-24k tokens) runs
+  // only for designs still refused, and sees only the digest lines of the fields its designs use.
+  const exact = new Map<string, {component: string; what: string}[]>();
+  for (const d of designs) {
+    const st = state.get(d.id)!;
+    if (!st.answer || !st.errors.length) continue;
+    const sr = settleRefusals(st.answer, st.errors, p6 => { const i = d.plots.findIndex(id => id.endsWith(p6)); return i < 0 ? undefined : number(d.plots[i]); }, {drop: false});
+    if (!sr.limits.length) continue;
+    const answer = {...sr.answer, schemaLimits: [...(sr.answer.schemaLimits ?? []), ...sr.limits]};
+    Object.assign(st, {answer, built: undefined}, check(d, answer));
+    exact.set(d.id, sr.limits);
+  }
   const failed = designs.filter(d => state.get(d.id)!.errors.length && state.get(d.id)!.answer);
   if (failed.length) {
-    const rr = await modelCall<FaceAuthorAnswer>({...base, images: [], prompt: faceRepairPrompt(failed.map(d => ({id: d.id, answer: state.get(d.id)!.answer, errors: state.get(d.id)!.errors})), digest), stage: `${base.stage}-repair`});
+    const used = keysOf(failed.map(d => state.get(d.id)!.answer));
+    for (const d of failed) for (const e of state.get(d.id)!.errors) for (const w of e.match(/[A-Za-z][A-Za-z0-9]+/g) ?? []) used.add(w);
+    const rr = await modelCall<FaceAuthorAnswer>({...base, images: [], prompt: faceRepairPrompt(failed.map(d => ({id: d.id, answer: state.get(d.id)!.answer, errors: state.get(d.id)!.errors})), compactDigest(digest, used)), stage: `${base.stage}-repair`});
     calls.push({ok: rr.ok, cached: rr.cached, usage: rr.usage, ms: rr.ms, repair: true});
     for (const a of (rr.ok && Array.isArray(rr.value?.designs) ? rr.value!.designs : [])) {
       const d = failed.find(x => x.id === a.id);
@@ -137,7 +152,7 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
   const errors: string[] = [], settledOf = new Map<string, {component: string; what: string}[]>();
   for (const d of designs) {
     const st = state.get(d.id)! as {answer?: AuthorAnswer; built?: ReturnType<typeof assembleDesign>; errors: string[]; first: string[]};
-    let settled: {component: string; what: string}[] = [];
+    let settled: {component: string; what: string}[] = exact.get(d.id) ?? [];
     for (let k = 0; k < 2 && st.answer && st.errors.length; k++) {
       const sr = settleRefusals(st.answer, st.errors, p6 => { const i = d.plots.findIndex(id => id.endsWith(p6)); return i < 0 ? undefined : number(d.plots[i]); });
       if (!sr.limits.length) break;
