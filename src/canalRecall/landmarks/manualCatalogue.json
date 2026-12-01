@@ -1003,9 +1003,17 @@
    "sourceUrl": "https://felixmeritis.nl/over-felix-meritis/",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+   "modifications": "Original texture-free low-poly reconstruction: front from Gemeente Amsterdam panoramas (CC BY 4.0) and Stadsarchief prints; oval concert hall, its roof and the Prinsengracht 471-473 block from 3DBAG (CC BY 4.0), the 1800 rear elevation and a 1932 photo (Stadsarchief Amsterdam); no photo pixels or imported geometry."
   },
-  "bagYear": 1788
+  "bagYear": 1788,
+  "surveyed": {
+   "anchor": [
+    4.883664696612664,
+    52.36999669819762
+   ],
+   "northOffsetDegrees": 3.27205563832936,
+   "source": "Native-measured rebuild 2026-12-01 (felix-meritis-builder.ts): model origin at this footprint centre, +x along the plot heading 93.27 deg; scale 1 so the 18.6 m front, 28 m hall roof and Prinsengracht 471-473 keep their measured sizes (the footprint fit shrank them 2.4 % for the projecting cornices and columns)."
+  }
  },
  {
   "id": "kleine-komedie",

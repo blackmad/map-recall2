@@ -3880,20 +3880,28 @@
         "sourceUrl": "https://felixmeritis.nl/over-felix-meritis/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+        "modifications": "Original texture-free low-poly reconstruction: front from Gemeente Amsterdam panoramas (CC BY 4.0) and Stadsarchief prints; oval concert hall, its roof and the Prinsengracht 471-473 block from 3DBAG (CC BY 4.0), the 1800 rear elevation and a 1932 photo (Stadsarchief Amsterdam); no photo pixels or imported geometry."
       },
       "bagYear": 1788,
+      "surveyed": {
+        "anchor": [
+          4.883664696612664,
+          52.36999669819762
+        ],
+        "northOffsetDegrees": 3.27205563832936,
+        "source": "Native-measured rebuild 2026-12-01 (felix-meritis-builder.ts): model origin at this footprint centre, +x along the plot heading 93.27 deg; scale 1 so the 18.6 m front, 28 m hall roof and Prinsengracht 471-473 keep their measured sizes (the footprint fit shrank them 2.4 % for the projecting cornices and columns)."
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -43.009124755859375,
+          -43.681007385253906,
           0,
-          -11.9618558883667
+          -11.638910293579102
         ],
         "max": [
-          44.32412338256836,
-          29.600000381469727,
-          11.9618558883667
+          44.47999954223633,
+          29.5,
+          11.310104370117188
         ]
       },
       "placement": {
@@ -3904,16 +3912,16 @@
         "altitudeMetres": 0,
         "modelRotationDegrees": 93.27205563832933,
         "facadeBearingDegrees": 183.27205563832933,
-        "scale": 0.9849427591160564
+        "scale": 1
       },
       "extent": {
-        "widthMetres": 87.33324813842773,
-        "heightMetres": 29.600000381469727,
-        "depthMetres": 23.9237117767334,
-        "depthCoverage": 1.0436229096037688
+        "widthMetres": 88.16100692749023,
+        "heightMetres": 29.5,
+        "depthMetres": 22.94901466369629,
+        "depthCoverage": 1.001103745078494
       },
-      "triangles": 3532,
-      "bytes": 45592,
+      "triangles": 6086,
+      "bytes": 82436,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "d128fa40815d1320",

@@ -1,0 +1,11 @@
+{
+ "id": "felix-meritis",
+ "pand": "0363100012168556",
+ "identity": {
+  "addresses": "Keizersgracht 324 and Prinsengracht 471 A-H, 473 A-H (one BAG pand)",
+  "bouwjaar": 1788,
+  "what": "Felix Meritis society building (J. Otten Husly, 1787-89): sandstone Keizersgracht front, oval concert hall behind it inside the block, Prinsengracht houses 471-473 on the rear of the same pand"
+ },
+ "partyWallBearings": [0, 180],
+ "partyWallEvidence": "Both long flanks (north, south) of the front house, the hall's base wings and the Prinsengracht block adjoin the neighbouring canal houses of Keizersgracht 322/326 and Prinsengracht 469/475 (BAG footprints, 3DBAG); they are blind party walls in reality"
+}
