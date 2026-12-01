@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Load-stretch slicing (2026-12-01)
+
+- **Why:** the real-pose ranking ranked the first 10–20 s after load first. Ground-slice, tree-rebuild cells and bases-baked took 11.4 s a minute in David's load.
+- **Ground:**
+  - `joinChains` (`ownGround/wayDecks.ts`) restarted its pair scan after every join, so it was cubic: 97 ms for 150 pieces. It is now indexed by piece ends: 2.5 ms, same output, fuzz-tested.
+  - The deck survey (`surveyDeckEdgesSteps`) and the cut plan (`scanWaySteps`) yield per station. Their plans are unit-tested identical.
+  - `FrameBudget.resume()` stops a resumed slice counting idle time it didn't use.
+- **Trees:** `TreeCellSet.sync` has a 4 ms place deadline; the rest is placed on the next frames.
+- **Bases:** the clock is read every 4 buildings. This is opt-in, because the harness never reproduced David's 91 ms.
+- **Switches:** `engine/loadSlice.ts`, `?loadSlice=0` / `all` / a list of parts.
+- **Measured:**
+  - Ground slices over 8 ms per load window fell from 21–29 to 3–7.
+  - The tree cell max fell from up to 36 ms to about 5 ms.
+  - Frames ≥34 ms a minute did not move beyond noise (89 against 85). All runs were above the 6 ms steal floor, so no frame gain is claimed until a ride shows one.
+
 ## Wall palette v4: brick walls from a panorama survey (2026-12-01, #407)
 
 - **David:** "way too grey". Johannes Vermeerstraat 43 (1912) is warm orange-red brick with white bands, but was drawn dark brown-grey.
