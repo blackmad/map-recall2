@@ -1,0 +1,286 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161402",
+   "addresses": [
+    "Van der Hoopstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001008211"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154223",
+   "addresses": [
+    "Van der Hoopstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 33-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000837559"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160042",
+   "addresses": [
+    "Van der Hoopstraat 33A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 33A-H",
+     "use": "industriefunctie",
+     "areaM2": 111,
+     "bagId": "0363010000837563"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156223",
+   "addresses": [
+    "Van der Hoopstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 35-H",
+     "use": "industriefunctie",
+     "areaM2": 99,
+     "bagId": "0363010000837567"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12896489356,
+     "lngLat": [
+      4.8742502,
+      52.3843626
+     ],
+     "tags": {
+      "craft": "yes",
+      "name": "Junk"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162895",
+   "addresses": [
+    "Van der Hoopstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 37-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000837571"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080452710,
+     "lngLat": [
+      4.8742088,
+      52.3843526
+     ],
+     "tags": {
+      "name": "Bastiaen",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236407",
+   "addresses": [
+    "Van der Hoopstraat 39",
+    "Van der Hoopstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 39-H",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010001005578"
+    },
+    {
+     "address": "Van der Hoopstraat 41-H",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001022800"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152634",
+   "addresses": [
+    "Van der Hoopstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 43-H",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000837602"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080437867,
+     "lngLat": [
+      4.8740245,
+      52.3843506
+     ],
+     "tags": {
+      "amenity": "community_centre",
+      "name": "Filah",
+      "opening_hours": "Mo,We,Fr 17:00-19:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154242",
+   "addresses": [
+    "Van der Hoopstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 45-H",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000837610"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163190",
+   "addresses": [
+    "Van der Hoopstraat 47",
+    "Van der Hoopstraat 49B",
+    "Van der Hoopstraat 49D",
+    "Van der Hoopstraat 49F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 47-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000837618"
+    },
+    {
+     "address": "Van der Hoopstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012062204"
+    },
+    {
+     "address": "Van der Hoopstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012062206"
+    },
+    {
+     "address": "Van der Hoopstraat 49F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012062208"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157822",
+   "addresses": [
+    "Van der Hoopstraat 49",
+    "Van der Hoopstraat 49A",
+    "Van der Hoopstraat 49C",
+    "Van der Hoopstraat 49E",
+    "Van der Hoopstraat 49G",
+    "Van der Hoopstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 49A",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001003106"
+    },
+    {
+     "address": "Van der Hoopstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012062205"
+    },
+    {
+     "address": "Van der Hoopstraat 49E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012062207"
+    },
+    {
+     "address": "Van der Hoopstraat 49G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012062209"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080425266,
+     "lngLat": [
+      4.8737975,
+      52.3843422
+     ],
+     "tags": {
+      "name": "De Blauwe Duim",
+      "opening_hours": "Mo-Fr 18:00-19:00; Sa 11:00-12:00",
+      "shop": "tool_hire"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

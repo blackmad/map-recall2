@@ -1,0 +1,110 @@
+{
+ "street": "Van Limburg Stirumplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154168",
+   "addresses": [
+    "Van Limburg Stirumplein 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumplein 24-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001003168"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162069",
+   "addresses": [
+    "Van Limburg Stirumplein 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumplein 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001008242"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12896505494,
+     "lngLat": [
+      4.8746865,
+      52.3842665
+     ],
+     "tags": {
+      "name": "Hippo",
+      "shop": "fashion_accessories"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158309",
+   "addresses": [
+    "Van Limburg Stirumplein 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumplein 20-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000841737"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165896",
+   "addresses": [
+    "Van Limburg Stirumplein 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumplein 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000841733"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12765936768,
+     "lngLat": [
+      4.8746498,
+      52.3843379
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "brand": "Pazzi",
+      "check_date": "2025-04-18",
+      "cuisine": "pizza",
+      "name": "Pazzi",
+      "reservation": "no",
+      "website": "https://www.pazziamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

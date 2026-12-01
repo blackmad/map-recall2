@@ -1,0 +1,105 @@
+{
+ "street": "Van Boetzelaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237147",
+   "addresses": [
+    "Van Boetzelaerstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000835794"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160210",
+   "addresses": [
+    "Van Boetzelaerstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000835801"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158984",
+   "addresses": [
+    "Van Boetzelaerstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000835809"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154187",
+   "addresses": [
+    "Van Boetzelaerstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000835817"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152946",
+   "addresses": [
+    "Van Boetzelaerstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000835825"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157056",
+   "addresses": [
+    "Van Boetzelaerstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001004740"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

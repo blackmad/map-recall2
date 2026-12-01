@@ -1,0 +1,129 @@
+{
+ "street": "Barentszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074828",
+   "addresses": [
+    "Barentszstraat 20",
+    "Barentszstraat 22",
+    "Barentszstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000577244"
+    },
+    {
+     "address": "Barentszstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000577246"
+    },
+    {
+     "address": "Barentszstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000577248"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092379",
+   "addresses": [
+    "Barentszstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000577242"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236292",
+   "addresses": [
+    "Barentszstraat 10",
+    "Barentszstraat 12",
+    "Barentszstraat 14",
+    "Barentszstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000577234"
+    },
+    {
+     "address": "Barentszstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000577236"
+    },
+    {
+     "address": "Barentszstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000577238"
+    },
+    {
+     "address": "Barentszstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000577240"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116772",
+   "addresses": [
+    "Barentszstraat 2",
+    "Barentszstraat 4",
+    "Barentszstraat 6",
+    "Barentszstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000577226"
+    },
+    {
+     "address": "Barentszstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000577232"
+    },
+    {
+     "address": "Barentszstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000577230"
+    },
+    {
+     "address": "Barentszstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000577228"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

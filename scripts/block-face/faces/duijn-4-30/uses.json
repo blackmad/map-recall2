@@ -1,0 +1,165 @@
+{
+ "street": "Van der Duijnstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012084201",
+   "addresses": [
+    "Van der Duijnstraat 20",
+    "Van der Duijnstraat 22",
+    "Van der Duijnstraat 24",
+    "Van der Duijnstraat 26",
+    "Van der Duijnstraat 28",
+    "Van der Duijnstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Duijnstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000837322"
+    },
+    {
+     "address": "Van der Duijnstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000837324"
+    },
+    {
+     "address": "Van der Duijnstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000837326"
+    },
+    {
+     "address": "Van der Duijnstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000837328"
+    },
+    {
+     "address": "Van der Duijnstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000837330"
+    },
+    {
+     "address": "Van der Duijnstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000837332"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13013309263,
+     "lngLat": [
+      4.8766703,
+      52.3851488
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 13013327781,
+     "lngLat": [
+      4.8766681,
+      52.385164
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012101588",
+   "addresses": [
+    "Van der Duijnstraat 4A",
+    "Van der Duijnstraat 4B",
+    "Van der Duijnstraat 4C",
+    "Van der Duijnstraat 6A",
+    "Van der Duijnstraat 6B",
+    "Van der Duijnstraat 6C",
+    "Van der Duijnstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Duijnstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000837312"
+    },
+    {
+     "address": "Van der Duijnstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000837313"
+    },
+    {
+     "address": "Van der Duijnstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000837314"
+    },
+    {
+     "address": "Van der Duijnstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837315"
+    },
+    {
+     "address": "Van der Duijnstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837316"
+    },
+    {
+     "address": "Van der Duijnstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837317"
+    },
+    {
+     "address": "Van der Duijnstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837318"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13013323930,
+     "lngLat": [
+      4.8766493,
+      52.3852882
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  }
+ ]
+}

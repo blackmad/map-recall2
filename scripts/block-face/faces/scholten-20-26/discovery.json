@@ -1,0 +1,743 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "seed": "0363100012163238",
+ "members": [
+  "0363100012166529",
+  "0363100012161459",
+  "0363100012160427",
+  "0363100012163238"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012145795 25.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012163238 (face continues: 144014)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063073",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012233608"
+  },
+  {
+   "pandId": "0363100012064604",
+   "reason": "frontage 111.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012068918",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012153012"
+  },
+  {
+   "pandId": "0363100012073979",
+   "reason": "frontage 48.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012076410",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012165237"
+  },
+  {
+   "pandId": "0363100012082955",
+   "reason": "frontage 68.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012088078",
+   "reason": "frontage 54.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012088114",
+   "reason": "frontage 30.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012090007",
+   "reason": "frontage 47.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012090164",
+   "reason": "frontage 43.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012094403",
+   "reason": "frontage 41.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012100677",
+   "reason": "frontage 41.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012106063",
+   "reason": "frontage 79.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012110346",
+   "reason": "frontage 33.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012111773",
+   "reason": "frontage 75.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012111929",
+   "reason": "frontage 52.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012115909",
+   "reason": "frontage 37.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012123934",
+   "reason": "frontage 42.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012126364",
+   "reason": "frontage 31.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012126751",
+   "reason": "frontage 48.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012127467",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012086530"
+  },
+  {
+   "pandId": "0363100012128876",
+   "reason": "frontage 60.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012131644",
+   "reason": "frontage 59.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012139208",
+   "reason": "frontage 36.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012140609",
+   "reason": "frontage 65.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012143675",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012163374"
+  },
+  {
+   "pandId": "0363100012149221",
+   "reason": "frontage 32.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012152588",
+   "reason": "frontage 77.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012152634",
+   "reason": "frontage 41.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012152733",
+   "reason": "frontage 84.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012152762",
+   "reason": "frontage 53.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012153012",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012156042"
+  },
+  {
+   "pandId": "0363100012153286",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012143675"
+  },
+  {
+   "pandId": "0363100012153333",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012143675"
+  },
+  {
+   "pandId": "0363100012153415",
+   "reason": "frontage 47.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012153439",
+   "reason": "frontage 34.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012153555",
+   "reason": "frontage 59.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012153802",
+   "reason": "frontage 57.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012153823",
+   "reason": "frontage 97.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012154223",
+   "reason": "frontage 68.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012154242",
+   "reason": "frontage 37.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155387",
+   "reason": "frontage 93.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155480",
+   "reason": "frontage 52.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155642",
+   "reason": "frontage 48.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155851",
+   "reason": "frontage 83.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155880",
+   "reason": "frontage 35.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155937",
+   "reason": "frontage 84.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012155979",
+   "reason": "frontage 57.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156002",
+   "reason": "frontage 33.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156038",
+   "reason": "frontage 97.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156041",
+   "reason": "no frontage on Fannius Scholtenstraat: No footprint edge faces Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156223",
+   "reason": "frontage 58.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156437",
+   "reason": "frontage 73.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156549",
+   "reason": "frontage 76.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156617",
+   "reason": "frontage 70.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156633",
+   "reason": "frontage 85.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156713",
+   "reason": "frontage 95.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012156799",
+   "reason": "frontage 58.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157033",
+   "reason": "frontage 38.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157084",
+   "reason": "frontage 49.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157122",
+   "reason": "frontage 37.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157230",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012158865"
+  },
+  {
+   "pandId": "0363100012157323",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012144014"
+  },
+  {
+   "pandId": "0363100012157342",
+   "reason": "frontage 47.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157497",
+   "reason": "frontage 72.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157572",
+   "reason": "frontage 31.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012157785",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012157230"
+  },
+  {
+   "pandId": "0363100012157822",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012102312"
+  },
+  {
+   "pandId": "0363100012157871",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012164646"
+  },
+  {
+   "pandId": "0363100012157934",
+   "reason": "frontage 40.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158133",
+   "reason": "frontage 75.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158169",
+   "reason": "frontage 67.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158290",
+   "reason": "frontage 81.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158463",
+   "reason": "frontage 68.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158519",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012087918"
+  },
+  {
+   "pandId": "0363100012158563",
+   "reason": "frontage 42.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158573",
+   "reason": "frontage 30.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158654",
+   "reason": "frontage 53.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012158728",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012166529"
+  },
+  {
+   "pandId": "0363100012158821",
+   "reason": "frontage 87.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012159003",
+   "reason": "frontage 102.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012159076",
+   "reason": "frontage 78.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012159960",
+   "reason": "frontage 97.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012160042",
+   "reason": "frontage 62.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012160045",
+   "reason": "frontage 43.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012160355",
+   "reason": "frontage 31.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012160387",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012158865"
+  },
+  {
+   "pandId": "0363100012160636",
+   "reason": "frontage 37.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012160864",
+   "reason": "frontage 55.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161194",
+   "reason": "frontage 87.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161311",
+   "reason": "frontage 32.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161323",
+   "reason": "frontage 88.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161402",
+   "reason": "frontage 72.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161419",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012166529"
+  },
+  {
+   "pandId": "0363100012161584",
+   "reason": "frontage 82.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161658",
+   "reason": "frontage 93.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012161907",
+   "reason": "frontage 87.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162015",
+   "reason": "frontage 80.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162019",
+   "reason": "frontage 39.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162124",
+   "reason": "frontage 45.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162268",
+   "reason": "frontage 92.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162601",
+   "reason": "frontage 46.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162895",
+   "reason": "frontage 54.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012162925",
+   "reason": "frontage 48.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012163050",
+   "reason": "frontage 34.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012163190",
+   "reason": "frontage 33.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012163363",
+   "reason": "frontage 65.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012163739",
+   "reason": "frontage 104.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012164275",
+   "reason": "frontage 35.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012164570",
+   "reason": "frontage 90.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012165237",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012236949"
+  },
+  {
+   "pandId": "0363100012165311",
+   "reason": "frontage 85.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012165565",
+   "reason": "frontage 94.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012165929",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012158865"
+  },
+  {
+   "pandId": "0363100012166214",
+   "reason": "frontage 100.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012166267",
+   "reason": "frontage 36.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012166442",
+   "reason": "frontage 43.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012166542",
+   "reason": "frontage 60.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012166571",
+   "reason": "frontage 85.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012166696",
+   "reason": "frontage 64.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012166750",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012161419"
+  },
+  {
+   "pandId": "0363100012166959",
+   "reason": "frontage 65.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012167010",
+   "reason": "frontage 39.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012167138",
+   "reason": "frontage 73.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012167329",
+   "reason": "frontage 89.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012167384",
+   "reason": "frontage 92.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012167392",
+   "reason": "frontage 50.9 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012167419",
+   "reason": "frontage 49.3 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012186639",
+   "reason": "frontage 38.6 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012189756",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012095510"
+  },
+  {
+   "pandId": "0363100012191748",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012233608"
+  },
+  {
+   "pandId": "0363100012193744",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012236249"
+  },
+  {
+   "pandId": "0363100012194571",
+   "reason": "frontage 41.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012195491",
+   "reason": "frontage 30.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012198827",
+   "reason": "frontage 39.2 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012202801",
+   "reason": "frontage 48.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012206078",
+   "reason": "frontage 41.0 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012209541",
+   "reason": "frontage 69.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012229030",
+   "reason": "frontage 60.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012233495",
+   "reason": "frontage 109.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012234541",
+   "reason": "frontage 45.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012235995",
+   "reason": "sightline to Fannius Scholtenstraat crosses 0363100012145795"
+  },
+  {
+   "pandId": "0363100012236037",
+   "reason": "frontage 38.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236039",
+   "reason": "frontage 63.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236230",
+   "reason": "frontage 70.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236240",
+   "reason": "frontage 58.1 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236407",
+   "reason": "frontage 45.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236475",
+   "reason": "frontage 88.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236489",
+   "reason": "frontage 70.7 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236551",
+   "reason": "frontage 62.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012236634",
+   "reason": "frontage 86.5 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012237085",
+   "reason": "frontage 53.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012237289",
+   "reason": "frontage 34.8 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012237353",
+   "reason": "frontage 52.4 m from Fannius Scholtenstraat"
+  },
+  {
+   "pandId": "0363100012086530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118212",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120823",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156990",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163231",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233608",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236249",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236377",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236949",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012570986",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012166529",
+   "alongM": -14.02,
+   "widthM": 6.81,
+   "eavesM": 12.62,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161459",
+   "alongM": -8.19,
+   "widthM": 4.95,
+   "eavesM": 12.35,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160427",
+   "alongM": -3.81,
+   "widthM": 3.96,
+   "eavesM": 12.31,
+   "roofMaxM": 14.92,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163238",
+   "alongM": 0,
+   "widthM": 3.93,
+   "eavesM": 14.6,
+   "roofMaxM": 14.91,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  }
+ ]
+}

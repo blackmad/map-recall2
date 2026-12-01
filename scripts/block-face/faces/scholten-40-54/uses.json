@@ -1,0 +1,153 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166186",
+   "addresses": [
+    "Fannius Scholtenstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 54-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000983425"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13448712788,
+     "lngLat": [
+      4.8736112,
+      52.3836655
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Pimpelmees"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167401",
+   "addresses": [
+    "Fannius Scholtenstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000634942"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153463",
+   "addresses": [
+    "Fannius Scholtenstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000634938"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161169",
+   "addresses": [
+    "Fannius Scholtenstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000634934"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155487",
+   "addresses": [
+    "Fannius Scholtenstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000980996"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156990",
+   "addresses": [
+    "Fannius Scholtenstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000634926"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163231",
+   "addresses": [
+    "Fannius Scholtenstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001008243"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236949",
+   "addresses": [
+    "Fannius Scholtenstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001002838"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

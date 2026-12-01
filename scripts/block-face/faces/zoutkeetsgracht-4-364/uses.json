@@ -1,0 +1,664 @@
+{
+ "street": "Zoutkeetsgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012128960",
+   "addresses": [
+    "Zoutkeetsgracht 170",
+    "Zoutkeetsgracht 172",
+    "Zoutkeetsgracht 174",
+    "Zoutkeetsgracht 176",
+    "Zoutkeetsgracht 178",
+    "Zoutkeetsgracht 180",
+    "Zoutkeetsgracht 182",
+    "Zoutkeetsgracht 184",
+    "Zoutkeetsgracht 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 186",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000880676"
+    },
+    {
+     "address": "Zoutkeetsgracht 178",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880672"
+    },
+    {
+     "address": "Zoutkeetsgracht 172",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880669"
+    },
+    {
+     "address": "Zoutkeetsgracht 184",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000880675"
+    },
+    {
+     "address": "Zoutkeetsgracht 180",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880673"
+    },
+    {
+     "address": "Zoutkeetsgracht 176",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000880671"
+    },
+    {
+     "address": "Zoutkeetsgracht 182",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880674"
+    },
+    {
+     "address": "Zoutkeetsgracht 170",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880668"
+    },
+    {
+     "address": "Zoutkeetsgracht 174",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880670"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092918329,
+     "lngLat": [
+      4.888285,
+      52.3884697
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "node",
+     "id": 12092926406,
+     "lngLat": [
+      4.888206,
+      52.38846
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0954"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155701",
+   "addresses": [
+    "Zoutkeetsgracht 114",
+    "Zoutkeetsgracht 114D",
+    "Zoutkeetsgracht 114B",
+    "Zoutkeetsgracht 114A",
+    "Zoutkeetsgracht 114C",
+    "Zoutkeetsgracht 116",
+    "Zoutkeetsgracht 116C",
+    "Zoutkeetsgracht 116B",
+    "Zoutkeetsgracht 116D",
+    "Zoutkeetsgracht 116E",
+    "Zoutkeetsgracht 116A",
+    "Zoutkeetsgracht 118",
+    "Zoutkeetsgracht 118C",
+    "Zoutkeetsgracht 118D",
+    "Zoutkeetsgracht 118A",
+    "Zoutkeetsgracht 118B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 114",
+     "use": "kantoorfunctie",
+     "areaM2": 1706,
+     "bagId": "0363010000880640"
+    },
+    {
+     "address": "Zoutkeetsgracht 116",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000880641"
+    },
+    {
+     "address": "Zoutkeetsgracht 118",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000880643"
+    },
+    {
+     "address": "Zoutkeetsgracht 114D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963578"
+    },
+    {
+     "address": "Zoutkeetsgracht 114B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963608"
+    },
+    {
+     "address": "Zoutkeetsgracht 114A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963647"
+    },
+    {
+     "address": "Zoutkeetsgracht 116C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963661"
+    },
+    {
+     "address": "Zoutkeetsgracht 116B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963671"
+    },
+    {
+     "address": "Zoutkeetsgracht 118C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963688"
+    },
+    {
+     "address": "Zoutkeetsgracht 118D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963738"
+    },
+    {
+     "address": "Zoutkeetsgracht 116D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963781"
+    },
+    {
+     "address": "Zoutkeetsgracht 116E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963787"
+    },
+    {
+     "address": "Zoutkeetsgracht 118A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963496"
+    },
+    {
+     "address": "Zoutkeetsgracht 116A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963531"
+    },
+    {
+     "address": "Zoutkeetsgracht 114C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963535"
+    },
+    {
+     "address": "Zoutkeetsgracht 118B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963547"
+    },
+    {
+     "address": "Zoutkeetsgracht 116",
+     "use": "logiesfunctie",
+     "areaM2": 1984,
+     "bagId": "0363010012101328"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145686",
+   "addresses": [
+    "Zoutkeetsgracht 90",
+    "Zoutkeetsgracht 92",
+    "Zoutkeetsgracht 94",
+    "Zoutkeetsgracht 96",
+    "Zoutkeetsgracht 98",
+    "Zoutkeetsgracht 100",
+    "Zoutkeetsgracht 102",
+    "Zoutkeetsgracht 104",
+    "Zoutkeetsgracht 106",
+    "Zoutkeetsgracht 108",
+    "Zoutkeetsgracht 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 92",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880625"
+    },
+    {
+     "address": "Zoutkeetsgracht 94",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880627"
+    },
+    {
+     "address": "Zoutkeetsgracht 100",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880633"
+    },
+    {
+     "address": "Zoutkeetsgracht 110",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880638"
+    },
+    {
+     "address": "Zoutkeetsgracht 102",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880634"
+    },
+    {
+     "address": "Zoutkeetsgracht 98",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880631"
+    },
+    {
+     "address": "Zoutkeetsgracht 96",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880629"
+    },
+    {
+     "address": "Zoutkeetsgracht 106",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880636"
+    },
+    {
+     "address": "Zoutkeetsgracht 90",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000880623"
+    },
+    {
+     "address": "Zoutkeetsgracht 108",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880637"
+    },
+    {
+     "address": "Zoutkeetsgracht 104",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000880635"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108939",
+   "addresses": [
+    "Zoutkeetsgracht 68",
+    "Zoutkeetsgracht 70",
+    "Zoutkeetsgracht 72",
+    "Zoutkeetsgracht 74",
+    "Zoutkeetsgracht 76",
+    "Zoutkeetsgracht 78",
+    "Zoutkeetsgracht 80",
+    "Zoutkeetsgracht 82",
+    "Zoutkeetsgracht 84",
+    "Zoutkeetsgracht 86",
+    "Zoutkeetsgracht 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 68",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880600"
+    },
+    {
+     "address": "Zoutkeetsgracht 70",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880603"
+    },
+    {
+     "address": "Zoutkeetsgracht 82",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880615"
+    },
+    {
+     "address": "Zoutkeetsgracht 84",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880617"
+    },
+    {
+     "address": "Zoutkeetsgracht 72",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880605"
+    },
+    {
+     "address": "Zoutkeetsgracht 80",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000880613"
+    },
+    {
+     "address": "Zoutkeetsgracht 74",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000880607"
+    },
+    {
+     "address": "Zoutkeetsgracht 88",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880621"
+    },
+    {
+     "address": "Zoutkeetsgracht 78",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880611"
+    },
+    {
+     "address": "Zoutkeetsgracht 76",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880609"
+    },
+    {
+     "address": "Zoutkeetsgracht 86",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880619"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066600",
+   "addresses": [
+    "Zoutkeetsgracht 46",
+    "Zoutkeetsgracht 48",
+    "Zoutkeetsgracht 50",
+    "Zoutkeetsgracht 52",
+    "Zoutkeetsgracht 54",
+    "Zoutkeetsgracht 56",
+    "Zoutkeetsgracht 58",
+    "Zoutkeetsgracht 60",
+    "Zoutkeetsgracht 62",
+    "Zoutkeetsgracht 64",
+    "Zoutkeetsgracht 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 50",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880582"
+    },
+    {
+     "address": "Zoutkeetsgracht 52",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880584"
+    },
+    {
+     "address": "Zoutkeetsgracht 56",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880588"
+    },
+    {
+     "address": "Zoutkeetsgracht 66",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880598"
+    },
+    {
+     "address": "Zoutkeetsgracht 54",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880586"
+    },
+    {
+     "address": "Zoutkeetsgracht 60",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000880592"
+    },
+    {
+     "address": "Zoutkeetsgracht 62",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880594"
+    },
+    {
+     "address": "Zoutkeetsgracht 58",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880590"
+    },
+    {
+     "address": "Zoutkeetsgracht 64",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880596"
+    },
+    {
+     "address": "Zoutkeetsgracht 48",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880580"
+    },
+    {
+     "address": "Zoutkeetsgracht 46",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000880578"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108590",
+   "addresses": [
+    "Zoutkeetsgracht 26",
+    "Zoutkeetsgracht 28",
+    "Zoutkeetsgracht 30",
+    "Zoutkeetsgracht 32",
+    "Zoutkeetsgracht 34",
+    "Zoutkeetsgracht 36",
+    "Zoutkeetsgracht 38",
+    "Zoutkeetsgracht 40",
+    "Zoutkeetsgracht 42",
+    "Zoutkeetsgracht 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 26",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880559"
+    },
+    {
+     "address": "Zoutkeetsgracht 28",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880560"
+    },
+    {
+     "address": "Zoutkeetsgracht 30",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880561"
+    },
+    {
+     "address": "Zoutkeetsgracht 32",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880562"
+    },
+    {
+     "address": "Zoutkeetsgracht 36",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000880564"
+    },
+    {
+     "address": "Zoutkeetsgracht 38",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000880571"
+    },
+    {
+     "address": "Zoutkeetsgracht 40",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000880572"
+    },
+    {
+     "address": "Zoutkeetsgracht 42",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000880574"
+    },
+    {
+     "address": "Zoutkeetsgracht 44",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880576"
+    },
+    {
+     "address": "Zoutkeetsgracht 34",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880563"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064852",
+   "addresses": [
+    "Zoutkeetsgracht 4",
+    "Zoutkeetsgracht 6",
+    "Zoutkeetsgracht 8",
+    "Zoutkeetsgracht 10",
+    "Zoutkeetsgracht 12",
+    "Zoutkeetsgracht 14",
+    "Zoutkeetsgracht 16",
+    "Zoutkeetsgracht 18",
+    "Zoutkeetsgracht 20",
+    "Zoutkeetsgracht 22",
+    "Zoutkeetsgracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 4",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880537"
+    },
+    {
+     "address": "Zoutkeetsgracht 6",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000880539"
+    },
+    {
+     "address": "Zoutkeetsgracht 8",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880541"
+    },
+    {
+     "address": "Zoutkeetsgracht 14",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000880547"
+    },
+    {
+     "address": "Zoutkeetsgracht 18",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880551"
+    },
+    {
+     "address": "Zoutkeetsgracht 20",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880553"
+    },
+    {
+     "address": "Zoutkeetsgracht 22",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000880555"
+    },
+    {
+     "address": "Zoutkeetsgracht 12",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000880545"
+    },
+    {
+     "address": "Zoutkeetsgracht 10",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000880543"
+    },
+    {
+     "address": "Zoutkeetsgracht 24",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880557"
+    },
+    {
+     "address": "Zoutkeetsgracht 16",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000880549"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

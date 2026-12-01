@@ -1,0 +1,62 @@
+{
+ "street": "Bentinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156456",
+   "addresses": [
+    "Bentinckstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000580709"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152917",
+   "addresses": [
+    "Bentinckstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 2-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000580701"
+    },
+    {
+     "address": "Van Limburg Stirumplein 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001003169"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12179821000,
+     "lngLat": [
+      4.8747731,
+      52.3841795
+     ],
+     "tags": {
+      "amenity": "clock"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.8
+    }
+   ]
+  }
+ ]
+}

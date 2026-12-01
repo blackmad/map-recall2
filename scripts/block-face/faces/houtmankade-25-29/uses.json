@@ -1,0 +1,202 @@
+{
+ "street": "Houtmankade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153757",
+   "addresses": [
+    "Houtmankade 25A",
+    "Houtmankade 25B",
+    "Houtmankade 25C",
+    "Houtmankade 25D",
+    "Houtmankade 25E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 25A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673539"
+    },
+    {
+     "address": "Houtmankade 25B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673540"
+    },
+    {
+     "address": "Houtmankade 25C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673541"
+    },
+    {
+     "address": "Houtmankade 25D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673542"
+    },
+    {
+     "address": "Houtmankade 25E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000673543"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12944800202,
+     "lngLat": [
+      4.885674,
+      52.3898423
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no",
+      "fee": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161008",
+   "addresses": [
+    "Houtmankade 27A",
+    "Houtmankade 27B",
+    "Houtmankade 27D",
+    "Houtmankade 27E",
+    "Houtmankade 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 27A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000673544"
+    },
+    {
+     "address": "Houtmankade 27B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000673545"
+    },
+    {
+     "address": "Houtmankade 27D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000673547"
+    },
+    {
+     "address": "Houtmankade 27E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000673548"
+    },
+    {
+     "address": "Houtmankade 27C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000673546"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161916",
+   "addresses": [
+    "Houtmankade 29A",
+    "Houtmankade 29B",
+    "Houtmankade 29C",
+    "Houtmankade 29D",
+    "Houtmankade 29E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 29A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000673549"
+    },
+    {
+     "address": "Houtmankade 29B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000673550"
+    },
+    {
+     "address": "Houtmankade 29C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000673551"
+    },
+    {
+     "address": "Houtmankade 29D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000673552"
+    },
+    {
+     "address": "Houtmankade 29E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000673553"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12944784065,
+     "lngLat": [
+      4.8855463,
+      52.3896291
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no",
+      "fee": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 12944899067,
+     "lngLat": [
+      4.8855567,
+      52.3896515
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "location": "underground",
+      "opening_hours": "24/7",
+      "recycling:waste": "yes",
+      "recycling_type": "container",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "street": "Westerdoksdijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160247",
+   "addresses": [
+    "Westerdoksdijk 705A",
+    "Westerdoksdijk 705B",
+    "Westerdoksdijk 705C",
+    "Westerdoksdijk 705D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerdoksdijk 705A",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000865641"
+    },
+    {
+     "address": "Westerdoksdijk 705B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000865642"
+    },
+    {
+     "address": "Westerdoksdijk 705C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000865643"
+    },
+    {
+     "address": "Westerdoksdijk 705D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000865644"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160911",
+   "addresses": [
+    "Westerdoksdijk 707A",
+    "Westerdoksdijk 707B",
+    "Westerdoksdijk 707C",
+    "Westerdoksdijk 707D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerdoksdijk 707A",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000865645"
+    },
+    {
+     "address": "Westerdoksdijk 707C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000865647"
+    },
+    {
+     "address": "Westerdoksdijk 707D",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000865648"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163049",
+   "addresses": [
+    "Westerdoksdijk 709A",
+    "Westerdoksdijk 709B",
+    "Westerdoksdijk 709C",
+    "Westerdoksdijk 709D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerdoksdijk 709A",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000865649"
+    },
+    {
+     "address": "Westerdoksdijk 709B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000865650"
+    },
+    {
+     "address": "Westerdoksdijk 709C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000865651"
+    },
+    {
+     "address": "Westerdoksdijk 709D",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000865652"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165274",
+   "addresses": [
+    "Westerdoksdijk 711A",
+    "Westerdoksdijk 711B",
+    "Westerdoksdijk 711C",
+    "Westerdoksdijk 711D",
+    "Westerdoksdijk 711E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerdoksdijk 711A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945376"
+    },
+    {
+     "address": "Westerdoksdijk 711B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000945377"
+    },
+    {
+     "address": "Westerdoksdijk 711C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000945378"
+    },
+    {
+     "address": "Westerdoksdijk 711D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000945379"
+    },
+    {
+     "address": "Westerdoksdijk 711E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000949555"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165232",
+   "addresses": [
+    "Westerdoksdijk 713A",
+    "Westerdoksdijk 713B",
+    "Westerdoksdijk 713C",
+    "Westerdoksdijk 713D",
+    "Westerdoksdijk 713E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerdoksdijk 713A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000945380"
+    },
+    {
+     "address": "Westerdoksdijk 713B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945381"
+    },
+    {
+     "address": "Westerdoksdijk 713C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945382"
+    },
+    {
+     "address": "Westerdoksdijk 713D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945383"
+    },
+    {
+     "address": "Westerdoksdijk 713E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000949559"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162234",
+   "addresses": [
+    "Westerdoksdijk 715C",
+    "Westerdoksdijk 715A",
+    "Westerdoksdijk 715B",
+    "Westerdoksdijk 715D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerdoksdijk 715C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000945385"
+    },
+    {
+     "address": "Westerdoksdijk 715A",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001015243"
+    },
+    {
+     "address": "Westerdoksdijk 715B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001015244"
+    },
+    {
+     "address": "Westerdoksdijk 715D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000949586"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3585995188,
+     "lngLat": [
+      4.891252,
+      52.3893192
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "715A",
+      "addr:postcode": "1013BX",
+      "addr:street": "Westerdoksdijk",
+      "amenity": "cafe",
+      "check_date": "2023-08-12",
+      "name": "Café Westerdok",
+      "opening_hours": "We,Th 16:00-24:00, Fr,Sa 16:00-01:00, Su 16:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 428 9670",
+      "website": "https://www.cafewesterdok.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

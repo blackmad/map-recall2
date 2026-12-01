@@ -1,0 +1,157 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162296",
+   "addresses": [
+    "Groen van Prinstererstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 43-H",
+     "use": "industriefunctie",
+     "areaM2": 43,
+     "bagId": "0363010001008206"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162564",
+   "addresses": [
+    "Groen van Prinstererstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 45-H",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000651226"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153809",
+   "addresses": [
+    "Groen van Prinstererstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 47-H",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000651234"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236259",
+   "addresses": [
+    "Groen van Prinstererstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 49-H",
+     "use": "winkelfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000651238"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236402",
+   "addresses": [
+    "Groen van Prinstererstraat 51",
+    "Groen van Prinstererstraat 53",
+    "Groen van Prinstererstraat 55",
+    "Groen van Prinstererstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 55-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001005554"
+    },
+    {
+     "address": "Groen van Prinstererstraat 51-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005609"
+    },
+    {
+     "address": "Groen van Prinstererstraat 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005610"
+    },
+    {
+     "address": "Groen van Prinstererstraat 57-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001008177"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3521438580,
+     "lngLat": [
+      4.872517,
+      52.3829517
+     ],
+     "tags": {
+      "name": "We are Key",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3521438584,
+     "lngLat": [
+      4.872471,
+      52.38304
+     ],
+     "tags": {
+      "name": "Ton's Fietsmakerij",
+      "shop": "bicycle",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3521440984,
+     "lngLat": [
+      4.8724871,
+      52.3830036
+     ],
+     "tags": {
+      "name": "Lijstenmakerij",
+      "shop": "frame"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

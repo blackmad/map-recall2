@@ -1,0 +1,328 @@
+{
+ "street": "Bentinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237242",
+   "addresses": [
+    "Bentinckstraat 39",
+    "Bentinckstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 39-H",
+     "use": "industriefunctie",
+     "areaM2": 120,
+     "bagId": "0363010000580851"
+    },
+    {
+     "address": "Bentinckstraat 41-H",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010001002789"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808999750,
+     "lngLat": [
+      4.8737326,
+      52.3834942
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39-H",
+      "addr:postcode": "1051GE",
+      "addr:street": "Bentinckstraat",
+      "craft": "handicraft",
+      "name": "Scheepsatelier",
+      "opening_hours": "Tu-Th 09:00-12:00,13:00-17:00; Fr 09:00-12:00; PH closed; Mo,Sa-Su closed",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160464",
+   "addresses": [
+    "Bentinckstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000580866"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159326",
+   "addresses": [
+    "Bentinckstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000580875"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155491",
+   "addresses": [
+    "Bentinckstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000580883"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159840",
+   "addresses": [
+    "Bentinckstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001008224"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152655",
+   "addresses": [
+    "Bentinckstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000580899"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164905",
+   "addresses": [
+    "Bentinckstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000580907"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159527",
+   "addresses": [
+    "Bentinckstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000580915"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119801",
+   "addresses": [
+    "Bentinckstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000580923"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166037",
+   "addresses": [
+    "Bentinckstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000580931"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162025",
+   "addresses": [
+    "Bentinckstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000580939"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166701",
+   "addresses": [
+    "Bentinckstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000580947"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161792",
+   "addresses": [
+    "Bentinckstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000580952"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154224",
+   "addresses": [
+    "Bentinckstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001000192"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162928",
+   "addresses": [
+    "Bentinckstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000580966"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166497",
+   "addresses": [
+    "Bentinckstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000580970"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164131",
+   "addresses": [
+    "Bentinckstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000580978"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154092",
+   "addresses": [
+    "Bentinckstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000580986"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

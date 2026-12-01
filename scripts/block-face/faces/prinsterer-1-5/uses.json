@@ -1,0 +1,112 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159036",
+   "addresses": [
+    "Groen van Prinstererstraat 1A",
+    "Groen van Prinstererstraat 1B",
+    "Groen van Prinstererstraat 1C",
+    "Groen van Prinstererstraat 1D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001027022"
+    },
+    {
+     "address": "Groen van Prinstererstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001027023"
+    },
+    {
+     "address": "Haarlemmerweg 175",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001027035"
+    },
+    {
+     "address": "Groen van Prinstererstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001027024"
+    },
+    {
+     "address": "Groen van Prinstererstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001027026"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808993597,
+     "lngLat": [
+      4.8716392,
+      52.385287
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "175",
+      "addr:postcode": "1051LA",
+      "addr:street": "Haarlemmerweg",
+      "amenity": "restaurant",
+      "diet:vegan": "only",
+      "diet:vegetarian": "yes",
+      "email": "contact@koffieerdekoecke.nl",
+      "internet_access": "wlan",
+      "name": "Koffie ende koecke",
+      "opening_hours": "We-Su 10:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156387",
+   "addresses": [
+    "Groen van Prinstererstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000651063"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163728",
+   "addresses": [
+    "Groen van Prinstererstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000691323"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,1951 @@
+{
+ "street": "De Wittenkade",
+ "seed": "0363100012095051",
+ "members": [
+  "0363100012159586",
+  "0363100012158565",
+  "0363100012157020",
+  "0363100012156760",
+  "0363100012156904",
+  "0363100012236006",
+  "0363100012154132",
+  "0363100012157469",
+  "0363100012106036",
+  "0363100012082316",
+  "0363100012124168",
+  "0363100012102037",
+  "0363100012106307",
+  "0363100012080448",
+  "0363100012148937",
+  "0363100012067671",
+  "0363100012146305",
+  "0363100012127205",
+  "0363100012064558",
+  "0363100012130524",
+  "0363100012116056",
+  "0363100012095051"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012159586 (face continues: 165806 160985 165723 158163 155570 166512 165848 158957 163532 154271 155602 161688 167456)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012151068 24.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062298",
+   "reason": "frontage 65.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012062303",
+   "reason": "frontage 65.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012066639",
+   "reason": "frontage 65.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012067481",
+   "reason": "frontage 36.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012067651",
+   "reason": "frontage 60.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012067849",
+   "reason": "frontage 65.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012068430",
+   "reason": "frontage 65.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012069299",
+   "reason": "sightline to De Wittenkade crosses 0363100012082316"
+  },
+  {
+   "pandId": "0363100012069353",
+   "reason": "frontage 40.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012071248",
+   "reason": "frontage 41.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012072490",
+   "reason": "frontage 33.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012073504",
+   "reason": "frontage 39.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012073607",
+   "reason": "frontage 34.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012074349",
+   "reason": "frontage 44.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012074587",
+   "reason": "frontage 105.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012074699",
+   "reason": "frontage 33.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012075167",
+   "reason": "frontage 65.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012075296",
+   "reason": "frontage 65.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012076410",
+   "reason": "frontage 225.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012080488",
+   "reason": "frontage 33.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012080820",
+   "reason": "frontage 33.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012082116",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012082186",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012083287",
+   "reason": "frontage 40.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012083694",
+   "reason": "frontage 33.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012086011",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012087250",
+   "reason": "frontage 65.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012087369",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012087678",
+   "reason": "sightline to De Wittenkade crosses 0363100012095050"
+  },
+  {
+   "pandId": "0363100012087918",
+   "reason": "frontage 243.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012088618",
+   "reason": "frontage 201.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012089227",
+   "reason": "frontage 37.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012089400",
+   "reason": "frontage 203.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012089920",
+   "reason": "sightline to De Wittenkade crosses 0363100012151068"
+  },
+  {
+   "pandId": "0363100012091948",
+   "reason": "frontage 65.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012092865",
+   "reason": "frontage 36.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012092965",
+   "reason": "frontage 36.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012094692",
+   "reason": "frontage 35.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012094847",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012095050",
+   "reason": "sightline to De Wittenkade crosses 0363100012095051"
+  },
+  {
+   "pandId": "0363100012095510",
+   "reason": "frontage 223.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012100878",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012103753",
+   "reason": "frontage 59.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012106222",
+   "reason": "frontage 85.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012106633",
+   "reason": "frontage 61.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012107231",
+   "reason": "frontage 88.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012110346",
+   "reason": "frontage 229.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012112945",
+   "reason": "frontage 196.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012113422",
+   "reason": "frontage 37.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012114199",
+   "reason": "frontage 36.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012115709",
+   "reason": "frontage 65.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012115754",
+   "reason": "frontage 36.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012116617",
+   "reason": "frontage 38.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012119801",
+   "reason": "frontage 180.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012119816",
+   "reason": "frontage 130.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012119979",
+   "reason": "frontage 36.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012120082",
+   "reason": "frontage 60.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012120394",
+   "reason": "frontage 33.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012120622",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012120768",
+   "reason": "frontage 40.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012120823",
+   "reason": "frontage 210.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012121875",
+   "reason": "frontage 65.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012122177",
+   "reason": "frontage 90.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012122628",
+   "reason": "frontage 60.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012122895",
+   "reason": "frontage 40.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012123970",
+   "reason": "frontage 157.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012124512",
+   "reason": "sightline to De Wittenkade crosses 0363100012068417"
+  },
+  {
+   "pandId": "0363100012124834",
+   "reason": "sightline to De Wittenkade crosses 0363100012068417"
+  },
+  {
+   "pandId": "0363100012126650",
+   "reason": "frontage 61.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012127138",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012131972",
+   "reason": "frontage 33.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012134084",
+   "reason": "frontage 65.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012136102",
+   "reason": "frontage 65.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "frontage 58.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012139687",
+   "reason": "frontage 45.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012140158",
+   "reason": "frontage 190.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012140258",
+   "reason": "frontage 65.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012140995",
+   "reason": "sightline to De Wittenkade crosses 0363100012068417"
+  },
+  {
+   "pandId": "0363100012146085",
+   "reason": "frontage 151.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012146663",
+   "reason": "frontage 33.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012146931",
+   "reason": "frontage 161.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012148089",
+   "reason": "frontage 115.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012148684",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012150977",
+   "reason": "frontage 37.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152278",
+   "reason": "frontage 117.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152318",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152328",
+   "reason": "frontage 119.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152347",
+   "reason": "frontage 90.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152429",
+   "reason": "frontage 154.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152585",
+   "reason": "frontage 150.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152655",
+   "reason": "frontage 174.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152756",
+   "reason": "frontage 169.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152762",
+   "reason": "frontage 171.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152917",
+   "reason": "frontage 170.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152946",
+   "reason": "frontage 82.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152954",
+   "reason": "frontage 86.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012152967",
+   "reason": "frontage 165.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153096",
+   "reason": "frontage 116.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153290",
+   "reason": "frontage 61.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153412",
+   "reason": "frontage 209.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153417",
+   "reason": "frontage 138.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153451",
+   "reason": "frontage 143.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153455",
+   "reason": "frontage 195.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153461",
+   "reason": "frontage 180.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153463",
+   "reason": "frontage 198.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153587",
+   "reason": "frontage 177.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153617",
+   "reason": "frontage 78.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153658",
+   "reason": "frontage 140.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153664",
+   "reason": "frontage 62.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153688",
+   "reason": "frontage 143.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153767",
+   "reason": "frontage 197.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153802",
+   "reason": "frontage 171.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012153840",
+   "reason": "frontage 136.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154140",
+   "reason": "frontage 141.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154161",
+   "reason": "frontage 193.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154187",
+   "reason": "frontage 80.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154224",
+   "reason": "frontage 194.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154362",
+   "reason": "frontage 37.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154378",
+   "reason": "frontage 128.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012154846",
+   "reason": "frontage 40.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155043",
+   "reason": "sightline to De Wittenkade crosses 0363100012151068"
+  },
+  {
+   "pandId": "0363100012155373",
+   "reason": "frontage 91.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155388",
+   "reason": "frontage 145.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155430",
+   "reason": "frontage 41.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155487",
+   "reason": "frontage 207.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155491",
+   "reason": "frontage 170.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155537",
+   "reason": "frontage 149.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155642",
+   "reason": "frontage 237.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155648",
+   "reason": "frontage 125.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155683",
+   "reason": "frontage 212.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155704",
+   "reason": "frontage 141.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155741",
+   "reason": "frontage 119.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155884",
+   "reason": "frontage 132.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155896",
+   "reason": "frontage 65.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012155966",
+   "reason": "frontage 116.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156002",
+   "reason": "frontage 252.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156141",
+   "reason": "frontage 96.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156154",
+   "reason": "frontage 143.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156308",
+   "reason": "frontage 107.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156311",
+   "reason": "frontage 82.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156354",
+   "reason": "frontage 122.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156429",
+   "reason": "frontage 116.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156456",
+   "reason": "frontage 170.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156488",
+   "reason": "frontage 141.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156503",
+   "reason": "frontage 140.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156561",
+   "reason": "frontage 124.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156641",
+   "reason": "frontage 155.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156823",
+   "reason": "frontage 141.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156905",
+   "reason": "frontage 146.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156929",
+   "reason": "frontage 112.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156933",
+   "reason": "frontage 116.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156949",
+   "reason": "frontage 52.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012156990",
+   "reason": "frontage 212.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157011",
+   "reason": "frontage 98.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157056",
+   "reason": "frontage 85.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157078",
+   "reason": "frontage 151.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157118",
+   "reason": "frontage 138.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157193",
+   "reason": "frontage 86.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157234",
+   "reason": "frontage 132.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157236",
+   "reason": "frontage 65.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157295",
+   "reason": "sightline to De Wittenkade crosses 0363100012165806"
+  },
+  {
+   "pandId": "0363100012157325",
+   "reason": "frontage 109.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157430",
+   "reason": "frontage 199.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157487",
+   "reason": "frontage 175.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157636",
+   "reason": "frontage 127.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157686",
+   "reason": "frontage 141.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157705",
+   "reason": "frontage 41.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157871",
+   "reason": "frontage 171.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157892",
+   "reason": "frontage 80.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157934",
+   "reason": "frontage 171.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012157992",
+   "reason": "sightline to De Wittenkade crosses 0363100012097653"
+  },
+  {
+   "pandId": "0363100012158067",
+   "reason": "frontage 170.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158161",
+   "reason": "frontage 35.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158173",
+   "reason": "frontage 170.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158251",
+   "reason": "frontage 61.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158296",
+   "reason": "frontage 141.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158311",
+   "reason": "frontage 142.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158345",
+   "reason": "frontage 116.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158351",
+   "reason": "frontage 65.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158424",
+   "reason": "frontage 94.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158519",
+   "reason": "frontage 250.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158525",
+   "reason": "frontage 135.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158645",
+   "reason": "frontage 105.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158754",
+   "reason": "frontage 141.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158786",
+   "reason": "frontage 214.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158860",
+   "reason": "frontage 116.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158863",
+   "reason": "frontage 63.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158905",
+   "reason": "frontage 142.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158951",
+   "reason": "frontage 142.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012158984",
+   "reason": "frontage 78.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159030",
+   "reason": "frontage 100.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159119",
+   "reason": "frontage 124.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159258",
+   "reason": "frontage 115.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159326",
+   "reason": "frontage 167.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159527",
+   "reason": "frontage 178.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159543",
+   "reason": "frontage 185.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159590",
+   "reason": "frontage 172.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159633",
+   "reason": "frontage 72.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159668",
+   "reason": "frontage 94.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159840",
+   "reason": "frontage 171.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159967",
+   "reason": "frontage 172.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159977",
+   "reason": "frontage 111.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012159987",
+   "reason": "frontage 102.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160182",
+   "reason": "frontage 65.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160210",
+   "reason": "frontage 76.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160254",
+   "reason": "frontage 137.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160389",
+   "reason": "frontage 61.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160409",
+   "reason": "frontage 97.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160464",
+   "reason": "frontage 166.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160530",
+   "reason": "frontage 127.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160541",
+   "reason": "frontage 115.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160552",
+   "reason": "sightline to De Wittenkade crosses 0363100012097653"
+  },
+  {
+   "pandId": "0363100012160555",
+   "reason": "frontage 175.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160612",
+   "reason": "frontage 50.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160723",
+   "reason": "frontage 148.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160894",
+   "reason": "frontage 118.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160900",
+   "reason": "frontage 97.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012160925",
+   "reason": "frontage 129.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161103",
+   "reason": "frontage 61.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161155",
+   "reason": "frontage 172.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161169",
+   "reason": "frontage 203.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161224",
+   "reason": "frontage 96.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161225",
+   "reason": "frontage 106.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161238",
+   "reason": "frontage 149.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161256",
+   "reason": "frontage 159.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161309",
+   "reason": "frontage 34.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161311",
+   "reason": "frontage 171.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161385",
+   "reason": "frontage 65.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161446",
+   "reason": "frontage 101.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161463",
+   "reason": "frontage 116.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161573",
+   "reason": "frontage 78.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161699",
+   "reason": "frontage 106.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161792",
+   "reason": "frontage 192.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012161829",
+   "reason": "frontage 112.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162019",
+   "reason": "frontage 256.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162025",
+   "reason": "frontage 187.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162041",
+   "reason": "frontage 33.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162113",
+   "reason": "frontage 105.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162124",
+   "reason": "frontage 171.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162170",
+   "reason": "frontage 54.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162210",
+   "reason": "frontage 91.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162255",
+   "reason": "frontage 144.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162279",
+   "reason": "frontage 116.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162363",
+   "reason": "frontage 147.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162388",
+   "reason": "frontage 92.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162545",
+   "reason": "frontage 145.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162619",
+   "reason": "frontage 96.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162682",
+   "reason": "frontage 65.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162757",
+   "reason": "frontage 84.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162811",
+   "reason": "frontage 155.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162858",
+   "reason": "frontage 75.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162860",
+   "reason": "frontage 115.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162900",
+   "reason": "frontage 207.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162928",
+   "reason": "frontage 197.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162930",
+   "reason": "frontage 94.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162955",
+   "reason": "frontage 45.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012162995",
+   "reason": "frontage 41.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163031",
+   "reason": "frontage 41.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163050",
+   "reason": "frontage 192.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163077",
+   "reason": "frontage 103.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163102",
+   "reason": "frontage 61.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163209",
+   "reason": "frontage 174.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163231",
+   "reason": "frontage 216.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163242",
+   "reason": "frontage 151.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163245",
+   "reason": "frontage 69.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163420",
+   "reason": "frontage 143.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163514",
+   "reason": "frontage 127.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163607",
+   "reason": "frontage 61.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163851",
+   "reason": "frontage 98.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163857",
+   "reason": "frontage 65.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163889",
+   "reason": "frontage 109.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163956",
+   "reason": "frontage 167.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012163984",
+   "reason": "frontage 113.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164017",
+   "reason": "frontage 162.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164038",
+   "reason": "frontage 171.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164041",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164168",
+   "reason": "frontage 150.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164282",
+   "reason": "frontage 89.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164285",
+   "reason": "frontage 102.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164426",
+   "reason": "frontage 107.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164505",
+   "reason": "frontage 144.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164591",
+   "reason": "frontage 141.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164602",
+   "reason": "frontage 134.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164624",
+   "reason": "frontage 115.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164646",
+   "reason": "frontage 172.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164667",
+   "reason": "frontage 87.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164704",
+   "reason": "frontage 61.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164712",
+   "reason": "frontage 146.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164731",
+   "reason": "frontage 116.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164764",
+   "reason": "frontage 116.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164795",
+   "reason": "frontage 104.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164834",
+   "reason": "frontage 103.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164894",
+   "reason": "frontage 146.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164905",
+   "reason": "frontage 175.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012164922",
+   "reason": "frontage 108.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165148",
+   "reason": "frontage 60.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165228",
+   "reason": "frontage 100.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165237",
+   "reason": "frontage 222.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165537",
+   "reason": "frontage 153.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165562",
+   "reason": "frontage 144.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165563",
+   "reason": "frontage 79.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165630",
+   "reason": "frontage 134.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165854",
+   "reason": "frontage 103.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165917",
+   "reason": "frontage 76.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165950",
+   "reason": "frontage 171.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165966",
+   "reason": "frontage 182.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012165997",
+   "reason": "frontage 65.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166037",
+   "reason": "frontage 184.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166045",
+   "reason": "frontage 100.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166186",
+   "reason": "frontage 189.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166203",
+   "reason": "frontage 116.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166227",
+   "reason": "frontage 116.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166267",
+   "reason": "frontage 171.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166274",
+   "reason": "frontage 67.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166282",
+   "reason": "frontage 122.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166286",
+   "reason": "frontage 129.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166304",
+   "reason": "frontage 94.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166365",
+   "reason": "frontage 92.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166652",
+   "reason": "sightline to De Wittenkade crosses 0363100012097653"
+  },
+  {
+   "pandId": "0363100012166661",
+   "reason": "frontage 61.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166701",
+   "reason": "frontage 189.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166702",
+   "reason": "frontage 116.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166776",
+   "reason": "frontage 65.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166816",
+   "reason": "frontage 151.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166972",
+   "reason": "frontage 164.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012166986",
+   "reason": "frontage 116.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167114",
+   "reason": "frontage 167.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167123",
+   "reason": "frontage 104.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167229",
+   "reason": "sightline to De Wittenkade crosses 0363100012165723"
+  },
+  {
+   "pandId": "0363100012167231",
+   "reason": "frontage 144.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167294",
+   "reason": "frontage 123.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167306",
+   "reason": "frontage 141.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167387",
+   "reason": "frontage 141.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167391",
+   "reason": "frontage 122.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167401",
+   "reason": "frontage 193.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167419",
+   "reason": "frontage 171.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167427",
+   "reason": "frontage 117.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012167433",
+   "reason": "frontage 99.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012183282",
+   "reason": "frontage 186.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012184994",
+   "reason": "frontage 91.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012184995",
+   "reason": "frontage 93.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012184996",
+   "reason": "frontage 96.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012184997",
+   "reason": "frontage 87.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012184998",
+   "reason": "frontage 89.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012187296",
+   "reason": "sightline to De Wittenkade crosses 0363100012156840"
+  },
+  {
+   "pandId": "0363100012187483",
+   "reason": "sightline to De Wittenkade crosses 0363100012236006"
+  },
+  {
+   "pandId": "0363100012189975",
+   "reason": "sightline to De Wittenkade crosses 0363100012167456"
+  },
+  {
+   "pandId": "0363100012190556",
+   "reason": "sightline to De Wittenkade crosses 0363100012163532"
+  },
+  {
+   "pandId": "0363100012190557",
+   "reason": "sightline to De Wittenkade crosses 0363100012158957"
+  },
+  {
+   "pandId": "0363100012190693",
+   "reason": "frontage 107.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012191253",
+   "reason": "sightline to De Wittenkade crosses 0363100012160985"
+  },
+  {
+   "pandId": "0363100012192540",
+   "reason": "frontage 108.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012193153",
+   "reason": "frontage 99.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012193744",
+   "reason": "frontage 188.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012193990",
+   "reason": "frontage 87.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012195396",
+   "reason": "sightline to De Wittenkade crosses 0363100012166512"
+  },
+  {
+   "pandId": "0363100012196118",
+   "reason": "frontage 92.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012200332",
+   "reason": "frontage 189.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012200565",
+   "reason": "frontage 81.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012201131",
+   "reason": "frontage 88.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012201634",
+   "reason": "frontage 136.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012202063",
+   "reason": "frontage 184.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012203505",
+   "reason": "sightline to De Wittenkade crosses 0363100012157020"
+  },
+  {
+   "pandId": "0363100012205475",
+   "reason": "sightline to De Wittenkade crosses 0363100012156904"
+  },
+  {
+   "pandId": "0363100012206797",
+   "reason": "sightline to De Wittenkade crosses 0363100012158565"
+  },
+  {
+   "pandId": "0363100012206798",
+   "reason": "sightline to De Wittenkade crosses 0363100012159586"
+  },
+  {
+   "pandId": "0363100012207152",
+   "reason": "frontage 107.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012207166",
+   "reason": "frontage 81.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012207238",
+   "reason": "frontage 216.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012210586",
+   "reason": "sightline to De Wittenkade crosses 0363100012148937"
+  },
+  {
+   "pandId": "0363100012210956",
+   "reason": "sightline to De Wittenkade crosses 0363100012155570"
+  },
+  {
+   "pandId": "0363100012211316",
+   "reason": "frontage 87.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012212055",
+   "reason": "frontage 104.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012212398",
+   "reason": "frontage 71.5 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012212399",
+   "reason": "frontage 72.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012217552",
+   "reason": "sightline to De Wittenkade crosses 0363100012156760"
+  },
+  {
+   "pandId": "0363100012218090",
+   "reason": "frontage 71.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012218347",
+   "reason": "frontage 104.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012219046",
+   "reason": "sightline to De Wittenkade crosses 0363100012154271"
+  },
+  {
+   "pandId": "0363100012224930",
+   "reason": "frontage 109.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012226467",
+   "reason": "sightline to De Wittenkade crosses 0363100012165848"
+  },
+  {
+   "pandId": "0363100012229067",
+   "reason": "frontage 90.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012230602",
+   "reason": "sightline to De Wittenkade crosses 0363100012155602"
+  },
+  {
+   "pandId": "0363100012231776",
+   "reason": "frontage 79.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012233693",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012234536",
+   "reason": "frontage 182.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236037",
+   "reason": "frontage 233.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236249",
+   "reason": "frontage 188.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236485",
+   "reason": "frontage 61.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236778",
+   "reason": "frontage 109.1 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236824",
+   "reason": "frontage 116.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236855",
+   "reason": "no frontage on De Wittenkade: No footprint edge faces De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236868",
+   "reason": "frontage 44.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012236949",
+   "reason": "frontage 219.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237044",
+   "reason": "frontage 61.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237112",
+   "reason": "frontage 61.6 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237147",
+   "reason": "frontage 74.0 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237192",
+   "reason": "frontage 65.7 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237234",
+   "reason": "frontage 161.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237242",
+   "reason": "frontage 162.4 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012237356",
+   "reason": "frontage 133.9 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012239868",
+   "reason": "frontage 62.3 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012241036",
+   "reason": "frontage 81.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012241620",
+   "reason": "frontage 153.8 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012570986",
+   "reason": "frontage 225.2 m from De Wittenkade"
+  },
+  {
+   "pandId": "0363100012068417",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077069",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091732",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097653",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153774",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156840",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158708",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163311",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163578",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237328",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012159586",
+   "alongM": -123.14,
+   "widthM": 5.04,
+   "eavesM": 15.22,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158565",
+   "alongM": -118.37,
+   "widthM": 4.5,
+   "eavesM": 15.22,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157020",
+   "alongM": -113.87,
+   "widthM": 4.5,
+   "eavesM": 15.23,
+   "roofMaxM": 15.27,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156760",
+   "alongM": -109,
+   "widthM": 5.23,
+   "eavesM": 15.29,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156904",
+   "alongM": -103.77,
+   "widthM": 5.23,
+   "eavesM": 15.31,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236006",
+   "alongM": -98.54,
+   "widthM": 5.23,
+   "eavesM": 15.23,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154132",
+   "alongM": -93.31,
+   "widthM": 5.23,
+   "eavesM": 15.2,
+   "roofMaxM": 15.2,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157469",
+   "alongM": -88.08,
+   "widthM": 5.24,
+   "eavesM": 15.22,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012106036",
+   "alongM": -82.13,
+   "widthM": 6.65,
+   "eavesM": 15.73,
+   "roofMaxM": 15.74,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012082316",
+   "alongM": -75.58,
+   "widthM": 6.46,
+   "eavesM": 13.01,
+   "roofMaxM": 16.91,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124168",
+   "alongM": -69.13,
+   "widthM": 6.44,
+   "eavesM": 13.16,
+   "roofMaxM": 15.86,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102037",
+   "alongM": -62.68,
+   "widthM": 6.47,
+   "eavesM": 15.73,
+   "roofMaxM": 15.83,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012106307",
+   "alongM": -56.21,
+   "widthM": 6.47,
+   "eavesM": 15.76,
+   "roofMaxM": 15.77,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080448",
+   "alongM": -49.75,
+   "widthM": 6.45,
+   "eavesM": 15.77,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148937",
+   "alongM": -43.31,
+   "widthM": 6.41,
+   "eavesM": 15.77,
+   "roofMaxM": 15.81,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012067671",
+   "alongM": -37,
+   "widthM": 6.23,
+   "eavesM": 15.66,
+   "roofMaxM": 15.72,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146305",
+   "alongM": -30.82,
+   "widthM": 6.13,
+   "eavesM": 15.68,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127205",
+   "alongM": -24.69,
+   "widthM": 6.13,
+   "eavesM": 15.68,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064558",
+   "alongM": -18.56,
+   "widthM": 6.13,
+   "eavesM": 15.66,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012130524",
+   "alongM": -12.49,
+   "widthM": 6.01,
+   "eavesM": 15.75,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116056",
+   "alongM": -6.48,
+   "widthM": 6.01,
+   "eavesM": 15.75,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012095051",
+   "alongM": 0,
+   "widthM": 6.96,
+   "eavesM": 15.65,
+   "roofMaxM": 16.28,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

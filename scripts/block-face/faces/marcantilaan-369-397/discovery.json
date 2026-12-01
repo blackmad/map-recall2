@@ -1,0 +1,196 @@
+{
+ "street": "Marcantilaan",
+ "seed": "0363100012083747",
+ "members": [
+  "0363100012130828",
+  "0363100012127716",
+  "0363100012083747"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012130828 (face continues: 125495 070122)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012114193 1.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061830",
+   "reason": "frontage 83.5 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012085444",
+   "reason": "frontage 84.1 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012091097",
+   "reason": "frontage 88.8 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012091098",
+   "reason": "frontage 86.0 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012097114",
+   "reason": "frontage 121.6 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012098779",
+   "reason": "frontage 81.7 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012101744",
+   "reason": "frontage 92.2 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012111006",
+   "reason": "frontage 124.8 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012113217",
+   "reason": "frontage 117.4 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012115859",
+   "reason": "frontage 82.1 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012117417",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012121113",
+   "reason": "frontage 81.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012123983",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012125717",
+   "reason": "frontage 82.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012130852",
+   "reason": "frontage 119.2 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012131441",
+   "reason": "frontage 82.5 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012134562",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012143138",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012150299",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012191971",
+   "reason": "frontage 104.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012199466",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012203875",
+   "reason": "frontage 107.2 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012203876",
+   "reason": "frontage 112.4 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012203877",
+   "reason": "frontage 113.4 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012203878",
+   "reason": "frontage 106.7 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012208729",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100012219626",
+   "reason": "frontage 101.7 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012223113",
+   "reason": "frontage 109.6 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012223618",
+   "reason": "frontage 101.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012225487",
+   "reason": "frontage 105.6 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012232846",
+   "reason": "no frontage on Marcantilaan: No footprint edge faces Marcantilaan"
+  },
+  {
+   "pandId": "0363100100092288",
+   "reason": "frontage 102.0 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100100092289",
+   "reason": "frontage 102.3 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012064748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117561",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012130828",
+   "alongM": -25.34,
+   "widthM": 3.09,
+   "eavesM": 2.65,
+   "roofMaxM": 14.4,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127716",
+   "alongM": -6.37,
+   "widthM": 6.64,
+   "eavesM": 14.44,
+   "roofMaxM": 14.45,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012083747",
+   "alongM": 0,
+   "widthM": 6.05,
+   "eavesM": 15.06,
+   "roofMaxM": 15.06,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  }
+ ]
+}

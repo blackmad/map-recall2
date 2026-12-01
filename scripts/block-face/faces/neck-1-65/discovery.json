@@ -1,0 +1,285 @@
+{
+ "street": "Van Neckstraat",
+ "seed": "0363100012154688",
+ "members": [
+  "0363100012154688",
+  "0363100012233684",
+  "0363100012148829",
+  "0363100012233659",
+  "0363100012237121",
+  "0363100012236823"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012154688 (face continues: 128303)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063948",
+   "reason": "frontage 35.4 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012073080",
+   "reason": "sightline to Van Neckstraat crosses 0363100012189392"
+  },
+  {
+   "pandId": "0363100012074828",
+   "reason": "sightline to Van Neckstraat crosses 0363100012236823"
+  },
+  {
+   "pandId": "0363100012083364",
+   "reason": "no frontage on Van Neckstraat: No footprint edge faces Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012092379",
+   "reason": "sightline to Van Neckstraat crosses 0363100012074828"
+  },
+  {
+   "pandId": "0363100012095448",
+   "reason": "sightline to Van Neckstraat crosses 0363100012073080"
+  },
+  {
+   "pandId": "0363100012099239",
+   "reason": "frontage 46.5 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012103495",
+   "reason": "frontage 78.8 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012105017",
+   "reason": "frontage 56.3 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012105390",
+   "reason": "no frontage on Van Neckstraat: No footprint edge faces Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012105997",
+   "reason": "frontage 36.7 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012109611",
+   "reason": "frontage 72.6 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012110365",
+   "reason": "no frontage on Van Neckstraat: No footprint edge faces Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012111155",
+   "reason": "sightline to Van Neckstraat crosses 0363100012128303"
+  },
+  {
+   "pandId": "0363100012111978",
+   "reason": "frontage 34.1 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012116772",
+   "reason": "frontage 32.9 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012120075",
+   "reason": "frontage 48.7 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012131199",
+   "reason": "frontage 36.7 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012140327",
+   "reason": "no frontage on Van Neckstraat: No footprint edge faces Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012144232",
+   "reason": "frontage 35.4 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012144598",
+   "reason": "sightline to Van Neckstraat crosses 0363100012111155"
+  },
+  {
+   "pandId": "0363100012151660",
+   "reason": "sightline to Van Neckstraat crosses 0363100012111155"
+  },
+  {
+   "pandId": "0363100012164095",
+   "reason": "frontage 57.0 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012201027",
+   "reason": "frontage 39.6 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012208120",
+   "reason": "frontage 77.9 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012223982",
+   "reason": "frontage 80.1 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012233441",
+   "reason": "frontage 35.7 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012233605",
+   "reason": "no frontage on Van Neckstraat: No footprint edge faces Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012233647",
+   "reason": "frontage 50.2 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012233650",
+   "reason": "frontage 35.1 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012233680",
+   "reason": "frontage 61.3 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236292",
+   "reason": "sightline to Van Neckstraat crosses 0363100012074828"
+  },
+  {
+   "pandId": "0363100012236310",
+   "reason": "frontage 35.4 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236314",
+   "reason": "frontage 65.2 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236384",
+   "reason": "frontage 56.9 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236795",
+   "reason": "frontage 50.2 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236847",
+   "reason": "frontage 103.8 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236887",
+   "reason": "frontage 39.5 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012236889",
+   "reason": "frontage 39.4 m from Van Neckstraat"
+  },
+  {
+   "pandId": "0363100012237063",
+   "reason": "sightline to Van Neckstraat crosses 0363100012106309"
+  },
+  {
+   "pandId": "0363100012237080",
+   "reason": "sightline to Van Neckstraat crosses 0363100012106309"
+  },
+  {
+   "pandId": "0363100012237130",
+   "reason": "sightline to Van Neckstraat crosses 0363100012073080"
+  },
+  {
+   "pandId": "0363100012239310",
+   "reason": "sightline to Van Neckstraat crosses 0363100012110365"
+  },
+  {
+   "pandId": "0363100012106309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117876",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119414",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127153",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012189392",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012154688",
+   "alongM": 0,
+   "widthM": 8.14,
+   "eavesM": 12.67,
+   "roofMaxM": 12.69,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233684",
+   "alongM": 9.87,
+   "widthM": 11.61,
+   "eavesM": 12.49,
+   "roofMaxM": 12.5,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148829",
+   "alongM": 18.59,
+   "widthM": 5.82,
+   "eavesM": 12.28,
+   "roofMaxM": 12.28,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233659",
+   "alongM": 27.29,
+   "widthM": 11.59,
+   "eavesM": 12.3,
+   "roofMaxM": 12.3,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237121",
+   "alongM": 38.89,
+   "widthM": 11.61,
+   "eavesM": 12.36,
+   "roofMaxM": 12.37,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236823",
+   "alongM": 52.84,
+   "widthM": 16.3,
+   "eavesM": 12.37,
+   "roofMaxM": 18.24,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

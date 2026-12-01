@@ -1,0 +1,126 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157118",
+   "addresses": [
+    "Fannius Scholtenstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000634986"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165562",
+   "addresses": [
+    "Fannius Scholtenstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000634979"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152585",
+   "addresses": [
+    "Fannius Scholtenstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000634956"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156641",
+   "addresses": [
+    "Fannius Scholtenstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 58-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001008244"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146931",
+   "addresses": [
+    "Fannius Scholtenstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 56-H",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000596979"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809001572,
+     "lngLat": [
+      4.8738242,
+      52.3835248
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56-H",
+      "addr:postcode": "1051GA",
+      "addr:street": "Fannius Scholtenstraat",
+      "name": "Trail.NL",
+      "opening_hours": "Mo-Sa 10:00-17:00",
+      "payment:american_express": "yes",
+      "payment:apple_pay": "yes",
+      "payment:cash": "yes",
+      "payment:coins": "yes",
+      "payment:contactless": "yes",
+      "payment:credit_cards": "yes",
+      "payment:cryptocurrencies": "yes",
+      "payment:debit_cards": "yes",
+      "payment:google_pay": "yes",
+      "payment:maestro": "yes",
+      "payment:mastercard": "yes",
+      "payment:paypal": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 308 6088",
+      "shop": "outdoor",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

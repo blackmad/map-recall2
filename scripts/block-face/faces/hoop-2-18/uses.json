@@ -1,0 +1,384 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012071245",
+   "addresses": [
+    "Van der Hoopstraat 12B",
+    "Van der Hoopstraat 12C",
+    "Van der Hoopstraat 12D",
+    "Van der Hoopstraat 12E",
+    "Van der Hoopstraat 12A",
+    "Van der Hoopstraat 14A",
+    "Van der Hoopstraat 14B",
+    "Van der Hoopstraat 14C",
+    "Van der Hoopstraat 14D",
+    "Van der Hoopstraat 16A",
+    "Van der Hoopstraat 16B",
+    "Van der Hoopstraat 16C",
+    "Van der Hoopstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000837512"
+    },
+    {
+     "address": "Van der Hoopstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000837513"
+    },
+    {
+     "address": "Van der Hoopstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000837514"
+    },
+    {
+     "address": "Van der Hoopstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000837515"
+    },
+    {
+     "address": "Van der Hoopstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000837520"
+    },
+    {
+     "address": "Van der Hoopstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000837521"
+    },
+    {
+     "address": "Van der Hoopstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000837522"
+    },
+    {
+     "address": "Van der Hoopstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000837523"
+    },
+    {
+     "address": "Van der Hoopstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000837536"
+    },
+    {
+     "address": "Van der Hoopstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000837537"
+    },
+    {
+     "address": "Van der Hoopstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000837538"
+    },
+    {
+     "address": "Van der Hoopstraat 18",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000837539"
+    },
+    {
+     "address": "Van Limburg Stirumplein 4",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000841724"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841807"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841808"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000841809"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841810"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000841811"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841812"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11G",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000841813"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000841814"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 11K",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000841815"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000841819"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841816"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000841818"
+    },
+    {
+     "address": "Van der Hoopstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837511"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841817"
+    }
+   ],
+   "units": 27,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2189999314,
+     "lngLat": [
+      4.8752718,
+      52.3845876
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2025-10-06",
+      "name": "Piet de Gruyter",
+      "outdoor_seating": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://pietdegruyter.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4360884523,
+     "lngLat": [
+      4.8753975,
+      52.3845362
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1051VG",
+      "addr:street": "Van der Hoopstraat",
+      "amenity": "cafe",
+      "bar": "yes",
+      "cuisine": "coffee_shop;caribbean",
+      "name": "Cafe Caribe",
+      "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 09:00-21:00",
+      "outdoor_seating": "yes",
+      "website": "https://cafecaribe.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11271409214,
+     "lngLat": [
+      4.8751749,
+      52.384642
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Doardi",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128266",
+   "addresses": [
+    "Van der Hoopstraat 2",
+    "Van der Hoopstraat 4A",
+    "Van der Hoopstraat 4B",
+    "Van der Hoopstraat 4C",
+    "Van der Hoopstraat 4F",
+    "Van der Hoopstraat 4G",
+    "Van der Hoopstraat 4D",
+    "Van der Hoopstraat 4E",
+    "Van der Hoopstraat 6",
+    "Van der Hoopstraat 8A",
+    "Van der Hoopstraat 8B",
+    "Van der Hoopstraat 8E",
+    "Van der Hoopstraat 8F",
+    "Van der Hoopstraat 8D",
+    "Van der Hoopstraat 8G",
+    "Van der Hoopstraat 8C",
+    "Van der Hoopstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837478"
+    },
+    {
+     "address": "Van der Hoopstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000837483"
+    },
+    {
+     "address": "Van der Hoopstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000837484"
+    },
+    {
+     "address": "Van der Hoopstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000837485"
+    },
+    {
+     "address": "Van der Hoopstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837488"
+    },
+    {
+     "address": "Van der Hoopstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837489"
+    },
+    {
+     "address": "Van der Hoopstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000837493"
+    },
+    {
+     "address": "Van der Hoopstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000837495"
+    },
+    {
+     "address": "Van der Hoopstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000837497"
+    },
+    {
+     "address": "Van der Hoopstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837500"
+    },
+    {
+     "address": "Van der Hoopstraat 8F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837501"
+    },
+    {
+     "address": "Van der Hoopstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000837486"
+    },
+    {
+     "address": "Van der Hoopstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000837499"
+    },
+    {
+     "address": "Van der Hoopstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837506"
+    },
+    {
+     "address": "Van der Hoopstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000837487"
+    },
+    {
+     "address": "Van der Hoopstraat 8G",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000837502"
+    },
+    {
+     "address": "Van der Hoopstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000837498"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  }
+ ]
+}

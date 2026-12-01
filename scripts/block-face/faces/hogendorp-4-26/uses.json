@@ -1,0 +1,111 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012116626",
+   "addresses": [
+    "Van Hogendorpstraat 16",
+    "Van Hogendorpstraat 18",
+    "Van Hogendorpstraat 20",
+    "Van Hogendorpstraat 22",
+    "Van Hogendorpstraat 24",
+    "Van Hogendorpstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000840318"
+    },
+    {
+     "address": "Van Hogendorpstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840319"
+    },
+    {
+     "address": "Van Hogendorpstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840320"
+    },
+    {
+     "address": "Van Hogendorpstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840321"
+    },
+    {
+     "address": "Van Hogendorpstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840322"
+    },
+    {
+     "address": "Van Hogendorpstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000840323"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099580",
+   "addresses": [
+    "Van Hogendorpstraat 4",
+    "Van Hogendorpstraat 6",
+    "Van Hogendorpstraat 8",
+    "Van Hogendorpstraat 10",
+    "Van Hogendorpstraat 12",
+    "Van Hogendorpstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840289"
+    },
+    {
+     "address": "Van Hogendorpstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840290"
+    },
+    {
+     "address": "Van Hogendorpstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000840292"
+    },
+    {
+     "address": "Van Hogendorpstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000840291"
+    },
+    {
+     "address": "Van Hogendorpstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000840288"
+    },
+    {
+     "address": "Van Hogendorpstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000840287"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "street": "Marcantilaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115623",
+   "addresses": [
+    "Marcantilaan 129",
+    "Marcantilaan 130",
+    "Marcantilaan 131",
+    "Marcantilaan 132",
+    "Marcantilaan 133",
+    "Marcantilaan 134",
+    "Marcantilaan 135",
+    "Marcantilaan 136",
+    "Marcantilaan 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcantilaan 129",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000921436"
+    },
+    {
+     "address": "Marcantilaan 130",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000921437"
+    },
+    {
+     "address": "Marcantilaan 132",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000921439"
+    },
+    {
+     "address": "Marcantilaan 133",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000921440"
+    },
+    {
+     "address": "Marcantilaan 134",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000921441"
+    },
+    {
+     "address": "Marcantilaan 135",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000921442"
+    },
+    {
+     "address": "Marcantilaan 136",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000921443"
+    },
+    {
+     "address": "Marcantilaan 137",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000921444"
+    },
+    {
+     "address": "Marcantilaan 131",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000921438"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136185",
+   "addresses": [
+    "Marcantilaan 119",
+    "Marcantilaan 120",
+    "Marcantilaan 121",
+    "Marcantilaan 122",
+    "Marcantilaan 123",
+    "Marcantilaan 124",
+    "Marcantilaan 125",
+    "Marcantilaan 126",
+    "Marcantilaan 127",
+    "Marcantilaan 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcantilaan 123",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000921430"
+    },
+    {
+     "address": "Marcantilaan 124",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000921431"
+    },
+    {
+     "address": "Marcantilaan 126",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000921433"
+    },
+    {
+     "address": "Marcantilaan 121",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000921428"
+    },
+    {
+     "address": "Marcantilaan 119",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000921426"
+    },
+    {
+     "address": "Marcantilaan 120",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000921427"
+    },
+    {
+     "address": "Marcantilaan 122",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000921429"
+    },
+    {
+     "address": "Marcantilaan 127",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000921434"
+    },
+    {
+     "address": "Marcantilaan 125",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000921432"
+    },
+    {
+     "address": "Marcantilaan 128",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000921435"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

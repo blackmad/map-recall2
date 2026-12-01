@@ -1,0 +1,443 @@
+{
+ "street": "Barentszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158063",
+   "addresses": [
+    "Barentszstraat 256",
+    "Barentszstraat 258",
+    "Barentszstraat 260",
+    "Barentszstraat 262",
+    "Barentszstraat 264",
+    "Barentszstraat 266",
+    "Barentszstraat 268",
+    "Barentszstraat 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 256",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010000577477"
+    },
+    {
+     "address": "Barentszstraat 258",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577479"
+    },
+    {
+     "address": "Barentszstraat 260",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577481"
+    },
+    {
+     "address": "Barentszstraat 262",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577483"
+    },
+    {
+     "address": "Barentszstraat 266",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577488"
+    },
+    {
+     "address": "Barentszstraat 268",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577490"
+    },
+    {
+     "address": "Barentszstraat 270",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000577492"
+    },
+    {
+     "address": "Barentszstraat 264",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001020582"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5137356990,
+     "lngLat": [
+      4.8862395,
+      52.3887533
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "260",
+      "addr:postcode": "1013NT",
+      "addr:street": "Barentszstraat",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "node",
+     "id": 12149482820,
+     "lngLat": [
+      4.8861266,
+      52.3887888
+     ],
+     "tags": {
+      "name": "Marieke",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12149485294,
+     "lngLat": [
+      4.8862092,
+      52.388796
+     ],
+     "tags": {
+      "name": "Paradise Tattoo",
+      "shop": "tattoo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165280",
+   "addresses": [
+    "Barentszstraat 240",
+    "Barentszstraat 242",
+    "Barentszstraat 244",
+    "Barentszstraat 246",
+    "Barentszstraat 248",
+    "Barentszstraat 250",
+    "Barentszstraat 252",
+    "Barentszstraat 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 240",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000577457"
+    },
+    {
+     "address": "Barentszstraat 248",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577468"
+    },
+    {
+     "address": "Barentszstraat 250",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577470"
+    },
+    {
+     "address": "Barentszstraat 254",
+     "use": "industriefunctie",
+     "areaM2": 91,
+     "bagId": "0363010000577475"
+    },
+    {
+     "address": "Barentszstraat 242",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001020579"
+    },
+    {
+     "address": "Barentszstraat 244",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001020580"
+    },
+    {
+     "address": "Barentszstraat 252",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001020581"
+    },
+    {
+     "address": "Barentszstraat 246",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000577466"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087199",
+   "addresses": [
+    "Barentszstraat 216",
+    "Barentszstraat 218",
+    "Barentszstraat 220",
+    "Barentszstraat 222",
+    "Barentszstraat 224",
+    "Barentszstraat 226",
+    "Barentszstraat 228",
+    "Barentszstraat 230",
+    "Barentszstraat 232",
+    "Barentszstraat 234A",
+    "Barentszstraat 234B",
+    "Barentszstraat 236",
+    "Barentszstraat 238A",
+    "Barentszstraat 238B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 216",
+     "use": "industriefunctie",
+     "areaM2": 125,
+     "bagId": "0363010000577432"
+    },
+    {
+     "address": "Barentszstraat 222",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000577439"
+    },
+    {
+     "address": "Barentszstraat 226",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577442"
+    },
+    {
+     "address": "Barentszstraat 228",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577444"
+    },
+    {
+     "address": "Barentszstraat 234A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000577449"
+    },
+    {
+     "address": "Barentszstraat 234B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000577450"
+    },
+    {
+     "address": "Barentszstraat 236",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577452"
+    },
+    {
+     "address": "Barentszstraat 238A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000577454"
+    },
+    {
+     "address": "Barentszstraat 230",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001011787"
+    },
+    {
+     "address": "Barentszstraat 232",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001018777"
+    },
+    {
+     "address": "Barentszstraat 224",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001020020"
+    },
+    {
+     "address": "Barentszstraat 218",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010003684109"
+    },
+    {
+     "address": "Barentszstraat 220",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010003684110"
+    },
+    {
+     "address": "Barentszstraat 238B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000577455"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079019",
+   "addresses": [
+    "Barentszstraat 182",
+    "Barentszstraat 184",
+    "Barentszstraat 186",
+    "Barentszstraat 188",
+    "Barentszstraat 190",
+    "Barentszstraat 192",
+    "Barentszstraat 194",
+    "Barentszstraat 196",
+    "Barentszstraat 198",
+    "Barentszstraat 200",
+    "Barentszstraat 202",
+    "Barentszstraat 204",
+    "Barentszstraat 206",
+    "Barentszstraat 208",
+    "Barentszstraat 210",
+    "Barentszstraat 212",
+    "Barentszstraat 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000577399"
+    },
+    {
+     "address": "Barentszstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000577401"
+    },
+    {
+     "address": "Barentszstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000577403"
+    },
+    {
+     "address": "Barentszstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000577405"
+    },
+    {
+     "address": "Barentszstraat 194",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000577411"
+    },
+    {
+     "address": "Barentszstraat 196",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000577412"
+    },
+    {
+     "address": "Barentszstraat 198",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000577414"
+    },
+    {
+     "address": "Barentszstraat 200",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000577416"
+    },
+    {
+     "address": "Barentszstraat 202",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000577418"
+    },
+    {
+     "address": "Barentszstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000577420"
+    },
+    {
+     "address": "Barentszstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000577422"
+    },
+    {
+     "address": "Barentszstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000577424"
+    },
+    {
+     "address": "Barentszstraat 210",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000577426"
+    },
+    {
+     "address": "Barentszstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000577430"
+    },
+    {
+     "address": "Barentszstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000577407"
+    },
+    {
+     "address": "Barentszstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577428"
+    },
+    {
+     "address": "Barentszstraat 192",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000577409"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149449444,
+     "lngLat": [
+      4.8869578,
+      52.3888426
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

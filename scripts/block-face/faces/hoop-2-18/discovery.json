@@ -1,0 +1,372 @@
+{
+ "street": "Van der Hoopstraat",
+ "seed": "0363100012128266",
+ "members": [
+  "0363100012071245",
+  "0363100012128266"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012082955 59.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012128266 (face continues: 223832)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "frontage 39.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012062465",
+   "reason": "frontage 34.4 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012067651",
+   "reason": "frontage 59.2 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012074587",
+   "reason": "frontage 45.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012077567",
+   "reason": "frontage 47.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012081533",
+   "reason": "frontage 62.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012084201",
+   "reason": "frontage 38.0 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012084332",
+   "reason": "frontage 68.6 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012091729",
+   "reason": "frontage 83.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012093388",
+   "reason": "frontage 31.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012093853",
+   "reason": "frontage 85.2 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012097106",
+   "reason": "frontage 80.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012099580",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012081012"
+  },
+  {
+   "pandId": "0363100012101588",
+   "reason": "frontage 52.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012103753",
+   "reason": "frontage 76.8 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012106960",
+   "reason": "frontage 78.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012111773",
+   "reason": "frontage 90.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012116626",
+   "reason": "frontage 34.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012118181",
+   "reason": "frontage 32.4 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012122177",
+   "reason": "frontage 41.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012122628",
+   "reason": "frontage 65.1 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012122743",
+   "reason": "frontage 67.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012126650",
+   "reason": "frontage 71.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012126848",
+   "reason": "frontage 63.8 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012128143",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012103852"
+  },
+  {
+   "pandId": "0363100012129547",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012131499"
+  },
+  {
+   "pandId": "0363100012138689",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012140609",
+   "reason": "frontage 36.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012148089",
+   "reason": "frontage 31.3 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012152917",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012154140",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012154168",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012158309"
+  },
+  {
+   "pandId": "0363100012154481",
+   "reason": "frontage 34.1 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012155704",
+   "reason": "frontage 46.2 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012156020",
+   "reason": "frontage 62.2 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012156456",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012156488",
+   "reason": "frontage 38.8 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012156823",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012157686",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012158173",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012158309",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012165896"
+  },
+  {
+   "pandId": "0363100012161195",
+   "reason": "frontage 65.0 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012162069",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012158309"
+  },
+  {
+   "pandId": "0363100012162187",
+   "reason": "frontage 62.0 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012164038",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012164591",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012166147",
+   "reason": "frontage 67.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012167208",
+   "reason": "frontage 61.8 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012167430",
+   "reason": "frontage 62.8 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012184994",
+   "reason": "frontage 57.6 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012184995",
+   "reason": "frontage 55.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012184996",
+   "reason": "frontage 53.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012184997",
+   "reason": "frontage 61.5 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012184998",
+   "reason": "frontage 59.6 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012190693",
+   "reason": "frontage 43.2 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012190694",
+   "reason": "frontage 41.1 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012190695",
+   "reason": "frontage 39.1 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012190696",
+   "reason": "frontage 37.0 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012190697",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012081012"
+  },
+  {
+   "pandId": "0363100012194010",
+   "reason": "frontage 38.8 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012194684",
+   "reason": "no frontage on Van der Hoopstraat: No footprint edge faces Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012198072",
+   "reason": "frontage 61.5 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012202497",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012082955"
+  },
+  {
+   "pandId": "0363100012206078",
+   "reason": "frontage 79.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012207152",
+   "reason": "frontage 43.4 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012211944",
+   "reason": "frontage 55.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012212398",
+   "reason": "frontage 73.1 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012212399",
+   "reason": "frontage 67.7 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012213427",
+   "reason": "frontage 48.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012213428",
+   "reason": "sightline to Van der Hoopstraat crosses 0363100012128266"
+  },
+  {
+   "pandId": "0363100012213429",
+   "reason": "frontage 40.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012213430",
+   "reason": "frontage 43.0 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012213431",
+   "reason": "frontage 44.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012213432",
+   "reason": "frontage 46.9 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012236371",
+   "reason": "frontage 65.1 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012236906",
+   "reason": "frontage 74.6 m from Van der Hoopstraat"
+  },
+  {
+   "pandId": "0363100012081012",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103852",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165896",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012190692",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012071245",
+   "alongM": -30.2,
+   "widthM": 22.55,
+   "eavesM": 12.64,
+   "roofMaxM": 16.39,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012128266",
+   "alongM": 0,
+   "widthM": 37.83,
+   "eavesM": 11.19,
+   "roofMaxM": 11.21,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

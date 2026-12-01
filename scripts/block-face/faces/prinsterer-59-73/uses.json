@@ -1,0 +1,207 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155448",
+   "addresses": [
+    "Groen van Prinstererstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 59-H",
+     "use": "industriefunctie",
+     "areaM2": 126,
+     "bagId": "0363010000651275"
+    },
+    {
+     "address": "Groen van Prinstererstraat 59-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001971324"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3521438582,
+     "lngLat": [
+      4.8725855,
+      52.3827995
+     ],
+     "tags": {
+      "access": "customers",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "building",
+      "capacity": "6",
+      "charge": "14 eur per maand",
+      "covered": "yes",
+      "fee": "yes",
+      "name": "De Baron de stalling",
+      "opening_hours": "24/7",
+      "website": "https://stallingamsterdam.nl/kopie-van-gilles-van-ledenberchstraat-38",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12165083844,
+     "lngLat": [
+      4.8725786,
+      52.3828321
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166712",
+   "addresses": [
+    "Groen van Prinstererstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 61-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001008187"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167314",
+   "addresses": [
+    "Groen van Prinstererstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000651284"
+    },
+    {
+     "address": "Groen van Prinstererstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001971335"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163242",
+   "addresses": [
+    "Groen van Prinstererstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 65-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000651291"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3521438583,
+     "lngLat": [
+      4.8726515,
+      52.3826544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65-H",
+      "addr:postcode": "1051EK",
+      "addr:street": "Groen van Prinstererstraat",
+      "contact:instagram": "https://www.instagram.com/solsticeamsterdam/",
+      "name": "Solstice",
+      "shop": "massage",
+      "website": "https://solsticebodywork.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160723",
+   "addresses": [
+    "Groen van Prinstererstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000651299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164505",
+   "addresses": [
+    "Groen van Prinstererstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000651307"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237356",
+   "addresses": [
+    "Groen van Prinstererstraat 71",
+    "Groen van Prinstererstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001169333"
+    },
+    {
+     "address": "Groen van Prinstererstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000651315"
+    },
+    {
+     "address": "Groen van Prinstererstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000651323"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  }
+ ]
+}

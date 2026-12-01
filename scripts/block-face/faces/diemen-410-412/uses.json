@@ -1,0 +1,123 @@
+{
+ "street": "Van Diemenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135827",
+   "addresses": [
+    "Van Diemenstraat 412"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 412",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000838490"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087482",
+   "addresses": [
+    "Van Diemenstraat 410"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 410",
+     "use": "kantoorfunctie",
+     "areaM2": 9600,
+     "bagId": "0363010000838489"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2699719970,
+     "lngLat": [
+      4.8870701,
+      52.3902742
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "410",
+      "addr:postcode": "1013CR",
+      "addr:street": "Van Diemenstraat",
+      "amenity": "theatre",
+      "name": "Het Veem Theater",
+      "website": "https://hetveemtheater.nl",
+      "wikidata": "Q2728164",
+      "wikipedia": "nl:Veem House for Performance"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2788045151,
+     "lngLat": [
+      4.886829,
+      52.3903403
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "410",
+      "addr:postcode": "1013CR",
+      "addr:street": "Van Diemenstraat",
+      "name": "Profilex",
+      "phone": "+31 20 623 98 60",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.profilex.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4576253335,
+     "lngLat": [
+      4.8875128,
+      52.3902535
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-09-09",
+      "name": "BAK"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11122068366,
+     "lngLat": [
+      4.8868216,
+      52.3903122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "410",
+      "addr:postcode": "1013CR",
+      "addr:street": "Van Diemenstraat",
+      "amenity": "coworking_space",
+      "name": "Werkgebouw Het Veem",
+      "website": "https://www.veem.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

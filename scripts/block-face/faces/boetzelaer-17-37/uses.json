@@ -1,0 +1,201 @@
+{
+ "street": "Van Boetzelaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107231",
+   "addresses": [
+    "Van Boetzelaerstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000835849"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166365",
+   "addresses": [
+    "Van Boetzelaerstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000835858"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159668",
+   "addresses": [
+    "Van Boetzelaerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000835866"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160409",
+   "addresses": [
+    "Van Boetzelaerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000835874"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167433",
+   "addresses": [
+    "Van Boetzelaerstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835882"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159987",
+   "addresses": [
+    "Van Boetzelaerstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001003085"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164795",
+   "addresses": [
+    "Van Boetzelaerstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000835897"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161225",
+   "addresses": [
+    "Van Boetzelaerstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001003088"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808998760,
+     "lngLat": [
+      4.8730538,
+      52.3823631
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31-H",
+      "addr:postcode": "1051CT",
+      "addr:street": "Van Boetzelaerstraat",
+      "name": "Chapiteau",
+      "phone": "+31 20 6822548",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236778",
+   "addresses": [
+    "Van Boetzelaerstraat 33",
+    "Van Boetzelaerstraat 35",
+    "Van Boetzelaerstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001000757"
+    },
+    {
+     "address": "Van Boetzelaerstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001000749"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3521449143,
+     "lngLat": [
+      4.8728254,
+      52.3822853
+     ],
+     "tags": {
+      "name": "Saxomania",
+      "shop": "musical_instrument",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

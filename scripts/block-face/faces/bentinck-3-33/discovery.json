@@ -1,0 +1,680 @@
+{
+ "street": "Bentinckstraat",
+ "seed": "0363100012156488",
+ "members": [
+  "0363100012156488",
+  "0363100012155704",
+  "0363100012157686",
+  "0363100012154140",
+  "0363100012156823",
+  "0363100012164591",
+  "0363100012167387",
+  "0363100012167306",
+  "0363100012158905",
+  "0363100012158311",
+  "0363100012162545",
+  "0363100012153688",
+  "0363100012156154",
+  "0363100012155388",
+  "0363100012153451",
+  "0363100012163420"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012156488 (face continues: 148089)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012163420 (face continues: 146085)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "frontage 64.9 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012071245",
+   "reason": "frontage 40.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012074587",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012081012",
+   "reason": "frontage 57.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012082955",
+   "reason": "frontage 38.1 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012086530",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012088078",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012090164",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012092965",
+   "reason": "frontage 117.4 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012095510",
+   "reason": "frontage 58.4 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012099580",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012102312",
+   "reason": "frontage 67.8 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012105914",
+   "reason": "frontage 117.8 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012106222",
+   "reason": "frontage 62.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012106633",
+   "reason": "frontage 63.1 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012112945",
+   "reason": "sightline to Bentinckstraat crosses 0363100012157487"
+  },
+  {
+   "pandId": "0363100012114199",
+   "reason": "frontage 117.8 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012115909",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012116626",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012118181",
+   "reason": "frontage 56.5 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012119979",
+   "reason": "frontage 117.5 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012120082",
+   "reason": "frontage 77.9 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012120823",
+   "reason": "frontage 44.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012122177",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012126364",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012126751",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012127467",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012128266",
+   "reason": "frontage 62.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012128876",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "frontage 30.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012138689",
+   "reason": "frontage 104.8 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012140609",
+   "reason": "frontage 73.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012149221",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012152278",
+   "reason": "frontage 42.5 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012152585",
+   "reason": "sightline to Bentinckstraat crosses 0363100012146931"
+  },
+  {
+   "pandId": "0363100012152634",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012153096",
+   "reason": "frontage 33.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012153417",
+   "reason": "frontage 32.2 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012153840",
+   "reason": "frontage 32.2 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012154168",
+   "reason": "sightline to Bentinckstraat crosses 0363100012152917"
+  },
+  {
+   "pandId": "0363100012154223",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012154242",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012155648",
+   "reason": "frontage 34.5 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012155884",
+   "reason": "frontage 35.9 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012155966",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012156223",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012156354",
+   "reason": "frontage 37.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012156429",
+   "reason": "frontage 34.5 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012156503",
+   "reason": "frontage 32.2 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012156641",
+   "reason": "sightline to Bentinckstraat crosses 0363100012146931"
+  },
+  {
+   "pandId": "0363100012156905",
+   "reason": "sightline to Bentinckstraat crosses 0363100012146085"
+  },
+  {
+   "pandId": "0363100012156933",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012157118",
+   "reason": "sightline to Bentinckstraat crosses 0363100012152585"
+  },
+  {
+   "pandId": "0363100012157234",
+   "reason": "sightline to Bentinckstraat crosses 0363100012146085"
+  },
+  {
+   "pandId": "0363100012157822",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012158296",
+   "reason": "sightline to Bentinckstraat crosses 0363100012146085"
+  },
+  {
+   "pandId": "0363100012158309",
+   "reason": "sightline to Bentinckstraat crosses 0363100012152917"
+  },
+  {
+   "pandId": "0363100012158345",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012158860",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012158951",
+   "reason": "frontage 32.2 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012160042",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012160254",
+   "reason": "sightline to Bentinckstraat crosses 0363100012146085"
+  },
+  {
+   "pandId": "0363100012160530",
+   "reason": "frontage 32.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012160541",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012161402",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012161463",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012162069",
+   "reason": "sightline to Bentinckstraat crosses 0363100012152917"
+  },
+  {
+   "pandId": "0363100012162279",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012162895",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012163050",
+   "reason": "sightline to Bentinckstraat crosses 0363100012162124"
+  },
+  {
+   "pandId": "0363100012163190",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012164731",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012165562",
+   "reason": "sightline to Bentinckstraat crosses 0363100012152585"
+  },
+  {
+   "pandId": "0363100012165630",
+   "reason": "frontage 32.2 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012165896",
+   "reason": "sightline to Bentinckstraat crosses 0363100012154168"
+  },
+  {
+   "pandId": "0363100012166203",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012166227",
+   "reason": "frontage 34.4 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012166286",
+   "reason": "frontage 38.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012166702",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012166986",
+   "reason": "frontage 34.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012184994",
+   "reason": "frontage 81.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012184995",
+   "reason": "frontage 80.0 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012184996",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012184997",
+   "reason": "frontage 85.3 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012184998",
+   "reason": "frontage 83.5 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012189756",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012190692",
+   "reason": "frontage 95.7 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012190693",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012190694",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012190695",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012190696",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012190697",
+   "reason": "frontage 97.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012193744",
+   "reason": "sightline to Bentinckstraat crosses 0363100012157871"
+  },
+  {
+   "pandId": "0363100012201634",
+   "reason": "sightline to Bentinckstraat crosses 0363100012158311"
+  },
+  {
+   "pandId": "0363100012202497",
+   "reason": "frontage 44.9 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012202801",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012207152",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012223832",
+   "reason": "frontage 98.8 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012236249",
+   "reason": "sightline to Bentinckstraat crosses 0363100012157487"
+  },
+  {
+   "pandId": "0363100012236407",
+   "reason": "no frontage on Bentinckstraat: No footprint edge faces Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012241036",
+   "reason": "frontage 62.6 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012254592",
+   "reason": "frontage 137.4 m from Bentinckstraat"
+  },
+  {
+   "pandId": "0363100012146931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152762",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152917",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153802",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156456",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157934",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158173",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161311",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162124",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164038",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165950",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167419",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237242",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012156488",
+   "alongM": 0,
+   "widthM": 4.51,
+   "eavesM": 14.41,
+   "roofMaxM": 14.46,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155704",
+   "alongM": 4.44,
+   "widthM": 4.37,
+   "eavesM": 12.53,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157686",
+   "alongM": 8.63,
+   "widthM": 4.02,
+   "eavesM": 12.61,
+   "roofMaxM": 14.74,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154140",
+   "alongM": 12.71,
+   "widthM": 4.14,
+   "eavesM": 12.46,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156823",
+   "alongM": 16.83,
+   "widthM": 4.1,
+   "eavesM": 14.3,
+   "roofMaxM": 14.35,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164591",
+   "alongM": 21.01,
+   "widthM": 4.26,
+   "eavesM": 12.51,
+   "roofMaxM": 14.46,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167387",
+   "alongM": 25.15,
+   "widthM": 4.01,
+   "eavesM": 12.5,
+   "roofMaxM": 14.36,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167306",
+   "alongM": 29.22,
+   "widthM": 4.14,
+   "eavesM": 12.6,
+   "roofMaxM": 14.32,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158905",
+   "alongM": 33.36,
+   "widthM": 4.2,
+   "eavesM": 14.3,
+   "roofMaxM": 14.33,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012158311",
+   "alongM": 37.56,
+   "widthM": 4.25,
+   "eavesM": 14.16,
+   "roofMaxM": 15.21,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162545",
+   "alongM": 42.2,
+   "widthM": 5.04,
+   "eavesM": 12.65,
+   "roofMaxM": 14.84,
+   "storeys3dbag": 4,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153688",
+   "alongM": 46.88,
+   "widthM": 4.32,
+   "eavesM": 12.62,
+   "roofMaxM": 16.14,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156154",
+   "alongM": 51.21,
+   "widthM": 4.33,
+   "eavesM": 14.76,
+   "roofMaxM": 16.3,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155388",
+   "alongM": 55.94,
+   "widthM": 5.13,
+   "eavesM": 14.81,
+   "roofMaxM": 14.82,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153451",
+   "alongM": 60.52,
+   "widthM": 4.04,
+   "eavesM": 14.4,
+   "roofMaxM": 15.53,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163420",
+   "alongM": 64.57,
+   "widthM": 4.04,
+   "eavesM": 12.74,
+   "roofMaxM": 14.38,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  }
+ ]
+}

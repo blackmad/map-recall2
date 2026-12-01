@@ -1,0 +1,113 @@
+{
+ "street": "Van Neckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127153",
+   "addresses": [
+    "Van Neckstraat 26",
+    "Van Neckstraat 28",
+    "Van Neckstraat 30",
+    "Van Neckstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000842468"
+    },
+    {
+     "address": "Van Neckstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000842470"
+    },
+    {
+     "address": "Van Neckstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000842472"
+    },
+    {
+     "address": "Van Neckstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000842474"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117876",
+   "addresses": [
+    "Van Neckstraat 18",
+    "Van Neckstraat 20",
+    "Van Neckstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001970197"
+    },
+    {
+     "address": "Van Neckstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000842466"
+    },
+    {
+     "address": "Van Neckstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000842460"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119414",
+   "addresses": [
+    "Van Neckstraat 10",
+    "Van Neckstraat 12",
+    "Van Neckstraat 14",
+    "Van Neckstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000842452"
+    },
+    {
+     "address": "Van Neckstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000842458"
+    },
+    {
+     "address": "Van Neckstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000842454"
+    },
+    {
+     "address": "Van Neckstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000842456"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

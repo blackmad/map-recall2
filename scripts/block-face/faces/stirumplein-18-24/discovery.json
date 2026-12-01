@@ -1,0 +1,591 @@
+{
+ "street": "Van Limburg Stirumplein",
+ "seed": "0363100012165896",
+ "members": [
+  "0363100012154168",
+  "0363100012162069",
+  "0363100012158309",
+  "0363100012165896"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012154168 (face continues: 152917)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "frontage 32.3 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012062465",
+   "reason": "frontage 59.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012063073",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012081012",
+   "reason": "frontage 33.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012086530",
+   "reason": "frontage 70.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012087918",
+   "reason": "frontage 105.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012088078",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012088114",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012090007",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012090164",
+   "reason": "frontage 68.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012094403",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012095510",
+   "reason": "frontage 78.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012102312",
+   "reason": "frontage 72.3 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012106222",
+   "reason": "frontage 59.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012111929",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012112945",
+   "reason": "frontage 78.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012115909",
+   "reason": "frontage 72.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012118181",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012082955"
+  },
+  {
+   "pandId": "0363100012118212",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012120082",
+   "reason": "frontage 71.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012120823",
+   "reason": "frontage 78.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012122743",
+   "reason": "frontage 62.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012126364",
+   "reason": "frontage 34.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012126751",
+   "reason": "frontage 63.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012126848",
+   "reason": "frontage 56.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012127467",
+   "reason": "frontage 82.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012128266",
+   "reason": "frontage 33.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012128876",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012139208",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012140609",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012145795",
+   "reason": "frontage 105.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012146085",
+   "reason": "frontage 79.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012146931",
+   "reason": "frontage 106.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012149221",
+   "reason": "frontage 77.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012152634",
+   "reason": "frontage 51.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012152762",
+   "reason": "frontage 40.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153096",
+   "reason": "frontage 76.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153451",
+   "reason": "frontage 72.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153455",
+   "reason": "frontage 120.3 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153463",
+   "reason": "frontage 105.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153688",
+   "reason": "frontage 59.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153767",
+   "reason": "frontage 124.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012153802",
+   "reason": "frontage 33.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012154140",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012155704"
+  },
+  {
+   "pandId": "0363100012154161",
+   "reason": "frontage 117.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012154223",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012161402"
+  },
+  {
+   "pandId": "0363100012154242",
+   "reason": "frontage 55.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012155388",
+   "reason": "frontage 67.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012155487",
+   "reason": "frontage 105.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012155704",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012155966",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156020",
+   "reason": "frontage 59.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156154",
+   "reason": "frontage 63.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156223",
+   "reason": "frontage 34.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156456",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012152917"
+  },
+  {
+   "pandId": "0363100012156488",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156823",
+   "reason": "frontage 31.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156905",
+   "reason": "frontage 84.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156933",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012156990",
+   "reason": "frontage 105.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012157430",
+   "reason": "frontage 127.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012157487",
+   "reason": "frontage 85.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012157686",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012148089"
+  },
+  {
+   "pandId": "0363100012157822",
+   "reason": "frontage 64.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012157871",
+   "reason": "frontage 66.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012157934",
+   "reason": "frontage 53.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012158173",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012152917"
+  },
+  {
+   "pandId": "0363100012158296",
+   "reason": "frontage 85.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012158311",
+   "reason": "frontage 51.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012158345",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012158860",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012158905",
+   "reason": "frontage 47.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012159590",
+   "reason": "frontage 80.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012160042",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012154223"
+  },
+  {
+   "pandId": "0363100012160254",
+   "reason": "frontage 84.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012160541",
+   "reason": "frontage 40.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012161169",
+   "reason": "frontage 105.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012161311",
+   "reason": "frontage 61.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012161402",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012165896"
+  },
+  {
+   "pandId": "0363100012161463",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012162124",
+   "reason": "frontage 49.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012162187",
+   "reason": "frontage 61.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012162279",
+   "reason": "frontage 74.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012162545",
+   "reason": "frontage 54.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012162895",
+   "reason": "frontage 38.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012163050",
+   "reason": "frontage 42.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012163190",
+   "reason": "frontage 59.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012163231",
+   "reason": "frontage 105.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012163420",
+   "reason": "frontage 76.8 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012164038",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012152917"
+  },
+  {
+   "pandId": "0363100012164591",
+   "reason": "frontage 36.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012164646",
+   "reason": "frontage 70.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012164731",
+   "reason": "frontage 69.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012165950",
+   "reason": "frontage 75.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012166186",
+   "reason": "frontage 105.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012166203",
+   "reason": "frontage 65.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012166267",
+   "reason": "frontage 57.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012166525",
+   "reason": "frontage 64.4 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012166702",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012166986",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012167208",
+   "reason": "frontage 62.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012167306",
+   "reason": "frontage 43.7 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012167387",
+   "reason": "frontage 39.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012167401",
+   "reason": "frontage 105.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012167419",
+   "reason": "frontage 44.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012167430",
+   "reason": "frontage 58.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012189756",
+   "reason": "frontage 66.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012191748",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012193744",
+   "reason": "frontage 67.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012201634",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012202497",
+   "reason": "sightline to Van Limburg Stirumplein crosses 0363100012082955"
+  },
+  {
+   "pandId": "0363100012202801",
+   "reason": "frontage 56.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012207152",
+   "reason": "frontage 47.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012213427",
+   "reason": "frontage 55.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012213429",
+   "reason": "frontage 47.5 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012213430",
+   "reason": "frontage 49.3 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012213431",
+   "reason": "frontage 51.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012213432",
+   "reason": "frontage 53.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012233608",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012236230",
+   "reason": "frontage 67.2 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012236240",
+   "reason": "frontage 73.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012236249",
+   "reason": "frontage 77.1 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012236377",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012236407",
+   "reason": "frontage 43.0 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012236949",
+   "reason": "frontage 105.6 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012241036",
+   "reason": "no frontage on Van Limburg Stirumplein: No footprint edge faces Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012570986",
+   "reason": "frontage 105.9 m from Van Limburg Stirumplein"
+  },
+  {
+   "pandId": "0363100012071245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148089",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012154168",
+   "alongM": -13.45,
+   "widthM": 4.24,
+   "eavesM": 14.32,
+   "roofMaxM": 14.34,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162069",
+   "alongM": -9.21,
+   "widthM": 4.24,
+   "eavesM": 14.4,
+   "roofMaxM": 14.42,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158309",
+   "alongM": -5.02,
+   "widthM": 4.14,
+   "eavesM": 14.44,
+   "roofMaxM": 14.48,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165896",
+   "alongM": 0,
+   "widthM": 5.94,
+   "eavesM": 13.9,
+   "roofMaxM": 14.43,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

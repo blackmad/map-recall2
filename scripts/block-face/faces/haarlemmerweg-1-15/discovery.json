@@ -1,0 +1,221 @@
+{
+ "street": "Haarlemmerweg",
+ "seed": "0363100012083335",
+ "members": [
+  "0363100012083335",
+  "0363100012089012"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012107021 13.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012089012 (face continues: 115542)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065625",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012115542"
+  },
+  {
+   "pandId": "0363100012069350",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012107021"
+  },
+  {
+   "pandId": "0363100012069932",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012072494",
+   "reason": "frontage 61.9 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012075001",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012079659",
+   "reason": "frontage 61.5 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012079847",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012080551",
+   "reason": "frontage 32.8 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012081151",
+   "reason": "frontage 31.7 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012085937",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012086266",
+   "reason": "frontage 76.7 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012090189",
+   "reason": "frontage 40.6 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012093782",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012110132",
+   "reason": "frontage 81.1 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012111453",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012113923",
+   "reason": "frontage 74.8 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012120217",
+   "reason": "frontage 94.5 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012120274",
+   "reason": "frontage 61.1 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012121141",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012107021"
+  },
+  {
+   "pandId": "0363100012128488",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012065625"
+  },
+  {
+   "pandId": "0363100012132096",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012136182",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012138912",
+   "reason": "frontage 48.2 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012149994",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012107021"
+  },
+  {
+   "pandId": "0363100012152915",
+   "reason": "frontage 50.6 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012153099",
+   "reason": "frontage 40.7 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012153184",
+   "reason": "frontage 91.8 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012153692",
+   "reason": "frontage 71.8 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012159396",
+   "reason": "frontage 66.3 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012160379",
+   "reason": "frontage 81.6 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012160673",
+   "reason": "frontage 45.4 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012161734",
+   "reason": "frontage 35.9 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012165276",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012129268"
+  },
+  {
+   "pandId": "0363100012165717",
+   "reason": "frontage 31.1 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012165775",
+   "reason": "frontage 55.9 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012167441",
+   "reason": "sightline to Haarlemmerweg crosses 0363100012129268"
+  },
+  {
+   "pandId": "0363100012183414",
+   "reason": "no frontage on Haarlemmerweg: No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012195650",
+   "reason": "frontage 44.7 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012212857",
+   "reason": "frontage 40.7 m from Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012066465",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075978",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112377",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119531",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129268",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012083335",
+   "alongM": 0,
+   "widthM": 2.92,
+   "eavesM": 11.35,
+   "roofMaxM": 14.29,
+   "storeys3dbag": 4,
+   "builtYear": 1980,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012089012",
+   "alongM": 8.13,
+   "widthM": 3.01,
+   "eavesM": 11.42,
+   "roofMaxM": 14.35,
+   "storeys3dbag": 4,
+   "builtYear": 1980,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

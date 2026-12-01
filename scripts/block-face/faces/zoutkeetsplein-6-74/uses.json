@@ -1,0 +1,139 @@
+{
+ "street": "Zoutkeetsplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012088665",
+   "addresses": [
+    "Zoutkeetsplein 66",
+    "Zoutkeetsplein 68",
+    "Zoutkeetsplein 70",
+    "Zoutkeetsplein 72",
+    "Zoutkeetsplein 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 74",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880820"
+    },
+    {
+     "address": "Zoutkeetsplein 68",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000880817"
+    },
+    {
+     "address": "Zoutkeetsplein 66",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000880816"
+    },
+    {
+     "address": "Zoutkeetsplein 70",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000880818"
+    },
+    {
+     "address": "Zoutkeetsplein 72",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000880819"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162499",
+   "addresses": [
+    "Zoutkeetsplein 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 14-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000880812"
+    },
+    {
+     "address": "Zoutkeetsplein 14-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012101768"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152604",
+   "addresses": [
+    "Zoutkeetsplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 12-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000880807"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157048",
+   "addresses": [
+    "Zoutkeetsplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 10-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000880803"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163038",
+   "addresses": [
+    "Zoutkeetsplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 8-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000880798"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158553",
+   "addresses": [
+    "Zoutkeetsplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 6-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 267,
+     "bagId": "0363010001005681"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

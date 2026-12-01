@@ -1,0 +1,85 @@
+{
+ "street": "Van Boetzelaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160925",
+   "addresses": [
+    "Van Boetzelaerstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991542"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157636",
+   "addresses": [
+    "Van Boetzelaerstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000835999"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156561",
+   "addresses": [
+    "Van Boetzelaerstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000835991"
+    },
+    {
+     "address": "Van Boetzelaerstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001971296"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167391",
+   "addresses": [
+    "Van Boetzelaerstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000835983"
+    },
+    {
+     "address": "Van Boetzelaerstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001971295"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

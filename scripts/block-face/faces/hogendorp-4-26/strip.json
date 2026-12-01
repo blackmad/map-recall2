@@ -1,0 +1,88 @@
+{
+ "face": "hogendorp-4-26",
+ "image": "staging/block-face/hogendorp-4-26/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1111,
+ "height": 421,
+ "groundNAP": 0.642,
+ "heightM": 10.52,
+ "frame": {
+  "midRD": [
+   120213.70018749998,
+   488614.21975
+  ],
+  "uRD": [
+   0.697626612055462,
+   0.7164615203568284
+  ],
+  "nRD": [
+   0.7164615203568284,
+   -0.697626612055462
+  ]
+ },
+ "x0M": -13.89,
+ "x1M": 13.9,
+ "date": "2021-03-22",
+ "coverage": 0.5,
+ "spans": [
+  {
+   "pandId": "0363100012116626",
+   "x0M": -13.89,
+   "x1M": -4.1,
+   "px": [
+    0,
+    391
+   ],
+   "date": "2021-03-22",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012099580",
+   "x0M": 4.09,
+   "x1M": 13.9,
+   "px": [
+    719,
+    1111
+   ],
+   "date": "2021-03-22",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002054_pano_0000_002714",
+     "timestamp": "2021-03-22T09:52:51.139940Z",
+     "distanceM": 5.3,
+     "obliquityDeg": 43.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2024-09-11": 0,
+  "2021-03-22": 0,
+  "2022-06-27": 0,
+  "2025-06-18": 0,
+  "2022-05-02": 0,
+  "2019-11-08": 0,
+  "2016-08-03": 0,
+  "2018-06-20": 0,
+  "2020-08-14": 0,
+  "2017-04-26": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012116626"
+  ],
+  "seen": 0.5
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "1 plot(s) have no panorama with a clear sight line: 116626"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

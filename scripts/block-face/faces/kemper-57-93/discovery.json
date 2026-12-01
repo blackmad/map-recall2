@@ -1,0 +1,2237 @@
+{
+ "street": "Joan Melchior Kemperstraat",
+ "seed": "0363100012144014",
+ "members": [
+  "0363100012144014",
+  "0363100012157323",
+  "0363100012153439",
+  "0363100012157033",
+  "0363100012158563",
+  "0363100012162601",
+  "0363100012167392",
+  "0363100012160864",
+  "0363100012153555",
+  "0363100012166696",
+  "0363100012158463",
+  "0363100012156437",
+  "0363100012152588",
+  "0363100012161584",
+  "0363100012158821",
+  "0363100012167384",
+  "0363100012156038",
+  "0363100012159003"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012086530 35.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012159003 (face continues: 161003)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012062138",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012063243",
+   "reason": "frontage 108.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012064604",
+   "reason": "frontage 98.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012067850",
+   "reason": "frontage 105.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012068213",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012076382",
+   "reason": "frontage 161.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012076410",
+   "reason": "frontage 108.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012079179",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012154167"
+  },
+  {
+   "pandId": "0363100012081233",
+   "reason": "frontage 186.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012081772",
+   "reason": "frontage 188.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012081773",
+   "reason": "frontage 183.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012082955",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012118181"
+  },
+  {
+   "pandId": "0363100012085699",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012085823",
+   "reason": "frontage 108.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012087918",
+   "reason": "frontage 75.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012088618",
+   "reason": "frontage 134.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012089400",
+   "reason": "frontage 137.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012089446",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012091729",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012126848"
+  },
+  {
+   "pandId": "0363100012093817",
+   "reason": "frontage 93.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012095510",
+   "reason": "frontage 78.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012095728",
+   "reason": "frontage 156.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012096277",
+   "reason": "frontage 162.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012097106",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012122743"
+  },
+  {
+   "pandId": "0363100012099140",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012100677",
+   "reason": "frontage 37.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012101231",
+   "reason": "frontage 140.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012102312",
+   "reason": "frontage 61.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012103022",
+   "reason": "frontage 161.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012104423",
+   "reason": "frontage 99.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012106063",
+   "reason": "frontage 62.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012106222",
+   "reason": "frontage 133.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012106579",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012106633",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012106798",
+   "reason": "frontage 156.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012109282",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012110346",
+   "reason": "frontage 109.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012111773",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012112123",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012112945",
+   "reason": "frontage 101.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012113682",
+   "reason": "frontage 186.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012114912",
+   "reason": "frontage 110.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012116487",
+   "reason": "frontage 186.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012116834",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012118212",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012233608"
+  },
+  {
+   "pandId": "0363100012118574",
+   "reason": "frontage 162.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012118668",
+   "reason": "frontage 130.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012119327",
+   "reason": "frontage 163.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012119801",
+   "reason": "frontage 163.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012120082",
+   "reason": "frontage 138.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012120823",
+   "reason": "frontage 88.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012122502",
+   "reason": "frontage 162.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012123934",
+   "reason": "frontage 37.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012123970",
+   "reason": "frontage 190.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012126364",
+   "reason": "frontage 33.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012128486",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012131450",
+   "reason": "frontage 92.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012131644",
+   "reason": "frontage 37.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012133736",
+   "reason": "frontage 145.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012135555",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012135793",
+   "reason": "frontage 152.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "frontage 59.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012138461",
+   "reason": "frontage 105.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012143466",
+   "reason": "frontage 151.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012143675",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012145795",
+   "reason": "frontage 61.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012146085",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012146931",
+   "reason": "frontage 153.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012148089",
+   "reason": "frontage 88.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012148873",
+   "reason": "frontage 185.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152095",
+   "reason": "frontage 131.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152278",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152471",
+   "reason": "frontage 152.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152499",
+   "reason": "frontage 32.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152547",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152585",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152634",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152655",
+   "reason": "frontage 160.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152716",
+   "reason": "frontage 43.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152762",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152917",
+   "reason": "frontage 80.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152956",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153058",
+   "reason": "frontage 48.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153096",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153249",
+   "reason": "frontage 145.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153258",
+   "reason": "frontage 41.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153286",
+   "reason": "frontage 33.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153333",
+   "reason": "frontage 33.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153412",
+   "reason": "frontage 140.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153415",
+   "reason": "frontage 61.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153417",
+   "reason": "frontage 180.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153451",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153455",
+   "reason": "frontage 133.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153463",
+   "reason": "frontage 128.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153688",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153767",
+   "reason": "frontage 132.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153802",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153809",
+   "reason": "frontage 186.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153840",
+   "reason": "frontage 178.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154092",
+   "reason": "frontage 174.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154140",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154161",
+   "reason": "frontage 138.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154167",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156861"
+  },
+  {
+   "pandId": "0363100012154168",
+   "reason": "frontage 76.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154223",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154224",
+   "reason": "frontage 169.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154242",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155083",
+   "reason": "frontage 162.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155387",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156038"
+  },
+  {
+   "pandId": "0363100012155388",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155480",
+   "reason": "frontage 37.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155487",
+   "reason": "frontage 121.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155491",
+   "reason": "frontage 158.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155612",
+   "reason": "frontage 71.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155642",
+   "reason": "frontage 113.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155648",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155668",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012159958"
+  },
+  {
+   "pandId": "0363100012155683",
+   "reason": "frontage 142.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155704",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155851",
+   "reason": "frontage 34.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155860",
+   "reason": "frontage 89.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155880",
+   "reason": "frontage 31.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155884",
+   "reason": "frontage 180.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155937",
+   "reason": "frontage 63.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155946",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155966",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155979",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012155986",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156002",
+   "reason": "frontage 85.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156041",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012159003"
+  },
+  {
+   "pandId": "0363100012156042",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012167125"
+  },
+  {
+   "pandId": "0363100012156049",
+   "reason": "frontage 43.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156101",
+   "reason": "frontage 45.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156154",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156223",
+   "reason": "frontage 61.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156354",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156387",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012163728"
+  },
+  {
+   "pandId": "0363100012156429",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156456",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156488",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156503",
+   "reason": "frontage 181.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156513",
+   "reason": "frontage 71.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156549",
+   "reason": "frontage 32.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156617",
+   "reason": "frontage 94.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156633",
+   "reason": "frontage 103.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156641",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156713",
+   "reason": "frontage 39.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156714",
+   "reason": "frontage 144.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156773",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156799",
+   "reason": "frontage 36.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156823",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156905",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156933",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156990",
+   "reason": "frontage 116.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157078",
+   "reason": "frontage 186.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157084",
+   "reason": "frontage 90.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157118",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157122",
+   "reason": "frontage 37.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157132",
+   "reason": "frontage 147.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157230",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157234",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157342",
+   "reason": "frontage 37.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157430",
+   "reason": "frontage 132.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157436",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157468",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157487",
+   "reason": "frontage 124.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157497",
+   "reason": "frontage 32.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157572",
+   "reason": "frontage 37.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157635",
+   "reason": "frontage 37.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157686",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157785",
+   "reason": "frontage 37.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157822",
+   "reason": "frontage 61.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157836",
+   "reason": "frontage 42.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157871",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157934",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157980",
+   "reason": "frontage 117.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158133",
+   "reason": "frontage 95.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158169",
+   "reason": "frontage 32.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158173",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158290",
+   "reason": "frontage 33.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158296",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158309",
+   "reason": "frontage 68.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158311",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158345",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158346",
+   "reason": "frontage 118.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158347",
+   "reason": "frontage 45.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158429",
+   "reason": "frontage 45.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158519",
+   "reason": "frontage 83.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158567",
+   "reason": "frontage 133.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158576",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158654",
+   "reason": "frontage 31.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158728",
+   "reason": "frontage 31.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158739",
+   "reason": "frontage 42.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158786",
+   "reason": "frontage 143.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158860",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158865",
+   "reason": "frontage 30.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158905",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158951",
+   "reason": "frontage 182.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158990",
+   "reason": "frontage 147.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159036",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156387"
+  },
+  {
+   "pandId": "0363100012159076",
+   "reason": "frontage 37.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159206",
+   "reason": "frontage 49.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159324",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012155668"
+  },
+  {
+   "pandId": "0363100012159326",
+   "reason": "frontage 157.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159363",
+   "reason": "frontage 148.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159527",
+   "reason": "frontage 162.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159564",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159590",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159656",
+   "reason": "frontage 32.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159840",
+   "reason": "frontage 159.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159869",
+   "reason": "frontage 71.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159881",
+   "reason": "frontage 71.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012159960",
+   "reason": "frontage 37.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160042",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160254",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160304",
+   "reason": "frontage 138.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160329",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156042"
+  },
+  {
+   "pandId": "0363100012160355",
+   "reason": "frontage 33.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160387",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160400",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012163915"
+  },
+  {
+   "pandId": "0363100012160427",
+   "reason": "frontage 30.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160464",
+   "reason": "frontage 156.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160507",
+   "reason": "frontage 48.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160530",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160541",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160572",
+   "reason": "frontage 118.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160636",
+   "reason": "frontage 61.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160774",
+   "reason": "frontage 88.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161169",
+   "reason": "frontage 124.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161194",
+   "reason": "frontage 78.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161238",
+   "reason": "frontage 184.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161256",
+   "reason": "frontage 192.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161311",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161323",
+   "reason": "frontage 34.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161402",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161419",
+   "reason": "frontage 40.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161459",
+   "reason": "frontage 34.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161463",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161602",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156861"
+  },
+  {
+   "pandId": "0363100012161658",
+   "reason": "frontage 32.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161663",
+   "reason": "frontage 39.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161677",
+   "reason": "frontage 44.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161792",
+   "reason": "frontage 168.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161907",
+   "reason": "frontage 83.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162012",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162015",
+   "reason": "frontage 99.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162019",
+   "reason": "frontage 87.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162024",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156861"
+  },
+  {
+   "pandId": "0363100012162025",
+   "reason": "frontage 165.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162069",
+   "reason": "frontage 72.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162124",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162127",
+   "reason": "frontage 45.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162255",
+   "reason": "frontage 182.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162268",
+   "reason": "frontage 37.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162279",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162292",
+   "reason": "frontage 152.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162296",
+   "reason": "frontage 176.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162366",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162542",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162545",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162564",
+   "reason": "frontage 182.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162666",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162677",
+   "reason": "frontage 150.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162694",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162811",
+   "reason": "frontage 188.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162895",
+   "reason": "frontage 61.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162900",
+   "reason": "frontage 139.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162925",
+   "reason": "frontage 31.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162928",
+   "reason": "frontage 170.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163050",
+   "reason": "frontage 85.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163061",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012156042"
+  },
+  {
+   "pandId": "0363100012163190",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163231",
+   "reason": "frontage 112.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163238",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012144014"
+  },
+  {
+   "pandId": "0363100012163363",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163374",
+   "reason": "frontage 36.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163376",
+   "reason": "frontage 38.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163420",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163454",
+   "reason": "frontage 158.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163497",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012159958"
+  },
+  {
+   "pandId": "0363100012163500",
+   "reason": "frontage 45.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163713",
+   "reason": "frontage 142.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163739",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012161003"
+  },
+  {
+   "pandId": "0363100012163831",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163916",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164038",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164056",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164131",
+   "reason": "frontage 173.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164222",
+   "reason": "frontage 45.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164275",
+   "reason": "frontage 33.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164570",
+   "reason": "frontage 38.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164591",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164646",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164712",
+   "reason": "frontage 184.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164731",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164905",
+   "reason": "frontage 161.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165162",
+   "reason": "frontage 128.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165237",
+   "reason": "frontage 107.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165311",
+   "reason": "frontage 98.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165525",
+   "reason": "frontage 71.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165537",
+   "reason": "frontage 186.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165562",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165565",
+   "reason": "frontage 65.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165630",
+   "reason": "frontage 178.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165814",
+   "reason": "frontage 84.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165896",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165929",
+   "reason": "frontage 30.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165950",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166037",
+   "reason": "frontage 164.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166186",
+   "reason": "frontage 136.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166203",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166214",
+   "reason": "frontage 38.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166227",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166267",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166286",
+   "reason": "frontage 181.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166292",
+   "reason": "frontage 47.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166305",
+   "reason": "frontage 45.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166442",
+   "reason": "frontage 61.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166497",
+   "reason": "frontage 172.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166529",
+   "reason": "frontage 39.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166542",
+   "reason": "frontage 92.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166571",
+   "reason": "frontage 37.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166651",
+   "reason": "frontage 120.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166701",
+   "reason": "frontage 167.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166702",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166750",
+   "reason": "frontage 35.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166959",
+   "reason": "frontage 93.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166968",
+   "reason": "frontage 35.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012166986",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167010",
+   "reason": "frontage 31.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167138",
+   "reason": "frontage 37.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167251",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012155668"
+  },
+  {
+   "pandId": "0363100012167306",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167329",
+   "reason": "frontage 64.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167387",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167401",
+   "reason": "frontage 132.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012167419",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012183282",
+   "reason": "frontage 186.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012183821",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012091410"
+  },
+  {
+   "pandId": "0363100012184544",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012186223",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012186639",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012158563"
+  },
+  {
+   "pandId": "0363100012186982",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012187974",
+   "reason": "frontage 90.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012188234",
+   "reason": "frontage 33.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012188460",
+   "reason": "frontage 90.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012189756",
+   "reason": "frontage 79.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012191241",
+   "reason": "frontage 143.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012191748",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012233608"
+  },
+  {
+   "pandId": "0363100012193744",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012194450",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012194571",
+   "reason": "frontage 76.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012195491",
+   "reason": "frontage 31.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012198827",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012157033"
+  },
+  {
+   "pandId": "0363100012198950",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012200332",
+   "reason": "frontage 187.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012200425",
+   "reason": "frontage 93.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012201519",
+   "reason": "frontage 33.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012201634",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012202063",
+   "reason": "frontage 185.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012202497",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012118181"
+  },
+  {
+   "pandId": "0363100012202532",
+   "reason": "frontage 35.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012202801",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012126751"
+  },
+  {
+   "pandId": "0363100012206078",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012166525"
+  },
+  {
+   "pandId": "0363100012207238",
+   "reason": "frontage 128.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012208723",
+   "reason": "frontage 189.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012209541",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012073979"
+  },
+  {
+   "pandId": "0363100012212038",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012155421"
+  },
+  {
+   "pandId": "0363100012213030",
+   "reason": "frontage 90.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012213429",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213430"
+  },
+  {
+   "pandId": "0363100012213430",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213431"
+  },
+  {
+   "pandId": "0363100012213431",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213427"
+  },
+  {
+   "pandId": "0363100012213432",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213427"
+  },
+  {
+   "pandId": "0363100012213591",
+   "reason": "frontage 90.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012214305",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012215719",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012236218"
+  },
+  {
+   "pandId": "0363100012217815",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012223235",
+   "reason": "frontage 32.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012223304",
+   "reason": "frontage 30.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012225124",
+   "reason": "frontage 37.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012226246",
+   "reason": "frontage 30.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012227108",
+   "reason": "frontage 93.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012227109",
+   "reason": "frontage 93.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012227774",
+   "reason": "frontage 153.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012228715",
+   "reason": "frontage 30.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012228793",
+   "reason": "frontage 90.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012229030",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012153555"
+  },
+  {
+   "pandId": "0363100012229529",
+   "reason": "frontage 32.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012229957",
+   "reason": "frontage 35.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012233015",
+   "reason": "frontage 153.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012233480",
+   "reason": "frontage 70.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012233495",
+   "reason": "frontage 103.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012234536",
+   "reason": "frontage 187.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012234541",
+   "reason": "frontage 77.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012235891",
+   "reason": "frontage 131.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012235911",
+   "reason": "frontage 158.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012235912",
+   "reason": "frontage 101.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012235915",
+   "reason": "frontage 101.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012235989",
+   "reason": "frontage 101.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012235995",
+   "reason": "frontage 61.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236031",
+   "reason": "frontage 130.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236037",
+   "reason": "frontage 111.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236039",
+   "reason": "frontage 34.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236113",
+   "reason": "frontage 151.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236152",
+   "reason": "frontage 101.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236164",
+   "reason": "frontage 122.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236180",
+   "reason": "frontage 101.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236221",
+   "reason": "frontage 130.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236249",
+   "reason": "frontage 116.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236259",
+   "reason": "frontage 190.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236260",
+   "reason": "frontage 101.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236265",
+   "reason": "frontage 90.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236268",
+   "reason": "frontage 113.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236269",
+   "reason": "frontage 113.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236377",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012118212"
+  },
+  {
+   "pandId": "0363100012236401",
+   "reason": "frontage 105.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236407",
+   "reason": "frontage 61.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236412",
+   "reason": "frontage 101.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236420",
+   "reason": "frontage 164.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236428",
+   "reason": "frontage 101.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236443",
+   "reason": "frontage 130.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236486",
+   "reason": "frontage 130.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236489",
+   "reason": "frontage 62.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236527",
+   "reason": "frontage 130.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236551",
+   "reason": "frontage 31.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236566",
+   "reason": "frontage 121.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236567",
+   "reason": "frontage 101.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236613",
+   "reason": "frontage 130.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236627",
+   "reason": "frontage 121.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236634",
+   "reason": "frontage 88.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236642",
+   "reason": "frontage 101.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236651",
+   "reason": "frontage 130.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236658",
+   "reason": "frontage 130.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236665",
+   "reason": "frontage 101.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236699",
+   "reason": "frontage 101.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236702",
+   "reason": "frontage 130.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236715",
+   "reason": "frontage 111.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236733",
+   "reason": "frontage 134.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236902",
+   "reason": "frontage 111.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236949",
+   "reason": "frontage 109.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236950",
+   "reason": "frontage 122.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236952",
+   "reason": "frontage 130.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236955",
+   "reason": "frontage 131.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236961",
+   "reason": "frontage 130.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236988",
+   "reason": "frontage 98.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237038",
+   "reason": "frontage 101.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237085",
+   "reason": "frontage 115.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237137",
+   "reason": "frontage 37.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237148",
+   "reason": "frontage 111.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237231",
+   "reason": "frontage 110.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237235",
+   "reason": "frontage 130.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237241",
+   "reason": "frontage 101.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237242",
+   "reason": "frontage 154.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237288",
+   "reason": "frontage 110.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237301",
+   "reason": "frontage 130.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237353",
+   "reason": "frontage 61.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012237365",
+   "reason": "frontage 122.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012241036",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012252977",
+   "reason": "frontage 105.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012570986",
+   "reason": "frontage 104.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012063073",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068918",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073979",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088114",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091410",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111929",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122743",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126848",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152729",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152733",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153012",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153823",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155421",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156020",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159448",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159783",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159958",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160045",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160157",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162187",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163257",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163310",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163728",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164526",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164662",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164906",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167428",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233608",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236230",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236240",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237289",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012144014",
+   "alongM": 0,
+   "widthM": 24.74,
+   "eavesM": 8.6,
+   "roofMaxM": 16.37,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157323",
+   "alongM": 14.5,
+   "widthM": 4.25,
+   "eavesM": 13.42,
+   "roofMaxM": 16.31,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153439",
+   "alongM": 18.76,
+   "widthM": 4.27,
+   "eavesM": 13.58,
+   "roofMaxM": 16.4,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157033",
+   "alongM": 23.02,
+   "widthM": 4.26,
+   "eavesM": 13.76,
+   "roofMaxM": 16.3,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158563",
+   "alongM": 27.12,
+   "widthM": 3.94,
+   "eavesM": 13.85,
+   "roofMaxM": 16.32,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162601",
+   "alongM": 31.26,
+   "widthM": 4.33,
+   "eavesM": 12.73,
+   "roofMaxM": 15.3,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167392",
+   "alongM": 35.67,
+   "widthM": 4.5,
+   "eavesM": 12.65,
+   "roofMaxM": 15.03,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160864",
+   "alongM": 40.18,
+   "widthM": 4.51,
+   "eavesM": 12.62,
+   "roofMaxM": 15.01,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153555",
+   "alongM": 44.68,
+   "widthM": 4.5,
+   "eavesM": 12.64,
+   "roofMaxM": 17.58,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166696",
+   "alongM": 49.18,
+   "widthM": 4.5,
+   "eavesM": 12.66,
+   "roofMaxM": 15.02,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012158463",
+   "alongM": 53.68,
+   "widthM": 4.5,
+   "eavesM": 12.7,
+   "roofMaxM": 15.01,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156437",
+   "alongM": 58.18,
+   "widthM": 4.5,
+   "eavesM": 12.93,
+   "roofMaxM": 15.22,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152588",
+   "alongM": 62.68,
+   "widthM": 4.5,
+   "eavesM": 12.95,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161584",
+   "alongM": 67.43,
+   "widthM": 5,
+   "eavesM": 13.05,
+   "roofMaxM": 15.56,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158821",
+   "alongM": 72.43,
+   "widthM": 5,
+   "eavesM": 13.01,
+   "roofMaxM": 15.51,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167384",
+   "alongM": 77.43,
+   "widthM": 5,
+   "eavesM": 12.67,
+   "roofMaxM": 17.84,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156038",
+   "alongM": 82.43,
+   "widthM": 5,
+   "eavesM": 12.73,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159003",
+   "alongM": 87.44,
+   "widthM": 5.01,
+   "eavesM": 12.77,
+   "roofMaxM": 15.61,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  }
+ ]
+}

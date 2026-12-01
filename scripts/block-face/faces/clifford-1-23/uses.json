@@ -1,0 +1,195 @@
+{
+ "street": "Cliffordstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012570986",
+   "addresses": [
+    "Cliffordstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000606096"
+    },
+    {
+     "address": "Fannius Scholtenstraat 38A-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001002837"
+    },
+    {
+     "address": "Cliffordstraat 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001977229"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165237",
+   "addresses": [
+    "Cliffordstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000606112"
+    },
+    {
+     "address": "Cliffordstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012078383"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076410",
+   "addresses": [
+    "Cliffordstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000606116"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110346",
+   "addresses": [
+    "Cliffordstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000606124"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236037",
+   "addresses": [
+    "Cliffordstraat 9",
+    "Cliffordstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001169276"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155642",
+   "addresses": [
+    "Cliffordstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012603670"
+    },
+    {
+     "address": "Cliffordstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000606148"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237085",
+   "addresses": [
+    "Cliffordstraat 15",
+    "Cliffordstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001169224"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157980",
+   "addresses": [
+    "Cliffordstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000606172"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158346",
+   "addresses": [
+    "Cliffordstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000606180"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166651",
+   "addresses": [
+    "Cliffordstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000606188"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

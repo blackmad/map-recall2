@@ -1,0 +1,160 @@
+{
+ "street": "Houtmankade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160630",
+   "addresses": [
+    "Houtmankade 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 35-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001019655"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161481",
+   "addresses": [
+    "Houtmankade 37",
+    "Houtmankade 37A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 37-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 954,
+     "bagId": "0363010000673566"
+    },
+    {
+     "address": "Houtmankade 37A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 824,
+     "bagId": "0363010012569044"
+    },
+    {
+     "address": "Houtmankade 37-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012569045"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163803",
+   "addresses": [
+    "Houtmankade 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 39-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000673571"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163450",
+   "addresses": [
+    "Houtmankade 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 41-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000673575"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166257",
+   "addresses": [
+    "Houtmankade 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 43-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000673580"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12944771231,
+     "lngLat": [
+      4.8851966,
+      52.3889005
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no",
+      "fee": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164839",
+   "addresses": [
+    "Houtmankade 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 45-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000673584"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12944771231,
+     "lngLat": [
+      4.8851966,
+      52.3889005
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no",
+      "fee": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  }
+ ]
+}

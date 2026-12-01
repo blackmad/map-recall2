@@ -1,0 +1,57 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074699",
+   "addresses": [
+    "Fannius Scholtenstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000635077"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089920",
+   "addresses": [
+    "Fannius Scholtenstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000635081"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155043",
+   "addresses": [
+    "Fannius Scholtenstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000635085"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236950",
+   "addresses": [
+    "Groen van Prinstererstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000945018"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165124912,
+     "lngLat": [
+      4.8721782,
+      52.3837446
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Colette"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165162",
+   "addresses": [
+    "Groen van Prinstererstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000651165"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165123624,
+     "lngLat": [
+      4.8721889,
+      52.3836865
+     ],
+     "tags": {
+      "healthcare": "alternative",
+      "healthcare:speciality": "acupuncture",
+      "name": "Priktijk Westerpark"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

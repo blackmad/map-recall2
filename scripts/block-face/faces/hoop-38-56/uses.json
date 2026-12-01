@@ -1,0 +1,463 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086530",
+   "addresses": [
+    "Van der Hoopstraat 50C",
+    "Van der Hoopstraat 50B",
+    "Van der Hoopstraat 50D",
+    "Van der Hoopstraat 50A",
+    "Van der Hoopstraat 52A",
+    "Van der Hoopstraat 54D",
+    "Van der Hoopstraat 54C",
+    "Van der Hoopstraat 54A",
+    "Van der Hoopstraat 54B",
+    "Van der Hoopstraat 56A",
+    "Van der Hoopstraat 56B",
+    "Van der Hoopstraat 56D",
+    "Van der Hoopstraat 56C",
+    "Van der Hoopstraat 56E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000597259"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000879361"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000945848"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000945849"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945853"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945854"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945855"
+    },
+    {
+     "address": "Fannius Scholtenstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000945856"
+    },
+    {
+     "address": "Fannius Scholtenstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945857"
+    },
+    {
+     "address": "Fannius Scholtenstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945858"
+    },
+    {
+     "address": "Fannius Scholtenstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945862"
+    },
+    {
+     "address": "Fannius Scholtenstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945863"
+    },
+    {
+     "address": "Fannius Scholtenstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945864"
+    },
+    {
+     "address": "Fannius Scholtenstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000945867"
+    },
+    {
+     "address": "Fannius Scholtenstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000945868"
+    },
+    {
+     "address": "Fannius Scholtenstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000945869"
+    },
+    {
+     "address": "Fannius Scholtenstraat 19A",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010000945871"
+    },
+    {
+     "address": "Fannius Scholtenstraat 27A",
+     "use": "kantoorfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000945872"
+    },
+    {
+     "address": "Van der Hoopstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000945878"
+    },
+    {
+     "address": "Van der Hoopstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000945885"
+    },
+    {
+     "address": "Van der Hoopstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000945886"
+    },
+    {
+     "address": "Van der Hoopstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000945889"
+    },
+    {
+     "address": "Van der Hoopstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945890"
+    },
+    {
+     "address": "Van der Hoopstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945891"
+    },
+    {
+     "address": "Van der Hoopstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000945892"
+    },
+    {
+     "address": "Van der Hoopstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001036283"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 55D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000945851"
+    },
+    {
+     "address": "Van der Hoopstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000945879"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 53D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000945850"
+    },
+    {
+     "address": "Van der Hoopstraat 56D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000945881"
+    },
+    {
+     "address": "Van der Hoopstraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000945880"
+    },
+    {
+     "address": "Van der Hoopstraat 56E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000946652"
+    },
+    {
+     "address": "Van der Hoopstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000945888"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 55E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000945852"
+    }
+   ],
+   "units": 34,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080394944,
+     "lngLat": [
+      4.8737569,
+      52.384504
+     ],
+     "tags": {
+      "name": "Vintarista",
+      "shop": "hifi"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12080407275,
+     "lngLat": [
+      4.8734997,
+      52.3844985
+     ],
+     "tags": {
+      "amenity": "clinic",
+      "healthcare": "clinic",
+      "name": "atalmedial"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12179806022,
+     "lngLat": [
+      4.8734625,
+      52.3844547
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "node",
+     "id": 13994565023,
+     "lngLat": [
+      4.8734851,
+      52.3847892
+     ],
+     "tags": {
+      "name": "Espressomonteur",
+      "shop": "electrical"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012126364",
+   "addresses": [
+    "Van der Hoopstraat 38A",
+    "Van der Hoopstraat 38B",
+    "Van der Hoopstraat 38C",
+    "Van der Hoopstraat 38D",
+    "Van der Hoopstraat 40A",
+    "Van der Hoopstraat 42A",
+    "Van der Hoopstraat 42D",
+    "Van der Hoopstraat 42C",
+    "Van der Hoopstraat 42B",
+    "Van der Hoopstraat 44A",
+    "Van der Hoopstraat 44C",
+    "Van der Hoopstraat 44B",
+    "Van der Hoopstraat 44D",
+    "Van der Hoopstraat 46A",
+    "Van der Hoopstraat 48D",
+    "Van der Hoopstraat 48A",
+    "Van der Hoopstraat 48B",
+    "Van der Hoopstraat 48C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000946317"
+    },
+    {
+     "address": "Van der Hoopstraat 46A",
+     "use": "kantoorfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000945876"
+    },
+    {
+     "address": "Van der Hoopstraat 40A",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000945877"
+    },
+    {
+     "address": "Van der Hoopstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000945893"
+    },
+    {
+     "address": "Van der Hoopstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000945897"
+    },
+    {
+     "address": "Van der Hoopstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945901"
+    },
+    {
+     "address": "Van der Hoopstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945902"
+    },
+    {
+     "address": "Van der Hoopstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000945904"
+    },
+    {
+     "address": "Van der Hoopstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000945905"
+    },
+    {
+     "address": "Van der Hoopstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000945906"
+    },
+    {
+     "address": "Van der Hoopstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945899"
+    },
+    {
+     "address": "Van der Hoopstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945903"
+    },
+    {
+     "address": "Van der Hoopstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945896"
+    },
+    {
+     "address": "Van der Hoopstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000945898"
+    },
+    {
+     "address": "Van der Hoopstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000945907"
+    },
+    {
+     "address": "Van der Hoopstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945895"
+    },
+    {
+     "address": "Van der Hoopstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945894"
+    },
+    {
+     "address": "Van der Hoopstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000945900"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080300151,
+     "lngLat": [
+      4.8739718,
+      52.3845113
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "Vipkids"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12080437105,
+     "lngLat": [
+      4.8742171,
+      52.3845151
+     ],
+     "tags": {
+      "healthcare": "midwife",
+      "name": "Van der hoopstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

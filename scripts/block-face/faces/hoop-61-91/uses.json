@@ -1,0 +1,377 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012145795",
+   "addresses": [
+    "Van der Hoopstraat 61A",
+    "Van der Hoopstraat 61C",
+    "Van der Hoopstraat 61D",
+    "Van der Hoopstraat 61E",
+    "Van der Hoopstraat 61B",
+    "Van der Hoopstraat 61N",
+    "Van der Hoopstraat 61G",
+    "Van der Hoopstraat 61L",
+    "Van der Hoopstraat 61H",
+    "Van der Hoopstraat 61M",
+    "Van der Hoopstraat 61F",
+    "Van der Hoopstraat 61K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000837655"
+    },
+    {
+     "address": "Van der Hoopstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000837657"
+    },
+    {
+     "address": "Van der Hoopstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000837658"
+    },
+    {
+     "address": "Van der Hoopstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000837659"
+    },
+    {
+     "address": "Van der Hoopstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000837656"
+    },
+    {
+     "address": "Van der Hoopstraat 61N",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000837666"
+    },
+    {
+     "address": "Van der Hoopstraat 61G",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000837661"
+    },
+    {
+     "address": "Van der Hoopstraat 61L",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000837664"
+    },
+    {
+     "address": "Van der Hoopstraat 61H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000837662"
+    },
+    {
+     "address": "Van der Hoopstraat 61M",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000837665"
+    },
+    {
+     "address": "Van der Hoopstraat 61F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000837660"
+    },
+    {
+     "address": "Van der Hoopstraat 61K",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000837663"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235995",
+   "addresses": [
+    "Van der Hoopstraat 63",
+    "Van der Hoopstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000837671"
+    },
+    {
+     "address": "Van der Hoopstraat 65-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001003100"
+    },
+    {
+     "address": "Van der Hoopstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001975202"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160636",
+   "addresses": [
+    "Van der Hoopstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001021527"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166442",
+   "addresses": [
+    "Van der Hoopstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000837696"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153415",
+   "addresses": [
+    "Van der Hoopstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000837704"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237353",
+   "addresses": [
+    "Van der Hoopstraat 73",
+    "Van der Hoopstraat 75",
+    "Van der Hoopstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 77-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000837726"
+    },
+    {
+     "address": "Van der Hoopstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000837712"
+    },
+    {
+     "address": "Van der Hoopstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000967529"
+    },
+    {
+     "address": "Van der Hoopstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001975203"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163363",
+   "addresses": [
+    "Van der Hoopstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000837734"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236489",
+   "addresses": [
+    "Van der Hoopstraat 81",
+    "Van der Hoopstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000837751"
+    },
+    {
+     "address": "Van der Hoopstraat 81-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837742"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13994578511,
+     "lngLat": [
+      4.8722916,
+      52.3843116
+     ],
+     "tags": {
+      "name": "Rip van Winkel's",
+      "shop": "craft"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012106063",
+   "addresses": [
+    "Van der Hoopstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000837759"
+    },
+    {
+     "address": "Van der Hoopstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012076098"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155937",
+   "addresses": [
+    "Van der Hoopstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 87-H",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000837767"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12179806020,
+     "lngLat": [
+      4.872063,
+      52.3843417
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0707"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167329",
+   "addresses": [
+    "Van der Hoopstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 89-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000837775"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165565",
+   "addresses": [
+    "Van der Hoopstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000837783"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4692244704,
+     "lngLat": [
+      4.8719111,
+      52.3842614
+     ],
+     "tags": {
+      "name": "Enso",
+      "second_hand": "only",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

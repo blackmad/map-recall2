@@ -1,0 +1,329 @@
+{
+ "street": "Van Heemskerckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115326",
+   "addresses": [
+    "Van Heemskerckstraat 9",
+    "Van Heemskerckstraat 11C",
+    "Van Heemskerckstraat 11B",
+    "Van Heemskerckstraat 11D",
+    "Van Heemskerckstraat 11A",
+    "Van Heemskerckstraat 13",
+    "Van Heemskerckstraat 15A",
+    "Van Heemskerckstraat 15B",
+    "Van Heemskerckstraat 15C",
+    "Van Heemskerckstraat 15D",
+    "Van Heemskerckstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000839739"
+    },
+    {
+     "address": "Van Heemskerckstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000839729"
+    },
+    {
+     "address": "Van Heemskerckstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000839734"
+    },
+    {
+     "address": "Van Heemskerckstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000839735"
+    },
+    {
+     "address": "Van Heemskerckstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000839725"
+    },
+    {
+     "address": "Van Heemskerckstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000839736"
+    },
+    {
+     "address": "Van Heemskerckstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000839737"
+    },
+    {
+     "address": "Van Heemskerckstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000839732"
+    },
+    {
+     "address": "Van Heemskerckstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000839728"
+    },
+    {
+     "address": "Van Heemskerckstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000839730"
+    },
+    {
+     "address": "Van Heemskerckstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000839727"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165273",
+   "addresses": [
+    "Van Heemskerckstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 19-H",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010000839741"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165835",
+   "addresses": [
+    "Van Heemskerckstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 109,
+     "bagId": "0363010000839746"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109373",
+   "addresses": [
+    "Van Heemskerckstraat 23E",
+    "Van Heemskerckstraat 23A",
+    "Van Heemskerckstraat 23D",
+    "Van Heemskerckstraat 23B",
+    "Van Heemskerckstraat 23C",
+    "Van Heemskerckstraat 25A",
+    "Van Heemskerckstraat 25B",
+    "Van Heemskerckstraat 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000839755"
+    },
+    {
+     "address": "Van Heemskerckstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839760"
+    },
+    {
+     "address": "Van Heemskerckstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839761"
+    },
+    {
+     "address": "Van Heemskerckstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839762"
+    },
+    {
+     "address": "Van Heemskerckstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000839751"
+    },
+    {
+     "address": "Van Heemskerckstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000839754"
+    },
+    {
+     "address": "Van Heemskerckstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000839752"
+    },
+    {
+     "address": "Van Heemskerckstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000839753"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120765",
+   "addresses": [
+    "Van Heemskerckstraat 27A",
+    "Van Heemskerckstraat 27B",
+    "Van Heemskerckstraat 27C",
+    "Van Heemskerckstraat 29A",
+    "Van Heemskerckstraat 29B",
+    "Van Heemskerckstraat 29C",
+    "Van Heemskerckstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839764"
+    },
+    {
+     "address": "Van Heemskerckstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839765"
+    },
+    {
+     "address": "Van Heemskerckstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839768"
+    },
+    {
+     "address": "Van Heemskerckstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839769"
+    },
+    {
+     "address": "Van Heemskerckstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839770"
+    },
+    {
+     "address": "Van Heemskerckstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000839766"
+    },
+    {
+     "address": "Van Heemskerckstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000839771"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155628",
+   "addresses": [
+    "Van Heemskerckstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000839774"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154189",
+   "addresses": [
+    "Van Heemskerckstraat 35",
+    "Van Heemskerckstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Heemskerckstraat 35-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000839779"
+    },
+    {
+     "address": "Van Heemskerckstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000839784"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12149457597,
+     "lngLat": [
+      4.8855155,
+      52.3892463
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no",
+      "operator:type": "public"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 12149471807,
+     "lngLat": [
+      4.8855531,
+      52.3892434
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010984"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  }
+ ]
+}

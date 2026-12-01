@@ -1,0 +1,423 @@
+{
+ "street": "Van Beuningenstraat",
+ "seed": "0363100012120082",
+ "members": [
+  "0363100012106633",
+  "0363100012120082"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012137406 45.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012072490",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012083287"
+  },
+  {
+   "pandId": "0363100012074587",
+   "reason": "frontage 52.6 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012074699",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012120768"
+  },
+  {
+   "pandId": "0363100012078827",
+   "reason": "frontage 39.6 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012089920",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012074699"
+  },
+  {
+   "pandId": "0363100012099580",
+   "reason": "frontage 52.7 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012103917",
+   "reason": "frontage 34.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012106222",
+   "reason": "frontage 30.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012113842",
+   "reason": "frontage 95.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012116617",
+   "reason": "no frontage on Van Beuningenstraat: No footprint edge faces Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012116626",
+   "reason": "frontage 52.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012122177",
+   "reason": "frontage 36.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012126800",
+   "reason": "frontage 34.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012130251",
+   "reason": "frontage 34.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012148089",
+   "reason": "frontage 61.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012151068",
+   "reason": "frontage 35.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012152278",
+   "reason": "frontage 61.5 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012152762",
+   "reason": "frontage 116.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012152917",
+   "reason": "frontage 116.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012153096",
+   "reason": "frontage 61.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012153688",
+   "reason": "frontage 88.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012153802",
+   "reason": "frontage 116.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012154140",
+   "reason": "frontage 86.8 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012154168",
+   "reason": "frontage 123.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012155043",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012074699"
+  },
+  {
+   "pandId": "0363100012155388",
+   "reason": "frontage 90.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012155704",
+   "reason": "frontage 86.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012155966",
+   "reason": "frontage 61.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156154",
+   "reason": "frontage 88.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156354",
+   "reason": "frontage 67.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156429",
+   "reason": "frontage 61.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156456",
+   "reason": "frontage 116.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156488",
+   "reason": "frontage 86.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156823",
+   "reason": "frontage 86.8 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012156933",
+   "reason": "frontage 61.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012157234",
+   "reason": "frontage 77.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012157686",
+   "reason": "frontage 86.8 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012158173",
+   "reason": "frontage 116.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012158309",
+   "reason": "frontage 131.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012158311",
+   "reason": "frontage 87.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012158345",
+   "reason": "frontage 61.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012158860",
+   "reason": "frontage 61.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012158905",
+   "reason": "frontage 87.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012160530",
+   "reason": "frontage 72.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012160541",
+   "reason": "frontage 61.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012161402",
+   "reason": "no frontage on Van Beuningenstraat: No footprint edge faces Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012161463",
+   "reason": "frontage 61.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012162069",
+   "reason": "frontage 127.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012162279",
+   "reason": "frontage 61.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012162545",
+   "reason": "frontage 90.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012164038",
+   "reason": "frontage 116.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012164591",
+   "reason": "frontage 86.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012164731",
+   "reason": "frontage 61.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012165896",
+   "reason": "frontage 134.7 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012166203",
+   "reason": "frontage 61.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012166227",
+   "reason": "frontage 61.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012166702",
+   "reason": "frontage 61.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012166986",
+   "reason": "frontage 61.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012167306",
+   "reason": "frontage 86.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012167387",
+   "reason": "frontage 86.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012184994",
+   "reason": "frontage 39.3 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012184995",
+   "reason": "frontage 41.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012184996",
+   "reason": "frontage 43.5 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012184997",
+   "reason": "frontage 35.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012184998",
+   "reason": "frontage 37.1 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012190693",
+   "reason": "frontage 54.7 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012190694",
+   "reason": "frontage 57.0 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012190695",
+   "reason": "frontage 59.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012190696",
+   "reason": "frontage 61.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012194010",
+   "reason": "frontage 35.6 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012198072",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012122628"
+  },
+  {
+   "pandId": "0363100012201634",
+   "reason": "frontage 81.4 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012207152",
+   "reason": "frontage 55.9 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012211944",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012067651"
+  },
+  {
+   "pandId": "0363100012212398",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012103753"
+  },
+  {
+   "pandId": "0363100012212399",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012126650"
+  },
+  {
+   "pandId": "0363100012237328",
+   "reason": "frontage 97.2 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012239868",
+   "reason": "frontage 31.6 m from Van Beuningenstraat"
+  },
+  {
+   "pandId": "0363100012241036",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012106633"
+  },
+  {
+   "pandId": "0363100012254592",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012105914"
+  },
+  {
+   "pandId": "0363100012254593",
+   "reason": "sightline to Van Beuningenstraat crosses 0363100012119979"
+  },
+  {
+   "pandId": "0363100012067481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083287",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092865",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093853",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113422",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114199",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119979",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120768",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150977",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012106633",
+   "alongM": -49.31,
+   "widthM": 60.8,
+   "eavesM": 12.63,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 5,
+   "builtYear": 1992,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012120082",
+   "alongM": 0,
+   "widthM": 37.73,
+   "eavesM": 12.88,
+   "roofMaxM": 16.25,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

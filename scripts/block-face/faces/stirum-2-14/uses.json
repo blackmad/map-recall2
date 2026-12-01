@@ -1,0 +1,242 @@
+{
+ "street": "Van Limburg Stirumstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126848",
+   "addresses": [
+    "Van Limburg Stirumstraat 10C",
+    "Van Limburg Stirumstraat 10A",
+    "Van Limburg Stirumstraat 10B",
+    "Van Limburg Stirumstraat 10D",
+    "Van Limburg Stirumstraat 12A",
+    "Van Limburg Stirumstraat 12B",
+    "Van Limburg Stirumstraat 12C",
+    "Van Limburg Stirumstraat 12D",
+    "Van Limburg Stirumstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000786594"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000867833"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000923408"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000928239"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 14A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000939056"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000928242"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000928240"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000928241"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000928243"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808992711,
+     "lngLat": [
+      4.8748737,
+      52.3850314
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14-A",
+      "addr:postcode": "1051BB",
+      "addr:street": "Van Limburg Stirumstraat",
+      "amenity": "cafe",
+      "bar": "yes",
+      "check_date": "2025-06-28",
+      "check_date:currency:XBT": "2026-05-27",
+      "contact:facebook": "braaiamsterdam",
+      "contact:instagram": "braaiamsterdam",
+      "cuisine": "barbecue",
+      "currency:XBT": "yes",
+      "email": "info@braaiamsterdam.nl",
+      "internet_access": "wlan",
+      "name": "Braai",
+      "opening_hours": "Mo-Th 17:00-22:00; Fr-Su 12:00-00:00",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "yes",
+      "payment:onchain": "no",
+      "phone": "+31 20 223 6020",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "survey:date": "2024-09-09",
+      "website": "https://braaiamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012091729",
+   "addresses": [
+    "Van Limburg Stirumstraat 2A",
+    "Van Limburg Stirumstraat 4A",
+    "Van Limburg Stirumstraat 4B",
+    "Van Limburg Stirumstraat 4C",
+    "Van Limburg Stirumstraat 4D",
+    "Van Limburg Stirumstraat 6C",
+    "Van Limburg Stirumstraat 6B",
+    "Van Limburg Stirumstraat 6A",
+    "Van Limburg Stirumstraat 6D",
+    "Van Limburg Stirumstraat 8D",
+    "Van Limburg Stirumstraat 8A",
+    "Van Limburg Stirumstraat 8B",
+    "Van Limburg Stirumstraat 8C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 91A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000588923"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000767286"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000939050"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000939051"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000939052"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000939053"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000939054"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000939057"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000752358"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000939055"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000930167"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000930104"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000930105"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000930166"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12896488006,
+     "lngLat": [
+      4.874843,
+      52.3853383
+     ],
+     "tags": {
+      "amenity": "clinic",
+      "healthcare": "clinic",
+      "name": "Parodontologie Praktijk Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

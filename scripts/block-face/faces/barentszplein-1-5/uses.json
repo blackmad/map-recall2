@@ -1,0 +1,80 @@
+{
+ "street": "Barentszplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162688",
+   "addresses": [
+    "Barentszplein 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 1-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000577165"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155323",
+   "addresses": [
+    "Barentszplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 3-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000577170"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5137356987,
+     "lngLat": [
+      4.890845,
+      52.3894048
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1013NJ",
+      "addr:street": "Barentszplein",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 13.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160868",
+   "addresses": [
+    "Barentszplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 5-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000577175"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

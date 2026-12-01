@@ -1,0 +1,82 @@
+{
+ "street": "Bentinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157487",
+   "addresses": [
+    "Bentinckstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 65-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000580824"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12318439964,
+     "lngLat": [
+      4.8739141,
+      52.3837241
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "La Tarantella"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159590",
+   "addresses": [
+    "Bentinckstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000580816"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808998588,
+     "lngLat": [
+      4.8740195,
+      52.3837299
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1051GL",
+      "addr:street": "Bentinckstraat",
+      "amenity": "restaurant",
+      "name": "Piccola Storia",
+      "opening_hours": "Tu-Sa 17:30-21:30; Su 18:00-20:30",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://piccolastoriaamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

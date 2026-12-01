@@ -1,0 +1,118 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012139687",
+   "addresses": [
+    "Van Beuningenstraat 161",
+    "Van Beuningenstraat 163A",
+    "Van Beuningenstraat 163B",
+    "Van Beuningenstraat 163C",
+    "Van Beuningenstraat 163D",
+    "Van Beuningenstraat 163E",
+    "Van Beuningenstraat 165D",
+    "Van Beuningenstraat 165B",
+    "Van Beuningenstraat 165C",
+    "Van Beuningenstraat 165E",
+    "Van Beuningenstraat 165A",
+    "Van Beuningenstraat 165F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000835612"
+    },
+    {
+     "address": "Van Beuningenstraat 163A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000835616"
+    },
+    {
+     "address": "Van Beuningenstraat 163B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000835617"
+    },
+    {
+     "address": "Van Beuningenstraat 163C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000835618"
+    },
+    {
+     "address": "Van Beuningenstraat 163D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835619"
+    },
+    {
+     "address": "Van Beuningenstraat 163E",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000835620"
+    },
+    {
+     "address": "Van Beuningenstraat 165D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000835627"
+    },
+    {
+     "address": "Van Beuningenstraat 165B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000835625"
+    },
+    {
+     "address": "Van Beuningenstraat 165C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000835626"
+    },
+    {
+     "address": "Van Beuningenstraat 165E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000835628"
+    },
+    {
+     "address": "Van Beuningenstraat 165A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000835624"
+    },
+    {
+     "address": "Van Beuningenstraat 165F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000835629"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156949",
+   "addresses": [
+    "Van Beuningenstraat 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 177-H",
+     "use": "winkelfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000835653"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

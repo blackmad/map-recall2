@@ -1,0 +1,310 @@
+{
+ "street": "Roggeveenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163648",
+   "addresses": [
+    "Roggeveenstraat 103",
+    "Roggeveenstraat 105",
+    "Roggeveenstraat 107",
+    "Roggeveenstraat 109",
+    "Roggeveenstraat 111",
+    "Roggeveenstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795695"
+    },
+    {
+     "address": "Roggeveenstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795696"
+    },
+    {
+     "address": "Roggeveenstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000795697"
+    },
+    {
+     "address": "Roggeveenstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795698"
+    },
+    {
+     "address": "Roggeveenstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795699"
+    },
+    {
+     "address": "Roggeveenstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795700"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159523",
+   "addresses": [
+    "Roggeveenstraat 115",
+    "Roggeveenstraat 117",
+    "Roggeveenstraat 119",
+    "Roggeveenstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795701"
+    },
+    {
+     "address": "Roggeveenstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795702"
+    },
+    {
+     "address": "Roggeveenstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795703"
+    },
+    {
+     "address": "Roggeveenstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795704"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164124",
+   "addresses": [
+    "Roggeveenstraat 123",
+    "Roggeveenstraat 125",
+    "Roggeveenstraat 127",
+    "Roggeveenstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795705"
+    },
+    {
+     "address": "Roggeveenstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795706"
+    },
+    {
+     "address": "Roggeveenstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795707"
+    },
+    {
+     "address": "Roggeveenstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795708"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165991",
+   "addresses": [
+    "Roggeveenstraat 131",
+    "Roggeveenstraat 133",
+    "Roggeveenstraat 135",
+    "Roggeveenstraat 137",
+    "Roggeveenstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795709"
+    },
+    {
+     "address": "Roggeveenstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795710"
+    },
+    {
+     "address": "Roggeveenstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795711"
+    },
+    {
+     "address": "Roggeveenstraat 137",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795712"
+    },
+    {
+     "address": "Roggeveenstraat 139",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795713"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154184",
+   "addresses": [
+    "Roggeveenstraat 141",
+    "Roggeveenstraat 143",
+    "Roggeveenstraat 145",
+    "Roggeveenstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 141",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795714"
+    },
+    {
+     "address": "Roggeveenstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795715"
+    },
+    {
+     "address": "Roggeveenstraat 145",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795716"
+    },
+    {
+     "address": "Roggeveenstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795717"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155671",
+   "addresses": [
+    "Roggeveenstraat 149",
+    "Roggeveenstraat 151",
+    "Roggeveenstraat 153",
+    "Roggeveenstraat 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 149",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795718"
+    },
+    {
+     "address": "Roggeveenstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795719"
+    },
+    {
+     "address": "Roggeveenstraat 153",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795720"
+    },
+    {
+     "address": "Roggeveenstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795721"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158885",
+   "addresses": [
+    "Roggeveenstraat 157",
+    "Roggeveenstraat 159",
+    "Roggeveenstraat 161",
+    "Roggeveenstraat 163",
+    "Roggeveenstraat 165",
+    "Roggeveenstraat 167",
+    "Roggeveenstraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roggeveenstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795722"
+    },
+    {
+     "address": "Roggeveenstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795723"
+    },
+    {
+     "address": "Roggeveenstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795724"
+    },
+    {
+     "address": "Roggeveenstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795725"
+    },
+    {
+     "address": "Roggeveenstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795726"
+    },
+    {
+     "address": "Roggeveenstraat 167",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795727"
+    },
+    {
+     "address": "Roggeveenstraat 169",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000795728"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

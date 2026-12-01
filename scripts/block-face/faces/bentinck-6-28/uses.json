@@ -1,0 +1,265 @@
+{
+ "street": "Bentinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165950",
+   "addresses": [
+    "Bentinckstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 28-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000580808"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164646",
+   "addresses": [
+    "Bentinckstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 26-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000580800"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808998080,
+     "lngLat": [
+      4.8741388,
+      52.3837969
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26-1",
+      "addr:postcode": "1051GL",
+      "addr:street": "Bentinckstraat",
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "delivery": "yes",
+      "name": "Bella Storia Trattoria Italiana",
+      "opening_hours": "We-Su 17:30-22:30",
+      "phone": "+31 20 488 0599",
+      "reservation": "recommended",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.bellastoria.nl/bella-storia/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157871",
+   "addresses": [
+    "Bentinckstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000580792"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161311",
+   "addresses": [
+    "Bentinckstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010000580784"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166267",
+   "addresses": [
+    "Bentinckstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000580776"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157934",
+   "addresses": [
+    "Bentinckstraat 18"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162124",
+   "addresses": [
+    "Bentinckstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000580762"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167419",
+   "addresses": [
+    "Bentinckstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001018159"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152762",
+   "addresses": [
+    "Bentinckstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000580745"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153802",
+   "addresses": [
+    "Bentinckstraat 10B",
+    "Bentinckstraat 10C",
+    "Bentinckstraat 10D",
+    "Bentinckstraat 10E",
+    "Bentinckstraat 10F",
+    "Bentinckstraat 10G",
+    "Bentinckstraat 10H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000580734"
+    },
+    {
+     "address": "Bentinckstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000580735"
+    },
+    {
+     "address": "Bentinckstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000580736"
+    },
+    {
+     "address": "Bentinckstraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000580737"
+    },
+    {
+     "address": "Bentinckstraat 10F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000580738"
+    },
+    {
+     "address": "Bentinckstraat 10G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000580739"
+    },
+    {
+     "address": "Bentinckstraat 10H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000580740"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164038",
+   "addresses": [
+    "Bentinckstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000580725"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158173",
+   "addresses": [
+    "Bentinckstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000580717"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

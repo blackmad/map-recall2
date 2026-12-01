@@ -1,0 +1,506 @@
+{
+ "street": "Haarlemmerweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012119531",
+   "addresses": [
+    "Haarlemmerweg 27A",
+    "Haarlemmerweg 27D",
+    "Haarlemmerweg 27E",
+    "Haarlemmerweg 27B",
+    "Haarlemmerweg 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 27A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000657219"
+    },
+    {
+     "address": "Haarlemmerweg 27D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000657222"
+    },
+    {
+     "address": "Haarlemmerweg 27E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657223"
+    },
+    {
+     "address": "Haarlemmerweg 27B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000657220"
+    },
+    {
+     "address": "Haarlemmerweg 27C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000657221"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066465",
+   "addresses": [
+    "Haarlemmerweg 29A",
+    "Haarlemmerweg 29B",
+    "Haarlemmerweg 29C",
+    "Haarlemmerweg 29D",
+    "Haarlemmerweg 29E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 29A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000657225"
+    },
+    {
+     "address": "Haarlemmerweg 29B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000657226"
+    },
+    {
+     "address": "Haarlemmerweg 29C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657227"
+    },
+    {
+     "address": "Haarlemmerweg 29D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657228"
+    },
+    {
+     "address": "Haarlemmerweg 29E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657229"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075978",
+   "addresses": [
+    "Haarlemmerweg 31A",
+    "Haarlemmerweg 31C",
+    "Haarlemmerweg 31D",
+    "Haarlemmerweg 31E",
+    "Haarlemmerweg 31B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 31A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000657230"
+    },
+    {
+     "address": "Haarlemmerweg 31C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657232"
+    },
+    {
+     "address": "Haarlemmerweg 31D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657245"
+    },
+    {
+     "address": "Haarlemmerweg 31E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657246"
+    },
+    {
+     "address": "Haarlemmerweg 31B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000657231"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112377",
+   "addresses": [
+    "Haarlemmerweg 33C",
+    "Haarlemmerweg 33D",
+    "Haarlemmerweg 33E",
+    "Haarlemmerweg 33B",
+    "Haarlemmerweg 33A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 33C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657249"
+    },
+    {
+     "address": "Haarlemmerweg 33D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657250"
+    },
+    {
+     "address": "Haarlemmerweg 33E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657251"
+    },
+    {
+     "address": "Haarlemmerweg 33B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000657248"
+    },
+    {
+     "address": "Haarlemmerweg 33A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000657247"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074358",
+   "addresses": [
+    "Haarlemmerweg 35A",
+    "Haarlemmerweg 35C",
+    "Haarlemmerweg 35D",
+    "Haarlemmerweg 35E",
+    "Haarlemmerweg 35B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 35A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000657252"
+    },
+    {
+     "address": "Haarlemmerweg 35C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657254"
+    },
+    {
+     "address": "Haarlemmerweg 35D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657255"
+    },
+    {
+     "address": "Haarlemmerweg 35E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657256"
+    },
+    {
+     "address": "Haarlemmerweg 35B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000657253"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129978",
+   "addresses": [
+    "Haarlemmerweg 37A",
+    "Haarlemmerweg 37C",
+    "Haarlemmerweg 37D",
+    "Haarlemmerweg 37E",
+    "Haarlemmerweg 37B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 37A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000657257"
+    },
+    {
+     "address": "Haarlemmerweg 37C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657259"
+    },
+    {
+     "address": "Haarlemmerweg 37D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000657260"
+    },
+    {
+     "address": "Haarlemmerweg 37E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657261"
+    },
+    {
+     "address": "Haarlemmerweg 37B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000657258"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126866",
+   "addresses": [
+    "Haarlemmerweg 39C",
+    "Haarlemmerweg 39D",
+    "Haarlemmerweg 39E",
+    "Haarlemmerweg 39A",
+    "Haarlemmerweg 39B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 39C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657278"
+    },
+    {
+     "address": "Haarlemmerweg 39D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657279"
+    },
+    {
+     "address": "Haarlemmerweg 39E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000657280"
+    },
+    {
+     "address": "Haarlemmerweg 39A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000657276"
+    },
+    {
+     "address": "Haarlemmerweg 39B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000657277"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063428",
+   "addresses": [
+    "Haarlemmerweg 41D",
+    "Haarlemmerweg 41C",
+    "Haarlemmerweg 41B",
+    "Haarlemmerweg 41A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 41D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000969330"
+    },
+    {
+     "address": "Haarlemmerweg 41C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000963616"
+    },
+    {
+     "address": "Haarlemmerweg 41B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000978337"
+    },
+    {
+     "address": "Haarlemmerweg 41A",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001000519"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163417",
+   "addresses": [
+    "Haarlemmerweg 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 43-H",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010001003361"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163360",
+   "addresses": [
+    "Haarlemmerweg 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 45-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000657289"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156379",
+   "addresses": [
+    "Haarlemmerweg 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 47-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000657293"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5137356996,
+     "lngLat": [
+      4.8771697,
+      52.3854732
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1051KP",
+      "addr:street": "Haarlemmerweg",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 12.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159067",
+   "addresses": [
+    "Haarlemmerweg 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 49-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000657297"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152834",
+   "addresses": [
+    "Haarlemmerweg 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 51-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000657301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236906",
+   "addresses": [
+    "Haarlemmerweg 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 53-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000657305"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236371",
+   "addresses": [
+    "Haarlemmerweg 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 55-H",
+     "use": "industriefunctie",
+     "areaM2": 105,
+     "bagId": "0363010000657310"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220080668,
+     "lngLat": [
+      4.8770371,
+      52.3853787
+     ],
+     "tags": {
+      "check_date": "2025-10-12",
+      "name": "Autobanden Amsterdam West",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103753",
+   "addresses": [
+    "Van Beuningenstraat 52A",
+    "Van Beuningenstraat 52B",
+    "Van Beuningenstraat 52C",
+    "Van Beuningenstraat 52D",
+    "Van Beuningenstraat 54A",
+    "Van Beuningenstraat 54C",
+    "Van Beuningenstraat 54D",
+    "Van Beuningenstraat 54B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835288"
+    },
+    {
+     "address": "Van Beuningenstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835289"
+    },
+    {
+     "address": "Van Beuningenstraat 52C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835290"
+    },
+    {
+     "address": "Van Beuningenstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000835293"
+    },
+    {
+     "address": "Van Beuningenstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000835295"
+    },
+    {
+     "address": "Van Beuningenstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000835296"
+    },
+    {
+     "address": "Van Beuningenstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000835294"
+    },
+    {
+     "address": "Van Beuningenstraat 52D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000835291"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126650",
+   "addresses": [
+    "Van Beuningenstraat 48A",
+    "Van Beuningenstraat 48B",
+    "Van Beuningenstraat 48C",
+    "Van Beuningenstraat 48D",
+    "Van Beuningenstraat 50A",
+    "Van Beuningenstraat 50B",
+    "Van Beuningenstraat 50C",
+    "Van Beuningenstraat 50D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835278"
+    },
+    {
+     "address": "Van Beuningenstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835279"
+    },
+    {
+     "address": "Van Beuningenstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835280"
+    },
+    {
+     "address": "Van Beuningenstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835281"
+    },
+    {
+     "address": "Van Beuningenstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000835283"
+    },
+    {
+     "address": "Van Beuningenstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835284"
+    },
+    {
+     "address": "Van Beuningenstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835285"
+    },
+    {
+     "address": "Van Beuningenstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835286"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122628",
+   "addresses": [
+    "Van Beuningenstraat 44D",
+    "Van Beuningenstraat 44B",
+    "Van Beuningenstraat 44C",
+    "Van Beuningenstraat 44A",
+    "Van Beuningenstraat 46A",
+    "Van Beuningenstraat 46C",
+    "Van Beuningenstraat 46B",
+    "Van Beuningenstraat 46D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835271"
+    },
+    {
+     "address": "Van Beuningenstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000835269"
+    },
+    {
+     "address": "Van Beuningenstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000835273"
+    },
+    {
+     "address": "Van Beuningenstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835275"
+    },
+    {
+     "address": "Van Beuningenstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835274"
+    },
+    {
+     "address": "Van Beuningenstraat 46D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835276"
+    },
+    {
+     "address": "Van Beuningenstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835270"
+    },
+    {
+     "address": "Van Beuningenstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835268"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067651",
+   "addresses": [
+    "Van Beuningenstraat 40A",
+    "Van Beuningenstraat 40C",
+    "Van Beuningenstraat 40D",
+    "Van Beuningenstraat 40B",
+    "Van Beuningenstraat 42A",
+    "Van Beuningenstraat 42D",
+    "Van Beuningenstraat 42B",
+    "Van Beuningenstraat 42C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000835258"
+    },
+    {
+     "address": "Van Beuningenstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000835263"
+    },
+    {
+     "address": "Van Beuningenstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835266"
+    },
+    {
+     "address": "Van Beuningenstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835260"
+    },
+    {
+     "address": "Van Beuningenstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835264"
+    },
+    {
+     "address": "Van Beuningenstraat 40D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835261"
+    },
+    {
+     "address": "Van Beuningenstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835259"
+    },
+    {
+     "address": "Van Beuningenstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835265"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077567",
+   "addresses": [
+    "Van Beuningenstraat 36B",
+    "Van Beuningenstraat 36C",
+    "Van Beuningenstraat 36D",
+    "Van Beuningenstraat 36E",
+    "Van Beuningenstraat 36F",
+    "Van Beuningenstraat 36G",
+    "Van Beuningenstraat 36A",
+    "Van Beuningenstraat 38A",
+    "Van Beuningenstraat 38C",
+    "Van Beuningenstraat 38D",
+    "Van Beuningenstraat 38B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Duijnstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000837357"
+    },
+    {
+     "address": "Van Beuningenstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835247"
+    },
+    {
+     "address": "Van Beuningenstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000835248"
+    },
+    {
+     "address": "Van Beuningenstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835249"
+    },
+    {
+     "address": "Van Beuningenstraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000835250"
+    },
+    {
+     "address": "Van Beuningenstraat 36F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835251"
+    },
+    {
+     "address": "Van Beuningenstraat 36G",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000835252"
+    },
+    {
+     "address": "Van Beuningenstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000835253"
+    },
+    {
+     "address": "Van Beuningenstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835255"
+    },
+    {
+     "address": "Van Beuningenstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835256"
+    },
+    {
+     "address": "Van Beuningenstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835246"
+    },
+    {
+     "address": "Van Beuningenstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835254"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

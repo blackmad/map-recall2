@@ -1,0 +1,194 @@
+{
+ "street": "Van Diemenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012131199",
+   "addresses": [
+    "Van Diemenstraat 1",
+    "Van Diemenstraat 3",
+    "Van Diemenstraat 5",
+    "Van Diemenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000838395"
+    },
+    {
+     "address": "Van Diemenstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000838396"
+    },
+    {
+     "address": "Van Diemenstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000838397"
+    },
+    {
+     "address": "Van Diemenstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000838393"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144598",
+   "addresses": [
+    "Van Diemenstraat 9",
+    "Van Diemenstraat 11",
+    "Van Diemenstraat 13",
+    "Van Diemenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000838398"
+    },
+    {
+     "address": "Van Diemenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838399"
+    },
+    {
+     "address": "Van Diemenstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838400"
+    },
+    {
+     "address": "Van Diemenstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838401"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151660",
+   "addresses": [
+    "Van Diemenstraat 17",
+    "Van Diemenstraat 19",
+    "Van Diemenstraat 21",
+    "Van Diemenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000838402"
+    },
+    {
+     "address": "Van Diemenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838403"
+    },
+    {
+     "address": "Van Diemenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838404"
+    },
+    {
+     "address": "Van Diemenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000838405"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111155",
+   "addresses": [
+    "Van Diemenstraat 25",
+    "Van Diemenstraat 27",
+    "Van Diemenstraat 29",
+    "Van Diemenstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838407"
+    },
+    {
+     "address": "Van Diemenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000838408"
+    },
+    {
+     "address": "Van Diemenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000838406"
+    },
+    {
+     "address": "Van Diemenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000838409"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128303",
+   "addresses": [
+    "Van Diemenstraat 33",
+    "Van Diemenstraat 35",
+    "Van Diemenstraat 37",
+    "Van Diemenstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Diemenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000838411"
+    },
+    {
+     "address": "Van Diemenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000838412"
+    },
+    {
+     "address": "Van Diemenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000838413"
+    },
+    {
+     "address": "Van Diemenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000838410"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

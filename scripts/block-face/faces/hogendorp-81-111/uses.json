@@ -1,0 +1,519 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012106222",
+   "addresses": [
+    "Van Hogendorpstraat 81D",
+    "Van Hogendorpstraat 81B",
+    "Van Hogendorpstraat 81C",
+    "Van Hogendorpstraat 81A",
+    "Van Hogendorpstraat 83D",
+    "Van Hogendorpstraat 83A",
+    "Van Hogendorpstraat 83B",
+    "Van Hogendorpstraat 83C",
+    "Van Hogendorpstraat 85A",
+    "Van Hogendorpstraat 85B",
+    "Van Hogendorpstraat 85C",
+    "Van Hogendorpstraat 85D",
+    "Van Hogendorpstraat 87A",
+    "Van Hogendorpstraat 87C",
+    "Van Hogendorpstraat 87B",
+    "Van Hogendorpstraat 87D",
+    "Van Hogendorpstraat 89A",
+    "Van Hogendorpstraat 89B",
+    "Van Hogendorpstraat 89C",
+    "Van Hogendorpstraat 89D",
+    "Van Hogendorpstraat 91A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumstraat 36",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000686415"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 38",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000686416"
+    },
+    {
+     "address": "Van Hogendorpstraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000686441"
+    },
+    {
+     "address": "Van Hogendorpstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686442"
+    },
+    {
+     "address": "Van Hogendorpstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000686443"
+    },
+    {
+     "address": "Van Hogendorpstraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000686444"
+    },
+    {
+     "address": "Van Hogendorpstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000686445"
+    },
+    {
+     "address": "Van Hogendorpstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000686446"
+    },
+    {
+     "address": "Van Hogendorpstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000686447"
+    },
+    {
+     "address": "Van Hogendorpstraat 85D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686448"
+    },
+    {
+     "address": "Van Hogendorpstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000714162"
+    },
+    {
+     "address": "Van Hogendorpstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000723977"
+    },
+    {
+     "address": "Van Hogendorpstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000721592"
+    },
+    {
+     "address": "Van Hogendorpstraat 87D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000724659"
+    },
+    {
+     "address": "Van Hogendorpstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745793"
+    },
+    {
+     "address": "Van Hogendorpstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745795"
+    },
+    {
+     "address": "Van Hogendorpstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745797"
+    },
+    {
+     "address": "Van Hogendorpstraat 89D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000745799"
+    },
+    {
+     "address": "Van Hogendorpstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000745801"
+    },
+    {
+     "address": "Van Hogendorpstraat 81D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000686439"
+    },
+    {
+     "address": "Van Hogendorpstraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000686437"
+    },
+    {
+     "address": "Van Hogendorpstraat 81C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000686438"
+    },
+    {
+     "address": "Van Hogendorpstraat 81A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000686417"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220080204,
+     "lngLat": [
+      4.8758051,
+      52.3838173
+     ],
+     "tags": {
+      "name": "Topslijter Westerpark",
+      "opening_hours": "Tu-Sa 10:00-20:00; Mo 12:00-20:00; Su 12:00-18:00",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11220096976,
+     "lngLat": [
+      4.8757218,
+      52.3838409
+     ],
+     "tags": {
+      "name": "Ameo",
+      "office": "estate_agent",
+      "opening_hours": "Mo-Fr 09:00-17:30; Sa 09:00-17:30; Su,PH off"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241036",
+   "addresses": [
+    "Van Hogendorpstraat 93",
+    "Van Hogendorpstraat 95",
+    "Van Hogendorpstraat 97",
+    "Van Hogendorpstraat 99",
+    "Van Hogendorpstraat 101",
+    "Van Hogendorpstraat 103",
+    "Van Hogendorpstraat 103D",
+    "Van Hogendorpstraat 103E",
+    "Van Hogendorpstraat 103F",
+    "Van Hogendorpstraat 103A",
+    "Van Hogendorpstraat 103B",
+    "Van Hogendorpstraat 103C",
+    "Van Hogendorpstraat 105",
+    "Van Hogendorpstraat 105D",
+    "Van Hogendorpstraat 105E",
+    "Van Hogendorpstraat 105F",
+    "Van Hogendorpstraat 105A",
+    "Van Hogendorpstraat 105B",
+    "Van Hogendorpstraat 105C",
+    "Van Hogendorpstraat 107",
+    "Van Hogendorpstraat 107D",
+    "Van Hogendorpstraat 107E",
+    "Van Hogendorpstraat 107F",
+    "Van Hogendorpstraat 107A",
+    "Van Hogendorpstraat 107B",
+    "Van Hogendorpstraat 107C",
+    "Van Hogendorpstraat 109",
+    "Van Hogendorpstraat 109D",
+    "Van Hogendorpstraat 109E",
+    "Van Hogendorpstraat 109F",
+    "Van Hogendorpstraat 109A",
+    "Van Hogendorpstraat 109B",
+    "Van Hogendorpstraat 109C",
+    "Van Hogendorpstraat 111",
+    "Van Hogendorpstraat 113",
+    "Van Hogendorpstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000840526"
+    },
+    {
+     "address": "Van Hogendorpstraat 105-H",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010000840535"
+    },
+    {
+     "address": "Van Hogendorpstraat 107-H",
+     "use": "industriefunctie",
+     "areaM2": 42,
+     "bagId": "0363010000840543"
+    },
+    {
+     "address": "Van Hogendorpstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000840551"
+    },
+    {
+     "address": "Van Hogendorpstraat 111-H",
+     "use": "winkelfunctie",
+     "areaM2": 17,
+     "bagId": "0363010000840559"
+    },
+    {
+     "address": "Van Hogendorpstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000840567"
+    },
+    {
+     "address": "Van Hogendorpstraat 95-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000840488"
+    },
+    {
+     "address": "Van Hogendorpstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000840496"
+    },
+    {
+     "address": "Van Hogendorpstraat 99-H",
+     "use": "industriefunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840509"
+    },
+    {
+     "address": "Van Hogendorpstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000840517"
+    },
+    {
+     "address": "Van Hogendorpstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001167185"
+    },
+    {
+     "address": "Van Hogendorpstraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012067142"
+    },
+    {
+     "address": "Van Hogendorpstraat 107D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073384"
+    },
+    {
+     "address": "Van Hogendorpstraat 107E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073385"
+    },
+    {
+     "address": "Van Hogendorpstraat 107F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012073386"
+    },
+    {
+     "address": "Van Hogendorpstraat 107A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012073387"
+    },
+    {
+     "address": "Van Hogendorpstraat 107B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012073388"
+    },
+    {
+     "address": "Van Hogendorpstraat 107C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073389"
+    },
+    {
+     "address": "Van Hogendorpstraat 109D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012073390"
+    },
+    {
+     "address": "Van Hogendorpstraat 109E",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012073391"
+    },
+    {
+     "address": "Van Hogendorpstraat 109F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012073392"
+    },
+    {
+     "address": "Van Hogendorpstraat 109A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012073393"
+    },
+    {
+     "address": "Van Hogendorpstraat 109B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012073394"
+    },
+    {
+     "address": "Van Hogendorpstraat 109C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012073395"
+    },
+    {
+     "address": "Van Hogendorpstraat 103D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073396"
+    },
+    {
+     "address": "Van Hogendorpstraat 103E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073397"
+    },
+    {
+     "address": "Van Hogendorpstraat 103F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012073398"
+    },
+    {
+     "address": "Van Hogendorpstraat 103A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012073399"
+    },
+    {
+     "address": "Van Hogendorpstraat 103B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012073400"
+    },
+    {
+     "address": "Van Hogendorpstraat 103C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073401"
+    },
+    {
+     "address": "Van Hogendorpstraat 105D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073402"
+    },
+    {
+     "address": "Van Hogendorpstraat 105E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073403"
+    },
+    {
+     "address": "Van Hogendorpstraat 105F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012073404"
+    },
+    {
+     "address": "Van Hogendorpstraat 105A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012073405"
+    },
+    {
+     "address": "Van Hogendorpstraat 105B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012073406"
+    },
+    {
+     "address": "Van Hogendorpstraat 105C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012073407"
+    },
+    {
+     "address": "Van Hogendorpstraat 111",
+     "use": "kantoorfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012073380"
+    },
+    {
+     "address": "Van Hogendorpstraat 97",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 246,
+     "bagId": "0363010012599556"
+    },
+    {
+     "address": "Van Hogendorpstraat 93",
+     "use": "kantoorfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012599555"
+    },
+    {
+     "address": "Van Hogendorpstraat 101",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012073379"
+    },
+    {
+     "address": "Van Hogendorpstraat 99",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012073378"
+    },
+    {
+     "address": "Van Hogendorpstraat 97",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012073383"
+    },
+    {
+     "address": "Van Hogendorpstraat 95",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012073382"
+    },
+    {
+     "address": "Van Hogendorpstraat 93",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012073381"
+    }
+   ],
+   "units": 82,
+   "osm": []
+  }
+ ]
+}

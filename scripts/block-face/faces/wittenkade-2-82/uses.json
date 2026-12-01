@@ -1,0 +1,1006 @@
+{
+ "street": "De Wittenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111453",
+   "addresses": [
+    "De Wittenkade 38",
+    "De Wittenkade 40",
+    "De Wittenkade 42",
+    "De Wittenkade 44",
+    "De Wittenkade 46",
+    "De Wittenkade 48",
+    "De Wittenkade 50",
+    "De Wittenkade 52",
+    "De Wittenkade 54",
+    "De Wittenkade 56",
+    "De Wittenkade 58",
+    "De Wittenkade 60",
+    "De Wittenkade 62",
+    "De Wittenkade 64",
+    "De Wittenkade 66",
+    "De Wittenkade 68",
+    "De Wittenkade 70",
+    "De Wittenkade 72",
+    "De Wittenkade 74",
+    "De Wittenkade 76",
+    "De Wittenkade 78",
+    "De Wittenkade 80",
+    "De Wittenkade 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 38",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000619352"
+    },
+    {
+     "address": "De Wittenkade 42",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619368"
+    },
+    {
+     "address": "De Wittenkade 44",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619375"
+    },
+    {
+     "address": "De Wittenkade 46",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619383"
+    },
+    {
+     "address": "De Wittenkade 48",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619389"
+    },
+    {
+     "address": "De Wittenkade 50",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619393"
+    },
+    {
+     "address": "De Wittenkade 52",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619401"
+    },
+    {
+     "address": "De Wittenkade 54",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619409"
+    },
+    {
+     "address": "De Wittenkade 56",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619419"
+    },
+    {
+     "address": "De Wittenkade 58",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619427"
+    },
+    {
+     "address": "De Wittenkade 62",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000619435"
+    },
+    {
+     "address": "De Wittenkade 64",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619441"
+    },
+    {
+     "address": "De Wittenkade 66",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619446"
+    },
+    {
+     "address": "De Wittenkade 68",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619451"
+    },
+    {
+     "address": "De Wittenkade 70",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619456"
+    },
+    {
+     "address": "De Wittenkade 72",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619460"
+    },
+    {
+     "address": "De Wittenkade 74",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619461"
+    },
+    {
+     "address": "De Wittenkade 76",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000619463"
+    },
+    {
+     "address": "De Wittenkade 78",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619464"
+    },
+    {
+     "address": "De Wittenkade 82",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000619466"
+    },
+    {
+     "address": "Van Beuningenstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835272"
+    },
+    {
+     "address": "Van Beuningenstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835282"
+    },
+    {
+     "address": "Van Beuningenstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000835287"
+    },
+    {
+     "address": "Van Beuningenstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000835292"
+    },
+    {
+     "address": "Van Beuningenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835299"
+    },
+    {
+     "address": "Van Beuningenstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000835303"
+    },
+    {
+     "address": "Van Beuningenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835309"
+    },
+    {
+     "address": "Van Beuningenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835315"
+    },
+    {
+     "address": "Van Beuningenstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835320"
+    },
+    {
+     "address": "Van Beuningenstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000835327"
+    },
+    {
+     "address": "Van Beuningenstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835331"
+    },
+    {
+     "address": "Van der Duijnstraat 51",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010000837343"
+    },
+    {
+     "address": "Van der Duijnstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000837347"
+    },
+    {
+     "address": "Van der Duijnstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000837348"
+    },
+    {
+     "address": "Van der Duijnstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000837349"
+    },
+    {
+     "address": "Van der Duijnstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000837350"
+    },
+    {
+     "address": "Van der Duijnstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000837351"
+    },
+    {
+     "address": "Van der Duijnstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000837352"
+    },
+    {
+     "address": "Van der Duijnstraat 71",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000837353"
+    },
+    {
+     "address": "Van der Duijnstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000837354"
+    },
+    {
+     "address": "Van der Duijnstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000837355"
+    },
+    {
+     "address": "Van der Duijnstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000837356"
+    },
+    {
+     "address": "Van Beuningenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000835267"
+    },
+    {
+     "address": "Van Beuningenstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835319"
+    },
+    {
+     "address": "De Wittenkade 40",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000619361"
+    },
+    {
+     "address": "Van Beuningenstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835307"
+    },
+    {
+     "address": "Van Beuningenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000835301"
+    },
+    {
+     "address": "Van Beuningenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000835257"
+    },
+    {
+     "address": "Van Beuningenstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000835313"
+    },
+    {
+     "address": "Van Beuningenstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000835311"
+    },
+    {
+     "address": "Van Beuningenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835297"
+    },
+    {
+     "address": "Van Beuningenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000835305"
+    },
+    {
+     "address": "Van Beuningenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000835262"
+    },
+    {
+     "address": "Van Beuningenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000835317"
+    },
+    {
+     "address": "Van Beuningenstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000835277"
+    },
+    {
+     "address": "De Wittenkade 60",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000619428"
+    },
+    {
+     "address": "De Wittenkade 80",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000619465"
+    },
+    {
+     "address": "Van der Duijnstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837346"
+    },
+    {
+     "address": "Van der Duijnstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837344"
+    },
+    {
+     "address": "Van der Duijnstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000837345"
+    }
+   ],
+   "units": 60,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13013342037,
+     "lngLat": [
+      4.8781065,
+      52.3841274
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.3
+    },
+    {
+     "type": "node",
+     "id": 13013347564,
+     "lngLat": [
+      4.8781285,
+      52.3841431
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "1",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.2
+    },
+    {
+     "type": "node",
+     "id": 13013356040,
+     "lngLat": [
+      4.8779776,
+      52.3841069
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012120217",
+   "addresses": [
+    "De Wittenkade 32A",
+    "De Wittenkade 32B",
+    "De Wittenkade 32C",
+    "De Wittenkade 32D",
+    "De Wittenkade 34A",
+    "De Wittenkade 34B",
+    "De Wittenkade 34C",
+    "De Wittenkade 34D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 32A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619320"
+    },
+    {
+     "address": "De Wittenkade 32B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619321"
+    },
+    {
+     "address": "De Wittenkade 32C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619322"
+    },
+    {
+     "address": "De Wittenkade 32D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619323"
+    },
+    {
+     "address": "De Wittenkade 34A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619332"
+    },
+    {
+     "address": "De Wittenkade 34B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619333"
+    },
+    {
+     "address": "De Wittenkade 34C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000619334"
+    },
+    {
+     "address": "De Wittenkade 34D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000619335"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110132",
+   "addresses": [
+    "De Wittenkade 26A",
+    "De Wittenkade 26B",
+    "De Wittenkade 26D",
+    "De Wittenkade 26C",
+    "De Wittenkade 28A",
+    "De Wittenkade 28B",
+    "De Wittenkade 28C",
+    "De Wittenkade 28D",
+    "De Wittenkade 30A",
+    "De Wittenkade 30C",
+    "De Wittenkade 30B"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 26A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619288"
+    },
+    {
+     "address": "De Wittenkade 26B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000619289"
+    },
+    {
+     "address": "De Wittenkade 26D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000619291"
+    },
+    {
+     "address": "De Wittenkade 28A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619298"
+    },
+    {
+     "address": "De Wittenkade 28B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619299"
+    },
+    {
+     "address": "De Wittenkade 28C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619300"
+    },
+    {
+     "address": "De Wittenkade 28D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619301"
+    },
+    {
+     "address": "De Wittenkade 30A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000619309"
+    },
+    {
+     "address": "De Wittenkade 30C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000619311"
+    },
+    {
+     "address": "De Wittenkade 30B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000619310"
+    },
+    {
+     "address": "De Wittenkade 26C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000619290"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113923",
+   "addresses": [
+    "De Wittenkade 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 24",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000619280"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079659",
+   "addresses": [
+    "De Wittenkade 18A",
+    "De Wittenkade 18B",
+    "De Wittenkade 18C",
+    "De Wittenkade 18D",
+    "De Wittenkade 20A",
+    "De Wittenkade 20D",
+    "De Wittenkade 20B",
+    "De Wittenkade 20C",
+    "De Wittenkade 22B",
+    "De Wittenkade 22C",
+    "De Wittenkade 22A"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 18A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619250"
+    },
+    {
+     "address": "De Wittenkade 18B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619251"
+    },
+    {
+     "address": "De Wittenkade 18C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619252"
+    },
+    {
+     "address": "De Wittenkade 18D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619253"
+    },
+    {
+     "address": "De Wittenkade 20A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619259"
+    },
+    {
+     "address": "De Wittenkade 22B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000619271"
+    },
+    {
+     "address": "De Wittenkade 22C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000619272"
+    },
+    {
+     "address": "De Wittenkade 20D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000619262"
+    },
+    {
+     "address": "De Wittenkade 20B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000619260"
+    },
+    {
+     "address": "De Wittenkade 22A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000619270"
+    },
+    {
+     "address": "De Wittenkade 20C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000619261"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138912",
+   "addresses": [
+    "De Wittenkade 14A",
+    "De Wittenkade 14B",
+    "De Wittenkade 14D",
+    "De Wittenkade 14C",
+    "De Wittenkade 16A",
+    "De Wittenkade 16B",
+    "De Wittenkade 16C",
+    "De Wittenkade 16D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 14A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619230"
+    },
+    {
+     "address": "De Wittenkade 14B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619231"
+    },
+    {
+     "address": "De Wittenkade 14D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619233"
+    },
+    {
+     "address": "De Wittenkade 16A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000619241"
+    },
+    {
+     "address": "De Wittenkade 16B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619242"
+    },
+    {
+     "address": "De Wittenkade 16C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619243"
+    },
+    {
+     "address": "De Wittenkade 16D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000619244"
+    },
+    {
+     "address": "De Wittenkade 14C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000619232"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090189",
+   "addresses": [
+    "De Wittenkade 12A",
+    "De Wittenkade 12C",
+    "De Wittenkade 12D",
+    "De Wittenkade 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 12A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000619220"
+    },
+    {
+     "address": "De Wittenkade 12C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000619222"
+    },
+    {
+     "address": "De Wittenkade 12D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619223"
+    },
+    {
+     "address": "De Wittenkade 12B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619221"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080551",
+   "addresses": [
+    "De Wittenkade 10A",
+    "De Wittenkade 10B",
+    "De Wittenkade 10C",
+    "De Wittenkade 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 10A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000619209"
+    },
+    {
+     "address": "De Wittenkade 10B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000619210"
+    },
+    {
+     "address": "De Wittenkade 10C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000619211"
+    },
+    {
+     "address": "De Wittenkade 10D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000619212"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069350",
+   "addresses": [
+    "De Wittenkade 8C",
+    "De Wittenkade 8B",
+    "De Wittenkade 8A",
+    "De Wittenkade 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 8C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619206"
+    },
+    {
+     "address": "De Wittenkade 8B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619205"
+    },
+    {
+     "address": "De Wittenkade 8A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000619204"
+    },
+    {
+     "address": "De Wittenkade 8D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619207"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121141",
+   "addresses": [
+    "De Wittenkade 6A",
+    "De Wittenkade 6B",
+    "De Wittenkade 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 6A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619200"
+    },
+    {
+     "address": "De Wittenkade 6B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619201"
+    },
+    {
+     "address": "De Wittenkade 6C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619202"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149994",
+   "addresses": [
+    "De Wittenkade 4A",
+    "De Wittenkade 4B",
+    "De Wittenkade 4D",
+    "De Wittenkade 4C"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 4A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619195"
+    },
+    {
+     "address": "De Wittenkade 4B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619196"
+    },
+    {
+     "address": "De Wittenkade 4D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000619198"
+    },
+    {
+     "address": "De Wittenkade 4C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000619197"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107021",
+   "addresses": [
+    "De Wittenkade 2A",
+    "De Wittenkade 2D",
+    "De Wittenkade 2C",
+    "De Wittenkade 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 2A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000619190"
+    },
+    {
+     "address": "De Wittenkade 2D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000619193"
+    },
+    {
+     "address": "De Wittenkade 2C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619192"
+    },
+    {
+     "address": "De Wittenkade 2B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000619191"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13140594666,
+     "lngLat": [
+      4.879763,
+      52.385119
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.8
+    }
+   ]
+  }
+ ]
+}

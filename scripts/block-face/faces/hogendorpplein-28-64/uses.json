@@ -1,0 +1,160 @@
+{
+ "street": "Van Hogendorpplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012138689",
+   "addresses": [
+    "Van Hogendorpplein 38",
+    "Van Hogendorpplein 40",
+    "Van Hogendorpplein 42",
+    "Van Hogendorpplein 44",
+    "Van Hogendorpplein 46",
+    "Van Hogendorpplein 48",
+    "Van Hogendorpplein 50",
+    "Van Hogendorpplein 52",
+    "Van Hogendorpplein 54",
+    "Van Hogendorpplein 56",
+    "Van Hogendorpplein 58",
+    "Van Hogendorpplein 60",
+    "Van Hogendorpplein 62",
+    "Van Hogendorpplein 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpplein 52",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000840254"
+    },
+    {
+     "address": "Van Hogendorpplein 56",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000840256"
+    },
+    {
+     "address": "Van Hogendorpplein 50",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000840253"
+    },
+    {
+     "address": "Van Hogendorpplein 48",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840252"
+    },
+    {
+     "address": "Van Hogendorpplein 60",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000840258"
+    },
+    {
+     "address": "Van Hogendorpplein 46",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840251"
+    },
+    {
+     "address": "Van Hogendorpplein 62",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000840259"
+    },
+    {
+     "address": "Van Hogendorpplein 42",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840249"
+    },
+    {
+     "address": "Van Hogendorpplein 38",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840247"
+    },
+    {
+     "address": "Van Hogendorpplein 40",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840248"
+    },
+    {
+     "address": "Van Hogendorpplein 44",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000840250"
+    },
+    {
+     "address": "Van Hogendorpplein 64",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000840260"
+    },
+    {
+     "address": "Van Hogendorpplein 54",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840255"
+    },
+    {
+     "address": "Van Hogendorpplein 58",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000840257"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131499",
+   "addresses": [
+    "Van Hogendorpplein 28",
+    "Van Hogendorpplein 30",
+    "Van Hogendorpplein 32",
+    "Van Hogendorpplein 34",
+    "Van Hogendorpplein 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpplein 28",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840242"
+    },
+    {
+     "address": "Van Hogendorpplein 30",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840243"
+    },
+    {
+     "address": "Van Hogendorpplein 34",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840245"
+    },
+    {
+     "address": "Van Hogendorpplein 32",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000840244"
+    },
+    {
+     "address": "Van Hogendorpplein 36",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000840246"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

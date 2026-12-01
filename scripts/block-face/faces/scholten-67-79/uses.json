@@ -1,0 +1,143 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012146085",
+   "addresses": [
+    "Fannius Scholtenstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000946517"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12318481101,
+     "lngLat": [
+      4.8741513,
+      52.38358
+     ],
+     "tags": {
+      "name": "Urban Homies",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156905",
+   "addresses": [
+    "Fannius Scholtenstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000635004"
+    },
+    {
+     "address": "Fannius Scholtenstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012149917"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158296",
+   "addresses": [
+    "Fannius Scholtenstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000635013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160254",
+   "addresses": [
+    "Fannius Scholtenstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000635021"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157234",
+   "addresses": [
+    "Fannius Scholtenstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000635029"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160530",
+   "addresses": [
+    "Fannius Scholtenstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000635037"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156354",
+   "addresses": [
+    "Fannius Scholtenstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000635044"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

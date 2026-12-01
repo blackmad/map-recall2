@@ -1,0 +1,173 @@
+{
+ "street": "Bokkinghangen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137625",
+   "addresses": [
+    "Bokkinghangen 21",
+    "Bokkinghangen 23",
+    "Bokkinghangen 25",
+    "Bokkinghangen 27",
+    "Bokkinghangen 29",
+    "Bokkinghangen 31",
+    "Bokkinghangen 33",
+    "Bokkinghangen 35",
+    "Bokkinghangen 37",
+    "Bokkinghangen 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 2",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000880536"
+    },
+    {
+     "address": "Bokkinghangen 39",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000590129"
+    },
+    {
+     "address": "Bokkinghangen 27",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000590123"
+    },
+    {
+     "address": "Bokkinghangen 23",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000590121"
+    },
+    {
+     "address": "Bokkinghangen 25",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000590122"
+    },
+    {
+     "address": "Bokkinghangen 33",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000590126"
+    },
+    {
+     "address": "Bokkinghangen 29",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000590124"
+    },
+    {
+     "address": "Bokkinghangen 37",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000590128"
+    },
+    {
+     "address": "Bokkinghangen 31",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000590125"
+    },
+    {
+     "address": "Bokkinghangen 21",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000590120"
+    },
+    {
+     "address": "Bokkinghangen 35",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000590127"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103495",
+   "addresses": [
+    "Bokkinghangen 1",
+    "Bokkinghangen 3",
+    "Bokkinghangen 5",
+    "Bokkinghangen 7",
+    "Bokkinghangen 9",
+    "Bokkinghangen 11",
+    "Bokkinghangen 13",
+    "Bokkinghangen 15",
+    "Bokkinghangen 17",
+    "Bokkinghangen 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bokkinghangen 1",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000590109"
+    },
+    {
+     "address": "Bokkinghangen 3",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000590111"
+    },
+    {
+     "address": "Bokkinghangen 19",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000590119"
+    },
+    {
+     "address": "Bokkinghangen 15",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000590117"
+    },
+    {
+     "address": "Bokkinghangen 5",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000590112"
+    },
+    {
+     "address": "Bokkinghangen 11",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000590115"
+    },
+    {
+     "address": "Bokkinghangen 9",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000590114"
+    },
+    {
+     "address": "Bokkinghangen 7",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000590113"
+    },
+    {
+     "address": "Bokkinghangen 13",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000590116"
+    },
+    {
+     "address": "Bokkinghangen 17",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000590118"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

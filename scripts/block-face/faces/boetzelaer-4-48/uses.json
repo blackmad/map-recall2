@@ -1,0 +1,751 @@
+{
+ "street": "Van Boetzelaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167427",
+   "addresses": [
+    "Van Boetzelaerstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000835970"
+    },
+    {
+     "address": "Van Boetzelaerstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001971293"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164624",
+   "addresses": [
+    "Van Boetzelaerstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000945299"
+    },
+    {
+     "address": "Van Boetzelaerstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001971292"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161829",
+   "addresses": [
+    "Van Boetzelaerstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000835955"
+    },
+    {
+     "address": "Van Boetzelaerstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001971259"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157325",
+   "addresses": [
+    "Van Boetzelaerstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 42-H",
+     "use": "industriefunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835947"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161699",
+   "addresses": [
+    "Van Boetzelaerstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835940"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158645",
+   "addresses": [
+    "Van Boetzelaerstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835933"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164285",
+   "addresses": [
+    "Van Boetzelaerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835925"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165228",
+   "addresses": [
+    "Van Boetzelaerstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835917"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157011",
+   "addresses": [
+    "Van Boetzelaerstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 32-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000835908"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156141",
+   "addresses": [
+    "Van Boetzelaerstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835901"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162930",
+   "addresses": [
+    "Van Boetzelaerstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835893"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162388",
+   "addresses": [
+    "Van Boetzelaerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835886"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152347",
+   "addresses": [
+    "Van Boetzelaerstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000835878"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239868",
+   "addresses": [
+    "Van Boetzelaerstraat 4C",
+    "Van Boetzelaerstraat 4D",
+    "Van Boetzelaerstraat 4G",
+    "Van Boetzelaerstraat 4H",
+    "Van Boetzelaerstraat 4A",
+    "Van Boetzelaerstraat 4B",
+    "Van Boetzelaerstraat 4E",
+    "Van Boetzelaerstraat 4F",
+    "Van Boetzelaerstraat 4K",
+    "Van Boetzelaerstraat 4L",
+    "Van Boetzelaerstraat 6C",
+    "Van Boetzelaerstraat 6D",
+    "Van Boetzelaerstraat 6G",
+    "Van Boetzelaerstraat 6H",
+    "Van Boetzelaerstraat 6K",
+    "Van Boetzelaerstraat 6L",
+    "Van Boetzelaerstraat 6A",
+    "Van Boetzelaerstraat 6B",
+    "Van Boetzelaerstraat 6E",
+    "Van Boetzelaerstraat 6F",
+    "Van Boetzelaerstraat 8C",
+    "Van Boetzelaerstraat 8D",
+    "Van Boetzelaerstraat 8G",
+    "Van Boetzelaerstraat 8H",
+    "Van Boetzelaerstraat 8A",
+    "Van Boetzelaerstraat 8B",
+    "Van Boetzelaerstraat 8E",
+    "Van Boetzelaerstraat 8F",
+    "Van Boetzelaerstraat 8K",
+    "Van Boetzelaerstraat 8L",
+    "Van Boetzelaerstraat 10C",
+    "Van Boetzelaerstraat 10D",
+    "Van Boetzelaerstraat 10G",
+    "Van Boetzelaerstraat 10H",
+    "Van Boetzelaerstraat 10K",
+    "Van Boetzelaerstraat 10L",
+    "Van Boetzelaerstraat 10A",
+    "Van Boetzelaerstraat 10B",
+    "Van Boetzelaerstraat 10F",
+    "Van Boetzelaerstraat 10E",
+    "Van Boetzelaerstraat 12",
+    "Van Boetzelaerstraat 14",
+    "Van Boetzelaerstraat 16",
+    "Van Boetzelaerstraat 18",
+    "Van Boetzelaerstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000635000"
+    },
+    {
+     "address": "Fannius Scholtenstraat 74",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010003763883"
+    },
+    {
+     "address": "Van Boetzelaerstraat 12",
+     "use": "industriefunctie",
+     "areaM2": 59,
+     "bagId": "0363010003763884"
+    },
+    {
+     "address": "Van Boetzelaerstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010003763886"
+    },
+    {
+     "address": "Van Boetzelaerstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010003763887"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763889"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763890"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763891"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763892"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003763893"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763894"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010003763895"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763896"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4K",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763897"
+    },
+    {
+     "address": "Van Boetzelaerstraat 4L",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763898"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763899"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763900"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763901"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763902"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6K",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763903"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6L",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763904"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003763905"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763906"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010003763907"
+    },
+    {
+     "address": "Van Boetzelaerstraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763908"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763909"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763910"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763911"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763912"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003763913"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763914"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010003763915"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763916"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8K",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003763917"
+    },
+    {
+     "address": "Van Boetzelaerstraat 8L",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763918"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763920"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763921"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763922"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763923"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10K",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763924"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10L",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010003763925"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003763926"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763927"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003763929"
+    },
+    {
+     "address": "Fannius Scholtenstraat 72",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 667,
+     "bagId": "0363010012072936"
+    },
+    {
+     "address": "Van Boetzelaerstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010003763885"
+    },
+    {
+     "address": "Van Boetzelaerstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010003763888"
+    },
+    {
+     "address": "Fannius Scholtenstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010003763882"
+    },
+    {
+     "address": "Van Boetzelaerstraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010003763928"
+    }
+   ],
+   "units": 57,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809004801,
+     "lngLat": [
+      4.8749134,
+      52.3828655
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74",
+      "addr:postcode": "1051GB",
+      "addr:street": "Fannius Scholtenstraat",
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "healthcare:speciality": "dentist",
+      "name": "Florens Tandartsen",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://florenstandartsen.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 7358422560,
+     "lngLat": [
+      4.8749692,
+      52.3827918
+     ],
+     "tags": {
+      "artist_name": "Dicky Brand",
+      "artwork_type": "sculpture",
+      "material": "concrete",
+      "name": "Poort",
+      "source": "survey",
+      "start_date": "1988",
+      "tourism": "artwork",
+      "wikidata": "Q92771468",
+      "wikimedia_commons": "Category:Blauwe boog (Brand)",
+      "wikipedia": "nl:Blauwe poort (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    },
+    {
+     "type": "node",
+     "id": 13131448225,
+     "lngLat": [
+      4.8747028,
+      52.3827506
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "4"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "node",
+     "id": 13131448226,
+     "lngLat": [
+      4.8746603,
+      52.3827515
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "node",
+     "id": 13131448227,
+     "lngLat": [
+      4.8746711,
+      52.3827668
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "node",
+     "id": 13131448228,
+     "lngLat": [
+      4.8743902,
+      52.3826829
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 13131448229,
+     "lngLat": [
+      4.8743908,
+      52.3826947
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 13131448230,
+     "lngLat": [
+      4.8743751,
+      52.3826801
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 13131448238,
+     "lngLat": [
+      4.8743553,
+      52.3827015
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "street": "Barentszplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233650",
+   "addresses": [
+    "Barentszplein 56",
+    "Barentszplein 58",
+    "Barentszplein 60",
+    "Barentszplein 62",
+    "Barentszplein 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 56",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000577202"
+    },
+    {
+     "address": "Barentszplein 58",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000577203"
+    },
+    {
+     "address": "Barentszplein 60",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000577204"
+    },
+    {
+     "address": "Barentszplein 64",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000577206"
+    },
+    {
+     "address": "Barentszplein 62",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000577205"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788045537,
+     "lngLat": [
+      4.8894707,
+      52.3892549
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1013NJ",
+      "addr:street": "Barentszplein",
+      "name": "De Kapitein",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236310",
+   "addresses": [
+    "Barentszplein 44",
+    "Barentszplein 46",
+    "Barentszplein 48",
+    "Barentszplein 50",
+    "Barentszplein 52",
+    "Barentszplein 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 44",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000577196"
+    },
+    {
+     "address": "Barentszplein 46",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000577197"
+    },
+    {
+     "address": "Barentszplein 48",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000577198"
+    },
+    {
+     "address": "Barentszplein 50",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000577199"
+    },
+    {
+     "address": "Barentszplein 52",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000577200"
+    },
+    {
+     "address": "Barentszplein 54",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000577201"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233441",
+   "addresses": [
+    "Barentszplein 32",
+    "Barentszplein 34",
+    "Barentszplein 36",
+    "Barentszplein 38",
+    "Barentszplein 40",
+    "Barentszplein 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 32",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000577190"
+    },
+    {
+     "address": "Barentszplein 34",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000577191"
+    },
+    {
+     "address": "Barentszplein 36",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000577192"
+    },
+    {
+     "address": "Barentszplein 38",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000577193"
+    },
+    {
+     "address": "Barentszplein 42",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000577195"
+    },
+    {
+     "address": "Barentszplein 40",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000577194"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144232",
+   "addresses": [
+    "Barentszplein 24",
+    "Barentszplein 26",
+    "Barentszplein 28",
+    "Barentszplein 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 24",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000577186"
+    },
+    {
+     "address": "Barentszplein 26",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000577187"
+    },
+    {
+     "address": "Barentszplein 28",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000577188"
+    },
+    {
+     "address": "Barentszplein 30",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000577189"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105997",
+   "addresses": [
+    "Barentszplein 16",
+    "Barentszplein 18",
+    "Barentszplein 20",
+    "Barentszplein 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 16",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000577182"
+    },
+    {
+     "address": "Barentszplein 18",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000577183"
+    },
+    {
+     "address": "Barentszplein 20",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000577184"
+    },
+    {
+     "address": "Barentszplein 22",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000577185"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

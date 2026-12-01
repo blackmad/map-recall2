@@ -1,0 +1,108 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161194",
+   "addresses": [
+    "Groen van Prinstererstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000651110"
+    },
+    {
+     "address": "Groen van Prinstererstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001168838"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161907",
+   "addresses": [
+    "Groen van Prinstererstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000651118"
+    },
+    {
+     "address": "Groen van Prinstererstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001168839"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236634",
+   "addresses": [
+    "Groen van Prinstererstraat 19",
+    "Groen van Prinstererstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 19-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000651126"
+    },
+    {
+     "address": "Groen van Prinstererstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000651134"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165311",
+   "addresses": [
+    "Groen van Prinstererstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000651142"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156633",
+   "addresses": [
+    "Groen van Prinstererstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001030396"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

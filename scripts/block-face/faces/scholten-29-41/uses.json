@@ -1,0 +1,271 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012102312",
+   "addresses": [
+    "Fannius Scholtenstraat 29A",
+    "Fannius Scholtenstraat 29B",
+    "Fannius Scholtenstraat 29C",
+    "Fannius Scholtenstraat 29D",
+    "Fannius Scholtenstraat 29E",
+    "Fannius Scholtenstraat 31A",
+    "Fannius Scholtenstraat 31B",
+    "Fannius Scholtenstraat 31C",
+    "Fannius Scholtenstraat 31D",
+    "Fannius Scholtenstraat 33A",
+    "Fannius Scholtenstraat 33B",
+    "Fannius Scholtenstraat 33C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000634883"
+    },
+    {
+     "address": "Fannius Scholtenstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000634884"
+    },
+    {
+     "address": "Fannius Scholtenstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000634885"
+    },
+    {
+     "address": "Fannius Scholtenstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000634886"
+    },
+    {
+     "address": "Fannius Scholtenstraat 29E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000634887"
+    },
+    {
+     "address": "Fannius Scholtenstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634888"
+    },
+    {
+     "address": "Fannius Scholtenstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634889"
+    },
+    {
+     "address": "Fannius Scholtenstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634890"
+    },
+    {
+     "address": "Fannius Scholtenstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634892"
+    },
+    {
+     "address": "Fannius Scholtenstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000634893"
+    },
+    {
+     "address": "Fannius Scholtenstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000634891"
+    },
+    {
+     "address": "Fannius Scholtenstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000634894"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12179806021,
+     "lngLat": [
+      4.8734429,
+      52.3843392
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16056",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012095510",
+   "addresses": [
+    "Fannius Scholtenstraat 35A",
+    "Fannius Scholtenstraat 35B",
+    "Fannius Scholtenstraat 35C",
+    "Fannius Scholtenstraat 35D",
+    "Fannius Scholtenstraat 35E",
+    "Fannius Scholtenstraat 35F",
+    "Fannius Scholtenstraat 37A",
+    "Fannius Scholtenstraat 37B",
+    "Fannius Scholtenstraat 37C",
+    "Fannius Scholtenstraat 37D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634895"
+    },
+    {
+     "address": "Fannius Scholtenstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000634896"
+    },
+    {
+     "address": "Fannius Scholtenstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000634897"
+    },
+    {
+     "address": "Fannius Scholtenstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000634898"
+    },
+    {
+     "address": "Fannius Scholtenstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634900"
+    },
+    {
+     "address": "Fannius Scholtenstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634901"
+    },
+    {
+     "address": "Fannius Scholtenstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634902"
+    },
+    {
+     "address": "Fannius Scholtenstraat 35F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000988522"
+    },
+    {
+     "address": "Fannius Scholtenstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000634903"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120823",
+   "addresses": [
+    "Fannius Scholtenstraat 39A",
+    "Fannius Scholtenstraat 39B",
+    "Fannius Scholtenstraat 39C",
+    "Fannius Scholtenstraat 39D",
+    "Fannius Scholtenstraat 39E",
+    "Fannius Scholtenstraat 39F",
+    "Fannius Scholtenstraat 41A",
+    "Fannius Scholtenstraat 41B",
+    "Fannius Scholtenstraat 41C",
+    "Fannius Scholtenstraat 41D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000634907"
+    },
+    {
+     "address": "Fannius Scholtenstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634908"
+    },
+    {
+     "address": "Fannius Scholtenstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634909"
+    },
+    {
+     "address": "Fannius Scholtenstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634910"
+    },
+    {
+     "address": "Fannius Scholtenstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634918"
+    },
+    {
+     "address": "Fannius Scholtenstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634919"
+    },
+    {
+     "address": "Fannius Scholtenstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634920"
+    },
+    {
+     "address": "Fannius Scholtenstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000775810"
+    },
+    {
+     "address": "Fannius Scholtenstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000988523"
+    },
+    {
+     "address": "Fannius Scholtenstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000634921"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

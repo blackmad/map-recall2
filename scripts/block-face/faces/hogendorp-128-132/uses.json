@@ -1,0 +1,103 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160732",
+   "addresses": [
+    "Van Hogendorpstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000840640"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165134608,
+     "lngLat": [
+      4.8728093,
+      52.3829517
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "Alfen",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0602"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163209",
+   "addresses": [
+    "Van Hogendorpstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000840632"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165134608,
+     "lngLat": [
+      4.8728093,
+      52.3829517
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "Alfen",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0602"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159967",
+   "addresses": [
+    "Van Hogendorpstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000840624"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

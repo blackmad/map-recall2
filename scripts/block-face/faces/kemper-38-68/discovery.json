@@ -1,0 +1,406 @@
+{
+ "street": "Joan Melchior Kemperstraat",
+ "seed": "0363100012167430",
+ "members": [
+  "0363100012063073",
+  "0363100012088114",
+  "0363100012139208",
+  "0363100012094403",
+  "0363100012090007",
+  "0363100012111929",
+  "0363100012236240",
+  "0363100012236230",
+  "0363100012166525",
+  "0363100012167208",
+  "0363100012162187",
+  "0363100012156020",
+  "0363100012167430"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012063073 (face continues: 233608)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012167430 (face continues: 126848)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012081012",
+   "reason": "frontage 53.3 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012082955",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012118181"
+  },
+  {
+   "pandId": "0363100012091729",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012126848"
+  },
+  {
+   "pandId": "0363100012097106",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012122743"
+  },
+  {
+   "pandId": "0363100012100677",
+   "reason": "frontage 37.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012102312",
+   "reason": "frontage 61.2 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012111773",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012116626",
+   "reason": "no frontage on Joan Melchior Kemperstraat: No footprint edge faces Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012118212",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012233608"
+  },
+  {
+   "pandId": "0363100012126364",
+   "reason": "frontage 33.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012128266",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213428"
+  },
+  {
+   "pandId": "0363100012131644",
+   "reason": "frontage 37.1 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "frontage 59.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012143675",
+   "reason": "frontage 36.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012152634",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153286",
+   "reason": "frontage 33.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012153333",
+   "reason": "frontage 33.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154168",
+   "reason": "frontage 76.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154223",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012154242",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012156223",
+   "reason": "frontage 61.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012157822",
+   "reason": "frontage 61.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012158309",
+   "reason": "frontage 68.9 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160042",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012160355",
+   "reason": "frontage 33.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012161402",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162069",
+   "reason": "frontage 72.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012162895",
+   "reason": "frontage 61.7 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163190",
+   "reason": "frontage 61.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012163374",
+   "reason": "frontage 36.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012164275",
+   "reason": "frontage 33.4 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012165896",
+   "reason": "frontage 61.8 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012191748",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012233608"
+  },
+  {
+   "pandId": "0363100012202497",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012118181"
+  },
+  {
+   "pandId": "0363100012202801",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012126751"
+  },
+  {
+   "pandId": "0363100012206078",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012166525"
+  },
+  {
+   "pandId": "0363100012213429",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213430"
+  },
+  {
+   "pandId": "0363100012213430",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213431"
+  },
+  {
+   "pandId": "0363100012213431",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213427"
+  },
+  {
+   "pandId": "0363100012213432",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012213427"
+  },
+  {
+   "pandId": "0363100012235989",
+   "reason": "frontage 101.0 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236265",
+   "reason": "frontage 90.5 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012236377",
+   "reason": "sightline to Joan Melchior Kemperstraat crosses 0363100012118212"
+  },
+  {
+   "pandId": "0363100012236407",
+   "reason": "frontage 61.6 m from Joan Melchior Kemperstraat"
+  },
+  {
+   "pandId": "0363100012062465",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088078",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090164",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118181",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127467",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128876",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140609",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012213427",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012213428",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012063073",
+   "alongM": -70.52,
+   "widthM": 6.47,
+   "eavesM": 15.31,
+   "roofMaxM": 15.58,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012088114",
+   "alongM": -64.52,
+   "widthM": 5.53,
+   "eavesM": 12.62,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139208",
+   "alongM": -59.01,
+   "widthM": 5.48,
+   "eavesM": 12.96,
+   "roofMaxM": 15.13,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012094403",
+   "alongM": -53.5,
+   "widthM": 5.55,
+   "eavesM": 15.07,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012090007",
+   "alongM": -47.98,
+   "widthM": 5.51,
+   "eavesM": 12.69,
+   "roofMaxM": 15.2,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012111929",
+   "alongM": -42.47,
+   "widthM": 5.5,
+   "eavesM": 12.81,
+   "roofMaxM": 15.2,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236240",
+   "alongM": -33.51,
+   "widthM": 12.42,
+   "eavesM": 11.89,
+   "roofMaxM": 15.46,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236230",
+   "alongM": -23.26,
+   "widthM": 8.08,
+   "eavesM": 11.8,
+   "roofMaxM": 15.33,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166525",
+   "alongM": -17.2,
+   "widthM": 4.04,
+   "eavesM": 11.91,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167208",
+   "alongM": -13.16,
+   "widthM": 4.04,
+   "eavesM": 11.89,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162187",
+   "alongM": -9.12,
+   "widthM": 4.04,
+   "eavesM": 12.17,
+   "roofMaxM": 15.62,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156020",
+   "alongM": -4.84,
+   "widthM": 4.51,
+   "eavesM": 11.89,
+   "roofMaxM": 16.4,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167430",
+   "alongM": 0,
+   "widthM": 5.18,
+   "eavesM": 11.94,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  }
+ ]
+}

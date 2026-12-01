@@ -1,0 +1,450 @@
+{
+ "street": "De Wittenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159586",
+   "addresses": [
+    "De Wittenkade 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 162-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000619662"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158565",
+   "addresses": [
+    "De Wittenkade 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 160-H",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000619658"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157020",
+   "addresses": [
+    "De Wittenkade 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 158-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000619654"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156760",
+   "addresses": [
+    "De Wittenkade 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 156-H",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619650"
+    },
+    {
+     "address": "De Wittenkade 156-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012074241"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13016947865,
+     "lngLat": [
+      4.8744323,
+      52.3817909
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156904",
+   "addresses": [
+    "De Wittenkade 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 154-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000619646"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236006",
+   "addresses": [
+    "De Wittenkade 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 152-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000619642"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154132",
+   "addresses": [
+    "De Wittenkade 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 150-H",
+     "use": "industriefunctie",
+     "areaM2": 71,
+     "bagId": "0363010000619638"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157469",
+   "addresses": [
+    "De Wittenkade 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 148-H",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000619634"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106036",
+   "addresses": [
+    "De Wittenkade 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 146-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619630"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082316",
+   "addresses": [
+    "De Wittenkade 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 144-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619626"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124168",
+   "addresses": [
+    "De Wittenkade 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 142-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619622"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102037",
+   "addresses": [
+    "De Wittenkade 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 140-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000980995"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106307",
+   "addresses": [
+    "De Wittenkade 138",
+    "De Wittenkade 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 138-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619614"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13016955347,
+     "lngLat": [
+      4.8749765,
+      52.3821308
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012080448",
+   "addresses": [
+    "De Wittenkade 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 136-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619610"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148937",
+   "addresses": [
+    "De Wittenkade 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 134-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619606"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067671",
+   "addresses": [
+    "De Wittenkade 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 132-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000619602"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146305",
+   "addresses": [
+    "De Wittenkade 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 130-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000619598"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127205",
+   "addresses": [
+    "De Wittenkade 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 128-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000619594"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064558",
+   "addresses": [
+    "De Wittenkade 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 126-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000619590"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130524",
+   "addresses": [
+    "De Wittenkade 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 124-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000619586"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116056",
+   "addresses": [
+    "De Wittenkade 122"
+   ],
+   "groundUnits": [],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095051",
+   "addresses": [
+    "De Wittenkade 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 120-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001009643"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11355987709,
+     "lngLat": [
+      4.8755171,
+      52.3825284
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "120",
+      "addr:postcode": "1051AL",
+      "addr:street": "De Wittenkade",
+      "amenity": "pub",
+      "name": "Finnegans Rainbow"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13016922442,
+     "lngLat": [
+      4.8755412,
+      52.3824728
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 13016955513,
+     "lngLat": [
+      4.8755233,
+      52.382579
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  }
+ ]
+}

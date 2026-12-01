@@ -1,0 +1,288 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069299",
+   "addresses": [
+    "Van Beuningenstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 141",
+     "use": "onderwijsfunctie",
+     "areaM2": 1292,
+     "bagId": "0363010000835535"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080820",
+   "addresses": [
+    "Van Beuningenstraat 143",
+    "Van Beuningenstraat 145D",
+    "Van Beuningenstraat 145F",
+    "Van Beuningenstraat 145C",
+    "Van Beuningenstraat 145E",
+    "Van Beuningenstraat 145A",
+    "Van Beuningenstraat 145B",
+    "Van Beuningenstraat 147A",
+    "Van Beuningenstraat 147C",
+    "Van Beuningenstraat 147D",
+    "Van Beuningenstraat 147E",
+    "Van Beuningenstraat 147H",
+    "Van Beuningenstraat 147F",
+    "Van Beuningenstraat 147B",
+    "Van Beuningenstraat 147G",
+    "Van Beuningenstraat 149F",
+    "Van Beuningenstraat 149D",
+    "Van Beuningenstraat 149E",
+    "Van Beuningenstraat 149A",
+    "Van Beuningenstraat 149C",
+    "Van Beuningenstraat 149B",
+    "Van Beuningenstraat 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000835540"
+    },
+    {
+     "address": "Van Beuningenstraat 145D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835548"
+    },
+    {
+     "address": "Van Beuningenstraat 147A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000835555"
+    },
+    {
+     "address": "Van Beuningenstraat 147C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000835557"
+    },
+    {
+     "address": "Van Beuningenstraat 147D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000835558"
+    },
+    {
+     "address": "Van Beuningenstraat 147E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000835559"
+    },
+    {
+     "address": "Van Beuningenstraat 147H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000835562"
+    },
+    {
+     "address": "Van Beuningenstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835578"
+    },
+    {
+     "address": "Van Beuningenstraat 147F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000835560"
+    },
+    {
+     "address": "Van Beuningenstraat 149F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835572"
+    },
+    {
+     "address": "Van Beuningenstraat 145F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835550"
+    },
+    {
+     "address": "Van Beuningenstraat 149D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835570"
+    },
+    {
+     "address": "Van Beuningenstraat 149E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835571"
+    },
+    {
+     "address": "Van Beuningenstraat 145C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835547"
+    },
+    {
+     "address": "Van Beuningenstraat 149A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835567"
+    },
+    {
+     "address": "Van Beuningenstraat 149C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835569"
+    },
+    {
+     "address": "Van Beuningenstraat 147B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000835556"
+    },
+    {
+     "address": "Van Beuningenstraat 145E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835549"
+    },
+    {
+     "address": "Van Beuningenstraat 145A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835545"
+    },
+    {
+     "address": "Van Beuningenstraat 147G",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000835561"
+    },
+    {
+     "address": "Van Beuningenstraat 149B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835568"
+    },
+    {
+     "address": "Van Beuningenstraat 145B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000835546"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073607",
+   "addresses": [
+    "Van Beuningenstraat 153",
+    "Van Beuningenstraat 155B",
+    "Van Beuningenstraat 155C",
+    "Van Beuningenstraat 155E",
+    "Van Beuningenstraat 155F",
+    "Van Beuningenstraat 155D",
+    "Van Beuningenstraat 155A",
+    "Van Beuningenstraat 157",
+    "Van Beuningenstraat 159A",
+    "Van Beuningenstraat 159B",
+    "Van Beuningenstraat 159C",
+    "Van Beuningenstraat 159D",
+    "Van Beuningenstraat 159E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 153",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000835583"
+    },
+    {
+     "address": "Van Beuningenstraat 155B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000835589"
+    },
+    {
+     "address": "Van Beuningenstraat 155C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000835590"
+    },
+    {
+     "address": "Van Beuningenstraat 155E",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835592"
+    },
+    {
+     "address": "Van Beuningenstraat 155F",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835593"
+    },
+    {
+     "address": "Van Beuningenstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000835598"
+    },
+    {
+     "address": "Van Beuningenstraat 159A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000835603"
+    },
+    {
+     "address": "Van Beuningenstraat 159B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000835604"
+    },
+    {
+     "address": "Van Beuningenstraat 159C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000835605"
+    },
+    {
+     "address": "Van Beuningenstraat 159D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835606"
+    },
+    {
+     "address": "Van Beuningenstraat 159E",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000835607"
+    },
+    {
+     "address": "Van Beuningenstraat 155D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000835591"
+    },
+    {
+     "address": "Van Beuningenstraat 155A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835588"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

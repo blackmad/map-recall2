@@ -1,0 +1,409 @@
+{
+ "street": "Joan Melchior Kemperstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118181",
+   "addresses": [
+    "Joan Melchior Kemperstraat 27B",
+    "Joan Melchior Kemperstraat 27C",
+    "Joan Melchior Kemperstraat 27D",
+    "Joan Melchior Kemperstraat 27E",
+    "Joan Melchior Kemperstraat 27A",
+    "Joan Melchior Kemperstraat 29D",
+    "Joan Melchior Kemperstraat 29C",
+    "Joan Melchior Kemperstraat 29A",
+    "Joan Melchior Kemperstraat 29B",
+    "Joan Melchior Kemperstraat 31D",
+    "Joan Melchior Kemperstraat 31B",
+    "Joan Melchior Kemperstraat 31A",
+    "Joan Melchior Kemperstraat 31C",
+    "Joan Melchior Kemperstraat 33A",
+    "Joan Melchior Kemperstraat 33B",
+    "Joan Melchior Kemperstraat 33C",
+    "Joan Melchior Kemperstraat 33D",
+    "Joan Melchior Kemperstraat 35A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumstraat 20A",
+     "use": "kantoorfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000945908"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000945910"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945914"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945919"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000945922"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000945923"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000945926"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000945931"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000945932"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000945933"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000945934"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 27E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000945935"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945920"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000945924"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000945912"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000945921"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945913"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000945911"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000945925"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5553461627,
+     "lngLat": [
+      4.8749658,
+      52.3848513
+     ],
+     "tags": {
+      "artist_name": "Peter Erftemeijer",
+      "artwork_type": "sculpture",
+      "description": "Three people walking along the street. Large distance between the sculptures.",
+      "name": "Drie figuren op straat",
+      "start_date": "2001",
+      "tourism": "artwork",
+      "wheelchair": "yes",
+      "wikidata": "Q54861033",
+      "wikimedia_commons": "Category:Drie figuren op straat",
+      "wikipedia": "nl:Drie figuren op straat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "node",
+     "id": 11510637871,
+     "lngLat": [
+      4.8748463,
+      52.3848526
+     ],
+     "tags": {
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Huisartsenpraktijk Haarlemmerpoort"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11767394268,
+     "lngLat": [
+      4.8748352,
+      52.3849052
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "node",
+     "id": 11767402069,
+     "lngLat": [
+      4.8748542,
+      52.3849059
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012140609",
+   "addresses": [
+    "Joan Melchior Kemperstraat 37A",
+    "Joan Melchior Kemperstraat 39A",
+    "Joan Melchior Kemperstraat 39B",
+    "Joan Melchior Kemperstraat 39C",
+    "Joan Melchior Kemperstraat 39D",
+    "Joan Melchior Kemperstraat 41A",
+    "Joan Melchior Kemperstraat 41B",
+    "Joan Melchior Kemperstraat 41C",
+    "Joan Melchior Kemperstraat 41D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 37A",
+     "use": "onderwijsfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000945909"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945915"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945916"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945917"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945918"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945927"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945928"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000945930"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945929"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128876",
+   "addresses": [
+    "Joan Melchior Kemperstraat 43A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 43A-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000691031"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 43A-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012064532"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088078",
+   "addresses": [
+    "Joan Melchior Kemperstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000691040"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126751",
+   "addresses": [
+    "Joan Melchior Kemperstraat 45A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 45A-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000691044"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090164",
+   "addresses": [
+    "Joan Melchior Kemperstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000691052"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115909",
+   "addresses": [
+    "Joan Melchior Kemperstraat 47A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 47A-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000691056"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149221",
+   "addresses": [
+    "Joan Melchior Kemperstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000691064"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127467",
+   "addresses": [
+    "Joan Melchior Kemperstraat 49A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 49A-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000691068"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

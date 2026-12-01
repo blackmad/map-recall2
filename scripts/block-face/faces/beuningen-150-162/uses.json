@@ -1,0 +1,114 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153617",
+   "addresses": [
+    "Van Beuningenstraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001003089"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162858",
+   "addresses": [
+    "Van Beuningenstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 160-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000835608"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159633",
+   "addresses": [
+    "Van Beuningenstraat 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 158-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001000612"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163245",
+   "addresses": [
+    "Van Beuningenstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 156-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000835594"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166274",
+   "addresses": [
+    "Van Beuningenstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 154-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000835584"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160182",
+   "addresses": [
+    "Van Beuningenstraat 152"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158863",
+   "addresses": [
+    "Van Beuningenstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001000607"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012105914",
+   "addresses": [
+    "Van Beuningenstraat 87A",
+    "Van Beuningenstraat 87B",
+    "Van Beuningenstraat 87C",
+    "Van Beuningenstraat 87D",
+    "Van Beuningenstraat 87E",
+    "Van Beuningenstraat 89A",
+    "Van Beuningenstraat 89D",
+    "Van Beuningenstraat 89B",
+    "Van Beuningenstraat 89C",
+    "Van Beuningenstraat 91A",
+    "Van Beuningenstraat 91D",
+    "Van Beuningenstraat 91C",
+    "Van Beuningenstraat 91B",
+    "Van Beuningenstraat 93A",
+    "Van Beuningenstraat 93E",
+    "Van Beuningenstraat 93F",
+    "Van Beuningenstraat 93C",
+    "Van Beuningenstraat 93B",
+    "Van Beuningenstraat 93D",
+    "Van Beuningenstraat 95B",
+    "Van Beuningenstraat 95C",
+    "Van Beuningenstraat 95D",
+    "Van Beuningenstraat 95E",
+    "Van Beuningenstraat 95F",
+    "Van Beuningenstraat 95A"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 90-H",
+     "use": "winkelfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000619480"
+    },
+    {
+     "address": "Van Beuningenstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000835339"
+    },
+    {
+     "address": "Van Beuningenstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000835340"
+    },
+    {
+     "address": "Van Beuningenstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000835341"
+    },
+    {
+     "address": "Van Beuningenstraat 87D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000835342"
+    },
+    {
+     "address": "Van Beuningenstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835346"
+    },
+    {
+     "address": "Van Beuningenstraat 89D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000835349"
+    },
+    {
+     "address": "Van Beuningenstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000835353"
+    },
+    {
+     "address": "Van Beuningenstraat 91D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000835356"
+    },
+    {
+     "address": "Van Beuningenstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000835361"
+    },
+    {
+     "address": "Van Beuningenstraat 93E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000835365"
+    },
+    {
+     "address": "Van Beuningenstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835367"
+    },
+    {
+     "address": "Van Beuningenstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835368"
+    },
+    {
+     "address": "Van Beuningenstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835369"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 46",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000841875"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 48",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000841876"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 58",
+     "use": "winkelfunctie",
+     "areaM2": 344,
+     "bagId": "0363010000841877"
+    },
+    {
+     "address": "Van Beuningenstraat 87E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989464"
+    },
+    {
+     "address": "Van Beuningenstraat 93F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989465"
+    },
+    {
+     "address": "Van Beuningenstraat 95F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989466"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001003487"
+    },
+    {
+     "address": "De Wittenkade 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001005534"
+    },
+    {
+     "address": "Van Beuningenstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835363"
+    },
+    {
+     "address": "Van Beuningenstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000835366"
+    },
+    {
+     "address": "Van Beuningenstraat 91C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000835355"
+    },
+    {
+     "address": "Van Beuningenstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835362"
+    },
+    {
+     "address": "Van Beuningenstraat 91B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000835354"
+    },
+    {
+     "address": "Van Beuningenstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835347"
+    },
+    {
+     "address": "Van Beuningenstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000835348"
+    },
+    {
+     "address": "Van Beuningenstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000835364"
+    }
+   ],
+   "units": 40,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809000847,
+     "lngLat": [
+      4.8763165,
+      52.3834648
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46",
+      "addr:postcode": "1051BC",
+      "addr:street": "Van Limburg Stirumstraat",
+      "brand": "Primera",
+      "brand:website": "https://www.primera.nl",
+      "brand:wikidata": "Q2176149",
+      "name": "Primera",
+      "opening_hours": "Mo-Sa 08:00-18:00; Su,PH off",
+      "shop": "newsagent",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.primera.nl/primera-pasteuning"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2809001936,
+     "lngLat": [
+      4.8766478,
+      52.3832733
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58",
+      "addr:postcode": "1051BC",
+      "addr:street": "Van Limburg Stirumstraat",
+      "brand": "Kruidvat",
+      "brand:website": "https://www.kruidvat.nl",
+      "brand:wikidata": "Q2226366",
+      "brand:wikipedia": "nl:Kruidvat",
+      "check_date": "2024-10-17",
+      "name": "Kruidvat",
+      "opening_hours": "Mo-Sa 09:00-18:00; Su 12:00-18:00; PH off",
+      "operator": "AS Watson Health & Beauty Benelux",
+      "ref": "4669",
+      "shop": "chemist",
+      "source": "BAG",
+      "source:date": "2017-12-31",
+      "website": "https://www.kruidvat.nl/store/drogisterij-kruidvat-4669",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11271413558,
+     "lngLat": [
+      4.8764819,
+      52.3834066
+     ],
+     "tags": {
+      "name": "01 Salon",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11767358862,
+     "lngLat": [
+      4.8763242,
+      52.3834654
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "cash_in": "yes",
+      "drive_through": "no",
+      "indoor": "yes",
+      "opening_hours": "Mo-Sa 08:00-18:00; Su,PH off",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12165134674,
+     "lngLat": [
+      4.8763447,
+      52.3835521
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092965",
+   "addresses": [
+    "Van Beuningenstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000835371"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119979",
+   "addresses": [
+    "Van Beuningenstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000835389"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114199",
+   "addresses": [
+    "Van Beuningenstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000835393"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115754",
+   "addresses": [
+    "Van Beuningenstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000835397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150977",
+   "addresses": [
+    "Van Beuningenstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000835401"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089227",
+   "addresses": [
+    "Van Beuningenstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000835420"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113422",
+   "addresses": [
+    "Van Beuningenstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000835424"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067481",
+   "addresses": [
+    "Van Beuningenstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000835428"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092865",
+   "addresses": [
+    "Van Beuningenstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000835432"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120768",
+   "addresses": [
+    "Van Beuningenstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000835451"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

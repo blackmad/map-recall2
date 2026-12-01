@@ -1,0 +1,132 @@
+{
+ "street": "Van Linschotenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167394",
+   "addresses": [
+    "Van Linschotenstraat 22",
+    "Van Linschotenstraat 24",
+    "Van Linschotenstraat 26",
+    "Van Linschotenstraat 28",
+    "Van Linschotenstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Linschotenstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841990"
+    },
+    {
+     "address": "Van Linschotenstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841992"
+    },
+    {
+     "address": "Van Linschotenstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841994"
+    },
+    {
+     "address": "Van Linschotenstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841996"
+    },
+    {
+     "address": "Van Linschotenstraat 30",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000841998"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237022",
+   "addresses": [
+    "Van Linschotenstraat 2",
+    "Van Linschotenstraat 4",
+    "Van Linschotenstraat 6",
+    "Van Linschotenstraat 8",
+    "Van Linschotenstraat 10",
+    "Van Linschotenstraat 12",
+    "Van Linschotenstraat 14",
+    "Van Linschotenstraat 16",
+    "Van Linschotenstraat 18",
+    "Van Linschotenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Linschotenstraat 2",
+     "use": "industriefunctie",
+     "areaM2": 136,
+     "bagId": "0363010000841969"
+    },
+    {
+     "address": "Van Linschotenstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841971"
+    },
+    {
+     "address": "Van Linschotenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841973"
+    },
+    {
+     "address": "Van Linschotenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841975"
+    },
+    {
+     "address": "Van Linschotenstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841978"
+    },
+    {
+     "address": "Van Linschotenstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000841980"
+    },
+    {
+     "address": "Van Linschotenstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000841982"
+    },
+    {
+     "address": "Van Linschotenstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000841984"
+    },
+    {
+     "address": "Van Linschotenstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000841986"
+    },
+    {
+     "address": "Van Linschotenstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000841988"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

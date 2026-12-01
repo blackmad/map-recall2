@@ -1,0 +1,235 @@
+{
+ "street": "Van der Duijnstraat",
+ "seed": "0363100012101588",
+ "members": [
+  "0363100012084201",
+  "0363100012101588"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012129547 19.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012101588 (face continues: 081533)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "frontage 98.7 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012062465",
+   "reason": "frontage 50.6 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012063428",
+   "reason": "frontage 58.0 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012071245",
+   "reason": "frontage 90.6 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012081012",
+   "reason": "frontage 57.4 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012084332",
+   "reason": "frontage 42.6 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012093388",
+   "reason": "sightline to Van der Duijnstraat crosses 0363100012084201"
+  },
+  {
+   "pandId": "0363100012097106",
+   "reason": "frontage 96.4 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012099580",
+   "reason": "frontage 52.1 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012103852",
+   "reason": "no frontage on Van der Duijnstraat: No footprint edge faces Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012106960",
+   "reason": "frontage 58.8 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012119757",
+   "reason": "frontage 35.5 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012122743",
+   "reason": "frontage 97.6 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012125292",
+   "reason": "frontage 50.3 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012126866",
+   "reason": "frontage 66.8 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012128266",
+   "reason": "frontage 53.3 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012129978",
+   "reason": "frontage 74.1 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012131499",
+   "reason": "no frontage on Van der Duijnstraat: No footprint edge faces Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012135037",
+   "reason": "sightline to Van der Duijnstraat crosses 0363100012133484"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "frontage 83.8 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012138689",
+   "reason": "no frontage on Van der Duijnstraat: No footprint edge faces Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012152834",
+   "reason": "frontage 30.7 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012156379",
+   "reason": "frontage 41.8 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012159067",
+   "reason": "frontage 36.2 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012163360",
+   "reason": "frontage 47.2 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012163417",
+   "reason": "frontage 52.6 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012166147",
+   "reason": "sightline to Van der Duijnstraat crosses 0363100012161195"
+  },
+  {
+   "pandId": "0363100012190692",
+   "reason": "frontage 50.6 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012190697",
+   "reason": "frontage 49.9 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012213427",
+   "reason": "frontage 85.2 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012213428",
+   "reason": "frontage 48.0 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012213429",
+   "reason": "frontage 86.7 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012213430",
+   "reason": "frontage 86.5 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012213431",
+   "reason": "frontage 86.1 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012213432",
+   "reason": "frontage 85.7 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012223832",
+   "reason": "frontage 45.2 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012223998",
+   "reason": "frontage 52.7 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012234810",
+   "reason": "frontage 33.0 m from Van der Duijnstraat"
+  },
+  {
+   "pandId": "0363100012236371",
+   "reason": "sightline to Van der Duijnstraat crosses 0363100012161195"
+  },
+  {
+   "pandId": "0363100012236906",
+   "reason": "sightline to Van der Duijnstraat crosses 0363100012161195"
+  },
+  {
+   "pandId": "0363100012077567",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128143",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161195",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012194684",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012234067",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012084201",
+   "alongM": -10.43,
+   "widthM": 15,
+   "eavesM": 8.5,
+   "roofMaxM": 8.52,
+   "storeys3dbag": 3,
+   "builtYear": 1987,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012101588",
+   "alongM": 0,
+   "widthM": 5.82,
+   "eavesM": 11.71,
+   "roofMaxM": 14.54,
+   "storeys3dbag": 4,
+   "builtYear": 1983,
+   "uncertainty": []
+  }
+ ]
+}

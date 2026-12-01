@@ -1,0 +1,400 @@
+{
+ "street": "Roggeveenstraat",
+ "seed": "0363100012073080",
+ "members": [
+  "0363100012073080",
+  "0363100012095448",
+  "0363100012237130",
+  "0363100012236889",
+  "0363100012233647",
+  "0363100012233680",
+  "0363100012233485"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012073080 (face continues: 189392)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012233485 (face continues: 236793)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063948",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012064852",
+   "reason": "frontage 105.7 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012066600",
+   "reason": "frontage 94.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012070547",
+   "reason": "frontage 48.5 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012074828",
+   "reason": "frontage 31.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012081117",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012236793"
+  },
+  {
+   "pandId": "0363100012083364",
+   "reason": "frontage 56.4 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012087482",
+   "reason": "frontage 58.7 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012088880",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012081117"
+  },
+  {
+   "pandId": "0363100012089264",
+   "reason": "frontage 99.5 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012092379",
+   "reason": "frontage 33.7 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012097654",
+   "reason": "frontage 38.3 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012099239",
+   "reason": "frontage 56.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012103495",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012105017",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012105390",
+   "reason": "frontage 98.8 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012105997",
+   "reason": "frontage 44.3 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012106309",
+   "reason": "frontage 39.2 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012108590",
+   "reason": "frontage 94.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012108939",
+   "reason": "frontage 93.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012109611",
+   "reason": "frontage 87.7 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012110365",
+   "reason": "frontage 61.1 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012111155",
+   "reason": "frontage 36.8 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012111978",
+   "reason": "frontage 59.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012116772",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012117404",
+   "reason": "frontage 44.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012117653",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012081117"
+  },
+  {
+   "pandId": "0363100012117876",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012119414"
+  },
+  {
+   "pandId": "0363100012119414",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012189392"
+  },
+  {
+   "pandId": "0363100012120075",
+   "reason": "frontage 63.5 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012127153",
+   "reason": "frontage 30.6 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012128303",
+   "reason": "frontage 32.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012128960",
+   "reason": "frontage 104.5 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012131199",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012137625",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012140327",
+   "reason": "frontage 56.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012144232",
+   "reason": "frontage 42.4 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012144598",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012145686",
+   "reason": "frontage 95.5 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012151660",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012154688",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012233684"
+  },
+  {
+   "pandId": "0363100012155701",
+   "reason": "frontage 84.8 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012156493",
+   "reason": "frontage 49.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012158692",
+   "reason": "frontage 50.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012160539",
+   "reason": "frontage 49.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012163366",
+   "reason": "frontage 52.8 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012164095",
+   "reason": "frontage 68.3 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012164682",
+   "reason": "frontage 52.7 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012165947",
+   "reason": "frontage 96.0 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012201027",
+   "reason": "frontage 79.8 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012208120",
+   "reason": "sightline to Roggeveenstraat crosses 0363100012163227"
+  },
+  {
+   "pandId": "0363100012233441",
+   "reason": "frontage 39.6 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012233605",
+   "reason": "frontage 56.2 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012233650",
+   "reason": "frontage 40.3 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012233684",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236292",
+   "reason": "frontage 36.8 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236310",
+   "reason": "frontage 38.5 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236314",
+   "reason": "frontage 50.6 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236384",
+   "reason": "frontage 83.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236404",
+   "reason": "frontage 92.1 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236795",
+   "reason": "frontage 55.1 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236823",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012236887",
+   "reason": "frontage 47.1 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012237063",
+   "reason": "frontage 42.6 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012237080",
+   "reason": "frontage 37.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012237121",
+   "reason": "no frontage on Roggeveenstraat: No footprint edge faces Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012239310",
+   "reason": "frontage 70.9 m from Roggeveenstraat"
+  },
+  {
+   "pandId": "0363100012148829",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233659",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012073080",
+   "alongM": 0,
+   "widthM": 5.74,
+   "eavesM": 12.45,
+   "roofMaxM": 12.47,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012095448",
+   "alongM": 5.78,
+   "widthM": 5.9,
+   "eavesM": 12.43,
+   "roofMaxM": 12.44,
+   "storeys3dbag": 4,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012237130",
+   "alongM": 14.4,
+   "widthM": 11.41,
+   "eavesM": 12.54,
+   "roofMaxM": 12.55,
+   "storeys3dbag": 4,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236889",
+   "alongM": 25.81,
+   "widthM": 11.41,
+   "eavesM": 12.4,
+   "roofMaxM": 12.42,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012233647",
+   "alongM": 37.21,
+   "widthM": 11.4,
+   "eavesM": 12.45,
+   "roofMaxM": 12.47,
+   "storeys3dbag": 4,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012233680",
+   "alongM": 48.62,
+   "widthM": 11.41,
+   "eavesM": 12.37,
+   "roofMaxM": 12.39,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012233485",
+   "alongM": 60.08,
+   "widthM": 11.54,
+   "eavesM": 12.42,
+   "roofMaxM": 12.44,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

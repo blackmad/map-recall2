@@ -1,0 +1,192 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157497",
+   "addresses": [
+    "Van der Hoopstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 84-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000837755"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080410821,
+     "lngLat": [
+      4.8722832,
+      52.3844706
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "De Steek"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158169",
+   "addresses": [
+    "Van der Hoopstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 82-H",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010001009948"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236551",
+   "addresses": [
+    "Van der Hoopstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 80-H",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000837738"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155979",
+   "addresses": [
+    "Van der Hoopstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001003568"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158654",
+   "addresses": [
+    "Van der Hoopstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012067140"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162925",
+   "addresses": [
+    "Van der Hoopstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000837716"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167010",
+   "addresses": [
+    "Van der Hoopstraat 70",
+    "Van der Hoopstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 70-H",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000837700"
+    },
+    {
+     "address": "Van der Hoopstraat 72-H",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000837708"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080407274,
+     "lngLat": [
+      4.8727261,
+      52.3844899
+     ],
+     "tags": {
+      "amenity": "community_centre",
+      "name": "De Steek"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155880",
+   "addresses": [
+    "Van der Hoopstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 68-H",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000837692"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13994579806,
+     "lngLat": [
+      4.8727957,
+      52.3844912
+     ],
+     "tags": {
+      "name": "femm",
+      "office": "graphic_design"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

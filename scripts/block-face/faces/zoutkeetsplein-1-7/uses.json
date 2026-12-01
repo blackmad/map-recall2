@@ -1,0 +1,160 @@
+{
+ "street": "Zoutkeetsplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159547",
+   "addresses": [
+    "Zoutkeetsplein 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 1-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000880771"
+    },
+    {
+     "address": "Zoutkeetsplein 1-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012079263"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3585981913,
+     "lngLat": [
+      4.8861207,
+      52.3886201
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1h",
+      "addr:postcode": "1013LD",
+      "addr:street": "Zoutkeetsplein",
+      "amenity": "cafe",
+      "diet:vegetarian": "yes",
+      "email": "info@cafemads.nl",
+      "name": "Mads",
+      "opening_hours": "Mo-Su 11:00-22:00",
+      "phone": "+31 20 303 4525",
+      "website": "http://www.cafemads.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12149472530,
+     "lngLat": [
+      4.8860232,
+      52.388653
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    },
+    {
+     "type": "node",
+     "id": 12149477741,
+     "lngLat": [
+      4.8861415,
+      52.3886675
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16040",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160992",
+   "addresses": [
+    "Zoutkeetsplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsplein 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000880782"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156331",
+   "addresses": [
+    "Zoutkeetsplein 5",
+    "Zoutkeetsplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zoutkeetsgracht 366",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000880768"
+    },
+    {
+     "address": "Zoutkeetsgracht 368",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000880769"
+    },
+    {
+     "address": "Zoutkeetsgracht 370",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000880770"
+    },
+    {
+     "address": "Zoutkeetsplein 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000880797"
+    },
+    {
+     "address": "Zoutkeetsplein 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001172426"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092943464,
+     "lngLat": [
+      4.8860513,
+      52.3884431
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "Prins Mads"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

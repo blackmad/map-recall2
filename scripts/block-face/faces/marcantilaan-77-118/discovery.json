@@ -1,0 +1,81 @@
+{
+ "street": "Marcantilaan",
+ "seed": "0363100012089221",
+ "members": [
+  "0363100012129482",
+  "0363100012110019",
+  "0363100012089221"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012080537 10.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012089221 (face continues: 116132)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012134308",
+   "reason": "frontage 79.2 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012100217",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098652",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131631",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141189",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012129482",
+   "alongM": -45.74,
+   "widthM": 3.09,
+   "eavesM": 8.38,
+   "roofMaxM": 15.35,
+   "storeys3dbag": 4,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110019",
+   "alongM": -28.23,
+   "widthM": 13.22,
+   "eavesM": 7.53,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012089221",
+   "alongM": 0,
+   "widthM": 3.09,
+   "eavesM": 2.64,
+   "roofMaxM": 14.48,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": []
+  }
+ ]
+}

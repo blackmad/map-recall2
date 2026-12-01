@@ -1,0 +1,292 @@
+{
+ "street": "Van Neckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154688",
+   "addresses": [
+    "Van Neckstraat 1",
+    "Van Neckstraat 3",
+    "Van Neckstraat 5",
+    "Van Neckstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000842447"
+    },
+    {
+     "address": "Van Neckstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000842448"
+    },
+    {
+     "address": "Van Neckstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000842449"
+    },
+    {
+     "address": "Van Neckstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000842450"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233684",
+   "addresses": [
+    "Van Neckstraat 9",
+    "Van Neckstraat 11",
+    "Van Neckstraat 13",
+    "Van Neckstraat 15",
+    "Van Neckstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000842451"
+    },
+    {
+     "address": "Van Neckstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000842453"
+    },
+    {
+     "address": "Van Neckstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842455"
+    },
+    {
+     "address": "Van Neckstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842457"
+    },
+    {
+     "address": "Van Neckstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842459"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148829",
+   "addresses": [
+    "Van Neckstraat 19",
+    "Van Neckstraat 21",
+    "Van Neckstraat 23",
+    "Van Neckstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000842461"
+    },
+    {
+     "address": "Van Neckstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000842463"
+    },
+    {
+     "address": "Van Neckstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000842465"
+    },
+    {
+     "address": "Van Neckstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000842467"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233659",
+   "addresses": [
+    "Van Neckstraat 27",
+    "Van Neckstraat 29",
+    "Van Neckstraat 31",
+    "Van Neckstraat 33",
+    "Van Neckstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000842469"
+    },
+    {
+     "address": "Van Neckstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000842471"
+    },
+    {
+     "address": "Van Neckstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842473"
+    },
+    {
+     "address": "Van Neckstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842475"
+    },
+    {
+     "address": "Van Neckstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842476"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237121",
+   "addresses": [
+    "Van Neckstraat 37",
+    "Van Neckstraat 39",
+    "Van Neckstraat 41",
+    "Van Neckstraat 43",
+    "Van Neckstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000842477"
+    },
+    {
+     "address": "Van Neckstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000842478"
+    },
+    {
+     "address": "Van Neckstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842479"
+    },
+    {
+     "address": "Van Neckstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842480"
+    },
+    {
+     "address": "Van Neckstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000842481"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236823",
+   "addresses": [
+    "Van Neckstraat 47",
+    "Van Neckstraat 49",
+    "Van Neckstraat 51",
+    "Van Neckstraat 53",
+    "Van Neckstraat 55",
+    "Van Neckstraat 61",
+    "Van Neckstraat 63",
+    "Van Neckstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Neckstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000842483"
+    },
+    {
+     "address": "Van Neckstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000842486"
+    },
+    {
+     "address": "Van Neckstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000842489"
+    },
+    {
+     "address": "Van Neckstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000842490"
+    },
+    {
+     "address": "Van Neckstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000842491"
+    },
+    {
+     "address": "Barentszstraat 28",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001030299"
+    },
+    {
+     "address": "Van Neckstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001970198"
+    },
+    {
+     "address": "Van Neckstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001970199"
+    },
+    {
+     "address": "Barentszstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000577250"
+    },
+    {
+     "address": "Van Neckstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000842482"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

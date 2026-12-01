@@ -1,0 +1,139 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112945",
+   "addresses": [
+    "Fannius Scholtenstraat 43A",
+    "Fannius Scholtenstraat 45A",
+    "Fannius Scholtenstraat 45B",
+    "Fannius Scholtenstraat 45C",
+    "Fannius Scholtenstraat 45D",
+    "Fannius Scholtenstraat 45E",
+    "Fannius Scholtenstraat 47A",
+    "Fannius Scholtenstraat 47B",
+    "Fannius Scholtenstraat 47C",
+    "Fannius Scholtenstraat 47D",
+    "Fannius Scholtenstraat 47E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000937312"
+    },
+    {
+     "address": "Fannius Scholtenstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000937314"
+    },
+    {
+     "address": "Fannius Scholtenstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000937315"
+    },
+    {
+     "address": "Fannius Scholtenstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000937317"
+    },
+    {
+     "address": "Fannius Scholtenstraat 45D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000937318"
+    },
+    {
+     "address": "Fannius Scholtenstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000937331"
+    },
+    {
+     "address": "Fannius Scholtenstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000937332"
+    },
+    {
+     "address": "Fannius Scholtenstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000937333"
+    },
+    {
+     "address": "Fannius Scholtenstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000937339"
+    },
+    {
+     "address": "Fannius Scholtenstraat 45E",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000988524"
+    },
+    {
+     "address": "Fannius Scholtenstraat 47E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000988525"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236249",
+   "addresses": [
+    "Fannius Scholtenstraat 61A",
+    "Fannius Scholtenstraat 61B",
+    "Fannius Scholtenstraat 61C",
+    "Fannius Scholtenstraat 61D",
+    "Fannius Scholtenstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000986049"
+    },
+    {
+     "address": "Fannius Scholtenstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000986050"
+    },
+    {
+     "address": "Fannius Scholtenstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000986051"
+    },
+    {
+     "address": "Fannius Scholtenstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000986065"
+    },
+    {
+     "address": "Fannius Scholtenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000986132"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152756",
+   "addresses": [
+    "Van Hogendorpstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840615"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163956",
+   "addresses": [
+    "Van Hogendorpstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000840607"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166972",
+   "addresses": [
+    "Van Hogendorpstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 122-H",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000840599"
+    },
+    {
+     "address": "Van Hogendorpstraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012145251"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164017",
+   "addresses": [
+    "Van Hogendorpstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000840586"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161256",
+   "addresses": [
+    "Van Hogendorpstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 118-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000840582"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123970",
+   "addresses": [
+    "Van Hogendorpstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 116-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840578"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162811",
+   "addresses": [
+    "Van Hogendorpstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 114-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000840571"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165537",
+   "addresses": [
+    "Van Hogendorpstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 112-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840563"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157078",
+   "addresses": [
+    "Van Hogendorpstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840555"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161238",
+   "addresses": [
+    "Van Hogendorpstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 108-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000840547"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164712",
+   "addresses": [
+    "Van Hogendorpstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000840539"
+    },
+    {
+     "address": "Van Hogendorpstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012074881"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162255",
+   "addresses": [
+    "Van Hogendorpstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000981007"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158951",
+   "addresses": [
+    "Van Hogendorpstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000840522"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156503",
+   "addresses": [
+    "Van Hogendorpstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 100-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000840513"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153417",
+   "addresses": [
+    "Van Hogendorpstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000840505"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153840",
+   "addresses": [
+    "Van Hogendorpstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000840492"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165630",
+   "addresses": [
+    "Van Hogendorpstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000840484"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155884",
+   "addresses": [
+    "Van Hogendorpstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000840476"
+    },
+    {
+     "address": "Van Hogendorpstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012094585"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166286",
+   "addresses": [
+    "Van Hogendorpstraat 90"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155648",
+   "addresses": [
+    "Van Hogendorpstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000634993"
+    },
+    {
+     "address": "Van Hogendorpstraat 88-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001023225"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12875572382,
+     "lngLat": [
+      4.8742669,
+      52.3831965
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "Alfen",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMP1-3231"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "node",
+     "id": 12983432972,
+     "lngLat": [
+      4.8742929,
+      52.3832572
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88-H",
+      "addr:postcode": "1051BT",
+      "addr:street": "Van Hogendorpstraat",
+      "name": "Doe-het-zelf Diva's",
+      "note": "Sewing school",
+      "office": "educational_institution",
+      "phone": "+31 6 5207 8845",
+      "website": "https://doe-het-zelf-divas.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

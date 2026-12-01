@@ -1,0 +1,919 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "seed": "0363100012163739",
+ "members": [
+  "0363100012163739",
+  "0363100012156041",
+  "0363100012155387",
+  "0363100012161658"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012163739 (face continues: 161003)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012161658 (face continues: 166214)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068918",
+   "reason": "frontage 90.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012073979",
+   "reason": "frontage 36.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012076410",
+   "reason": "frontage 70.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012087918",
+   "reason": "frontage 75.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012091410",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012159958"
+  },
+  {
+   "pandId": "0363100012106063",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012155937"
+  },
+  {
+   "pandId": "0363100012110346",
+   "reason": "frontage 64.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012123934",
+   "reason": "frontage 73.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012138461",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012233495"
+  },
+  {
+   "pandId": "0363100012144014",
+   "reason": "frontage 86.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012145795",
+   "reason": "frontage 78.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012152547",
+   "reason": "frontage 38.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012152588",
+   "reason": "frontage 35.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012152716",
+   "reason": "frontage 63.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012152729",
+   "reason": "frontage 55.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012152733",
+   "reason": "frontage 32.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012152956",
+   "reason": "frontage 68.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153012",
+   "reason": "frontage 96.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153058",
+   "reason": "frontage 64.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153082",
+   "reason": "frontage 46.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153258",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012163916"
+  },
+  {
+   "pandId": "0363100012153415",
+   "reason": "frontage 54.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153439",
+   "reason": "frontage 78.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153555",
+   "reason": "frontage 53.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012153823",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012163257"
+  },
+  {
+   "pandId": "0363100012155421",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012091410"
+  },
+  {
+   "pandId": "0363100012155480",
+   "reason": "frontage 62.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012155612",
+   "reason": "frontage 44.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012155851",
+   "reason": "frontage 32.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012155880",
+   "reason": "frontage 72.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012155937",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012165565"
+  },
+  {
+   "pandId": "0363100012155946",
+   "reason": "frontage 90.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012155979",
+   "reason": "frontage 49.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012155986",
+   "reason": "frontage 78.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156002",
+   "reason": "frontage 63.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156038",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012159003"
+  },
+  {
+   "pandId": "0363100012156042",
+   "reason": "frontage 104.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156049",
+   "reason": "frontage 48.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156101",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012162127"
+  },
+  {
+   "pandId": "0363100012156204",
+   "reason": "frontage 50.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156437",
+   "reason": "frontage 39.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156513",
+   "reason": "frontage 33.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156549",
+   "reason": "frontage 32.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156570",
+   "reason": "frontage 59.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156617",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156633"
+  },
+  {
+   "pandId": "0363100012156713",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012166214"
+  },
+  {
+   "pandId": "0363100012156773",
+   "reason": "frontage 80.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012156799",
+   "reason": "frontage 57.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157033",
+   "reason": "frontage 73.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157084",
+   "reason": "frontage 42.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157122",
+   "reason": "frontage 78.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157230",
+   "reason": "frontage 94.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157323",
+   "reason": "frontage 82.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157342",
+   "reason": "frontage 68.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157436",
+   "reason": "frontage 54.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157468",
+   "reason": "frontage 49.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157497",
+   "reason": "frontage 36.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157572",
+   "reason": "frontage 83.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157623",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012161602"
+  },
+  {
+   "pandId": "0363100012157635",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012159036"
+  },
+  {
+   "pandId": "0363100012157785",
+   "reason": "frontage 89.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012157836",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012153258"
+  },
+  {
+   "pandId": "0363100012158133",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156633"
+  },
+  {
+   "pandId": "0363100012158169",
+   "reason": "frontage 41.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158290",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156713"
+  },
+  {
+   "pandId": "0363100012158347",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156101"
+  },
+  {
+   "pandId": "0363100012158429",
+   "reason": "frontage 89.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158463",
+   "reason": "frontage 44.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158519",
+   "reason": "frontage 68.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158563",
+   "reason": "frontage 70.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158573",
+   "reason": "frontage 86.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158576",
+   "reason": "frontage 73.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158654",
+   "reason": "frontage 54.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158728",
+   "reason": "frontage 80.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158739",
+   "reason": "frontage 32.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012158821",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156038"
+  },
+  {
+   "pandId": "0363100012159003",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012161003"
+  },
+  {
+   "pandId": "0363100012159076",
+   "reason": "frontage 37.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012159206",
+   "reason": "frontage 59.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012159448",
+   "reason": "frontage 40.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012159564",
+   "reason": "frontage 65.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012159783",
+   "reason": "frontage 45.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012159869",
+   "reason": "frontage 39.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012159881",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012233480"
+  },
+  {
+   "pandId": "0363100012159960",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012157635"
+  },
+  {
+   "pandId": "0363100012160045",
+   "reason": "frontage 73.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160157",
+   "reason": "frontage 59.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160329",
+   "reason": "frontage 104.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160387",
+   "reason": "frontage 99.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160400",
+   "reason": "frontage 73.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160427",
+   "reason": "frontage 92.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160507",
+   "reason": "frontage 53.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160636",
+   "reason": "frontage 63.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012160864",
+   "reason": "frontage 57.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012161323",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012157635"
+  },
+  {
+   "pandId": "0363100012161419",
+   "reason": "frontage 88.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012161584",
+   "reason": "frontage 30.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012161663",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012153258"
+  },
+  {
+   "pandId": "0363100012161677",
+   "reason": "frontage 37.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162012",
+   "reason": "frontage 85.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162015",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156633"
+  },
+  {
+   "pandId": "0363100012162019",
+   "reason": "frontage 52.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162127",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012237137"
+  },
+  {
+   "pandId": "0363100012162268",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012157635"
+  },
+  {
+   "pandId": "0363100012162366",
+   "reason": "frontage 60.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162542",
+   "reason": "frontage 53.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162601",
+   "reason": "frontage 65.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162666",
+   "reason": "frontage 75.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162694",
+   "reason": "frontage 70.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012162925",
+   "reason": "frontage 58.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163010",
+   "reason": "frontage 64.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163061",
+   "reason": "frontage 104.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163238",
+   "reason": "frontage 93.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163257",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012163728"
+  },
+  {
+   "pandId": "0363100012163310",
+   "reason": "frontage 69.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163363",
+   "reason": "frontage 36.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163376",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012153258"
+  },
+  {
+   "pandId": "0363100012163500",
+   "reason": "frontage 42.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163831",
+   "reason": "frontage 43.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012163915",
+   "reason": "frontage 74.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012164009",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012161602"
+  },
+  {
+   "pandId": "0363100012164056",
+   "reason": "frontage 33.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012164222",
+   "reason": "frontage 83.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012164483",
+   "reason": "frontage 55.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012164526",
+   "reason": "frontage 30.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012164570",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156713"
+  },
+  {
+   "pandId": "0363100012164662",
+   "reason": "frontage 35.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012164906",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012159958"
+  },
+  {
+   "pandId": "0363100012165525",
+   "reason": "frontage 95.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012165814",
+   "reason": "frontage 93.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012165929",
+   "reason": "frontage 105.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166292",
+   "reason": "frontage 48.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166305",
+   "reason": "frontage 58.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166442",
+   "reason": "frontage 59.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166542",
+   "reason": "frontage 37.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166571",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156713"
+  },
+  {
+   "pandId": "0363100012166696",
+   "reason": "frontage 48.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166750",
+   "reason": "frontage 84.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166959",
+   "reason": "frontage 32.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012166968",
+   "reason": "frontage 68.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012167010",
+   "reason": "frontage 63.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012167019",
+   "reason": "frontage 32.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012167125",
+   "reason": "frontage 100.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012167138",
+   "reason": "frontage 42.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012167329",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012165565"
+  },
+  {
+   "pandId": "0363100012167384",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012156038"
+  },
+  {
+   "pandId": "0363100012167392",
+   "reason": "frontage 62.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012167428",
+   "reason": "frontage 50.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012183821",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012167251"
+  },
+  {
+   "pandId": "0363100012184544",
+   "reason": "frontage 36.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012186223",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012159656"
+  },
+  {
+   "pandId": "0363100012186639",
+   "reason": "frontage 63.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012186982",
+   "reason": "frontage 44.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012187974",
+   "reason": "frontage 54.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012188234",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012159656"
+  },
+  {
+   "pandId": "0363100012188460",
+   "reason": "frontage 44.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012194450",
+   "reason": "frontage 54.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012194571",
+   "reason": "frontage 59.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012195491",
+   "reason": "frontage 76.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012198827",
+   "reason": "frontage 73.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012198950",
+   "reason": "frontage 39.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012201519",
+   "reason": "frontage 48.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012202532",
+   "reason": "frontage 58.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012209541",
+   "reason": "no frontage on Groen van Prinstererstraat: No footprint edge faces Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012212038",
+   "reason": "frontage 31.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012213030",
+   "reason": "frontage 33.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012213591",
+   "reason": "frontage 38.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012214305",
+   "reason": "frontage 65.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012215719",
+   "reason": "frontage 78.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012217815",
+   "reason": "frontage 59.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012223235",
+   "reason": "frontage 49.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012223304",
+   "reason": "frontage 37.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012225124",
+   "reason": "frontage 64.2 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012226246",
+   "reason": "frontage 73.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012227108",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012131450"
+  },
+  {
+   "pandId": "0363100012228715",
+   "reason": "frontage 71.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012228793",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012160774"
+  },
+  {
+   "pandId": "0363100012229030",
+   "reason": "frontage 50.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012229529",
+   "reason": "frontage 42.6 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012229957",
+   "reason": "frontage 56.0 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012233417",
+   "reason": "frontage 86.9 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012234541",
+   "reason": "frontage 54.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012235995",
+   "reason": "frontage 68.8 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236037",
+   "reason": "frontage 54.1 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236039",
+   "reason": "frontage 47.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236150",
+   "reason": "frontage 37.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236218",
+   "reason": "frontage 73.7 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236372",
+   "reason": "frontage 64.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236475",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012153823"
+  },
+  {
+   "pandId": "0363100012236489",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012106063"
+  },
+  {
+   "pandId": "0363100012236551",
+   "reason": "frontage 45.4 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012236988",
+   "reason": "sightline to Groen van Prinstererstraat crosses 0363100012138461"
+  },
+  {
+   "pandId": "0363100012237289",
+   "reason": "frontage 77.5 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012237353",
+   "reason": "frontage 41.3 m from Groen van Prinstererstraat"
+  },
+  {
+   "pandId": "0363100012064604",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079179",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131450",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152499",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154167",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156861",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159324",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159958",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160774",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161602",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162024",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163497",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167251",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233480",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233495",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237137",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012163739",
+   "alongM": 0,
+   "widthM": 7.47,
+   "eavesM": 12.56,
+   "roofMaxM": 15.39,
+   "storeys3dbag": 4,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156041",
+   "alongM": 6.29,
+   "widthM": 5.11,
+   "eavesM": 12.61,
+   "roofMaxM": 17.46,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155387",
+   "alongM": 11.11,
+   "widthM": 4.54,
+   "eavesM": 13.31,
+   "roofMaxM": 16.19,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161658",
+   "alongM": 15.63,
+   "widthM": 4.72,
+   "eavesM": 15.67,
+   "roofMaxM": 18.53,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  }
+ ]
+}

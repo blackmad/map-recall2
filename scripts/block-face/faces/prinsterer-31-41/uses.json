@@ -1,0 +1,170 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158567",
+   "addresses": [
+    "Groen van Prinstererstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000651173"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160304",
+   "addresses": [
+    "Groen van Prinstererstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000651181"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163713",
+   "addresses": [
+    "Groen van Prinstererstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000651189"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158990",
+   "addresses": [
+    "Groen van Prinstererstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000651196"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162292",
+   "addresses": [
+    "Groen van Prinstererstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000651204"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236113",
+   "addresses": [
+    "Groen van Prinstererstraat 41B",
+    "Groen van Prinstererstraat 41C",
+    "Groen van Prinstererstraat 41D",
+    "Groen van Prinstererstraat 41A",
+    "Groen van Prinstererstraat 41E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027161"
+    },
+    {
+     "address": "Groen van Prinstererstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001027162"
+    },
+    {
+     "address": "Groen van Prinstererstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001027163"
+    },
+    {
+     "address": "Groen van Prinstererstraat 41A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001027164"
+    },
+    {
+     "address": "Groen van Prinstererstraat 41E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001027165"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1152941539,
+     "lngLat": [
+      4.8723709,
+      52.3834476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "41",
+      "addr:postcode": "1051EH",
+      "addr:street": "Groen van Prinstererstraat",
+      "amenity": "cafe",
+      "name": "café De Pianist",
+      "website": "https://www.cafedepianist.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12165128695,
+     "lngLat": [
+      4.8722165,
+      52.3833662
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  }
+ ]
+}

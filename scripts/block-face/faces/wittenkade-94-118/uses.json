@@ -1,0 +1,247 @@
+{
+ "street": "De Wittenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151068",
+   "addresses": [
+    "De Wittenkade 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 118-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000619575"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078827",
+   "addresses": [
+    "De Wittenkade 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 116-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000619571"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126800",
+   "addresses": [
+    "De Wittenkade 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 114-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000619567"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130251",
+   "addresses": [
+    "De Wittenkade 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 112-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000619563"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103917",
+   "addresses": [
+    "De Wittenkade 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 110-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000619558"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012254593",
+   "addresses": [
+    "De Wittenkade 98",
+    "De Wittenkade 100A",
+    "De Wittenkade 100B",
+    "De Wittenkade 100C",
+    "De Wittenkade 102A",
+    "De Wittenkade 102B",
+    "De Wittenkade 102C",
+    "De Wittenkade 104A",
+    "De Wittenkade 104B",
+    "De Wittenkade 104C",
+    "De Wittenkade 106A",
+    "De Wittenkade 106B",
+    "De Wittenkade 106C",
+    "De Wittenkade 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 100A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000988314"
+    },
+    {
+     "address": "De Wittenkade 100B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000988316"
+    },
+    {
+     "address": "De Wittenkade 100C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000988317"
+    },
+    {
+     "address": "De Wittenkade 102A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000988319"
+    },
+    {
+     "address": "De Wittenkade 102B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000988320"
+    },
+    {
+     "address": "De Wittenkade 102C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000988322"
+    },
+    {
+     "address": "De Wittenkade 104A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000988323"
+    },
+    {
+     "address": "De Wittenkade 104B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000988324"
+    },
+    {
+     "address": "De Wittenkade 104C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000988325"
+    },
+    {
+     "address": "De Wittenkade 106A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000988326"
+    },
+    {
+     "address": "De Wittenkade 106B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000988327"
+    },
+    {
+     "address": "De Wittenkade 106C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000988328"
+    },
+    {
+     "address": "De Wittenkade 108",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000988329"
+    },
+    {
+     "address": "De Wittenkade 98",
+     "use": "winkelfunctie",
+     "areaM2": 207,
+     "bagId": "0363010012579442"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012254592",
+   "addresses": [
+    "De Wittenkade 94",
+    "De Wittenkade 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Wittenkade 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000619498"
+    },
+    {
+     "address": "De Wittenkade 96-H",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000986795"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809007327,
+     "lngLat": [
+      4.8763937,
+      52.3830875
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96-H",
+      "addr:postcode": "1051AK",
+      "addr:street": "De Wittenkade",
+      "check_date": "2025-04-16",
+      "name": "Louf Westerpark",
+      "opening_hours": "Mo-Su 08:00-15:00",
+      "payment:cards": "yes",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "shop": "bakery",
+      "source": "BAG;survey",
+      "source:date": "2014-03-24",
+      "website": "https://www.bakkerijlouf.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

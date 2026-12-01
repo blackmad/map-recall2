@@ -1,0 +1,93 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167125",
+   "addresses": [
+    "Fannius Scholtenstraat 10A",
+    "Fannius Scholtenstraat 10B",
+    "Fannius Scholtenstraat 10C",
+    "Fannius Scholtenstraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 78",
+     "use": "industriefunctie",
+     "areaM2": 215,
+     "bagId": "0363010001026954"
+    },
+    {
+     "address": "Fannius Scholtenstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001027006"
+    },
+    {
+     "address": "Fannius Scholtenstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001027007"
+    },
+    {
+     "address": "Fannius Scholtenstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001027008"
+    },
+    {
+     "address": "Fannius Scholtenstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001027009"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156042",
+   "addresses": [
+    "Fannius Scholtenstraat 8"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160329",
+   "addresses": [
+    "Fannius Scholtenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 6-H",
+     "use": "industriefunctie",
+     "areaM2": 129,
+     "bagId": "0363010000634810"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163061",
+   "addresses": [
+    "Fannius Scholtenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000634802"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

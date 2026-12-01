@@ -1,0 +1,63 @@
+{
+ "street": "Marcantilaan",
+ "seed": "0363100012070122",
+ "members": [
+  "0363100012125495",
+  "0363100012070122"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012134588 0.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012070122 (face continues: 130828 127716 083747)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012069855",
+   "reason": "frontage 89.5 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012126136",
+   "reason": "frontage 118.3 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012151725",
+   "reason": "frontage 71.1 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012064748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117561",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012125495",
+   "alongM": -13.16,
+   "widthM": 3.09,
+   "eavesM": 15.23,
+   "roofMaxM": 15.24,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012070122",
+   "alongM": 0,
+   "widthM": 3.09,
+   "eavesM": 2.64,
+   "roofMaxM": 14.37,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  }
+ ]
+}

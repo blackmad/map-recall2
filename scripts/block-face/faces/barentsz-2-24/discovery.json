@@ -1,0 +1,268 @@
+{
+ "street": "Barentszstraat",
+ "seed": "0363100012116772",
+ "members": [
+  "0363100012074828",
+  "0363100012092379",
+  "0363100012236292",
+  "0363100012116772"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012074828 (face continues: 236823)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012116772 (face continues: 233650)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063948",
+   "reason": "frontage 83.9 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012064852",
+   "reason": "frontage 52.2 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012066600",
+   "reason": "frontage 47.4 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012073080",
+   "reason": "frontage 40.3 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012095448",
+   "reason": "frontage 41.9 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012103495",
+   "reason": "no frontage on Barentszstraat: No footprint edge faces Barentszstraat"
+  },
+  {
+   "pandId": "0363100012105017",
+   "reason": "no frontage on Barentszstraat: No footprint edge faces Barentszstraat"
+  },
+  {
+   "pandId": "0363100012105390",
+   "reason": "frontage 105.8 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012105997",
+   "reason": "frontage 49.7 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012108590",
+   "reason": "frontage 44.5 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012108939",
+   "reason": "frontage 45.3 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012109611",
+   "reason": "sightline to Barentszstraat crosses 0363100012105017"
+  },
+  {
+   "pandId": "0363100012111155",
+   "reason": "frontage 67.4 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012117677",
+   "reason": "frontage 35.6 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012117876",
+   "reason": "sightline to Barentszstraat crosses 0363100012127153"
+  },
+  {
+   "pandId": "0363100012119414",
+   "reason": "frontage 30.7 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012127153",
+   "reason": "sightline to Barentszstraat crosses 0363100012106309"
+  },
+  {
+   "pandId": "0363100012128303",
+   "reason": "frontage 68.5 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012128960",
+   "reason": "frontage 38.0 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012131199",
+   "reason": "frontage 57.3 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012137625",
+   "reason": "frontage 51.8 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012144232",
+   "reason": "frontage 43.9 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012144598",
+   "reason": "frontage 60.8 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012145686",
+   "reason": "frontage 43.1 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012148829",
+   "reason": "frontage 45.0 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012151660",
+   "reason": "frontage 63.7 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012154688",
+   "reason": "frontage 60.8 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012155701",
+   "reason": "sightline to Barentszstraat crosses 0363100012239310"
+  },
+  {
+   "pandId": "0363100012163227",
+   "reason": "frontage 62.6 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012164095",
+   "reason": "frontage 54.8 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012189392",
+   "reason": "frontage 38.4 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012201027",
+   "reason": "frontage 96.3 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012223982",
+   "reason": "frontage 92.7 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012233441",
+   "reason": "frontage 33.1 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012233605",
+   "reason": "frontage 99.6 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012233647",
+   "reason": "frontage 52.1 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012233659",
+   "reason": "frontage 34.4 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012233684",
+   "reason": "frontage 50.2 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012236310",
+   "reason": "sightline to Barentszstraat crosses 0363100012233650"
+  },
+  {
+   "pandId": "0363100012236847",
+   "reason": "frontage 53.7 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012236889",
+   "reason": "frontage 47.3 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012237121",
+   "reason": "sightline to Barentszstraat crosses 0363100012236823"
+  },
+  {
+   "pandId": "0363100012237130",
+   "reason": "frontage 42.5 m from Barentszstraat"
+  },
+  {
+   "pandId": "0363100012083364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110365",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111978",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120075",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239310",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012074828",
+   "alongM": -17.97,
+   "widthM": 5.25,
+   "eavesM": 12.37,
+   "roofMaxM": 12.38,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012092379",
+   "alongM": -12.69,
+   "widthM": 5.31,
+   "eavesM": 12.37,
+   "roofMaxM": 12.38,
+   "storeys3dbag": 3,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236292",
+   "alongM": -6.31,
+   "widthM": 7.44,
+   "eavesM": 12.38,
+   "roofMaxM": 12.39,
+   "storeys3dbag": 4,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012116772",
+   "alongM": 0,
+   "widthM": 5.18,
+   "eavesM": 12.59,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

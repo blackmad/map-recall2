@@ -1,0 +1,948 @@
+{
+ "street": "Van Boetzelaerstraat",
+ "seed": "0363100012160925",
+ "members": [
+  "0363100012160925",
+  "0363100012157636",
+  "0363100012156561",
+  "0363100012167391"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012160925 (face continues: 237356)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012167427 10.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065926",
+   "reason": "frontage 80.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012069105",
+   "reason": "frontage 68.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012071765",
+   "reason": "frontage 42.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012071785",
+   "reason": "frontage 43.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012073397",
+   "reason": "frontage 37.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012073607",
+   "reason": "frontage 66.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012076894",
+   "reason": "frontage 62.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012079051",
+   "reason": "frontage 62.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012079761",
+   "reason": "frontage 30.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012079801",
+   "reason": "frontage 37.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012079810",
+   "reason": "frontage 91.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012080820",
+   "reason": "frontage 39.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012081233",
+   "reason": "frontage 94.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012081772",
+   "reason": "frontage 91.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012081773",
+   "reason": "frontage 94.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012083954",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012233610"
+  },
+  {
+   "pandId": "0363100012088812",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012083954"
+  },
+  {
+   "pandId": "0363100012092449",
+   "reason": "frontage 37.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012095452",
+   "reason": "frontage 37.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012096277",
+   "reason": "frontage 117.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012096828",
+   "reason": "frontage 62.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012098539",
+   "reason": "frontage 62.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012100343",
+   "reason": "frontage 37.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012103897",
+   "reason": "frontage 39.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012103898",
+   "reason": "frontage 36.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012106311",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012083954"
+  },
+  {
+   "pandId": "0363100012108227",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012081892"
+  },
+  {
+   "pandId": "0363100012108228",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012081892"
+  },
+  {
+   "pandId": "0363100012111343",
+   "reason": "frontage 62.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012113682",
+   "reason": "frontage 87.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012115460",
+   "reason": "frontage 44.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012116487",
+   "reason": "frontage 87.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012117722",
+   "reason": "frontage 62.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012118574",
+   "reason": "frontage 117.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012119327",
+   "reason": "frontage 117.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012119801",
+   "reason": "frontage 89.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012119816",
+   "reason": "frontage 31.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012120661",
+   "reason": "frontage 85.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012121949",
+   "reason": "frontage 39.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012121982",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012083954"
+  },
+  {
+   "pandId": "0363100012122502",
+   "reason": "frontage 117.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012123970",
+   "reason": "frontage 61.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012125793",
+   "reason": "frontage 42.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012127747",
+   "reason": "frontage 74.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012129312",
+   "reason": "frontage 44.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012137808",
+   "reason": "frontage 37.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012139687",
+   "reason": "frontage 73.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012148873",
+   "reason": "frontage 94.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012152429",
+   "reason": "frontage 36.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012152585",
+   "reason": "no frontage on Van Boetzelaerstraat: No footprint edge faces Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012152655",
+   "reason": "frontage 88.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012152756",
+   "reason": "frontage 62.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012152954",
+   "reason": "frontage 43.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153290",
+   "reason": "frontage 44.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153417",
+   "reason": "frontage 61.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153617",
+   "reason": "frontage 49.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153658",
+   "reason": "frontage 34.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153664",
+   "reason": "frontage 44.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153809",
+   "reason": "frontage 86.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012153840",
+   "reason": "frontage 61.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012154092",
+   "reason": "frontage 93.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012154224",
+   "reason": "frontage 91.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012154378",
+   "reason": "frontage 31.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012154942",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012081892"
+  },
+  {
+   "pandId": "0363100012155083",
+   "reason": "frontage 117.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155373",
+   "reason": "frontage 37.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155448",
+   "reason": "frontage 42.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155491",
+   "reason": "frontage 87.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155537",
+   "reason": "frontage 36.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155648",
+   "reason": "frontage 65.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155741",
+   "reason": "frontage 31.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012155884",
+   "reason": "frontage 62.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012156308",
+   "reason": "frontage 33.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012156503",
+   "reason": "frontage 61.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012156760",
+   "reason": "frontage 71.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012156929",
+   "reason": "frontage 32.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012156949",
+   "reason": "frontage 73.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012157020",
+   "reason": "frontage 73.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012157078",
+   "reason": "frontage 61.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012157118",
+   "reason": "no frontage on Van Boetzelaerstraat: No footprint edge faces Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012158251",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012158984"
+  },
+  {
+   "pandId": "0363100012158525",
+   "reason": "frontage 32.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012158565",
+   "reason": "frontage 78.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012158754",
+   "reason": "frontage 33.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012158863",
+   "reason": "frontage 45.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012158951",
+   "reason": "frontage 61.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012159527",
+   "reason": "frontage 88.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012159586",
+   "reason": "frontage 83.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012159633",
+   "reason": "frontage 48.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012159840",
+   "reason": "frontage 87.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012159967",
+   "reason": "frontage 62.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012160182",
+   "reason": "frontage 46.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012160389",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012154187"
+  },
+  {
+   "pandId": "0363100012160723",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012164505"
+  },
+  {
+   "pandId": "0363100012160732",
+   "reason": "frontage 62.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012160894",
+   "reason": "frontage 31.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012161103",
+   "reason": "frontage 41.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012161224",
+   "reason": "frontage 32.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012161238",
+   "reason": "frontage 61.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012161256",
+   "reason": "frontage 61.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012161792",
+   "reason": "frontage 91.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162025",
+   "reason": "frontage 91.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162255",
+   "reason": "frontage 61.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162296",
+   "reason": "frontage 97.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162483",
+   "reason": "frontage 38.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162564",
+   "reason": "frontage 91.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162811",
+   "reason": "frontage 61.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162858",
+   "reason": "frontage 48.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162860",
+   "reason": "frontage 32.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012162928",
+   "reason": "frontage 91.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012163077",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012239868"
+  },
+  {
+   "pandId": "0363100012163102",
+   "reason": "frontage 43.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012163209",
+   "reason": "frontage 62.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012163242",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012160723"
+  },
+  {
+   "pandId": "0363100012163245",
+   "reason": "frontage 45.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012163514",
+   "reason": "frontage 31.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012163607",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012237112"
+  },
+  {
+   "pandId": "0363100012163956",
+   "reason": "frontage 62.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164017",
+   "reason": "frontage 62.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164131",
+   "reason": "frontage 91.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164505",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012237356"
+  },
+  {
+   "pandId": "0363100012164602",
+   "reason": "frontage 32.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164704",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012160210"
+  },
+  {
+   "pandId": "0363100012164712",
+   "reason": "frontage 61.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164764",
+   "reason": "frontage 32.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164834",
+   "reason": "frontage 35.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164894",
+   "reason": "frontage 36.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164905",
+   "reason": "frontage 88.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012164922",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012152347"
+  },
+  {
+   "pandId": "0363100012165148",
+   "reason": "frontage 73.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012165537",
+   "reason": "frontage 61.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012165562",
+   "reason": "no frontage on Van Boetzelaerstraat: No footprint edge faces Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012165630",
+   "reason": "frontage 61.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166037",
+   "reason": "frontage 90.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166045",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012218347"
+  },
+  {
+   "pandId": "0363100012166274",
+   "reason": "frontage 49.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166282",
+   "reason": "frontage 31.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166286",
+   "reason": "frontage 63.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166497",
+   "reason": "frontage 91.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166661",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012154187"
+  },
+  {
+   "pandId": "0363100012166701",
+   "reason": "frontage 91.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166712",
+   "reason": "frontage 37.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166816",
+   "reason": "frontage 36.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012166972",
+   "reason": "frontage 62.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012167123",
+   "reason": "frontage 35.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012167294",
+   "reason": "frontage 31.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012167314",
+   "reason": "frontage 32.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012167456",
+   "reason": "frontage 87.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012183282",
+   "reason": "frontage 82.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012185338",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012118005"
+  },
+  {
+   "pandId": "0363100012187483",
+   "reason": "frontage 54.8 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012189975",
+   "reason": "frontage 81.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012193144",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012111544"
+  },
+  {
+   "pandId": "0363100012193717",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012122996"
+  },
+  {
+   "pandId": "0363100012193990",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012160409"
+  },
+  {
+   "pandId": "0363100012195079",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012111398"
+  },
+  {
+   "pandId": "0363100012196118",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012164795"
+  },
+  {
+   "pandId": "0363100012200320",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012065635"
+  },
+  {
+   "pandId": "0363100012200332",
+   "reason": "frontage 82.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012200565",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012166365"
+  },
+  {
+   "pandId": "0363100012201131",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012167433"
+  },
+  {
+   "pandId": "0363100012202063",
+   "reason": "frontage 82.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012202774",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012149476"
+  },
+  {
+   "pandId": "0363100012203505",
+   "reason": "frontage 68.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012203518",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012116297"
+  },
+  {
+   "pandId": "0363100012203624",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012151139"
+  },
+  {
+   "pandId": "0363100012205475",
+   "reason": "frontage 59.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012206797",
+   "reason": "frontage 72.7 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012206798",
+   "reason": "frontage 76.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012208723",
+   "reason": "frontage 82.2 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012212740",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012132889"
+  },
+  {
+   "pandId": "0363100012215497",
+   "reason": "frontage 82.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012217552",
+   "reason": "frontage 63.9 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012218090",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012237147"
+  },
+  {
+   "pandId": "0363100012218347",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012224930"
+  },
+  {
+   "pandId": "0363100012221497",
+   "reason": "frontage 30.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012224930",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012236778"
+  },
+  {
+   "pandId": "0363100012227259",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012137687"
+  },
+  {
+   "pandId": "0363100012227398",
+   "reason": "frontage 80.0 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012229067",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012159987"
+  },
+  {
+   "pandId": "0363100012230602",
+   "reason": "frontage 89.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012231776",
+   "reason": "frontage 30.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012234536",
+   "reason": "frontage 79.6 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012235531",
+   "reason": "sightline to Van Boetzelaerstraat crosses 0363100012102116"
+  },
+  {
+   "pandId": "0363100012236006",
+   "reason": "no frontage on Van Boetzelaerstraat: No footprint edge faces Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012236259",
+   "reason": "frontage 82.4 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012236402",
+   "reason": "frontage 62.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012236485",
+   "reason": "frontage 38.1 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012237044",
+   "reason": "frontage 33.3 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012237117",
+   "reason": "frontage 32.5 m from Van Boetzelaerstraat"
+  },
+  {
+   "pandId": "0363100012069299",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075197",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098310",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107231",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129866",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132889",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137687",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149476",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154187",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157056",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158984",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160210",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160409",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164795",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166365",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167433",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012211316",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236778",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237147",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012160925",
+   "alongM": 0,
+   "widthM": 5.11,
+   "eavesM": 12.29,
+   "roofMaxM": 15.76,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157636",
+   "alongM": 5.06,
+   "widthM": 5.16,
+   "eavesM": 15.79,
+   "roofMaxM": 16.73,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156561",
+   "alongM": 10.04,
+   "widthM": 4.93,
+   "eavesM": 13.48,
+   "roofMaxM": 15.87,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167391",
+   "alongM": 15.02,
+   "widthM": 5.18,
+   "eavesM": 15.7,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

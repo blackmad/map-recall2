@@ -1,0 +1,57 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158728",
+   "addresses": [
+    "Van der Hoopstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837675"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166750",
+   "addresses": [
+    "Van der Hoopstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001003563"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161419",
+   "addresses": [
+    "Van der Hoopstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 60-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000634868"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

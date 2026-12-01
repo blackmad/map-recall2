@@ -1,0 +1,131 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166214",
+   "addresses": [
+    "Van der Hoopstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 96-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000837802"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080372282,
+     "lngLat": [
+      4.8718571,
+      52.3844274
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Juhique"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156713",
+   "addresses": [
+    "Van der Hoopstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 94-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000837794"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080362136,
+     "lngLat": [
+      4.8719254,
+      52.3844375
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "burger",
+      "name": "Dandy Burger"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164570",
+   "addresses": [
+    "Van der Hoopstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001003090"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166571",
+   "addresses": [
+    "Van der Hoopstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000837779"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158290",
+   "addresses": [
+    "Van der Hoopstraat 88"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156549",
+   "addresses": [
+    "Van der Hoopstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000837763"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

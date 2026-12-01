@@ -1,0 +1,150 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115542",
+   "addresses": [
+    "Van Beuningenstraat 1A",
+    "Van Beuningenstraat 1B",
+    "Van Beuningenstraat 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000835180"
+    },
+    {
+     "address": "Van Beuningenstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000835181"
+    },
+    {
+     "address": "Van Beuningenstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000835182"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065625",
+   "addresses": [
+    "Van Beuningenstraat 3A",
+    "Van Beuningenstraat 3B",
+    "Van Beuningenstraat 3C",
+    "Van Beuningenstraat 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000835183"
+    },
+    {
+     "address": "Van Beuningenstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000835184"
+    },
+    {
+     "address": "Van Beuningenstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000835185"
+    },
+    {
+     "address": "Van Beuningenstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000835186"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128488",
+   "addresses": [
+    "Van Beuningenstraat 5A",
+    "Van Beuningenstraat 5B",
+    "Van Beuningenstraat 5C",
+    "Van Beuningenstraat 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000835187"
+    },
+    {
+     "address": "Van Beuningenstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000835188"
+    },
+    {
+     "address": "Van Beuningenstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000835189"
+    },
+    {
+     "address": "Van Beuningenstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000835190"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081151",
+   "addresses": [
+    "Van Beuningenstraat 7A",
+    "Van Beuningenstraat 7C",
+    "Van Beuningenstraat 7D",
+    "Van Beuningenstraat 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000835191"
+    },
+    {
+     "address": "Van Beuningenstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000835193"
+    },
+    {
+     "address": "Van Beuningenstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000835194"
+    },
+    {
+     "address": "Van Beuningenstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000835192"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

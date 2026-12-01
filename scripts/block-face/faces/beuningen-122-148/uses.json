@@ -1,0 +1,243 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153664",
+   "addresses": [
+    "Van Beuningenstraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000835563"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163102",
+   "addresses": [
+    "Van Beuningenstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000835551"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153290",
+   "addresses": [
+    "Van Beuningenstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000835541"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161103",
+   "addresses": [
+    "Van Beuningenstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001004773"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236485",
+   "addresses": [
+    "Van Beuningenstraat 138",
+    "Van Beuningenstraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 138-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000835523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237044",
+   "addresses": [
+    "Van Beuningenstraat 134",
+    "Van Beuningenstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 134-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001004766"
+    },
+    {
+     "address": "Van Beuningenstraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001004769"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166661",
+   "addresses": [
+    "Van Beuningenstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000835499"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160389",
+   "addresses": [
+    "Van Beuningenstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000835491"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158251",
+   "addresses": [
+    "Van Beuningenstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000835483"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164704",
+   "addresses": [
+    "Van Beuningenstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000835463"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163607",
+   "addresses": [
+    "Van Beuningenstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000835459"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237112",
+   "addresses": [
+    "Van Beuningenstraat 122",
+    "Van Beuningenstraat 122A",
+    "Van Beuningenstraat 122B",
+    "Van Beuningenstraat 122C",
+    "Van Beuningenstraat 122D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 122",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001027443"
+    },
+    {
+     "address": "Van Boetzelaerstraat 1",
+     "use": "industriefunctie",
+     "areaM2": 89,
+     "bagId": "0363010001965358"
+    },
+    {
+     "address": "Van Beuningenstraat 122A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001965359"
+    },
+    {
+     "address": "Van Beuningenstraat 122B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001965360"
+    },
+    {
+     "address": "Van Beuningenstraat 122C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001965362"
+    },
+    {
+     "address": "Van Beuningenstraat 122D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001965363"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

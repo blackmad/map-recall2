@@ -1,0 +1,303 @@
+{
+ "street": "Dirk Hartoghstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158170",
+   "addresses": [
+    "Dirk Hartoghstraat 9",
+    "Dirk Hartoghstraat 11",
+    "Dirk Hartoghstraat 15",
+    "Dirk Hartoghstraat 17",
+    "Dirk Hartoghstraat 19",
+    "Dirk Hartoghstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000623993"
+    },
+    {
+     "address": "Dirk Hartoghstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000623995"
+    },
+    {
+     "address": "Dirk Hartoghstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000623998"
+    },
+    {
+     "address": "Dirk Hartoghstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000624000"
+    },
+    {
+     "address": "Dirk Hartoghstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000624002"
+    },
+    {
+     "address": "Dirk Hartoghstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000624004"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157501",
+   "addresses": [
+    "Dirk Hartoghstraat 23",
+    "Dirk Hartoghstraat 25",
+    "Dirk Hartoghstraat 27",
+    "Dirk Hartoghstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624006"
+    },
+    {
+     "address": "Dirk Hartoghstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624010"
+    },
+    {
+     "address": "Dirk Hartoghstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624012"
+    },
+    {
+     "address": "Dirk Hartoghstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000624008"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156119",
+   "addresses": [
+    "Dirk Hartoghstraat 31",
+    "Dirk Hartoghstraat 33",
+    "Dirk Hartoghstraat 35",
+    "Dirk Hartoghstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000624014"
+    },
+    {
+     "address": "Dirk Hartoghstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624016"
+    },
+    {
+     "address": "Dirk Hartoghstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624018"
+    },
+    {
+     "address": "Dirk Hartoghstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624020"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155767",
+   "addresses": [
+    "Dirk Hartoghstraat 41",
+    "Dirk Hartoghstraat 43",
+    "Dirk Hartoghstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624023"
+    },
+    {
+     "address": "Dirk Hartoghstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624025"
+    },
+    {
+     "address": "Dirk Hartoghstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624027"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162753",
+   "addresses": [
+    "Dirk Hartoghstraat 47",
+    "Dirk Hartoghstraat 49",
+    "Dirk Hartoghstraat 51",
+    "Dirk Hartoghstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624029"
+    },
+    {
+     "address": "Dirk Hartoghstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624031"
+    },
+    {
+     "address": "Dirk Hartoghstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624033"
+    },
+    {
+     "address": "Dirk Hartoghstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624035"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161175",
+   "addresses": [
+    "Dirk Hartoghstraat 55",
+    "Dirk Hartoghstraat 57",
+    "Dirk Hartoghstraat 59",
+    "Dirk Hartoghstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624037"
+    },
+    {
+     "address": "Dirk Hartoghstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624039"
+    },
+    {
+     "address": "Dirk Hartoghstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624041"
+    },
+    {
+     "address": "Dirk Hartoghstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000624043"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163477",
+   "addresses": [
+    "Dirk Hartoghstraat 63",
+    "Dirk Hartoghstraat 65",
+    "Dirk Hartoghstraat 67",
+    "Dirk Hartoghstraat 69",
+    "Dirk Hartoghstraat 71",
+    "Dirk Hartoghstraat 73",
+    "Dirk Hartoghstraat 75",
+    "Dirk Hartoghstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dirk Hartoghstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624045"
+    },
+    {
+     "address": "Dirk Hartoghstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624047"
+    },
+    {
+     "address": "Dirk Hartoghstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624049"
+    },
+    {
+     "address": "Dirk Hartoghstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624051"
+    },
+    {
+     "address": "Dirk Hartoghstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624053"
+    },
+    {
+     "address": "Dirk Hartoghstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624054"
+    },
+    {
+     "address": "Dirk Hartoghstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624055"
+    },
+    {
+     "address": "Dirk Hartoghstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000624056"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

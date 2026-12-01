@@ -1,0 +1,116 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166529",
+   "addresses": [
+    "Fannius Scholtenstraat 26"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080425265,
+     "lngLat": [
+      4.8732129,
+      52.3844985
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "name": "Cheeky"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161459",
+   "addresses": [
+    "Fannius Scholtenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 24-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012077349"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13994565022,
+     "lngLat": [
+      4.8732165,
+      52.3845711
+     ],
+     "tags": {
+      "amenity": "language_school",
+      "education": "language_school",
+      "name": "Portaal Trainingen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160427",
+   "addresses": [
+    "Fannius Scholtenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000634861"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13994574844,
+     "lngLat": [
+      4.8732158,
+      52.3846131
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "moods"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163238",
+   "addresses": [
+    "Fannius Scholtenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012086763"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "street": "Haarlemmerweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158865",
+   "addresses": [
+    "Haarlemmerweg 135A",
+    "Haarlemmerweg 135B",
+    "Haarlemmerweg 135C",
+    "Haarlemmerweg 135D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001026998"
+    },
+    {
+     "address": "Haarlemmerweg 135A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001027031"
+    },
+    {
+     "address": "Haarlemmerweg 135B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001027032"
+    },
+    {
+     "address": "Haarlemmerweg 135C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001027033"
+    },
+    {
+     "address": "Haarlemmerweg 135D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001027034"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165929",
+   "addresses": [
+    "Haarlemmerweg 137"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 925510417,
+     "lngLat": [
+      4.8730614,
+      52.3852875
+     ],
+     "tags": {
+      "name": "Tweewielers Haarlemmerweg",
+      "service:bicycle:pump": "no",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160387",
+   "addresses": [
+    "Haarlemmerweg 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 139-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657490"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157230",
+   "addresses": [
+    "Haarlemmerweg 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 141-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000657494"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157785",
+   "addresses": [
+    "Haarlemmerweg 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 143-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657498"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157572",
+   "addresses": [
+    "Haarlemmerweg 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 145-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657502"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157122",
+   "addresses": [
+    "Haarlemmerweg 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 147-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657506"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123934",
+   "addresses": [
+    "Haarlemmerweg 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 149-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657510"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157342",
+   "addresses": [
+    "Haarlemmerweg 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 151-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657514"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155480",
+   "addresses": [
+    "Haarlemmerweg 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 153-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657518"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156799",
+   "addresses": [
+    "Haarlemmerweg 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 155-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000657522"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236039",
+   "addresses": [
+    "Haarlemmerweg 157",
+    "Haarlemmerweg 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 157-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000657526"
+    },
+    {
+     "address": "Haarlemmerweg 159-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000657530"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167138",
+   "addresses": [
+    "Haarlemmerweg 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 161-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000657534"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159076",
+   "addresses": [
+    "Haarlemmerweg 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 163-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000657538"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155851",
+   "addresses": [
+    "Haarlemmerweg 165",
+    "Haarlemmerweg 165A",
+    "Haarlemmerweg 165E",
+    "Haarlemmerweg 165B",
+    "Haarlemmerweg 165C",
+    "Haarlemmerweg 165G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 165-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000657542"
+    },
+    {
+     "address": "Haarlemmerweg 165A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012062275"
+    },
+    {
+     "address": "Haarlemmerweg 165E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012062276"
+    },
+    {
+     "address": "Haarlemmerweg 165B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012062277"
+    },
+    {
+     "address": "Haarlemmerweg 165C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012062278"
+    },
+    {
+     "address": "Haarlemmerweg 165G",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012062284"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161323",
+   "addresses": [
+    "Haarlemmerweg 165D",
+    "Haarlemmerweg 165F",
+    "Haarlemmerweg 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 167-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001008207"
+    },
+    {
+     "address": "Haarlemmerweg 165D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012062279"
+    },
+    {
+     "address": "Haarlemmerweg 165F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012062280"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162268",
+   "addresses": [
+    "Haarlemmerweg 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 169-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000657549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

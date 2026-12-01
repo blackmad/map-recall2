@@ -1,0 +1,132 @@
+{
+ "street": "Fannius Scholtenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236377",
+   "addresses": [
+    "Fannius Scholtenstraat 1C",
+    "Fannius Scholtenstraat 1D",
+    "Fannius Scholtenstraat 1B",
+    "Fannius Scholtenstraat 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001026996"
+    },
+    {
+     "address": "Fannius Scholtenstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001026997"
+    },
+    {
+     "address": "Fannius Scholtenstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001026995"
+    },
+    {
+     "address": "Fannius Scholtenstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001026994"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118212",
+   "addresses": [
+    "Fannius Scholtenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001027207"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233608",
+   "addresses": [
+    "Fannius Scholtenstraat 7B",
+    "Fannius Scholtenstraat 7C",
+    "Fannius Scholtenstraat 7D",
+    "Fannius Scholtenstraat 7A",
+    "Fannius Scholtenstraat 9A",
+    "Fannius Scholtenstraat 9B",
+    "Fannius Scholtenstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Fannius Scholtenstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001027000"
+    },
+    {
+     "address": "Fannius Scholtenstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001027001"
+    },
+    {
+     "address": "Fannius Scholtenstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010001027002"
+    },
+    {
+     "address": "Fannius Scholtenstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001027003"
+    },
+    {
+     "address": "Fannius Scholtenstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001027004"
+    },
+    {
+     "address": "Fannius Scholtenstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001027005"
+    },
+    {
+     "address": "Fannius Scholtenstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001027206"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 70A",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010001027208"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 70B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001027209"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

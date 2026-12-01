@@ -1,0 +1,83 @@
+{
+ "street": "Haarlemmerweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083335",
+   "addresses": [
+    "Haarlemmerweg 1",
+    "Haarlemmerweg 3",
+    "Haarlemmerweg 5",
+    "Haarlemmerweg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 1",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657192"
+    },
+    {
+     "address": "Haarlemmerweg 3",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657193"
+    },
+    {
+     "address": "Haarlemmerweg 5",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000657196"
+    },
+    {
+     "address": "Haarlemmerweg 7",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000657198"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089012",
+   "addresses": [
+    "Haarlemmerweg 9",
+    "Haarlemmerweg 11",
+    "Haarlemmerweg 13",
+    "Haarlemmerweg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 9",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000657200"
+    },
+    {
+     "address": "Haarlemmerweg 15",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000657206"
+    },
+    {
+     "address": "Haarlemmerweg 13",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000657204"
+    },
+    {
+     "address": "Haarlemmerweg 11",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000657202"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

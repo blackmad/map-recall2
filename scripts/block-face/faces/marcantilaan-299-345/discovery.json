@@ -1,0 +1,117 @@
+{
+ "street": "Marcantilaan",
+ "seed": "0363100012090271",
+ "members": [
+  "0363100012131087",
+  "0363100012081341",
+  "0363100012076041",
+  "0363100012090271"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012131087 (face continues: 142732 076765)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012100216 1.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061830",
+   "reason": "frontage 83.5 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012085444",
+   "reason": "frontage 84.1 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012098779",
+   "reason": "frontage 81.7 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012115859",
+   "reason": "frontage 82.1 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012121113",
+   "reason": "frontage 81.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012125717",
+   "reason": "frontage 82.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012131441",
+   "reason": "frontage 82.5 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012206189",
+   "reason": "frontage 98.4 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012219626",
+   "reason": "frontage 101.7 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012223618",
+   "reason": "frontage 101.9 m from Marcantilaan"
+  },
+  {
+   "pandId": "0363100012064748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100217",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117561",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012131087",
+   "alongM": -61.41,
+   "widthM": 3.09,
+   "eavesM": 2.66,
+   "roofMaxM": 14.47,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012081341",
+   "alongM": -32.19,
+   "widthM": 3.12,
+   "eavesM": 14.6,
+   "roofMaxM": 14.63,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076041",
+   "alongM": -18.75,
+   "widthM": 3.09,
+   "eavesM": 2.7,
+   "roofMaxM": 14.54,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090271",
+   "alongM": 0,
+   "widthM": 6.58,
+   "eavesM": 14.49,
+   "roofMaxM": 14.85,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "street": "Barentszplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012109611",
+   "addresses": [
+    "Barentszplein 65",
+    "Barentszplein 67",
+    "Barentszplein 69",
+    "Barentszplein 71",
+    "Barentszplein 73",
+    "Barentszplein 75",
+    "Barentszplein 77",
+    "Barentszplein 79",
+    "Barentszplein 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 65",
+     "use": "kantoorfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000577207"
+    },
+    {
+     "address": "Barentszplein 81",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577215"
+    },
+    {
+     "address": "Barentszplein 79",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577214"
+    },
+    {
+     "address": "Barentszplein 67",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000577208"
+    },
+    {
+     "address": "Barentszplein 75",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000577212"
+    },
+    {
+     "address": "Barentszplein 77",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577213"
+    },
+    {
+     "address": "Barentszplein 73",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000577211"
+    },
+    {
+     "address": "Barentszplein 71",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000577210"
+    },
+    {
+     "address": "Barentszplein 69",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000577209"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105017",
+   "addresses": [
+    "Barentszplein 83",
+    "Barentszplein 85",
+    "Barentszplein 87",
+    "Barentszplein 89",
+    "Barentszplein 91",
+    "Barentszplein 93",
+    "Barentszplein 95",
+    "Barentszplein 97",
+    "Barentszplein 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barentszplein 83",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000577216"
+    },
+    {
+     "address": "Barentszplein 95",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000577222"
+    },
+    {
+     "address": "Barentszplein 89",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000577219"
+    },
+    {
+     "address": "Barentszplein 87",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577218"
+    },
+    {
+     "address": "Barentszplein 97",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000577223"
+    },
+    {
+     "address": "Barentszplein 99",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000577224"
+    },
+    {
+     "address": "Barentszplein 85",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000577217"
+    },
+    {
+     "address": "Barentszplein 93",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000577221"
+    },
+    {
+     "address": "Barentszplein 91",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577220"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

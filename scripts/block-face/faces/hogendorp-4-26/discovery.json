@@ -1,0 +1,271 @@
+{
+ "street": "Van Hogendorpstraat",
+ "seed": "0363100012099580",
+ "members": [
+  "0363100012116626",
+  "0363100012099580"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012148089 62.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012190692 17.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062053",
+   "reason": "frontage 69.3 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012062465",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012071245",
+   "reason": "frontage 38.0 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012077567",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012081012",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012084201",
+   "reason": "frontage 63.6 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012093388",
+   "reason": "frontage 55.2 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012093853",
+   "reason": "frontage 42.9 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012103753",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012103852",
+   "reason": "sightline to Van Hogendorpstraat crosses 0363100012128143"
+  },
+  {
+   "pandId": "0363100012111453",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012119757",
+   "reason": "frontage 77.0 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012120082",
+   "reason": "sightline to Van Hogendorpstraat crosses 0363100012106222"
+  },
+  {
+   "pandId": "0363100012122628",
+   "reason": "sightline to Van Hogendorpstraat crosses 0363100012198072"
+  },
+  {
+   "pandId": "0363100012122743",
+   "reason": "frontage 96.9 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012126650",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012128266",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012129547",
+   "reason": "frontage 47.7 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012131499",
+   "reason": "frontage 39.7 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012133484",
+   "reason": "frontage 50.0 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012135037",
+   "reason": "frontage 64.2 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012138689",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012154481",
+   "reason": "frontage 48.3 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012155704",
+   "reason": "frontage 31.6 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012156488",
+   "reason": "frontage 31.6 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012190696",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012194684",
+   "reason": "frontage 47.2 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012212398",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012212399",
+   "reason": "no frontage on Van Hogendorpstraat: No footprint edge faces Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012213427",
+   "reason": "frontage 78.7 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012213428",
+   "reason": "frontage 47.7 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012213429",
+   "reason": "frontage 70.4 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012213430",
+   "reason": "frontage 72.5 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012213431",
+   "reason": "frontage 74.6 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012213432",
+   "reason": "frontage 76.6 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012223832",
+   "reason": "frontage 30.3 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012234067",
+   "reason": "frontage 52.1 m from Van Hogendorpstraat"
+  },
+  {
+   "pandId": "0363100012067651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106222",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128143",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184998",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012190693",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012190694",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012190695",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012190697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012194010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012198072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012207152",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012211944",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241036",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012116626",
+   "alongM": -17.99,
+   "widthM": 9.79,
+   "eavesM": 5.41,
+   "roofMaxM": 8.52,
+   "storeys3dbag": 3,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012099580",
+   "alongM": 0,
+   "widthM": 9.81,
+   "eavesM": 2.68,
+   "roofMaxM": 8.5,
+   "storeys3dbag": 3,
+   "builtYear": 1989,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "street": "Van Limburg Stirumstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097106",
+   "addresses": [
+    "Van Limburg Stirumstraat 1A",
+    "Van Limburg Stirumstraat 1D",
+    "Van Limburg Stirumstraat 1E",
+    "Van Limburg Stirumstraat 1B",
+    "Van Limburg Stirumstraat 1C",
+    "Van Limburg Stirumstraat 3B",
+    "Van Limburg Stirumstraat 3C",
+    "Van Limburg Stirumstraat 3A",
+    "Van Limburg Stirumstraat 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 89A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000657377"
+    },
+    {
+     "address": "Haarlemmerweg 89C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000657379"
+    },
+    {
+     "address": "Haarlemmerweg 89D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000657380"
+    },
+    {
+     "address": "Haarlemmerweg 89E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000657381"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841757"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000841760"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841763"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841764"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 1E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000841761"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841758"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000841762"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000841765"
+    },
+    {
+     "address": "Haarlemmerweg 89B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000657378"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000841759"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5553461628,
+     "lngLat": [
+      4.875044,
+      52.3853104
+     ],
+     "tags": {
+      "artist_name": "Peter Erftemeijer",
+      "artwork_type": "sculpture",
+      "description": "Three people walking along the street. Large distance between the sculptures.",
+      "name": "Drie figuren op straat",
+      "start_date": "2001",
+      "tourism": "artwork",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012122743",
+   "addresses": [
+    "Van Limburg Stirumstraat 5C",
+    "Van Limburg Stirumstraat 5D",
+    "Van Limburg Stirumstraat 5E",
+    "Van Limburg Stirumstraat 5F",
+    "Van Limburg Stirumstraat 5G",
+    "Van Limburg Stirumstraat 5H",
+    "Van Limburg Stirumstraat 5A",
+    "Van Limburg Stirumstraat 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841776"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841777"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841778"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841779"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841780"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841781"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000841766"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000841775"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062053",
+   "addresses": [
+    "Van Limburg Stirumstraat 7B",
+    "Van Limburg Stirumstraat 7C",
+    "Van Limburg Stirumstraat 7D",
+    "Van Limburg Stirumstraat 7E",
+    "Van Limburg Stirumstraat 7F",
+    "Van Limburg Stirumstraat 7G",
+    "Van Limburg Stirumstraat 7H",
+    "Van Limburg Stirumstraat 7A",
+    "Van Limburg Stirumstraat 9A",
+    "Van Limburg Stirumstraat 9B",
+    "Van Limburg Stirumstraat 9C",
+    "Van Limburg Stirumstraat 9D",
+    "Van Limburg Stirumstraat 9E",
+    "Van Limburg Stirumstraat 9F",
+    "Van Limburg Stirumstraat 9G",
+    "Van Limburg Stirumstraat 9H",
+    "Van Limburg Stirumstraat 9K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Limburg Stirumstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841783"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841784"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841785"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841786"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841787"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841788"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000841789"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841790"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841791"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841792"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841793"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841794"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841795"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000841796"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000841797"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000841782"
+    },
+    {
+     "address": "Van Limburg Stirumstraat 9K",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000841806"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  }
+ ]
+}
