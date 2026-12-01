@@ -39,10 +39,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - David's 91 ms bases-baked, which the harness never reproduced;
       - a harness mode that rides from first paint.
   - **Next by ms a minute:**
-    - far landmark reach (about 370 ms a minute and 21 MB a minute of GLB at 2 km; it needs a skyline sign-off from David);
     - splitting the publish wave (features-set plus tiles-publish, in 37 % of his long load frames);
     - staging `__kit` over idle frames;
     - sub-marks in the game frame.
+  - **Faces after the window-size lane:** Koninginneweg 5–13 is the reference for souterrains and stoops. The opening-rows check skipped it ("strip unread"), so a missing souterrain storey went unflagged. Read the rows, draw the souterrain at its measured height with the stoop, and fix the arched heads, the colour (too orange) and the flat roof behind the cornice (drawn as slate).
   - **Still queued:** plan step 3 (the schuyt blind rubric, ruysch instancing) and restaging hals.
   - **Wall colour calls for David** (palette v4 shipped, `?palette=v3` reverts):
     - warm the slate roofs, which are now the main grey from the air?

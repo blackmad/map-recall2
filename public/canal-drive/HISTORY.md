@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Landmark models load out to 1 km (2026-12-01)
+
+- **Change:** the desktop landmark reach dropped from 2000 m to 1000 m, the same as on touch (`landmarkReachM`, `src/canalRecall/landmarks/landmarkResidency.ts`). Beyond 1 km a landmark draws as its plain building block until you come nearer.
+- **Why:** at David's pose, buildings beyond 1 km cost about 740 ms of main thread and 28 MB of GLB a minute (`docs/handoffs/real-pose-ranking-20261130.md`). Landmark reach was the top fix after load slicing; trimming it to 1 km saves about 370 ms a minute.
+- **Sign-off:** David approved the skyline change on 2026-12-01 ("that sounds fine for now").
+- **Revert:** `?landmarkReach=2000` brings back the old reach.
+- **Not covered:** baked installs beyond 1 km are not governed by `landmarkReach`.
+- **Not claimed:** no frame gain is claimed until a ride shows it.
+
 ## Felix Meritis rebuilt; Herengracht 475/476 and the Kleine Trippenhuis (2026-12-01)
 
 - **David:** "these windowless cylinders look weird", about the Felix Meritis concert hall seen from the Prinsengracht.

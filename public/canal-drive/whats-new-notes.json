@@ -3,6 +3,11 @@
   "notes": [
     {
       "date": "2026-12-01",
+      "title": "Distant landmarks load closer in",
+      "text": "Landmark models now load within 1 km of you, not 2 km. Further out, a landmark shows as its plain building block until you ride closer. That saves about a third of a second of loading work every minute on a desktop. Add ?landmarkReach=2000 to the address to get the old reach back."
+    },
+    {
+      "date": "2026-12-01",
       "title": "Felix Meritis has its concert hall back",
       "text": "From the Prinsengracht, Felix Meritis used to show a bare, windowless brick cylinder standing in a gap in the canal row. The real oval concert hall sits inside the block: only its windowed drum, white cornice and dormered slate roof show above the houses at Prinsengracht 471–473, which were missing and are now built. The Keizersgracht front is redrawn at its true width with its columns, pediment and lettering.",
       "images": [

@@ -26,9 +26,9 @@ test('budget: touch 24, desktop 72, query override with a floor', () => {
   assert.equal(landmarkResidencyBudget('?landmarkBudget=2', false), 72);
 });
 
-test('landmark reach: 2000 m desktop, 1000 m touch, ?landmarkReach=0 is off, N sets it (floor 200)', async () => {
+test('landmark reach: 1000 m desktop and touch, ?landmarkReach=0 is off, N sets it (floor 200)', async () => {
   const { landmarkReachM } = await import('./landmarkResidency');
-  assert.equal(landmarkReachM('', false), 2000);
+  assert.equal(landmarkReachM('', false), 1000);
   assert.equal(landmarkReachM('?ride=free', true), 1000);
   assert.equal(landmarkReachM('?landmarkReach=0', false), Infinity);
   assert.equal(landmarkReachM('?engine=own&landmarkReach=1500', true), 1500);

@@ -167,14 +167,17 @@ export function landmarkResidencyPolicy(search: string, coarsePointer: boolean):
  * from the air "in view" was every landmark in Amsterdam: the 3-minute aerial pan held up to 627 models resident
  * against a budget of 72 (none could be evicted while in view) and re-uploaded ~12 GB of GPU data as they cycled
  * (scripts/aerial-pan.mjs, 2026-11-06). Beyond the reach a model is never requested and, once over budget, is given
- * back to its extrusion furthest-first like an off-view one. 2000 m on desktop (the 12 resident z14 building tiles reach
- * about as far), 1000 m on touch. `?landmarkReach=0` turns it off (the horizon-deep reach before); `?landmarkReach=N`
+ * back to its extrusion furthest-first like an off-view one. 1000 m on desktop and touch since 2026-12-01 (was 2000 m on
+ * desktop: buildings beyond 1 km cost ~740 ms/min of main thread and 28 MB/min of GLB at David's pose,
+ * docs/handoffs/real-pose-ranking-20261130.md; David approved the skyline change). `?landmarkReach=2000` restores the old
+ * desktop reach; `?landmarkReach=0` turns it off (the horizon-deep reach before); `?landmarkReach=N`
  * sets it.
  */
 export function landmarkReachM(search: string, coarsePointer: boolean): number {
   const m = /[?&]landmarkReach=(\d+)/.exec(search);
   if (m) { const v = Number(m[1]); return v === 0 ? Infinity : Math.max(200, v); }
-  return coarsePointer ? 1000 : 2000;
+  void coarsePointer;
+  return 1000;
 }
 
 /** Ground metres between an anchor and the view centre ([lng, lat] each), the equirectangular approximation. */
