@@ -36,7 +36,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
+import { aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, roadsSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -109,6 +109,8 @@ if (process.env.BUNDLES_DIR) await context.route(/\/canal-drive\/js\/([\w-]+\.bu
   const file = path.join(process.env.BUNDLES_DIR, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);
   return fs.existsSync(file) ? route.fulfill({ body: fs.readFileSync(file), contentType: 'application/javascript' }) : route.continue();
 });
+// The roads sampler (roads-sampler.js, freeRideHitches.ts roadsSummary): page-clock rows from navigation.
+await context.addInitScript({ path: new URL('./roads-sampler.js', import.meta.url).pathname });
 await context.addInitScript(({ hz }) => {
   let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; };
   try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car' })); } catch { /* storage off */ }
@@ -228,7 +230,7 @@ const place = () => page.evaluate(([a, b, aerial]) => {
   if (aerial != null) g.camera.zoom = aerial;
   return `${l._lastCenterLat},${l._lastCenterLng},${l._lastOffsetX},${l._lastOffsetY}`;
 }, [WAYPOINTS[0], WAYPOINTS[1], AERIAL]);
-const stampTeleport = () => page.evaluate(() => window.__groundStart?.teleports.push(performance.now() - window.__groundStart.t0));
+const stampTeleport = () => page.evaluate(() => { window.__groundStart?.teleports.push(performance.now() - window.__groundStart.t0); window.__roads?.teleports.push(performance.now()); });
 await stampTeleport();
 let at = await place();
 for (let r = 0; r < 5; r++) {
@@ -340,6 +342,7 @@ await page.evaluate(({ callsOn, tilts, tiltPeriodMs, treeProbe }) => {
   { const g = canalRecallGame.vectorMap._ownGround; R.lift0 = { lift: canalRecallGame.vectorMap._bakedCoarse?.liftStats?.() ?? null, revision: g?.surfaceRevision ?? null, memo: g?.baseMemoStats ? { ...g.baseMemoStats } : null, cuts: g?.store?.surface?.cutVersion ?? 0, field: g?.store?.field?.version ?? 0 }; }
   { const v = canalRecallGame.vectorMap; R.labels0 = JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); }
   console.timeStamp('hitch-sync'); R.sync = performance.now();
+  if (window.__roads) window.__roads.rideAt = R.sync;
   if (window.__canalPerf?.gl?.markWarm) window.__canalPerf.gl.markWarm();
   const vm = canalRecallGame.vectorMap, h = vm.host;
   const spr = h.setPixelRatio.bind(h);
@@ -524,6 +527,11 @@ log.groundStart = groundStartSummary(await page.evaluate(() => window.__groundSt
   log.groundArrival = groundArrivalSummary(groundSamples, cells, raw.t0);
   log.groundCells = cells.filter(c => c.installedAt >= raw.t0).slice(-80);
 }
+{
+  // Roads arrival (freeRideHitches.ts roadsSummary): page-clock rows from navigation, the ground's startup clock and every install's split.
+  const roads = await page.evaluate(() => { const og = window.canalRecallGame?.vectorMap?._ownGround, s = og?.startup ?? {}; return { ...(window.__roads ?? {}), startup: { loadAt: s.loadAt, storeReadyAt: s.storeReadyAt, workerPostedAt: s.workerPostedAt, workerReadyAt: s.workerReadyAt, prefetchAt: s.prefetchAt, firstInstallAt: s.firstInstallAt }, cells: s.cells ?? [], roadsFirst: og?.roadsFirstStats?.() ?? null }; }).catch(() => null);
+  if (roads?.rows) { log.roads = roadsSummary(roads); if (has('raw')) raw.roads = roads; }
+}
 if (recorder.rafs.length) log.aerialShare = aerialShareRows(recorder.rafs.filter(r => r.t >= raw.t0));
 log.machineAtEnd = await machineLoad();
 log.hitches = log.summary.hitchList;
@@ -558,5 +566,5 @@ if (has('stale')) {
 }
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, roads: log.roads ? { start: log.roads.starts, ride: log.roads.ride, cells: log.roads.cells } : null, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

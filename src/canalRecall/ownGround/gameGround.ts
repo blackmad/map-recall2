@@ -65,6 +65,7 @@ import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookT
 import { asphaltGrain, herringboneBricks, KLINKER_TONES } from './streetTextures.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
+import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
@@ -475,6 +476,10 @@ export class OwnGround {
   /** Pull dispatch (groundWorkers.ts nextDispatch): the cells each worker holds, the best-first order, what to ask per cell. */
   private held: Set<string>[] = [];
   private readonly sentTo = new Map<string, number>();
+  /** Cells handed to a worker with nothing else held: their full build runs now, so they get no roads stand-in. */
+  private readonly startedNow = new Set<string>();
+  /** Nine cells have been drawn (the first ring): from then on every wanted cell may get a stand-in. */
+  private startRingDrawn = false;
   private wantedOrder: string[] = [];
   private readonly asks = new Map<string, { lod: 0 | 1; detail: CellDetail }>();
   /** Affinity (groundWorkers.ts sharedNeighbours): the cells whose data each worker has loaded. */
@@ -554,6 +559,18 @@ export class OwnGround {
   /** Far blocks with nothing to draw (outside the extracts). */
   private readonly farEmpty = new Set<string>();
   private readonly farStats = { built: 0, buildMs: [] as number[] };
+  /**
+   * Roads first (roadsFirst.ts, `?roadsFirst=0` off): a stand-in per wanted cell not drawn yet (the far build of that one
+   * cell, every street kept), drawn until the full cell has dissolved in over it. Installed stand-ins by cell key, the
+   * asks in flight (key → worker), cells with nothing to draw, built stand-ins waiting their install frame.
+   */
+  private readonly roadsFirstOn = roadsFirstFlag();
+  private readonly standIns = new Map<string, { mesh: any; triangles: number; bytes: number }>();
+  private readonly standInAsked = new Map<string, number>();
+  private readonly standInEmpty = new Set<string>();
+  private readonly standInQueue: BuiltFar[] = [];
+  private standInGroup: any = null;
+  private readonly standInStats = { asked: 0, built: 0, installed: 0, empty: 0, unneeded: 0, dropped: 0, replaced: 0, buildMs: [] as number[], inputMs: [] as number[], installMs: [] as number[], triangles: 0, firstAt: null as number | null };
   /** The overview → city blend (transition on): drawn while `blend.active`, dithered by `blendUniform`. */
   readonly blend = new OverviewBlend();
   private readonly blendUniform = { value: 1 };
@@ -659,6 +676,7 @@ export class OwnGround {
     for (const key of [...this.far.keys()]) this.dropFar(key);
     this.farPending.clear();
     this.farEmpty.clear();
+    this.clearStandIns();
     this.pending.clear();
     this.installQueue.length = 0;
     this.prepared.clear();
@@ -668,6 +686,8 @@ export class OwnGround {
     this.held = [];
     this.loadedBy = [];
     this.sentTo.clear();
+    this.startedNow.clear();
+    this.startRingDrawn = false;
     this.asks.clear();
     this.wantedOrder = [];
     this.worker = null;
@@ -689,6 +709,7 @@ export class OwnGround {
     if (!this.opts.releaseArrays) { this.host.repaint(); return; }
     for (const key of [...this.resident.keys()]) this.drop(key);
     for (const key of [...this.far.keys()]) this.dropFar(key);
+    this.clearStandIns();
     this.residencyAt = null;
     if (this.centre && this.ready) this.updateResidency();
     this.host.repaint();
@@ -791,12 +812,14 @@ export class OwnGround {
     const visible = this.visibleAtZoom(zoom);
     // One cell per frame: geometry upload is the cost, not the build (that is in the worker).
     // Under the loading screen several (startHold.ts COVERED_GROUND_INSTALLS_PER_FRAME): nobody sees the frame's hitch.
+    // Roads-first stand-ins (roadsFirst.ts): one a frame beside the cell install (a stand-in is a few thousand triangles).
+    for (let n = this.covered() ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.standInQueue.length; n--) this.installStandIn(this.standInQueue.shift()!);
     for (let n = this.covered() ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0; n--) {
       const next = this.installQueue.shift();
       if (!next) break;
       this.install(next);
     }
-    if (this.installQueue.length) this.host.repaint();
+    if (this.installQueue.length || this.standInQueue.length) this.host.repaint();
     this.tickFades();
     if (this.reachMeshes.size) {
       const c = this.centre, reach = c ? { x: c[0], y: c[1], r: this.reachM, h: 25 } : null;
@@ -928,7 +951,9 @@ export class OwnGround {
       this.asks.set(w.key, { lod: w.lod, detail: w.detail });
     }
     this.wantedOrder = wanted.map(w => w.key);
+    // Full builds first, then stand-ins for the wanted cells no worker has taken yet.
     this.dispatch();
+    if (this.roadsFirstOn) this.askStandIns(keep);
     // Relief far behind is dropped on both sides (decks keep their placed heights).
     const keepM = this.radiusM + 2200;
     const evict = { type: 'evict', x: this.centre[0], y: this.centre[1], keepM, keep: [...keep].flatMap(k => GroundStore.neighbours(k)) };
@@ -952,6 +977,7 @@ export class OwnGround {
       if (!ask) continue;
       this.asks.delete(key);
       for (const n of GroundStore.neighbours(key)) this.loadedBy[wi].add(n);
+      if (!this.held[wi].size) this.startedNow.add(key);
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
@@ -962,6 +988,7 @@ export class OwnGround {
   /** A worker answered for `key` (built, or failed): its slot is free. */
   private release(key: string | undefined, wi: number | undefined): void {
     if (key == null || wi == null) return;
+    this.startedNow.delete(key);
     if (this.held[wi]?.delete(key) && this.sentTo.get(key) === wi) this.sentTo.delete(key);
   }
 
@@ -1026,10 +1053,109 @@ export class OwnGround {
   /** A far part hides once the resident ring draws its cell (after the cell's dissolve). */
   private syncFar(): void {
     this.coverRevision++;
+    // Roads first: a stand-in goes once its cell has dissolved in over it (the far part of that cell stays hidden under it).
+    if (this.standIns.size) for (const key of [...this.standIns.keys()]) {
+      const r = this.resident.get(key);
+      if (standInFate(true, !!r, !!r?.fade) === 'drop') { this.dropStandIn(key); this.standInStats.replaced++; }
+    }
     for (const f of this.far.values()) for (const [key, mesh] of f.parts) {
       const r = this.resident.get(key);
-      mesh.visible = !r || !!r.fade;
+      mesh.visible = (!r || !!r.fade) && !this.standIns.has(key);
     }
+  }
+
+  // ------------------------------------------------------------------ roads first (roadsFirst.ts)
+
+  /** Ask a stand-in for every wanted cell not drawn yet, best first; drop the ones the ring no longer wants. */
+  private askStandIns(keep: ReadonlySet<string>): void {
+    for (const key of [...this.standIns.keys()]) if (!keep.has(key)) { this.dropStandIn(key); this.standInStats.dropped++; }
+    for (const key of [...this.standInAsked.keys()]) if (!keep.has(key)) this.standInAsked.delete(key);
+    for (let i = this.standInQueue.length - 1; i >= 0; i--) if (!keep.has(this.standInQueue[i].key)) this.standInQueue.splice(i, 1);
+    if (!this.workers.length) return;
+    const queued = new Set(this.standInQueue.map(b => b.key));
+    // At the start (warm data, the hold prefetch), a cell whose full build an idle worker took gets no stand-in: asking
+    // for all of them put the stand-ins' data-in ahead of the first ring, which came in ~0.5-1 s later. After the first
+    // ring (a jump, a cold area: a cell on an idle worker still took ~2.8 s) every wanted cell gets one.
+    if (!this.startRingDrawn && this.resident.size >= 9) this.startRingDrawn = true;
+    const asks = standInAsks(this.wantedOrder, key => this.resident.has(key) || (!this.startRingDrawn && this.startedNow.has(key)) || this.standIns.has(key) || this.standInAsked.has(key) || this.standInEmpty.has(key) || queued.has(key), STAND_IN_IN_FLIGHT - this.standInAsked.size);
+    for (const key of asks) {
+      const loads = this.workers.map(() => 0);
+      for (const wi of this.standInAsked.values()) loads[wi]++;
+      const wi = standInWorker(loads);
+      this.standInAsked.set(key, wi);
+      this.standInStats.asked++;
+      this.workers[wi].postMessage({ type: 'roads', key, gen: this.gen });
+    }
+  }
+
+  private onStandIn(msg: any): void {
+    const key: string | undefined = msg.type === 'roads' ? msg.key : msg.roads;
+    if (msg.gen !== this.gen || key == null || !this.standInAsked.delete(key)) return;
+    // A slot is free: the next best-ranked cell not drawn yet (after this reply is handled).
+    queueMicrotask(() => { if (this.wantedKeys.size) this.askStandIns(this.wantedKeys); });
+    if (msg.type === 'error') { this.stats.errors.push(`roads ${key}: ${msg.message}`.slice(0, 400)); return; }
+    if (!msg.far) { this.standInEmpty.add(key); this.standInStats.empty++; return; }
+    this.standInStats.built++;
+    if (typeof msg.buildMs === 'number') this.standInStats.buildMs.push(msg.buildMs);
+    if (typeof msg.inputMs === 'number') this.standInStats.inputMs.push(msg.inputMs);
+    // Its cell already in (and dissolved): nothing to stand in for.
+    const r = this.resident.get(key);
+    if (r && !r.fade) { this.standInStats.unneeded++; return; }
+    this.standInQueue.push(msg.far as BuiltFar);
+    this.host.repaint();
+  }
+
+  private installStandIn(b: BuiltFar): void {
+    const r = this.resident.get(b.key);
+    if ((r && !r.fade) || !this.wantedKeys.has(b.key)) { this.standInStats.unneeded++; return; }
+    const THREE = this.THREE, t0 = performance.now();
+    this.dropStandIn(b.key);
+    if (!this.base.standIn) {
+      // The far ring's material, drawn behind the full ground where both are (a cell dissolving in over its stand-in).
+      this.base.standIn = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
+      this.base.standIn.color.multiplyScalar(FLAT_GROUND_GAIN);
+      this.blendMaterial(this.base.standIn, 'vertex');
+    }
+    if (!this.standInGroup) { this.standInGroup = new THREE.Group(); this.standInGroup.name = 'own-ground/roads-first'; this.standInGroup.matrixAutoUpdate = false; this.root.add(this.standInGroup); }
+    const part = b.parts[0];
+    if (!part) { this.standInEmpty.add(b.key); return; }
+    const mesh = new THREE.Mesh(this.geometry(part.mesh), this.base.standIn);
+    mesh.name = `roads-first/${b.key}`;
+    mesh.matrixAutoUpdate = false;
+    mesh.renderOrder = -1;
+    this.standInGroup.add(mesh);
+    this.standIns.set(b.key, { mesh, triangles: b.stats.triangles, bytes: b.stats.bytes });
+    this.standInStats.installed++;
+    this.standInStats.triangles += b.stats.triangles;
+    this.standInStats.firstAt ??= Math.round(performance.now());
+    this.standInStats.installMs.push(performance.now() - t0);
+    hitchMark('ground-install', t0, performance.now() - t0, b.stats.bytes, `roads:${b.key}`);
+    this.syncFar();
+    this.host.repaint();
+  }
+
+  private dropStandIn(key: string): void {
+    const s = this.standIns.get(key);
+    if (!s) return;
+    this.standInGroup?.remove(s.mesh);
+    s.mesh.geometry.dispose();
+    this.standIns.delete(key);
+  }
+
+  private clearStandIns(): void {
+    for (const key of [...this.standIns.keys()]) this.dropStandIn(key);
+    this.standInAsked.clear();
+    this.standInEmpty.clear();
+    this.standInQueue.length = 0;
+  }
+
+  /** Whether a roads-first stand-in is drawn for cell `key` (measurement: scripts/perf/roads-sampler.js). */
+  roadsFirstAt(key: string): boolean { return this.standIns.has(key); }
+
+  /** The stand-ins so far: asked, built, installed, empty, thrown away, replaced by their cell; build and install ms. */
+  roadsFirstStats(): Record<string, unknown> {
+    const s = this.standInStats, med = (a: number[]) => { const v = [...a].sort((x, y) => x - y); return v.length ? Math.round(v[v.length >> 1] * 10) / 10 : null; };
+    return { on: this.roadsFirstOn, asked: s.asked, built: s.built, installed: s.installed, empty: s.empty, unneeded: s.unneeded, dropped: s.dropped, replaced: s.replaced, drawn: this.standIns.size, inFlight: this.standInAsked.size, firstAt: s.firstAt, buildMsMedian: med(s.buildMs), inputMsMedian: med(s.inputMs), inputMsMax: s.inputMs.length ? Math.max(...s.inputMs) : null, installMsMedian: med(s.installMs), installMsMax: s.installMs.length ? Math.round(Math.max(...s.installMs) * 10) / 10 : null, trianglesMean: s.installed ? Math.round(s.triangles / s.installed) : null };
   }
 
   private prepareMain(key: string): void {
@@ -1060,6 +1186,7 @@ export class OwnGround {
       queueMicrotask(() => this.dispatch());
     }
     if (msg.type === 'ready') { this.startup.workerReadyAt ??= performance.now(); (this.startup.workerReady ??= [])[msg.index ?? 0] = Math.round(performance.now()); this.startPrefetch(); if (typeof msg.initMs === 'number') this.startup.workerInitMs ??= msg.initMs; this.workerReady = true; this.workerRailCells = typeof msg.railCells === 'number' ? msg.railCells : null; return; }
+    if (msg.type === 'roads' || (msg.type === 'error' && msg.roads)) { this.onStandIn(msg); return; }
     if (msg.type === 'error' && msg.far) { this.stats.errors.push(`far ${msg.far}: ${msg.message}`.slice(0, 400)); this.farPending.delete(msg.far); return; }
     if (msg.type === 'far') {
       if (msg.gen !== this.gen || !this.farPending.delete(msg.key)) return;
@@ -1882,6 +2009,7 @@ export class OwnGround {
         parts: [...this.far.values()].reduce((n, f) => n + f.parts.size, 0), partsShown: [...this.far.values()].reduce((n, f) => n + [...f.parts.values()].filter(m => m.visible).length, 0),
         triangles: [...this.far.values()].reduce((n, f) => n + f.triangles, 0), geometryMB: +([...this.far.values()].reduce((n, f) => n + f.bytes, 0) / 1048576).toFixed(1),
       },
+      ...(this.roadsFirstOn ? { roadsFirst: this.roadsFirstStats() } : {}),
       errors: this.stats.errors.slice(-5),
       // Lane R3-C #232: both rail manifests (main, worker) and the builds thrown away, by reason.
       rail: { manifest: this.store.railCells.size, workerManifest: this.workerRailCells, discards: { ...this.discards }, retrying: this.retries.size, loadErrors: this.store.loadErrors.slice(-5) },

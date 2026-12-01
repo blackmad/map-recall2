@@ -1392,8 +1392,21 @@ export class GroundStore {
    * OSM ground, and the relief over the block (loaded here; the next eviction drops it again). Null: nothing to draw.
    */
   async farInput(blockKey: string): Promise<FarBlockInput | null> {
+    return this.farCellsInput(blockKey, farBlockCells(blockKey));
+  }
+
+  /**
+   * One streamed cell as a far block of its own (roadsFirst.ts, lane roads-first 2026-11-30): the input of a stand-in
+   * drawn while the cell's full build is on its way. It reads only the cell's own OSM, water, rails and relief, which
+   * that build (or a neighbour's) loads anyway.
+   */
+  async standInInput(key: string): Promise<FarBlockInput | null> {
+    return this.farCellsInput(key, [key]);
+  }
+
+  private async farCellsInput(blockKey: string, cells: readonly string[]): Promise<FarBlockInput | null> {
     if (this.options.prepareOnly) throw new Error('GroundStore: a prepareOnly store keeps no OSM areas and cannot build a far block');
-    const keys = farBlockCells(blockKey).filter(k => this.osmCells.has(k) && this.covers(k));
+    const keys = cells.filter(k => this.osmCells.has(k) && this.covers(k));
     if (!keys.length) return null;
     const rects = keys.map(k => this.cellRect(k));
     const rect: Rect = [Math.min(...rects.map(r => r[0])), Math.min(...rects.map(r => r[1])), Math.max(...rects.map(r => r[2])), Math.max(...rects.map(r => r[3]))];
