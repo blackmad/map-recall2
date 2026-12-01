@@ -203,6 +203,8 @@ export function completeCrowns(crowns: AuthorAnswer['crowns'], front: Record<str
 /** Fields a refusal never drops (the front cannot stand without them); a missing one gets the plain period value. */
 const REQUIRED_FILL: Record<string, unknown> = {cornice: 'none'};
 const ROOF_FILL: Record<string, unknown> = {material: 'slate'};
+/** The kit's ground front bay limit (`groundFront.bays: 1..8`). */
+export const GROUND_FRONT_MAX_BAYS = 8;
 const KEEP = new Set(['storeys', 'bays', 'storeyHeights', 'windows', 'gable', 'id', 'street']);
 
 /**
@@ -219,8 +221,9 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
   for (const e of errors) {
     const t = /^house (\d{6}): (\S+) ground floor needs a shopfront/.exec(e), n = t && plotOfPand?.(t[1]);
     if (!t || !n) continue;
-    const f0 = a.design.fronts[0] as any, axes = Array.isArray(f0.bays) ? f0.bays[0] : f0.bays ?? 3, plot = a.plots.find(p => p.n === n);
-    const door = plot?.doorBay ?? (typeof f0.doorBay === 'number' ? f0.doorBay : 0);
+    // A ground front says at most 8 bays (lairesse-7-19 d5, 2026-12-02: a 10-axis 1925 front was refused again and held).
+    const f0 = a.design.fronts[0] as any, axes = Math.min(GROUND_FRONT_MAX_BAYS, Array.isArray(f0.bays) ? f0.bays[0] : f0.bays ?? 3), plot = a.plots.find(p => p.n === n);
+    const door = Math.min(axes - 1, plot?.doorBay ?? (typeof f0.doorBay === 'number' ? f0.doorBay : 0));
     const name = `plain-${n}`;
     a.grounds = {...(a.grounds ?? {}), [name]: {groundFront: {kind: 'wall', bays: Array.from({length: Math.max(1, axes)}, (_, i) => i === door ? 'door' : 'window'), evidence: `lean pipeline: BAG ${t[2]} ground with no display windows read; plain wall ground front`}, basement: 'none'}};
     if (plot) plot.ground = name; else a.plots.push({n, ground: name});
@@ -288,14 +291,19 @@ export const plausibleCrown = (c: {widthM: number; riseM: number}) => c.riseM <=
 export function measuredCrown(crown: Record<string, unknown>, plots: PlotFacts[], lineM: number, topStoreyM: number): {crown: Record<string, unknown>; note?: string} {
   const gable = crown.gable as string | undefined;
   if (!gable || gable === 'cornice' || gable === 'flat' || !(topStoreyM > 0)) return {crown};
-  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null && plausibleCrown(p.crown)).map(p => p.eaves.skylineM! + p.crown!.riseM - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
+  // A skyline the eaves choice refused (facts.ts chooseEaves: more than 2.5 m off 3DBAG) reads no crown either
+  // (toussaint-53-71 164812, 2026-12-02: skyline 17.95 m over 3DBAG 13.89 m scaled a shouldered gable past the kit).
+  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null && !(Math.abs(p.eaves.skylineM - p.eaves.bagM) > 2.5) && plausibleCrown(p.crown)).map(p => p.eaves.skylineM! + p.crown!.riseM - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
   if (!over.length) return {crown};
   const m = over[over.length >> 1];
   if (gable === 'shouldered' && crown.shouldered) {
     const sh = crown.shouldered as {shoulder: number; rise: number; flatTop?: number}, total = sh.shoulder + sh.rise;
     if (Math.abs(total - m) / m <= CROWN_RISE_TOL) return {crown};
     const k = m / total;
-    return {crown: {...crown, shouldered: {...sh, shoulder: +(sh.shoulder * k).toFixed(2), rise: +(sh.rise * k).toFixed(2)}}, note: `shouldered ${total.toFixed(2)} m -> measured ${m.toFixed(2)} m`};
+    // Kept inside the kit's ranges (shoulder 0.1..3, rise 0.3..5): scaled past them the design was refused whole, the
+    // repair could not undo a code change and the face was held (toussaint-53-71 d7, 2026-12-02: rise 3.6 scaled over 5).
+    const clampTo = (v: number, lo: number, hi: number) => +Math.max(lo, Math.min(hi, v)).toFixed(2);
+    return {crown: {...crown, shouldered: {...sh, shoulder: clampTo(sh.shoulder * k, 0.1, 3), rise: clampTo(sh.rise * k, 0.3, 5)}}, note: `shouldered ${total.toFixed(2)} m -> measured ${m.toFixed(2)} m`};
   }
   const want = +(m / topStoreyM).toFixed(2), had = crown.crownRise as number | undefined;
   if (had !== undefined && Math.abs(had - want) / want <= CROWN_RISE_TOL) return {crown};
@@ -328,6 +336,15 @@ export function assembleDesign(a: {face: string; street: string; stripDate: stri
   const typeBrick = design.palette.brick;
   if (plots.length === 1) {
     const p = plots[0];
+    // A one-plot design is drawn from its front: a named ground variant its plot takes (the settlement's plain ground for
+    // a trading plot without a shop read, lairesse-7-19 d5 2026-12-02) is laid onto that front, or it was never drawn.
+    const g = answer.plots.find(x => x.n === a.number(p.pandId))?.ground, variant = g && g !== 'main' ? (answer.grounds as Record<string, Record<string, unknown>> | undefined)?.[g] : undefined;
+    if (variant) {
+      const f0 = design.fronts[0] as unknown as Record<string, unknown>;
+      if (variant.groundFront) delete f0.shopfront;
+      if (variant.shopfront) delete f0.groundFront;
+      Object.assign(f0, variant);
+    }
     return {design: {id: a.d.id, design}, plots: [{pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, rhythm: rhythmOf(answer.rhythm, cite(p)), ...(atRow(p) ? {eavesAtRow: true as const} : {})}]};
   }
   const id = `${a.face}-${a.d.id}`;

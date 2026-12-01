@@ -154,3 +154,19 @@ test('revise patches leave the window lane\'s measured front split, bayWidths an
   const e = applyPatches(fd, [{op: 'set', plot: 1, design: null, front: 3, scope: 'front', field: 'bays', valueJson: '3', why: 'three windows', newEvidence: 'the strip shows a third window column at 15.2 m the measurement read as wall'} as never]);
   assert.doesNotMatch(e.outcomes[0].why ?? '', /measured/);
 });
+
+test('author settlement: a shouldered gable scaled by the strip stays in the kit\'s ranges, a refused skyline scales nothing, a wide trading ground front keeps 8 bays (toussaint-53-71, lairesse-7-19)', async () => {
+  const {measuredCrown, settleRefusals, GROUND_FRONT_MAX_BAYS} = await import('./author.ts');
+  const plot = (skylineM: number, bagM: number) => ({crown: {widthM: 4, riseM: 4}, eaves: {skylineM, bagM, useM: bagM, why: ''}}) as never;
+  const crown = {gable: 'shouldered', shouldered: {shoulder: 0.3, rise: 3.6, flatTop: 0.9}};
+  // Skyline 13 m + 4 m crown over a 10 m line: 7 m measured, 1.8x: rise 6.5 would leave the kit's 0.3..5.
+  const r = measuredCrown(crown, [plot(13, 12)], 10, 3);
+  assert.deepEqual((r.crown as typeof crown).shouldered, {shoulder: 0.54, rise: 5, flatTop: 0.9});
+  // The same skyline 4 m over 3DBAG was refused for the eaves: the authored gable stands.
+  assert.equal(measuredCrown(crown, [plot(16, 12)], 10, 3).crown, crown);
+  const answer = {design: {fronts: [{bays: 10, doorBay: 9}]}, plots: [{n: 6}], grounds: {}} as never;
+  const s = settleRefusals(answer, ['house 061581: other ground floor needs a shopfront (or a historic groundFront)'], () => 6);
+  const g = (s.answer.grounds as Record<string, {groundFront: {bays: string[]}}>)['plain-6'].groundFront.bays;
+  assert.equal(g.length, GROUND_FRONT_MAX_BAYS);
+  assert.equal(g.indexOf('door'), GROUND_FRONT_MAX_BAYS - 1);
+});
