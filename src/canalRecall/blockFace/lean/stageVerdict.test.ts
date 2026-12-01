@@ -175,3 +175,11 @@ test('ruling 5 (hals-69-79): a house the strip and 3DBAG both put > 0.8 m under 
   // Strip low but 3DBAG at the line (an occluded or mis-read cornice): lifted.
   assert.ok(!isLowerHouse(14.8, {useM: 13.5, bagM: 14.6}));
 });
+
+test('souterrain: a consensus souterrain the model does not draw holds (rule 3), a drawn one stages', () => {
+  const miss: CheckResult = {id: 'souterrain', design: 'd3', pass: false, detail: 'souterrain: strip floor 1.54 m; drawn 163144 none', pands: [pand(4)]};
+  const v = stageVerdict(base(5, {checks: [ok('compile-gates'), ok('eaves'), miss]}));
+  assert.equal(v.verdict, 'hold');
+  assert.ok(v.holds.some(h => h.id === 'souterrain'));
+  assert.equal(stageVerdict(base(5, {checks: [ok('compile-gates'), ok('eaves'), {...miss, pass: true}]})).verdict, 'stage');
+});

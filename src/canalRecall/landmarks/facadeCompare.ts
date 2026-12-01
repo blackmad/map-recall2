@@ -131,6 +131,26 @@ export function normalForBearing(bearing: number): [number, number] {
  * Orthographic material render looking at the facade from outside. Pixel (i, j): i along the
  * viewer's left → right, j from the top. Depth = position · n (larger is nearer the viewer).
  */
+/**
+ * The facade plane's depth (position · outward normal) over a span from the named materials only (98th percentile over
+ * their vertices; undefined when none are in the span). Block faces measure on the wall and glass: a stoop, its rails and
+ * a console balcony stand up to 3 m out (koninginneweg-5-13 163144: a 9-riser stoop's stone and rails at 3.1 m put the
+ * 98th percentile of every vertex on the stoop, and the 3 m depth band dropped the left windows of the skewed facade).
+ */
+export function frontDepthOf(soup: MaterialSoup, f: Pick<FacadeInventory, 'bearing' | 'span'>, names: ReadonlySet<string>): number | undefined {
+  const [nx, nz] = normalForBearing(f.bearing), tx = nz, tz = -nx, P = soup.positions, I = soup.indices, d: number[] = [];
+  for (let t = 0; t < I.length / 3; t++) {
+    if (!names.has(soup.materials[soup.triMaterial[t]].name.toLowerCase())) continue;
+    for (let k = 0; k < 3; k++) {
+      const v = I[t * 3 + k], x = P[v * 3], z = P[v * 3 + 2], tt = x * tx + z * tz;
+      if (!f.span || (tt >= f.span[0] && tt <= f.span[1])) d.push(x * nx + z * nz);
+    }
+  }
+  if (!d.length) return undefined;
+  d.sort((a, b) => a - b);
+  return d[Math.floor(d.length * 0.98)];
+}
+
 export function renderElevation(soup: MaterialSoup, f: FacadeInventory, cell = 0.1) {
   const [nx, nz] = normalForBearing(f.bearing);
   const tx = nz, tz = -nx; // viewer's right when facing the wall from outside

@@ -12,6 +12,8 @@
  *     Colour tags (wall-colour, white-detail) and identical-plots-differ are repairs only.
  *  3. Warnings on the repair list: the strip opening-row counter; the strip's window-column counter unless the front read
  *     counted the columns; footprint-vs-BAG unless the judge sees a structural miss on that plot.
+ *     Held (2026-12-01): a souterrain the strip reads on a design by consensus and the model does not draw (`souterrain`,
+ *     openingRows.ts / souterrain.ts), and drawn windows far off the strip's (`window-size`).
  *  4. The colour ratio reads only plots whose strip wall is neither clipped nor crushed (`exposure`), and holds only when
  *     at least `colourReadShare` of the plots read.
  *  5/6. The eaves gate holds (hals 77A/79's cornice 1 m high), except where 3DBAG sides with the model against the strip
@@ -153,6 +155,11 @@ export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageV
         if (!bad.length) holds.push({id: c.id, rule: '1', what: c.detail});
         break;
       }
+      case 'souterrain':
+        // Rule 3 (David 2026-12-01, koninginneweg-5-13): the strip reads a souterrain under a raised ground floor on a
+        // design by consensus and the model draws none (or one far off the floor line): a missing storey, held.
+        holds.push({id: c.id, rule: '3', what: `${c.design ?? ''}: ${c.detail}`.trim(), ...(c.pands?.length ? {plots: [...new Set(c.pands.map(nOf))]} : {})});
+        break;
       case 'window-size':
         // Rule 3 (David 2026-12-01): drawn windows much narrower or shorter than the photo's on a design the strip reads.
         holds.push({id: c.id, rule: '3', what: c.detail, ...(c.pands?.length ? {plots: [...new Set(c.pands.map(nOf))]} : {})});

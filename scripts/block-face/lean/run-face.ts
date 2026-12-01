@@ -33,7 +33,7 @@ import {partitionFace} from './partition.ts';
 import {authorFace} from './author.ts';
 import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
-import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
+import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
 import {PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
@@ -41,6 +41,10 @@ import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/l
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {measureSplits, readRaw} from './windowSize.ts';
+import {hasSouterrain, settleFromRound, skyRoofFromStrip} from './openingRows.ts';
+import {footRead} from './foot-read.ts';
+import {settleEntrances} from '../../../src/canalRecall/blockFace/lean/entrance.ts';
+import {whiteCornices} from '../../../src/canalRecall/blockFace/lean/cornice.ts';
 import {courseStoreysTowardPhoto} from '../../../src/canalRecall/blockFace/lean/courseWall.ts';
 
 export {leanContinuity};
@@ -152,7 +156,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
-  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>();
+  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>(), baseChanged = false, baseWindowsSettled = false;
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
     let run: SelfCheckRun;
     // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
@@ -192,10 +196,48 @@ export async function runFace(face: string, o: RunOptions = {}) {
         fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
       splits = ms.measured;
       if (ms.log.length) state.stages.frontSplits = ms.log.map(l => ({design: l.design, pand: l.pand, receipt: l.receipt}));
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size) {
+      // Souterrain and stoop (openingRows.ts, souterrain.ts, David 2026-12-01 on koninginneweg-5-13): a design whose plots
+      // read a half-height souterrain row under a raised ground floor draws one, with the stoop to the bel-etage door.
+      const sout = settleFromRound(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM})), ppm: ff.pixelsPerMetre, fd,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), report: JSON.parse(fs.readFileSync(path.join(run.dir, 'report.json'), 'utf8'))});
+      const souterrains = sout.settled.filter(x => x.mode !== 'skip');
+      if (sout.settled.length) state.stages.souterrain = sout.settled.map(x => ({design: x.design, mode: x.mode, changes: x.changes, receipt: x.receipt}));
+      for (const x of sout.settled.filter(y => y.mode === 'skip')) schemaLimits.push({component: 'souterrain', what: `read, not drawn: ${x.design}: ${x.receipt}`});
+      // The roof over a plain cornice (skyRoof.ts): flat where the strip shows sky over the eaves and the front read says so.
+      const frNotes = new Map(((state.stages.frontRead?.notes ?? []) as string[]).map(n => { const m = /^(\d+): (.*)$/s.exec(n); return m && ff.plots[+m[1] - 1] ? [ff.plots[+m[1] - 1].pandId, m[2]] as const : null; }).filter(x => x !== null));
+      // On the sky band alone: none of the 8 first-batch faces' plain cornice designs qualifies (dormers, mansards or a
+      // stated roof form), koninginneweg-5-13 plots 4-5 do.
+      const eavesUse = (p: typeof ff.plots[number]) => rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM;
+      const skyRoofs = skyRoofFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesUse(p)})), ppm: ff.pixelsPerMetre, fd, notes: 'sky'});
+      if (skyRoofs.length) state.stages.skyRoof = skyRoofs;
+      // A white cornice the front read names (cornice.ts) and, on a face with a souterrain, each plot's entrance and base
+      // from the foot read (foot-read.ts, entrance.ts); a door off a short stoop is read, not drawn (a schema limit).
+      const cornices = whiteCornices(fd, frNotes);
+      if (cornices.length) state.stages.whiteCornice = cornices;
+      let entrances: ReturnType<typeof settleEntrances> = [];
+      if (hasSouterrain(fd)) {
+        const foot = await footRead(ff, {ledgerFace});
+        entrances = settleEntrances(fd, foot.plots, new Map(ff.plots.map(p => [p.pandId, eavesUse(p)])));
+        state.stages.entrances = {error: foot.error, tokens: foot.usage.total, settled: entrances};
+        for (const e of entrances.filter(x => x.mode === 'read-not-drawn')) schemaLimits.push({component: 'stoop', what: e.receipt});
+      }
+      // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
+      baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
-        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}; recompiling`);
+        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
+        k--; continue;
+      }
+    }
+    if (k === 0 && windowsSettled && baseChanged && !baseWindowsSettled) {
+      baseWindowsSettled = true;
+      const sb = settleFaceWindows(fd, houseIntents(intent), run.windows);
+      state.stages.windows = [...(state.stages.windows ?? []), ...sb.map(a => ({design: a.design, front: a.front, where: `${a.where} (after the souterrain)`, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
+      if (sb.some(a => Object.keys(a.changes).length)) {
+        keepFamilies();
+        intent = expandToIntent(fd);
+        console.log(`${face}: window size settled again over the souterrain (${sb.filter(a => Object.keys(a.changes).length).map(a => `${a.design} (${Object.keys(a.changes).join(', ')})`).join(', ')}); recompiling`);
         k--; continue;
       }
     }
