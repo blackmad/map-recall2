@@ -32,8 +32,8 @@ test('claude argv: print mode, json output, no --bare, no tools; images go inlin
   assert.equal(m.message.content[1].source.data, Buffer.from('jpg').toString('base64'));
   assert.equal(m.message.content[3].source.media_type, 'image/png');
   assert.match(m.message.content[4].text, /count the gables$/);
-  // the stream-json result line parses as the json output does
-  const line = JSON.stringify({type: 'result', subtype: 'success', is_error: false, result: '', structured_output: {gables: 6}, usage: {input_tokens: 2, cache_creation_input_tokens: 1606, cache_read_input_tokens: 0, output_tokens: 296}});
+  // the stream-json result line parses as the json output does; the CLI writes its keys in no fixed order (type not first)
+  const line = JSON.stringify({duration_api_ms: 1314, usage: {input_tokens: 2, cache_creation_input_tokens: 1606, cache_read_input_tokens: 0, output_tokens: 296}, type: 'result', subtype: 'success', is_error: false, result: '', structured_output: {gables: 6}});
   const p = parseClaudeOutput(`{"type":"system"}\n{"type":"assistant"}\n${line}\n`);
   assert.deepEqual(p.value, {gables: 6});
   assert.equal(p.usage.total, 2 + 1606 + 296);

@@ -151,8 +151,10 @@ async function inlineImage(p: string): Promise<{data: Buffer; mediaType: string}
 export function parseClaudeOutput(stdout: string): {value?: unknown; raw: string; error?: string; usage: Usage} {
   let j: any;
   try { j = JSON.parse(stdout); } catch {
-    const last = stdout.split('\n').map(l => l.trim()).filter(Boolean).reverse().find(l => l.startsWith('{"type":"result"'));
-    try { j = JSON.parse(last ?? ''); } catch { return {raw: stdout.slice(-2000), error: 'unparseable CLI output', usage: ZERO}; }
+    // stream-json: one event per line; the result event's keys come in no fixed order, so parse each line.
+    j = stdout.split('\n').map(l => l.trim()).filter(l => l.startsWith('{')).reverse()
+      .map(l => { try { return JSON.parse(l); } catch { return undefined; } }).find(e => e?.type === 'result');
+    if (!j) return {raw: stdout.slice(-2000), error: 'unparseable CLI output', usage: ZERO};
   }
   const u = j.usage ?? {};
   const usage = usageOf({input: u.input_tokens, cacheCreation: u.cache_creation_input_tokens, cacheRead: u.cache_read_input_tokens, output: u.output_tokens});
