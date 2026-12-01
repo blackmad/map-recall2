@@ -1,0 +1,241 @@
+{
+ "face": "quellijn-1-27",
+ "startedAt": "2026-12-01T19:26:29.747Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012157887",
+     "address": "Quellijnstraat 1",
+     "year": 1876,
+     "widthM": 6.2,
+     "eaves": {
+      "bagM": 16.13,
+      "skylineM": 17.13,
+      "useM": 17.13,
+      "why": "strip skyline 17.13 m (3DBAG 16.13)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#efcda0",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158625",
+     "address": "Quellijnstraat 3",
+     "year": 1879,
+     "widthM": 6.5,
+     "eaves": {
+      "bagM": 10.65,
+      "skylineM": 13.55,
+      "useM": 10.65,
+      "why": "3DBAG (skyline 13.55 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#f4cda6",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164504",
+     "address": "Quellijnstraat 5",
+     "year": 1879,
+     "widthM": 6.5,
+     "eaves": {
+      "bagM": 10.5,
+      "skylineM": 13.43,
+      "useM": 10.5,
+      "why": "3DBAG (skyline 13.43 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#f5d6af",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161788",
+     "address": "Quellijnstraat 7A",
+     "year": 1879,
+     "widthM": 6.7,
+     "eaves": {
+      "bagM": 14,
+      "skylineM": 15.22,
+      "useM": 15.22,
+      "why": "strip skyline 15.22 m (3DBAG 14.00)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#ecc199",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161914",
+     "address": "Quellijnstraat 9",
+     "year": 1876,
+     "widthM": 6.75,
+     "eaves": {
+      "bagM": 15.6,
+      "skylineM": 17.05,
+      "useM": 17.05,
+      "why": "strip skyline 17.05 m (3DBAG 15.60)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#f6d4ae",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012156538",
+     "address": "Quellijnstraat 15",
+     "year": 1879,
+     "widthM": 4.99,
+     "eaves": {
+      "bagM": 14.53,
+      "skylineM": 17.45,
+      "useM": 14.53,
+      "why": "3DBAG (skyline 17.45 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#f3cba9",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155636",
+     "address": "Quellijnstraat 17",
+     "year": 1879,
+     "widthM": 6.5,
+     "eaves": {
+      "bagM": 13.21,
+      "skylineM": 15.82,
+      "useM": 13.21,
+      "why": "3DBAG (skyline 15.82 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#efcaa2",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012083238",
+     "address": "Quellijnstraat 19E",
+     "year": 1879,
+     "widthM": 6.5,
+     "eaves": {
+      "bagM": 13.26,
+      "skylineM": 15.7,
+      "useM": 15.7,
+      "why": "strip skyline 15.7 m (3DBAG 13.26)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#ecc39c",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012233456",
+     "address": "Quellijnstraat 23A",
+     "year": 1879,
+     "widthM": 13,
+     "eaves": {
+      "bagM": 13.26,
+      "skylineM": 15.88,
+      "useM": 13.26,
+      "why": "3DBAG (skyline 15.88 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 6,
+     "rows": 3,
+     "wall": "#f1cca7",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012233597",
+     "address": "Quellijnstraat 25A",
+     "year": 1878,
+     "widthM": 13,
+     "eaves": {
+      "bagM": 13.32,
+      "skylineM": 15.38,
+      "useM": 15.38,
+      "why": "strip skyline 15.38 m (3DBAG 13.32)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 6,
+     "rows": 3,
+     "wall": "#f4d1ad",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#d6ddcb",
+   "#dec8ba",
+   "#b6caaf",
+   "#b1b39a",
+   "#cdc4ab",
+   "#c6cebb",
+   "#bdc5aa",
+   "#bdc0b3",
+   "#c2c3ad",
+   "#d6d0b2"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 161914",
+ "tokens": 0,
+ "seconds": 5
+}
