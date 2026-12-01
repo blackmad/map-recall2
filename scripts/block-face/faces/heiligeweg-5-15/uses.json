@@ -1,0 +1,195 @@
+{
+ "street": "Heiligeweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176131",
+   "addresses": [
+    "Heiligeweg 5",
+    "Heiligeweg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 5",
+     "use": "winkelfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000661120"
+    },
+    {
+     "address": "Heiligeweg 7",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000716710"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724039101,
+     "lngLat": [
+      4.8914728,
+      52.3678546
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012XN",
+      "addr:street": "Heiligeweg",
+      "brand": "MAC Cosmetics",
+      "brand:wikidata": "Q2624442",
+      "brand:wikipedia": "en:MAC Cosmetics",
+      "name": "MAC Cosmetics",
+      "shop": "cosmetics",
+      "short_name": "M·A·C",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724039120,
+     "lngLat": [
+      4.8914142,
+      52.3678454
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012XN",
+      "addr:street": "Heiligeweg",
+      "name": "Nys",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6005739787,
+     "lngLat": [
+      4.8914439,
+      52.3678506
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:street": "Heiligeweg",
+      "email": "info@sumsumandco.com",
+      "name": "Sum-sum",
+      "name:en": "Sumsum",
+      "name:nl": "Sumsum",
+      "opening_hours": "Fr-We 09:00-21:00; Th 09:00-22:00",
+      "phone": "+31 20 427 4724",
+      "shop": "confectionery",
+      "website": "https://www.sumsumandco.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176132",
+   "addresses": [
+    "Heiligeweg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 9",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000661123"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724039149,
+     "lngLat": [
+      4.8913704,
+      52.3678183
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012XN",
+      "addr:street": "Heiligeweg",
+      "name": "L'Etoile de Saint Honoré",
+      "shop": "bag",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176137",
+   "addresses": [
+    "Heiligeweg 11",
+    "Heiligeweg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000661125"
+    },
+    {
+     "address": "Heiligeweg 15",
+     "use": "winkelfunctie",
+     "areaM2": 550,
+     "bagId": "0363010011040721"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038589,
+     "lngLat": [
+      4.8912094,
+      52.3677726
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012XN",
+      "addr:street": "Heiligeweg",
+      "brand": "Diesel",
+      "brand:wikidata": "Q158285",
+      "brand:wikipedia": "en:Diesel (brand)",
+      "check_date": "2023-06-28",
+      "name": "Diesel",
+      "opening_hours": "Mo,Su 12:00-18:00; Tu-We,Fr-Sa 10:00-18:00; Th 10:00-21:00",
+      "phone": "+31 20 638 4082",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://storelocator.diesel.com/400698-diesel-store-amsterdam-heiligeweg",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

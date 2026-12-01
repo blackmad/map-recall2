@@ -1,0 +1,203 @@
+{
+ "street": "Voetboogstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175484",
+   "addresses": [
+    "Voetboogstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 13",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 247,
+     "bagId": "0363010000855695"
+    },
+    {
+     "address": "Kalverstraat 172",
+     "use": "winkelfunctie",
+     "areaM2": 3175,
+     "bagId": "0363010000976044"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038644,
+     "lngLat": [
+      4.8912911,
+      52.3683482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "172",
+      "addr:postcode": "1012XE",
+      "addr:street": "Kalverstraat",
+      "name": "Vintage Corner",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4454997790,
+     "lngLat": [
+      4.8908542,
+      52.3682418
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-17",
+      "addr:postcode": "1012XK",
+      "addr:street": "Voetboogstraat",
+      "amenity": "restaurant",
+      "name": "Chop Chop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175486",
+   "addresses": [
+    "Voetboogstraat 19B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010003702464"
+    },
+    {
+     "address": "Kalverstraat 176",
+     "use": "winkelfunctie",
+     "areaM2": 294,
+     "bagId": "0363010003702448"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038610,
+     "lngLat": [
+      4.8906997,
+      52.3680963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16-H",
+      "addr:postcode": "1012XL",
+      "addr:street": "Voetboogstraat",
+      "female": "yes",
+      "male": "yes",
+      "name": "Dream Beauty",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176055",
+   "addresses": [
+    "Voetboogstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000855703"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176054",
+   "addresses": [
+    "Voetboogstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 23-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000855710"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038841,
+     "lngLat": [
+      4.8909578,
+      52.3679513
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29A",
+      "addr:postcode": "1012XK",
+      "addr:street": "Voetboogstraat",
+      "craft": "tailor",
+      "name": "Kalver",
+      "shop": "dry_cleaning",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 5752469055,
+     "lngLat": [
+      4.8909174,
+      52.3680262
+     ],
+     "tags": {
+      "addr:housenumber": "23",
+      "addr:postcode": "1012XK",
+      "addr:street": "Voetboogstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "bhattipasalamsterdam",
+      "contact:instagram": "bhattipasal",
+      "cuisine": "nepalese",
+      "diet:vegetarian": "yes",
+      "email": "info@bhattipasal.nl",
+      "name": "Bhatti Pasal",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 623 1180",
+      "website": "https://www.bhattipasal.nl/voetboogstraat",
+      "wheelchair": "no",
+      "wikimedia_commons": "Category:Bhatti Pasal, Voetboogstraat, Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

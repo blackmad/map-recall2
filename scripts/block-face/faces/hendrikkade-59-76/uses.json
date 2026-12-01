@@ -1,0 +1,387 @@
+{
+ "street": "Prins Hendrikkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165691",
+   "addresses": [
+    "Prins Hendrikkade 75",
+    "Prins Hendrikkade 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 75",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000783025"
+    },
+    {
+     "address": "Prins Hendrikkade 76",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000783026"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 174996833,
+     "lngLat": [
+      4.9011474,
+      52.3764324
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74-77",
+      "addr:postcode": "1012AE",
+      "addr:street": "Prins Hendrikkade",
+      "alt_name": "Sint Nicolaaskerk",
+      "amenity": "place_of_worship",
+      "basilica": "minor",
+      "building": "church",
+      "building:levels": "3",
+      "building:material": "brick",
+      "denomination": "roman_catholic",
+      "name": "Co-kathedrale Basiliek van Sint Nicolaas",
+      "name:de": "Konkathedrale St. Nikolaus",
+      "name:ko": "세인트 니콜라스 대성당",
+      "name:ru": "Церковь святого Николая",
+      "name:zh": "聖尼可拉教堂",
+      "note": "Basiliek sinds 2015, co-kathedraal sinds 2025.",
+      "official_name": "Co-kathedrale Basiliek van Sint Nicolaas",
+      "old_name": "Nicolaasbasiliek",
+      "opening_hours": "Su-Mo 12:00-15:00; Tu-Sa 11:00-16:00",
+      "ref:bag": "0363100012165691",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1875",
+      "website": "https://nicolaas-parochie.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q1350750",
+      "wikimedia_commons": "Category:Sint-Nicolaaskerk (Amsterdam)",
+      "wikipedia": "nl:Co-kathedrale basiliek van de Heilige Nicolaas"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 174996833,
+     "lngLat": [
+      4.9011474,
+      52.3764324
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74-77",
+      "addr:postcode": "1012AE",
+      "addr:street": "Prins Hendrikkade",
+      "alt_name": "Sint Nicolaaskerk",
+      "amenity": "place_of_worship",
+      "basilica": "minor",
+      "building": "church",
+      "building:levels": "3",
+      "building:material": "brick",
+      "denomination": "roman_catholic",
+      "name": "Co-kathedrale Basiliek van Sint Nicolaas",
+      "name:de": "Konkathedrale St. Nikolaus",
+      "name:ko": "세인트 니콜라스 대성당",
+      "name:ru": "Церковь святого Николая",
+      "name:zh": "聖尼可拉教堂",
+      "note": "Basiliek sinds 2015, co-kathedraal sinds 2025.",
+      "official_name": "Co-kathedrale Basiliek van Sint Nicolaas",
+      "old_name": "Nicolaasbasiliek",
+      "opening_hours": "Su-Mo 12:00-15:00; Tu-Sa 11:00-16:00",
+      "ref:bag": "0363100012165691",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1875",
+      "website": "https://nicolaas-parochie.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q1350750",
+      "wikimedia_commons": "Category:Sint-Nicolaaskerk (Amsterdam)",
+      "wikipedia": "nl:Co-kathedrale basiliek van de Heilige Nicolaas"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182721",
+   "addresses": [
+    "Prins Hendrikkade 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 72-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 14502,
+     "bagId": "0363010000961798"
+    },
+    {
+     "address": "Prins Hendrikkade 72-2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976331"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182719",
+   "addresses": [
+    "Prins Hendrikkade 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 69-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966704"
+    },
+    {
+     "address": "Prins Hendrikkade 69-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966705"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182720",
+   "addresses": [
+    "Prins Hendrikkade 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 68",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976332"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182718",
+   "addresses": [
+    "Prins Hendrikkade 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 67",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966703"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251127910,
+     "lngLat": [
+      4.9004724,
+      52.3764859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59-72",
+      "addr:postcode": "1021AD",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "restaurant",
+      "contact:facebook": "vermeer.amsterdam",
+      "contact:instagram": "restaurantvermeer",
+      "email": "info@restaurantvermeer.nl",
+      "name": "Vermeer",
+      "opening_hours": "We-Sa 18:00-20:30",
+      "phone": "+31 20 556 4885",
+      "website": "https://www.restaurantvermeer.nl/",
+      "wikidata": "Q7316098",
+      "wikipedia": "nl:Vermeer (restaurant)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171455",
+   "addresses": [
+    "Prins Hendrikkade 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 66-H",
+     "use": "sportfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000961797"
+    },
+    {
+     "address": "Prins Hendrikkade 66-3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976333"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165693",
+   "addresses": [
+    "Prins Hendrikkade 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 59",
+     "use": "logiesfunctie",
+     "areaM2": 14502,
+     "bagId": "0363010000783023"
+    },
+    {
+     "address": "Zeedijk 9",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962691"
+    },
+    {
+     "address": "Oudezijds Kolk 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976468"
+    },
+    {
+     "address": "Zeedijk 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000977333"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251127911,
+     "lngLat": [
+      4.9003632,
+      52.3764319
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59-72",
+      "addr:postcode": "1012AD",
+      "addr:street": "Prins Hendrikkade",
+      "brand": "NH Collection Hotels",
+      "brand:wikidata": "Q1604631",
+      "email": "nhbarbizonpalace@nh-hotels.com",
+      "name": "NH Collection Amsterdam Barbizon Palace",
+      "phone": "+31 20 556 4564",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.nh-hotels.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1179559731,
+     "lngLat": [
+      4.9000606,
+      52.3763747
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58",
+      "addr:street": "Prins Hendrikkade",
+      "name": "The A-Post",
+      "shop": "newsagent",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    },
+    {
+     "type": "node",
+     "id": 2724317286,
+     "lngLat": [
+      4.900383,
+      52.3760884
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012AN",
+      "addr:street": "Zeedijk",
+      "amenity": "bar",
+      "name": "Bar Mardique",
+      "name:it": "Mardique",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724317791,
+     "lngLat": [
+      4.9001154,
+      52.3763839
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1012AD",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "cafe",
+      "name": "T'aart",
+      "panoramax": "09f4b5ad-a0a7-4b65-9093-f4af37bf2eed",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11945638123,
+     "lngLat": [
+      4.9001184,
+      52.3764665
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

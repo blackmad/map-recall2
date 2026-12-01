@@ -1,0 +1,119 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182724",
+   "addresses": [
+    "Zeedijk 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 17-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000962694"
+    },
+    {
+     "address": "Zeedijk 17-2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962695"
+    },
+    {
+     "address": "Zeedijk 17-3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977329"
+    },
+    {
+     "address": "Zeedijk 17-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977330"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2627756956,
+     "lngLat": [
+      4.9005243,
+      52.3759653
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1012AN",
+      "addr:street": "Zeedijk",
+      "amenity": "pub",
+      "name": "De Rode Laars",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182723",
+   "addresses": [
+    "Zeedijk 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 19-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962697"
+    },
+    {
+     "address": "Zeedijk 19-3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962698"
+    },
+    {
+     "address": "Zeedijk 19-2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977327"
+    },
+    {
+     "address": "Zeedijk 19-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000977328"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531666586,
+     "lngLat": [
+      4.9006046,
+      52.3759159
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Porta aperta",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

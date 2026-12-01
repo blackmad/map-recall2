@@ -1,0 +1,771 @@
+{
+ "street": "Waterpoortsteeg",
+ "seed": "0363100012182548",
+ "members": [
+  "0363100012182548",
+  "0363100012182706"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165628",
+   "reason": "frontage 88.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012165689",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012165690",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182637"
+  },
+  {
+   "pandId": "0363100012165692",
+   "reason": "frontage 67.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012165694",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012165696",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012165697",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012165698",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171422",
+   "reason": "frontage 74.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171423",
+   "reason": "frontage 75.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171426",
+   "reason": "frontage 80.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171427",
+   "reason": "frontage 92.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171493",
+   "reason": "frontage 92.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171494",
+   "reason": "frontage 37.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171495",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171496",
+   "reason": "frontage 34.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "frontage 57.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "frontage 67.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171505",
+   "reason": "frontage 93.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171579",
+   "reason": "frontage 84.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171581",
+   "reason": "frontage 65.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171639",
+   "reason": "frontage 69.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171640",
+   "reason": "frontage 40.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171641",
+   "reason": "frontage 76.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171642",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012171643"
+  },
+  {
+   "pandId": "0363100012171643",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182638"
+  },
+  {
+   "pandId": "0363100012171644",
+   "reason": "frontage 36.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171645",
+   "reason": "frontage 30.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171646",
+   "reason": "frontage 70.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171647",
+   "reason": "frontage 66.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171648",
+   "reason": "frontage 31.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171649",
+   "reason": "frontage 91.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171650",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171651",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171652",
+   "reason": "frontage 83.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171696",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171762",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171915",
+   "reason": "frontage 48.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171916",
+   "reason": "frontage 70.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171919",
+   "reason": "frontage 49.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171920",
+   "reason": "frontage 72.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012171921",
+   "reason": "frontage 49.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177881",
+   "reason": "frontage 108.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177882",
+   "reason": "frontage 102.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177883",
+   "reason": "frontage 100.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177884",
+   "reason": "frontage 103.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177889",
+   "reason": "frontage 95.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "frontage 96.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177964",
+   "reason": "frontage 84.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177973",
+   "reason": "frontage 77.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177974",
+   "reason": "frontage 88.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177983",
+   "reason": "frontage 99.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177992",
+   "reason": "frontage 107.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012177997",
+   "reason": "frontage 94.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178002",
+   "reason": "frontage 98.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178003",
+   "reason": "frontage 109.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178004",
+   "reason": "frontage 104.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178005",
+   "reason": "frontage 96.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178006",
+   "reason": "frontage 92.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178010",
+   "reason": "frontage 66.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178011",
+   "reason": "frontage 98.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178012",
+   "reason": "frontage 118.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178013",
+   "reason": "frontage 113.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178014",
+   "reason": "frontage 53.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178025",
+   "reason": "frontage 91.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178026",
+   "reason": "frontage 91.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178027",
+   "reason": "frontage 91.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178035",
+   "reason": "frontage 50.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178051",
+   "reason": "frontage 117.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012178063",
+   "reason": "frontage 106.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012181770",
+   "reason": "frontage 76.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012181771",
+   "reason": "frontage 68.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012181772",
+   "reason": "frontage 73.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012181773",
+   "reason": "frontage 53.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182248",
+   "reason": "frontage 49.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182249",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182252",
+   "reason": "frontage 70.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182257",
+   "reason": "frontage 74.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182258",
+   "reason": "frontage 79.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182259",
+   "reason": "frontage 90.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182260",
+   "reason": "frontage 86.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182261",
+   "reason": "frontage 94.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182264",
+   "reason": "frontage 71.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "frontage 74.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182361",
+   "reason": "frontage 73.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182362",
+   "reason": "frontage 55.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "frontage 49.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "frontage 46.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182365",
+   "reason": "frontage 42.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "frontage 49.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182367",
+   "reason": "frontage 41.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182368",
+   "reason": "frontage 31.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182369",
+   "reason": "frontage 39.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182370",
+   "reason": "frontage 36.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182371",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012165690"
+  },
+  {
+   "pandId": "0363100012182372",
+   "reason": "frontage 31.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "frontage 53.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "frontage 57.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "frontage 57.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182376",
+   "reason": "frontage 59.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182377",
+   "reason": "frontage 54.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182378",
+   "reason": "frontage 49.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "frontage 53.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "frontage 71.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "frontage 66.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "frontage 75.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182383",
+   "reason": "frontage 36.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182433",
+   "reason": "frontage 50.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182434",
+   "reason": "frontage 71.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182435",
+   "reason": "frontage 74.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182437",
+   "reason": "frontage 103.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182441",
+   "reason": "frontage 82.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182442",
+   "reason": "frontage 98.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182447",
+   "reason": "frontage 50.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182448",
+   "reason": "frontage 68.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182449",
+   "reason": "frontage 57.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182469",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182470",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182706"
+  },
+  {
+   "pandId": "0363100012182471",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182470"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "frontage 72.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182476",
+   "reason": "frontage 86.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "frontage 66.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182478",
+   "reason": "frontage 86.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182479",
+   "reason": "frontage 91.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182480",
+   "reason": "frontage 86.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182531",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182470"
+  },
+  {
+   "pandId": "0363100012182532",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182470"
+  },
+  {
+   "pandId": "0363100012182533",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182470"
+  },
+  {
+   "pandId": "0363100012182534",
+   "reason": "frontage 31.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182535",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182536",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182537",
+   "reason": "frontage 44.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182538",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182539",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182540",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182707"
+  },
+  {
+   "pandId": "0363100012182541",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182540"
+  },
+  {
+   "pandId": "0363100012182542",
+   "reason": "frontage 32.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182543",
+   "reason": "frontage 56.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182544",
+   "reason": "frontage 43.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182545",
+   "reason": "frontage 39.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182546",
+   "reason": "frontage 61.2 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182547",
+   "reason": "frontage 56.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182549",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182550",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182551",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182636",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182637",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182639"
+  },
+  {
+   "pandId": "0363100012182638",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182639"
+  },
+  {
+   "pandId": "0363100012182707",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182708",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182707"
+  },
+  {
+   "pandId": "0363100012182709",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182710",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182711",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182709"
+  },
+  {
+   "pandId": "0363100012182712",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182709"
+  },
+  {
+   "pandId": "0363100012182713",
+   "reason": "frontage 57.5 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182715",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182716",
+   "reason": "frontage 93.7 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182722",
+   "reason": "frontage 80.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182723",
+   "reason": "frontage 91.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182822",
+   "reason": "frontage 94.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182823",
+   "reason": "frontage 98.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182824",
+   "reason": "frontage 84.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182825",
+   "reason": "frontage 99.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183091",
+   "reason": "frontage 77.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183092",
+   "reason": "frontage 75.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183093",
+   "reason": "frontage 74.3 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183094",
+   "reason": "frontage 81.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183095",
+   "reason": "frontage 91.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "frontage 94.0 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012570731",
+   "reason": "frontage 105.9 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012571534",
+   "reason": "frontage 74.1 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012571535",
+   "reason": "no frontage on Waterpoortsteeg: No footprint edge faces Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012571536",
+   "reason": "frontage 69.4 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012571537",
+   "reason": "frontage 72.8 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012571540",
+   "reason": "sightline to Waterpoortsteeg crosses 0363100012182707"
+  },
+  {
+   "pandId": "0363100012571542",
+   "reason": "frontage 93.6 m from Waterpoortsteeg"
+  },
+  {
+   "pandId": "0363100012182639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182714",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182548",
+   "alongM": 0,
+   "widthM": 8.15,
+   "eavesM": 11.85,
+   "roofMaxM": 15.04,
+   "storeys3dbag": 5,
+   "builtYear": 1743,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182706",
+   "alongM": 10.23,
+   "widthM": 12.31,
+   "eavesM": 12.2,
+   "roofMaxM": 16.35,
+   "storeys3dbag": 5,
+   "builtYear": 1976,
+   "uncertainty": []
+  }
+ ]
+}

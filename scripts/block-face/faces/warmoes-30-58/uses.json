@@ -1,0 +1,1028 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178541",
+   "addresses": [
+    "Warmoesstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 58-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 232,
+     "bagId": "0363010000692305"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285820,
+     "lngLat": [
+      4.8981363,
+      52.3752723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57-H",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "name": "Mr Tom Snack Bar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 2724285838,
+     "lngLat": [
+      4.898001,
+      52.3753025
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58-H",
+      "addr:postcode": "1012JG",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "contact:facebook": "drinknsinkbar",
+      "contact:instagram": "drinknsinkbar",
+      "contact:twitter": "drink_sink",
+      "email": "info@drinknsink.com",
+      "name": "Drink 'n Sink",
+      "opening_hours": "Mo-Th,Su 10:00-01:00; Fr-Sa 10:00-03:00",
+      "phone": "+31 20 223 5301",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://drinknsink.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9035376871,
+     "lngLat": [
+      4.8981031,
+      52.3752467
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "contact:facebook": "Pimpsteakbarbistro",
+      "name": "Pimp Steak",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa-Su 09:00-22:00",
+      "phone": "+31 20 233 5560",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://pimpsteak.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178540",
+   "addresses": [
+    "Warmoesstraat 56C",
+    "Warmoesstraat 56D",
+    "Warmoesstraat 56A",
+    "Warmoesstraat 56E",
+    "Warmoesstraat 56B",
+    "Warmoesstraat 56F",
+    "Warmoesstraat 56G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 56C",
+     "use": "winkelfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000657235"
+    },
+    {
+     "address": "Warmoesstraat 56D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000657236"
+    },
+    {
+     "address": "Warmoesstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000657237"
+    },
+    {
+     "address": "Warmoesstraat 56E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657238"
+    },
+    {
+     "address": "Warmoesstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000657239"
+    },
+    {
+     "address": "Warmoesstraat 56F",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000657240"
+    },
+    {
+     "address": "Warmoesstraat 56G",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000657241"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268096195,
+     "lngLat": [
+      4.8980572,
+      52.3753457
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56",
+      "addr:postcode": "1012JG",
+      "addr:street": "Warmoesstraat",
+      "email": "hw.warmoesstraat@henriwillig.com",
+      "name": "Henri Willig",
+      "opening_hours": "Mo-Su 10:00-20:00",
+      "phone": "+31 6 53661780",
+      "shop": "cheese",
+      "website": "https://henriwillig.com/en/visit-us/cheesestore/amsterdam/warmoesstraat/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178538",
+   "addresses": [
+    "Warmoesstraat 54A",
+    "Warmoesstraat 54B",
+    "Warmoesstraat 54D",
+    "Warmoesstraat 54E",
+    "Warmoesstraat 54F",
+    "Warmoesstraat 54G",
+    "Warmoesstraat 54H",
+    "Warmoesstraat 54K",
+    "Warmoesstraat 54C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 54A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001024203"
+    },
+    {
+     "address": "Warmoesstraat 54B",
+     "use": "kantoorfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001024204"
+    },
+    {
+     "address": "Warmoesstraat 54D",
+     "use": "winkelfunctie",
+     "areaM2": 181,
+     "bagId": "0363010001024209"
+    },
+    {
+     "address": "Warmoesstraat 54E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001024210"
+    },
+    {
+     "address": "Warmoesstraat 54F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001024211"
+    },
+    {
+     "address": "Warmoesstraat 54G",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001024212"
+    },
+    {
+     "address": "Warmoesstraat 54H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001024213"
+    },
+    {
+     "address": "Warmoesstraat 54K",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010010953687"
+    },
+    {
+     "address": "Warmoesstraat 54C",
+     "use": "kantoorfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001024206"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268096196,
+     "lngLat": [
+      4.8981212,
+      52.3753918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54",
+      "addr:postcode": "1012JG",
+      "addr:street": "Warmoesstraat",
+      "name": "Elements of Nature",
+      "shop": "smartshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178539",
+   "addresses": [
+    "Warmoesstraat 52D",
+    "Warmoesstraat 52A",
+    "Warmoesstraat 52B",
+    "Warmoesstraat 52E",
+    "Warmoesstraat 52C",
+    "Warmoesstraat 52F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 52D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000618517"
+    },
+    {
+     "address": "Warmoesstraat 52A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000862012"
+    },
+    {
+     "address": "Warmoesstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000862013"
+    },
+    {
+     "address": "Warmoesstraat 52E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000862014"
+    },
+    {
+     "address": "Warmoesstraat 52C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000943371"
+    },
+    {
+     "address": "Warmoesstraat 52F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000943372"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285658,
+     "lngLat": [
+      4.8981674,
+      52.3754214
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52A",
+      "addr:postcode": "1012JG",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "contact:facebook": "hillstreetbluesdam",
+      "contact:instagram": "hillstreetbluesamsterdam",
+      "contact:twitter": "hillstreetnl",
+      "name": "Hill Street Blues",
+      "opening_hours": "Su-Th 12:00-01:00; Fr-Sa 12:00-03:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hillstreetblues.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165091",
+   "addresses": [
+    "Warmoesstraat 44",
+    "Warmoesstraat 44A",
+    "Warmoesstraat 44B",
+    "Warmoesstraat 44C",
+    "Warmoesstraat 46",
+    "Warmoesstraat 46A",
+    "Warmoesstraat 46B",
+    "Warmoesstraat 46C",
+    "Warmoesstraat 48",
+    "Warmoesstraat 48A",
+    "Warmoesstraat 48B",
+    "Warmoesstraat 48C",
+    "Warmoesstraat 50A",
+    "Warmoesstraat 50B",
+    "Warmoesstraat 50C",
+    "Warmoesstraat 50D",
+    "Warmoesstraat 50E",
+    "Warmoesstraat 50F",
+    "Warmoesstraat 50G",
+    "Warmoesstraat 50H",
+    "Warmoesstraat 50K",
+    "Warmoesstraat 50L",
+    "Warmoesstraat 50M",
+    "Warmoesstraat 50N",
+    "Warmoesstraat 50P",
+    "Warmoesstraat 50R",
+    "Warmoesstraat 50S",
+    "Warmoesstraat 50T",
+    "Warmoesstraat 50U",
+    "Warmoesstraat 50V",
+    "Warmoesstraat 50W",
+    "Warmoesstraat 50X",
+    "Warmoesstraat 50Y",
+    "Warmoesstraat 50Z"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 48",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 3181,
+     "bagId": "0363010000862001"
+    },
+    {
+     "address": "Warmoesstraat 44",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012118666"
+    },
+    {
+     "address": "Warmoesstraat 46",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012118667"
+    },
+    {
+     "address": "Warmoesstraat 48",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012118668"
+    },
+    {
+     "address": "Warmoesstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012118669"
+    },
+    {
+     "address": "Warmoesstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012118670"
+    },
+    {
+     "address": "Warmoesstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012118671"
+    },
+    {
+     "address": "Warmoesstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012118672"
+    },
+    {
+     "address": "Warmoesstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012118673"
+    },
+    {
+     "address": "Warmoesstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012118674"
+    },
+    {
+     "address": "Warmoesstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012118675"
+    },
+    {
+     "address": "Warmoesstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012118676"
+    },
+    {
+     "address": "Warmoesstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012118677"
+    },
+    {
+     "address": "Warmoesstraat 50E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012118678"
+    },
+    {
+     "address": "Warmoesstraat 50F",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012118679"
+    },
+    {
+     "address": "Warmoesstraat 50G",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012118680"
+    },
+    {
+     "address": "Warmoesstraat 50H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012118681"
+    },
+    {
+     "address": "Warmoesstraat 50K",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012118682"
+    },
+    {
+     "address": "Warmoesstraat 50L",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012118683"
+    },
+    {
+     "address": "Warmoesstraat 50M",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012118684"
+    },
+    {
+     "address": "Warmoesstraat 50N",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012118685"
+    },
+    {
+     "address": "Warmoesstraat 50P",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012118686"
+    },
+    {
+     "address": "Warmoesstraat 50R",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012118687"
+    },
+    {
+     "address": "Warmoesstraat 50S",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012118688"
+    },
+    {
+     "address": "Warmoesstraat 50T",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012118689"
+    },
+    {
+     "address": "Warmoesstraat 50U",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012118690"
+    },
+    {
+     "address": "Warmoesstraat 50V",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012118691"
+    },
+    {
+     "address": "Warmoesstraat 50W",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012118692"
+    },
+    {
+     "address": "Warmoesstraat 50X",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012118693"
+    },
+    {
+     "address": "Warmoesstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012130251"
+    },
+    {
+     "address": "Warmoesstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012130252"
+    },
+    {
+     "address": "Warmoesstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012130253"
+    },
+    {
+     "address": "Warmoesstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012130254"
+    },
+    {
+     "address": "Warmoesstraat 50Y",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012130255"
+    },
+    {
+     "address": "Warmoesstraat 50Z",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012130256"
+    }
+   ],
+   "units": 35,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5137467255,
+     "lngLat": [
+      4.8983238,
+      52.3755404
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Naked Espresso",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "outdoor_seating": "no",
+      "takeaway": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6761981957,
+     "lngLat": [
+      4.8983854,
+      52.3755723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "brand": "Jamin",
+      "brand:website": "https://jamin.nl",
+      "brand:wikidata": "Q2291848",
+      "brand:wikipedia": "nl:Jamin",
+      "fixme": "Filiaal wordt niet weergegeven op website Jamin. Bestaat deze nog?",
+      "name": "Jamin",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "phone": "+31 6 44339925",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.jamin.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14051308602,
+     "lngLat": [
+      4.8982623,
+      52.3755021
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "cuisine": "sandwich",
+      "name": "Sandwichshop Amsterdam Damrak"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165092",
+   "addresses": [
+    "Warmoesstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 40",
+     "use": "logiesfunctie",
+     "areaM2": 1860,
+     "bagId": "0363010002004778"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1350845699,
+     "lngLat": [
+      4.8984412,
+      52.375628
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "42",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "air_conditioning": "yes",
+      "contact:facebook": "hotelccamsterdam",
+      "contact:instagram": "hotelccamsterdam",
+      "email": "reservation@hotelcc.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Hotel CC",
+      "operator": "WIN Hotels",
+      "phone": "+31 20 527 0027",
+      "stars": "3",
+      "tourism": "hotel",
+      "website": "http://www.hotelcc.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171338",
+   "addresses": [
+    "Warmoesstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 38",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 208,
+     "bagId": "0363010003684138"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268096198,
+     "lngLat": [
+      4.8985602,
+      52.3756951
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Da Giorgio",
+      "phone": "+31 20 622 9868",
+      "website": "https://www.dagiorgio.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171339",
+   "addresses": [
+    "Warmoesstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 36-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000610213"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268096199,
+     "lngLat": [
+      4.8986087,
+      52.3757271
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "PITAPALACEAMS",
+      "contact:instagram": "pitapalaceamsterdam",
+      "cuisine": "syrian",
+      "name": "Pita Palace",
+      "opening_hours": "Su-Th 11:30-01:00; Fr-Sa 11:30-03:00",
+      "website": "https://pita-palace.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8986645358,
+     "lngLat": [
+      4.8987461,
+      52.3756883
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "syrian",
+      "diet:halal": "yes",
+      "name": "Adam Palace"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178890",
+   "addresses": [
+    "Warmoesstraat 34A",
+    "Warmoesstraat 34B",
+    "Warmoesstraat 34C",
+    "Warmoesstraat 34D",
+    "Warmoesstraat 34E",
+    "Warmoesstraat 34F",
+    "Warmoesstraat 34G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000993864"
+    },
+    {
+     "address": "Warmoesstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000993867"
+    },
+    {
+     "address": "Warmoesstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000993871"
+    },
+    {
+     "address": "Warmoesstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000993879"
+    },
+    {
+     "address": "Warmoesstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000993881"
+    },
+    {
+     "address": "Warmoesstraat 34F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000993882"
+    },
+    {
+     "address": "Warmoesstraat 34G",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 341,
+     "bagId": "0363010000993883"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268096200,
+     "lngLat": [
+      4.8986642,
+      52.3757586
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "email": "info@caffe-italia-amsterdam.nl",
+      "name": "Caffe Italia",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-02:00",
+      "phone": "+31 20 330 1200",
+      "website": "https://caffe-italia-amsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8986645358,
+     "lngLat": [
+      4.8987461,
+      52.3756883
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "syrian",
+      "diet:halal": "yes",
+      "name": "Adam Palace"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178892",
+   "addresses": [
+    "Warmoesstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000861990"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13361131832,
+     "lngLat": [
+      4.8987018,
+      52.375795
+     ],
+     "tags": {
+      "amenity": "atm",
+      "cash_in": "no",
+      "covered": "yes",
+      "indoor": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13361165101,
+     "lngLat": [
+      4.8987109,
+      52.375799
+     ],
+     "tags": {
+      "amenity": "atm",
+      "cash_in": "no",
+      "covered": "yes",
+      "indoor": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178891",
+   "addresses": [
+    "Warmoesstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 30-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000861987"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267793990,
+     "lngLat": [
+      4.8988237,
+      52.3758818
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012JD",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cannabis",
+      "name": "Hunters Coffee Shop",
+      "website": "https://www.hunters-coffeeshop.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 4267793991,
+     "lngLat": [
+      4.8987493,
+      52.3758283
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "name": "Laundromat Happy Inn",
+      "shop": "laundry",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

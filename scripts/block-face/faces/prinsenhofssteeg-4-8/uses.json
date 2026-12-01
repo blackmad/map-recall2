@@ -1,0 +1,92 @@
+{
+ "street": "Prinsenhofssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171238",
+   "addresses": [
+    "Prinsenhofssteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsenhofssteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000785785"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178825",
+   "addresses": [
+    "Prinsenhofssteeg 6",
+    "Prinsenhofssteeg 7",
+    "Prinsenhofssteeg 8",
+    "Prinsenhofssteeg 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 162-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000996086"
+    },
+    {
+     "address": "Prinsenhofssteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001009177"
+    },
+    {
+     "address": "Prinsenhofssteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001011578"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 162A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012065794"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 162D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012065795"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 162E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012065796"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 162B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012065797"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 162C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012065798"
+    },
+    {
+     "address": "Prinsenhofssteeg 8A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012158816"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

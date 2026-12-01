@@ -1,0 +1,102 @@
+{
+ "street": "Nieuwe Doelenstraat",
+ "seed": "0363100012253808",
+ "members": [
+  "0363100012253808",
+  "0363100012253809",
+  "0363100012253810"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012253808 (face continues: 168174 571527 571528)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012253810 (face continues: 168171)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165110",
+   "reason": "frontage 39.5 m from Nieuwe Doelenstraat"
+  },
+  {
+   "pandId": "0363100012168172",
+   "reason": "sightline to Nieuwe Doelenstraat crosses 0363100012168174"
+  },
+  {
+   "pandId": "0363100012168173",
+   "reason": "frontage 47.9 m from Nieuwe Doelenstraat"
+  },
+  {
+   "pandId": "0363100012168238",
+   "reason": "frontage 59.7 m from Nieuwe Doelenstraat"
+  },
+  {
+   "pandId": "0363100012179473",
+   "reason": "sightline to Nieuwe Doelenstraat crosses 0363100012168174"
+  },
+  {
+   "pandId": "0363100012180406",
+   "reason": "frontage 79.5 m from Nieuwe Doelenstraat"
+  },
+  {
+   "pandId": "0363100012168170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180410",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180412",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180413",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180414",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012253808",
+   "alongM": 0,
+   "widthM": 5.9,
+   "eavesM": 12.96,
+   "roofMaxM": 18.39,
+   "storeys3dbag": 0,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012253809",
+   "alongM": 5.86,
+   "widthM": 5.83,
+   "eavesM": 13.11,
+   "roofMaxM": 15.56,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012253810",
+   "alongM": 11.79,
+   "widthM": 6.02,
+   "eavesM": 15.26,
+   "roofMaxM": 18.46,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

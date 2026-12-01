@@ -1,0 +1,282 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170998",
+   "addresses": [
+    "Singel 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 29-H",
+     "use": "woonfunctie",
+     "areaM2": 314,
+     "bagId": "0363010012171329"
+    },
+    {
+     "address": "Singel 29-H",
+     "use": "kantoorfunctie",
+     "areaM2": 197,
+     "bagId": "0363010000809681"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175241",
+   "addresses": [
+    "Singel 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 31-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000809686"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175243",
+   "addresses": [
+    "Singel 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 33-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000809688"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175242",
+   "addresses": [
+    "Singel 35",
+    "Singel 37",
+    "Singel 37A",
+    "Singel 37B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 37",
+     "use": "woonfunctie",
+     "areaM2": 311,
+     "bagId": "0363010000949935"
+    },
+    {
+     "address": "Singel 35-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000952414"
+    },
+    {
+     "address": "Singel 37A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012576766"
+    },
+    {
+     "address": "Singel 37B",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010012576767"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175278",
+   "addresses": [
+    "Singel 39",
+    "Singel 39C",
+    "Singel 39E",
+    "Singel 39D",
+    "Singel 39A",
+    "Singel 39B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 39-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000809697"
+    },
+    {
+     "address": "Singel 39-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000809698"
+    },
+    {
+     "address": "Singel 39C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000809699"
+    },
+    {
+     "address": "Singel 39E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010003767255"
+    },
+    {
+     "address": "Singel 39D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010003767256"
+    },
+    {
+     "address": "Singel 39A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012108960"
+    },
+    {
+     "address": "Singel 39B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012108961"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175250",
+   "addresses": [
+    "Singel 41A",
+    "Singel 41B",
+    "Singel 41C",
+    "Singel 41E",
+    "Singel 41D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 41A",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000615494"
+    },
+    {
+     "address": "Singel 41B",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000615495"
+    },
+    {
+     "address": "Singel 41C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001036893"
+    },
+    {
+     "address": "Singel 41E",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012072267"
+    },
+    {
+     "address": "Singel 41D",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012072268"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175290",
+   "addresses": [
+    "Singel 43A",
+    "Singel 43B",
+    "Singel 43C",
+    "Singel 43D",
+    "Singel 43E",
+    "Singel 43F",
+    "Singel 43G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 43A",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001009462"
+    },
+    {
+     "address": "Singel 43B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009463"
+    },
+    {
+     "address": "Singel 43C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001009464"
+    },
+    {
+     "address": "Singel 43D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001009465"
+    },
+    {
+     "address": "Singel 43E",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001009466"
+    },
+    {
+     "address": "Singel 43F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001009467"
+    },
+    {
+     "address": "Singel 43G",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001009468"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12217707965,
+     "lngLat": [
+      4.8925153,
+      52.3769961
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1012VC",
+      "addr:street": "Singel",
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Louis",
+      "outdoor_seating": "yes",
+      "website": "https://louis-amsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

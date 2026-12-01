@@ -1,0 +1,322 @@
+{
+ "street": "Handboogstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167924",
+   "addresses": [
+    "Handboogstraat 5",
+    "Handboogstraat 7",
+    "Handboogstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Handboogstraat 5",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1045,
+     "bagId": "0363010000658396"
+    },
+    {
+     "address": "Handboogstraat 7",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962883"
+    },
+    {
+     "address": "Handboogstraat 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977448"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167923",
+   "addresses": [
+    "Handboogstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Handboogstraat 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000658398"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752454220,
+     "lngLat": [
+      4.8902472,
+      52.3680803
+     ],
+     "tags": {
+      "addr:housenumber": "11",
+      "addr:postcode": "1012XM",
+      "addr:street": "Handboogstraat",
+      "amenity": "nightclub",
+      "contact:instagram": "tuftufamsterdam",
+      "email": "info@tuftuf.nl",
+      "min_age": "25",
+      "name": "tuftuf",
+      "website": "https://tuftuf.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175877",
+   "addresses": [
+    "Handboogstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Handboogstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000658399"
+    },
+    {
+     "address": "Handboogstraat 15-1",
+     "use": "kantoorfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000761424"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4988848198,
+     "lngLat": [
+      4.8902686,
+      52.3680199
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:street": "Handboogstraat",
+      "amenity": "bar",
+      "contact:instagram": "shu.amsterdam",
+      "email": "info@shuamsterdam.com",
+      "min_age": "25",
+      "name": "SHU",
+      "opening_hours": "Su-We 21:00-02:00,Th 21:00-03:00,Fr-Sa 21:00-03:30",
+      "website": "https://shuamsterdam.com/",
+      "website:menu": "https://www.shuamsterdam.com/_files/ugd/c92571_4393b14a0ee34858a024495b69a12bcb.pdf",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175878",
+   "addresses": [
+    "Handboogstraat 17A",
+    "Handboogstraat 17B",
+    "Handboogstraat 19A",
+    "Handboogstraat 19B",
+    "Handboogstraat 19C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Handboogstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010003713708"
+    },
+    {
+     "address": "Handboogstraat 17B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 207,
+     "bagId": "0363010003713709"
+    },
+    {
+     "address": "Handboogstraat 19A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003713710"
+    },
+    {
+     "address": "Handboogstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010003713711"
+    },
+    {
+     "address": "Handboogstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010003713712"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038682,
+     "lngLat": [
+      4.890326,
+      52.3679936
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17A",
+      "addr:postcode": "1012XM",
+      "addr:street": "Handboogstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-02-19",
+      "contact:instagram": "cannibaleroyale",
+      "cuisine": "burger;steak_house;sandwich",
+      "email": "bookingcr@cannibaleroyale.nl",
+      "name": "Cannibale Royale Handboogstraat",
+      "opening_hours": "Su-Th 18:00-01:00; Fr-Sa 18:00-02:00",
+      "phone": "+31 20 233 7160",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cannibaleroyale.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175881",
+   "addresses": [
+    "Handboogstraat 27A",
+    "Handboogstraat 27B",
+    "Handboogstraat 27",
+    "Handboogstraat 27C",
+    "Handboogstraat 27D",
+    "Handboogstraat 27E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 26",
+     "use": "winkelfunctie",
+     "areaM2": 1068,
+     "bagId": "0363010003702161"
+    },
+    {
+     "address": "Handboogstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010003702162"
+    },
+    {
+     "address": "Handboogstraat 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011957704"
+    },
+    {
+     "address": "Heiligeweg 26",
+     "use": "winkelfunctie",
+     "areaM2": 980,
+     "bagId": "0363010012085428"
+    },
+    {
+     "address": "Handboogstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012118241"
+    },
+    {
+     "address": "Handboogstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012118242"
+    },
+    {
+     "address": "Handboogstraat 27E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012118243"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038824,
+     "lngLat": [
+      4.8907693,
+      52.3677438
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012XR",
+      "addr:street": "Heiligeweg",
+      "brand": "& Other Stories",
+      "brand:wikidata": "Q85322338",
+      "clothes": "women",
+      "name": "& Other Stories",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175879",
+   "addresses": [
+    "Handboogstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Handboogstraat 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000658406"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5040954429,
+     "lngLat": [
+      4.8904809,
+      52.3677317
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1012XM",
+      "addr:street": "Handboogstraat",
+      "name": "Dampkring",
+      "opening_hours": "Mo-Su 10:00-01:00",
+      "shop": "cannabis",
+      "website": "https://dampkringcoffeeshopamsterdam.business.site/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

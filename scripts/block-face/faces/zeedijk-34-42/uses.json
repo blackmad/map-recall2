@@ -1,0 +1,223 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182707",
+   "addresses": [
+    "Zeedijk 40",
+    "Zeedijk 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 40-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000879208"
+    },
+    {
+     "address": "Zeedijk 40-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012065461"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1175558612,
+     "lngLat": [
+      4.9009395,
+      52.3752067
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "42",
+      "addr:postcode": "1012CR",
+      "addr:street": "Zeedijk",
+      "amenity": "bar",
+      "name": "San Francisco",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725662808,
+     "lngLat": [
+      4.9009213,
+      52.3751021
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44-H",
+      "addr:postcode": "1012BA",
+      "addr:street": "Zeedijk",
+      "amenity": "studio",
+      "email": "info@taboe.org",
+      "name": "Stichting Taboe",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "studio": "radio",
+      "website": "https://taboe.org"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 5531817730,
+     "lngLat": [
+      4.9009115,
+      52.3750988
+     ],
+     "tags": {
+      "name": "Mary Go Wild",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182708",
+   "addresses": [
+    "Zeedijk 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 38-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000879181"
+    },
+    {
+     "address": "Zeedijk 38",
+     "use": "industriefunctie",
+     "areaM2": 149,
+     "bagId": "0363010000962705"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571540",
+   "addresses": [
+    "Zeedijk 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 36",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000580029"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724334526,
+     "lngLat": [
+      4.9009937,
+      52.375309
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "amenity": "accupuncture",
+      "name": "Chinnes Medische Praktijk",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182540",
+   "addresses": [
+    "Zeedijk 34A",
+    "Zeedijk 34B",
+    "Zeedijk 34C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 34A",
+     "use": "kantoorfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000580028"
+    },
+    {
+     "address": "Zeedijk 34B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000580030"
+    },
+    {
+     "address": "Zeedijk 34C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000580031"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724334520,
+     "lngLat": [
+      4.9009934,
+      52.3753359
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34A",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "name": "Studio Armin van Zutphen",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531825782,
+     "lngLat": [
+      4.9009966,
+      52.3753879
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "La Casa Argentina",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  }
+ ]
+}

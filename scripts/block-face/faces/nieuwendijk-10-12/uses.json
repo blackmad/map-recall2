@@ -1,0 +1,126 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179609",
+   "addresses": [
+    "Nieuwendijk 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000752095"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721519386,
+     "lngLat": [
+      4.894862,
+      52.3786271
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-08-13",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721520171,
+     "lngLat": [
+      4.8949217,
+      52.3785824
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-08-13",
+      "name": "Amsterdam Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179606",
+   "addresses": [
+    "Nieuwendijk 10A",
+    "Nieuwendijk 10B",
+    "Nieuwendijk 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 10A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001026571"
+    },
+    {
+     "address": "Nieuwendijk 10B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001026572"
+    },
+    {
+     "address": "Nieuwendijk 10C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001026573"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518750,
+     "lngLat": [
+      4.8948032,
+      52.3786718
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10A",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "check_date": "2025-08-13",
+      "indoor_seating": "no",
+      "name": "Fabel Friet",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "only",
+      "website": "https://fabelfriet.nl/locatie-nieuwendijk-10a"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

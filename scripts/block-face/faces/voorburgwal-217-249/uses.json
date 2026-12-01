@@ -1,0 +1,437 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168525",
+   "addresses": [
+    "Oudezijds Voorburgwal 217M",
+    "Oudezijds Voorburgwal 217L",
+    "Oudezijds Voorburgwal 217H",
+    "Oudezijds Voorburgwal 217G",
+    "Oudezijds Voorburgwal 217E",
+    "Oudezijds Voorburgwal 217F",
+    "Oudezijds Voorburgwal 217D",
+    "Oudezijds Voorburgwal 217C",
+    "Oudezijds Voorburgwal 217A",
+    "Oudezijds Voorburgwal 217B",
+    "Oudezijds Voorburgwal 217K",
+    "Oudezijds Voorburgwal 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 217M",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000776475"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217L",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000776477"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000776478"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217G",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000776479"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217E",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000776480"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000776481"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000776482"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000776483"
+    },
+    {
+     "address": "Sint Agnietenstraat 14",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010000776484"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217A",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000776485"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 219-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000978077"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217B",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000776486"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 217K",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000776476"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212700895,
+     "lngLat": [
+      4.8949307,
+      52.3703255
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "219",
+      "addr:postcode": "1012EX",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "restaurant",
+      "name": "La Cuisine Ronde",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179953",
+   "addresses": [
+    "Oudezijds Voorburgwal 221"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 221-1",
+     "use": "kantoorfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001014270"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 221-HA",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010001014273"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 221-HV",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001014274"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180210",
+   "addresses": [
+    "Oudezijds Voorburgwal 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 223-HA",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010001013496"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179863",
+   "addresses": [
+    "Oudezijds Voorburgwal 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 225",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 595,
+     "bagId": "0363010012085621"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 198",
+     "use": "woonfunctie",
+     "areaM2": 269,
+     "bagId": "0363010000759252"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179951",
+   "addresses": [
+    "Oudezijds Voorburgwal 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 229",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 300,
+     "bagId": "0363010001045116"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180211",
+   "addresses": [
+    "Oudezijds Voorburgwal 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 231",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 598,
+     "bagId": "0363010000759707"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179955",
+   "addresses": [
+    "Oudezijds Voorburgwal 233C",
+    "Oudezijds Voorburgwal 233B",
+    "Oudezijds Voorburgwal 233A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 233C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000997009"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 233B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000997010"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 233A",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000997011"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179954",
+   "addresses": [
+    "Oudezijds Voorburgwal 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 235-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001011968"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179858",
+   "addresses": [
+    "Oudezijds Voorburgwal 237C",
+    "Oudezijds Voorburgwal 237A",
+    "Oudezijds Voorburgwal 237B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 237C",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000963784"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 237A",
+     "use": "industriefunctie",
+     "areaM2": 135,
+     "bagId": "0363010000974814"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 237B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000974815"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179857",
+   "addresses": [
+    "Oudezijds Voorburgwal 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 239",
+     "use": "woonfunctie",
+     "areaM2": 600,
+     "bagId": "0363010000759715"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179856",
+   "addresses": [
+    "Oudezijds Voorburgwal 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 208",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759270"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 241",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010012143318"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179861",
+   "addresses": [
+    "Oudezijds Voorburgwal 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 243-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001007982"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 210",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000759271"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212700894,
+     "lngLat": [
+      4.8947112,
+      52.3696474
+     ],
+     "tags": {
+      "name": "Tot Heil des Volks",
+      "office": "ngo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179860",
+   "addresses": [
+    "Oudezijds Voorburgwal 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 245-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000759732"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 212",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000941983"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 245-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012140494"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179859",
+   "addresses": [
+    "Oudezijds Voorburgwal 247",
+    "Oudezijds Voorburgwal 247A",
+    "Oudezijds Voorburgwal 247B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 247-H",
+     "use": "kantoorfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001011579"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 247A",
+     "use": "kantoorfunctie",
+     "areaM2": 179,
+     "bagId": "0363010012128164"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 247B",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012128165"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

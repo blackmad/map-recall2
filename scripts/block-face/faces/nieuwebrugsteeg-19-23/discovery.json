@@ -1,0 +1,632 @@
+{
+ "street": "Nieuwebrugsteeg",
+ "seed": "0363100012177886",
+ "members": [
+  "0363100012177886",
+  "0363100012177885",
+  "0363100012177881"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012177886 (face continues: 177888 177887)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177881 (face continues: 177882)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165093",
+   "reason": "frontage 39.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165094",
+   "reason": "frontage 52.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165095",
+   "reason": "frontage 33.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165096",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178059"
+  },
+  {
+   "pandId": "0363100012165688",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177886"
+  },
+  {
+   "pandId": "0363100012165689",
+   "reason": "frontage 58.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165691",
+   "reason": "frontage 77.7 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165692",
+   "reason": "frontage 85.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012165693",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177885"
+  },
+  {
+   "pandId": "0363100012165694",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171334",
+   "reason": "frontage 79.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171335",
+   "reason": "frontage 105.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171336",
+   "reason": "frontage 92.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171337",
+   "reason": "frontage 83.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171421",
+   "reason": "frontage 57.7 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171427",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012171493"
+  },
+  {
+   "pandId": "0363100012171453",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171455",
+   "reason": "frontage 56.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171493",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012171505"
+  },
+  {
+   "pandId": "0363100012171494",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171496",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171500",
+   "reason": "frontage 101.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171501",
+   "reason": "frontage 102.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171502",
+   "reason": "frontage 91.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171504",
+   "reason": "frontage 66.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171505",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177883"
+  },
+  {
+   "pandId": "0363100012171577",
+   "reason": "frontage 59.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171579",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171646",
+   "reason": "frontage 30.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171647",
+   "reason": "frontage 33.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171648",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171649",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012171579"
+  },
+  {
+   "pandId": "0363100012171650",
+   "reason": "frontage 54.7 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171651",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012171652",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012171579"
+  },
+  {
+   "pandId": "0363100012171654",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177887"
+  },
+  {
+   "pandId": "0363100012171655",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177887"
+  },
+  {
+   "pandId": "0363100012171925",
+   "reason": "frontage 106.4 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012177879",
+   "reason": "frontage 30.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012177880",
+   "reason": "frontage 30.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012177884",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177882"
+  },
+  {
+   "pandId": "0363100012177889",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177883"
+  },
+  {
+   "pandId": "0363100012177890",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177891"
+  },
+  {
+   "pandId": "0363100012178015",
+   "reason": "frontage 100.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "frontage 97.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178022",
+   "reason": "frontage 31.4 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178025",
+   "reason": "frontage 31.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178026",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012171427"
+  },
+  {
+   "pandId": "0363100012178027",
+   "reason": "frontage 36.4 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "frontage 69.1 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178029",
+   "reason": "frontage 48.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178030",
+   "reason": "frontage 91.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178031",
+   "reason": "frontage 81.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178032",
+   "reason": "frontage 83.0 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178033",
+   "reason": "frontage 79.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "frontage 73.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "frontage 87.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178041",
+   "reason": "frontage 76.1 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178042",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178047"
+  },
+  {
+   "pandId": "0363100012178044",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178055"
+  },
+  {
+   "pandId": "0363100012178048",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012178049",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177885"
+  },
+  {
+   "pandId": "0363100012178052",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012171653"
+  },
+  {
+   "pandId": "0363100012178053",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177891"
+  },
+  {
+   "pandId": "0363100012178056",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178057",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178058",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178047"
+  },
+  {
+   "pandId": "0363100012178059",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178060"
+  },
+  {
+   "pandId": "0363100012178061",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012178062",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012178064",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178065",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178066",
+   "reason": "frontage 50.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178067",
+   "reason": "frontage 44.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178068",
+   "reason": "frontage 57.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178069",
+   "reason": "frontage 37.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178070",
+   "reason": "frontage 51.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178071",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178048"
+  },
+  {
+   "pandId": "0363100012178072",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178055"
+  },
+  {
+   "pandId": "0363100012178285",
+   "reason": "frontage 113.7 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178358",
+   "reason": "frontage 108.4 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178811",
+   "reason": "frontage 88.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178814",
+   "reason": "frontage 96.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178817",
+   "reason": "frontage 112.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178818",
+   "reason": "frontage 110.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178888",
+   "reason": "frontage 65.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178890",
+   "reason": "frontage 82.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178891",
+   "reason": "frontage 74.4 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012178892",
+   "reason": "frontage 77.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182383",
+   "reason": "frontage 91.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182469",
+   "reason": "frontage 89.0 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182531",
+   "reason": "frontage 106.1 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182532",
+   "reason": "frontage 102.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182533",
+   "reason": "frontage 104.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182534",
+   "reason": "frontage 98.4 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182535",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182536",
+   "reason": "frontage 81.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182537",
+   "reason": "frontage 77.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182538",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182539",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182540",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182541",
+   "reason": "frontage 69.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182542",
+   "reason": "frontage 63.0 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182543",
+   "reason": "frontage 60.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182544",
+   "reason": "frontage 46.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182545",
+   "reason": "frontage 58.7 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182546",
+   "reason": "frontage 37.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182547",
+   "reason": "frontage 42.0 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182549",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182550",
+   "reason": "frontage 96.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182551",
+   "reason": "frontage 93.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182636",
+   "reason": "frontage 91.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182707",
+   "reason": "frontage 84.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182708",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182713",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182716",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182717",
+   "reason": "frontage 111.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182718",
+   "reason": "frontage 60.3 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182719",
+   "reason": "frontage 70.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182720",
+   "reason": "frontage 65.1 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182721",
+   "reason": "frontage 76.2 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182722",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182723",
+   "reason": "frontage 30.8 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182820",
+   "reason": "frontage 42.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182825",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012182894",
+   "reason": "frontage 80.9 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012238724",
+   "reason": "frontage 35.6 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012239839",
+   "reason": "frontage 58.5 m from Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012249789",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012177882"
+  },
+  {
+   "pandId": "0363100012570731",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178055"
+  },
+  {
+   "pandId": "0363100012571523",
+   "reason": "sightline to Nieuwebrugsteeg crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012571534",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012571535",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012571536",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012571537",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012571540",
+   "reason": "no frontage on Nieuwebrugsteeg: No footprint edge faces Nieuwebrugsteeg"
+  },
+  {
+   "pandId": "0363100012177883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178043",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178054",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178055",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178063",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012177886",
+   "alongM": 0,
+   "widthM": 3.17,
+   "eavesM": 12.51,
+   "roofMaxM": 16.48,
+   "storeys3dbag": 0,
+   "builtYear": 1934,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012177885",
+   "alongM": 6.45,
+   "widthM": 3.65,
+   "eavesM": 10.11,
+   "roofMaxM": 12.53,
+   "storeys3dbag": 4,
+   "builtYear": 1792,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177881",
+   "alongM": 9.86,
+   "widthM": 3.29,
+   "eavesM": 8.37,
+   "roofMaxM": 8.51,
+   "storeys3dbag": 3,
+   "builtYear": 1791,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "street": "Prins Hendrikkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179073",
+   "addresses": [
+    "Prins Hendrikkade 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 14",
+     "use": "winkelfunctie",
+     "areaM2": 583,
+     "bagId": "0363010000995401"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721520177,
+     "lngLat": [
+      4.8957122,
+      52.3788104
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "bicycle_rental",
+      "bicycle_rental": "shop",
+      "name": "Het Zwarte Fietsenplan",
+      "name:en": "Black Bikes",
+      "opening_hours": "Mo-Fr 08:30-19:30; Sa,Su 09:00-19:00",
+      "panoramax": "98f07713-c463-4963-a488-2e6354f71646",
+      "phone": "+31 85 273 5994",
+      "rental": "e-bike;city_bike",
+      "service:bicycle:pump": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hetzwartefietsenplan.com/content/81-centraal-station",
+      "wheelchair": "limited",
+      "wheelchair:description": "steep ramp"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179618",
+   "addresses": [
+    "Prins Hendrikkade 12",
+    "Prins Hendrikkade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 12",
+     "use": "logiesfunctie",
+     "areaM2": 462,
+     "bagId": "0363010000993643"
+    },
+    {
+     "address": "Prins Hendrikkade 13",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001964622"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721519344,
+     "lngLat": [
+      4.8955488,
+      52.3788883
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "check_date": "2024-08-15",
+      "name": "Multatuli",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://multatulihotel.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

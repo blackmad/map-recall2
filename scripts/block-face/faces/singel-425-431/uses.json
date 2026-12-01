@@ -1,0 +1,176 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168534",
+   "addresses": [
+    "Singel 425"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 425",
+     "use": "onderwijsfunctie",
+     "areaM2": 7155,
+     "bagId": "0363010000810359"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168484",
+   "addresses": [
+    "Singel 429A",
+    "Singel 429B",
+    "Singel 429C",
+    "Singel 431"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 46",
+     "use": "winkelfunctie",
+     "areaM2": 810,
+     "bagId": "0363010000810368"
+    },
+    {
+     "address": "Singel 429A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012156015"
+    },
+    {
+     "address": "Singel 429B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012156016"
+    },
+    {
+     "address": "Singel 429C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012156017"
+    },
+    {
+     "address": "Singel 431",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 9,
+     "bagId": "0363010012156018"
+    },
+    {
+     "address": "Heiligeweg 46",
+     "use": "winkelfunctie",
+     "areaM2": 279,
+     "bagId": "0363010012156019"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 432862177,
+     "lngLat": [
+      4.889866,
+      52.3675169
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "429",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten",
+      "indoor": "no",
+      "name": "Geldmaat",
+      "official_name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "ref": "1012014",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012014",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12600878682,
+     "lngLat": [
+      4.8899949,
+      52.3674638
+     ],
+     "tags": {
+      "brand": "Under Armour",
+      "brand:wikidata": "Q2031485",
+      "check_date": "2025-02-19",
+      "clothes": "men;women",
+      "name": "Under Armour",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13208331534,
+     "lngLat": [
+      4.8898535,
+      52.3675265
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "429",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten",
+      "indoor": "no",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "ref": "1012014",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012014"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13959188655,
+     "lngLat": [
+      4.8898372,
+      52.3674327
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

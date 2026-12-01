@@ -1,0 +1,273 @@
+{
+ "street": "Martelaarsgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165101",
+   "addresses": [
+    "Martelaarsgracht 24",
+    "Martelaarsgracht 24A",
+    "Martelaarsgracht 24B",
+    "Martelaarsgracht 24C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 24",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000738423"
+    },
+    {
+     "address": "Martelaarsgracht 24A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 76,
+     "bagId": "0363010003696115"
+    },
+    {
+     "address": "Martelaarsgracht 24B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010003696116"
+    },
+    {
+     "address": "Martelaarsgracht 24C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003696117"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521655,
+     "lngLat": [
+      4.8960007,
+      52.3779577
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24A",
+      "addr:postcode": "1012TR",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "fast_food",
+      "check_date": "2025-03-14",
+      "cuisine": "burger",
+      "indoor_seating": "yes",
+      "name": "Burger House",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178423",
+   "addresses": [
+    "Martelaarsgracht 20",
+    "Martelaarsgracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 22",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000738422"
+    },
+    {
+     "address": "Martelaarsgracht 20-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000975138"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521585,
+     "lngLat": [
+      4.8960738,
+      52.377985
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012TR",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "pub",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "name": "De Ster",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.cafedester.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170974",
+   "addresses": [
+    "Martelaarsgracht 18A",
+    "Martelaarsgracht 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 18A",
+     "use": "logiesfunctie",
+     "areaM2": 703,
+     "bagId": "0363010000604614"
+    },
+    {
+     "address": "Martelaarsgracht 18B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000604615"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521294,
+     "lngLat": [
+      4.8962352,
+      52.3780036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18A",
+      "addr:postcode": "1012TR",
+      "addr:street": "Martelaarsgracht",
+      "name": "Season Star",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "http://www.seasonstar.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178485",
+   "addresses": [
+    "Martelaarsgracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003713707"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178486",
+   "addresses": [
+    "Martelaarsgracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 14",
+     "use": "logiesfunctie",
+     "areaM2": 861,
+     "bagId": "0363010000738414"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178491",
+   "addresses": [
+    "Martelaarsgracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 10",
+     "use": "logiesfunctie",
+     "areaM2": 2595,
+     "bagId": "0363010003696110"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518038,
+     "lngLat": [
+      4.8966526,
+      52.3780859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012TP",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "cuisine": "american",
+      "name": "Flame Steakhouse",
+      "phone": "+31 20 707 4565",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3674473264,
+     "lngLat": [
+      4.896582,
+      52.3780697
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012TP",
+      "addr:street": "Martelaarsgracht",
+      "brand": "Ibis Styles",
+      "brand:wikidata": "Q3147425",
+      "brand:wikipedia": "en:Ibis Styles",
+      "check_date": "2025-03-13",
+      "check_date:internet_access": "2025-03-13",
+      "cuisine": "american",
+      "internet_access": "wlan",
+      "name": "Ibis Styles - Amsterdam Central Station",
+      "old_name": "Bellevue Hotel",
+      "operator": "Accor",
+      "phone": "+31 20 707 4500",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.ibis.com/nl/nederland/discovering-ibis-styles-hotel/index.shtml"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

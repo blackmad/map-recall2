@@ -1,0 +1,162 @@
+{
+ "street": "Martelaarsgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178494",
+   "addresses": [
+    "Martelaarsgracht 7",
+    "Martelaarsgracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000738393"
+    },
+    {
+     "address": "Martelaarsgracht 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000738398"
+    },
+    {
+     "address": "Martelaarsgracht 9-Z",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000961381"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773470,
+     "lngLat": [
+      4.896566,
+      52.3777974
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1012TN",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "name": "San Thomas",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721773595,
+     "lngLat": [
+      4.8965036,
+      52.3777884
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9-H",
+      "addr:postcode": "1012TN",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "San Tommaso",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178490",
+   "addresses": [
+    "Martelaarsgracht 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 11-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000738404"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771234,
+     "lngLat": [
+      4.8964272,
+      52.3777732
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1012TN",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "fast_food",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "CrepeBar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178489",
+   "addresses": [
+    "Martelaarsgracht 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Martelaarsgracht 13-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000738410"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771337,
+     "lngLat": [
+      4.89635,
+      52.3777614
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13-H",
+      "addr:postcode": "1012TN",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "pub",
+      "check_date": "2025-03-13",
+      "name": "Flying Dutchman",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

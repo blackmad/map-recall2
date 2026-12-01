@@ -1,0 +1,782 @@
+{
+ "street": "Zeedijk",
+ "seed": "0363100012182715",
+ "members": [
+  "0363100012171639",
+  "0363100012171581",
+  "0363100012182376",
+  "0363100012182377",
+  "0363100012182378",
+  "0363100012171640",
+  "0363100012171644",
+  "0363100012171645",
+  "0363100012182711",
+  "0363100012182712",
+  "0363100012182709",
+  "0363100012182710",
+  "0363100012182715"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171641 5.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012182707 10.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165690",
+   "reason": "sightline to Zeedijk crosses 0363100012171643"
+  },
+  {
+   "pandId": "0363100012165692",
+   "reason": "frontage 38.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012165694",
+   "reason": "sightline to Zeedijk crosses 0363100012182543"
+  },
+  {
+   "pandId": "0363100012165696",
+   "reason": "frontage 79.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012165697",
+   "reason": "frontage 78.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012165698",
+   "reason": "frontage 77.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171422",
+   "reason": "frontage 40.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171423",
+   "reason": "frontage 39.9 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171427",
+   "reason": "frontage 48.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171493",
+   "reason": "frontage 44.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171494",
+   "reason": "frontage 37.3 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171495",
+   "reason": "frontage 31.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171496",
+   "reason": "frontage 31.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "frontage 32.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "frontage 33.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171505",
+   "reason": "frontage 39.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171579",
+   "reason": "sightline to Zeedijk crosses 0363100012171649"
+  },
+  {
+   "pandId": "0363100012171648",
+   "reason": "frontage 32.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171651",
+   "reason": "sightline to Zeedijk crosses 0363100012571534"
+  },
+  {
+   "pandId": "0363100012171696",
+   "reason": "frontage 81.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171762",
+   "reason": "frontage 80.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171915",
+   "reason": "frontage 75.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171919",
+   "reason": "frontage 75.9 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012171921",
+   "reason": "frontage 75.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177882",
+   "reason": "sightline to Zeedijk crosses 0363100012177884"
+  },
+  {
+   "pandId": "0363100012177883",
+   "reason": "sightline to Zeedijk crosses 0363100012177882"
+  },
+  {
+   "pandId": "0363100012177889",
+   "reason": "frontage 34.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "frontage 48.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177964",
+   "reason": "frontage 47.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177968",
+   "reason": "frontage 52.0 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177973",
+   "reason": "frontage 35.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177974",
+   "reason": "frontage 35.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177978",
+   "reason": "frontage 44.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177979",
+   "reason": "frontage 43.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177980",
+   "reason": "frontage 54.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177981",
+   "reason": "frontage 53.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177982",
+   "reason": "frontage 52.0 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177996",
+   "reason": "frontage 51.3 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012177997",
+   "reason": "sightline to Zeedijk crosses 0363100012571542"
+  },
+  {
+   "pandId": "0363100012178003",
+   "reason": "frontage 39.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178004",
+   "reason": "frontage 38.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178005",
+   "reason": "frontage 37.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178006",
+   "reason": "frontage 50.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178010",
+   "reason": "frontage 34.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178011",
+   "reason": "frontage 45.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178012",
+   "reason": "frontage 42.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178013",
+   "reason": "frontage 40.9 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178014",
+   "reason": "frontage 47.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178022",
+   "reason": "frontage 56.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178025",
+   "reason": "frontage 55.3 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178026",
+   "reason": "frontage 51.9 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178027",
+   "reason": "frontage 60.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "frontage 92.9 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178029",
+   "reason": "frontage 73.7 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "frontage 96.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178035",
+   "reason": "frontage 48.9 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "frontage 43.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "frontage 49.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012178044",
+   "reason": "frontage 52.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012181773",
+   "reason": "frontage 74.7 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182248",
+   "reason": "frontage 74.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182249",
+   "reason": "frontage 76.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "no frontage on Zeedijk: No footprint edge faces Zeedijk"
+  },
+  {
+   "pandId": "0363100012182362",
+   "reason": "frontage 77.3 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "sightline to Zeedijk crosses 0363100012182366"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "sightline to Zeedijk crosses 0363100012182367"
+  },
+  {
+   "pandId": "0363100012182365",
+   "reason": "sightline to Zeedijk crosses 0363100012182367"
+  },
+  {
+   "pandId": "0363100012182369",
+   "reason": "sightline to Zeedijk crosses 0363100012182367"
+  },
+  {
+   "pandId": "0363100012182370",
+   "reason": "sightline to Zeedijk crosses 0363100012182368"
+  },
+  {
+   "pandId": "0363100012182371",
+   "reason": "sightline to Zeedijk crosses 0363100012171642"
+  },
+  {
+   "pandId": "0363100012182372",
+   "reason": "sightline to Zeedijk crosses 0363100012182368"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "sightline to Zeedijk crosses 0363100012182374"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "sightline to Zeedijk crosses 0363100012182373"
+  },
+  {
+   "pandId": "0363100012182383",
+   "reason": "sightline to Zeedijk crosses 0363100012182535"
+  },
+  {
+   "pandId": "0363100012182433",
+   "reason": "frontage 76.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182447",
+   "reason": "frontage 75.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182448",
+   "reason": "frontage 79.0 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182449",
+   "reason": "frontage 76.5 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182470",
+   "reason": "sightline to Zeedijk crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182471",
+   "reason": "sightline to Zeedijk crosses 0363100012182549"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "sightline to Zeedijk crosses 0363100012182382"
+  },
+  {
+   "pandId": "0363100012182476",
+   "reason": "sightline to Zeedijk crosses 0363100012182479"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "sightline to Zeedijk crosses 0363100012182381"
+  },
+  {
+   "pandId": "0363100012182480",
+   "reason": "sightline to Zeedijk crosses 0363100012182478"
+  },
+  {
+   "pandId": "0363100012182531",
+   "reason": "sightline to Zeedijk crosses 0363100012182550"
+  },
+  {
+   "pandId": "0363100012182532",
+   "reason": "sightline to Zeedijk crosses 0363100012182551"
+  },
+  {
+   "pandId": "0363100012182533",
+   "reason": "sightline to Zeedijk crosses 0363100012182469"
+  },
+  {
+   "pandId": "0363100012182534",
+   "reason": "no frontage on Zeedijk: No footprint edge faces Zeedijk"
+  },
+  {
+   "pandId": "0363100012182539",
+   "reason": "sightline to Zeedijk crosses 0363100012182538"
+  },
+  {
+   "pandId": "0363100012182637",
+   "reason": "sightline to Zeedijk crosses 0363100012182638"
+  },
+  {
+   "pandId": "0363100012182640",
+   "reason": "sightline to Zeedijk crosses 0363100012182639"
+  },
+  {
+   "pandId": "0363100012182706",
+   "reason": "sightline to Zeedijk crosses 0363100012182548"
+  },
+  {
+   "pandId": "0363100012182713",
+   "reason": "sightline to Zeedijk crosses 0363100012182538"
+  },
+  {
+   "pandId": "0363100012182716",
+   "reason": "frontage 47.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182722",
+   "reason": "frontage 31.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182822",
+   "reason": "frontage 59.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182823",
+   "reason": "frontage 65.1 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182824",
+   "reason": "frontage 51.4 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012182825",
+   "reason": "frontage 55.0 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012183091",
+   "reason": "frontage 97.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012183094",
+   "reason": "frontage 98.3 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012183097",
+   "reason": "frontage 107.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012183106",
+   "reason": "frontage 93.2 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012238724",
+   "reason": "frontage 60.8 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012570731",
+   "reason": "frontage 48.6 m from Zeedijk"
+  },
+  {
+   "pandId": "0363100012571535",
+   "reason": "sightline to Zeedijk crosses 0363100012571534"
+  },
+  {
+   "pandId": "0363100012165689",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171642",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171643",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171647",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171650",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171652",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177884",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182367",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182368",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182469",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182479",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182538",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182542",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182543",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182544",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182547",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182548",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182549",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182550",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182551",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182636",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182638",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182714",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182723",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571537",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171639",
+   "alongM": -67.26,
+   "widthM": 4.19,
+   "eavesM": 11.52,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171581",
+   "alongM": -62.82,
+   "widthM": 4.94,
+   "eavesM": 11.92,
+   "roofMaxM": 16.12,
+   "storeys3dbag": 5,
+   "builtYear": 1728,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182376",
+   "alongM": -57.57,
+   "widthM": 5.78,
+   "eavesM": 12.49,
+   "roofMaxM": 16.28,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182377",
+   "alongM": -52.23,
+   "widthM": 5.23,
+   "eavesM": 12.56,
+   "roofMaxM": 16.42,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182378",
+   "alongM": -47.49,
+   "widthM": 4.6,
+   "eavesM": 12.61,
+   "roofMaxM": 15.53,
+   "storeys3dbag": 5,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171640",
+   "alongM": -41.17,
+   "widthM": 8.63,
+   "eavesM": 10.18,
+   "roofMaxM": 17.7,
+   "storeys3dbag": 5,
+   "builtYear": 1725,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171644",
+   "alongM": -34.9,
+   "widthM": 4.54,
+   "eavesM": 13.32,
+   "roofMaxM": 16.7,
+   "storeys3dbag": 5,
+   "builtYear": 1708,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171645",
+   "alongM": -29.73,
+   "widthM": 6.1,
+   "eavesM": 15.15,
+   "roofMaxM": 19.41,
+   "storeys3dbag": 0,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182711",
+   "alongM": -24.2,
+   "widthM": 5.13,
+   "eavesM": 14.89,
+   "roofMaxM": 19.15,
+   "storeys3dbag": 0,
+   "builtYear": 1930,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182712",
+   "alongM": -19.19,
+   "widthM": 4.98,
+   "eavesM": 16.26,
+   "roofMaxM": 16.38,
+   "storeys3dbag": 0,
+   "builtYear": 1755,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182709",
+   "alongM": -12.36,
+   "widthM": 8.71,
+   "eavesM": 13.98,
+   "roofMaxM": 17.34,
+   "storeys3dbag": 5,
+   "builtYear": 1991,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182710",
+   "alongM": -5.3,
+   "widthM": 5.43,
+   "eavesM": 13.72,
+   "roofMaxM": 16.94,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182715",
+   "alongM": 0,
+   "widthM": 5.18,
+   "eavesM": 11.83,
+   "roofMaxM": 14.73,
+   "storeys3dbag": 5,
+   "builtYear": 1761,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

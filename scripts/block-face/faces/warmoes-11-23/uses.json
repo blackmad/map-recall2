@@ -1,0 +1,258 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012570731",
+   "addresses": [
+    "Warmoesstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 11",
+     "use": "logiesfunctie",
+     "areaM2": 1461,
+     "bagId": "0363010001025552"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267840560,
+     "lngLat": [
+      4.8993247,
+      52.3760726
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "name": "San Tommaso"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "node",
+     "id": 13243317076,
+     "lngLat": [
+      4.8992753,
+      52.3760218
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "name": "Luxer",
+      "phone": "+31 20 330 3205",
+      "source": "BAG",
+      "source:date": "2025-10-19",
+      "tourism": "hotel",
+      "website": "https://www.hotelluxer.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178044",
+   "addresses": [
+    "Warmoesstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 13-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000979805"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178069",
+   "addresses": [
+    "Warmoesstraat 15",
+    "Warmoesstraat 15F",
+    "Warmoesstraat 15A",
+    "Warmoesstraat 15B",
+    "Warmoesstraat 15D",
+    "Warmoesstraat 15E",
+    "Warmoesstraat 15C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 15",
+     "use": "logiesfunctie",
+     "areaM2": 531,
+     "bagId": "0363010001015099"
+    },
+    {
+     "address": "Warmoesstraat 15F",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012064086"
+    },
+    {
+     "address": "Warmoesstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012064087"
+    },
+    {
+     "address": "Warmoesstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012064088"
+    },
+    {
+     "address": "Warmoesstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012064090"
+    },
+    {
+     "address": "Warmoesstraat 15E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012064091"
+    },
+    {
+     "address": "Warmoesstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012064089"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13243317083,
+     "lngLat": [
+      4.8991675,
+      52.3759641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15F",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "name": "Charlie's Kitchen",
+      "source": "BAG",
+      "source:date": "2025-10-19"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178067",
+   "addresses": [
+    "Warmoesstraat 17",
+    "Warmoesstraat 19B",
+    "Warmoesstraat 19C",
+    "Warmoesstraat 19A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000978853"
+    },
+    {
+     "address": "Warmoesstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000970224"
+    },
+    {
+     "address": "Warmoesstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000964254"
+    },
+    {
+     "address": "Warmoesstraat 17",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000989616"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13243317080,
+     "lngLat": [
+      4.8990633,
+      52.3759122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "China Si Chuan Restaurant",
+      "phone": "+31 20 420 7833",
+      "source": "BAG",
+      "source:date": "2025-10-19",
+      "website": "https://sichuan.amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178066",
+   "addresses": [
+    "Warmoesstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000861972"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171577",
+   "addresses": [
+    "Warmoesstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 23",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000861981"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

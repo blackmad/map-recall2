@@ -1,0 +1,113 @@
+{
+ "street": "Nieuwebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177891",
+   "addresses": [
+    "Nieuwebrugsteeg 9A",
+    "Nieuwebrugsteeg 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 9A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010002004756"
+    },
+    {
+     "address": "Nieuwebrugsteeg 9B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010002004757"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531699251,
+     "lngLat": [
+      4.8995538,
+      52.3764286
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52",
+      "addr:postcode": "1012AC",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "De Kroonprins",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 428 6280",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178046",
+   "addresses": [
+    "Nieuwebrugsteeg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000751496"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 673541695,
+     "lngLat": [
+      4.8996007,
+      52.3762924
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "pub",
+      "name": "Old Nickel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 684259210,
+     "lngLat": [
+      4.8995782,
+      52.3763146
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "email": "info@oldnickel.nl",
+      "name": "Old Nickel",
+      "phone": "+31 20 624 1912",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

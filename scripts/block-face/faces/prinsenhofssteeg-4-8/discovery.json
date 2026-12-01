@@ -1,0 +1,545 @@
+{
+ "street": "Prinsenhofssteeg",
+ "seed": "0363100012171238",
+ "members": [
+  "0363100012171238",
+  "0363100012178825"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012171238 (face continues: 180038 180037 180036 171201)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012178825 (face continues: 178661)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165293",
+   "reason": "frontage 62.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012167473",
+   "reason": "frontage 54.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "frontage 79.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012167916",
+   "reason": "frontage 72.5 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171239",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012171238"
+  },
+  {
+   "pandId": "0363100012171240",
+   "reason": "frontage 35.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171241",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012171201"
+  },
+  {
+   "pandId": "0363100012178646",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178648",
+   "reason": "frontage 56.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178649",
+   "reason": "frontage 44.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178653",
+   "reason": "frontage 52.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178657",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178662",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178825"
+  },
+  {
+   "pandId": "0363100012178663",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178662"
+  },
+  {
+   "pandId": "0363100012165371",
+   "reason": "frontage 50.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171204",
+   "reason": "frontage 59.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171205",
+   "reason": "frontage 36.9 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171206",
+   "reason": "frontage 41.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171207",
+   "reason": "frontage 102.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171208",
+   "reason": "frontage 91.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171209",
+   "reason": "frontage 58.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171210",
+   "reason": "frontage 55.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171211",
+   "reason": "frontage 51.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171212",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171214",
+   "reason": "frontage 85.4 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171215",
+   "reason": "frontage 74.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171235",
+   "reason": "frontage 74.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171236",
+   "reason": "frontage 87.9 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171237",
+   "reason": "frontage 70.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171245",
+   "reason": "frontage 97.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171246",
+   "reason": "frontage 106.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171247",
+   "reason": "frontage 106.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171249",
+   "reason": "frontage 81.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171253",
+   "reason": "frontage 89.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178640",
+   "reason": "frontage 34.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178641",
+   "reason": "frontage 39.4 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178643",
+   "reason": "frontage 31.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178647",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178650",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178656",
+   "reason": "frontage 63.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178659",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178660",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178732",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178738",
+   "reason": "frontage 64.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178739",
+   "reason": "frontage 66.5 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178740",
+   "reason": "frontage 68.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178741",
+   "reason": "frontage 73.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178748",
+   "reason": "frontage 78.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178751",
+   "reason": "frontage 52.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178753",
+   "reason": "frontage 33.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178754",
+   "reason": "frontage 33.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178755",
+   "reason": "frontage 32.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178824",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178662"
+  },
+  {
+   "pandId": "0363100012178826",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178661"
+  },
+  {
+   "pandId": "0363100012178827",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178662"
+  },
+  {
+   "pandId": "0363100012178829",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178662"
+  },
+  {
+   "pandId": "0363100012178830",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178661"
+  },
+  {
+   "pandId": "0363100012178832",
+   "reason": "frontage 48.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178833",
+   "reason": "frontage 50.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012179958",
+   "reason": "frontage 34.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012179959",
+   "reason": "frontage 31.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012179960",
+   "reason": "frontage 31.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180029",
+   "reason": "frontage 31.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180030",
+   "reason": "frontage 32.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180031",
+   "reason": "frontage 50.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180032",
+   "reason": "frontage 54.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180033",
+   "reason": "frontage 57.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "frontage 75.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "frontage 70.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178733",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178734",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178735",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178736",
+   "reason": "frontage 45.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178737",
+   "reason": "frontage 49.5 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178743",
+   "reason": "frontage 72.9 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178744",
+   "reason": "frontage 83.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178745",
+   "reason": "frontage 77.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178746",
+   "reason": "frontage 97.2 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178749",
+   "reason": "frontage 80.4 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178750",
+   "reason": "frontage 56.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178828",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012178662"
+  },
+  {
+   "pandId": "0363100012178831",
+   "reason": "frontage 46.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178834",
+   "reason": "frontage 89.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178835",
+   "reason": "frontage 77.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178836",
+   "reason": "frontage 47.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178837",
+   "reason": "frontage 67.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178838",
+   "reason": "frontage 61.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178839",
+   "reason": "frontage 52.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178915",
+   "reason": "frontage 114.4 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012178920",
+   "reason": "frontage 120.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180039",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012180038"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "frontage 66.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180138",
+   "reason": "frontage 34.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180139",
+   "reason": "frontage 61.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180140",
+   "reason": "frontage 69.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180143",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180144",
+   "reason": "frontage 35.9 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180145",
+   "reason": "frontage 38.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180146",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180147",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180148",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180212",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180213",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180214",
+   "reason": "frontage 50.5 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180215",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180216",
+   "reason": "no frontage on Prinsenhofssteeg: No footprint edge faces Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180217",
+   "reason": "frontage 54.1 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180218",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012180038"
+  },
+  {
+   "pandId": "0363100012180219",
+   "reason": "frontage 49.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180220",
+   "reason": "frontage 54.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "frontage 63.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "frontage 59.6 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180384",
+   "reason": "frontage 80.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012180385",
+   "reason": "frontage 82.7 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012186196",
+   "reason": "frontage 47.9 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012250980",
+   "reason": "sightline to Prinsenhofssteeg crosses 0363100012171202"
+  },
+  {
+   "pandId": "0363100012250981",
+   "reason": "frontage 36.0 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012250982",
+   "reason": "frontage 76.3 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 33.8 m from Prinsenhofssteeg"
+  },
+  {
+   "pandId": "0363100012171202",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178644",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178645",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178658",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171238",
+   "alongM": 0,
+   "widthM": 6.67,
+   "eavesM": 9.74,
+   "roofMaxM": 12.84,
+   "storeys3dbag": 4,
+   "builtYear": 1560,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178825",
+   "alongM": 11.12,
+   "widthM": 15.57,
+   "eavesM": 7.67,
+   "roofMaxM": 16.71,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

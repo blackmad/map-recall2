@@ -1,0 +1,213 @@
+{
+ "street": "Rusland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177866",
+   "addresses": [
+    "Rusland 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 26",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001983543"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251823633,
+     "lngLat": [
+      4.8972013,
+      52.3699102
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "collection_times": "Mo-Fr 17:00",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177859",
+   "addresses": [
+    "Rusland 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 22",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001983542"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724145409,
+     "lngLat": [
+      4.8965002,
+      52.3699787
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012CL",
+      "addr:street": "Rusland",
+      "name": "Red Stamp",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177862",
+   "addresses": [
+    "Rusland 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 20",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001983541"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177861",
+   "addresses": [
+    "Rusland 18A",
+    "Rusland 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 18A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994017"
+    },
+    {
+     "address": "Rusland 18B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994018"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177863",
+   "addresses": [
+    "Rusland 14",
+    "Rusland 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 16",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000798980"
+    },
+    {
+     "address": "Rusland 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012072475"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724145389,
+     "lngLat": [
+      4.896309,
+      52.3700049
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012CL",
+      "addr:street": "Rusland",
+      "amenity": "cannabis",
+      "name": "Rusland",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177869",
+   "addresses": [
+    "Rusland 10",
+    "Rusland 12A",
+    "Rusland 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 12A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000795892"
+    },
+    {
+     "address": "Rusland 12B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000798976"
+    },
+    {
+     "address": "Rusland 10",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001014487"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212694617,
+     "lngLat": [
+      4.8962255,
+      52.3700587
+     ],
+     "tags": {
+      "name": "Bobo Shop",
+      "shop": "convenience",
+      "source": "survey",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

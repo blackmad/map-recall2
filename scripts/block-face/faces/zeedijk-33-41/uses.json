@@ -1,0 +1,327 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182538",
+   "addresses": [
+    "Zeedijk 33A",
+    "Zeedijk 33B",
+    "Zeedijk 33C",
+    "Zeedijk 33D",
+    "Zeedijk 33E",
+    "Zeedijk 33F",
+    "Zeedijk 33G",
+    "Zeedijk 33H",
+    "Zeedijk 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 33A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000943614"
+    },
+    {
+     "address": "Zeedijk 33B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000943615"
+    },
+    {
+     "address": "Zeedijk 33C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000943616"
+    },
+    {
+     "address": "Zeedijk 33D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000943617"
+    },
+    {
+     "address": "Zeedijk 33E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000943618"
+    },
+    {
+     "address": "Zeedijk 33F",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000943619"
+    },
+    {
+     "address": "Zeedijk 33G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000943620"
+    },
+    {
+     "address": "Zeedijk 33H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000943621"
+    },
+    {
+     "address": "Zeedijk 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000943622"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1174575278,
+     "lngLat": [
+      4.9010328,
+      52.3755716
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/LittleThaiPrince",
+      "cuisine": "thai",
+      "name": "Little Thai Prince",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1904756985,
+     "lngLat": [
+      4.9010587,
+      52.3755423
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "malaysian",
+      "name": "Wau",
+      "opening_hours": "We-Mo 12:00-22:00",
+      "operator": "malaysian",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724334494,
+     "lngLat": [
+      4.9009611,
+      52.3756145
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31B",
+      "addr:postcode": "1012AP",
+      "addr:street": "Zeedijk",
+      "books": "comic",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182537",
+   "addresses": [
+    "Zeedijk 37C",
+    "Zeedijk 37D",
+    "Zeedijk 37A",
+    "Zeedijk 37B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 37C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000943625"
+    },
+    {
+     "address": "Zeedijk 37D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000943626"
+    },
+    {
+     "address": "Zeedijk 37A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000943623"
+    },
+    {
+     "address": "Zeedijk 37B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000943624"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1904756954,
+     "lngLat": [
+      4.9011058,
+      52.375497
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1012AR",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Dum Dum Palace",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182536",
+   "addresses": [
+    "Zeedijk 39E",
+    "Zeedijk 39F",
+    "Zeedijk 39G",
+    "Zeedijk 39A",
+    "Zeedijk 39B",
+    "Zeedijk 39C",
+    "Zeedijk 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 39E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648298"
+    },
+    {
+     "address": "Zeedijk 39F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000879193"
+    },
+    {
+     "address": "Zeedijk 39G",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000879194"
+    },
+    {
+     "address": "Zeedijk 39A",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000943627"
+    },
+    {
+     "address": "Zeedijk 39B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000943629"
+    },
+    {
+     "address": "Zeedijk 39C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000943630"
+    },
+    {
+     "address": "Zeedijk 39D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000943631"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 475209057,
+     "lngLat": [
+      4.9011363,
+      52.3754456
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1012AR",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "portuguese",
+      "name": "De Portugees",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.deportugees.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182535",
+   "addresses": [
+    "Zeedijk 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 41",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000879195"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 475208653,
+     "lngLat": [
+      4.901161,
+      52.3753852
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1012AR",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "name": "Bunga Mawar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

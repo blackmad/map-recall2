@@ -1,0 +1,126 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178816",
+   "addresses": [
+    "Warmoesstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 43",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000941189"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285108,
+     "lngLat": [
+      4.8984804,
+      52.3754964
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1012HV",
+      "addr:street": "Warmoesstraat",
+      "air_conditioning": "yes",
+      "amenity": "restaurant",
+      "contact:facebook": "lapaellaamsterdam",
+      "contact:instagram": "lapaellaamsterdam",
+      "cuisine": "spanish",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "La Paella",
+      "opening_hours": "12:00-23:30",
+      "outdoor_seating": "no",
+      "phone": "+31 20 625 5975",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.lapaella.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178815",
+   "addresses": [
+    "Warmoesstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 45-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000861997"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285222,
+     "lngLat": [
+      4.8983651,
+      52.3754251
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "name": "Baba Souvenir Shop",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://babashops.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 4267846375,
+     "lngLat": [
+      4.8984293,
+      52.3754657
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1012HV",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "Seafood-Bistro-110958633781526",
+      "cuisine": "seafood",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Seafood Bistro",
+      "opening_hours": "Mo-Th 16:00-23:00; Fr-Su 12:00-23:00",
+      "phone": "+31 20 423 2167",
+      "website": "https://www.seafoodbistro.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

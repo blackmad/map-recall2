@@ -1,0 +1,223 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012571536",
+   "addresses": [
+    "Zeedijk 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 23",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000940288"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724334289,
+     "lngLat": [
+      4.9008127,
+      52.3757396
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012AP",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "name": "La Santa Maria",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171650",
+   "addresses": [
+    "Zeedijk 27B",
+    "Zeedijk 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 27B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000940312"
+    },
+    {
+     "address": "Zeedijk 27A",
+     "use": "winkelfunctie",
+     "areaM2": 163,
+     "bagId": "0363010001015046"
+    },
+    {
+     "address": "Zeedijk 27A",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012119078"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724334358,
+     "lngLat": [
+      4.900872,
+      52.3756949
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27A",
+      "addr:postcode": "1012AP",
+      "addr:street": "Zeedijk",
+      "name": "McCarthy's",
+      "shop": "alcohol",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165689",
+   "addresses": [
+    "Zeedijk 29A",
+    "Zeedijk 29B",
+    "Zeedijk 29C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 29A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000940314"
+    },
+    {
+     "address": "Zeedijk 29B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000940315"
+    },
+    {
+     "address": "Zeedijk 29C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000940316"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1904756910,
+     "lngLat": [
+      4.9009356,
+      52.3756793
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29A",
+      "addr:postcode": "1012AP",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "steak",
+      "name": "Al Argentino",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "phone": "+31 20 638 9340",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.alargentino.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182543",
+   "addresses": [
+    "Zeedijk 31A",
+    "Zeedijk 31B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 31A",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000940317"
+    },
+    {
+     "address": "Zeedijk 31B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000940318"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1174575278,
+     "lngLat": [
+      4.9010328,
+      52.3755716
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/LittleThaiPrince",
+      "cuisine": "thai",
+      "name": "Little Thai Prince",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 2724334494,
+     "lngLat": [
+      4.9009611,
+      52.3756145
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31B",
+      "addr:postcode": "1012AP",
+      "addr:street": "Zeedijk",
+      "books": "comic",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

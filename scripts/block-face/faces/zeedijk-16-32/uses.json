@@ -1,0 +1,605 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182541",
+   "addresses": [
+    "Zeedijk 32A",
+    "Zeedijk 32B",
+    "Zeedijk 32C",
+    "Zeedijk 32D",
+    "Zeedijk 32E",
+    "Zeedijk 32F",
+    "Zeedijk 32G",
+    "Zeedijk 32H",
+    "Zeedijk 32K",
+    "Zeedijk 32L",
+    "Zeedijk 32M",
+    "Zeedijk 32N",
+    "Zeedijk 32P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 32A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001005661"
+    },
+    {
+     "address": "Zeedijk 32B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001005662"
+    },
+    {
+     "address": "Zeedijk 32C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001005663"
+    },
+    {
+     "address": "Zeedijk 32D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001005664"
+    },
+    {
+     "address": "Zeedijk 32E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001005665"
+    },
+    {
+     "address": "Zeedijk 32F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001005666"
+    },
+    {
+     "address": "Zeedijk 32G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001005667"
+    },
+    {
+     "address": "Zeedijk 32H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001005668"
+    },
+    {
+     "address": "Zeedijk 32K",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001005669"
+    },
+    {
+     "address": "Zeedijk 32L",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001005670"
+    },
+    {
+     "address": "Zeedijk 32M",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001005671"
+    },
+    {
+     "address": "Zeedijk 32N",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001005672"
+    },
+    {
+     "address": "Zeedijk 32P",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001005673"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724334520,
+     "lngLat": [
+      4.9009934,
+      52.3753359
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34A",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "name": "Studio Armin van Zutphen",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    },
+    {
+     "type": "node",
+     "id": 2724334526,
+     "lngLat": [
+      4.9009937,
+      52.375309
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "amenity": "accupuncture",
+      "name": "Chinnes Medische Praktijk",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 5531825782,
+     "lngLat": [
+      4.9009966,
+      52.3753879
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "La Casa Argentina",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182542",
+   "addresses": [
+    "Zeedijk 30A",
+    "Zeedijk 30B",
+    "Zeedijk 30C",
+    "Zeedijk 30D",
+    "Zeedijk 30E",
+    "Zeedijk 30F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 30A",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001005654"
+    },
+    {
+     "address": "Zeedijk 30B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001005655"
+    },
+    {
+     "address": "Zeedijk 30C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001005656"
+    },
+    {
+     "address": "Zeedijk 30D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001005658"
+    },
+    {
+     "address": "Zeedijk 30E",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001005659"
+    },
+    {
+     "address": "Zeedijk 30F",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005660"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531825783,
+     "lngLat": [
+      4.9009417,
+      52.3754401
+     ],
+     "tags": {
+      "name": "Chinese Massage",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182545",
+   "addresses": [
+    "Zeedijk 28A",
+    "Zeedijk 28B",
+    "Zeedijk 28C",
+    "Zeedijk 28D",
+    "Zeedijk 28E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 28A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000866348"
+    },
+    {
+     "address": "Zeedijk 28B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000879168"
+    },
+    {
+     "address": "Zeedijk 28C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000879184"
+    },
+    {
+     "address": "Zeedijk 28D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000879188"
+    },
+    {
+     "address": "Zeedijk 28E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000879250"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 958673979,
+     "lngLat": [
+      4.9008899,
+      52.3754918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "name": "Nossa Senhora",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182544",
+   "addresses": [
+    "Zeedijk 24A",
+    "Zeedijk 24B",
+    "Zeedijk 24C",
+    "Zeedijk 24D",
+    "Zeedijk 24E",
+    "Zeedijk 24F",
+    "Zeedijk 26E",
+    "Zeedijk 26A",
+    "Zeedijk 26B",
+    "Zeedijk 26C",
+    "Zeedijk 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 24A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000866101"
+    },
+    {
+     "address": "Zeedijk 26E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000866102"
+    },
+    {
+     "address": "Zeedijk 24B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000879166"
+    },
+    {
+     "address": "Zeedijk 26A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000879167"
+    },
+    {
+     "address": "Zeedijk 24C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000879169"
+    },
+    {
+     "address": "Zeedijk 24D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000879170"
+    },
+    {
+     "address": "Zeedijk 26B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000879183"
+    },
+    {
+     "address": "Zeedijk 24E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000879185"
+    },
+    {
+     "address": "Zeedijk 24F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000879186"
+    },
+    {
+     "address": "Zeedijk 26C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000879187"
+    },
+    {
+     "address": "Zeedijk 26D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000879189"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1904756929,
+     "lngLat": [
+      4.9008246,
+      52.3755318
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26E",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "amenity": "pub",
+      "name": "Casablanca",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "url": "https://casablanca.amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11649238129,
+     "lngLat": [
+      4.9007878,
+      52.3755725
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "amenity": "theatre",
+      "email": "info@theatermascini.nl",
+      "name": "Mascini",
+      "phone": "+31 20 625 5685",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.theatermascini.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182547",
+   "addresses": [
+    "Zeedijk 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000879159"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531825784,
+     "lngLat": [
+      4.9007369,
+      52.3756288
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "name": "Stüssy",
+      "opening_hours": "Mo-Sa 11:00-19:00; Su 12:00-18:00",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182546",
+   "addresses": [
+    "Zeedijk 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 20-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000879156"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5027824025,
+     "lngLat": [
+      4.9006974,
+      52.3756657
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:street": "Zeedijk",
+      "amenity": "bar",
+      "check_date": "2025-02-13",
+      "description": "Regular themed evenings with DJs and Drag shows. Bingo in Tuesday",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "internet_access:ssid": "Queens Head Guest",
+      "name": "The Queen's Head",
+      "name:en": "The Queen's Head",
+      "opening_hours": "Mo-Th 16:00-01:00; Fr-Sa 16:00-03:00; Su 16:00-01:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 420 2475",
+      "website": "https://queenshead.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171647",
+   "addresses": [
+    "Zeedijk 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000879153"
+    },
+    {
+     "address": "Zeedijk 18-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000962696"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6898137585,
+     "lngLat": [
+      4.9005981,
+      52.3756794
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012AZ",
+      "addr:street": "Zeedijk",
+      "amenity": "fast_food",
+      "cuisine": "ramen",
+      "name": "Vatten Ramen",
+      "opening_hours": "Su,Tu-Th 12:30-22:00; Fr-Sa 12:30-23:00; Mo 17:00-22:00",
+      "phone": "+31 6 24887362",
+      "website": "https://www.vattenramen.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171646",
+   "addresses": [
+    "Zeedijk 16A",
+    "Zeedijk 16B",
+    "Zeedijk 16C",
+    "Zeedijk 16D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 16A",
+     "use": "logiesfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000879149"
+    },
+    {
+     "address": "Zeedijk 16B",
+     "use": "logiesfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000879150"
+    },
+    {
+     "address": "Zeedijk 16C",
+     "use": "logiesfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000879151"
+    },
+    {
+     "address": "Zeedijk 16D",
+     "use": "logiesfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000879152"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

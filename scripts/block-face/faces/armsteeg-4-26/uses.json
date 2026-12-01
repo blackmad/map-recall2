@@ -1,0 +1,322 @@
+{
+ "street": "Oudezijds Armsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012239839",
+   "addresses": [
+    "Oudezijds Armsteeg 6",
+    "Oudezijds Armsteeg 8",
+    "Oudezijds Armsteeg 10",
+    "Oudezijds Armsteeg 12",
+    "Oudezijds Armsteeg 14",
+    "Oudezijds Armsteeg 16",
+    "Oudezijds Armsteeg 18",
+    "Oudezijds Armsteeg 20",
+    "Oudezijds Armsteeg 22",
+    "Oudezijds Armsteeg 24",
+    "Oudezijds Armsteeg 26",
+    "Oudezijds Armsteeg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Armsteeg 18",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010003702329"
+    },
+    {
+     "address": "Oudezijds Armsteeg 20",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010003702330"
+    },
+    {
+     "address": "Oudezijds Armsteeg 22",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010003702332"
+    },
+    {
+     "address": "Oudezijds Armsteeg 24",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010003702333"
+    },
+    {
+     "address": "Oudezijds Armsteeg 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 188,
+     "bagId": "0363010003702334"
+    },
+    {
+     "address": "Oudezijds Armsteeg 28",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010003702335"
+    },
+    {
+     "address": "Oudezijds Armsteeg 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 388,
+     "bagId": "0363010012102730"
+    },
+    {
+     "address": "Oudezijds Armsteeg 8",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010003702322"
+    },
+    {
+     "address": "Oudezijds Armsteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010003702323"
+    },
+    {
+     "address": "Oudezijds Armsteeg 14",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003702327"
+    },
+    {
+     "address": "Oudezijds Armsteeg 16",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010003702328"
+    },
+    {
+     "address": "Oudezijds Armsteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010003702321"
+    },
+    {
+     "address": "Oudezijds Armsteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010003702326"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1350796790,
+     "lngLat": [
+      4.8993901,
+      52.375572
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "amenity": "pub",
+      "brewery": "yes",
+      "designation": "Beer Brewery",
+      "internet_access": "wlan",
+      "name": "De Prael",
+      "name:prefix": "Brouwerij",
+      "opening_hours": "Mo-Su 12:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.deprael.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284479,
+     "lngLat": [
+      4.8993311,
+      52.3755897
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "amenity": "bicycle_rental",
+      "name": "Wheelgood",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284577,
+     "lngLat": [
+      4.8993606,
+      52.3755809
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "name": "Original Tours",
+      "shop": "ticket",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13243317071,
+     "lngLat": [
+      4.8991648,
+      52.3757451
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "amenity": "pub",
+      "email": "info@backstage-bar.amsterdam",
+      "name": "BackStage",
+      "source": "BAG",
+      "source:date": "2025-10-19",
+      "website": "https://www.backstage-bar.amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171504",
+   "addresses": [
+    "Oudezijds Armsteeg 4A",
+    "Oudezijds Armsteeg 4B",
+    "Oudezijds Armsteeg 4C",
+    "Oudezijds Armsteeg 4D",
+    "Oudezijds Armsteeg 4E",
+    "Oudezijds Armsteeg 4F",
+    "Oudezijds Armsteeg 4G",
+    "Oudezijds Armsteeg 4H",
+    "Oudezijds Armsteeg 4K",
+    "Oudezijds Armsteeg 4L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Armsteeg 4A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000699995"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000699996"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000699997"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000699998"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000699999"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4F",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000700000"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4G",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000700020"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000700021"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4K",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000700022"
+    },
+    {
+     "address": "Oudezijds Armsteeg 4L",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000700023"
+    },
+    {
+     "address": "Warmoesstraat 25",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000941182"
+    },
+    {
+     "address": "Warmoesstraat 27",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000941183"
+    },
+    {
+     "address": "Warmoesstraat 29",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000941184"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267840565,
+     "lngLat": [
+      4.8988791,
+      52.3757216
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:postcode": "1012HV",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "name": "Aneka Rasa",
+      "opening_hours": "Mo-We, Fr-Sa 17:00-20:00",
+      "phone": "+31 20 626 1560",
+      "website": "https://www.anekarasa.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

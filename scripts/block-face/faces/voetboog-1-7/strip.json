@@ -1,0 +1,88 @@
+{
+ "face": "voetboog-1-7",
+ "image": "staging/block-face/voetboog-1-7/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1878,
+ "height": 1016,
+ "groundNAP": 0.668,
+ "heightM": 25.41,
+ "frame": {
+  "midRD": [
+   121180.85162499998,
+   486845.45825
+  ],
+  "uRD": [
+   0.2936496685806022,
+   -0.9559131090964819
+  ],
+  "nRD": [
+   -0.9559131090964819,
+   -0.2936496685806022
+  ]
+ },
+ "x0M": -32.5,
+ "x1M": 14.44,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012167926",
+   "x0M": -32.5,
+   "x1M": 9.03,
+   "px": [
+    0,
+    1661
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175024",
+   "x0M": 9.03,
+   "x1M": 14.44,
+   "px": [
+    1661,
+    1878
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2023-01-13": 0,
+  "2016-08-15": 0,
+  "2019-01-15": 0,
+  "2021-12-29": 0,
+  "2019-05-10": 0,
+  "2025-01-20": 0,
+  "2022-06-27": 0,
+  "2025-06-30": 0,
+  "2021-03-11": 0,
+  "2022-12-15": 0,
+  "2019-12-20": 0,
+  "2020-04-21": 0,
+  "2019-01-11": 0,
+  "2020-04-24": 0,
+  "2022-04-22": 0,
+  "2016-08-17": 0,
+  "2020-01-08": 0,
+  "2021-09-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012167926",
+   "0363100012175024"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 167926, 175024"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

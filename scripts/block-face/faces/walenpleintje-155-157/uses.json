@@ -1,0 +1,41 @@
+{
+ "street": "Walenpleintje",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171213",
+   "addresses": [
+    "Walenpleintje 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 155-H",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000993713"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171205",
+   "addresses": [
+    "Walenpleintje 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Walenpleintje 157",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000903381"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179359",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 44A",
+    "Nieuwezijds Voorburgwal 44B",
+    "Nieuwezijds Voorburgwal 44C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 44A",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010003763586"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 44B",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010003763587"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 44C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010003763588"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179360",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 42",
+    "Nieuwezijds Voorburgwal 42D",
+    "Nieuwezijds Voorburgwal 42B",
+    "Nieuwezijds Voorburgwal 42C",
+    "Nieuwezijds Voorburgwal 42A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 42D",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012099197"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 42B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012114829"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 42C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012114830"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 42A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012114828"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179363",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 40-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000758406"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12077123323,
+     "lngLat": [
+      4.8940478,
+      52.3767908
+     ],
+     "tags": {
+      "check_date": "2024-07-27",
+      "shop": "tobacco"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179364",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 38-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000758402"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 38-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758403"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179366",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 36",
+    "Nieuwezijds Voorburgwal 36A",
+    "Nieuwezijds Voorburgwal 36B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 36",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000758396"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 36A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012112096"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 36B",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012112097"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521925,
+     "lngLat": [
+      4.8941772,
+      52.3768536
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1012SB",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "check_date": "2024-07-27",
+      "name": "London Bridge",
+      "note": "Adres opgeheven volgens BAG, wordt wel nog gebruikt door het bedrijf.",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.londonbridge.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

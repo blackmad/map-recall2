@@ -1,0 +1,693 @@
+{
+ "street": "Oudezijds Armsteeg",
+ "seed": "0363100012171504",
+ "members": [
+  "0363100012239839",
+  "0363100012171504"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012239839 (face continues: 178029)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165091",
+   "reason": "frontage 44.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012165092",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012165093",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012165094"
+  },
+  {
+   "pandId": "0363100012165094",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012165095",
+   "reason": "frontage 38.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012165096",
+   "reason": "frontage 43.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012165693",
+   "reason": "frontage 78.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171331",
+   "reason": "frontage 61.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171332",
+   "reason": "frontage 88.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171334",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012171504"
+  },
+  {
+   "pandId": "0363100012171335",
+   "reason": "frontage 52.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171336",
+   "reason": "frontage 35.1 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171337",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012171334"
+  },
+  {
+   "pandId": "0363100012171338",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171339",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171421",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171427",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178026"
+  },
+  {
+   "pandId": "0363100012171493",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012171427"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171498",
+   "reason": "frontage 66.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171500",
+   "reason": "frontage 51.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171501",
+   "reason": "frontage 51.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171502",
+   "reason": "frontage 37.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171505",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012171427"
+  },
+  {
+   "pandId": "0363100012171653",
+   "reason": "frontage 80.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171654",
+   "reason": "frontage 85.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172023",
+   "reason": "frontage 120.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172024",
+   "reason": "frontage 111.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172029",
+   "reason": "frontage 127.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172030",
+   "reason": "frontage 105.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172031",
+   "reason": "frontage 94.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172032",
+   "reason": "frontage 98.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172033",
+   "reason": "frontage 108.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012172034",
+   "reason": "frontage 128.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177879",
+   "reason": "frontage 91.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177880",
+   "reason": "frontage 88.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177881",
+   "reason": "frontage 52.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177882",
+   "reason": "frontage 50.5 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177883",
+   "reason": "frontage 40.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177885",
+   "reason": "frontage 53.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177886",
+   "reason": "frontage 54.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177887",
+   "reason": "frontage 59.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177888",
+   "reason": "frontage 64.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177889",
+   "reason": "frontage 32.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177890",
+   "reason": "frontage 81.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012177891",
+   "reason": "frontage 74.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178014",
+   "reason": "frontage 40.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178015",
+   "reason": "frontage 51.5 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178016",
+   "reason": "frontage 62.1 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178017",
+   "reason": "frontage 56.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178018",
+   "reason": "frontage 68.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178019",
+   "reason": "frontage 73.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178020",
+   "reason": "frontage 61.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "frontage 50.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178022",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012238724"
+  },
+  {
+   "pandId": "0363100012178025",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178027"
+  },
+  {
+   "pandId": "0363100012178026",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178025"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178029"
+  },
+  {
+   "pandId": "0363100012178030",
+   "reason": "frontage 40.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178031",
+   "reason": "frontage 32.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178032",
+   "reason": "frontage 34.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178033",
+   "reason": "frontage 32.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178028"
+  },
+  {
+   "pandId": "0363100012178035",
+   "reason": "frontage 38.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178036",
+   "reason": "frontage 67.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "frontage 53.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "frontage 42.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "frontage 40.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178041",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012239839"
+  },
+  {
+   "pandId": "0363100012178042",
+   "reason": "frontage 83.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178043",
+   "reason": "frontage 53.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178044",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012238724"
+  },
+  {
+   "pandId": "0363100012178046",
+   "reason": "frontage 70.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178047",
+   "reason": "frontage 68.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178048",
+   "reason": "frontage 43.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178049",
+   "reason": "frontage 60.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178050",
+   "reason": "frontage 39.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178051",
+   "reason": "frontage 39.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178052",
+   "reason": "frontage 86.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178053",
+   "reason": "frontage 82.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178054",
+   "reason": "frontage 53.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178055",
+   "reason": "frontage 46.5 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178056",
+   "reason": "frontage 71.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178057",
+   "reason": "frontage 74.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178058",
+   "reason": "frontage 79.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178059",
+   "reason": "frontage 48.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178060",
+   "reason": "frontage 53.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178061",
+   "reason": "frontage 37.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178062",
+   "reason": "frontage 42.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178063",
+   "reason": "frontage 40.1 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178064",
+   "reason": "frontage 77.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178065",
+   "reason": "frontage 80.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178066",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012171577"
+  },
+  {
+   "pandId": "0363100012178067",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178066"
+  },
+  {
+   "pandId": "0363100012178069",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178066"
+  },
+  {
+   "pandId": "0363100012178071",
+   "reason": "frontage 38.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178072",
+   "reason": "frontage 38.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178280",
+   "reason": "frontage 99.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178281",
+   "reason": "frontage 85.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178282",
+   "reason": "frontage 91.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178283",
+   "reason": "frontage 88.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178284",
+   "reason": "frontage 88.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178285",
+   "reason": "frontage 61.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178286",
+   "reason": "frontage 69.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178287",
+   "reason": "frontage 75.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178288",
+   "reason": "frontage 75.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178354",
+   "reason": "frontage 95.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178355",
+   "reason": "frontage 92.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178356",
+   "reason": "frontage 88.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178357",
+   "reason": "frontage 88.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178358",
+   "reason": "frontage 52.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178534",
+   "reason": "frontage 75.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178535",
+   "reason": "frontage 112.5 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178536",
+   "reason": "frontage 88.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178537",
+   "reason": "frontage 88.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178538",
+   "reason": "frontage 71.1 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178539",
+   "reason": "frontage 66.5 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178540",
+   "reason": "frontage 76.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178541",
+   "reason": "frontage 80.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178542",
+   "reason": "frontage 97.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178543",
+   "reason": "frontage 76.5 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178544",
+   "reason": "frontage 69.2 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178545",
+   "reason": "frontage 92.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178546",
+   "reason": "frontage 73.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178547",
+   "reason": "frontage 66.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178548",
+   "reason": "frontage 103.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178550",
+   "reason": "frontage 75.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178619",
+   "reason": "frontage 71.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178620",
+   "reason": "frontage 67.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178621",
+   "reason": "frontage 93.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178622",
+   "reason": "frontage 106.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178623",
+   "reason": "frontage 88.6 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178808",
+   "reason": "frontage 88.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178809",
+   "reason": "frontage 124.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178810",
+   "reason": "frontage 119.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178811",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012171334"
+  },
+  {
+   "pandId": "0363100012178812",
+   "reason": "frontage 53.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178813",
+   "reason": "frontage 53.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178814",
+   "reason": "frontage 36.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178815",
+   "reason": "frontage 46.4 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178816",
+   "reason": "frontage 41.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178817",
+   "reason": "frontage 52.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178818",
+   "reason": "frontage 52.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178819",
+   "reason": "frontage 80.0 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178820",
+   "reason": "frontage 80.3 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178821",
+   "reason": "frontage 77.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178822",
+   "reason": "frontage 76.8 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178823",
+   "reason": "frontage 83.7 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178888",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178889",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178891"
+  },
+  {
+   "pandId": "0363100012178890",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012178891"
+  },
+  {
+   "pandId": "0363100012178891",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012178892",
+   "reason": "no frontage on Oudezijds Armsteeg: No footprint edge faces Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012249040",
+   "reason": "frontage 132.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012570731",
+   "reason": "sightline to Oudezijds Armsteeg crosses 0363100012238724"
+  },
+  {
+   "pandId": "0363100012571523",
+   "reason": "frontage 52.9 m from Oudezijds Armsteeg"
+  },
+  {
+   "pandId": "0363100012171577",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238724",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012239839",
+   "alongM": -23.86,
+   "widthM": 29.42,
+   "eavesM": 8.15,
+   "roofMaxM": 14.79,
+   "storeys3dbag": 4,
+   "builtYear": 2012,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171504",
+   "alongM": 0,
+   "widthM": 18.08,
+   "eavesM": 9,
+   "roofMaxM": 18,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

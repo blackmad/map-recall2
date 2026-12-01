@@ -1,0 +1,41 @@
+{
+ "street": "Sint Jacobsdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253841",
+   "addresses": [
+    "Sint Jacobsdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsdwarsstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000975413"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180280",
+   "addresses": [
+    "Sint Jacobsdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsdwarsstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000817626"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

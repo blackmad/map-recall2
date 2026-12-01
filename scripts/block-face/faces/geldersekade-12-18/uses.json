@@ -1,0 +1,238 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182824",
+   "addresses": [
+    "Geldersekade 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 18A",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000642587"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182822",
+   "addresses": [
+    "Geldersekade 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 18",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000642586"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182823",
+   "addresses": [
+    "Geldersekade 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 16",
+     "use": "logiesfunctie",
+     "areaM2": 434,
+     "bagId": "0363010000642581"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4494581366,
+     "lngLat": [
+      4.9017413,
+      52.3759303
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012BH",
+      "addr:street": "Geldersekade",
+      "email": "info@mauromansion.com",
+      "name": "Mauro Mansion",
+      "operator": "Mauro Mansion",
+      "tourism": "hotel",
+      "website": "http://www.mauromansion.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171913",
+   "addresses": [
+    "Geldersekade 14A",
+    "Geldersekade 14B",
+    "Geldersekade 14C",
+    "Geldersekade 14D",
+    "Geldersekade 14E",
+    "Geldersekade 14G",
+    "Geldersekade 14R",
+    "Geldersekade 14H",
+    "Geldersekade 14T",
+    "Geldersekade 14M",
+    "Geldersekade 14V",
+    "Geldersekade 14L",
+    "Geldersekade 14W",
+    "Geldersekade 14K",
+    "Geldersekade 14P",
+    "Geldersekade 14N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 14A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001016284"
+    },
+    {
+     "address": "Geldersekade 14B",
+     "use": "woonfunctie",
+     "areaM2": 595,
+     "bagId": "0363010001016285"
+    },
+    {
+     "address": "Geldersekade 14C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001016286"
+    },
+    {
+     "address": "Geldersekade 14D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001016287"
+    },
+    {
+     "address": "Geldersekade 14E",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001016288"
+    },
+    {
+     "address": "Geldersekade 14G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963561"
+    },
+    {
+     "address": "Geldersekade 14R",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963579"
+    },
+    {
+     "address": "Geldersekade 14H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963662"
+    },
+    {
+     "address": "Geldersekade 14T",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963692"
+    },
+    {
+     "address": "Geldersekade 14M",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963700"
+    },
+    {
+     "address": "Geldersekade 14V",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963724"
+    },
+    {
+     "address": "Geldersekade 14L",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963777"
+    },
+    {
+     "address": "Geldersekade 14W",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963464"
+    },
+    {
+     "address": "Geldersekade 14K",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963469"
+    },
+    {
+     "address": "Geldersekade 14P",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963477"
+    },
+    {
+     "address": "Geldersekade 14N",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963486"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171914",
+   "addresses": [
+    "Geldersekade 12B",
+    "Geldersekade 12C",
+    "Geldersekade 12D",
+    "Geldersekade 12A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 12B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000642568"
+    },
+    {
+     "address": "Geldersekade 12C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000642572"
+    },
+    {
+     "address": "Geldersekade 12D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000642573"
+    },
+    {
+     "address": "Geldersekade 12A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000642567"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

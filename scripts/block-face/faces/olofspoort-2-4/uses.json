@@ -1,0 +1,129 @@
+{
+ "street": "Sint Olofspoort",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178047",
+   "addresses": [
+    "Sint Olofspoort 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 13",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000996772"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 673541695,
+     "lngLat": [
+      4.8996007,
+      52.3762924
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "pub",
+      "name": "Old Nickel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 2609207570,
+     "lngLat": [
+      4.8996592,
+      52.3762674
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "pub",
+      "contact:facebook": "https://www.facebook.com/people/Louis-Bar/100028127067158/",
+      "contact:instagram": "louis_bar_amsterdam_",
+      "drink:beer": "yes",
+      "drink:brandy": "yes",
+      "drink:distilled": "yes",
+      "drink:jenever": "yes",
+      "name": "Louis Bar",
+      "old_name": "In de Olofspoort",
+      "opening_hours": "Mo-Th 11:00-01:00; Fr-Sa 11:00-03:00; Su 11:00-01:00",
+      "phone": "+31 20 624 5331",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724317458,
+     "lngLat": [
+      4.8997501,
+      52.3762206
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "pub",
+      "name": "Buster's",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 6009326052,
+     "lngLat": [
+      4.8995483,
+      52.3762345
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178058",
+   "addresses": [
+    "Sint Olofspoort 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofspoort 2",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000996766"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

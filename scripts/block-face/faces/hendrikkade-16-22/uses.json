@@ -1,0 +1,426 @@
+{
+ "street": "Prins Hendrikkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170975",
+   "addresses": [
+    "Prins Hendrikkade 22A",
+    "Prins Hendrikkade 22B",
+    "Prins Hendrikkade 22C",
+    "Prins Hendrikkade 22E",
+    "Prins Hendrikkade 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 22A",
+     "use": "kantoorfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000782987"
+    },
+    {
+     "address": "Prins Hendrikkade 22B",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000782988"
+    },
+    {
+     "address": "Prins Hendrikkade 22C",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000782989"
+    },
+    {
+     "address": "Prins Hendrikkade 22E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000782991"
+    },
+    {
+     "address": "Prins Hendrikkade 22D",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000782990"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170968",
+   "addresses": [
+    "Prins Hendrikkade 20",
+    "Prins Hendrikkade 21",
+    "Prins Hendrikkade 21A",
+    "Prins Hendrikkade 21B",
+    "Prins Hendrikkade 21C",
+    "Prins Hendrikkade 21D",
+    "Prins Hendrikkade 21E",
+    "Prins Hendrikkade 21F",
+    "Prins Hendrikkade 21G",
+    "Prins Hendrikkade 21K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 27",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976841"
+    },
+    {
+     "address": "Nieuwendijk 25",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003763595"
+    },
+    {
+     "address": "Prins Hendrikkade 20",
+     "use": "winkelfunctie",
+     "areaM2": 298,
+     "bagId": "0363010003763596"
+    },
+    {
+     "address": "Prins Hendrikkade 21",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003763597"
+    },
+    {
+     "address": "Prins Hendrikkade 21A",
+     "use": "winkelfunctie",
+     "areaM2": 280,
+     "bagId": "0363010012139140"
+    },
+    {
+     "address": "Prins Hendrikkade 21B",
+     "use": "winkelfunctie",
+     "areaM2": 1180,
+     "bagId": "0363010012139141"
+    },
+    {
+     "address": "Prins Hendrikkade 21C",
+     "use": "kantoorfunctie",
+     "areaM2": 285,
+     "bagId": "0363010012139142"
+    },
+    {
+     "address": "Prins Hendrikkade 21D",
+     "use": "kantoorfunctie",
+     "areaM2": 489,
+     "bagId": "0363010012139143"
+    },
+    {
+     "address": "Prins Hendrikkade 21E",
+     "use": "kantoorfunctie",
+     "areaM2": 480,
+     "bagId": "0363010012139144"
+    },
+    {
+     "address": "Prins Hendrikkade 21F",
+     "use": "kantoorfunctie",
+     "areaM2": 440,
+     "bagId": "0363010012139145"
+    },
+    {
+     "address": "Prins Hendrikkade 21G",
+     "use": "kantoorfunctie",
+     "areaM2": 440,
+     "bagId": "0363010012139146"
+    },
+    {
+     "address": "Prins Hendrikkade 21K",
+     "use": "kantoorfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012139147"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 792621117,
+     "lngLat": [
+      4.8958868,
+      52.3784781
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-22:00",
+      "panoramax": "1975865e-45d8-4180-b273-a8a984ee4aa4",
+      "phone": "+31 20 627 0601",
+      "ref": "1040",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.ah.nl/winkel/1040",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5510041021,
+     "lngLat": [
+      4.8961739,
+      52.3785649
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21A",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "name": "COPA Football Flagship Store",
+      "opening_hours": "Mo-Fr 11:00-19:00, Sa 10:00-18:00, Su 13:00-17:00",
+      "shop": "clothes",
+      "website": "https://www.copafootball.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9039032913,
+     "lngLat": [
+      4.8960857,
+      52.378538
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21E",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "name": "Alifeso B.V.",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.alifeso.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13042142298,
+     "lngLat": [
+      4.895897,
+      52.378488
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "no",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "In Albert Heijn",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "ref": "1012007",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012007"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13081822871,
+     "lngLat": [
+      4.8962042,
+      52.3785239
+     ],
+     "tags": {
+      "internet_access": "wlan",
+      "level": "3",
+      "name": "StartDock",
+      "office": "coworking",
+      "website": "https://startdock.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13243504701,
+     "lngLat": [
+      4.8954513,
+      52.3783744
+     ],
+     "tags": {
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "name": "Albert Heijn",
+      "shop": "supermarket",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170969",
+   "addresses": [
+    "Prins Hendrikkade 16",
+    "Prins Hendrikkade 16E",
+    "Prins Hendrikkade 16D",
+    "Prins Hendrikkade 16C",
+    "Prins Hendrikkade 16B",
+    "Prins Hendrikkade 16A",
+    "Prins Hendrikkade 17",
+    "Prins Hendrikkade 18E",
+    "Prins Hendrikkade 18A",
+    "Prins Hendrikkade 18C",
+    "Prins Hendrikkade 18D",
+    "Prins Hendrikkade 18B",
+    "Prins Hendrikkade 18",
+    "Prins Hendrikkade 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 18E",
+     "use": "kantoorfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012589827"
+    },
+    {
+     "address": "Prins Hendrikkade 18A",
+     "use": "kantoorfunctie",
+     "areaM2": 963,
+     "bagId": "0363010012589823"
+    },
+    {
+     "address": "Prins Hendrikkade 18C",
+     "use": "kantoorfunctie",
+     "areaM2": 402,
+     "bagId": "0363010012589825"
+    },
+    {
+     "address": "Prins Hendrikkade 18D",
+     "use": "kantoorfunctie",
+     "areaM2": 490,
+     "bagId": "0363010012589826"
+    },
+    {
+     "address": "Prins Hendrikkade 18B",
+     "use": "kantoorfunctie",
+     "areaM2": 457,
+     "bagId": "0363010012589824"
+    },
+    {
+     "address": "Prins Hendrikkade 19",
+     "use": "winkelfunctie",
+     "areaM2": 1755,
+     "bagId": "0363010010914396"
+    },
+    {
+     "address": "Prins Hendrikkade 19",
+     "use": "kantoorfunctie",
+     "areaM2": 599,
+     "bagId": "0363010012590377"
+    },
+    {
+     "address": "Prins Hendrikkade 18",
+     "use": "kantoorfunctie",
+     "areaM2": 1277,
+     "bagId": "0363010012590376"
+    },
+    {
+     "address": "Prins Hendrikkade 16",
+     "use": "kantoorfunctie",
+     "areaM2": 764,
+     "bagId": "0363010012590375"
+    },
+    {
+     "address": "Prins Hendrikkade 16E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012589822"
+    },
+    {
+     "address": "Prins Hendrikkade 16D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012589821"
+    },
+    {
+     "address": "Prins Hendrikkade 16C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012589820"
+    },
+    {
+     "address": "Prins Hendrikkade 16B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012589819"
+    },
+    {
+     "address": "Prins Hendrikkade 16A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012589818"
+    },
+    {
+     "address": "Prins Hendrikkade 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 7,
+     "bagId": "0363010012589817"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9142735902,
+     "lngLat": [
+      4.8960389,
+      52.3785945
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012TL",
+      "addr:street": "Prins Hendrikkade",
+      "name": "Beekwilder",
+      "office": "company",
+      "opening_hours": "Mo-Fr 08:30-17:30; Sa,Su off",
+      "phone": "+31 20 623 3222",
+      "source": "BAG",
+      "source:date": "2021-10-03",
+      "website": "https://www.beekwilder.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

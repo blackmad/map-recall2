@@ -1,0 +1,157 @@
+{
+ "street": "Waterpoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182548",
+   "addresses": [
+    "Waterpoortsteeg 1",
+    "Waterpoortsteeg 3",
+    "Waterpoortsteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 53",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547037"
+    },
+    {
+     "address": "Waterpoortsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000550471"
+    },
+    {
+     "address": "Waterpoortsteeg 1",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010010914364"
+    },
+    {
+     "address": "Waterpoortsteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010010914365"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1174575275,
+     "lngLat": [
+      4.9011141,
+      52.3750398
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1012AS",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "name": "Maria",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "node",
+     "id": 2724334677,
+     "lngLat": [
+      4.901128,
+      52.3751118
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1012AR",
+      "addr:street": "Zeedijk",
+      "name": "Ivanas Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531750534,
+     "lngLat": [
+      4.9011268,
+      52.3751591
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Mr. Burger",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182706",
+   "addresses": [
+    "Waterpoortsteeg 7",
+    "Waterpoortsteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 52",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000642639"
+    },
+    {
+     "address": "Waterpoortsteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000863157"
+    },
+    {
+     "address": "Waterpoortsteeg 9",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000863158"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662864,
+     "lngLat": [
+      4.9012844,
+      52.374969
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54-H",
+      "addr:postcode": "1012BK",
+      "addr:street": "Geldersekade",
+      "name": "Het Gelderse",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180362",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 31",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010010914217"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171067",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 33A",
+    "Nieuwezijds Voorburgwal 33B",
+    "Nieuwezijds Voorburgwal 33C",
+    "Nieuwezijds Voorburgwal 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 33A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001012908"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 33B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001012909"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 33C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001012910"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 33",
+     "use": "logiesfunctie",
+     "areaM2": 1901,
+     "bagId": "0363010010914218"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 237912539,
+     "lngLat": [
+      4.8946387,
+      52.3766377
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1012RD",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "check_date": "2024-07-27",
+      "contact:email": "info@avenue-hotel.nl",
+      "contact:fax": "+31 20 530 9599",
+      "contact:phone": "+31 20 530 9530",
+      "name": "Avenue Hotel",
+      "rooms": "82",
+      "source": "http://avenue-hotel.nl/",
+      "stars": "3",
+      "tourism": "hotel",
+      "website": "https://avenue-hotel.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

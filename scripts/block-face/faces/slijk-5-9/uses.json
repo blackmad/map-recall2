@@ -1,0 +1,122 @@
+{
+ "street": "Slijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171166",
+   "addresses": [
+    "Slijkstraat 5",
+    "Slijkstraat 5A",
+    "Slijkstraat 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slijkstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012067129"
+    },
+    {
+     "address": "Slijkstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012142280"
+    },
+    {
+     "address": "Slijkstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012142281"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177868",
+   "addresses": [
+    "Slijkstraat 5E",
+    "Slijkstraat 5F",
+    "Slijkstraat 5G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 8",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000798968"
+    },
+    {
+     "address": "Slijkstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012565055"
+    },
+    {
+     "address": "Slijkstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012565056"
+    },
+    {
+     "address": "Slijkstraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012565057"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177867",
+   "addresses": [
+    "Slijkstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slijkstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000992323"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177864",
+   "addresses": [
+    "Slijkstraat 9",
+    "Slijkstraat 9C",
+    "Slijkstraat 9B",
+    "Slijkstraat 9A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slijkstraat 9",
+     "use": "industriefunctie",
+     "areaM2": 19,
+     "bagId": "0363010011214874"
+    },
+    {
+     "address": "Slijkstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012072476"
+    },
+    {
+     "address": "Slijkstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012072477"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

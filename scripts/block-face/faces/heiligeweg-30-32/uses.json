@@ -1,0 +1,109 @@
+{
+ "street": "Heiligeweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175880",
+   "addresses": [
+    "Heiligeweg 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 32",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000661136"
+    },
+    {
+     "address": "Heiligeweg 32",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012063705"
+    },
+    {
+     "address": "Handboogstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012063706"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038856,
+     "lngLat": [
+      4.8905448,
+      52.3676518
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32",
+      "addr:postcode": "1012XS",
+      "addr:street": "Heiligeweg",
+      "name": "Make-up Studio",
+      "opening_hours": "Mo,Su 12:00-18:00; Tu-We 10:00-18:00; Th 10:00-21:00; Fr-Sa 10:00-18:00",
+      "phone": "+31 20 639 1353",
+      "shop": "cosmetics",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175882",
+   "addresses": [
+    "Heiligeweg 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000661134"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3459869797,
+     "lngLat": [
+      4.8906254,
+      52.3677021
+     ],
+     "tags": {
+      "note": "this shop has no name",
+      "operator": "Elbers",
+      "shop": "gift",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5672518018,
+     "lngLat": [
+      4.890652,
+      52.3676628
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.6
+    }
+   ]
+  }
+ ]
+}

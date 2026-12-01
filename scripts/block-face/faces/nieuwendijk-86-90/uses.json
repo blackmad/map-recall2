@@ -1,0 +1,79 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178407",
+   "addresses": [
+    "Nieuwendijk 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 90",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010003767029"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780685,
+     "lngLat": [
+      4.8964795,
+      52.3768443
+     ],
+     "tags": {
+      "name": "JHP Fashion",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178408",
+   "addresses": [
+    "Nieuwendijk 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 86",
+     "use": "winkelfunctie",
+     "areaM2": 668,
+     "bagId": "0363010000752217"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773550,
+     "lngLat": [
+      4.8965404,
+      52.3769623
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86",
+      "addr:postcode": "1012MR",
+      "addr:street": "Nieuwendijk",
+      "name": "Tip de Bruin",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

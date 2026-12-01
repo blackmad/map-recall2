@@ -1,0 +1,161 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178049",
+   "addresses": [
+    "Zeedijk 4",
+    "Zeedijk 6B",
+    "Zeedijk 6E",
+    "Zeedijk 6A",
+    "Zeedijk 6C",
+    "Zeedijk 6D",
+    "Zeedijk 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 6E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000956725"
+    },
+    {
+     "address": "Zeedijk 6A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000956726"
+    },
+    {
+     "address": "Zeedijk 6C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000956727"
+    },
+    {
+     "address": "Zeedijk 6D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000956728"
+    },
+    {
+     "address": "Zeedijk 4",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000960141"
+    },
+    {
+     "address": "Zeedijk 6",
+     "use": "logiesfunctie",
+     "areaM2": 457,
+     "bagId": "0363010012576431"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251127915,
+     "lngLat": [
+      4.9001777,
+      52.3760606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012AX",
+      "addr:street": "Zeedijk",
+      "amenity": "pub",
+      "check_date": "2024-11-01",
+      "contact:instagram": "skekamsterdam",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "food": "yes",
+      "level": "0",
+      "name": "'Skek",
+      "opening_hours": "Su, Tu-Th 12:00-01:00; Fr-Sa 12:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 427 0551",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:menstrual_products": "yes",
+      "toilets:wheelchair": "no",
+      "website": "http://skekamsterdam.cargo.site",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177887",
+   "addresses": [
+    "Zeedijk 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 2A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 969,
+     "bagId": "0363010000625804"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 534025577,
+     "lngLat": [
+      4.8999403,
+      52.3762843
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012AJ",
+      "addr:street": "Sint Olofspoort",
+      "amenity": "cafe",
+      "name": "De Ooievaar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 4493496259,
+     "lngLat": [
+      4.8999848,
+      52.3761472
+     ],
+     "tags": {
+      "alt_name": "Oudezijds Kapel",
+      "building": "church",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "historic": "yes",
+      "name": "Sint Olofskapel",
+      "note": "former church",
+      "ref:rce": "6541",
+      "tourism": "attraction",
+      "wikidata": "Q3128167",
+      "wikimedia_commons": "Category:Sint Olofskapel (Amsterdam)",
+      "wikipedia": "nl:Sint Olofskapel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

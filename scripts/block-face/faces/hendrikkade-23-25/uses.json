@@ -1,0 +1,112 @@
+{
+ "street": "Prins Hendrikkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178493",
+   "addresses": [
+    "Prins Hendrikkade 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 25",
+     "use": "kantoorfunctie",
+     "areaM2": 597,
+     "bagId": "0363010000782997"
+    },
+    {
+     "address": "Prins Hendrikkade 25-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000782998"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170973",
+   "addresses": [
+    "Prins Hendrikkade 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000782994"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521654,
+     "lngLat": [
+      4.8964508,
+      52.378391
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1012TM",
+      "addr:street": "Prins Hendrikkade",
+      "name": "Marina Tabak Souvenier Supermarkt",
+      "opening_hours": "Mo-Su 10:00-20:00",
+      "panoramax": "14cde4c9-6425-4ab5-96d9-21e79c2002e5",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170971",
+   "addresses": [
+    "Prins Hendrikkade 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 23",
+     "use": "logiesfunctie",
+     "areaM2": 798,
+     "bagId": "0363010000992513"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2992748633,
+     "lngLat": [
+      4.8963954,
+      52.3784464
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:street": "Prins Hendrikkade",
+      "email": "info@atrainhotel.com",
+      "fax": "+31 20 222 7759",
+      "internet_access": "wlan",
+      "internet_access:fee": "yes",
+      "name": "A-Train Hotel",
+      "phone": "+31 20 624 1942",
+      "tourism": "hotel",
+      "website": "https://www.atrainhotel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

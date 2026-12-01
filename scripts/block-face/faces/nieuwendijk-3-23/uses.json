@@ -1,0 +1,578 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179081",
+   "addresses": [
+    "Nieuwendijk 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000752073"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521803,
+     "lngLat": [
+      4.8948315,
+      52.3788428
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3-H",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "amenity": "bar",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "name": "Wonder Bar One",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179082",
+   "addresses": [
+    "Nieuwendijk 5A",
+    "Nieuwendijk 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 5A",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000752077"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522351,
+     "lngLat": [
+      4.8948954,
+      52.3787975
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5A",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "name": "Dutch Souvenirs Gifts",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721522580,
+     "lngLat": [
+      4.8947545,
+      52.3787476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "check_date": "2025-03-17",
+      "check_date:diet:vegan": "2025-03-17",
+      "check_date:diet:vegetarian": "2025-03-17",
+      "check_date:toilets:wheelchair": "2025-03-17",
+      "contact:facebook": "toastable.nl",
+      "contact:instagram": "toastable.nl",
+      "cuisine": "sandwich",
+      "delivery": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "email": "nieuwendijk@toastable.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "level": "0",
+      "name": "Toastable",
+      "opening_hours": "Mo-Su 09:00-17:00",
+      "outdoor_seating": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 7893 905",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://toastable.nl",
+      "website:menu": "https://toastable.nl/menu/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179620",
+   "addresses": [
+    "Nieuwendijk 7A",
+    "Nieuwendijk 7B",
+    "Nieuwendijk 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 7A",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001039179"
+    },
+    {
+     "address": "Nieuwendijk 7B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001044835"
+    },
+    {
+     "address": "Nieuwendijk 7C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001044836"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523074,
+     "lngLat": [
+      4.8949345,
+      52.3787532
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7A",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "name": "Dutch Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179078",
+   "addresses": [
+    "Nieuwendijk 9A",
+    "Nieuwendijk 9B",
+    "Nieuwendijk 9C",
+    "Nieuwendijk 9D",
+    "Nieuwendijk 9E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 9A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000752085"
+    },
+    {
+     "address": "Nieuwendijk 9B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000752086"
+    },
+    {
+     "address": "Nieuwendijk 9C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000752087"
+    },
+    {
+     "address": "Nieuwendijk 9D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000752088"
+    },
+    {
+     "address": "Nieuwendijk 9E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001971028"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523437,
+     "lngLat": [
+      4.8949789,
+      52.3787174
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9A",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "check_date": "2025-03-14",
+      "cuisine": "pizza",
+      "indoor_seating": "yes",
+      "name": "Ristorante Orvieto",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179077",
+   "addresses": [
+    "Nieuwendijk 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 379,
+     "bagId": "0363010000959577"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518799,
+     "lngLat": [
+      4.8950381,
+      52.3786817
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "amenity": "bar",
+      "indoor_seating": "yes",
+      "name": "Wonder Lounge",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179076",
+   "addresses": [
+    "Nieuwendijk 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 13-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000752098"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6761981954,
+     "lngLat": [
+      4.8950704,
+      52.3786344
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2025-08-13",
+      "cuisine": "hawaiian",
+      "delivery": "yes",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Poké Perfect",
+      "outdoor_seating": "no",
+      "smoking": "no",
+      "takeaway": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179075",
+   "addresses": [
+    "Nieuwendijk 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000752101"
+    },
+    {
+     "address": "Nieuwendijk 15-1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 296,
+     "bagId": "0363010000752102"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721520567,
+     "lngLat": [
+      4.8951437,
+      52.3786032
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15-1",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "name": "Groenendael",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179070",
+   "addresses": [
+    "Nieuwendijk 17A",
+    "Nieuwendijk 17B",
+    "Nieuwendijk 17C",
+    "Nieuwendijk 17E",
+    "Nieuwendijk 17D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 17A",
+     "use": "kantoorfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000752104"
+    },
+    {
+     "address": "Nieuwendijk 17B",
+     "use": "kantoorfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000752105"
+    },
+    {
+     "address": "Nieuwendijk 17C",
+     "use": "kantoorfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000752106"
+    },
+    {
+     "address": "Nieuwendijk 17E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000752107"
+    },
+    {
+     "address": "Nieuwendijk 17D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012122765"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521269,
+     "lngLat": [
+      4.8951863,
+      52.3785565
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-03-14",
+      "name": "Chills & Thrills Smartshop",
+      "name:en": "Chills & Thrills Smartshop",
+      "name:nl": "Chills & Thrills Smartshop",
+      "opening_hours": "Fr-Sa 10:00-22:00; Su-We 10:00-20:00; Th 10:00-21:00",
+      "phone": "+31 20 638 0015",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.chillsandthrills.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179069",
+   "addresses": [
+    "Nieuwendijk 19A",
+    "Nieuwendijk 19C",
+    "Nieuwendijk 19B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 19A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000752108"
+    },
+    {
+     "address": "Nieuwendijk 19C",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000752109"
+    },
+    {
+     "address": "Nieuwendijk 19B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000970460"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521310,
+     "lngLat": [
+      4.8952602,
+      52.3785119
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19A",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "amenity": "cafe",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "name": "Lost in amsterdam",
+      "name:it": "Lost in Amsterdam",
+      "name:nl": "Lost in amsterdam",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://lostinamsterdam.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179068",
+   "addresses": [
+    "Nieuwendijk 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 21-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000752112"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521574,
+     "lngLat": [
+      4.8953199,
+      52.3784853
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "check_date": "2025-03-17",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "Kebab House",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 638 6650",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafetaria-kebabhouse-ede.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179067",
+   "addresses": [
+    "Nieuwendijk 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 23",
+     "use": "bijeenkomstfunctie,logiesfunctie",
+     "areaM2": 531,
+     "bagId": "0363010000752118"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

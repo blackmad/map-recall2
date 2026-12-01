@@ -1,0 +1,97 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178324",
+   "addresses": [
+    "Nieuwendijk 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 70",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 583,
+     "bagId": "0363010000749412"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178417",
+   "addresses": [
+    "Nieuwendijk 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 68-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000752233"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361047,
+     "lngLat": [
+      4.8963802,
+      52.3773387
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Globe Kitchen",
+      "outdoor_seating": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178419",
+   "addresses": [
+    "Nieuwendijk 62D",
+    "Nieuwendijk 62A",
+    "Nieuwendijk 62B",
+    "Nieuwendijk 62C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 62D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 350,
+     "bagId": "0363010000752201"
+    },
+    {
+     "address": "Nieuwendijk 62A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001018229"
+    },
+    {
+     "address": "Nieuwendijk 62B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001018230"
+    },
+    {
+     "address": "Nieuwendijk 62C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001018231"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

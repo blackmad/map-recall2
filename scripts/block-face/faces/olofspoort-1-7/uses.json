@@ -1,0 +1,101 @@
+{
+ "street": "Sint Olofspoort",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178065",
+   "addresses": [
+    "Sint Olofspoort 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofspoort 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000817817"
+    },
+    {
+     "address": "Zeedijk 2",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000879132"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 534025577,
+     "lngLat": [
+      4.8999403,
+      52.3762843
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012AJ",
+      "addr:street": "Sint Olofspoort",
+      "amenity": "cafe",
+      "name": "De Ooievaar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178064",
+   "addresses": [
+    "Sint Olofspoort 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofspoort 3",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000817819"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178057",
+   "addresses": [
+    "Sint Olofspoort 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofspoort 5",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001172232"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178056",
+   "addresses": [
+    "Sint Olofspoort 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofspoort 7",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010001172233"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

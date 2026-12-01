@@ -1,0 +1,57 @@
+{
+ "street": "Walenpleintje",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178641",
+   "addresses": [
+    "Walenpleintje 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Walenpleintje 161",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000903383"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178640",
+   "addresses": [
+    "Walenpleintje 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Walenpleintje 163",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000903384"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178643",
+   "addresses": [
+    "Walenpleintje 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Walenpleintje 165",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000903385"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

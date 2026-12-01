@@ -1,0 +1,181 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182636",
+   "addresses": [
+    "Zeedijk 45A",
+    "Zeedijk 45B",
+    "Zeedijk 45C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 45A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000879222"
+    },
+    {
+     "address": "Zeedijk 45B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000879223"
+    },
+    {
+     "address": "Zeedijk 45C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000879224"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13271416701,
+     "lngLat": [
+      4.9011847,
+      52.3752657
+     ],
+     "tags": {
+      "addr:housenumber": "45A",
+      "addr:postcode": "1012AR",
+      "addr:street": "Zeedijk",
+      "contact:instagram": "platypusrecordshop",
+      "name": "Platypus Records",
+      "opening_hours": "Mo-Su 12:00-20:00",
+      "phone": "+31 20 337 5222",
+      "shop": "music"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13271949401,
+     "lngLat": [
+      4.9011576,
+      52.3752832
+     ],
+     "tags": {
+      "addr:housenumber": "45",
+      "addr:street": "Zeedijk",
+      "name": "Platypus Records",
+      "shop": "music"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182551",
+   "addresses": [
+    "Zeedijk 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 47",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000879229"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182550",
+   "addresses": [
+    "Zeedijk 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000879238"
+    },
+    {
+     "address": "Zeedijk 49-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000962706"
+    },
+    {
+     "address": "Zeedijk 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012061412"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1904756987,
+     "lngLat": [
+      4.9011422,
+      52.3752016
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Zilt",
+      "url": "https://www.cafezilt.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182549",
+   "addresses": [
+    "Zeedijk 51A",
+    "Zeedijk 51B",
+    "Zeedijk 51C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 51A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000866038"
+    },
+    {
+     "address": "Zeedijk 51C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012123499"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531750534,
+     "lngLat": [
+      4.9011268,
+      52.3751591
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Mr. Burger",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

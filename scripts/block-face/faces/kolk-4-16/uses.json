@@ -1,0 +1,210 @@
+{
+ "street": "Nieuwezijds Kolk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179966",
+   "addresses": [
+    "Nieuwezijds Kolk 16",
+    "Nieuwezijds Kolk 16A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012150830"
+    },
+    {
+     "address": "Nieuwezijds Kolk 16A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012150831"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771423,
+     "lngLat": [
+      4.8946672,
+      52.3763703
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "name": "Formosa Argentina",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179965",
+   "addresses": [
+    "Nieuwezijds Kolk 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 14",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000758350"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771371,
+     "lngLat": [
+      4.894726,
+      52.3763616
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "name": "Mama Maria",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179964",
+   "addresses": [
+    "Nieuwezijds Kolk 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000933701"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771257,
+     "lngLat": [
+      4.8947918,
+      52.3763575
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1012PV",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "restaurant",
+      "name": "Kebab Restaurant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179963",
+   "addresses": [
+    "Nieuwezijds Kolk 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 10-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758341"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179962",
+   "addresses": [
+    "Nieuwezijds Kolk 4",
+    "Nieuwezijds Kolk 6",
+    "Nieuwezijds Kolk 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Kolk 4-H",
+     "use": "industriefunctie",
+     "areaM2": 114,
+     "bagId": "0363010000975236"
+    },
+    {
+     "address": "Nieuwezijds Kolk 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 213,
+     "bagId": "0363010002005687"
+    },
+    {
+     "address": "Nieuwezijds Kolk 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012568410"
+    },
+    {
+     "address": "Nieuwezijds Kolk 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012568411"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1757247989,
+     "lngLat": [
+      4.8949926,
+      52.3763554
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:street": "Nieuwezijds Kolk",
+      "amenity": "bar",
+      "check_date": "2025-02-13",
+      "darkroom": "yes",
+      "description": "Cruisy gay bar with darkroom downstairs",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "Cuckoo's Nest",
+      "opening_hours": "Su-Th 13:00-01:00; Fr-Sa 13:00-02:00",
+      "phone": "+31 20 627 1752",
+      "website": "https://www.cuckoosnest.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

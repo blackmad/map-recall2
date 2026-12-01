@@ -1,0 +1,1020 @@
+{
+ "street": "Lange Niezel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178819",
+   "addresses": [
+    "Lange Niezel 1F",
+    "Lange Niezel 1G",
+    "Lange Niezel 1H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 59-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010003702437"
+    },
+    {
+     "address": "Warmoesstraat 59",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012100471"
+    },
+    {
+     "address": "Lange Niezel 1F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012100472"
+    },
+    {
+     "address": "Lange Niezel 1G",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012100473"
+    },
+    {
+     "address": "Lange Niezel 1H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012100474"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285820,
+     "lngLat": [
+      4.8981363,
+      52.3752723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57-H",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "name": "Mr Tom Snack Bar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "node",
+     "id": 2724285989,
+     "lngLat": [
+      4.8980384,
+      52.3751694
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "name": "Satisfyer Geske",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.satisfyer.com/nl/satisfyer-stores-amsterdam-warmoesstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "node",
+     "id": 9035376871,
+     "lngLat": [
+      4.8981031,
+      52.3752467
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "contact:facebook": "Pimpsteakbarbistro",
+      "name": "Pimp Steak",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa-Su 09:00-22:00",
+      "phone": "+31 20 233 5560",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://pimpsteak.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178287",
+   "addresses": [
+    "Lange Niezel 1B",
+    "Lange Niezel 1A",
+    "Lange Niezel 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 1B",
+     "use": "kantoorfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001173666"
+    },
+    {
+     "address": "Lange Niezel 1A",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001173667"
+    },
+    {
+     "address": "Lange Niezel 1C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001173668"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284429,
+     "lngLat": [
+      4.8981467,
+      52.3751265
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012GT",
+      "addr:street": "Lange Niezel",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178288",
+   "addresses": [
+    "Lange Niezel 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 3",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000723225"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866612483,
+     "lngLat": [
+      4.8982902,
+      52.3751669
+     ],
+     "tags": {
+      "addr:housenumber": "3",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "contact:facebook": "the3sins",
+      "contact:instagram": "the3sins",
+      "email": "studio@the3sins.com",
+      "name": "The 3 Sins",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "phone": "+31 20 223 7313",
+      "shop": "tattoo",
+      "website": "https://www.the3sins.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866612485,
+     "lngLat": [
+      4.8982252,
+      52.3751213
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012GT",
+      "addr:street": "Lange Niezel",
+      "amenity": "fast_food",
+      "brand": "New York Pizza",
+      "brand:website": "https://www.newyorkpizza.nl/",
+      "brand:wikidata": "Q2639128",
+      "brand:wikipedia": "nl:New York Pizza",
+      "cuisine": "pizza",
+      "name": "New York Pizza",
+      "opening_hours": "Mo-Su 11:00-21:00",
+      "phone": "+31 20 226 0228",
+      "takeaway": "yes",
+      "website": "https://www.newyorkpizza.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178286",
+   "addresses": [
+    "Lange Niezel 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 5-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000723227"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866612481,
+     "lngLat": [
+      4.8983494,
+      52.3751414
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Wonder Bar Two"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866612487,
+     "lngLat": [
+      4.8982848,
+      52.3750963
+     ],
+     "tags": {
+      "name": "L'amor",
+      "shop": "confectionery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178534",
+   "addresses": [
+    "Lange Niezel 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001962971"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866612480,
+     "lngLat": [
+      4.8984157,
+      52.3751178
+     ],
+     "tags": {
+      "amenity": "ice_cream",
+      "name": "Dolce & Gelato"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866640084,
+     "lngLat": [
+      4.8983597,
+      52.3750623
+     ],
+     "tags": {
+      "addr:housenumber": "8",
+      "addr:postcode": "1012GT",
+      "addr:street": "Lange Niezel",
+      "amenity": "pub",
+      "contact:facebook": "cafewiener",
+      "name": "Café Wiener",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178550",
+   "addresses": [
+    "Lange Niezel 9A",
+    "Lange Niezel 9B",
+    "Lange Niezel 9C",
+    "Lange Niezel 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 9A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001027229"
+    },
+    {
+     "address": "Lange Niezel 9B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001027233"
+    },
+    {
+     "address": "Lange Niezel 9C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001027236"
+    },
+    {
+     "address": "Lange Niezel 9D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001027238"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2415573533,
+     "lngLat": [
+      4.898485,
+      52.3751045
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "contact:facebook": "Indian-Restaurant-Kamasutra-147277418692561",
+      "contact:instagram": "restaurantkamasutra",
+      "contact:twitter": "RestaurantKama1",
+      "cuisine": "indian;indonesian",
+      "email": "info@restaurantkamasutra.nl",
+      "name": "Kamasutra",
+      "opening_hours": "We-Su 16:00-23:00",
+      "phone": "+31 20 626 0003",
+      "source": "survey",
+      "website": "https://www.restaurantkamasutra.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6592952185,
+     "lngLat": [
+      4.898419,
+      52.3750379
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Madam Pancake"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178619",
+   "addresses": [
+    "Lange Niezel 11B",
+    "Lange Niezel 11A",
+    "Lange Niezel 11E",
+    "Lange Niezel 11D",
+    "Lange Niezel 11C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 11B",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000784264"
+    },
+    {
+     "address": "Lange Niezel 11A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000784265"
+    },
+    {
+     "address": "Lange Niezel 11E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012073602"
+    },
+    {
+     "address": "Lange Niezel 11D",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012073603"
+    },
+    {
+     "address": "Lange Niezel 11C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012073604"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866612478,
+     "lngLat": [
+      4.8985466,
+      52.3750859
+     ],
+     "tags": {
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866640075,
+     "lngLat": [
+      4.8984425,
+      52.3750324
+     ],
+     "tags": {
+      "name": "Rambo",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 4866640076,
+     "lngLat": [
+      4.8984984,
+      52.375012
+     ],
+     "tags": {
+      "name": "Supermarkt",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "node",
+     "id": 13081433737,
+     "lngLat": [
+      4.8985494,
+      52.3750701
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Euronet",
+      "brand:wikidata": "Q5412010",
+      "operator": "Euronet",
+      "operator:wikidata": "Q5412010",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178358",
+   "addresses": [
+    "Lange Niezel 13A",
+    "Lange Niezel 13B",
+    "Lange Niezel 13C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heintje Hoekssteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000661236"
+    },
+    {
+     "address": "Lange Niezel 13A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 178,
+     "bagId": "0363010001007946"
+    },
+    {
+     "address": "Lange Niezel 13B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001007947"
+    },
+    {
+     "address": "Lange Niezel 13C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001007948"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866612477,
+     "lngLat": [
+      4.8986176,
+      52.3750629
+     ],
+     "tags": {
+      "addr:housenumber": "13",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "amenity": "bar",
+      "contact:facebook": "Sportsbar-Smoking-Bull-192414490909414",
+      "contact:instagram": "smokingbull.nl",
+      "email": "info@smokingbull.nl",
+      "name": "Smoking Bull",
+      "opening_hours": "Su 11:30-01:00; Mo, Th 12:30-01:00; Tu-We 16:00-01:00; Fr-Sa 11:30-03:00",
+      "website": "http://www.smokingbull.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866640077,
+     "lngLat": [
+      4.8985738,
+      52.3749801
+     ],
+     "tags": {
+      "name": "I Love Amsterdam",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178285",
+   "addresses": [
+    "Lange Niezel 15",
+    "Lange Niezel 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 17-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000723250"
+    },
+    {
+     "address": "Lange Niezel 17-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 201,
+     "bagId": "0363010001173442"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866612479,
+     "lngLat": [
+      4.8986834,
+      52.3750358
+     ],
+     "tags": {
+      "addr:housenumber": "15-17",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "contact:instagram": "cannibaleroyale",
+      "email": "BookingCRLN@CannibaleRoyale.nl",
+      "name": "Cannibale Royale Lange Niezel",
+      "opening_hours": "Su-Th 12:00-00:00; Fr-Sa 12:00-01:00",
+      "phone": "+31 20 218 2120",
+      "website": "https://www.cannibaleroyale.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866640077,
+     "lngLat": [
+      4.8985738,
+      52.3749801
+     ],
+     "tags": {
+      "name": "I Love Amsterdam",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "node",
+     "id": 4866640078,
+     "lngLat": [
+      4.8986423,
+      52.3749519
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Via"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178620",
+   "addresses": [
+    "Lange Niezel 19",
+    "Lange Niezel 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000723270"
+    },
+    {
+     "address": "Lange Niezel 19-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001036873"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284370,
+     "lngLat": [
+      4.8987428,
+      52.3750087
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-H",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "contact:facebook": "FabianPizzaSteakHouse",
+      "contact:instagram": "fabianrestaurante",
+      "cuisine": "pizza;steak_house",
+      "name": "Fabian",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://restaurant-fabian.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284469,
+     "lngLat": [
+      4.8988004,
+      52.3749902
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "name": "Smoke Shop",
+      "shop": "headshop",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866640079,
+     "lngLat": [
+      4.8987216,
+      52.3749339
+     ],
+     "tags": {
+      "name": "Loveshop.nl",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171331",
+   "addresses": [
+    "Lange Niezel 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 23-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000723272"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284541,
+     "lngLat": [
+      4.8988415,
+      52.3749664
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-H",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "contact:facebook": "hotstuffshop",
+      "contact:instagram": "hot_stuff_amsterdam",
+      "name": "Hot Stuff",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hotstuff.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866640080,
+     "lngLat": [
+      4.8987927,
+      52.3749035
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2024-07-29",
+      "cuisine": "burger",
+      "indoor_seating": "yes",
+      "name": "Burger Fabriek Express"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171498",
+   "addresses": [
+    "Lange Niezel 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 25-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000723279"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284522,
+     "lngLat": [
+      4.8988448,
+      52.3748714
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22B",
+      "addr:postcode": "1012GT",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "check_date": "2024-07-29",
+      "cuisine": "pizza",
+      "name": "Bella Roma",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 2724284643,
+     "lngLat": [
+      4.8989021,
+      52.3749491
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "check_date": "2024-07-29",
+      "contact:facebook": "hongkongkitchennl",
+      "name": "Hong Kong Kitchen",
+      "opening_hours": "Fr-Su 12:00-01:00; Mo-Th 15:00-00:00",
+      "phone": "+31 20 774 7711",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178019",
+   "addresses": [
+    "Lange Niezel 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000960401"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2340297250,
+     "lngLat": [
+      4.8989394,
+      52.3748435
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012GT",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "check_date": "2024-07-29",
+      "cuisine": "chinese",
+      "name": "Sichuan Chengdu Paradise"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    },
+    {
+     "type": "node",
+     "id": 2724284805,
+     "lngLat": [
+      4.8989951,
+      52.3749155
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1012GS",
+      "addr:street": "Lange Niezel",
+      "amenity": "restaurant",
+      "cuisine": "ramen",
+      "level": "0",
+      "name": "Ramen-ISM",
+      "opening_hours": "Mo-Th 12:00-15:00, 17:00-21:30; Fr-Su 12:00-15:00, 17:00-22:00",
+      "phone": "+31 6 206 94 661",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://linktr.ee/ramen_ism.ams"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178018",
+   "addresses": [
+    "Lange Niezel 29",
+    "Lange Niezel 29A",
+    "Lange Niezel 29B",
+    "Lange Niezel 29C",
+    "Lange Niezel 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lange Niezel 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000723300"
+    },
+    {
+     "address": "Lange Niezel 29A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012110725"
+    },
+    {
+     "address": "Lange Niezel 29B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012110726"
+    },
+    {
+     "address": "Lange Niezel 29C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012110727"
+    },
+    {
+     "address": "Lange Niezel 29D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012110728"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866640081,
+     "lngLat": [
+      4.8990113,
+      52.3748273
+     ],
+     "tags": {
+      "check_date": "2024-07-29",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  }
+ ]
+}

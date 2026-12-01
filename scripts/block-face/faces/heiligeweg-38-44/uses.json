@@ -1,0 +1,139 @@
+{
+ "street": "Heiligeweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168485",
+   "addresses": [
+    "Heiligeweg 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001164418"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3459869793,
+     "lngLat": [
+      4.8900907,
+      52.3674983
+     ],
+     "tags": {
+      "brand": "Samsonite",
+      "brand:wikidata": "Q1203426",
+      "brand:wikipedia": "en:Samsonite",
+      "name": "Samsonite",
+      "shop": "bag"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168483",
+   "addresses": [
+    "Heiligeweg 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 42-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000661155"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038973,
+     "lngLat": [
+      4.8901403,
+      52.3675255
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "42-1",
+      "addr:postcode": "1012XS",
+      "addr:street": "Heiligeweg",
+      "name": "Inspired",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168535",
+   "addresses": [
+    "Heiligeweg 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 40",
+     "use": "winkelfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000661140"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038873,
+     "lngLat": [
+      4.8902135,
+      52.3675438
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:postcode": "1012XS",
+      "addr:street": "Heiligeweg",
+      "clothes": "hats",
+      "name": "The English Hatter",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.english-hatter.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167504",
+   "addresses": [
+    "Heiligeweg 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 38-H",
+     "use": "winkelfunctie",
+     "areaM2": 233,
+     "bagId": "0363010000977648"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

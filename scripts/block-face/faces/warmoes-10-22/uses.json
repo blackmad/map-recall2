@@ -1,0 +1,507 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171421",
+   "addresses": [
+    "Warmoesstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 22",
+     "use": "logiesfunctie",
+     "areaM2": 1029,
+     "bagId": "0363010001171787"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 673546620,
+     "lngLat": [
+      4.8989099,
+      52.3759487
+     ],
+     "tags": {
+      "addr:housenumber": "22",
+      "addr:postcode": "1012JD",
+      "addr:street": "Warmoesstraat",
+      "contact:facebook": "https://facebook.com/pages/Hotel-Old-Quarter-Amsterdam/139839876049461",
+      "email": "info@oldquarter.com",
+      "name": "Old Quarter",
+      "phone": "+31 20 626 6429",
+      "tourism": "hotel",
+      "website": "https://www.oldquarter.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165094",
+   "addresses": [
+    "Warmoesstraat 18A",
+    "Warmoesstraat 18B",
+    "Warmoesstraat 18C",
+    "Warmoesstraat 18D",
+    "Warmoesstraat 18E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 18A",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001028652"
+    },
+    {
+     "address": "Warmoesstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010001028665"
+    },
+    {
+     "address": "Warmoesstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001028689"
+    },
+    {
+     "address": "Warmoesstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001028700"
+    },
+    {
+     "address": "Warmoesstraat 18E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001028702"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866380529,
+     "lngLat": [
+      4.8989608,
+      52.3759799
+     ],
+     "tags": {
+      "name": "Mask Shop Venice",
+      "shop": "party"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165093",
+   "addresses": [
+    "Warmoesstraat 16",
+    "Warmoesstraat 16A",
+    "Warmoesstraat 16B",
+    "Warmoesstraat 16C",
+    "Warmoesstraat 16D",
+    "Warmoesstraat 16E",
+    "Warmoesstraat 16F",
+    "Warmoesstraat 16G",
+    "Warmoesstraat 16H",
+    "Warmoesstraat 16J",
+    "Warmoesstraat 16K",
+    "Warmoesstraat 16L",
+    "Warmoesstraat 16M",
+    "Warmoesstraat 16N",
+    "Warmoesstraat 16P",
+    "Warmoesstraat 16R",
+    "Warmoesstraat 16S"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 16",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000861951"
+    },
+    {
+     "address": "Warmoesstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000861952"
+    },
+    {
+     "address": "Warmoesstraat 16B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000861953"
+    },
+    {
+     "address": "Warmoesstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000861954"
+    },
+    {
+     "address": "Warmoesstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000861955"
+    },
+    {
+     "address": "Warmoesstraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000861956"
+    },
+    {
+     "address": "Warmoesstraat 16F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000861957"
+    },
+    {
+     "address": "Warmoesstraat 16G",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000861958"
+    },
+    {
+     "address": "Warmoesstraat 16H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000861959"
+    },
+    {
+     "address": "Warmoesstraat 16J",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000861960"
+    },
+    {
+     "address": "Warmoesstraat 16K",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000861961"
+    },
+    {
+     "address": "Warmoesstraat 16L",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000861962"
+    },
+    {
+     "address": "Warmoesstraat 16M",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000861963"
+    },
+    {
+     "address": "Warmoesstraat 16N",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000861964"
+    },
+    {
+     "address": "Warmoesstraat 16P",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000861965"
+    },
+    {
+     "address": "Warmoesstraat 16R",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000861966"
+    },
+    {
+     "address": "Warmoesstraat 16S",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000861967"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267793989,
+     "lngLat": [
+      4.8990607,
+      52.3760579
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012JD",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "contact:facebook": "HetKarbeel",
+      "contact:instagram": "hetkarbeel",
+      "contact:twitter": "hetkarbeel",
+      "email": "info@hetkarbeel.nl",
+      "name": "Het Karbeel",
+      "opening_hours": "Mo-Su 09:00-23:00",
+      "phone": "+31 20 627 4995",
+      "website": "https://www.hetkarbeel.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165095",
+   "addresses": [
+    "Warmoesstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 14",
+     "use": "logiesfunctie",
+     "areaM2": 1090,
+     "bagId": "0363010000861948"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317452,
+     "lngLat": [
+      4.899122,
+      52.3761006
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012JD",
+      "addr:street": "Warmoesstraat",
+      "check_date": "2026-08-04",
+      "name": "This ho(s)tel",
+      "phone": "+31 20 627 7499",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel",
+      "website": "https://www.hostel-meetingpoint.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165096",
+   "addresses": [
+    "Warmoesstraat 12",
+    "Warmoesstraat 12A",
+    "Warmoesstraat 12E",
+    "Warmoesstraat 12F",
+    "Warmoesstraat 12B",
+    "Warmoesstraat 12C",
+    "Warmoesstraat 12D",
+    "Warmoesstraat 12K",
+    "Warmoesstraat 12L",
+    "Warmoesstraat 12M",
+    "Warmoesstraat 12N",
+    "Warmoesstraat 12G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 12",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000861947"
+    },
+    {
+     "address": "Warmoesstraat 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 479,
+     "bagId": "0363010000963242"
+    },
+    {
+     "address": "Warmoesstraat 12-2",
+     "use": "industriefunctie",
+     "areaM2": 160,
+     "bagId": "0363010000963243"
+    },
+    {
+     "address": "Warmoesstraat 12-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976820"
+    },
+    {
+     "address": "Warmoesstraat 12-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976821"
+    },
+    {
+     "address": "Warmoesstraat 12-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000964251"
+    },
+    {
+     "address": "Warmoesstraat 12-3V",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963600"
+    },
+    {
+     "address": "Warmoesstraat 12-3A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963620"
+    },
+    {
+     "address": "Warmoesstraat 12-2V",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963621"
+    },
+    {
+     "address": "Warmoesstraat 12-2A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963680"
+    },
+    {
+     "address": "Warmoesstraat 12A",
+     "use": "winkelfunctie",
+     "areaM2": 163,
+     "bagId": "0363010003767083"
+    },
+    {
+     "address": "Warmoesstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010003767084"
+    },
+    {
+     "address": "Warmoesstraat 12F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003767085"
+    },
+    {
+     "address": "Warmoesstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010003767086"
+    },
+    {
+     "address": "Warmoesstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010003767087"
+    },
+    {
+     "address": "Warmoesstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010003767088"
+    },
+    {
+     "address": "Warmoesstraat 12K",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010003767090"
+    },
+    {
+     "address": "Warmoesstraat 12M",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012173519"
+    },
+    {
+     "address": "Warmoesstraat 12N",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012173520"
+    },
+    {
+     "address": "Warmoesstraat 12G",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010003767089"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4149453990,
+     "lngLat": [
+      4.8991795,
+      52.3761279
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012JD",
+      "addr:street": "Wijngaardsstraatje",
+      "name": "Kokopelli Smartshop",
+      "shop": "smartshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178059",
+   "addresses": [
+    "Warmoesstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 326,
+     "bagId": "0363010001014307"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4135897240,
+     "lngLat": [
+      4.8992424,
+      52.3761634
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012JD",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "name": "Dolce Vita",
+      "opening_hours": "Mo-Su 12:00-24:00",
+      "website": "https://restaurantdolcevita.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

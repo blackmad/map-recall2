@@ -1,0 +1,79 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180206",
+   "addresses": [
+    "Oudezijds Achterburgwal 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 229",
+     "use": "woonfunctie",
+     "areaM2": 235,
+     "bagId": "0363010000976240"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3093662994,
+     "lngLat": [
+      4.8951267,
+      52.369384
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180205",
+   "addresses": [
+    "Oudezijds Achterburgwal 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 231",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010000966435"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4360169257,
+     "lngLat": [
+      4.8951018,
+      52.3692824
+     ],
+     "tags": {
+      "barrier": "gate",
+      "name": "Gasthuispoort",
+      "tourism": "attraction",
+      "wikidata": "Q17308727"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171423",
+   "addresses": [
+    "Oudezijds Voorburgwal 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 21",
+     "use": "logiesfunctie",
+     "areaM2": 478,
+     "bagId": "0363010000759370"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724366944,
+     "lngLat": [
+      4.8998972,
+      52.3748641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012EH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "check_date": "2025-08-16",
+      "name": "Hotel The Crown",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171422",
+   "addresses": [
+    "Oudezijds Voorburgwal 23A",
+    "Oudezijds Voorburgwal 23B",
+    "Oudezijds Voorburgwal 23C",
+    "Oudezijds Voorburgwal 23D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 23A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000996795"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 23B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000996796"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 23C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000996797"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 23D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000996798"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177964",
+   "addresses": [
+    "Oudezijds Voorburgwal 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 25",
+     "use": "woonfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000759374"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177973",
+   "addresses": [
+    "Oudezijds Voorburgwal 27",
+    "Oudezijds Voorburgwal 29",
+    "Oudezijds Voorburgwal 29A",
+    "Oudezijds Voorburgwal 29B",
+    "Oudezijds Voorburgwal 29C",
+    "Oudezijds Voorburgwal 29D",
+    "Oudezijds Voorburgwal 29E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 20",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 295,
+     "bagId": "0363010000758869"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 27",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000759375"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 22",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007880"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 24",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007881"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 29",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007974"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 22",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 281,
+     "bagId": "0363010011909452"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 29A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010011909453"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 29B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010011909454"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 29C",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010011909455"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3474709738,
+     "lngLat": [
+      4.9001381,
+      52.3746532
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012DM",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "restaurant",
+      "cuisine": "international",
+      "name": "Mata Hari",
+      "source": "survey",
+      "website": "https://www.matahari-amsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177960",
+   "addresses": [
+    "Oudezijds Voorburgwal 31",
+    "Oudezijds Voorburgwal 31C",
+    "Oudezijds Voorburgwal 31B",
+    "Oudezijds Voorburgwal 31A",
+    "Oudezijds Voorburgwal 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Niezel 2A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000714337"
+    },
+    {
+     "address": "Korte Niezel 2B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000714338"
+    },
+    {
+     "address": "Korte Niezel 2C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000714339"
+    },
+    {
+     "address": "Korte Niezel 2D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000714340"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759381"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 232,
+     "bagId": "0363010000968833"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31C",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012077346"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012077347"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012077348"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724366976,
+     "lngLat": [
+      4.8996355,
+      52.3746203
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1012EJ",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "fast_food",
+      "brand": "FEBO",
+      "brand:wikidata": "Q582245",
+      "brand:wikipedia": "nl:Febo (snackbar)",
+      "check_date": "2024-07-29",
+      "cuisine": "friture",
+      "name": "FEBO",
+      "opening_hours": "Mo-Su 12:00-21:00",
+      "phone": "+31 20 626 0360",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://bestellen.febo.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4528951889,
+     "lngLat": [
+      4.8997333,
+      52.3747122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012EH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "name": "Amsterdam Cheese Deli",
+      "shop": "cheese"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

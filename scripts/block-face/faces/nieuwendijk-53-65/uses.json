@@ -1,0 +1,369 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178487",
+   "addresses": [
+    "Nieuwendijk 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000752186"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772967,
+     "lngLat": [
+      4.8962763,
+      52.3776283
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012MB",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "cuisine": "turkish",
+      "indoor_seating": "yes",
+      "name": "Istanbul",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 3458361069,
+     "lngLat": [
+      4.8963726,
+      52.37755
+     ],
+     "tags": {
+      "name": "Souvenir Discount",
+      "panoramax": "14c20cf5-4108-4879-80bf-901ab2cc699c",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12956897576,
+     "lngLat": [
+      4.8963263,
+      52.3775688
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "panoramax": "d4f6051f-7ebc-4e94-86da-0ac9b905d654",
+      "vending": "elongated_coin"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170962",
+   "addresses": [
+    "Nieuwendijk 55C",
+    "Nieuwendijk 55D",
+    "Nieuwendijk 55A",
+    "Nieuwendijk 55B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 55C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011877283"
+    },
+    {
+     "address": "Nieuwendijk 55D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011877284"
+    },
+    {
+     "address": "Nieuwendijk 55A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 92,
+     "bagId": "0363010011877285"
+    },
+    {
+     "address": "Nieuwendijk 55B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011877286"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361038,
+     "lngLat": [
+      4.8964232,
+      52.3775053
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "indoor_seating": "yes",
+      "name": "Marina",
+      "outdoor_seating": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170960",
+   "addresses": [
+    "Nieuwendijk 57",
+    "Nieuwendijk 59A",
+    "Nieuwendijk 59B",
+    "Nieuwendijk 59C",
+    "Nieuwendijk 59D",
+    "Nieuwendijk 59E",
+    "Nieuwendijk 59F",
+    "Nieuwendijk 59G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 57",
+     "use": "winkelfunctie",
+     "areaM2": 386,
+     "bagId": "0363010000752190"
+    },
+    {
+     "address": "Nieuwendijk 59A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000752191"
+    },
+    {
+     "address": "Nieuwendijk 59B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000752192"
+    },
+    {
+     "address": "Nieuwendijk 59C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000752193"
+    },
+    {
+     "address": "Nieuwendijk 59D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000752194"
+    },
+    {
+     "address": "Nieuwendijk 59E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000752195"
+    },
+    {
+     "address": "Nieuwendijk 59F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000752196"
+    },
+    {
+     "address": "Nieuwendijk 59G",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001036317"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361059,
+     "lngLat": [
+      4.8964948,
+      52.3774505
+     ],
+     "tags": {
+      "name": "Erotic Lifestyle Shop",
+      "shop": "erotic",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178323",
+   "addresses": [
+    "Nieuwendijk 61",
+    "Nieuwendijk 61A",
+    "Nieuwendijk 61B",
+    "Nieuwendijk 61C",
+    "Nieuwendijk 61D",
+    "Nieuwendijk 61E",
+    "Nieuwendijk 61F",
+    "Nieuwendijk 61G",
+    "Nieuwendijk 61H",
+    "Nieuwendijk 61K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 61-H",
+     "use": "winkelfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000752199"
+    },
+    {
+     "address": "Nieuwendijk 61A",
+     "use": "winkelfunctie",
+     "areaM2": 207,
+     "bagId": "0363010012103350"
+    },
+    {
+     "address": "Nieuwendijk 61B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012103351"
+    },
+    {
+     "address": "Nieuwendijk 61C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012103352"
+    },
+    {
+     "address": "Nieuwendijk 61D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012103353"
+    },
+    {
+     "address": "Nieuwendijk 61E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012103354"
+    },
+    {
+     "address": "Nieuwendijk 61F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012103355"
+    },
+    {
+     "address": "Nieuwendijk 61G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012103356"
+    },
+    {
+     "address": "Nieuwendijk 61H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012103357"
+    },
+    {
+     "address": "Nieuwendijk 61K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012103358"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361057,
+     "lngLat": [
+      4.8965324,
+      52.3773753
+     ],
+     "tags": {
+      "name": "My Choice",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178322",
+   "addresses": [
+    "Nieuwendijk 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 63",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 353,
+     "bagId": "0363010000752208"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178321",
+   "addresses": [
+    "Nieuwendijk 65A",
+    "Nieuwendijk 65B",
+    "Nieuwendijk 65C",
+    "Nieuwendijk 65D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 65A",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000768592"
+    },
+    {
+     "address": "Nieuwendijk 65B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000784828"
+    },
+    {
+     "address": "Nieuwendijk 65C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000820079"
+    },
+    {
+     "address": "Nieuwendijk 65D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000820080"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

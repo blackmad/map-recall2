@@ -1,0 +1,212 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180383",
+   "addresses": [
+    "Nieuwendijk 48",
+    "Nieuwendijk 48B",
+    "Nieuwendijk 48A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000752182"
+    },
+    {
+     "address": "Nieuwendijk 48B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012088928"
+    },
+    {
+     "address": "Nieuwendijk 48A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012097591"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522174,
+     "lngLat": [
+      4.8957367,
+      52.3779117
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48-H",
+      "addr:postcode": "1012MN",
+      "addr:street": "Nieuwendijk",
+      "cuisine": "italian",
+      "name": "Head Shop",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180372",
+   "addresses": [
+    "Nieuwendijk 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 46-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000752178"
+    },
+    {
+     "address": "Hekelveld 5A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012098874"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4573265978,
+     "lngLat": [
+      4.895667,
+      52.3779378
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46",
+      "addr:postcode": "1012MN",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "check_date": "2025-03-14",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Ava Cyril",
+      "outdoor_seating": "no",
+      "panoramax": "1cfc336f-73c8-4b0b-85c5-0e9f50b0f032",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180371",
+   "addresses": [
+    "Nieuwendijk 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000752166"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522123,
+     "lngLat": [
+      4.8956329,
+      52.3779717
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44-H",
+      "addr:postcode": "1012MN",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "check_date": "2025-03-14",
+      "cuisine": "pizza",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "Pizza Cafe",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180368",
+   "addresses": [
+    "Nieuwendijk 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 42-H",
+     "use": "winkelfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000752162"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4391538697,
+     "lngLat": [
+      4.8956147,
+      52.3780145
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "42",
+      "addr:postcode": "1012MN",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-03-17",
+      "name": "FullMoon Smartshop",
+      "name:en": "FullMoon Smartshop",
+      "name:nl": "FullMoon Smartshop",
+      "opening_hours": "Mo-Su 11:00-22:00",
+      "phone": "+31 20 463 3777",
+      "shop": "convenience",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180367",
+   "addresses": [
+    "Nieuwendijk 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 40-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000752155"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

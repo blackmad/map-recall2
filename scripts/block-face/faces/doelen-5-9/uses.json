@@ -1,0 +1,81 @@
+{
+ "street": "Nieuwe Doelenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253808",
+   "addresses": [
+    "Nieuwe Doelenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Doelenstraat 5",
+     "use": "logiesfunctie",
+     "areaM2": 1429,
+     "bagId": "0363010000755416"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724102775,
+     "lngLat": [
+      4.8944091,
+      52.3678759
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012CP",
+      "addr:street": "Nieuwe Doelenstraat",
+      "check_date": "2025-08-24",
+      "name": "Hotel Résidence Le Coin",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253809",
+   "addresses": [
+    "Nieuwe Doelenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Doelenstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 258,
+     "bagId": "0363010000755420"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253810",
+   "addresses": [
+    "Nieuwe Doelenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Doelenstraat 9",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000975189"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

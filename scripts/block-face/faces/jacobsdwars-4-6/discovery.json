@@ -1,0 +1,681 @@
+{
+ "street": "Sint Jacobsdwarsstraat",
+ "seed": "0363100012180280",
+ "members": [
+  "0363100012253841",
+  "0363100012180280"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012180280 (face continues: 180281)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165052",
+   "reason": "frontage 68.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165053",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165055",
+   "reason": "frontage 50.9 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165087",
+   "reason": "frontage 46.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165088",
+   "reason": "frontage 48.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165747",
+   "reason": "frontage 33.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170939",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012170943"
+  },
+  {
+   "pandId": "0363100012170940",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012170939"
+  },
+  {
+   "pandId": "0363100012170942",
+   "reason": "frontage 49.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170943",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170944",
+   "reason": "frontage 61.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170945",
+   "reason": "frontage 39.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170946",
+   "reason": "frontage 36.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170947",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170949",
+   "reason": "frontage 33.8 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170951",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170953",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170956",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170957",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170958",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170959",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170989",
+   "reason": "frontage 70.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170991",
+   "reason": "frontage 66.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170992",
+   "reason": "frontage 63.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171032",
+   "reason": "frontage 31.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171038",
+   "reason": "frontage 75.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171039",
+   "reason": "frontage 75.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171041",
+   "reason": "frontage 77.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171062",
+   "reason": "frontage 78.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171064",
+   "reason": "frontage 76.2 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171065",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012165054"
+  },
+  {
+   "pandId": "0363100012171067",
+   "reason": "frontage 40.8 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171068",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012165054"
+  },
+  {
+   "pandId": "0363100012171954",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171955",
+   "reason": "frontage 65.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171956",
+   "reason": "frontage 60.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171957",
+   "reason": "frontage 57.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171958",
+   "reason": "frontage 71.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171959",
+   "reason": "frontage 69.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012171960",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172025",
+   "reason": "frontage 64.9 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172038",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178236",
+   "reason": "frontage 59.9 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178237",
+   "reason": "frontage 78.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178238",
+   "reason": "frontage 65.2 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178239",
+   "reason": "frontage 68.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178240",
+   "reason": "frontage 71.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178241",
+   "reason": "frontage 84.9 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178245",
+   "reason": "frontage 57.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178246",
+   "reason": "frontage 53.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178247",
+   "reason": "frontage 62.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178248",
+   "reason": "frontage 68.9 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178309",
+   "reason": "frontage 71.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178310",
+   "reason": "frontage 68.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178311",
+   "reason": "frontage 77.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178312",
+   "reason": "frontage 78.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178313",
+   "reason": "frontage 73.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178315",
+   "reason": "frontage 80.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178316",
+   "reason": "frontage 83.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178318",
+   "reason": "frontage 77.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178319",
+   "reason": "frontage 77.9 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178324",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178404",
+   "reason": "frontage 105.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178405",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178406",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178407",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178408",
+   "reason": "frontage 80.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178409",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178410",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178411",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178412",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178413",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178414",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178415",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178418",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178420",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179313",
+   "reason": "frontage 79.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179314",
+   "reason": "frontage 75.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179319",
+   "reason": "frontage 72.2 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179320",
+   "reason": "frontage 65.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179321",
+   "reason": "frontage 60.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179328",
+   "reason": "frontage 121.2 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179359",
+   "reason": "frontage 87.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179360",
+   "reason": "frontage 86.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179361",
+   "reason": "frontage 100.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179362",
+   "reason": "frontage 96.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179363",
+   "reason": "frontage 85.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179364",
+   "reason": "frontage 84.8 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179365",
+   "reason": "frontage 77.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179366",
+   "reason": "frontage 82.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179635",
+   "reason": "frontage 83.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179963",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012179964",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012178242",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012178330",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179965",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012179966",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012179967",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179971"
+  },
+  {
+   "pandId": "0363100012179969",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012179970",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179972",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012170941"
+  },
+  {
+   "pandId": "0363100012179973",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012179974",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012179975",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012170941"
+  },
+  {
+   "pandId": "0363100012179976",
+   "reason": "frontage 44.8 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012179977",
+   "reason": "frontage 45.2 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180166",
+   "reason": "frontage 54.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180167",
+   "reason": "frontage 32.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180168",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179971"
+  },
+  {
+   "pandId": "0363100012180169",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012180170",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012180235",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179967"
+  },
+  {
+   "pandId": "0363100012180236",
+   "reason": "frontage 48.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180237",
+   "reason": "frontage 51.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180238",
+   "reason": "frontage 65.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180239",
+   "reason": "frontage 47.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180240",
+   "reason": "frontage 43.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180241",
+   "reason": "frontage 59.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180242",
+   "reason": "frontage 59.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180243",
+   "reason": "frontage 60.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180244",
+   "reason": "frontage 59.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180245",
+   "reason": "frontage 30.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180246",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180247",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180248",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180249",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179962"
+  },
+  {
+   "pandId": "0363100012180279",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012180281"
+  },
+  {
+   "pandId": "0363100012180282",
+   "reason": "frontage 36.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180283",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180284",
+   "reason": "frontage 47.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180285",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012179970"
+  },
+  {
+   "pandId": "0363100012180286",
+   "reason": "frontage 45.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180287",
+   "reason": "frontage 37.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180288",
+   "reason": "frontage 35.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180289",
+   "reason": "frontage 80.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180290",
+   "reason": "frontage 82.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180293",
+   "reason": "frontage 85.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180295",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012165054"
+  },
+  {
+   "pandId": "0363100012180296",
+   "reason": "sightline to Sint Jacobsdwarsstraat crosses 0363100012165054"
+  },
+  {
+   "pandId": "0363100012180297",
+   "reason": "frontage 39.8 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180298",
+   "reason": "frontage 34.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180360",
+   "reason": "frontage 41.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180361",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180362",
+   "reason": "frontage 38.2 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180364",
+   "reason": "no frontage on Sint Jacobsdwarsstraat: No footprint edge faces Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180400",
+   "reason": "frontage 77.0 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012180401",
+   "reason": "frontage 74.1 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012249135",
+   "reason": "frontage 73.7 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253756",
+   "reason": "frontage 79.4 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253860",
+   "reason": "frontage 92.6 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253861",
+   "reason": "frontage 79.5 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253933",
+   "reason": "frontage 122.3 m from Sint Jacobsdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165054",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170941",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179894",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179961",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179971",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012253841",
+   "alongM": -3.53,
+   "widthM": 3.9,
+   "eavesM": 9.14,
+   "roofMaxM": 9.2,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012180280",
+   "alongM": 0,
+   "widthM": 3.16,
+   "eavesM": 10.03,
+   "roofMaxM": 10.07,
+   "storeys3dbag": 3,
+   "builtYear": 1910,
+   "uncertainty": []
+  }
+ ]
+}

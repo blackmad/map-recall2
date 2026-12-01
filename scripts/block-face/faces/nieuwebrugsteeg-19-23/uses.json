@@ -1,0 +1,142 @@
+{
+ "street": "Nieuwebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177886",
+   "addresses": [
+    "Nieuwebrugsteeg 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 19",
+     "use": "logiesfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000751501"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317546,
+     "lngLat": [
+      4.8998852,
+      52.3759515
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1012AH",
+      "addr:street": "Nieuwebrugsteeg",
+      "name": "Tattoo Peter",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177885",
+   "addresses": [
+    "Nieuwebrugsteeg 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 21-H",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010000751502"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317533,
+     "lngLat": [
+      4.9000658,
+      52.3759531
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "cafe",
+      "name": "Mister Meatball",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13681743001,
+     "lngLat": [
+      4.9000544,
+      52.3759622
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "fast_food",
+      "check_date": "2026-03-26",
+      "cuisine": "vietnamese",
+      "name": "Banh Mi King",
+      "website": "https://banhmiking.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177881",
+   "addresses": [
+    "Nieuwebrugsteeg 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000751504"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685846,
+     "lngLat": [
+      4.8999893,
+      52.3758978
+     ],
+     "tags": {
+      "amenity": "bar",
+      "karaoke": "yes",
+      "name": "The End"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

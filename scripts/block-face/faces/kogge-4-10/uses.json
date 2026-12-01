@@ -1,0 +1,167 @@
+{
+ "street": "Koggestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179419",
+   "addresses": [
+    "Koggestraat 8A",
+    "Koggestraat 8B",
+    "Koggestraat 8C",
+    "Koggestraat 8D",
+    "Koggestraat 8E",
+    "Koggestraat 10A",
+    "Koggestraat 10E",
+    "Koggestraat 10B",
+    "Koggestraat 10C",
+    "Koggestraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koggestraat 8A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000556358"
+    },
+    {
+     "address": "Koggestraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000556359"
+    },
+    {
+     "address": "Koggestraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000556360"
+    },
+    {
+     "address": "Koggestraat 10E",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000556361"
+    },
+    {
+     "address": "Koggestraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000708783"
+    },
+    {
+     "address": "Koggestraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000708784"
+    },
+    {
+     "address": "Koggestraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000708785"
+    },
+    {
+     "address": "Koggestraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000708799"
+    },
+    {
+     "address": "Koggestraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000708800"
+    },
+    {
+     "address": "Koggestraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000708801"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179420",
+   "addresses": [
+    "Koggestraat 4",
+    "Koggestraat 6H",
+    "Koggestraat 6A",
+    "Koggestraat 6B",
+    "Koggestraat 6C",
+    "Koggestraat 6D",
+    "Koggestraat 6E",
+    "Koggestraat 6F",
+    "Koggestraat 6G",
+    "Koggestraat 6K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koggestraat 6H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937506"
+    },
+    {
+     "address": "Koggestraat 4",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000936594"
+    },
+    {
+     "address": "Koggestraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936595"
+    },
+    {
+     "address": "Koggestraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936596"
+    },
+    {
+     "address": "Koggestraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936597"
+    },
+    {
+     "address": "Koggestraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936598"
+    },
+    {
+     "address": "Koggestraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936599"
+    },
+    {
+     "address": "Koggestraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936600"
+    },
+    {
+     "address": "Koggestraat 6G",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000936601"
+    },
+    {
+     "address": "Koggestraat 6K",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000936602"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

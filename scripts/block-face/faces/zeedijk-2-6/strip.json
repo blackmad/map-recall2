@@ -1,0 +1,108 @@
+{
+ "face": "zeedijk-2-6",
+ "image": "staging/block-face/zeedijk-2-6/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1670,
+ "height": 1101,
+ "groundNAP": 2.57,
+ "heightM": 27.53,
+ "frame": {
+  "midRD": [
+   121835.46593749999,
+   487696.765
+  ],
+  "uRD": [
+   -0.555418527679368,
+   0.831570958554039
+  ],
+  "nRD": [
+   0.831570958554039,
+   0.555418527679368
+  ]
+ },
+ "x0M": -17.73,
+ "x1M": 24.03,
+ "date": "2022-12-15",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012178049",
+   "x0M": -17.73,
+   "x1M": -4.69,
+   "px": [
+    0,
+    522
+   ],
+   "date": "2022-12-15",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002864_pano_0000_000078",
+     "timestamp": "2022-12-15T10:24:26.641040Z",
+     "distanceM": 5.8,
+     "obliquityDeg": 6.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002864_pano_0000_000077",
+     "timestamp": "2022-12-15T10:24:24.806100Z",
+     "distanceM": 7.4,
+     "obliquityDeg": 42.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177887",
+   "x0M": -1.61,
+   "x1M": 24.03,
+   "px": [
+    645,
+    1671
+   ],
+   "date": "2022-12-15",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002864_pano_0000_000082",
+     "timestamp": "2022-12-15T10:24:41.775940Z",
+     "distanceM": 5,
+     "obliquityDeg": 32.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-21": 0,
+  "2020-01-10": 0,
+  "2021-03-08": 0,
+  "2019-05-10": 0,
+  "2025-01-14": 1,
+  "2022-12-15": 2,
+  "2022-06-27": 1,
+  "2017-03-29": 0,
+  "2019-01-15": 0,
+  "2025-06-16": 0,
+  "2016-06-09": 0,
+  "2019-05-13": 0,
+  "2025-06-30": 0,
+  "2025-06-17": 0,
+  "2023-01-11": 0,
+  "2023-03-27": 0,
+  "2017-07-06": 0,
+  "2021-01-25": 0,
+  "2021-12-27": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

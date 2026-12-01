@@ -1,0 +1,114 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171334",
+   "addresses": [
+    "Warmoesstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 31",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 294,
+     "bagId": "0363010000708841"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4262590689,
+     "lngLat": [
+      4.8987852,
+      52.375661
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012HV",
+      "addr:street": "Warmoesstraat",
+      "alt_name": "Café/Restaurant Pacifico",
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "name": "Pacifico",
+      "opening_hours": "Mo-Su 12:00-24:00",
+      "phone": "+31 20 624 2911"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268096200,
+     "lngLat": [
+      4.8986642,
+      52.3757586
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1012JE",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "email": "info@caffe-italia-amsterdam.nl",
+      "name": "Caffe Italia",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-02:00",
+      "phone": "+31 20 330 1200",
+      "website": "https://caffe-italia-amsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 8986645358,
+     "lngLat": [
+      4.8987461,
+      52.3756883
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "syrian",
+      "diet:halal": "yes",
+      "name": "Adam Palace"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171337",
+   "addresses": [
+    "Warmoesstraat 33A",
+    "Warmoesstraat 33B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 33A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 375,
+     "bagId": "0363010003761564"
+    },
+    {
+     "address": "Warmoesstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010003761565"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

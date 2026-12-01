@@ -1,0 +1,129 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179414",
+   "addresses": [
+    "Singel 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 5",
+     "use": "logiesfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000809630"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522215,
+     "lngLat": [
+      4.8938827,
+      52.3782455
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012VC",
+      "addr:street": "Singel",
+      "name": "Hotel Canalview",
+      "phone": "+31 20 337 6494",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://hotelcanalview.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179413",
+   "addresses": [
+    "Singel 7B",
+    "Singel 7C",
+    "Singel 7D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 7B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001963386"
+    },
+    {
+     "address": "Singel 7C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001963387"
+    },
+    {
+     "address": "Singel 7D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001963388"
+    },
+    {
+     "address": "Jeroenensteeg 4",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010001963389"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179411",
+   "addresses": [
+    "Singel 7A",
+    "Singel 9A",
+    "Singel 9B",
+    "Singel 9C",
+    "Singel 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 7A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809643"
+    },
+    {
+     "address": "Singel 9A",
+     "use": "kantoorfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012090052"
+    },
+    {
+     "address": "Singel 9B",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012090053"
+    },
+    {
+     "address": "Singel 9C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012090054"
+    },
+    {
+     "address": "Singel 9D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012090055"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

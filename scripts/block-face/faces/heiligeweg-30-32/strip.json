@@ -1,0 +1,113 @@
+{
+ "face": "heiligeweg-30-32",
+ "image": "staging/block-face/heiligeweg-30-32/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 401,
+ "height": 762,
+ "groundNAP": 1.108,
+ "heightM": 19.05,
+ "frame": {
+  "midRD": [
+   121178.3786875,
+   486757.28825
+  ],
+  "uRD": [
+   0.8636639500211,
+   0.5040680325451623
+  ],
+  "nRD": [
+   0.5040680325451623,
+   -0.8636639500211
+  ]
+ },
+ "x0M": -4.53,
+ "x1M": 5.49,
+ "date": "2019-01-15",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012175880",
+   "x0M": -4.53,
+   "x1M": -0.48,
+   "px": [
+    0,
+    162
+   ],
+   "date": "2019-01-15",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001054_pano_0000_000768",
+     "timestamp": "2019-01-15T08:58:55.231890Z",
+     "distanceM": 5.3,
+     "obliquityDeg": 18.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001054_pano_0000_000769",
+     "timestamp": "2019-01-15T08:58:56.896890Z",
+     "distanceM": 5.8,
+     "obliquityDeg": 33.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175882",
+   "x0M": -0.48,
+   "x1M": 5.49,
+   "px": [
+    162,
+    401
+   ],
+   "date": "2019-01-15",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001054_pano_0000_000767",
+     "timestamp": "2019-01-15T08:58:53.776970Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 19.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001054_pano_0000_000768",
+     "timestamp": "2019-01-15T08:58:55.231890Z",
+     "distanceM": 5.9,
+     "obliquityDeg": 32,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-01-11": 0,
+  "2019-05-10": 0,
+  "2023-01-13": 0,
+  "2022-06-27": 0,
+  "2025-01-20": 0,
+  "2020-04-21": 0,
+  "2021-12-29": 0,
+  "2019-01-15": 2,
+  "2016-08-15": 2
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012175880": [
+    "TMX7316060226-000019_pano_0000_003713 2016-08-15 0/5"
+   ],
+   "0363100012175882": [
+    "TMX7316060226-000019_pano_0000_003713 2016-08-15 0/5"
+   ]
+  },
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

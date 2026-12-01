@@ -1,0 +1,375 @@
+{
+ "street": "Rusland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171174",
+   "addresses": [
+    "Rusland 3",
+    "Rusland 5A",
+    "Rusland 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 3",
+     "use": "winkelfunctie",
+     "areaM2": 155,
+     "bagId": "0363010001001949"
+    },
+    {
+     "address": "Rusland 5A",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010001001950"
+    },
+    {
+     "address": "Rusland 5B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001001951"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 199",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001001948"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826917,
+     "lngLat": [
+      4.8959865,
+      52.3702584
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012CK",
+      "addr:street": "Rusland",
+      "name": "Wonderwood",
+      "shop": "interior_decoration",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4287424332,
+     "lngLat": [
+      4.8959885,
+      52.3702431
+     ],
+     "tags": {
+      "name": "Wonder wood",
+      "shop": "furniture",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177870",
+   "addresses": [
+    "Rusland 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 9",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000798969"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724827292,
+     "lngLat": [
+      4.8964541,
+      52.3701673
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012CK",
+      "addr:street": "Rusland",
+      "name": "Damsco",
+      "shop": "mobile_phone",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6299159385,
+     "lngLat": [
+      4.89641,
+      52.3701386
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "name": "Amsterdam elektrisch"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177871",
+   "addresses": [
+    "Rusland 11A",
+    "Rusland 11B",
+    "Rusland 11C",
+    "Rusland 11D",
+    "Rusland 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 11A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000798971"
+    },
+    {
+     "address": "Rusland 11B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000798972"
+    },
+    {
+     "address": "Rusland 11C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000798973"
+    },
+    {
+     "address": "Rusland 11D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000798974"
+    },
+    {
+     "address": "Rusland 13",
+     "use": "winkelfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000798977"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212694618,
+     "lngLat": [
+      4.8965258,
+      52.3701573
+     ],
+     "tags": {
+      "name": "Surprise",
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171180",
+   "addresses": [
+    "Rusland 7",
+    "Rusland 17",
+    "Rusland 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 7",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010002002019"
+    },
+    {
+     "address": "Rusland 17",
+     "use": "logiesfunctie",
+     "areaM2": 10,
+     "bagId": "0363010002002020"
+    },
+    {
+     "address": "Rusland 21",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010002002021"
+    },
+    {
+     "address": "Spinhuissteeg 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010002002022"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1083682481,
+     "lngLat": [
+      4.8966042,
+      52.3701707
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012CK",
+      "addr:street": "Rusland",
+      "brand": "Radisson Blu",
+      "brand:wikidata": "Q7281341",
+      "brand:wikipedia": "en:Radisson Blu",
+      "check_date": "2025-09-23",
+      "email": "guest.amsterdam@radissonblu.com",
+      "fax": "+31 20 520 8200",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Radisson BLU Hotel",
+      "operator": "Radisson SAS",
+      "phone": "+31 20 623 1231",
+      "rooms": "252",
+      "smoking": "no",
+      "stars": "4",
+      "tourism": "hotel",
+      "website": "https://www.radissonblu.com/de/hotel-amsterdam",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212694616,
+     "lngLat": [
+      4.8967247,
+      52.3701445
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012CK",
+      "addr:street": "Rusland",
+      "amenity": "restaurant",
+      "contact:email": "info@restaurantdepalmboom.nl",
+      "contact:phone": "+31 20 623 1231",
+      "contact:website": "https://www.radissonblu.com/de/hotel-amsterdam/restaurants",
+      "cuisine": "regional",
+      "name": "De Palmboom",
+      "opening_hours": "Mo-Su 12:00-22:30",
+      "toilets:wheelchair": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177860",
+   "addresses": [
+    "Rusland 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 25",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010001166282"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177876",
+   "addresses": [
+    "Rusland 27B",
+    "Rusland 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 27B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000798993"
+    },
+    {
+     "address": "Rusland 27A",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000798992"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177872",
+   "addresses": [
+    "Rusland 29A",
+    "Rusland 29B",
+    "Rusland 29C",
+    "Rusland 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 29A",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000798994"
+    },
+    {
+     "address": "Rusland 29B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000798995"
+    },
+    {
+     "address": "Rusland 29C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000798996"
+    },
+    {
+     "address": "Rusland 29D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000798997"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

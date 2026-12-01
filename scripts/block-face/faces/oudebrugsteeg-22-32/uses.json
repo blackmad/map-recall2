@@ -1,0 +1,282 @@
+{
+ "street": "Oudebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180166",
+   "addresses": [
+    "Oudebrugsteeg 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 32",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000767310"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772084,
+     "lngLat": [
+      4.8958458,
+      52.3760337
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "name": "Tourist Information",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171957",
+   "addresses": [
+    "Oudebrugsteeg 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 30",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000767309"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772015,
+     "lngLat": [
+      4.8959048,
+      52.376007
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "name": "Dana",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212536382,
+     "lngLat": [
+      4.8958268,
+      52.3759537
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Pancakes & Waffles"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171956",
+   "addresses": [
+    "Oudebrugsteeg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 28",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000767307"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771846,
+     "lngLat": [
+      4.895949,
+      52.3759982
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "name": "Croissanterie d'Oude Brug",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212544089,
+     "lngLat": [
+      4.8958867,
+      52.3759282
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "cafe",
+      "name": "420 Cafe",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172025",
+   "addresses": [
+    "Oudebrugsteeg 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 26",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000767303"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771822,
+     "lngLat": [
+      4.8959932,
+      52.3759804
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "name": "De Kroon",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178248",
+   "addresses": [
+    "Oudebrugsteeg 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 24",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000767299"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771789,
+     "lngLat": [
+      4.896048,
+      52.3759591
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "name": "Kabab House",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212544097,
+     "lngLat": [
+      4.8960171,
+      52.3758721
+     ],
+     "tags": {
+      "name": "I Love Amsterdam",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178313",
+   "addresses": [
+    "Oudebrugsteeg 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000976426"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212544098,
+     "lngLat": [
+      4.8961118,
+      52.3759214
+     ],
+     "tags": {
+      "laundry_service": "no",
+      "name": "Aquarette",
+      "self_service": "yes",
+      "shop": "laundry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

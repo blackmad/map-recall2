@@ -1,0 +1,502 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182638",
+   "addresses": [
+    "Zeedijk 59A",
+    "Zeedijk 59B",
+    "Zeedijk 59C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 59A",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000936759"
+    },
+    {
+     "address": "Zeedijk 59B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000936760"
+    },
+    {
+     "address": "Zeedijk 59C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000936761"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662887,
+     "lngLat": [
+      4.9010274,
+      52.3749137
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59A",
+      "addr:postcode": "1012BA",
+      "addr:street": "Zeedijk",
+      "check_date": "2025-02-13",
+      "clothes": "men;women;fashion",
+      "email": "store@theneworiginals.eu",
+      "name": "The New Originals",
+      "opening_hours": "Mo-Sa 12:00-19:00; Su 12:00-18:00",
+      "shop": "clothes",
+      "source": "local knowledge",
+      "source:date": "2014-02-11",
+      "website": "https://theneworiginals.eu/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171643",
+   "addresses": [
+    "Zeedijk 61A",
+    "Zeedijk 61B",
+    "Zeedijk 61C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 61A",
+     "use": "winkelfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000879274"
+    },
+    {
+     "address": "Zeedijk 61B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000879275"
+    },
+    {
+     "address": "Zeedijk 61C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000879276"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531750536,
+     "lngLat": [
+      4.901033,
+      52.3748581
+     ],
+     "tags": {
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171642",
+   "addresses": [
+    "Zeedijk 63",
+    "Zeedijk 63B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 63-H",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000879280"
+    },
+    {
+     "address": "Zeedijk 63B",
+     "use": "logiesfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012138203"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1739766984,
+     "lngLat": [
+      4.900983,
+      52.374815
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:street": "Zeedijk",
+      "amenity": "pub",
+      "contact:facebook": "https://www.facebook.com/CafetMandje/",
+      "contact:twitter": "https://twitter.com/tmandje",
+      "description": "Reopened after 25 years this oldest gay/lesbian bar tries to revive the times of its legendary first owner, Bet van Beren. If this will work or not, it is worth visiting as it has been restored to its original interior.",
+      "email": "tmandje@gmail.com",
+      "lgbtq": "primary",
+      "name": "'t Mandje",
+      "opening_hours": "Mo-Th 17:00+; Fr-Su 14:00+",
+      "phone": "+31 20 622 5375",
+      "website": "https://www.cafetmandje.nl",
+      "wheelchair": "no",
+      "wikidata": "Q5017290",
+      "wikimedia_commons": "Category:Café 't Mandje",
+      "wikipedia": "nl:Café 't Mandje"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182368",
+   "addresses": [
+    "Zeedijk 65A",
+    "Zeedijk 65B",
+    "Zeedijk 65C",
+    "Zeedijk 65D",
+    "Zeedijk 65E",
+    "Zeedijk 65F",
+    "Zeedijk 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 65A",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000879288"
+    },
+    {
+     "address": "Zeedijk 65B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000879289"
+    },
+    {
+     "address": "Zeedijk 65C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000879290"
+    },
+    {
+     "address": "Zeedijk 65D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000879291"
+    },
+    {
+     "address": "Zeedijk 65E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000879292"
+    },
+    {
+     "address": "Zeedijk 65F",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000879293"
+    },
+    {
+     "address": "Zeedijk 67",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000879298"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531750539,
+     "lngLat": [
+      4.9009544,
+      52.374782
+     ],
+     "tags": {
+      "name": "Kang Reu",
+      "shop": "travel_agency",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182367",
+   "addresses": [
+    "Zeedijk 69A",
+    "Zeedijk 69B",
+    "Zeedijk 69C",
+    "Zeedijk 69D",
+    "Zeedijk 69E",
+    "Zeedijk 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 69A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000879303"
+    },
+    {
+     "address": "Zeedijk 69B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000879304"
+    },
+    {
+     "address": "Zeedijk 69C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000879305"
+    },
+    {
+     "address": "Zeedijk 69D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000879306"
+    },
+    {
+     "address": "Zeedijk 69E",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000879307"
+    },
+    {
+     "address": "Zeedijk 71",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000879312"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663167,
+     "lngLat": [
+      4.9009122,
+      52.3747065
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69A",
+      "addr:postcode": "1012AS",
+      "addr:street": "Zeedijk",
+      "amenity": "fast_food",
+      "name": "Daily Sushi",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725663208,
+     "lngLat": [
+      4.9008685,
+      52.3746703
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71",
+      "addr:postcode": "1012AS",
+      "addr:street": "Zeedijk",
+      "amenity": "cafe",
+      "name": "Morning Owl Coffee",
+      "opening_hours": "We 08:00-12:00; Th-Fr 08:00-16:00; Sa 09:00-16:00; Su 09:00-15:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://morningowlcoffee.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182366",
+   "addresses": [
+    "Zeedijk 73A",
+    "Zeedijk 73B",
+    "Zeedijk 73C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 73A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000685330"
+    },
+    {
+     "address": "Zeedijk 73B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000685331"
+    },
+    {
+     "address": "Zeedijk 73C",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000685332"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531750535,
+     "lngLat": [
+      4.9008426,
+      52.3746362
+     ],
+     "tags": {
+      "name": "Black",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182373",
+   "addresses": [
+    "Zeedijk 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 75-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000879320"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531750537,
+     "lngLat": [
+      4.9008036,
+      52.37461
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Sugar & Spice"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182374",
+   "addresses": [
+    "Zeedijk 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 77-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000879323"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2138577007,
+     "lngLat": [
+      4.9007431,
+      52.3745604
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77",
+      "addr:postcode": "1012AS",
+      "addr:street": "Zeedijk",
+      "alt_name": "Bird Thaise snackbar",
+      "amenity": "fast_food",
+      "cuisine": "thai",
+      "name": "Bird",
+      "takeaway": "yes",
+      "url": "http://thaibird.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182381",
+   "addresses": [
+    "Zeedijk 79",
+    "Zeedijk 81A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 79",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000879326"
+    },
+    {
+     "address": "Zeedijk 81A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000879327"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182380",
+   "addresses": [
+    "Zeedijk 81B",
+    "Zeedijk 81C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 81B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000879328"
+    },
+    {
+     "address": "Zeedijk 81C",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000879329"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

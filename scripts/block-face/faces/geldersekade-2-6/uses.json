@@ -1,0 +1,150 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170907",
+   "addresses": [
+    "Geldersekade 6C",
+    "Geldersekade 6D",
+    "Geldersekade 6E",
+    "Geldersekade 6B",
+    "Geldersekade 6F",
+    "Geldersekade 6A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 6C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000642533"
+    },
+    {
+     "address": "Geldersekade 6D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000642541"
+    },
+    {
+     "address": "Geldersekade 6E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000642542"
+    },
+    {
+     "address": "Geldersekade 6B",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000962874"
+    },
+    {
+     "address": "Geldersekade 6F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012591774"
+    },
+    {
+     "address": "Geldersekade 6A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000642532"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182595",
+   "addresses": [
+    "Geldersekade 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 4",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000642527"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182450",
+   "addresses": [
+    "Geldersekade 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000642521"
+    },
+    {
+     "address": "Geldersekade 2-1",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000642522"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3274483361,
+     "lngLat": [
+      4.902038,
+      52.376389
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012BH",
+      "addr:street": "Geldersekade",
+      "internet_access": "wlan",
+      "name": "Voyagers Coffeeshop",
+      "opening_hours": "Mo-Su 10:00-23:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 624 6871",
+      "shop": "cannabis",
+      "smoking": "yes",
+      "takeaway": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4489495361,
+     "lngLat": [
+      4.9020334,
+      52.3763525
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012BH",
+      "addr:street": "Geldersekade",
+      "internet_access": "wlan",
+      "name": "Voyagers",
+      "opening_hours": "Mo-Su 10:00-23:00",
+      "phone": "+31 20 624 6871",
+      "smoking": "no",
+      "tourism": "hotel",
+      "website": "https://www.voyagersamsterdam.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

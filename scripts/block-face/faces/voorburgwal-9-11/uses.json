@@ -1,0 +1,103 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178038",
+   "addresses": [
+    "Oudezijds Voorburgwal 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 9-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000969796"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 9-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000963953"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 9-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966439"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 9-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000978471"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178037",
+   "addresses": [
+    "Oudezijds Voorburgwal 11A",
+    "Oudezijds Voorburgwal 11B",
+    "Oudezijds Voorburgwal 11C",
+    "Oudezijds Voorburgwal 11D",
+    "Oudezijds Voorburgwal 11E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 11A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000759347"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 11B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984771"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 11C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984772"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 11D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984773"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 11E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984774"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6249914524,
+     "lngLat": [
+      4.8999593,
+      52.3750773
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "check_date": "2025-08-16"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

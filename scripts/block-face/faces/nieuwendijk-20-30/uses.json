@@ -1,0 +1,271 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180376",
+   "addresses": [
+    "Nieuwendijk 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000752131"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521816,
+     "lngLat": [
+      4.8953358,
+      52.3782694
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "amenity": "bar",
+      "indoor_seating": "yes",
+      "name": "Cafe Bar Amsterdam",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5934188988,
+     "lngLat": [
+      4.8954293,
+      52.3782008
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Pat's Poffertjes",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "limited",
+      "website": "https://patspoffertjes.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179063",
+   "addresses": [
+    "Nieuwendijk 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 28-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000752125"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521725,
+     "lngLat": [
+      4.8952623,
+      52.3783051
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "amenity": "cafe",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "name": "L'Amour",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180377",
+   "addresses": [
+    "Nieuwendijk 26A",
+    "Nieuwendijk 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 26",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011943682"
+    },
+    {
+     "address": "Nieuwendijk 26A-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010011943683"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521701,
+     "lngLat": [
+      4.8952469,
+      52.378332
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26A-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-03-14",
+      "name": "Sensi Seeds",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "shop": "growshop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://sensiseeds.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165099",
+   "addresses": [
+    "Nieuwendijk 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000752119"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171118",
+   "addresses": [
+    "Nieuwendijk 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 22-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000752115"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521597,
+     "lngLat": [
+      4.8951287,
+      52.3784122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "name": "Le Salon",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.lesalonamsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171120",
+   "addresses": [
+    "Nieuwendijk 20A",
+    "Nieuwendijk 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 20A",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000752110"
+    },
+    {
+     "address": "Nieuwendijk 20B",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000752111"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521480,
+     "lngLat": [
+      4.8950993,
+      52.3784573
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20A",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-08-13",
+      "name": "Gift & Souvenir Shop",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178812",
+   "addresses": [
+    "Warmoesstraat 49",
+    "Warmoesstraat 51A",
+    "Warmoesstraat 51C",
+    "Warmoesstraat 51F",
+    "Warmoesstraat 51B",
+    "Warmoesstraat 51D",
+    "Warmoesstraat 51E",
+    "Warmoesstraat 51G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 49",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000954504"
+    },
+    {
+     "address": "Warmoesstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000954505"
+    },
+    {
+     "address": "Warmoesstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954506"
+    },
+    {
+     "address": "Warmoesstraat 51F",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000954507"
+    },
+    {
+     "address": "Warmoesstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000954508"
+    },
+    {
+     "address": "Warmoesstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000954509"
+    },
+    {
+     "address": "Warmoesstraat 51E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000954510"
+    },
+    {
+     "address": "Warmoesstraat 51G",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012067067"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1696397267,
+     "lngLat": [
+      4.898286,
+      52.375358
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "burger",
+      "lgbtq": "primary",
+      "name": "Getto",
+      "name:nl": "Getto",
+      "phone": "+31 20 421 5151",
+      "website": "http://www.getto.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724285295,
+     "lngLat": [
+      4.8983261,
+      52.3753933
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "internet_access": "wlan",
+      "name": "Pasta Pasta",
+      "phone": "+31 20 331 1199",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://pasta-pasta.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178547",
+   "addresses": [
+    "Warmoesstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 53-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000862015"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267886741,
+     "lngLat": [
+      4.8982426,
+      52.3753409
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "drive_through": "no",
+      "name": "Sweetella",
+      "takeaway": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178544",
+   "addresses": [
+    "Warmoesstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 55",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000862020"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1519491735,
+     "lngLat": [
+      4.8982122,
+      52.3753211
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "55",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "contact:facebook": "barhotel55",
+      "contact:phone": "+31 20 331 4375",
+      "facebook": "https://www.facebook.com/barhotel55/",
+      "name": "Hotel & Bar 55",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4267886742,
+     "lngLat": [
+      4.8981906,
+      52.3753045
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "name": "Greenhouse Effect Hotel",
+      "phone": "+31 20 624 4974",
+      "tourism": "hotel",
+      "website": "https://www.greenhouse-effect.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 606929667,
+     "lngLat": [
+      4.8982269,
+      52.3753252
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "foot": "yes",
+      "highway": "residential",
+      "lit": "yes",
+      "maxspeed": "30",
+      "maxwidth": "2",
+      "motor_vehicle": "delivery",
+      "motor_vehicle:conditional": "delivery @ (mo-sa 07:00-12:00)",
+      "name": "Warmoesstraat",
+      "smoothness": "intermediate",
+      "surface": "paving_stones",
+      "tourism": "attraction",
+      "wikidata": "Q389909",
+      "wikipedia": "nl:Warmoesstraat (Amsterdam)",
+      "zone:maxspeed": "NL:30"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178546",
+   "addresses": [
+    "Warmoesstraat 55A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 55A",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000862021"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267886743,
+     "lngLat": [
+      4.8981658,
+      52.3752886
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55A",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "name": "Kesting Goodies",
+      "note": "Tobacco, Drinks, Souvenirs, Sweets",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178543",
+   "addresses": [
+    "Warmoesstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 57-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000987043"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285820,
+     "lngLat": [
+      4.8981363,
+      52.3752723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57-H",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "name": "Mr Tom Snack Bar",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

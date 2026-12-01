@@ -1,0 +1,1004 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175808",
+   "addresses": [
+    "Singel 447A",
+    "Singel 447B",
+    "Singel 447C",
+    "Singel 447D",
+    "Singel 447E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 447A",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001019098"
+    },
+    {
+     "address": "Singel 447B",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010001019099"
+    },
+    {
+     "address": "Singel 447C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001019100"
+    },
+    {
+     "address": "Singel 447D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001019101"
+    },
+    {
+     "address": "Singel 447E",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001019102"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752552768,
+     "lngLat": [
+      4.8905683,
+      52.3672993
+     ],
+     "tags": {
+      "beauty": "nails",
+      "check_date": "2025-06-21",
+      "name": "Amsterdam Nail Art Studio",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175875",
+   "addresses": [
+    "Singel 449D",
+    "Singel 449A",
+    "Singel 449B",
+    "Singel 449C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 449D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000995482"
+    },
+    {
+     "address": "Singel 449A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000995483"
+    },
+    {
+     "address": "Singel 449B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000995484"
+    },
+    {
+     "address": "Singel 449C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000996062"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1135509041,
+     "lngLat": [
+      4.8906653,
+      52.3672872
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "449",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "alt_name": "Museum voor Martelwerktuigen",
+      "check_date": "2025-06-21",
+      "email": "info@torturemuseum.org",
+      "fee": "yes",
+      "name": "Torture Museum",
+      "name:en": "Torture Museum",
+      "name:nl": "Torture Museum",
+      "name:ru": "Музей пыток",
+      "opening_hours": "10:00-23:00",
+      "phone": "+31 20 3206642",
+      "tourism": "museum",
+      "website": "https://www.torturemuseum.org",
+      "wheelchair": "no",
+      "wikidata": "Q17146713",
+      "wikimedia_commons": "Category:Torture Museum, Amsterdam",
+      "wikipedia": "nl:Torture Museum Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165086",
+   "addresses": [
+    "Singel 451A",
+    "Singel 451B",
+    "Singel 451C",
+    "Singel 451D",
+    "Singel 453",
+    "Singel 455A",
+    "Singel 455B",
+    "Singel 455C",
+    "Singel 455D",
+    "Singel 455E",
+    "Singel 455G",
+    "Singel 455F",
+    "Singel 457A",
+    "Singel 457B",
+    "Singel 457C",
+    "Singel 457D",
+    "Singel 459",
+    "Singel 461A",
+    "Singel 461B",
+    "Singel 463A",
+    "Singel 463B",
+    "Singel 463C",
+    "Singel 463D",
+    "Singel 463E",
+    "Singel 463F",
+    "Singel 463G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 218A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000959275"
+    },
+    {
+     "address": "Kalverstraat 218B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000959277"
+    },
+    {
+     "address": "Kalverstraat 218D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000959282"
+    },
+    {
+     "address": "Kalverstraat 218E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000959284"
+    },
+    {
+     "address": "Kalverstraat 218F",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000959286"
+    },
+    {
+     "address": "Kalverstraat 218G",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000959288"
+    },
+    {
+     "address": "Kalverstraat 220A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000959291"
+    },
+    {
+     "address": "Kalverstraat 220B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000959294"
+    },
+    {
+     "address": "Kalverstraat 220C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000959296"
+    },
+    {
+     "address": "Kalverstraat 220D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000959299"
+    },
+    {
+     "address": "Kalverstraat 220E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000959301"
+    },
+    {
+     "address": "Kalverstraat 222A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000959304"
+    },
+    {
+     "address": "Kalverstraat 222B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000959307"
+    },
+    {
+     "address": "Kalverstraat 222C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000959312"
+    },
+    {
+     "address": "Singel 457B-1",
+     "use": "winkelfunctie",
+     "areaM2": 319,
+     "bagId": "0363010000958836"
+    },
+    {
+     "address": "Singel 457B-2",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000958837"
+    },
+    {
+     "address": "Singel 457B-4",
+     "use": "winkelfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000958839"
+    },
+    {
+     "address": "Singel 457B-5",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000958840"
+    },
+    {
+     "address": "Singel 457B-6",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000958841"
+    },
+    {
+     "address": "Singel 457B-7",
+     "use": "winkelfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000958923"
+    },
+    {
+     "address": "Singel 457B-8",
+     "use": "winkelfunctie",
+     "areaM2": 235,
+     "bagId": "0363010000958926"
+    },
+    {
+     "address": "Singel 457B-9",
+     "use": "winkelfunctie",
+     "areaM2": 1866,
+     "bagId": "0363010000958927"
+    },
+    {
+     "address": "Singel 457B-12",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000958933"
+    },
+    {
+     "address": "Singel 457B-13",
+     "use": "winkelfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000958934"
+    },
+    {
+     "address": "Singel 457B-14",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000958936"
+    },
+    {
+     "address": "Singel 457B-15",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000958938"
+    },
+    {
+     "address": "Singel 457B-16",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000958939"
+    },
+    {
+     "address": "Singel 457B-17",
+     "use": "winkelfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000958941"
+    },
+    {
+     "address": "Singel 457B-18",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000958955"
+    },
+    {
+     "address": "Singel 457B-19",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000958974"
+    },
+    {
+     "address": "Singel 457B-20",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000958976"
+    },
+    {
+     "address": "Singel 457B-21",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000958977"
+    },
+    {
+     "address": "Singel 457B-22",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000958978"
+    },
+    {
+     "address": "Singel 457B-24",
+     "use": "winkelfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000958979"
+    },
+    {
+     "address": "Singel 457C-1",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000958982"
+    },
+    {
+     "address": "Singel 457C-2",
+     "use": "winkelfunctie",
+     "areaM2": 303,
+     "bagId": "0363010000958983"
+    },
+    {
+     "address": "Singel 457C-3",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000958985"
+    },
+    {
+     "address": "Singel 457C-4",
+     "use": "winkelfunctie",
+     "areaM2": 271,
+     "bagId": "0363010000958987"
+    },
+    {
+     "address": "Singel 457C-5",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000958988"
+    },
+    {
+     "address": "Singel 457C-6",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000958990"
+    },
+    {
+     "address": "Singel 457C-7",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000958992"
+    },
+    {
+     "address": "Singel 457C-8",
+     "use": "winkelfunctie",
+     "areaM2": 1012,
+     "bagId": "0363010000958993"
+    },
+    {
+     "address": "Singel 457C-9",
+     "use": "winkelfunctie",
+     "areaM2": 363,
+     "bagId": "0363010000958995"
+    },
+    {
+     "address": "Singel 457C-10",
+     "use": "winkelfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000958996"
+    },
+    {
+     "address": "Singel 457C-11",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000958998"
+    },
+    {
+     "address": "Singel 459",
+     "use": "kantoorfunctie",
+     "areaM2": 339,
+     "bagId": "0363010000959002"
+    },
+    {
+     "address": "Singel 461A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 258,
+     "bagId": "0363010000959004"
+    },
+    {
+     "address": "Singel 461B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000959006"
+    },
+    {
+     "address": "Singel 451A",
+     "use": "industriefunctie",
+     "areaM2": 120,
+     "bagId": "0363010000958592"
+    },
+    {
+     "address": "Singel 451B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000958593"
+    },
+    {
+     "address": "Singel 451C",
+     "use": "kantoorfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000958603"
+    },
+    {
+     "address": "Singel 451D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000958606"
+    },
+    {
+     "address": "Singel 453",
+     "use": "kantoorfunctie",
+     "areaM2": 574,
+     "bagId": "0363010000958608"
+    },
+    {
+     "address": "Singel 455A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000959179"
+    },
+    {
+     "address": "Singel 455B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000959180"
+    },
+    {
+     "address": "Singel 455C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000959181"
+    },
+    {
+     "address": "Singel 455D",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000959182"
+    },
+    {
+     "address": "Singel 455E",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000959183"
+    },
+    {
+     "address": "Singel 455G",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000959185"
+    },
+    {
+     "address": "Singel 463A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000959186"
+    },
+    {
+     "address": "Singel 463B",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000959188"
+    },
+    {
+     "address": "Singel 463C",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000959189"
+    },
+    {
+     "address": "Singel 463D",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000959190"
+    },
+    {
+     "address": "Singel 463E",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000959191"
+    },
+    {
+     "address": "Singel 463F",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000959192"
+    },
+    {
+     "address": "Singel 463G",
+     "use": "woonfunctie",
+     "areaM2": 257,
+     "bagId": "0363010000959193"
+    },
+    {
+     "address": "Singel 457B-11",
+     "use": "winkelfunctie",
+     "areaM2": 184,
+     "bagId": "0363010001024701"
+    },
+    {
+     "address": "Singel 455F",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000959184"
+    },
+    {
+     "address": "Singel 457B-3",
+     "use": "winkelfunctie",
+     "areaM2": 5465,
+     "bagId": "0363010000958838"
+    },
+    {
+     "address": "Kalverstraat 218C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000959279"
+    }
+   ],
+   "units": 72,
+   "osm": [
+    {
+     "type": "node",
+     "id": 432862174,
+     "lngLat": [
+      4.8915534,
+      52.3673568
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "457",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "amenity": "cafe",
+      "contact:facebook": "blueamsterdam",
+      "contact:instagram": "blueamsterdam",
+      "cuisine": "breakfast;local;sandwich;tapas",
+      "email": "welcome@blue-amsterdam.nl",
+      "level": "3",
+      "name": "Blue Amsterdam",
+      "opening_hours": "Mo-We,Fr-Sa 10:00-18:30; Th 10:00-20:00; Su 11:00-18:30",
+      "phone": "+31 20 427 3901",
+      "website": "https://www.blue-amsterdam.nl",
+      "website:menu": "https://blue-amsterdam.nl/en/our-menu/#lb-menu_en",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 539128131,
+     "lngLat": [
+      4.8920091,
+      52.3673621
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "212",
+      "addr:postcode": "1012XH",
+      "addr:street": "Kalverstraat",
+      "alt_name": "HEMA Amsterdam-Kalvertoren",
+      "branch": "Amsterdam Kalverpassage",
+      "brand": "HEMA",
+      "brand:website": "https://www.hema.nl",
+      "brand:wikidata": "Q903805",
+      "brand:wikipedia": "nl:HEMA",
+      "check_date": "2026-07-13",
+      "level": "-1",
+      "name": "HEMA",
+      "opening_hours": "Mo-We,Fr-Sa 09:00-19:00; Th 09:00-21:00; Su 11:00-19:00",
+      "phone": "+31 20 422 8988",
+      "shop": "department_store",
+      "toilets": "yes",
+      "toilets:fee": "yes",
+      "toilets:unisex": "yes",
+      "website": "https://winkels.hema.nl/nl/amsterdam/hema-amsterdam-kalverpassage",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1795619657,
+     "lngLat": [
+      4.8917847,
+      52.3672848
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "457",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "brand": "The North Face",
+      "brand:wikidata": "Q152784",
+      "check_date": "2026-07-13",
+      "clothes": "outdoor",
+      "level": "1",
+      "name": "The North Face",
+      "opening_hours": "Mo 11:00-18:30; Tu-Sa 10:00-18:30; Th 10:00-21:00; Su 12:00-18:30",
+      "phone": "+31 20 689 7686",
+      "shop": "clothes",
+      "website": "https://www.thenorthface.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3112546864,
+     "lngLat": [
+      4.8916101,
+      52.3671726
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "461",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "check_date": "2026-07-13",
+      "name": "Calf & Bloom",
+      "toilets:wheelchair": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713917,
+     "lngLat": [
+      4.8913847,
+      52.3673566
+     ],
+     "tags": {
+      "brand": "Douglas",
+      "brand:wikidata": "Q2052213",
+      "name": "Douglas",
+      "shop": "perfumery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713921,
+     "lngLat": [
+      4.8921177,
+      52.3675499
+     ],
+     "tags": {
+      "brand": "The Sting",
+      "brand:wikidata": "Q2518794",
+      "check_date": "2026-07-13",
+      "level": "0",
+      "name": "The Sting",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713922,
+     "lngLat": [
+      4.8912538,
+      52.3676202
+     ],
+     "tags": {
+      "name": "Kosiuko",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713923,
+     "lngLat": [
+      4.8919906,
+      52.3674924
+     ],
+     "tags": {
+      "brand": "Leonidas",
+      "brand:wikidata": "Q80335",
+      "brand:wikipedia": "en:Leonidas (chocolate maker)",
+      "level": "0",
+      "name": "Leonidas",
+      "opening_hours": "Mo 11:00-18:30; Tu-Sa 10:00-18:30; Su 12:00-18:30",
+      "phone": "+31 20 422 8900",
+      "shop": "chocolate",
+      "website": "https://www.leonidas.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713925,
+     "lngLat": [
+      4.8917993,
+      52.367325
+     ],
+     "tags": {
+      "brand": "Pearle",
+      "brand:wikidata": "Q2231148",
+      "brand:wikipedia": "nl:Pearle",
+      "name": "Pearle",
+      "shop": "optician"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713928,
+     "lngLat": [
+      4.8914922,
+      52.367195
+     ],
+     "tags": {
+      "brand": "Replay",
+      "brand:wikidata": "Q1654538",
+      "name": "Replay",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713930,
+     "lngLat": [
+      4.8916349,
+      52.3672296
+     ],
+     "tags": {
+      "brand": "Timberland",
+      "brand:wikidata": "Q1539185",
+      "brand:wikipedia": "en:The Timberland Company",
+      "level": "1",
+      "name": "Timberland",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3459713934,
+     "lngLat": [
+      4.8916969,
+      52.3672817
+     ],
+     "tags": {
+      "name": "By Fabrio",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752552769,
+     "lngLat": [
+      4.890847,
+      52.3672501
+     ],
+     "tags": {
+      "access": "permissive",
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "451C",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "amenity": "parking_entrance",
+      "capacity": "130",
+      "fee": "yes",
+      "maxheight": "1.9",
+      "name": "Parkeergarage Kalverstraat",
+      "operator": "Q-Park",
+      "parking": "underground",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "supervised": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10068349928,
+     "lngLat": [
+      4.8918644,
+      52.3677343
+     ],
+     "tags": {
+      "brand": "The Sting",
+      "brand:wikidata": "Q2518794",
+      "check_date": "2025-02-19",
+      "name": "The Sting",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13246255101,
+     "lngLat": [
+      4.8921959,
+      52.3674235
+     ],
+     "tags": {
+      "addr:housenumber": "457",
+      "addr:street": "Singel",
+      "name": "Fashion Deal",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14014908101,
+     "lngLat": [
+      4.8916608,
+      52.3673254
+     ],
+     "tags": {
+      "addr:housenumber": "457",
+      "addr:street": "Singel",
+      "amenity": "toilets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266908024,
+     "lngLat": [
+      4.8915613,
+      52.3674733
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "457",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "building": "yes",
+      "check_date": "2026-07-13",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Kalverpassage",
+      "old_name": "Kalvertoren",
+      "ref:bag": "0363100012165086",
+      "shop": "mall",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1997",
+      "toilets": "yes",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.kalverpassage.nl",
+      "wheelchair": "yes",
+      "wikidata": "Q2596789",
+      "wikimedia_commons": "Category:Kalverpassage",
+      "wikipedia": "nl:Kalverpassage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266908024,
+     "lngLat": [
+      4.8915613,
+      52.3674733
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "457",
+      "addr:postcode": "1012WP",
+      "addr:street": "Singel",
+      "building": "yes",
+      "check_date": "2026-07-13",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Kalverpassage",
+      "old_name": "Kalvertoren",
+      "ref:bag": "0363100012165086",
+      "shop": "mall",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1997",
+      "toilets": "yes",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.kalverpassage.nl",
+      "wheelchair": "yes",
+      "wikidata": "Q2596789",
+      "wikimedia_commons": "Category:Kalverpassage",
+      "wikipedia": "nl:Kalverpassage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

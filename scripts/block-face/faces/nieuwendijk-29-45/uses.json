@@ -1,0 +1,453 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179060",
+   "addresses": [
+    "Nieuwendijk 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000752128"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521735,
+     "lngLat": [
+      4.8955126,
+      52.3783063
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29-H",
+      "addr:postcode": "1012LZ",
+      "addr:street": "Nieuwendijk",
+      "amenity": "bar",
+      "indoor_seating": "yes",
+      "name": "The Irish Pub",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13243504701,
+     "lngLat": [
+      4.8954513,
+      52.3783744
+     ],
+     "tags": {
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "name": "Albert Heijn",
+      "shop": "supermarket",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179059",
+   "addresses": [
+    "Nieuwendijk 31",
+    "Nieuwendijk 31B",
+    "Nieuwendijk 31C",
+    "Nieuwendijk 31D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 31-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000752135"
+    },
+    {
+     "address": "Nieuwendijk 31B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012116196"
+    },
+    {
+     "address": "Nieuwendijk 31C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012116197"
+    },
+    {
+     "address": "Nieuwendijk 31D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012120489"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521826,
+     "lngLat": [
+      4.8955568,
+      52.3782704
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31-H",
+      "addr:postcode": "1012MA",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "check_date": "2025-03-14",
+      "cuisine": "pizza",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "La Madonna",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://lamadonna.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179064",
+   "addresses": [
+    "Nieuwendijk 33A",
+    "Nieuwendijk 33B",
+    "Nieuwendijk 33C",
+    "Nieuwendijk 33D",
+    "Nieuwendijk 33",
+    "Nieuwendijk 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 33A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001044204"
+    },
+    {
+     "address": "Nieuwendijk 33B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001044205"
+    },
+    {
+     "address": "Nieuwendijk 33C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001044206"
+    },
+    {
+     "address": "Nieuwendijk 33D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001044207"
+    },
+    {
+     "address": "Nieuwendijk 33",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 169,
+     "bagId": "0363010001044208"
+    },
+    {
+     "address": "Nieuwendijk 35",
+     "use": "winkelfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001044211"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521912,
+     "lngLat": [
+      4.8956458,
+      52.3781809
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1012MA",
+      "addr:street": "Nieuwendijk",
+      "changing_table": "yes",
+      "changing_table:location": "female_toilet",
+      "changing_table:wheelchair": "no",
+      "highchair": "yes",
+      "indoor_seating": "yes",
+      "name": "Gebroeders Niemeijer",
+      "outdoor_seating": "no",
+      "payment:coins": "no",
+      "payment:notes": "no",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.gebroedersniemeijer.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180373",
+   "addresses": [
+    "Nieuwendijk 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 37-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 715,
+     "bagId": "0363010003767004"
+    },
+    {
+     "address": "Nieuwendijk 37-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003767005"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521947,
+     "lngLat": [
+      4.8957053,
+      52.3781452
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37-H",
+      "addr:postcode": "1012MA",
+      "addr:street": "Nieuwendijk",
+      "amenity": "casino",
+      "name": "Flag-in",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180374",
+   "addresses": [
+    "Nieuwendijk 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000941563"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521979,
+     "lngLat": [
+      4.8957498,
+      52.3781095
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39-H",
+      "addr:postcode": "1012MA",
+      "addr:street": "Nieuwendijk",
+      "name": "Albert Souvenirs Tobacco",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170967",
+   "addresses": [
+    "Nieuwendijk 41",
+    "Nieuwendijk 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 43",
+     "use": "winkelfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000968474"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522103,
+     "lngLat": [
+      4.8958235,
+      52.3780469
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1012MA",
+      "addr:street": "Nieuwendijk",
+      "name": "Moondrop",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165100",
+   "addresses": [
+    "Nieuwendijk 45A",
+    "Nieuwendijk 45B",
+    "Nieuwendijk 45C",
+    "Nieuwendijk 45D",
+    "Nieuwendijk 45E",
+    "Nieuwendijk 45F",
+    "Nieuwendijk 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 45B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012160233"
+    },
+    {
+     "address": "Nieuwendijk 45C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012160234"
+    },
+    {
+     "address": "Nieuwendijk 45D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012160235"
+    },
+    {
+     "address": "Nieuwendijk 45E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012160236"
+    },
+    {
+     "address": "Nieuwendijk 45F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012160239"
+    },
+    {
+     "address": "Martelaarsgracht 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012168678"
+    },
+    {
+     "address": "Nieuwendijk 45",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000752174"
+    },
+    {
+     "address": "Martelaarsgracht 26",
+     "use": "winkelfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000738424"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521690,
+     "lngLat": [
+      4.8959275,
+      52.3779394
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012TR",
+      "addr:street": "Martelaarsgracht",
+      "amenity": "restaurant",
+      "check_date": "2025-03-14",
+      "cuisine": "spanish",
+      "indoor_seating": "yes",
+      "name": "Las Tapas",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4573265980,
+     "lngLat": [
+      4.8958802,
+      52.3780188
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1012MA",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "cuisine": "kebab",
+      "drive_through": "no",
+      "name": "Mucho Bello",
+      "note": "grill, steak, kabab, falefel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

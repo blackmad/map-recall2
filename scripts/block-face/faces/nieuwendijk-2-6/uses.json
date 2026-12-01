@@ -1,0 +1,204 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179603",
+   "addresses": [
+    "Nieuwendijk 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000752079"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522580,
+     "lngLat": [
+      4.8947545,
+      52.3787476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "check_date": "2025-03-17",
+      "check_date:diet:vegan": "2025-03-17",
+      "check_date:diet:vegetarian": "2025-03-17",
+      "check_date:toilets:wheelchair": "2025-03-17",
+      "contact:facebook": "toastable.nl",
+      "contact:instagram": "toastable.nl",
+      "cuisine": "sandwich",
+      "delivery": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "email": "nieuwendijk@toastable.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "level": "0",
+      "name": "Toastable",
+      "opening_hours": "Mo-Su 09:00-17:00",
+      "outdoor_seating": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 7893 905",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://toastable.nl",
+      "website:menu": "https://toastable.nl/menu/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179602",
+   "addresses": [
+    "Nieuwendijk 4A",
+    "Nieuwendijk 4B",
+    "Nieuwendijk 4C",
+    "Nieuwendijk 4D",
+    "Nieuwendijk 4E",
+    "Nieuwendijk 4G",
+    "Nieuwendijk 4F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 4A",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003684114"
+    },
+    {
+     "address": "Nieuwendijk 4B",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010003684116"
+    },
+    {
+     "address": "Nieuwendijk 4C",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010003684117"
+    },
+    {
+     "address": "Nieuwendijk 4D",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010003684118"
+    },
+    {
+     "address": "Nieuwendijk 4E",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010003684119"
+    },
+    {
+     "address": "Nieuwendijk 4G",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010011118398"
+    },
+    {
+     "address": "Nieuwendijk 4F",
+     "use": "woonfunctie",
+     "areaM2": 17,
+     "bagId": "0363010011118397"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522196,
+     "lngLat": [
+      4.8946846,
+      52.3787701
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4A",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-03-17",
+      "name": "China Massage City",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179619",
+   "addresses": [
+    "Nieuwendijk 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 2",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000752072"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521381,
+     "lngLat": [
+      4.8946403,
+      52.3787879
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012MK",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "check_date": "2026-03-06",
+      "check_date:opening_hours": "2026-03-06",
+      "contact:instagram": "Joselitoamsterdam",
+      "cuisine": "spanish",
+      "email": "joselito.amsterdam@gmail.com",
+      "indoor_seating": "yes",
+      "name": "Joselito Tapas",
+      "opening_hours": "Mo-Su 11:00-22:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 622 7678",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://joselito.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "street": "Prins Hendrikkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170902",
+   "addresses": [
+    "Prins Hendrikkade 86A",
+    "Prins Hendrikkade 86B",
+    "Prins Hendrikkade 86C",
+    "Prins Hendrikkade 86D",
+    "Prins Hendrikkade 86E",
+    "Prins Hendrikkade 86F",
+    "Prins Hendrikkade 86G",
+    "Prins Hendrikkade 86H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 86A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000783094"
+    },
+    {
+     "address": "Prins Hendrikkade 86B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000783095"
+    },
+    {
+     "address": "Prins Hendrikkade 86C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000783096"
+    },
+    {
+     "address": "Prins Hendrikkade 86D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000783097"
+    },
+    {
+     "address": "Prins Hendrikkade 86E",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000783098"
+    },
+    {
+     "address": "Prins Hendrikkade 86F",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000783099"
+    },
+    {
+     "address": "Prins Hendrikkade 86G",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000783100"
+    },
+    {
+     "address": "Prins Hendrikkade 86H",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000976330"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11945061677,
+     "lngLat": [
+      4.9017537,
+      52.3768229
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171926",
+   "addresses": [
+    "Prins Hendrikkade 84",
+    "Prins Hendrikkade 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 84",
+     "use": "kantoorfunctie",
+     "areaM2": 519,
+     "bagId": "0363010003716785"
+    },
+    {
+     "address": "Prins Hendrikkade 85",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 227,
+     "bagId": "0363010003716786"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4135929455,
+     "lngLat": [
+      4.9016612,
+      52.3766936
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85",
+      "addr:postcode": "1012AE",
+      "addr:street": "Prins Hendrikkade",
+      "alt_name": "Café Batavia 1820",
+      "amenity": "pub",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Batavia",
+      "phone": "+31 20 623 4086",
+      "website": "https://www.cafebatavia.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "face": "slijk-5-9",
+ "image": "staging/block-face/slijk-5-9/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1084,
+ "height": 595,
+ "groundNAP": 0.557,
+ "heightM": 14.88,
+ "frame": {
+  "midRD": [
+   121555.06362500001,
+   487008.34875
+  ],
+  "uRD": [
+   0.9623291242304216,
+   -0.27188721311953956
+  ],
+  "nRD": [
+   -0.27188721311953956,
+   -0.9623291242304216
+  ]
+ },
+ "x0M": -14.83,
+ "x1M": 12.27,
+ "date": "2025-01-08",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012171166",
+   "x0M": -14.83,
+   "x1M": -4.83,
+   "px": [
+    0,
+    400
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177868",
+   "x0M": -4.83,
+   "x1M": -0.45,
+   "px": [
+    400,
+    575
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177867",
+   "x0M": -0.45,
+   "x1M": 6.55,
+   "px": [
+    575,
+    855
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177864",
+   "x0M": 6.55,
+   "x1M": 12.27,
+   "px": [
+    855,
+    1083
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-07": 0,
+  "2021-12-27": 0,
+  "2022-12-15": 0,
+  "2017-03-27": 0,
+  "2018-05-14": 0,
+  "2016-06-09": 0,
+  "2019-01-14": 0,
+  "2021-03-08": 0,
+  "2019-05-10": 0,
+  "2017-03-29": 0,
+  "2020-04-21": 0,
+  "2025-01-08": 0,
+  "2025-07-03": 0,
+  "2023-01-11": 0,
+  "2023-02-13": 0,
+  "2022-06-27": 0,
+  "2025-06-30": 0,
+  "2023-02-20": 0,
+  "2023-02-27": 0,
+  "2020-02-14": 0,
+  "2023-03-20": 0,
+  "2023-02-06": 0,
+  "2023-03-27": 0,
+  "2023-01-13": 0,
+  "2023-03-06": 0,
+  "2023-03-13": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012171166",
+   "0363100012177868",
+   "0363100012177867",
+   "0363100012177864"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "4 plot(s) have no panorama with a clear sight line: 171166, 177868, 177867, 177864"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

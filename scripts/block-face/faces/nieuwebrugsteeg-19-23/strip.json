@@ -1,0 +1,104 @@
+{
+ "face": "nieuwebrugsteeg-19-23",
+ "image": "staging/block-face/nieuwebrugsteeg-19-23/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 523,
+ "height": 739,
+ "groundNAP": 1.465,
+ "heightM": 18.48,
+ "frame": {
+  "midRD": [
+   121825.72085416666,
+   487676.0865833333
+  ],
+  "uRD": [
+   0.6634279802334611,
+   -0.7482401453031978
+  ],
+  "nRD": [
+   -0.7482401453031978,
+   -0.6634279802334611
+  ]
+ },
+ "x0M": -7.03,
+ "x1M": 6.06,
+ "date": "2025-01-14",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012177886",
+   "x0M": -7.03,
+   "x1M": -3.85,
+   "px": [
+    0,
+    127
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177885",
+   "x0M": -0.81,
+   "x1M": 2.85,
+   "px": [
+    249,
+    395
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177881",
+   "x0M": 2.77,
+   "x1M": 6.06,
+   "px": [
+    392,
+    523
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2019-05-10": 0,
+  "2022-06-27": 0,
+  "2025-01-14": 0,
+  "2019-01-15": 0,
+  "2025-06-16": 0,
+  "2020-04-21": 0,
+  "2021-03-08": 0,
+  "2017-03-29": 0,
+  "2016-06-09": 0,
+  "2020-01-10": 0,
+  "2023-01-11": 0,
+  "2022-12-15": 0,
+  "2023-03-27": 0,
+  "2023-03-13": 0,
+  "2023-03-20": 0,
+  "2017-07-06": 0,
+  "2021-01-25": 0,
+  "2025-06-30": 0,
+  "2019-05-13": 0,
+  "2023-03-06": 0,
+  "2023-02-20": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012177886",
+   "0363100012177885",
+   "0363100012177881"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 177886, 177885, 177881"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

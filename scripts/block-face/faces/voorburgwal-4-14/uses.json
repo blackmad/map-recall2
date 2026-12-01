@@ -1,0 +1,162 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178027",
+   "addresses": [
+    "Oudezijds Voorburgwal 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Armsteeg 35-2",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759282"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 225,
+     "bagId": "0363010000759352"
+    },
+    {
+     "address": "Oudezijds Armsteeg 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 251,
+     "bagId": "0363010012173417"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 842248359,
+     "lngLat": [
+      4.8997438,
+      52.3754384
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "30",
+      "addr:street": "Oudezijds Voorburgwal",
+      "microbrewery": "yes",
+      "name": "De Prael",
+      "note": "brewery with shop",
+      "shop": "alcohol",
+      "website": "https://www.deprael.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    },
+    {
+     "type": "node",
+     "id": 5674541697,
+     "lngLat": [
+      4.8999486,
+      52.3754862
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "check_date": "2024-08-15"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178025",
+   "addresses": [
+    "Oudezijds Voorburgwal 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 12",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010003691688"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178026",
+   "addresses": [
+    "Oudezijds Voorburgwal 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000759343"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171427",
+   "addresses": [
+    "Oudezijds Voorburgwal 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 8",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759340"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171493",
+   "addresses": [
+    "Oudezijds Voorburgwal 6"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171505",
+   "addresses": [
+    "Oudezijds Voorburgwal 4A",
+    "Oudezijds Voorburgwal 4C",
+    "Oudezijds Voorburgwal 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 4A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000759317"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 4C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759329"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 4B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000759318"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

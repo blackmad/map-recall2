@@ -1,0 +1,285 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171240",
+   "addresses": [
+    "Oudezijds Voorburgwal 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 181-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000759659"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212704745,
+     "lngLat": [
+      4.8960893,
+      52.3717078
+     ],
+     "tags": {
+      "name": "Yucca",
+      "shop": "clothes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171239",
+   "addresses": [
+    "Oudezijds Voorburgwal 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 183-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759663"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171241",
+   "addresses": [
+    "Oudezijds Voorburgwal 185",
+    "Oudezijds Voorburgwal 187A",
+    "Oudezijds Voorburgwal 187B",
+    "Oudezijds Voorburgwal 187C",
+    "Oudezijds Voorburgwal 187D",
+    "Oudezijds Voorburgwal 187E",
+    "Oudezijds Voorburgwal 187G",
+    "Oudezijds Voorburgwal 187K",
+    "Oudezijds Voorburgwal 187H",
+    "Oudezijds Voorburgwal 187F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 185",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000958060"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000958061"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000958062"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000958063"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000958064"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000958065"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000958067"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187K",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000958068"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010011032259"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 187F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000958066"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180218",
+   "addresses": [
+    "Oudezijds Voorburgwal 189A",
+    "Oudezijds Voorburgwal 189B",
+    "Oudezijds Voorburgwal 189C",
+    "Oudezijds Voorburgwal 189D",
+    "Oudezijds Voorburgwal 189E",
+    "Oudezijds Voorburgwal 189F",
+    "Oudezijds Voorburgwal 189G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 189A",
+     "use": "winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000980965"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 189B",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000980966"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 189C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000980967"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 189D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000980968"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 189E",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000980969"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 189F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000980970"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 189G",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010012077318"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212704750,
+     "lngLat": [
+      4.8958274,
+      52.3715203
+     ],
+     "tags": {
+      "amenity": "cannabis",
+      "name": "The City Hall"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180039",
+   "addresses": [
+    "Oudezijds Voorburgwal 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 191",
+     "use": "woonfunctie",
+     "areaM2": 277,
+     "bagId": "0363010000759669"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3273823061,
+     "lngLat": [
+      4.895748,
+      52.371476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "191",
+      "addr:postcode": "1012EW",
+      "addr:street": "Oudezijds Voorburgwal",
+      "internet_access": "wlan",
+      "name": "Green House",
+      "opening_hours": "Mo-Su 09:00-01:00",
+      "shop": "cannabis",
+      "smoking": "no",
+      "takeaway": "yes",
+      "website": "https://www.greenhouse.org/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5758191221,
+     "lngLat": [
+      4.8957775,
+      52.3714804
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Grasshopper",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180038",
+   "addresses": [
+    "Oudezijds Voorburgwal 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 193-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000759670"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

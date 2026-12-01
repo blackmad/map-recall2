@@ -1,0 +1,119 @@
+{
+ "street": "Stormsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182382",
+   "addresses": [
+    "Stormsteeg 3A",
+    "Stormsteeg 3B",
+    "Stormsteeg 3C",
+    "Stormsteeg 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stormsteeg 3A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000822586"
+    },
+    {
+     "address": "Stormsteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000822587"
+    },
+    {
+     "address": "Stormsteeg 3C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000822588"
+    },
+    {
+     "address": "Stormsteeg 3D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000822589"
+    },
+    {
+     "address": "Zeedijk 83",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000879331"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182474",
+   "addresses": [
+    "Stormsteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stormsteeg 9",
+     "use": "winkelfunctie",
+     "areaM2": 675,
+     "bagId": "0363010000622297"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251177436,
+     "lngLat": [
+      4.9008902,
+      52.3743731
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012BD",
+      "addr:street": "Stormsteeg",
+      "check_date": "2025-12-24",
+      "name": "Toko Dun Yong",
+      "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-18:00; Su 11:00-17:00",
+      "origin": "asian",
+      "shop": "convenience",
+      "website": "https://dunyong.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725663366,
+     "lngLat": [
+      4.9009486,
+      52.374333
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012BD",
+      "addr:street": "Stormsteeg",
+      "amenity": "restaurant",
+      "check_date": "2025-12-24",
+      "cuisine": "ramen",
+      "level": "4",
+      "name": "Taka Ramen",
+      "opening_hours": "12:00-16:00; PH off",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://takaramen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

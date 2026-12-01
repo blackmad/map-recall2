@@ -1,0 +1,199 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182470",
+   "addresses": [
+    "Geldersekade 50A",
+    "Geldersekade 50B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 50A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000642635"
+    },
+    {
+     "address": "Geldersekade 50B",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010003701840"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182471",
+   "addresses": [
+    "Geldersekade 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 48",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000708190"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182531",
+   "addresses": [
+    "Geldersekade 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 46",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001168966"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182532",
+   "addresses": [
+    "Geldersekade 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 44-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000947470"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182533",
+   "addresses": [
+    "Geldersekade 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 42",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001975592"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182469",
+   "addresses": [
+    "Geldersekade 40A",
+    "Geldersekade 40B",
+    "Geldersekade 40C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 43A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001162829"
+    },
+    {
+     "address": "Zeedijk 43B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001162831"
+    },
+    {
+     "address": "Geldersekade 40A",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001162834"
+    },
+    {
+     "address": "Geldersekade 40B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001162835"
+    },
+    {
+     "address": "Geldersekade 40C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001162836"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12099108485,
+     "lngLat": [
+      4.9012832,
+      52.3753291
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "KAAP/tein"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182534",
+   "addresses": [
+    "Geldersekade 36",
+    "Geldersekade 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 36",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001038635"
+    },
+    {
+     "address": "Geldersekade 38",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001038636"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9780266915,
+     "lngLat": [
+      4.9014941,
+      52.3753489
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1012BJ",
+      "addr:street": "Geldersekade",
+      "name": "Gallerij Vriend van Bavink",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  }
+ ]
+}

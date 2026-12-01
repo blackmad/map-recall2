@@ -1,0 +1,367 @@
+{
+ "street": "Nieuwezijds Armsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170951",
+   "addresses": [
+    "Nieuwezijds Armsteeg 8",
+    "Nieuwezijds Armsteeg 10",
+    "Nieuwezijds Armsteeg 12",
+    "Nieuwezijds Armsteeg 14",
+    "Nieuwezijds Armsteeg 16",
+    "Nieuwezijds Armsteeg 18A",
+    "Nieuwezijds Armsteeg 18B",
+    "Nieuwezijds Armsteeg 18C",
+    "Nieuwezijds Armsteeg 20",
+    "Nieuwezijds Armsteeg 22",
+    "Nieuwezijds Armsteeg 24",
+    "Nieuwezijds Armsteeg 26",
+    "Nieuwezijds Armsteeg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 78",
+     "use": "winkelfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000752210"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 20",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758281"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 22",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000758283"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 24",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000758285"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 26",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758287"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 28",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000758288"
+    },
+    {
+     "address": "Nieuwendijk 72",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000770947"
+    },
+    {
+     "address": "Nieuwendijk 74",
+     "use": "winkelfunctie",
+     "areaM2": 214,
+     "bagId": "0363010000944261"
+    },
+    {
+     "address": "Nieuwendijk 76",
+     "use": "winkelfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000944262"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 8",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001017193"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001025530"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 14",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001025532"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 16",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001025533"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 18A",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001025534"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 18B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001025535"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 18C",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001025536"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001025531"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1552005229,
+     "lngLat": [
+      4.8964479,
+      52.3772607
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "70",
+      "addr:postcode": "1012MP",
+      "addr:street": "Nieuwendijk",
+      "amenity": "fast_food",
+      "brand": "McDonald's",
+      "brand:wikidata": "Q38076",
+      "brand:wikipedia": "en:McDonald's",
+      "check_date": "2025-02-14",
+      "contact:phone": "+31 20 624 5330",
+      "contact:website": "https://mcdonaldsrestaurant.nl/amsterdam-nieuwendijk-70/restaurants/mcdonalds-amsterdam-nieuwendijk-70",
+      "cuisine": "burger",
+      "description": "McDonald's Amsterdam Nieuwendijk 70",
+      "drive_through": "no",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "McDonald's",
+      "opening_hours": "Mo-Th 07:00-03:00; Fr 07:00-04:00; Sa 08:00-04:00; Su 08:00-03:00",
+      "smoking": "no",
+      "takeaway": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3303780672,
+     "lngLat": [
+      4.8965294,
+      52.3771846
+     ],
+     "tags": {
+      "amenity": "ice_cream",
+      "indoor_seating": "yes",
+      "name": "Sweet Bakery",
+      "outdoor_seating": "no",
+      "panoramax": "30a4c5b1-faff-4445-bd75-7a02c2280a52",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3303780674,
+     "lngLat": [
+      4.896492,
+      52.3772243
+     ],
+     "tags": {
+      "name": "La Canna",
+      "shop": "headshop",
+      "website": "https://lacanna.self-hemployed.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3458361043,
+     "lngLat": [
+      4.8965538,
+      52.3771621
+     ],
+     "tags": {
+      "name": "Eye Phone Internet Service",
+      "shop": "mobile_phone",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178412",
+   "addresses": [
+    "Nieuwezijds Armsteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Armsteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000758275"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773226,
+     "lngLat": [
+      4.8963181,
+      52.3771412
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012NB",
+      "addr:street": "Nieuwezijds Armsteeg",
+      "amenity": "fast_food",
+      "name": "Smaakversterker",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178413",
+   "addresses": [
+    "Nieuwezijds Armsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Armsteeg 4",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758273"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772435,
+     "lngLat": [
+      4.8963621,
+      52.3771503
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012NB",
+      "addr:street": "Nieuwezijds Armsteeg",
+      "name": "Amsterdam Tattooing & Bodypiercing",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178411",
+   "addresses": [
+    "Nieuwezijds Armsteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Armsteeg 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000758270"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178404",
+   "addresses": [
+    "Nieuwezijds Armsteeg 2A",
+    "Nieuwezijds Armsteeg 2B",
+    "Nieuwezijds Armsteeg 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 80",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012088423"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 2A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012088424"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012088425"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 2C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012088426"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780673,
+     "lngLat": [
+      4.896594,
+      52.3771229
+     ],
+     "tags": {
+      "name": "La Canna",
+      "panoramax": "74273dc7-e224-4072-a0ed-72d633c4a6bd",
+      "shop": "e-cigarette",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "street": "Korte Niezel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178006",
+   "addresses": [
+    "Korte Niezel 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Niezel 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000714334"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737473,
+     "lngLat": [
+      4.8998464,
+      52.3746556
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Snack King"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177974",
+   "addresses": [
+    "Korte Niezel 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Niezel 3",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000714341"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000758878"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737471,
+     "lngLat": [
+      4.8998576,
+      52.3745708
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Pizza King"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "node",
+     "id": 4866737475,
+     "lngLat": [
+      4.9000403,
+      52.3745871
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Cafe Corso"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866737477,
+     "lngLat": [
+      4.8999773,
+      52.3745133
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Café de Zeevaart"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  }
+ ]
+}

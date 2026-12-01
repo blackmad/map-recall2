@@ -1,0 +1,457 @@
+{
+ "street": "Slijkstraat",
+ "seed": "0363100012171166",
+ "members": [
+  "0363100012171166",
+  "0363100012177868",
+  "0363100012177867",
+  "0363100012177864"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012171166 (face continues: 179862)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177864 (face continues: 177861 177866)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165291",
+   "reason": "frontage 41.4 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012165292",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012168466",
+   "reason": "frontage 89.1 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012168525",
+   "reason": "frontage 43.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171167",
+   "reason": "sightline to Slijkstraat crosses 0363100012171166"
+  },
+  {
+   "pandId": "0363100012171168",
+   "reason": "frontage 60.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171169",
+   "reason": "frontage 68.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171170",
+   "reason": "frontage 39.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171174",
+   "reason": "frontage 32.6 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171181",
+   "reason": "frontage 51.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177827",
+   "reason": "frontage 65.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177828",
+   "reason": "frontage 67.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177829",
+   "reason": "frontage 66.8 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177831",
+   "reason": "frontage 67.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177832",
+   "reason": "frontage 67.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177855",
+   "reason": "frontage 68.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177859",
+   "reason": "sightline to Slijkstraat crosses 0363100012177861"
+  },
+  {
+   "pandId": "0363100012177862",
+   "reason": "sightline to Slijkstraat crosses 0363100012177861"
+  },
+  {
+   "pandId": "0363100012177863",
+   "reason": "sightline to Slijkstraat crosses 0363100012177864"
+  },
+  {
+   "pandId": "0363100012177869",
+   "reason": "sightline to Slijkstraat crosses 0363100012177867"
+  },
+  {
+   "pandId": "0363100012177870",
+   "reason": "frontage 32.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177871",
+   "reason": "frontage 32.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178646",
+   "reason": "frontage 106.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178648",
+   "reason": "frontage 90.8 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178649",
+   "reason": "frontage 100.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012165371",
+   "reason": "frontage 87.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171171",
+   "reason": "frontage 49.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171173",
+   "reason": "frontage 45.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171175",
+   "reason": "frontage 49.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171180",
+   "reason": "frontage 32.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171182",
+   "reason": "frontage 65.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171183",
+   "reason": "frontage 75.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171200",
+   "reason": "frontage 62.4 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177860",
+   "reason": "frontage 32.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177872",
+   "reason": "frontage 32.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177874",
+   "reason": "frontage 50.6 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177875",
+   "reason": "frontage 50.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177876",
+   "reason": "frontage 32.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177877",
+   "reason": "frontage 36.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012177878",
+   "reason": "frontage 41.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178571",
+   "reason": "frontage 30.8 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178650",
+   "reason": "frontage 68.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178651",
+   "reason": "frontage 67.6 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178653",
+   "reason": "frontage 67.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178654",
+   "reason": "frontage 54.6 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178655",
+   "reason": "frontage 60.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179782",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179783",
+   "reason": "frontage 39.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179784",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179785",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179786",
+   "reason": "frontage 35.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179787",
+   "reason": "frontage 58.1 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179788",
+   "reason": "frontage 52.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179852",
+   "reason": "frontage 48.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179853",
+   "reason": "frontage 44.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179854",
+   "reason": "frontage 64.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179855",
+   "reason": "sightline to Slijkstraat crosses 0363100012171179"
+  },
+  {
+   "pandId": "0363100012179856",
+   "reason": "frontage 64.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179857",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179858",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179859",
+   "reason": "frontage 77.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179860",
+   "reason": "frontage 73.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179861",
+   "reason": "frontage 63.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179951",
+   "reason": "frontage 37.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179952",
+   "reason": "sightline to Slijkstraat crosses 0363100012179862"
+  },
+  {
+   "pandId": "0363100012179953",
+   "reason": "frontage 39.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179954",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179955",
+   "reason": "no frontage on Slijkstraat: No footprint edge faces Slijkstraat"
+  },
+  {
+   "pandId": "0363100012179956",
+   "reason": "frontage 48.1 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180196",
+   "reason": "frontage 72.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180197",
+   "reason": "frontage 89.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180198",
+   "reason": "frontage 69.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180199",
+   "reason": "frontage 69.6 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180200",
+   "reason": "frontage 69.4 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180201",
+   "reason": "frontage 69.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180202",
+   "reason": "frontage 68.9 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180203",
+   "reason": "frontage 68.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180204",
+   "reason": "frontage 68.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180205",
+   "reason": "frontage 79.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180206",
+   "reason": "frontage 72.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180207",
+   "reason": "frontage 70.1 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180208",
+   "reason": "frontage 70.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180209",
+   "reason": "frontage 70.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180210",
+   "reason": "frontage 38.8 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180211",
+   "reason": "frontage 34.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012180278",
+   "reason": "sightline to Slijkstraat crosses 0363100012179862"
+  },
+  {
+   "pandId": "0363100012186196",
+   "reason": "frontage 94.1 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012178652",
+   "reason": "frontage 66.7 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012250981",
+   "reason": "frontage 73.4 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012250982",
+   "reason": "frontage 53.5 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 83.2 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012571560",
+   "reason": "frontage 48.0 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012571562",
+   "reason": "frontage 44.3 m from Slijkstraat"
+  },
+  {
+   "pandId": "0363100012171179",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179779",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179780",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179781",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179863",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171166",
+   "alongM": 0,
+   "widthM": 10,
+   "eavesM": 9.91,
+   "roofMaxM": 12.88,
+   "storeys3dbag": 4,
+   "builtYear": 1938,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177868",
+   "alongM": 7.19,
+   "widthM": 4.38,
+   "eavesM": 10.44,
+   "roofMaxM": 12.75,
+   "storeys3dbag": 4,
+   "builtYear": 1764,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177867",
+   "alongM": 12.88,
+   "widthM": 7,
+   "eavesM": 9.34,
+   "roofMaxM": 11.91,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177864",
+   "alongM": 19.24,
+   "widthM": 5.71,
+   "eavesM": 8.74,
+   "roofMaxM": 11.14,
+   "storeys3dbag": 4,
+   "builtYear": 1745,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "street": "Voetboogstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167926",
+   "addresses": [
+    "Voetboogstraat 1B",
+    "Voetboogstraat 1C",
+    "Voetboogstraat 1D",
+    "Voetboogstraat 1E",
+    "Voetboogstraat 3B",
+    "Voetboogstraat 3A",
+    "Voetboogstraat 5F",
+    "Voetboogstraat 5G",
+    "Voetboogstraat 5H",
+    "Voetboogstraat 5K",
+    "Voetboogstraat 5A",
+    "Voetboogstraat 5B",
+    "Voetboogstraat 5C",
+    "Voetboogstraat 5D",
+    "Voetboogstraat 5E",
+    "Voetboogstraat 5L",
+    "Voetboogstraat 5M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000956596"
+    },
+    {
+     "address": "Voetboogstraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000956597"
+    },
+    {
+     "address": "Voetboogstraat 5H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000956601"
+    },
+    {
+     "address": "Voetboogstraat 5K",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000956603"
+    },
+    {
+     "address": "Kalverstraat 156",
+     "use": "winkelfunctie",
+     "areaM2": 268,
+     "bagId": "0363010000956533"
+    },
+    {
+     "address": "Voetboogstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000956567"
+    },
+    {
+     "address": "Voetboogstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000956569"
+    },
+    {
+     "address": "Voetboogstraat 3B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 269,
+     "bagId": "0363010000956570"
+    },
+    {
+     "address": "Voetboogstraat 3A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000956571"
+    },
+    {
+     "address": "Voetboogstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000956572"
+    },
+    {
+     "address": "Voetboogstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956573"
+    },
+    {
+     "address": "Voetboogstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000956574"
+    },
+    {
+     "address": "Voetboogstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000956575"
+    },
+    {
+     "address": "Voetboogstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000956576"
+    },
+    {
+     "address": "Voetboogstraat 1E",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000979570"
+    },
+    {
+     "address": "Spui 15",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 510,
+     "bagId": "0363010000979683"
+    },
+    {
+     "address": "Voetboogstraat 5L",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012585438"
+    },
+    {
+     "address": "Voetboogstraat 5M",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012585439"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038590,
+     "lngLat": [
+      4.890586,
+      52.3687252
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012WX",
+      "addr:street": "Spui",
+      "amenity": "restaurant",
+      "check_date": "2025-02-13",
+      "cuisine": "seafood",
+      "level": "0",
+      "name": "The Seafood Bar",
+      "opening_hours": "12:00-23:00",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "payment:maestro": "yes",
+      "phone": "+31 20 233 7452",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.theseafoodbar.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724038606,
+     "lngLat": [
+      4.8910817,
+      52.3686889
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "156",
+      "addr:postcode": "1012XE",
+      "addr:street": "Kalverstraat",
+      "name": "Souvenir City",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724038865,
+     "lngLat": [
+      4.8906728,
+      52.3684894
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3B",
+      "addr:postcode": "1012XK",
+      "addr:street": "Voetboogstraat",
+      "amenity": "bar",
+      "contact:facebook": "PoolbarAmsterdam",
+      "contact:instagram": "thepoolbaramsterdam",
+      "email": "info@poolhole.info",
+      "name": "The Poolbar",
+      "opening_hours": "Su-Th 12:00-02:00; Fr-Sa 12:00-03:00",
+      "phone": "+31 20 330 0813",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.the-poolbar.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 7213632494,
+     "lngLat": [
+      4.8905828,
+      52.3686539
+     ],
+     "tags": {
+      "addr:housenumber": "15",
+      "addr:street": "Spui",
+      "amenity": "restaurant",
+      "check_date": "2025-02-13",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "name": "The Seafood Bar",
+      "opening_hours": "12:00-23:00",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "payment:maestro": "yes",
+      "phone": "+31 20 233 7452",
+      "website": "https://theseafoodbar.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175024",
+   "addresses": [
+    "Voetboogstraat 7",
+    "Voetboogstraat 7A",
+    "Voetboogstraat 7B",
+    "Voetboogstraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000855685"
+    },
+    {
+     "address": "Voetboogstraat 7-O",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000855686"
+    },
+    {
+     "address": "Voetboogstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012138178"
+    },
+    {
+     "address": "Voetboogstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012138179"
+    },
+    {
+     "address": "Voetboogstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012138180"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038872,
+     "lngLat": [
+      4.8905842,
+      52.3683405
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1012XL",
+      "addr:street": "Voetboogstraat",
+      "amenity": "bar",
+      "contact:instagram": "lawandorder_bar",
+      "name": "Law & Order Cocktail Bar",
+      "opening_hours": "We,Th,Su,Mo 18:00-01:00; Fr,Sa 18:00-04:00",
+      "phone": "+31 20 362 6697",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

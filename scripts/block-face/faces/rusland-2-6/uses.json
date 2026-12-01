@@ -1,0 +1,157 @@
+{
+ "street": "Rusland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171167",
+   "addresses": [
+    "Rusland 4A",
+    "Rusland 4B",
+    "Rusland 6A",
+    "Rusland 6B",
+    "Rusland 6D",
+    "Rusland 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 4A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000798964"
+    },
+    {
+     "address": "Rusland 4B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001983131"
+    },
+    {
+     "address": "Rusland 6B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001983133"
+    },
+    {
+     "address": "Rusland 6A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012068049"
+    },
+    {
+     "address": "Rusland 6D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012068050"
+    },
+    {
+     "address": "Rusland 6C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012068052"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179952",
+   "addresses": [
+    "Rusland 2A",
+    "Rusland 2B",
+    "Rusland 2C",
+    "Rusland 2D",
+    "Rusland 2E",
+    "Rusland 2F",
+    "Rusland 2G",
+    "Rusland 2H",
+    "Rusland 2K",
+    "Rusland 2L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rusland 2A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000798954"
+    },
+    {
+     "address": "Rusland 2B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798955"
+    },
+    {
+     "address": "Rusland 2C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798956"
+    },
+    {
+     "address": "Rusland 2D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798957"
+    },
+    {
+     "address": "Rusland 2E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798958"
+    },
+    {
+     "address": "Rusland 2F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798959"
+    },
+    {
+     "address": "Rusland 2G",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798960"
+    },
+    {
+     "address": "Rusland 2H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798961"
+    },
+    {
+     "address": "Rusland 2K",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798962"
+    },
+    {
+     "address": "Rusland 2L",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000798963"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11889572659,
+     "lngLat": [
+      4.8957646,
+      52.3701628
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "currency:EUR": "yes",
+      "ref": "10423",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

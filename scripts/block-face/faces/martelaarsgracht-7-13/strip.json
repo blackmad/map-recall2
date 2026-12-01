@@ -1,0 +1,177 @@
+{
+ "face": "martelaarsgracht-7-13",
+ "image": "staging/block-face/martelaarsgracht-7-13/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 841,
+ "height": 846,
+ "groundNAP": 2.262,
+ "heightM": 21.14,
+ "frame": {
+  "midRD": [
+   121582.07193749999,
+   487881.93100000004
+  ],
+  "uRD": [
+   -0.9653450448479827,
+   -0.2609769039349005
+  ],
+  "nRD": [
+   -0.2609769039349005,
+   0.9653450448479827
+  ]
+ },
+ "x0M": -12.1,
+ "x1M": 8.92,
+ "date": "2025-01-09",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012178494",
+   "x0M": -12.1,
+   "x1M": -2.03,
+   "px": [
+    0,
+    403
+   ],
+   "date": "2025-01-09",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00094",
+     "timestamp": "2025-01-09T12:26:31Z",
+     "distanceM": 14.7,
+     "obliquityDeg": 6.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00095",
+     "timestamp": "2025-01-09T12:26:32Z",
+     "distanceM": 14.5,
+     "obliquityDeg": 12.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00093",
+     "timestamp": "2025-01-09T12:26:29Z",
+     "distanceM": 16.5,
+     "obliquityDeg": 23.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178490",
+   "x0M": -2.03,
+   "x1M": 3.61,
+   "px": [
+    403,
+    628
+   ],
+   "date": "2025-01-09",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00096",
+     "timestamp": "2025-01-09T12:26:33Z",
+     "distanceM": 13.8,
+     "obliquityDeg": 0.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00095",
+     "timestamp": "2025-01-09T12:26:32Z",
+     "distanceM": 15,
+     "obliquityDeg": 18.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00097",
+     "timestamp": "2025-01-09T12:26:34Z",
+     "distanceM": 14.3,
+     "obliquityDeg": 21.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178489",
+   "x0M": 3.63,
+   "x1M": 8.92,
+   "px": [
+    629,
+    841
+   ],
+   "date": "2025-01-09",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00097",
+     "timestamp": "2025-01-09T12:26:34Z",
+     "distanceM": 13.2,
+     "obliquityDeg": 0.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00096",
+     "timestamp": "2025-01-09T12:26:33Z",
+     "distanceM": 14.6,
+     "obliquityDeg": 20.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250109_1300_Track01_Sphere_00098",
+     "timestamp": "2025-01-09T12:26:35Z",
+     "distanceM": 13.6,
+     "obliquityDeg": 21.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-15": 3,
+  "2016-08-17": 3,
+  "2025-07-03": 3,
+  "2019-05-14": 3,
+  "2017-03-29": 3,
+  "2019-01-15": 3,
+  "2025-06-16": 3,
+  "2025-01-09": 3,
+  "2019-05-16": 3,
+  "2020-08-31": 3,
+  "2022-06-23": 3,
+  "2018-05-14": 3,
+  "2019-01-10": 3,
+  "2022-04-22": 3,
+  "2016-08-15": 3,
+  "2021-09-15": 3,
+  "2020-01-08": 3,
+  "2021-12-27": 3,
+  "2020-04-21": 3,
+  "2021-03-11": 0,
+  "2019-05-10": 0,
+  "2022-06-27": 0,
+  "2025-01-20": 0,
+  "2022-12-15": 0,
+  "2019-05-13": 0,
+  "2021-12-29": 0,
+  "2019-12-20": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

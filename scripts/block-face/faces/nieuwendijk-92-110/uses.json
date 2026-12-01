@@ -1,0 +1,435 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170946",
+   "addresses": [
+    "Nieuwendijk 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 110",
+     "use": "winkelfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000752271"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771235,
+     "lngLat": [
+      4.8961003,
+      52.3764584
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012MR",
+      "addr:street": "Nieuwendijk",
+      "name": "Bazatto",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170949",
+   "addresses": [
+    "Nieuwendijk 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 108",
+     "use": "winkelfunctie",
+     "areaM2": 453,
+     "bagId": "0363010000752269"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771218,
+     "lngLat": [
+      4.8961573,
+      52.3764974
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108",
+      "addr:postcode": "1012MR",
+      "addr:street": "Nieuwendijk",
+      "name": "I Love Sale",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170947",
+   "addresses": [
+    "Nieuwendijk 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 106-H",
+     "use": "winkelfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000686044"
+    },
+    {
+     "address": "Nieuwendijk 106-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000686045"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780663,
+     "lngLat": [
+      4.896178,
+      52.3765384
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "106-H",
+      "addr:postcode": "1012MR",
+      "addr:street": "Nieuwendijk",
+      "brand": "Holland & Barrett",
+      "brand:wikidata": "Q5880870",
+      "brand:wikipedia": "en:Holland & Barrett",
+      "name": "Holland & Barrett",
+      "shop": "health_food",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170953",
+   "addresses": [
+    "Nieuwendijk 104A",
+    "Nieuwendijk 104",
+    "Nieuwendijk 104C",
+    "Nieuwendijk 104D",
+    "Nieuwendijk 104E",
+    "Nieuwendijk 104B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 104A",
+     "use": "winkelfunctie",
+     "areaM2": 283,
+     "bagId": "0363010000752263"
+    },
+    {
+     "address": "Nieuwendijk 104C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012114837"
+    },
+    {
+     "address": "Nieuwendijk 104D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012114838"
+    },
+    {
+     "address": "Nieuwendijk 104E",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012114839"
+    },
+    {
+     "address": "Nieuwendijk 104B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012119303"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780681,
+     "lngLat": [
+      4.8962552,
+      52.3765838
+     ],
+     "tags": {
+      "name": "Tutto Food",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170958",
+   "addresses": [
+    "Nieuwendijk 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 102",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000752260"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780669,
+     "lngLat": [
+      4.8962973,
+      52.3766255
+     ],
+     "tags": {
+      "name": "In & Out",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170959",
+   "addresses": [
+    "Nieuwendijk 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 100",
+     "use": "logiesfunctie",
+     "areaM2": 1381,
+     "bagId": "0363010000752256"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361045,
+     "lngLat": [
+      4.8963458,
+      52.3766822
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "100",
+      "addr:postcode": "1012MR",
+      "addr:street": "Nieuwendijk",
+      "email": "reception.downtown@flyingpig.nl",
+      "internet_access": "yes",
+      "name": "The Flying Pig Downtown",
+      "operator": "Flying Pig",
+      "phone": "+31 20 420 6822",
+      "tourism": "hostel",
+      "website": "https://www.flyingpig.nl/",
+      "wikidata": "Q111114712"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178405",
+   "addresses": [
+    "Nieuwendijk 98D",
+    "Nieuwendijk 98",
+    "Nieuwendijk 98C",
+    "Nieuwendijk 98A",
+    "Nieuwendijk 98B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 98D",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012574697"
+    },
+    {
+     "address": "Nieuwendijk 98",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000752254"
+    },
+    {
+     "address": "Nieuwendijk 98C",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012574696"
+    },
+    {
+     "address": "Nieuwendijk 98A",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012574694"
+    },
+    {
+     "address": "Nieuwendijk 98B",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012574695"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780684,
+     "lngLat": [
+      4.8964069,
+      52.3767389
+     ],
+     "tags": {
+      "name": "Gabbiano Store",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178418",
+   "addresses": [
+    "Nieuwendijk 96",
+    "Nieuwendijk 96A",
+    "Nieuwendijk 96B",
+    "Nieuwendijk 96C",
+    "Nieuwendijk 96D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 96",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000752252"
+    },
+    {
+     "address": "Nieuwendijk 96A",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012148127"
+    },
+    {
+     "address": "Nieuwendijk 96B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012148128"
+    },
+    {
+     "address": "Nieuwendijk 96C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012148129"
+    },
+    {
+     "address": "Nieuwendijk 96D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012165386"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780675,
+     "lngLat": [
+      4.8964301,
+      52.3767695
+     ],
+     "tags": {
+      "name": "Mario",
+      "shop": "smartshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178415",
+   "addresses": [
+    "Nieuwendijk 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000752246"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178406",
+   "addresses": [
+    "Nieuwendijk 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001018112"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3303780685,
+     "lngLat": [
+      4.8964795,
+      52.3768443
+     ],
+     "tags": {
+      "name": "JHP Fashion",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

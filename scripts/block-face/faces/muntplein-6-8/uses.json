@@ -1,0 +1,133 @@
+{
+ "street": "Muntplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175219",
+   "addresses": [
+    "Muntplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Muntplein 8",
+     "use": "winkelfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000746722"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2291985786,
+     "lngLat": [
+      4.8927025,
+      52.3671947
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012WR",
+      "addr:street": "Muntplein",
+      "email": "info@hetmuizenhuis.nl",
+      "fee": "no",
+      "name": "Het Muizenhuis",
+      "opening_hours": "Mo-Su 10:00-18:00; PH 10:00-17:00; Apr 27 off",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 215 7341",
+      "shop": "toys",
+      "tourism": "museum",
+      "url": "https://www.themousemansion.com/",
+      "website": "https://hetmuizenhuis.nl/pages/mini-museum-kom-op-bezoek-het-muizenhuis",
+      "wikimedia_commons": "Category:Het Muizenhuis Mini Museum, Muntplein 8, Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175218",
+   "addresses": [
+    "Muntplein 6",
+    "Muntplein 6A",
+    "Muntplein 6B",
+    "Muntplein 6C",
+    "Muntplein 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 236",
+     "use": "winkelfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000696896"
+    },
+    {
+     "address": "Muntplein 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000700040"
+    },
+    {
+     "address": "Muntplein 6A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012157179"
+    },
+    {
+     "address": "Muntplein 6B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012157180"
+    },
+    {
+     "address": "Muntplein 6C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012157181"
+    },
+    {
+     "address": "Muntplein 6D",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012157182"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9932286782,
+     "lngLat": [
+      4.8928014,
+      52.3672221
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "236",
+      "addr:postcode": "1012XJ",
+      "addr:street": "Kalverstraat",
+      "alt_name": "Fa. Stroop Stroopwafels",
+      "check_date": "2025-09-05",
+      "check_date:opening_hours": "2025-09-05",
+      "cuisine": "regional",
+      "name": "Firma Stroop",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2022-08-04"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178033",
+   "addresses": [
+    "Oudezijds Voorburgwal 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 36-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000759386"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685856,
+     "lngLat": [
+      4.8994937,
+      52.3751825
+     ],
+     "tags": {
+      "amenity": "cannabis",
+      "name": "Feels Good"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178034",
+   "addresses": [
+    "Oudezijds Voorburgwal 32A",
+    "Oudezijds Voorburgwal 32B",
+    "Oudezijds Voorburgwal 32C",
+    "Oudezijds Voorburgwal 32D",
+    "Oudezijds Voorburgwal 32",
+    "Oudezijds Voorburgwal 32E",
+    "Oudezijds Voorburgwal 32F",
+    "Oudezijds Voorburgwal 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 32A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001169658"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 32B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001169659"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 32C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001169660"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 32D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001169661"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001169662"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 32E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001169663"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 32F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001169664"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 34",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001169665"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685854,
+     "lngLat": [
+      4.8995456,
+      52.375247
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Mekhong River"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178028",
+   "addresses": [
+    "Oudezijds Voorburgwal 30A",
+    "Oudezijds Voorburgwal 30D",
+    "Oudezijds Voorburgwal 30C",
+    "Oudezijds Voorburgwal 30B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 30A",
+     "use": "industriefunctie",
+     "areaM2": 144,
+     "bagId": "0363010000759377"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 30D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759380"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 30C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000759379"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 30B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000759378"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

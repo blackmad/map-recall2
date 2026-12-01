@@ -1,0 +1,585 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012571555",
+   "addresses": [
+    "Nieuwendijk 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 75",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010003713715"
+    },
+    {
+     "address": "Nieuwendijk 75",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012069942"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361050,
+     "lngLat": [
+      4.8967697,
+      52.3770341
+     ],
+     "tags": {
+      "name": "Likeur en Genever Stoker Oud Amsterdam",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178403",
+   "addresses": [
+    "Nieuwendijk 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 77-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000941571"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361063,
+     "lngLat": [
+      4.8967592,
+      52.3769759
+     ],
+     "tags": {
+      "brand": "Samsonite",
+      "brand:wikidata": "Q1203426",
+      "brand:wikipedia": "en:Samsonite",
+      "name": "Samsonite",
+      "shop": "bag",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178400",
+   "addresses": [
+    "Nieuwendijk 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 79-H",
+     "use": "woonfunctie",
+     "areaM2": 285,
+     "bagId": "0363010000612940"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361067,
+     "lngLat": [
+      4.8967353,
+      52.3769244
+     ],
+     "tags": {
+      "name": "Silver Haze",
+      "shop": "drug_paraphernalia",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178399",
+   "addresses": [
+    "Nieuwendijk 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 81",
+     "use": "winkelfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000752214"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361073,
+     "lngLat": [
+      4.8967162,
+      52.3768849
+     ],
+     "tags": {
+      "name": "E-Smoking",
+      "shop": "e-cigarette",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178334",
+   "addresses": [
+    "Nieuwendijk 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 83",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000613281"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773545,
+     "lngLat": [
+      4.8967031,
+      52.3768551
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1012MC",
+      "addr:street": "Nieuwendijk",
+      "name": "Shirt Factory",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178333",
+   "addresses": [
+    "Nieuwendijk 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 85",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000752216"
+    },
+    {
+     "address": "Nieuwendijk 85",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010010902449"
+    },
+    {
+     "address": "Haringpakkerssteeg 5G",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010010902450"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361058,
+     "lngLat": [
+      4.8966894,
+      52.3768297
+     ],
+     "tags": {
+      "brand": "Leonidas",
+      "brand:wikidata": "Q80335",
+      "brand:wikipedia": "en:Leonidas (chocolate maker)",
+      "name": "Leonidas",
+      "shop": "chocolate"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178332",
+   "addresses": [
+    "Nieuwendijk 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 87",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000752218"
+    },
+    {
+     "address": "Nieuwendijk 87",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012106862"
+    },
+    {
+     "address": "Haringpakkerssteeg 5P",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012106863"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361065,
+     "lngLat": [
+      4.8966661,
+      52.3767971
+     ],
+     "tags": {
+      "name": "Seed Bank",
+      "shop": "growshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178331",
+   "addresses": [
+    "Nieuwendijk 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 89-H",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000752219"
+    },
+    {
+     "address": "Nieuwendijk 89-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 198,
+     "bagId": "0363010012087374"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178330",
+   "addresses": [
+    "Nieuwendijk 91",
+    "Nieuwendijk 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000752237"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361049,
+     "lngLat": [
+      4.8966216,
+      52.3767345
+     ],
+     "tags": {
+      "name": "Guecca",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170957",
+   "addresses": [
+    "Nieuwendijk 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 95-H",
+     "use": "winkelfunctie",
+     "areaM2": 262,
+     "bagId": "0363010000752250"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170956",
+   "addresses": [
+    "Nieuwendijk 97",
+    "Nieuwendijk 97B",
+    "Nieuwendijk 97A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 97",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000752253"
+    },
+    {
+     "address": "Nieuwendijk 97B",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012566724"
+    },
+    {
+     "address": "Nieuwendijk 97A",
+     "use": "woonfunctie,industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010012605117"
+    },
+    {
+     "address": "Nieuwendijk 97",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012605116"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773643,
+     "lngLat": [
+      4.8965166,
+      52.3766313
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1012MC",
+      "addr:street": "Nieuwendijk",
+      "name": "Parfumerie Omnia",
+      "shop": "perfumery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253756",
+   "addresses": [
+    "Nieuwendijk 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 99",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000752255"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773645,
+     "lngLat": [
+      4.8964859,
+      52.3765991
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "99",
+      "addr:postcode": "1012MC",
+      "addr:street": "Nieuwendijk",
+      "note": "Geen naamsaanduiding",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178242",
+   "addresses": [
+    "Nieuwendijk 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 24A",
+     "use": "winkelfunctie",
+     "areaM2": 306,
+     "bagId": "0363010000614615"
+    },
+    {
+     "address": "Damrak 24B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000614616"
+    },
+    {
+     "address": "Damrak 24C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000614617"
+    },
+    {
+     "address": "Damrak 24D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000614618"
+    },
+    {
+     "address": "Nieuwendijk 101-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000752257"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361036,
+     "lngLat": [
+      4.8964473,
+      52.3765654
+     ],
+     "tags": {
+      "name": "Chaplin",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212544091,
+     "lngLat": [
+      4.897032,
+      52.3763764
+     ],
+     "tags": {
+      "name": "Holland Experience",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012249135",
+   "addresses": [
+    "Nieuwendijk 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 103-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010003720946"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361062,
+     "lngLat": [
+      4.896412,
+      52.3765181
+     ],
+     "tags": {
+      "brand": "Samsonite",
+      "brand:wikidata": "Q1203426",
+      "brand:wikipedia": "en:Samsonite",
+      "name": "Samsonite",
+      "shop": "bag"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178240",
+   "addresses": [
+    "Nieuwendijk 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 105",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000752267"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361080,
+     "lngLat": [
+      4.8963815,
+      52.3764853
+     ],
+     "tags": {
+      "name": "Trésor",
+      "note": "Geen naamsaanduiding",
+      "shop": "bag"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

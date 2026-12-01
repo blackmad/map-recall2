@@ -1,0 +1,923 @@
+{
+ "street": "Korte Niezel",
+ "seed": "0363100012178006",
+ "members": [
+  "0363100012178006",
+  "0363100012177974"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165690",
+   "reason": "frontage 77.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012170935",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012170936",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012170937",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012170938",
+   "reason": "frontage 58.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171324",
+   "reason": "frontage 70.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171325",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171326",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171327",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171328",
+   "reason": "frontage 46.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171329",
+   "reason": "frontage 61.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171330",
+   "reason": "frontage 51.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171331",
+   "reason": "frontage 57.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171332",
+   "reason": "frontage 63.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171333",
+   "reason": "frontage 59.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171335",
+   "reason": "frontage 73.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171336",
+   "reason": "frontage 84.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171422",
+   "reason": "sightline to Korte Niezel crosses 0363100012177964"
+  },
+  {
+   "pandId": "0363100012171423",
+   "reason": "sightline to Korte Niezel crosses 0363100012171422"
+  },
+  {
+   "pandId": "0363100012171424",
+   "reason": "frontage 36.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171425",
+   "reason": "frontage 41.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171494",
+   "reason": "frontage 75.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171495",
+   "reason": "frontage 46.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171496",
+   "reason": "frontage 55.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "frontage 34.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171498",
+   "reason": "frontage 52.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171500",
+   "reason": "frontage 66.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171501",
+   "reason": "frontage 70.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171502",
+   "reason": "frontage 79.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "sightline to Korte Niezel crosses 0363100012171422"
+  },
+  {
+   "pandId": "0363100012171581",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171639",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171640",
+   "reason": "frontage 45.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171641",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171642",
+   "reason": "frontage 69.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171643",
+   "reason": "frontage 72.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171644",
+   "reason": "frontage 52.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171645",
+   "reason": "frontage 56.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171648",
+   "reason": "frontage 81.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171846",
+   "reason": "frontage 99.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171849",
+   "reason": "frontage 95.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171948",
+   "reason": "frontage 94.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012171999",
+   "reason": "frontage 69.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172004",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172007",
+   "reason": "frontage 86.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172009",
+   "reason": "frontage 65.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172010",
+   "reason": "frontage 88.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172011",
+   "reason": "frontage 81.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172012",
+   "reason": "frontage 64.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172013",
+   "reason": "frontage 80.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172014",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012172015",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177904",
+   "reason": "frontage 73.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177921",
+   "reason": "frontage 71.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177948",
+   "reason": "frontage 93.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177952",
+   "reason": "frontage 79.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177953",
+   "reason": "frontage 75.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177955",
+   "reason": "frontage 93.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177956",
+   "reason": "frontage 92.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177958",
+   "reason": "frontage 97.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177961",
+   "reason": "frontage 46.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177962",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177963",
+   "reason": "frontage 50.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177964",
+   "reason": "sightline to Korte Niezel crosses 0363100012177960"
+  },
+  {
+   "pandId": "0363100012177965",
+   "reason": "frontage 47.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177966",
+   "reason": "frontage 75.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177967",
+   "reason": "frontage 69.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177968",
+   "reason": "sightline to Korte Niezel crosses 0363100012177960"
+  },
+  {
+   "pandId": "0363100012177969",
+   "reason": "frontage 39.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177970",
+   "reason": "frontage 60.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177971",
+   "reason": "frontage 52.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177972",
+   "reason": "frontage 47.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177973",
+   "reason": "sightline to Korte Niezel crosses 0363100012177974"
+  },
+  {
+   "pandId": "0363100012177975",
+   "reason": "frontage 33.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177976",
+   "reason": "frontage 43.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177977",
+   "reason": "frontage 38.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177978",
+   "reason": "frontage 33.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177979",
+   "reason": "sightline to Korte Niezel crosses 0363100012178003"
+  },
+  {
+   "pandId": "0363100012177980",
+   "reason": "sightline to Korte Niezel crosses 0363100012177960"
+  },
+  {
+   "pandId": "0363100012177981",
+   "reason": "sightline to Korte Niezel crosses 0363100012177960"
+  },
+  {
+   "pandId": "0363100012177982",
+   "reason": "sightline to Korte Niezel crosses 0363100012177960"
+  },
+  {
+   "pandId": "0363100012177983",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177984",
+   "reason": "frontage 43.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177985",
+   "reason": "frontage 32.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177986",
+   "reason": "frontage 41.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177987",
+   "reason": "frontage 35.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177988",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177989",
+   "reason": "frontage 62.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177990",
+   "reason": "frontage 52.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177991",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177992",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177994",
+   "reason": "frontage 74.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177995",
+   "reason": "frontage 56.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177996",
+   "reason": "sightline to Korte Niezel crosses 0363100012177960"
+  },
+  {
+   "pandId": "0363100012177998",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012177999",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178000",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178001",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178002",
+   "reason": "sightline to Korte Niezel crosses 0363100012177983"
+  },
+  {
+   "pandId": "0363100012178003",
+   "reason": "sightline to Korte Niezel crosses 0363100012178004"
+  },
+  {
+   "pandId": "0363100012178004",
+   "reason": "sightline to Korte Niezel crosses 0363100012178005"
+  },
+  {
+   "pandId": "0363100012178007",
+   "reason": "frontage 57.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178009",
+   "reason": "frontage 69.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178010",
+   "reason": "sightline to Korte Niezel crosses 0363100012177973"
+  },
+  {
+   "pandId": "0363100012178012",
+   "reason": "sightline to Korte Niezel crosses 0363100012178003"
+  },
+  {
+   "pandId": "0363100012178013",
+   "reason": "sightline to Korte Niezel crosses 0363100012178003"
+  },
+  {
+   "pandId": "0363100012178014",
+   "reason": "frontage 56.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178015",
+   "reason": "frontage 61.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178016",
+   "reason": "frontage 36.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178017",
+   "reason": "frontage 39.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178018",
+   "reason": "frontage 41.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178019",
+   "reason": "frontage 46.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178020",
+   "reason": "frontage 55.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "frontage 52.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "frontage 68.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178029",
+   "reason": "frontage 75.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178030",
+   "reason": "frontage 71.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178031",
+   "reason": "frontage 69.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178032",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178033",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178035",
+   "reason": "frontage 61.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178036",
+   "reason": "frontage 34.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "frontage 47.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "frontage 52.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178039",
+   "reason": "frontage 33.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178041",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178274",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178275",
+   "reason": "frontage 54.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178276",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178277",
+   "reason": "frontage 58.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178285",
+   "reason": "frontage 70.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178286",
+   "reason": "frontage 91.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178358",
+   "reason": "frontage 78.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178397",
+   "reason": "frontage 104.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178398",
+   "reason": "frontage 112.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "frontage 70.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178471",
+   "reason": "frontage 65.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178472",
+   "reason": "frontage 66.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178473",
+   "reason": "frontage 67.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178549",
+   "reason": "frontage 57.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178550",
+   "reason": "frontage 86.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178619",
+   "reason": "frontage 81.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178620",
+   "reason": "frontage 61.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178623",
+   "reason": "frontage 74.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178808",
+   "reason": "frontage 68.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178811",
+   "reason": "frontage 101.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178812",
+   "reason": "frontage 98.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178813",
+   "reason": "frontage 100.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178814",
+   "reason": "frontage 95.2 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178815",
+   "reason": "frontage 104.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178816",
+   "reason": "frontage 104.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178817",
+   "reason": "frontage 89.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012178818",
+   "reason": "frontage 84.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182293",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182294",
+   "reason": "frontage 61.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "frontage 61.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182365",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182367",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182368",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182369",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182370",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182371",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182372",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "frontage 45.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "frontage 47.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182376",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182377",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182378",
+   "reason": "frontage 41.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "frontage 59.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "frontage 39.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "frontage 41.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "frontage 38.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182469",
+   "reason": "frontage 114.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "frontage 50.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182475",
+   "reason": "frontage 42.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182476",
+   "reason": "frontage 51.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "frontage 51.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182478",
+   "reason": "frontage 38.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182479",
+   "reason": "frontage 39.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182480",
+   "reason": "frontage 44.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182535",
+   "reason": "frontage 119.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182536",
+   "reason": "frontage 122.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182537",
+   "reason": "frontage 125.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182540",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182541",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182542",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182544",
+   "reason": "frontage 111.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182545",
+   "reason": "frontage 107.3 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182548",
+   "reason": "frontage 95.0 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182549",
+   "reason": "frontage 99.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182550",
+   "reason": "frontage 103.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182551",
+   "reason": "frontage 107.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182636",
+   "reason": "frontage 110.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182637",
+   "reason": "frontage 84.4 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182638",
+   "reason": "frontage 76.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182639",
+   "reason": "frontage 85.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182707",
+   "reason": "frontage 88.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182708",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182709",
+   "reason": "frontage 70.5 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182710",
+   "reason": "frontage 76.8 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182711",
+   "reason": "frontage 61.7 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182712",
+   "reason": "frontage 66.1 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182714",
+   "reason": "frontage 87.9 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012182715",
+   "reason": "frontage 81.6 m from Korte Niezel"
+  },
+  {
+   "pandId": "0363100012239839",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012571540",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012571542",
+   "reason": "sightline to Korte Niezel crosses 0363100012177997"
+  },
+  {
+   "pandId": "0363100012571543",
+   "reason": "no frontage on Korte Niezel: No footprint edge faces Korte Niezel"
+  },
+  {
+   "pandId": "0363100012165628",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171426",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178011",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178006",
+   "alongM": 0,
+   "widthM": 4.44,
+   "eavesM": 11.22,
+   "roofMaxM": 15.72,
+   "storeys3dbag": 4,
+   "builtYear": 1788,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177974",
+   "alongM": 9.02,
+   "widthM": 13.59,
+   "eavesM": 13.91,
+   "roofMaxM": 14,
+   "storeys3dbag": 4,
+   "builtYear": 1690,
+   "uncertainty": []
+  }
+ ]
+}

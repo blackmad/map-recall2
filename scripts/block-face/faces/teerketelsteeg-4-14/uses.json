@@ -1,0 +1,114 @@
+{
+ "street": "Teerketelsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175252",
+   "addresses": [
+    "Teerketelsteeg 14A",
+    "Teerketelsteeg 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000713958"
+    },
+    {
+     "address": "Teerketelsteeg 14A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007518"
+    },
+    {
+     "address": "Teerketelsteeg 14B",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010001007519"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175254",
+   "addresses": [
+    "Teerketelsteeg 10A",
+    "Teerketelsteeg 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Teerketelsteeg 10A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001028571"
+    },
+    {
+     "address": "Teerketelsteeg 10B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001028573"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171025",
+   "addresses": [
+    "Teerketelsteeg 8A",
+    "Teerketelsteeg 8B",
+    "Teerketelsteeg 8C",
+    "Teerketelsteeg 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Teerketelsteeg 8A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000947484"
+    },
+    {
+     "address": "Teerketelsteeg 8B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000947485"
+    },
+    {
+     "address": "Teerketelsteeg 8C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000947486"
+    },
+    {
+     "address": "Teerketelsteeg 8D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000947487"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171037",
+   "addresses": [
+    "Teerketelsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Teerketelsteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000825085"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

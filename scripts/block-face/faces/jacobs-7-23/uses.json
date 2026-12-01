@@ -1,0 +1,252 @@
+{
+ "street": "Sint Jacobsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180281",
+   "addresses": [
+    "Sint Jacobsstraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 7A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817636"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180279",
+   "addresses": [
+    "Sint Jacobsstraat 9",
+    "Sint Jacobsstraat 11",
+    "Sint Jacobsstraat 11B",
+    "Sint Jacobsstraat 11A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 9",
+     "use": "kantoorfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012123523"
+    },
+    {
+     "address": "Sint Jacobsstraat 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817640"
+    },
+    {
+     "address": "Sint Jacobsstraat 9",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010000817639"
+    },
+    {
+     "address": "Sint Jacobsstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012123525"
+    },
+    {
+     "address": "Sint Jacobsstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012123524"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180249",
+   "addresses": [
+    "Sint Jacobsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000817641"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180246",
+   "addresses": [
+    "Sint Jacobsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 15-H",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000817642"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180248",
+   "addresses": [
+    "Sint Jacobsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000817644"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180245",
+   "addresses": [
+    "Sint Jacobsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 19-H",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817647"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4214229589,
+     "lngLat": [
+      4.8947513,
+      52.3765422
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-huis",
+      "addr:postcode": "1012NC",
+      "addr:street": "Sint Jacobsstraat",
+      "amenity": "restaurant",
+      "capacity": "12",
+      "check_date": "2024-07-27",
+      "cuisine": "japanese;jamaican",
+      "diet:vegan": "only",
+      "name": "TerraZen Centre",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180247",
+   "addresses": [
+    "Sint Jacobsstraat 21A",
+    "Sint Jacobsstraat 21B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 21A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001020766"
+    },
+    {
+     "address": "Sint Jacobsstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001020767"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752286110,
+     "lngLat": [
+      4.8946836,
+      52.3765459
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-07-27",
+      "name": "Formosa Argentina"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6410862085,
+     "lngLat": [
+      4.8946805,
+      52.3765083
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012NC",
+      "addr:street": "Sint Jacobsstraat",
+      "internet_access": "wlan",
+      "name": "CityCenter Bed and Breakfast",
+      "phone": "+31 6 45160078",
+      "tourism": "guest_house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180282",
+   "addresses": [
+    "Sint Jacobsstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 23-H",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817652"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752286112,
+     "lngLat": [
+      4.8946227,
+      52.3765477
+     ],
+     "tags": {
+      "check_date": "2024-07-27",
+      "name": "Bike in Town",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

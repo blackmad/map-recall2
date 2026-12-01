@@ -1,0 +1,172 @@
+{
+ "face": "voorburgwal-30-36",
+ "image": "staging/block-face/voorburgwal-30-36/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 779,
+ "height": 765,
+ "groundNAP": 0.86,
+ "heightM": 19.13,
+ "frame": {
+  "midRD": [
+   121793.46818749998,
+   487596.6194166667
+  ],
+  "uRD": [
+   0.5257635259624711,
+   0.850630774641683
+  ],
+  "nRD": [
+   0.850630774641683,
+   -0.5257635259624711
+  ]
+ },
+ "x0M": -10.05,
+ "x1M": 9.42,
+ "date": "2021-01-25",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012178033",
+   "x0M": -10.05,
+   "x1M": -4.33,
+   "px": [
+    0,
+    228
+   ],
+   "date": "2021-01-25",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000282",
+     "timestamp": "2021-01-25T12:29:27.166600Z",
+     "distanceM": 24.7,
+     "obliquityDeg": 8.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000141",
+     "timestamp": "2021-01-25T12:17:41.857570Z",
+     "distanceM": 19,
+     "obliquityDeg": 12.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000283",
+     "timestamp": "2021-01-25T12:29:33.726420Z",
+     "distanceM": 26,
+     "obliquityDeg": 14.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178034",
+   "x0M": -4.33,
+   "x1M": 4.65,
+   "px": [
+    228,
+    587
+   ],
+   "date": "2021-01-25",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000283",
+     "timestamp": "2021-01-25T12:29:33.726420Z",
+     "distanceM": 25.1,
+     "obliquityDeg": 1.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000140",
+     "timestamp": "2021-01-25T12:17:36.347610Z",
+     "distanceM": 17.3,
+     "obliquityDeg": 9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000284",
+     "timestamp": "2021-01-25T12:29:40.326350Z",
+     "distanceM": 27.4,
+     "obliquityDeg": 19.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178028",
+   "x0M": 4.65,
+   "x1M": 9.42,
+   "px": [
+    588,
+    779
+   ],
+   "date": "2021-01-25",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000284",
+     "timestamp": "2021-01-25T12:29:40.326350Z",
+     "distanceM": 26,
+     "obliquityDeg": 3.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000139",
+     "timestamp": "2021-01-25T12:17:30.032870Z",
+     "distanceM": 15.5,
+     "obliquityDeg": 4.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000283",
+     "timestamp": "2021-01-25T12:29:33.726420Z",
+     "distanceM": 26.3,
+     "obliquityDeg": 18.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2016-06-09": 0,
+  "2023-03-13": 0,
+  "2019-01-14": 1,
+  "2023-02-20": 1,
+  "2021-03-08": 0,
+  "2023-03-20": 2,
+  "2025-01-14": 0,
+  "2023-03-06": 1,
+  "2020-01-10": 1,
+  "2023-02-13": 0,
+  "2020-04-21": 2,
+  "2019-05-16": 0,
+  "2023-03-27": 2,
+  "2017-03-29": 0,
+  "2025-06-16": 1,
+  "2019-05-10": 1,
+  "2019-01-15": 3,
+  "2021-01-25": 3,
+  "2017-07-06": 3,
+  "2023-01-11": 0,
+  "2023-02-06": 0,
+  "2022-06-27": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

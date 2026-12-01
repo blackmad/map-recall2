@@ -1,0 +1,96 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179779",
+   "addresses": [
+    "Oudezijds Achterburgwal 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 196-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000759248"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179780",
+   "addresses": [
+    "Oudezijds Achterburgwal 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 194-H",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010001956927"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179781",
+   "addresses": [
+    "Oudezijds Achterburgwal 192"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 192-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000759238"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179782",
+   "addresses": [
+    "Oudezijds Achterburgwal 190A",
+    "Oudezijds Achterburgwal 190B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 190A",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000949514"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 190B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000949515"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165291",
+   "addresses": [
+    "Oudezijds Achterburgwal 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 188-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000759223"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

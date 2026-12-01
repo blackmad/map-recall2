@@ -1,0 +1,147 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178245",
+   "addresses": [
+    "Nieuwendijk 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 115",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010000752277"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771239,
+     "lngLat": [
+      4.8961189,
+      52.3763106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "name": "Style Italy",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178246",
+   "addresses": [
+    "Nieuwendijk 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 117-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 316,
+     "bagId": "0363010000752279"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361055,
+     "lngLat": [
+      4.8960281,
+      52.376257
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Lunchcafé Blom"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165055",
+   "addresses": [
+    "Nieuwendijk 119"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165088",
+   "addresses": [
+    "Nieuwendijk 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 121",
+     "use": "winkelfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000752286"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771263,
+     "lngLat": [
+      4.8959507,
+      52.3761966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "branch": "Amsterdam",
+      "brand": "Wam Denim",
+      "brand:website": "https://www.wamdenim.com",
+      "brand:wikidata": "Q138541898",
+      "clothes": "denim",
+      "name": "Wam Denim",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.wamdenim.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3458361054,
+     "lngLat": [
+      4.8959863,
+      52.3761835
+     ],
+     "tags": {
+      "name": "Kings",
+      "shop": "shoes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+{
+ "street": "Prins Hendrikkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170904",
+   "addresses": [
+    "Prins Hendrikkade 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 83-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000783086"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4135929456,
+     "lngLat": [
+      4.9015143,
+      52.3767079
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1012AE",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Woodstone&Fire"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 7216978486,
+     "lngLat": [
+      4.9015363,
+      52.3766845
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83H",
+      "addr:postcode": "1012AE",
+      "addr:street": "Prins Hendrikkade",
+      "amenity": "restaurant",
+      "cuisine": "ramen;japanese;noodles",
+      "instagram": "https://www.instagram.com/ramenkingdom",
+      "name": "Ramen-Kingdom",
+      "opening_hours": "Tu-Sa 16:30-21:30; Su 13:00-18:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171925",
+   "addresses": [
+    "Prins Hendrikkade 77A",
+    "Prins Hendrikkade 77B",
+    "Prins Hendrikkade 77C",
+    "Prins Hendrikkade 78A",
+    "Prins Hendrikkade 78B",
+    "Prins Hendrikkade 78C",
+    "Prins Hendrikkade 78D",
+    "Prins Hendrikkade 78E",
+    "Prins Hendrikkade 78F",
+    "Prins Hendrikkade 78G",
+    "Prins Hendrikkade 78H",
+    "Prins Hendrikkade 78K",
+    "Prins Hendrikkade 79A",
+    "Prins Hendrikkade 79B",
+    "Prins Hendrikkade 79C",
+    "Prins Hendrikkade 79D",
+    "Prins Hendrikkade 79E",
+    "Prins Hendrikkade 79F",
+    "Prins Hendrikkade 79G",
+    "Prins Hendrikkade 79H",
+    "Prins Hendrikkade 79K",
+    "Prins Hendrikkade 79L",
+    "Prins Hendrikkade 79M",
+    "Prins Hendrikkade 79N",
+    "Prins Hendrikkade 79P",
+    "Prins Hendrikkade 80A",
+    "Prins Hendrikkade 80B",
+    "Prins Hendrikkade 80C",
+    "Prins Hendrikkade 80D",
+    "Prins Hendrikkade 80E",
+    "Prins Hendrikkade 80F",
+    "Prins Hendrikkade 80G",
+    "Prins Hendrikkade 80H",
+    "Prins Hendrikkade 80K",
+    "Prins Hendrikkade 81A",
+    "Prins Hendrikkade 81B",
+    "Prins Hendrikkade 81C",
+    "Prins Hendrikkade 81D",
+    "Prins Hendrikkade 81E",
+    "Prins Hendrikkade 81F",
+    "Prins Hendrikkade 81G",
+    "Prins Hendrikkade 81H",
+    "Prins Hendrikkade 81K",
+    "Prins Hendrikkade 81L",
+    "Prins Hendrikkade 81M",
+    "Prins Hendrikkade 81N",
+    "Prins Hendrikkade 82A",
+    "Prins Hendrikkade 82B",
+    "Prins Hendrikkade 82C",
+    "Prins Hendrikkade 82D",
+    "Prins Hendrikkade 82F",
+    "Prins Hendrikkade 82G",
+    "Prins Hendrikkade 82H",
+    "Prins Hendrikkade 82K",
+    "Prins Hendrikkade 82E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prins Hendrikkade 77A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000783027"
+    },
+    {
+     "address": "Prins Hendrikkade 77B",
+     "use": "industriefunctie",
+     "areaM2": 165,
+     "bagId": "0363010000783028"
+    },
+    {
+     "address": "Prins Hendrikkade 78A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000783034"
+    },
+    {
+     "address": "Prins Hendrikkade 78B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000783035"
+    },
+    {
+     "address": "Prins Hendrikkade 78C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000783036"
+    },
+    {
+     "address": "Prins Hendrikkade 78D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000783037"
+    },
+    {
+     "address": "Prins Hendrikkade 78E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783038"
+    },
+    {
+     "address": "Prins Hendrikkade 78F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783039"
+    },
+    {
+     "address": "Prins Hendrikkade 78G",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000783040"
+    },
+    {
+     "address": "Prins Hendrikkade 78H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783041"
+    },
+    {
+     "address": "Prins Hendrikkade 78K",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000783042"
+    },
+    {
+     "address": "Prins Hendrikkade 79A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000783043"
+    },
+    {
+     "address": "Prins Hendrikkade 79B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783044"
+    },
+    {
+     "address": "Prins Hendrikkade 79C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000783045"
+    },
+    {
+     "address": "Prins Hendrikkade 79D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783046"
+    },
+    {
+     "address": "Prins Hendrikkade 79E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000783047"
+    },
+    {
+     "address": "Prins Hendrikkade 79F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000783048"
+    },
+    {
+     "address": "Prins Hendrikkade 79G",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000783049"
+    },
+    {
+     "address": "Prins Hendrikkade 79H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000783050"
+    },
+    {
+     "address": "Prins Hendrikkade 79K",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000783051"
+    },
+    {
+     "address": "Prins Hendrikkade 79L",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783052"
+    },
+    {
+     "address": "Prins Hendrikkade 79M",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000783053"
+    },
+    {
+     "address": "Prins Hendrikkade 79N",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783054"
+    },
+    {
+     "address": "Prins Hendrikkade 79P",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783055"
+    },
+    {
+     "address": "Prins Hendrikkade 80A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000783056"
+    },
+    {
+     "address": "Prins Hendrikkade 80B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783057"
+    },
+    {
+     "address": "Prins Hendrikkade 80C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000783058"
+    },
+    {
+     "address": "Prins Hendrikkade 80D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000783059"
+    },
+    {
+     "address": "Prins Hendrikkade 80E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783060"
+    },
+    {
+     "address": "Prins Hendrikkade 80F",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000783061"
+    },
+    {
+     "address": "Prins Hendrikkade 80G",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000783062"
+    },
+    {
+     "address": "Prins Hendrikkade 80H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000783063"
+    },
+    {
+     "address": "Prins Hendrikkade 81A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000783065"
+    },
+    {
+     "address": "Prins Hendrikkade 81B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000783066"
+    },
+    {
+     "address": "Prins Hendrikkade 81C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000783067"
+    },
+    {
+     "address": "Prins Hendrikkade 81D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000783068"
+    },
+    {
+     "address": "Prins Hendrikkade 81E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000783069"
+    },
+    {
+     "address": "Prins Hendrikkade 81F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000783070"
+    },
+    {
+     "address": "Prins Hendrikkade 81G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000783071"
+    },
+    {
+     "address": "Prins Hendrikkade 81H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000783072"
+    },
+    {
+     "address": "Prins Hendrikkade 81K",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000783073"
+    },
+    {
+     "address": "Prins Hendrikkade 81L",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000783074"
+    },
+    {
+     "address": "Prins Hendrikkade 81M",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783075"
+    },
+    {
+     "address": "Prins Hendrikkade 81N",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000783076"
+    },
+    {
+     "address": "Prins Hendrikkade 82A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000783077"
+    },
+    {
+     "address": "Prins Hendrikkade 82B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000783078"
+    },
+    {
+     "address": "Prins Hendrikkade 82C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000783079"
+    },
+    {
+     "address": "Prins Hendrikkade 82D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000783080"
+    },
+    {
+     "address": "Prins Hendrikkade 82F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783082"
+    },
+    {
+     "address": "Prins Hendrikkade 82G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000783083"
+    },
+    {
+     "address": "Prins Hendrikkade 82H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783084"
+    },
+    {
+     "address": "Prins Hendrikkade 82K",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783085"
+    },
+    {
+     "address": "Prins Hendrikkade 82E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000783081"
+    },
+    {
+     "address": "Prins Hendrikkade 77C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000783029"
+    },
+    {
+     "address": "Prins Hendrikkade 80K",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000783064"
+    }
+   ],
+   "units": 55,
+   "osm": []
+  }
+ ]
+}

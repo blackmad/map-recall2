@@ -1,0 +1,325 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178039",
+   "addresses": [
+    "Oudezijds Voorburgwal 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 50-H",
+     "use": "winkelfunctie",
+     "areaM2": 13,
+     "bagId": "0363010001956505"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685845,
+     "lngLat": [
+      4.8991663,
+      52.3748561
+     ],
+     "tags": {
+      "check_date": "2024-07-29",
+      "name": "Old Bridge",
+      "shop": "gift",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6249914526,
+     "lngLat": [
+      4.8992749,
+      52.3748247
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "check_date": "2026-05-18",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178036",
+   "addresses": [
+    "Oudezijds Voorburgwal 46",
+    "Oudezijds Voorburgwal 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 46-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000953394"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 46-1",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000953395"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685843,
+     "lngLat": [
+      4.8992148,
+      52.3749152
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Trinity"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178016",
+   "addresses": [
+    "Oudezijds Voorburgwal 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 44",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 812,
+     "bagId": "0363010000759406"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685841,
+     "lngLat": [
+      4.8992709,
+      52.3749805
+     ],
+     "tags": {
+      "name": "Hotel Vijaya",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178017",
+   "addresses": [
+    "Oudezijds Voorburgwal 42B",
+    "Oudezijds Voorburgwal 42A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 42B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001956592"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 42A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 214,
+     "bagId": "0363010001956595"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685839,
+     "lngLat": [
+      4.8993151,
+      52.3750254
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Kooning van Siam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178021",
+   "addresses": [
+    "Oudezijds Voorburgwal 38",
+    "Oudezijds Voorburgwal 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 40",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 812,
+     "bagId": "0363010001022163"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 38",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1649,
+     "bagId": "0363010012086805"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9035376865,
+     "lngLat": [
+      4.8994289,
+      52.3751386
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1012GD",
+      "addr:street": "Oudezijds Voorburgwal",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2021-08-08"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 12837781799,
+     "lngLat": [
+      4.8992535,
+      52.3751949
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1012GD",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "cafe"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 16.3
+    },
+    {
+     "type": "node",
+     "id": 12837827701,
+     "lngLat": [
+      4.8993657,
+      52.3751725
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1012GD",
+      "addr:street": "Oudezijds Voorburgwal",
+      "email": "info@opsolder.nl",
+      "fee": "yes",
+      "museum": "history",
+      "name": "Ons' Lieve Heer op Solder",
+      "name:en": "Our Lord in the Attic",
+      "name:fr": "Notre Seigneur du Grenier",
+      "name:ru": "Наш господь на чердаке",
+      "name:zh": "閣樓上的秘密教堂",
+      "opening_hours": "Mo-Sa 10:00-17:00; Su 13:00-17:00",
+      "payment:museumkaart": "yes",
+      "phone": "+31 20 624 6604",
+      "surveillance": "indoor",
+      "toilets": "yes",
+      "toilets:wheelchair": "yes",
+      "tourism": "museum",
+      "website": "https://www.opsolder.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q493160",
+      "wikimedia_commons": "Category:Museum Ons' Lieve Heer op Solder",
+      "wikipedia": "nl:Museum Ons' Lieve Heer op Solder"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 10.2
+    },
+    {
+     "type": "way",
+     "id": 601100282,
+     "lngLat": [
+      4.8992903,
+      52.3750961
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:postcode": "1012GE",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "place_of_worship",
+      "denomination": "roman_catholic",
+      "heritage": "yes",
+      "name": "Ons' Lieve Heer op Solder",
+      "note": "still used once a month for celecrating a mass",
+      "place_of_worship": "clandestine_church",
+      "religion": "christian",
+      "start_date": "1661..1663",
+      "wikidata": "Q493160",
+      "wikimedia_commons": "Category:Museum Ons' Lieve Heer op Solder",
+      "wikipedia": "nl:Museum Ons' Lieve Heer op Solder"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 601100282,
+     "lngLat": [
+      4.8992903,
+      52.3750961
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:postcode": "1012GE",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "place_of_worship",
+      "denomination": "roman_catholic",
+      "heritage": "yes",
+      "name": "Ons' Lieve Heer op Solder",
+      "note": "still used once a month for celecrating a mass",
+      "place_of_worship": "clandestine_church",
+      "religion": "christian",
+      "start_date": "1661..1663",
+      "wikidata": "Q493160",
+      "wikimedia_commons": "Category:Museum Ons' Lieve Heer op Solder",
+      "wikipedia": "nl:Museum Ons' Lieve Heer op Solder"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

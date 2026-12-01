@@ -1,0 +1,438 @@
+{
+ "street": "Singel",
+ "seed": "0363100012179414",
+ "members": [
+  "0363100012179414",
+  "0363100012179413",
+  "0363100012179411"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179414 (face continues: 171106 179409 179415)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012179407 54.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165097",
+   "reason": "frontage 119.2 m from Singel"
+  },
+  {
+   "pandId": "0363100012171034",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012171035",
+   "reason": "frontage 53.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012171063",
+   "reason": "frontage 110.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012171066",
+   "reason": "frontage 82.7 m from Singel"
+  },
+  {
+   "pandId": "0363100012165099",
+   "reason": "frontage 68.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012171075",
+   "reason": "frontage 39.2 m from Singel"
+  },
+  {
+   "pandId": "0363100012171078",
+   "reason": "frontage 41.7 m from Singel"
+  },
+  {
+   "pandId": "0363100012171079",
+   "reason": "frontage 36.4 m from Singel"
+  },
+  {
+   "pandId": "0363100012171110",
+   "reason": "frontage 30.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012171118",
+   "reason": "frontage 62.2 m from Singel"
+  },
+  {
+   "pandId": "0363100012171120",
+   "reason": "frontage 58.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012171137",
+   "reason": "sightline to Singel crosses 0363100012179487"
+  },
+  {
+   "pandId": "0363100012171138",
+   "reason": "sightline to Singel crosses 0363100012171119"
+  },
+  {
+   "pandId": "0363100012171139",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012175365",
+   "reason": "frontage 47.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012175366",
+   "reason": "frontage 43.8 m from Singel"
+  },
+  {
+   "pandId": "0363100012175367",
+   "reason": "frontage 42.7 m from Singel"
+  },
+  {
+   "pandId": "0363100012175368",
+   "reason": "frontage 66.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012175369",
+   "reason": "frontage 65.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012175370",
+   "reason": "frontage 65.3 m from Singel"
+  },
+  {
+   "pandId": "0363100012175371",
+   "reason": "frontage 50.7 m from Singel"
+  },
+  {
+   "pandId": "0363100012175372",
+   "reason": "frontage 48.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012175373",
+   "reason": "frontage 44.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012175374",
+   "reason": "frontage 43.4 m from Singel"
+  },
+  {
+   "pandId": "0363100012175375",
+   "reason": "frontage 71.2 m from Singel"
+  },
+  {
+   "pandId": "0363100012179063",
+   "reason": "frontage 76.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012179065",
+   "reason": "frontage 91.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012179068",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179069",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179070",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179074",
+   "reason": "frontage 60.7 m from Singel"
+  },
+  {
+   "pandId": "0363100012179075",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179076",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179328",
+   "reason": "frontage 49.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012179329",
+   "reason": "frontage 51.5 m from Singel"
+  },
+  {
+   "pandId": "0363100012179347",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179348",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179416",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179417",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179418",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179419",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179420",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179421",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012180294",
+   "reason": "frontage 105.8 m from Singel"
+  },
+  {
+   "pandId": "0363100012179077",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179078",
+   "reason": "frontage 48.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012179079",
+   "reason": "frontage 52.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012179080",
+   "reason": "frontage 42.5 m from Singel"
+  },
+  {
+   "pandId": "0363100012179081",
+   "reason": "frontage 43.0 m from Singel"
+  },
+  {
+   "pandId": "0363100012179082",
+   "reason": "frontage 44.3 m from Singel"
+  },
+  {
+   "pandId": "0363100012179368",
+   "reason": "sightline to Singel crosses 0363100012179411"
+  },
+  {
+   "pandId": "0363100012179406",
+   "reason": "sightline to Singel crosses 0363100012171106"
+  },
+  {
+   "pandId": "0363100012179410",
+   "reason": "sightline to Singel crosses 0363100012179414"
+  },
+  {
+   "pandId": "0363100012179412",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179602",
+   "reason": "sightline to Singel crosses 0363100012171119"
+  },
+  {
+   "pandId": "0363100012179603",
+   "reason": "sightline to Singel crosses 0363100012171119"
+  },
+  {
+   "pandId": "0363100012179604",
+   "reason": "sightline to Singel crosses 0363100012171119"
+  },
+  {
+   "pandId": "0363100012179605",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179606",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179607",
+   "reason": "sightline to Singel crosses 0363100012171119"
+  },
+  {
+   "pandId": "0363100012179608",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179609",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179610",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179611",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012179612",
+   "reason": "frontage 57.7 m from Singel"
+  },
+  {
+   "pandId": "0363100012179613",
+   "reason": "frontage 58.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012179614",
+   "reason": "frontage 71.4 m from Singel"
+  },
+  {
+   "pandId": "0363100012179618",
+   "reason": "frontage 67.5 m from Singel"
+  },
+  {
+   "pandId": "0363100012179619",
+   "reason": "sightline to Singel crosses 0363100012171137"
+  },
+  {
+   "pandId": "0363100012179620",
+   "reason": "frontage 46.1 m from Singel"
+  },
+  {
+   "pandId": "0363100012180365",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012180366",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012180378",
+   "reason": "frontage 99.2 m from Singel"
+  },
+  {
+   "pandId": "0363100012180379",
+   "reason": "no frontage on Singel: No footprint edge faces Singel"
+  },
+  {
+   "pandId": "0363100012180367",
+   "reason": "frontage 94.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012180368",
+   "reason": "frontage 100.9 m from Singel"
+  },
+  {
+   "pandId": "0363100012180369",
+   "reason": "frontage 94.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012180375",
+   "reason": "frontage 76.2 m from Singel"
+  },
+  {
+   "pandId": "0363100012180376",
+   "reason": "frontage 81.6 m from Singel"
+  },
+  {
+   "pandId": "0363100012180377",
+   "reason": "frontage 69.4 m from Singel"
+  },
+  {
+   "pandId": "0363100012165098",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171073",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171074",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171080",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171081",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171101",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175361",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179488",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179414",
+   "alongM": 0,
+   "widthM": 3.56,
+   "eavesM": 10.58,
+   "roofMaxM": 13.71,
+   "storeys3dbag": 0,
+   "builtYear": 1750,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179413",
+   "alongM": 2.29,
+   "widthM": 1.01,
+   "eavesM": 6.27,
+   "roofMaxM": 14.7,
+   "storeys3dbag": 4,
+   "builtYear": 1785,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179411",
+   "alongM": 8.55,
+   "widthM": 11.51,
+   "eavesM": 14.79,
+   "roofMaxM": 14.93,
+   "storeys3dbag": 5,
+   "builtYear": 1778,
+   "uncertainty": []
+  }
+ ]
+}

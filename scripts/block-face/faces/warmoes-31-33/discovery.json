@@ -1,0 +1,613 @@
+{
+ "street": "Warmoesstraat",
+ "seed": "0363100012171334",
+ "members": [
+  "0363100012171334",
+  "0363100012171337"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012171334 (face continues: 171504)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012171337 (face continues: 178811 178816 178815)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165693",
+   "reason": "frontage 39.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171328",
+   "reason": "frontage 75.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171329",
+   "reason": "frontage 48.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171330",
+   "reason": "frontage 67.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171331",
+   "reason": "frontage 59.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171332",
+   "reason": "frontage 58.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171333",
+   "reason": "frontage 64.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171335",
+   "reason": "frontage 39.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171336",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178811"
+  },
+  {
+   "pandId": "0363100012171423",
+   "reason": "frontage 121.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171427",
+   "reason": "frontage 52.3 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171493",
+   "reason": "frontage 50.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "frontage 119.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171498",
+   "reason": "frontage 63.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171500",
+   "reason": "frontage 49.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171501",
+   "reason": "frontage 47.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171502",
+   "reason": "frontage 41.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "frontage 120.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171505",
+   "reason": "frontage 48.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012171653",
+   "reason": "frontage 30.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012172024",
+   "reason": "sightline to Warmoesstraat crosses 0363100012172030"
+  },
+  {
+   "pandId": "0363100012172031",
+   "reason": "frontage 37.3 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012172032",
+   "reason": "frontage 30.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012172033",
+   "reason": "sightline to Warmoesstraat crosses 0363100012172030"
+  },
+  {
+   "pandId": "0363100012172036",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178809"
+  },
+  {
+   "pandId": "0363100012177879",
+   "reason": "frontage 31.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177880",
+   "reason": "frontage 33.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177881",
+   "reason": "frontage 44.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177882",
+   "reason": "frontage 47.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177883",
+   "reason": "frontage 49.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177885",
+   "reason": "frontage 40.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177886",
+   "reason": "frontage 34.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177887",
+   "reason": "sightline to Warmoesstraat crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012177888",
+   "reason": "no frontage on Warmoesstraat: No footprint edge faces Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177889",
+   "reason": "frontage 52.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012177890",
+   "reason": "sightline to Warmoesstraat crosses 0363100012177891"
+  },
+  {
+   "pandId": "0363100012177891",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178046"
+  },
+  {
+   "pandId": "0363100012178014",
+   "reason": "frontage 116.5 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178015",
+   "reason": "frontage 56.3 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178016",
+   "reason": "frontage 68.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178017",
+   "reason": "frontage 69.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178018",
+   "reason": "frontage 74.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178019",
+   "reason": "frontage 69.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178020",
+   "reason": "frontage 62.2 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "frontage 60.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178022",
+   "reason": "frontage 52.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178025",
+   "reason": "frontage 65.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178026",
+   "reason": "frontage 60.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178027",
+   "reason": "frontage 66.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "frontage 55.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178029",
+   "reason": "frontage 51.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178030",
+   "reason": "frontage 45.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178031",
+   "reason": "frontage 53.3 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178032",
+   "reason": "frontage 58.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178033",
+   "reason": "frontage 62.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "frontage 61.0 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178035",
+   "reason": "frontage 116.3 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178036",
+   "reason": "frontage 79.2 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "frontage 117.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "frontage 117.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178039",
+   "reason": "frontage 80.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "frontage 64.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178041",
+   "reason": "frontage 35.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178042",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178047"
+  },
+  {
+   "pandId": "0363100012178046",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178047"
+  },
+  {
+   "pandId": "0363100012178047",
+   "reason": "no frontage on Warmoesstraat: No footprint edge faces Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178049",
+   "reason": "frontage 38.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178050",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012178051",
+   "reason": "frontage 34.5 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178053",
+   "reason": "no frontage on Warmoesstraat: No footprint edge faces Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178054",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012178055",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178043"
+  },
+  {
+   "pandId": "0363100012178056",
+   "reason": "sightline to Warmoesstraat crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178057",
+   "reason": "sightline to Warmoesstraat crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178058",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178047"
+  },
+  {
+   "pandId": "0363100012178063",
+   "reason": "frontage 39.5 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178064",
+   "reason": "sightline to Warmoesstraat crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178065",
+   "reason": "sightline to Warmoesstraat crosses 0363100012177888"
+  },
+  {
+   "pandId": "0363100012178068",
+   "reason": "sightline to Warmoesstraat crosses 0363100012171577"
+  },
+  {
+   "pandId": "0363100012178070",
+   "reason": "sightline to Warmoesstraat crosses 0363100012171577"
+  },
+  {
+   "pandId": "0363100012178071",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178048"
+  },
+  {
+   "pandId": "0363100012178072",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178048"
+  },
+  {
+   "pandId": "0363100012178283",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178356"
+  },
+  {
+   "pandId": "0363100012178284",
+   "reason": "frontage 35.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178285",
+   "reason": "frontage 43.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178286",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178544"
+  },
+  {
+   "pandId": "0363100012178287",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178543"
+  },
+  {
+   "pandId": "0363100012178288",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178287"
+  },
+  {
+   "pandId": "0363100012178357",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178355"
+  },
+  {
+   "pandId": "0363100012178358",
+   "reason": "frontage 37.7 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178534",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178286"
+  },
+  {
+   "pandId": "0363100012178536",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178283"
+  },
+  {
+   "pandId": "0363100012178537",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178355"
+  },
+  {
+   "pandId": "0363100012178542",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178281"
+  },
+  {
+   "pandId": "0363100012178545",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178282"
+  },
+  {
+   "pandId": "0363100012178549",
+   "reason": "frontage 62.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178550",
+   "reason": "frontage 30.9 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178619",
+   "reason": "frontage 35.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178620",
+   "reason": "frontage 51.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178621",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178282"
+  },
+  {
+   "pandId": "0363100012178622",
+   "reason": "sightline to Warmoesstraat crosses 0363100012172030"
+  },
+  {
+   "pandId": "0363100012178623",
+   "reason": "frontage 41.6 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178808",
+   "reason": "frontage 52.4 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178814",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178815"
+  },
+  {
+   "pandId": "0363100012178817",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178812"
+  },
+  {
+   "pandId": "0363100012178818",
+   "reason": "frontage 31.8 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178820",
+   "reason": "frontage 77.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178821",
+   "reason": "frontage 76.5 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178822",
+   "reason": "frontage 76.5 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178823",
+   "reason": "frontage 78.1 m from Warmoesstraat"
+  },
+  {
+   "pandId": "0363100012178889",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178891"
+  },
+  {
+   "pandId": "0363100012238724",
+   "reason": "sightline to Warmoesstraat crosses 0363100012178066"
+  },
+  {
+   "pandId": "0363100012239839",
+   "reason": "sightline to Warmoesstraat crosses 0363100012171504"
+  },
+  {
+   "pandId": "0363100012165091",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165092",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165093",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165095",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171338",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171339",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171421",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172023",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172029",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172030",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178282",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178538",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178548",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178892",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249040",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171334",
+   "alongM": 0,
+   "widthM": 4.32,
+   "eavesM": 8.33,
+   "roofMaxM": 11.43,
+   "storeys3dbag": 0,
+   "builtYear": 1550,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171337",
+   "alongM": 4.74,
+   "widthM": 5.09,
+   "eavesM": 9.1,
+   "roofMaxM": 13.29,
+   "storeys3dbag": 4,
+   "builtYear": 1863,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

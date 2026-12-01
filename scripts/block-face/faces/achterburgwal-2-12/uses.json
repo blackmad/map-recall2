@@ -1,0 +1,270 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171497",
+   "addresses": [
+    "Oudezijds Achterburgwal 10A",
+    "Oudezijds Achterburgwal 10B",
+    "Oudezijds Achterburgwal 10C",
+    "Oudezijds Achterburgwal 10D",
+    "Oudezijds Achterburgwal 12A",
+    "Oudezijds Achterburgwal 12B",
+    "Oudezijds Achterburgwal 12C",
+    "Oudezijds Achterburgwal 12D",
+    "Oudezijds Achterburgwal 12E",
+    "Oudezijds Achterburgwal 12F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 10A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758844"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 10B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758845"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 10C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000758846"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 10D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758847"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 12A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758848"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 12B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758849"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 12C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758850"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 12D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758851"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 12E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758852"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 12F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758853"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 17",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000759365"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685840,
+     "lngLat": [
+      4.9000401,
+      52.3749944
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date:opening_hours": "2025-08-16",
+      "name": "Paleis van de Weemoed",
+      "opening_hours:signed": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171495",
+   "addresses": [
+    "Oudezijds Achterburgwal 8D",
+    "Oudezijds Achterburgwal 8G",
+    "Oudezijds Achterburgwal 8L",
+    "Oudezijds Achterburgwal 8E",
+    "Oudezijds Achterburgwal 8F",
+    "Oudezijds Achterburgwal 8H",
+    "Oudezijds Achterburgwal 8K",
+    "Oudezijds Achterburgwal 8M",
+    "Oudezijds Achterburgwal 8B",
+    "Oudezijds Achterburgwal 8A",
+    "Oudezijds Achterburgwal 8C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 8D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000758837"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000758838"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8L",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758839"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000984762"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000984763"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000984764"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000984765"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8M",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000984767"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000758833"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000758832"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 8C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758836"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171496",
+   "addresses": [
+    "Oudezijds Achterburgwal 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 2",
+     "use": "logiesfunctie",
+     "areaM2": 1361,
+     "bagId": "0363010000758829"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2946565282,
+     "lngLat": [
+      4.9002365,
+      52.3751963
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:postcode": "1012EH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "internet_access": "wlan",
+      "name": "Hotel The Globe",
+      "phone": "+31 20 421 7424",
+      "smoking": "separated",
+      "tourism": "hostel",
+      "website": "https://www.hotel-theglobe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866685842,
+     "lngLat": [
+      4.9002973,
+      52.3751731
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Globe"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12081392357,
+     "lngLat": [
+      4.9004941,
+      52.3751274
+     ],
+     "tags": {
+      "amenity": "bar",
+      "check_date": "2024-07-29",
+      "name": "Uzo Bar & Kitchen",
+      "website": "https://www.uzoamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178043",
+   "addresses": [
+    "Warmoesstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 315,
+     "bagId": "0363010001982020"
+    },
+    {
+     "address": "Warmoesstraat 1",
+     "use": "bijeenkomstfunctie,logiesfunctie",
+     "areaM2": 315,
+     "bagId": "0363010012120848"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1894994044,
+     "lngLat": [
+      4.8995739,
+      52.3761826
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "hiking": "yes",
+      "information": "guidepost",
+      "name": "Zeedijk",
+      "note": "Information sign displays a QR code and short URL for this location on the IJdijken cycle & hiking route",
+      "note:url": "URL requires mobile User-Agent",
+      "tourism": "information"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    },
+    {
+     "type": "node",
+     "id": 3471021787,
+     "lngLat": [
+      4.899591,
+      52.3761659
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1-3",
+      "addr:postcode": "1012PV",
+      "addr:street": "Warmoesstraat",
+      "amenity": "pub",
+      "contact:instagram": "barinternationaal",
+      "name": "Hotel Bar Internationaal",
+      "phone": "+31 20 530 1818",
+      "source": "survey",
+      "tourism": "hotel",
+      "website": "https://www.hotelinternationaal.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6009326052,
+     "lngLat": [
+      4.8995483,
+      52.3762345
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012571523",
+   "addresses": [
+    "Warmoesstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 3-1",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001982021"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178048",
+   "addresses": [
+    "Warmoesstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 5",
+     "use": "logiesfunctie",
+     "areaM2": 678,
+     "bagId": "0363010000861940"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267840559,
+     "lngLat": [
+      4.8994627,
+      52.3761182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-9",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "contact:facebook": "https://facebook.com/people/Hotel-de-Koopermoolen/100057191840752",
+      "email": "info@koopermoolen.nl",
+      "name": "Hotel De Koopermoolen",
+      "phone": "+31 20 535 3222",
+      "tourism": "hotel",
+      "website": "https://www.koopermoolen.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178062",
+   "addresses": [
+    "Warmoesstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 374,
+     "bagId": "0363010000861941"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317821,
+     "lngLat": [
+      4.8993991,
+      52.3760843
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "email": "info@mallemoolen.nl",
+      "name": "De Mallemoolen",
+      "phone": "+31 20 535 3222",
+      "rooms": "13",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.mallemoolen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866380530,
+     "lngLat": [
+      4.8993918,
+      52.3760976
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "San Thomas"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178061",
+   "addresses": [
+    "Warmoesstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000861943"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267840560,
+     "lngLat": [
+      4.8993247,
+      52.3760726
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "name": "San Tommaso"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13243317076,
+     "lngLat": [
+      4.8992753,
+      52.3760218
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012HT",
+      "addr:street": "Warmoesstraat",
+      "name": "Luxer",
+      "phone": "+31 20 330 3205",
+      "source": "BAG",
+      "source:date": "2025-10-19",
+      "tourism": "hotel",
+      "website": "https://www.hotelluxer.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

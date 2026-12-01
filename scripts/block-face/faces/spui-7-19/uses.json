@@ -1,0 +1,280 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179362",
+   "addresses": [
+    "Spuistraat 7A",
+    "Spuistraat 7C",
+    "Spuistraat 7B",
+    "Spuistraat 9A",
+    "Spuistraat 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 7A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000963846"
+    },
+    {
+     "address": "Spuistraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000963847"
+    },
+    {
+     "address": "Spuistraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000978109"
+    },
+    {
+     "address": "Spuistraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010001172654"
+    },
+    {
+     "address": "Spuistraat 9B",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001172655"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179361",
+   "addresses": [
+    "Spuistraat 11A",
+    "Spuistraat 11B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 11A",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001009099"
+    },
+    {
+     "address": "Spuistraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001009100"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179357",
+   "addresses": [
+    "Spuistraat 13",
+    "Spuistraat 13A",
+    "Spuistraat 13B",
+    "Spuistraat 13C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 13",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000816912"
+    },
+    {
+     "address": "Spuistraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012159274"
+    },
+    {
+     "address": "Spuistraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012159275"
+    },
+    {
+     "address": "Spuistraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012159276"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179349",
+   "addresses": [
+    "Spuistraat 15A",
+    "Spuistraat 15B",
+    "Spuistraat 15C",
+    "Spuistraat 15D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000816914"
+    },
+    {
+     "address": "Spuistraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000816915"
+    },
+    {
+     "address": "Spuistraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000816916"
+    },
+    {
+     "address": "Spuistraat 15D",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009120"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6761981934,
+     "lngLat": [
+      4.8937099,
+      52.376851
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179351",
+   "addresses": [
+    "Spuistraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 17",
+     "use": "winkelfunctie",
+     "areaM2": 10,
+     "bagId": "0363010001017627"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400606,
+     "lngLat": [
+      4.8936568,
+      52.3768137
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179367",
+   "addresses": [
+    "Spuistraat 19A",
+    "Spuistraat 19B",
+    "Spuistraat 19C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 19A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001017628"
+    },
+    {
+     "address": "Spuistraat 19B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001017629"
+    },
+    {
+     "address": "Spuistraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010001020163"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522224,
+     "lngLat": [
+      4.8935325,
+      52.3767071
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-H",
+      "addr:postcode": "1012SK",
+      "addr:street": "Korte Kolksteeg",
+      "amenity": "fast_food",
+      "name": "Toastable",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 12695400607,
+     "lngLat": [
+      4.8935871,
+      52.3767753
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12695400608,
+     "lngLat": [
+      4.8936012,
+      52.3767511
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "street": "Spinhuissteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177875",
+   "addresses": [
+    "Spinhuissteeg 12",
+    "Spinhuissteeg 12B",
+    "Spinhuissteeg 12A",
+    "Spinhuissteeg 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinhuissteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000816366"
+    },
+    {
+     "address": "Spinhuissteeg 14",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001011974"
+    },
+    {
+     "address": "Spinhuissteeg 12B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012105838"
+    },
+    {
+     "address": "Spinhuissteeg 12A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012105837"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177874",
+   "addresses": [
+    "Spinhuissteeg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinhuissteeg 10-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000816354"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

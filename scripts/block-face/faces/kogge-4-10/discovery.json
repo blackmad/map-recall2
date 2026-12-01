@@ -1,0 +1,443 @@
+{
+ "street": "Koggestraat",
+ "seed": "0363100012179420",
+ "members": [
+  "0363100012179419",
+  "0363100012179420"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179419 (face continues: 171069 171070 171040 179408)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179420 (face continues: 179416 179417)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170998",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012170999",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171001",
+   "reason": "frontage 63.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171025",
+   "reason": "frontage 33.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171033",
+   "reason": "frontage 37.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171037",
+   "reason": "sightline to Koggestraat crosses 0363100012170999"
+  },
+  {
+   "pandId": "0363100012171038",
+   "reason": "frontage 56.5 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171039",
+   "reason": "frontage 52.5 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171041",
+   "reason": "frontage 47.7 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171062",
+   "reason": "frontage 46.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171063",
+   "reason": "frontage 48.5 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171064",
+   "reason": "frontage 49.6 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171066",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175241",
+   "reason": "sightline to Koggestraat crosses 0363100012170998"
+  },
+  {
+   "pandId": "0363100012175242",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175243",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175244",
+   "reason": "frontage 60.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175245",
+   "reason": "frontage 62.1 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175247",
+   "reason": "frontage 71.4 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175248",
+   "reason": "frontage 60.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175249",
+   "reason": "frontage 60.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175250",
+   "reason": "frontage 40.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175252",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175253",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175254",
+   "reason": "frontage 33.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175278",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175281",
+   "reason": "frontage 79.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175282",
+   "reason": "frontage 72.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175286",
+   "reason": "frontage 59.9 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175288",
+   "reason": "frontage 67.9 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175289",
+   "reason": "frontage 59.9 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175290",
+   "reason": "frontage 48.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012169274",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171071",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171072",
+   "reason": "frontage 87.9 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171073",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171074",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171075",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171080",
+   "reason": "frontage 106.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012171081",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171106",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012171118",
+   "reason": "frontage 89.6 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175293",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175320",
+   "reason": "frontage 47.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175357",
+   "reason": "frontage 44.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175358",
+   "reason": "frontage 44.6 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179327",
+   "reason": "sightline to Koggestraat crosses 0363100012179347"
+  },
+  {
+   "pandId": "0363100012179328",
+   "reason": "sightline to Koggestraat crosses 0363100012171034"
+  },
+  {
+   "pandId": "0363100012179349",
+   "reason": "frontage 71.7 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179350",
+   "reason": "frontage 67.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179351",
+   "reason": "frontage 74.5 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179357",
+   "reason": "frontage 69.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179360",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012179361",
+   "reason": "frontage 67.4 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179362",
+   "reason": "frontage 64.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179363",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012179364",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012179365",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012179366",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012179407",
+   "reason": "sightline to Koggestraat crosses 0363100012179419"
+  },
+  {
+   "pandId": "0363100012179418",
+   "reason": "sightline to Koggestraat crosses 0363100012179417"
+  },
+  {
+   "pandId": "0363100012179421",
+   "reason": "sightline to Koggestraat crosses 0363100012179420"
+  },
+  {
+   "pandId": "0363100012180289",
+   "reason": "frontage 45.1 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012180290",
+   "reason": "frontage 52.9 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012180291",
+   "reason": "frontage 45.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012180292",
+   "reason": "frontage 44.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175295",
+   "reason": "frontage 93.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175296",
+   "reason": "frontage 89.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175297",
+   "reason": "frontage 71.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175318",
+   "reason": "frontage 51.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175319",
+   "reason": "frontage 54.8 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175321",
+   "reason": "frontage 49.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175331",
+   "reason": "frontage 98.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175335",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175336",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012175337",
+   "reason": "frontage 85.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012175361",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012179368",
+   "reason": "sightline to Koggestraat crosses 0363100012179416"
+  },
+  {
+   "pandId": "0363100012179406",
+   "reason": "frontage 75.0 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179409",
+   "reason": "frontage 71.4 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179410",
+   "reason": "frontage 60.4 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179411",
+   "reason": "frontage 59.2 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179412",
+   "reason": "frontage 59.7 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179413",
+   "reason": "frontage 59.5 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179414",
+   "reason": "frontage 63.5 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012179415",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012180293",
+   "reason": "frontage 54.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012180294",
+   "reason": "frontage 42.6 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012185841",
+   "reason": "frontage 45.4 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012253860",
+   "reason": "frontage 60.3 m from Koggestraat"
+  },
+  {
+   "pandId": "0363100012253861",
+   "reason": "no frontage on Koggestraat: No footprint edge faces Koggestraat"
+  },
+  {
+   "pandId": "0363100012253933",
+   "reason": "sightline to Koggestraat crosses 0363100012171034"
+  },
+  {
+   "pandId": "0363100012171034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171035",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171036",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165098",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179329",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179347",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179348",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179419",
+   "alongM": -11.95,
+   "widthM": 11.4,
+   "eavesM": 13.22,
+   "roofMaxM": 17.19,
+   "storeys3dbag": 5,
+   "builtYear": 1760,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179420",
+   "alongM": 0,
+   "widthM": 12.45,
+   "eavesM": 13.03,
+   "roofMaxM": 17.22,
+   "storeys3dbag": 5,
+   "builtYear": 1730,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

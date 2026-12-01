@@ -1,0 +1,331 @@
+{
+ "street": "Spinhuissteeg",
+ "seed": "0363100012177874",
+ "members": [
+  "0363100012177875",
+  "0363100012177874"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012177875 (face continues: 171172 171175)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177874 (face continues: 171171 171180 178655)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171166",
+   "reason": "frontage 56.8 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171167",
+   "reason": "frontage 46.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171170",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171181"
+  },
+  {
+   "pandId": "0363100012171174",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171180"
+  },
+  {
+   "pandId": "0363100012171179",
+   "reason": "frontage 65.3 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171181",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012178654"
+  },
+  {
+   "pandId": "0363100012177859",
+   "reason": "frontage 46.1 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177861",
+   "reason": "frontage 46.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177862",
+   "reason": "frontage 46.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177863",
+   "reason": "frontage 46.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177864",
+   "reason": "frontage 57.8 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177867",
+   "reason": "frontage 54.9 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177868",
+   "reason": "frontage 46.1 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177869",
+   "reason": "frontage 46.1 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177870",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171180"
+  },
+  {
+   "pandId": "0363100012177871",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171180"
+  },
+  {
+   "pandId": "0363100012165008",
+   "reason": "frontage 45.7 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012165371",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012178651"
+  },
+  {
+   "pandId": "0363100012171173",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171175"
+  },
+  {
+   "pandId": "0363100012171183",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171182"
+  },
+  {
+   "pandId": "0363100012171186",
+   "reason": "frontage 84.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171199",
+   "reason": "no frontage on Spinhuissteeg: No footprint edge faces Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171206",
+   "reason": "frontage 65.8 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171386",
+   "reason": "frontage 97.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177718",
+   "reason": "frontage 40.7 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177719",
+   "reason": "frontage 52.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177720",
+   "reason": "frontage 40.4 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177721",
+   "reason": "frontage 56.7 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177722",
+   "reason": "frontage 61.5 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177860",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171180"
+  },
+  {
+   "pandId": "0363100012177866",
+   "reason": "frontage 44.4 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012177872",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012177876",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012177877",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012177878",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012178213",
+   "reason": "frontage 43.7 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178214",
+   "reason": "frontage 45.3 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178215",
+   "reason": "no frontage on Spinhuissteeg: No footprint edge faces Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178216",
+   "reason": "no frontage on Spinhuissteeg: No footprint edge faces Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178217",
+   "reason": "frontage 50.6 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178218",
+   "reason": "no frontage on Spinhuissteeg: No footprint edge faces Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178222",
+   "reason": "frontage 95.0 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178646",
+   "reason": "frontage 41.8 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178648",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012178653"
+  },
+  {
+   "pandId": "0363100012178649",
+   "reason": "frontage 36.0 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178654",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012178655"
+  },
+  {
+   "pandId": "0363100012178657",
+   "reason": "frontage 54.3 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012179862",
+   "reason": "frontage 57.8 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012179952",
+   "reason": "frontage 46.0 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012180278",
+   "reason": "frontage 52.7 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012250980",
+   "reason": "frontage 45.6 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012571560",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171181"
+  },
+  {
+   "pandId": "0363100012571562",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171181"
+  },
+  {
+   "pandId": "0363100012178226",
+   "reason": "no frontage on Spinhuissteeg: No footprint edge faces Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178571",
+   "reason": "sightline to Spinhuissteeg crosses 0363100012171172"
+  },
+  {
+   "pandId": "0363100012178640",
+   "reason": "frontage 66.5 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178641",
+   "reason": "frontage 66.1 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178643",
+   "reason": "frontage 67.2 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178644",
+   "reason": "frontage 68.1 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178647",
+   "reason": "frontage 48.3 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178656",
+   "reason": "frontage 64.4 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012178658",
+   "reason": "frontage 60.9 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012186088",
+   "reason": "frontage 83.4 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012571643",
+   "reason": "frontage 77.7 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012571644",
+   "reason": "frontage 84.4 m from Spinhuissteeg"
+  },
+  {
+   "pandId": "0363100012171182",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171200",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178653",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012250981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178650",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178652",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012177875",
+   "alongM": -5.14,
+   "widthM": 5.14,
+   "eavesM": 9.09,
+   "roofMaxM": 13.82,
+   "storeys3dbag": 4,
+   "builtYear": 1750,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177874",
+   "alongM": 0,
+   "widthM": 5.13,
+   "eavesM": 13.68,
+   "roofMaxM": 13.76,
+   "storeys3dbag": 4,
+   "builtYear": 1755,
+   "uncertainty": []
+  }
+ ]
+}

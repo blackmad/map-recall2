@@ -1,0 +1,95 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179977",
+   "addresses": [
+    "Nieuwendijk 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 127-H",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000752292"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361078,
+     "lngLat": [
+      4.8957908,
+      52.3760988
+     ],
+     "tags": {
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180286",
+   "addresses": [
+    "Nieuwendijk 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 129-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000752301"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771342,
+     "lngLat": [
+      4.8956284,
+      52.3760036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1012MD",
+      "addr:street": "Nieuwendijk",
+      "check_date": "2025-11-13",
+      "name": "Glow Gallery",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 3458361035,
+     "lngLat": [
+      4.8957551,
+      52.3760567
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2025-11-13",
+      "name": "Café \"van Beeren\""
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

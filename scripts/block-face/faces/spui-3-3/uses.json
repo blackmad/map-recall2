@@ -1,0 +1,178 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171039",
+   "addresses": [
+    "Spuistraat 3F",
+    "Spuistraat 3E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 3E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 200,
+     "bagId": "0363010003763594"
+    }
+   ],
+   "units": 21,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521999,
+     "lngLat": [
+      4.8943625,
+      52.377151
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3E",
+      "addr:postcode": "1012SP",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "branch": "Amsterdam Spuistraat",
+      "brand": "Gauchos",
+      "brand:website": "https://www.gauchosgrill.nl",
+      "check_date": "2024-07-27",
+      "cuisine": "argentinian",
+      "email": "info@gauchosspui.nl",
+      "name": "Gauchos",
+      "opening_hours": "Mo-Su 17:00-23:00",
+      "phone": "+31 20 625 7272",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.gauchosgrill.nl/amsterdam-spuistraat",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171038",
+   "addresses": [
+    "Spuistraat 3G",
+    "Spuistraat 3H",
+    "Spuistraat 3K",
+    "Spuistraat 3L",
+    "Spuistraat 3M",
+    "Spuistraat 3N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 3G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000816900"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 28A",
+     "use": "winkelfunctie",
+     "areaM2": 504,
+     "bagId": "0363010001008735"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 28B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 280,
+     "bagId": "0363010001008736"
+    },
+    {
+     "address": "Spuistraat 3H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008737"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 30",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008738"
+    },
+    {
+     "address": "Spuistraat 3K",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012118476"
+    },
+    {
+     "address": "Spuistraat 3L",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012118477"
+    },
+    {
+     "address": "Spuistraat 3M",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012118478"
+    },
+    {
+     "address": "Spuistraat 3N",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012118479"
+    },
+    {
+     "address": "Spuistraat 3G",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 307,
+     "bagId": "0363010012118482"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 28C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012125561"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522020,
+     "lngLat": [
+      4.8942271,
+      52.3770954
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3G",
+      "addr:postcode": "1012SP",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "asian",
+      "name": "Joya",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12077123321,
+     "lngLat": [
+      4.8944454,
+      52.3769786
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-07-27",
+      "name": "Ashoka"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

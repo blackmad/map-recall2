@@ -1,0 +1,444 @@
+{
+ "street": "Rusland",
+ "seed": "0363100012171174",
+ "members": [
+  "0363100012171174",
+  "0363100012177870",
+  "0363100012177871",
+  "0363100012171180",
+  "0363100012177860",
+  "0363100012177876",
+  "0363100012177872"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012250982 50.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177872 (face continues: 178571)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165291",
+   "reason": "no frontage on Rusland: No footprint edge faces Rusland"
+  },
+  {
+   "pandId": "0363100012168525",
+   "reason": "frontage 31.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012171166",
+   "reason": "sightline to Rusland crosses 0363100012171167"
+  },
+  {
+   "pandId": "0363100012171168",
+   "reason": "frontage 86.2 m from Rusland"
+  },
+  {
+   "pandId": "0363100012171170",
+   "reason": "sightline to Rusland crosses 0363100012171174"
+  },
+  {
+   "pandId": "0363100012171179",
+   "reason": "sightline to Rusland crosses 0363100012177866"
+  },
+  {
+   "pandId": "0363100012171181",
+   "reason": "sightline to Rusland crosses 0363100012171170"
+  },
+  {
+   "pandId": "0363100012177864",
+   "reason": "sightline to Rusland crosses 0363100012177863"
+  },
+  {
+   "pandId": "0363100012177867",
+   "reason": "sightline to Rusland crosses 0363100012177869"
+  },
+  {
+   "pandId": "0363100012178646",
+   "reason": "frontage 81.7 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178648",
+   "reason": "frontage 65.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178649",
+   "reason": "frontage 75.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012165371",
+   "reason": "frontage 62.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012171171",
+   "reason": "sightline to Rusland crosses 0363100012171180"
+  },
+  {
+   "pandId": "0363100012171172",
+   "reason": "sightline to Rusland crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012171173",
+   "reason": "sightline to Rusland crosses 0363100012177877"
+  },
+  {
+   "pandId": "0363100012171175",
+   "reason": "sightline to Rusland crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012171182",
+   "reason": "frontage 40.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012171183",
+   "reason": "frontage 50.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012171200",
+   "reason": "frontage 36.0 m from Rusland"
+  },
+  {
+   "pandId": "0363100012171206",
+   "reason": "frontage 104.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012177874",
+   "reason": "sightline to Rusland crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012177875",
+   "reason": "sightline to Rusland crosses 0363100012171173"
+  },
+  {
+   "pandId": "0363100012177877",
+   "reason": "sightline to Rusland crosses 0363100012178571"
+  },
+  {
+   "pandId": "0363100012177878",
+   "reason": "sightline to Rusland crosses 0363100012177877"
+  },
+  {
+   "pandId": "0363100012178640",
+   "reason": "frontage 106.4 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178641",
+   "reason": "frontage 106.0 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178643",
+   "reason": "frontage 107.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178644",
+   "reason": "frontage 108.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178647",
+   "reason": "frontage 88.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178650",
+   "reason": "frontage 43.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178651",
+   "reason": "frontage 42.7 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178652",
+   "reason": "frontage 41.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178653",
+   "reason": "frontage 41.8 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178654",
+   "reason": "sightline to Rusland crosses 0363100012171170"
+  },
+  {
+   "pandId": "0363100012178655",
+   "reason": "frontage 34.5 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178657",
+   "reason": "frontage 94.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179779",
+   "reason": "frontage 34.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179780",
+   "reason": "sightline to Rusland crosses 0363100012165291"
+  },
+  {
+   "pandId": "0363100012179781",
+   "reason": "sightline to Rusland crosses 0363100012165291"
+  },
+  {
+   "pandId": "0363100012179782",
+   "reason": "no frontage on Rusland: No footprint edge faces Rusland"
+  },
+  {
+   "pandId": "0363100012179783",
+   "reason": "frontage 66.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179784",
+   "reason": "frontage 68.8 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179785",
+   "reason": "frontage 60.7 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179786",
+   "reason": "frontage 62.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179787",
+   "reason": "frontage 86.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179788",
+   "reason": "frontage 80.2 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179852",
+   "reason": "frontage 76.4 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179853",
+   "reason": "frontage 71.3 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179854",
+   "reason": "frontage 92.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179855",
+   "reason": "frontage 57.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179856",
+   "reason": "frontage 89.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179857",
+   "reason": "frontage 82.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179858",
+   "reason": "frontage 74.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179859",
+   "reason": "frontage 104.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179860",
+   "reason": "frontage 99.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179861",
+   "reason": "frontage 91.8 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179862",
+   "reason": "sightline to Rusland crosses 0363100012179952"
+  },
+  {
+   "pandId": "0363100012179863",
+   "reason": "frontage 41.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179951",
+   "reason": "no frontage on Rusland: No footprint edge faces Rusland"
+  },
+  {
+   "pandId": "0363100012179953",
+   "reason": "no frontage on Rusland: No footprint edge faces Rusland"
+  },
+  {
+   "pandId": "0363100012179954",
+   "reason": "frontage 75.2 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179955",
+   "reason": "frontage 71.0 m from Rusland"
+  },
+  {
+   "pandId": "0363100012179956",
+   "reason": "sightline to Rusland crosses 0363100012165292"
+  },
+  {
+   "pandId": "0363100012180210",
+   "reason": "no frontage on Rusland: No footprint edge faces Rusland"
+  },
+  {
+   "pandId": "0363100012180211",
+   "reason": "frontage 52.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012180278",
+   "reason": "sightline to Rusland crosses 0363100012179952"
+  },
+  {
+   "pandId": "0363100012186196",
+   "reason": "frontage 60.6 m from Rusland"
+  },
+  {
+   "pandId": "0363100012250980",
+   "reason": "frontage 78.7 m from Rusland"
+  },
+  {
+   "pandId": "0363100012250981",
+   "reason": "frontage 39.1 m from Rusland"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 43.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012571560",
+   "reason": "sightline to Rusland crosses 0363100012171170"
+  },
+  {
+   "pandId": "0363100012571562",
+   "reason": "sightline to Rusland crosses 0363100012171170"
+  },
+  {
+   "pandId": "0363100012178656",
+   "reason": "frontage 103.8 m from Rusland"
+  },
+  {
+   "pandId": "0363100012178658",
+   "reason": "frontage 100.9 m from Rusland"
+  },
+  {
+   "pandId": "0363100012165292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171167",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177859",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177861",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177862",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177863",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177868",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177869",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177866",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179952",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171174",
+   "alongM": 0,
+   "widthM": 20.92,
+   "eavesM": 4.42,
+   "roofMaxM": 17.14,
+   "storeys3dbag": 4,
+   "builtYear": 1585,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012177870",
+   "alongM": 25.16,
+   "widthM": 5.92,
+   "eavesM": 12.64,
+   "roofMaxM": 17.26,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177871",
+   "alongM": 31.1,
+   "widthM": 5.97,
+   "eavesM": 4.25,
+   "roofMaxM": 15.16,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171180",
+   "alongM": 54.58,
+   "widthM": 17.68,
+   "eavesM": 3.17,
+   "roofMaxM": 24.63,
+   "storeys3dbag": 0,
+   "builtYear": 1990,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012177860",
+   "alongM": 66.38,
+   "widthM": 5.93,
+   "eavesM": 13.07,
+   "roofMaxM": 14.44,
+   "storeys3dbag": 4,
+   "builtYear": 1709,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177876",
+   "alongM": 72.23,
+   "widthM": 5.77,
+   "eavesM": 11.77,
+   "roofMaxM": 14.87,
+   "storeys3dbag": 4,
+   "builtYear": 1726,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177872",
+   "alongM": 77.9,
+   "widthM": 5.59,
+   "eavesM": 13.51,
+   "roofMaxM": 18.14,
+   "storeys3dbag": 5,
+   "builtYear": 1759,
+   "uncertainty": []
+  }
+ ]
+}

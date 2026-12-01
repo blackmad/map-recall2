@@ -1,0 +1,306 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182477",
+   "addresses": [
+    "Geldersekade 82A",
+    "Geldersekade 82B",
+    "Geldersekade 82C",
+    "Geldersekade 82D",
+    "Geldersekade 82E",
+    "Geldersekade 82F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 82A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001020759"
+    },
+    {
+     "address": "Geldersekade 82B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001020760"
+    },
+    {
+     "address": "Geldersekade 82C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001020761"
+    },
+    {
+     "address": "Geldersekade 82D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001020762"
+    },
+    {
+     "address": "Geldersekade 82E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001020763"
+    },
+    {
+     "address": "Geldersekade 82F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001020764"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182375",
+   "addresses": [
+    "Geldersekade 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 80-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000642704"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182379",
+   "addresses": [
+    "Geldersekade 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 78-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000642696"
+    },
+    {
+     "address": "Geldersekade 78-O",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000642697"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182363",
+   "addresses": [
+    "Geldersekade 76A",
+    "Geldersekade 76B",
+    "Geldersekade 76C",
+    "Geldersekade 76D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 76A",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010001008702"
+    },
+    {
+     "address": "Geldersekade 76B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001008703"
+    },
+    {
+     "address": "Geldersekade 76C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001008704"
+    },
+    {
+     "address": "Geldersekade 76D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001008705"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663241,
+     "lngLat": [
+      4.9010664,
+      52.3745615
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76A",
+      "addr:postcode": "1012BL",
+      "addr:street": "Geldersekade",
+      "male": "yes",
+      "name": "Amsterdamsche Barbier",
+      "opening_hours": "Mo 10:30-18:00; Tu off; We-Sa 10:30-18:00; Su off",
+      "phone": "+31 6 43262879",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.amsterdamschebarbier.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182364",
+   "addresses": [
+    "Geldersekade 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 74",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001019720"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182365",
+   "addresses": [
+    "Geldersekade 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 72",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001019719"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182369",
+   "addresses": [
+    "Geldersekade 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 70",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001019717"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182370",
+   "addresses": [
+    "Geldersekade 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 68",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000631227"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182372",
+   "addresses": [
+    "Geldersekade 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 66",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001025546"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182371",
+   "addresses": [
+    "Geldersekade 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 64",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001019716"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165690",
+   "addresses": [
+    "Geldersekade 60",
+    "Geldersekade 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 60-H",
+     "use": "industriefunctie",
+     "areaM2": 106,
+     "bagId": "0363010000642652"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531631296,
+     "lngLat": [
+      4.9011985,
+      52.3748014
+     ],
+     "tags": {
+      "amenity": "accupuncture",
+      "name": "Mvr.Fong"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182637",
+   "addresses": [
+    "Geldersekade 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 58",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001020129"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

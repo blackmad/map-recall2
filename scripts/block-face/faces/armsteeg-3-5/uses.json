@@ -1,0 +1,119 @@
+{
+ "street": "Nieuwezijds Armsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178420",
+   "addresses": [
+    "Nieuwezijds Armsteeg 3A",
+    "Nieuwezijds Armsteeg 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 84",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000752215"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 3A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000758271"
+    },
+    {
+     "address": "Nieuwezijds Armsteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000758272"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772435,
+     "lngLat": [
+      4.8963621,
+      52.3771503
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012NB",
+      "addr:street": "Nieuwezijds Armsteeg",
+      "name": "Amsterdam Tattooing & Bodypiercing",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 2721773226,
+     "lngLat": [
+      4.8963181,
+      52.3771412
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012NB",
+      "addr:street": "Nieuwezijds Armsteeg",
+      "amenity": "fast_food",
+      "name": "Smaakversterker",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178410",
+   "addresses": [
+    "Nieuwezijds Armsteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Armsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000758274"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721773226,
+     "lngLat": [
+      4.8963181,
+      52.3771412
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012NB",
+      "addr:street": "Nieuwezijds Armsteeg",
+      "amenity": "fast_food",
+      "name": "Smaakversterker",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  }
+ ]
+}

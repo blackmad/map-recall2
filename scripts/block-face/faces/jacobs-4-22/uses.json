@@ -1,0 +1,218 @@
+{
+ "street": "Sint Jacobsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172038",
+   "addresses": [
+    "Sint Jacobsstraat 22A",
+    "Sint Jacobsstraat 22B",
+    "Sint Jacobsstraat 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 22A",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000817650"
+    },
+    {
+     "address": "Sint Jacobsstraat 22B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013480"
+    },
+    {
+     "address": "Sint Jacobsstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001013481"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170943",
+   "addresses": [
+    "Sint Jacobsstraat 10",
+    "Sint Jacobsstraat 12",
+    "Sint Jacobsstraat 14",
+    "Sint Jacobsstraat 16",
+    "Sint Jacobsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Braak 19",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000766613"
+    },
+    {
+     "address": "Oude Braak 19-2",
+     "use": "kantoorfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000970333"
+    },
+    {
+     "address": "Oude Braak 19A",
+     "use": "kantoorfunctie",
+     "areaM2": 390,
+     "bagId": "0363010012085281"
+    },
+    {
+     "address": "Oude Braak 19B",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012085282"
+    },
+    {
+     "address": "Oude Braak 19D",
+     "use": "kantoorfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012085284"
+    },
+    {
+     "address": "Sint Jacobsstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012085285"
+    },
+    {
+     "address": "Sint Jacobsstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012095734"
+    },
+    {
+     "address": "Sint Jacobsstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012095735"
+    },
+    {
+     "address": "Sint Jacobsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012095736"
+    },
+    {
+     "address": "Sint Jacobsstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012095737"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170939",
+   "addresses": [
+    "Sint Jacobsstraat 8",
+    "Sint Jacobsstraat 8A",
+    "Sint Jacobsstraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 8",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000817638"
+    },
+    {
+     "address": "Sint Jacobsstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012140973"
+    },
+    {
+     "address": "Sint Jacobsstraat 8B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012140974"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1757236729,
+     "lngLat": [
+      4.8956641,
+      52.3765273
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012NC",
+      "addr:street": "Sint Jacobsstraat",
+      "amenity": "restaurant",
+      "name": "The Red Wine District",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170940",
+   "addresses": [
+    "Sint Jacobsstraat 4",
+    "Sint Jacobsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jacobsstraat 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000817630"
+    },
+    {
+     "address": "Sint Jacobsstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000939148"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1757244178,
+     "lngLat": [
+      4.8957377,
+      52.3765096
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012NC",
+      "addr:street": "Sint Jacobsstraat",
+      "amenity": "bar",
+      "check_date": "2025-08-28",
+      "darkroom": "yes",
+      "description": "Cruisy gay bar with darkroom and smoking area",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "Bears Amsterdam",
+      "opening_hours": "Mo-We 18:00-00:00; Th 13:00-01:00; Fr-Sa 13:00-02:00; Su 13:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://bearsamsterdam.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

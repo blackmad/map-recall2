@@ -1,0 +1,237 @@
+{
+ "street": "Oudezijds Armsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178068",
+   "addresses": [
+    "Oudezijds Armsteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Armsteeg 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000759274"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178070",
+   "addresses": [
+    "Oudezijds Armsteeg 3",
+    "Oudezijds Armsteeg 5",
+    "Oudezijds Armsteeg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Armsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000816983"
+    },
+    {
+     "address": "Oudezijds Armsteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000816982"
+    },
+    {
+     "address": "Oudezijds Armsteeg 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012126452"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13243317071,
+     "lngLat": [
+      4.8991648,
+      52.3757451
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "amenity": "pub",
+      "email": "info@backstage-bar.amsterdam",
+      "name": "BackStage",
+      "source": "BAG",
+      "source:date": "2025-10-19",
+      "website": "https://www.backstage-bar.amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012238724",
+   "addresses": [
+    "Oudezijds Armsteeg 7",
+    "Oudezijds Armsteeg 9",
+    "Oudezijds Armsteeg 11",
+    "Oudezijds Armsteeg 13",
+    "Oudezijds Armsteeg 17",
+    "Oudezijds Armsteeg 19",
+    "Oudezijds Armsteeg 29",
+    "Oudezijds Armsteeg 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Armsteeg 13",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759279"
+    },
+    {
+     "address": "Oudezijds Armsteeg 33",
+     "use": "kantoorfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000759280"
+    },
+    {
+     "address": "Oudezijds Armsteeg 7",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000817842"
+    },
+    {
+     "address": "Oudezijds Armsteeg 29",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000944237"
+    },
+    {
+     "address": "Oudezijds Armsteeg 17",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012062257"
+    },
+    {
+     "address": "Oudezijds Armsteeg 19",
+     "use": "industriefunctie",
+     "areaM2": 174,
+     "bagId": "0363010012062258"
+    },
+    {
+     "address": "Oudezijds Armsteeg 9",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 17,
+     "bagId": "0363010012062259"
+    },
+    {
+     "address": "Oudezijds Armsteeg 11",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1120,
+     "bagId": "0363010012062260"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1350796790,
+     "lngLat": [
+      4.8993901,
+      52.375572
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "amenity": "pub",
+      "brewery": "yes",
+      "designation": "Beer Brewery",
+      "internet_access": "wlan",
+      "name": "De Prael",
+      "name:prefix": "Brouwerij",
+      "opening_hours": "Mo-Su 12:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.deprael.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 2724284479,
+     "lngLat": [
+      4.8993311,
+      52.3755897
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "amenity": "bicycle_rental",
+      "name": "Wheelgood",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    },
+    {
+     "type": "node",
+     "id": 2724284577,
+     "lngLat": [
+      4.8993606,
+      52.3755809
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "name": "Original Tours",
+      "shop": "ticket",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 13243317065,
+     "lngLat": [
+      4.8996054,
+      52.3755802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012GP",
+      "addr:street": "Oudezijds Armsteeg",
+      "fee": "no",
+      "name": "Het Majoor Bosshardthuis",
+      "source": "BAG",
+      "source:date": "2025-10-19",
+      "tourism": "museum",
+      "website": "https://www.majoorbosshardthuis.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

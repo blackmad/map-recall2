@@ -1,0 +1,262 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171064",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 22A",
+    "Nieuwezijds Voorburgwal 22B",
+    "Nieuwezijds Voorburgwal 22C",
+    "Nieuwezijds Voorburgwal 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 3D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000816895"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 22A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001020646"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 22B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010001020647"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 22C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001020648"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 22D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001020649"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3678787471,
+     "lngLat": [
+      4.8945261,
+      52.3771345
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3C",
+      "addr:postcode": "1012SP",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-27",
+      "cuisine": "burger;steak_house",
+      "name": "Toro Dorado",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171041",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 20A",
+    "Nieuwezijds Voorburgwal 20B",
+    "Nieuwezijds Voorburgwal 20C",
+    "Nieuwezijds Voorburgwal 20D",
+    "Nieuwezijds Voorburgwal 20E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 20A",
+     "use": "winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001164154"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 20B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001164155"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 20C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001164257"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 20D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001164258"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 20E",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001164259"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12077123315,
+     "lngLat": [
+      4.8946373,
+      52.3771362
+     ],
+     "tags": {
+      "check_date": "2024-07-27",
+      "name": "Souvenier Supermarket",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171062",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 18A",
+    "Nieuwezijds Voorburgwal 18B",
+    "Nieuwezijds Voorburgwal 18C",
+    "Nieuwezijds Voorburgwal 18D",
+    "Nieuwezijds Voorburgwal 18E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 18A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001170123"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 18B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001170124"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 18C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001170125"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 18D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001170126"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 18E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 183,
+     "bagId": "0363010001170127"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039032893,
+     "lngLat": [
+      4.894641,
+      52.3772031
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3B",
+      "addr:postcode": "1012SP",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-27",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Sapore Italiano",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.saporeitaliano.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180289",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 16-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000943632"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180290",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 14",
+    "Nieuwezijds Voorburgwal 14A",
+    "Nieuwezijds Voorburgwal 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 14",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000758383"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 14A",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010012106860"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 14B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012106861"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180293",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 12"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

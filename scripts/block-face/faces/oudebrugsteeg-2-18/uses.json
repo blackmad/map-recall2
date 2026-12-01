@@ -1,0 +1,426 @@
+{
+ "street": "Oudebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172031",
+   "addresses": [
+    "Oudebrugsteeg 16C",
+    "Oudebrugsteeg 16A",
+    "Oudebrugsteeg 16B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 16C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 282,
+     "bagId": "0363010003701509"
+    },
+    {
+     "address": "Oudebrugsteeg 16A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003701510"
+    },
+    {
+     "address": "Oudebrugsteeg 16B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003701511"
+    },
+    {
+     "address": "Oudebrugsteeg 16B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 229,
+     "bagId": "0363010012080152"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 254039664,
+     "lngLat": [
+      4.8974337,
+      52.3754583
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "restaurant",
+      "name": "The Grasshopper",
+      "phone": "+31 20 626 1259",
+      "website": "https://www.thegrasshopper.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172032",
+   "addresses": [
+    "Oudebrugsteeg 12",
+    "Oudebrugsteeg 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000767291"
+    },
+    {
+     "address": "Oudebrugsteeg 12",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000767285"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283747,
+     "lngLat": [
+      4.8975716,
+      52.3753398
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "name": "Smart",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.erodepot.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    },
+    {
+     "type": "node",
+     "id": 2724283821,
+     "lngLat": [
+      4.8975274,
+      52.3753576
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "pub",
+      "facebook": "https://www.facebook.com/Caf%C3%A9-de-Deugniet-108835413940143/",
+      "name": "De Deugniet",
+      "operator": "Heffer",
+      "phone": "+31 20 620 4427",
+      "source": "BAG",
+      "source:date": "2017-12-31"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724283886,
+     "lngLat": [
+      4.8974776,
+      52.3753759
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "name": "Croissanterie",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2017-12-31"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178281",
+   "addresses": [
+    "Oudebrugsteeg 6",
+    "Oudebrugsteeg 8",
+    "Oudebrugsteeg 8B",
+    "Oudebrugsteeg 8A",
+    "Oudebrugsteeg 8C",
+    "Oudebrugsteeg 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000767280"
+    },
+    {
+     "address": "Oudebrugsteeg 8-1",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000767281"
+    },
+    {
+     "address": "Warmoesstraat 60-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000862031"
+    },
+    {
+     "address": "Oudebrugsteeg 18",
+     "use": "woonfunctie",
+     "areaM2": 356,
+     "bagId": "0363010000960136"
+    },
+    {
+     "address": "Oudebrugsteeg 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001172173"
+    },
+    {
+     "address": "Oudebrugsteeg 8-2",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001962993"
+    },
+    {
+     "address": "Oudebrugsteeg 8",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012590158"
+    },
+    {
+     "address": "Oudebrugsteeg 8B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012590160"
+    },
+    {
+     "address": "Oudebrugsteeg 8A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012590159"
+    },
+    {
+     "address": "Oudebrugsteeg 8C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012590161"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285937,
+     "lngLat": [
+      4.8976701,
+      52.3752903
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "cuisine": "kebab",
+      "drive_through": "no",
+      "name": "Kebab Corner",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268044762,
+     "lngLat": [
+      4.8975496,
+      52.3752436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012JN",
+      "addr:street": "Oudebrugsteeg",
+      "name": "The Happy Shop",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    },
+    {
+     "type": "node",
+     "id": 4268073889,
+     "lngLat": [
+      4.8976255,
+      52.3753285
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-H",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "restaurant",
+      "name": "Dal Pagliaccio",
+      "opening_hours": "Mo-Th 17:00-22:30; Fr-Su 12:00-22:30",
+      "phone": "+31 20 2051009",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.dalpagliaccio.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268073894,
+     "lngLat": [
+      4.8979309,
+      52.3752578
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1012JG",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "name": "Hot Or Not"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178621",
+   "addresses": [
+    "Oudebrugsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 4",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000945013"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285021,
+     "lngLat": [
+      4.8977421,
+      52.3752653
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Wok Inn",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178545",
+   "addresses": [
+    "Oudebrugsteeg 2",
+    "Oudebrugsteeg 2C",
+    "Oudebrugsteeg 2D",
+    "Oudebrugsteeg 2B",
+    "Oudebrugsteeg 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000767273"
+    },
+    {
+     "address": "Oudebrugsteeg 2C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012590153"
+    },
+    {
+     "address": "Oudebrugsteeg 2D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012590154"
+    },
+    {
+     "address": "Oudebrugsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012590152"
+    },
+    {
+     "address": "Oudebrugsteeg 2A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012590151"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284431,
+     "lngLat": [
+      4.8977853,
+      52.3752488
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "cuisine": "friture",
+      "drive_through": "no",
+      "name": "Vlaamse Friet",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

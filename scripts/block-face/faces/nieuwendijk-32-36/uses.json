@@ -1,0 +1,115 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180370",
+   "addresses": [
+    "Nieuwendijk 36",
+    "Nieuwendijk 36A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 36A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012072063"
+    },
+    {
+     "address": "Nieuwendijk 36-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000752146"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521930,
+     "lngLat": [
+      4.8954993,
+      52.3781264
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "name": "Amsterdam Super Market Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180369",
+   "addresses": [
+    "Nieuwendijk 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 34-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000752142"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179065",
+   "addresses": [
+    "Nieuwendijk 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 32-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000752137"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5934188988,
+     "lngLat": [
+      4.8954293,
+      52.3782008
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32-H",
+      "addr:postcode": "1012ML",
+      "addr:street": "Nieuwendijk",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Pat's Poffertjes",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:wheelchair": "limited",
+      "website": "https://patspoffertjes.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

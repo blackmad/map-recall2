@@ -1,0 +1,142 @@
+{
+ "street": "Sint Olofssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177882",
+   "addresses": [
+    "Sint Olofssteeg 6D",
+    "Sint Olofssteeg 6B",
+    "Sint Olofssteeg 6C",
+    "Sint Olofssteeg 6A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 25",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000751508"
+    },
+    {
+     "address": "Sint Olofssteeg 6D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001023853"
+    },
+    {
+     "address": "Sint Olofssteeg 6B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001030328"
+    },
+    {
+     "address": "Sint Olofssteeg 6C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001030329"
+    },
+    {
+     "address": "Sint Olofssteeg 6A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000751509"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317543,
+     "lngLat": [
+      4.9001354,
+      52.3758986
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "pub",
+      "name": "Café de Hartjes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177884",
+   "addresses": [
+    "Sint Olofssteeg 4A",
+    "Sint Olofssteeg 4B",
+    "Sint Olofssteeg 4C",
+    "Sint Olofssteeg 4D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofssteeg 4A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817824"
+    },
+    {
+     "address": "Sint Olofssteeg 4B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817825"
+    },
+    {
+     "address": "Sint Olofssteeg 4C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817826"
+    },
+    {
+     "address": "Sint Olofssteeg 4D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000817827"
+    },
+    {
+     "address": "Zeedijk 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000879139"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 534024927,
+     "lngLat": [
+      4.9003401,
+      52.3759804
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012AX",
+      "addr:street": "Zeedijk",
+      "amenity": "cafe",
+      "name": "De Kletskop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

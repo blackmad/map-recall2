@@ -1,0 +1,314 @@
+{
+ "street": "Nieuwebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178063",
+   "addresses": [
+    "Nieuwebrugsteeg 30A",
+    "Nieuwebrugsteeg 30B",
+    "Nieuwebrugsteeg 30C",
+    "Nieuwebrugsteeg 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001009196"
+    },
+    {
+     "address": "Nieuwebrugsteeg 30A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001009197"
+    },
+    {
+     "address": "Nieuwebrugsteeg 30B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001009198"
+    },
+    {
+     "address": "Nieuwebrugsteeg 30C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001009199"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317533,
+     "lngLat": [
+      4.9000658,
+      52.3759531
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "cafe",
+      "name": "Mister Meatball",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 4866685846,
+     "lngLat": [
+      4.8999893,
+      52.3758978
+     ],
+     "tags": {
+      "amenity": "bar",
+      "karaoke": "yes",
+      "name": "The End"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13681743001,
+     "lngLat": [
+      4.9000544,
+      52.3759622
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012AG",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "fast_food",
+      "check_date": "2026-03-26",
+      "cuisine": "vietnamese",
+      "name": "Banh Mi King",
+      "website": "https://banhmiking.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178051",
+   "addresses": [
+    "Nieuwebrugsteeg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 28",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000751511"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317546,
+     "lngLat": [
+      4.8998852,
+      52.3759515
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1012AH",
+      "addr:street": "Nieuwebrugsteeg",
+      "name": "Tattoo Peter",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178050",
+   "addresses": [
+    "Nieuwebrugsteeg 26",
+    "Nieuwebrugsteeg 26A",
+    "Nieuwebrugsteeg 26B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 26A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012149325"
+    },
+    {
+     "address": "Nieuwebrugsteeg 26B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012149326"
+    },
+    {
+     "address": "Nieuwebrugsteeg 26-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012167215"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317544,
+     "lngLat": [
+      4.8998543,
+      52.3760011
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26-H",
+      "addr:postcode": "1012AH",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "bar",
+      "karaoke": "only",
+      "name": "KTV Bar",
+      "source": "BAG",
+      "source:date": "2022-01-05",
+      "website": "https://ktv-bar.business.site"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178055",
+   "addresses": [
+    "Nieuwebrugsteeg 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000751506"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317541,
+     "lngLat": [
+      4.8997961,
+      52.376041
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012AH",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "bar",
+      "name": "Funny People",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724317542,
+     "lngLat": [
+      4.8997948,
+      52.3760489
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1012AH",
+      "addr:street": "Nieuwebrugsteeg",
+      "amenity": "restaurant",
+      "check_date": "2026-02-17",
+      "contact:facebook": "omelegg",
+      "contact:instagram": "omelegg",
+      "cuisine": "egg",
+      "diet:vegetarian": "yes",
+      "internet_access": "wlan",
+      "name": "Omelegg",
+      "note": "Now serves all day, not just breakfast.",
+      "opening_hours": "Mo-Fr 07:00-16:00; Sa-Su 08:00-16:00",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 233 2406",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "website": "https://omelegg.com",
+      "website:menu": "https://omelegg.com/best-breakfast-fruhstuck-lunch-menu-amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178054",
+   "addresses": [
+    "Nieuwebrugsteeg 18",
+    "Nieuwebrugsteeg 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwebrugsteeg 18",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000751500"
+    },
+    {
+     "address": "Nieuwebrugsteeg 20",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000975170"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685844,
+     "lngLat": [
+      4.8997141,
+      52.376114
+     ],
+     "tags": {
+      "name": "Massage Centrum",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

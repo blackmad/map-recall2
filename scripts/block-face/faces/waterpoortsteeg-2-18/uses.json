@@ -1,0 +1,180 @@
+{
+ "street": "Waterpoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182639",
+   "addresses": [
+    "Waterpoortsteeg 4",
+    "Waterpoortsteeg 6",
+    "Waterpoortsteeg 8",
+    "Waterpoortsteeg 10",
+    "Waterpoortsteeg 12",
+    "Waterpoortsteeg 14",
+    "Waterpoortsteeg 16",
+    "Waterpoortsteeg 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 57",
+     "use": "winkelfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000879270"
+    },
+    {
+     "address": "Waterpoortsteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000936751"
+    },
+    {
+     "address": "Waterpoortsteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000936752"
+    },
+    {
+     "address": "Waterpoortsteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000936754"
+    },
+    {
+     "address": "Waterpoortsteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000936755"
+    },
+    {
+     "address": "Waterpoortsteeg 14",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000936756"
+    },
+    {
+     "address": "Waterpoortsteeg 16",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000936757"
+    },
+    {
+     "address": "Waterpoortsteeg 8",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000936753"
+    },
+    {
+     "address": "Waterpoortsteeg 18",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000936758"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662878,
+     "lngLat": [
+      4.9010753,
+      52.3749859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57",
+      "addr:postcode": "1012AS",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "branch": "Amsterdam",
+      "cuisine": "chinese;bubble_tea",
+      "name": "Hot&Hot Hotpot",
+      "phone": "+31 20 221 2245",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://hotandhot.eu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182714",
+   "addresses": [
+    "Waterpoortsteeg 2B",
+    "Waterpoortsteeg 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 55",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000879246"
+    },
+    {
+     "address": "Waterpoortsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012155043"
+    },
+    {
+     "address": "Waterpoortsteeg 2A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012155042"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1174575275,
+     "lngLat": [
+      4.9011141,
+      52.3750398
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1012AS",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "name": "Maria",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724334677,
+     "lngLat": [
+      4.901128,
+      52.3751118
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1012AR",
+      "addr:street": "Zeedijk",
+      "name": "Ivanas Souvenirs",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

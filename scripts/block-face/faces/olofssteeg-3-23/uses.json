@@ -1,0 +1,150 @@
+{
+ "street": "Sint Olofssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171649",
+   "addresses": [
+    "Sint Olofssteeg 3",
+    "Sint Olofssteeg 5",
+    "Sint Olofssteeg 7",
+    "Sint Olofssteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 12",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000700292"
+    },
+    {
+     "address": "Sint Olofssteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000700317"
+    },
+    {
+     "address": "Sint Olofssteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000700318"
+    },
+    {
+     "address": "Sint Olofssteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000700319"
+    },
+    {
+     "address": "Sint Olofssteeg 9",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000700320"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724317306,
+     "lngLat": [
+      4.900444,
+      52.3758819
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012AX",
+      "addr:street": "Zeedijk",
+      "amenity": "bar",
+      "cocktails": "yes",
+      "name": "Dutch Courage",
+      "opening_hours": "Su-Th 17:00-01:00, Fr,Sa 15:00-03:00",
+      "website": "https://www.dutchcouragecocktails.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171579",
+   "addresses": [
+    "Sint Olofssteeg 11",
+    "Sint Olofssteeg 13",
+    "Sint Olofssteeg 15",
+    "Sint Olofssteeg 17",
+    "Sint Olofssteeg 19",
+    "Sint Olofssteeg 21",
+    "Sint Olofssteeg 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Olofssteeg 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000708282"
+    },
+    {
+     "address": "Sint Olofssteeg 13",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000708309"
+    },
+    {
+     "address": "Sint Olofssteeg 15",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000708310"
+    },
+    {
+     "address": "Sint Olofssteeg 17",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000708311"
+    },
+    {
+     "address": "Sint Olofssteeg 19",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000708312"
+    },
+    {
+     "address": "Sint Olofssteeg 21",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000708313"
+    },
+    {
+     "address": "Sint Olofssteeg 23",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000708314"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 534025075,
+     "lngLat": [
+      4.9002791,
+      52.3757889
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "De Haven van Texel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

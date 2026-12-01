@@ -1,0 +1,353 @@
+{
+ "street": "Prins Hendrikkade",
+ "seed": "0363100012179618",
+ "members": [
+  "0363100012179073",
+  "0363100012179618"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179073 (face continues: 178492 170970 170972 178493 170973 170971 170975 170968 170969 179072)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012179618 (face continues: 179074 179615 179617)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012178499",
+   "reason": "no frontage on Prins Hendrikkade: No footprint edge faces Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178501",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012178498"
+  },
+  {
+   "pandId": "0363100012178504",
+   "reason": "frontage 92.1 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012165098",
+   "reason": "frontage 45.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012165099",
+   "reason": "frontage 70.1 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012165100",
+   "reason": "frontage 61.6 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012165101",
+   "reason": "frontage 65.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012170967",
+   "reason": "frontage 62.1 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012170974",
+   "reason": "frontage 50.6 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012171118",
+   "reason": "frontage 66.2 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012171119",
+   "reason": "no frontage on Prins Hendrikkade: No footprint edge faces Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012171120",
+   "reason": "frontage 60.0 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012171137",
+   "reason": "no frontage on Prins Hendrikkade: No footprint edge faces Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012171138",
+   "reason": "frontage 41.9 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012171139",
+   "reason": "frontage 37.3 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178167",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012178169"
+  },
+  {
+   "pandId": "0363100012178169",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012178170"
+  },
+  {
+   "pandId": "0363100012178170",
+   "reason": "no frontage on Prins Hendrikkade: No footprint edge faces Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178423",
+   "reason": "frontage 56.3 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178485",
+   "reason": "frontage 45.4 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178486",
+   "reason": "frontage 41.4 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178491",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012178492"
+  },
+  {
+   "pandId": "0363100012178503",
+   "reason": "frontage 57.5 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179059",
+   "reason": "frontage 49.1 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179060",
+   "reason": "frontage 54.6 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179063",
+   "reason": "frontage 74.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179064",
+   "reason": "frontage 55.2 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179065",
+   "reason": "frontage 78.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179067",
+   "reason": "frontage 45.2 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179068",
+   "reason": "frontage 48.3 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179069",
+   "reason": "frontage 44.8 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179070",
+   "reason": "frontage 42.8 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179075",
+   "reason": "frontage 43.8 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179076",
+   "reason": "frontage 43.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179077",
+   "reason": "frontage 37.9 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179078",
+   "reason": "frontage 31.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179081",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179080"
+  },
+  {
+   "pandId": "0363100012179082",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179080"
+  },
+  {
+   "pandId": "0363100012179144",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012178170"
+  },
+  {
+   "pandId": "0363100012179406",
+   "reason": "frontage 70.3 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179483",
+   "reason": "frontage 34.6 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179487",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012171137"
+  },
+  {
+   "pandId": "0363100012179490",
+   "reason": "frontage 34.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179561",
+   "reason": "frontage 32.9 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179602",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179619"
+  },
+  {
+   "pandId": "0363100012179603",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179602"
+  },
+  {
+   "pandId": "0363100012179604",
+   "reason": "no frontage on Prins Hendrikkade: No footprint edge faces Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179605",
+   "reason": "frontage 42.3 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179606",
+   "reason": "frontage 30.6 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179607",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179602"
+  },
+  {
+   "pandId": "0363100012179608",
+   "reason": "frontage 36.4 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179609",
+   "reason": "frontage 34.4 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179610",
+   "reason": "frontage 43.1 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179611",
+   "reason": "frontage 51.6 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012179616",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179617"
+  },
+  {
+   "pandId": "0363100012179620",
+   "reason": "sightline to Prins Hendrikkade crosses 0363100012179080"
+  },
+  {
+   "pandId": "0363100012180365",
+   "reason": "frontage 81.9 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180366",
+   "reason": "frontage 94.0 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180367",
+   "reason": "frontage 82.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180368",
+   "reason": "frontage 83.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180369",
+   "reason": "frontage 79.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180370",
+   "reason": "frontage 80.8 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180373",
+   "reason": "frontage 59.9 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180374",
+   "reason": "frontage 62.7 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180375",
+   "reason": "frontage 84.5 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180376",
+   "reason": "frontage 76.0 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012180377",
+   "reason": "frontage 74.8 m from Prins Hendrikkade"
+  },
+  {
+   "pandId": "0363100012178498",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178497",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179080",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179619",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179073",
+   "alongM": -10.59,
+   "widthM": 6.95,
+   "eavesM": 13.64,
+   "roofMaxM": 17.67,
+   "storeys3dbag": 0,
+   "builtYear": 1697,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179618",
+   "alongM": 0,
+   "widthM": 14.22,
+   "eavesM": 13.02,
+   "roofMaxM": 16.96,
+   "storeys3dbag": 4,
+   "builtYear": 1738,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "street": "Spinhuissteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178651",
+   "addresses": [
+    "Spinhuissteeg 3C",
+    "Spinhuissteeg 3A",
+    "Spinhuissteeg 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dwars Spinhuissteeg 7",
+     "use": "kantoorfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000943733"
+    },
+    {
+     "address": "Spinhuissteeg 3C",
+     "use": "kantoorfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012115494"
+    },
+    {
+     "address": "Spinhuissteeg 3A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000781327"
+    },
+    {
+     "address": "Spinhuissteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000781328"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178652",
+   "addresses": [
+    "Spinhuissteeg 5A",
+    "Spinhuissteeg 5C",
+    "Spinhuissteeg 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinhuissteeg 5A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000791053"
+    },
+    {
+     "address": "Spinhuissteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000801767"
+    },
+    {
+     "address": "Dwars Spinhuissteeg 5",
+     "use": "kantoorfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000943732"
+    },
+    {
+     "address": "Spinhuissteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000801766"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171182",
+   "addresses": [
+    "Spinhuissteeg 7A",
+    "Spinhuissteeg 7B",
+    "Spinhuissteeg 9A",
+    "Spinhuissteeg 9B",
+    "Spinhuissteeg 11",
+    "Spinhuissteeg 13",
+    "Spinhuissteeg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spinhuissteeg 13",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000951425"
+    },
+    {
+     "address": "Spinhuissteeg 15",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000951426"
+    },
+    {
+     "address": "Spinhuissteeg 7A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000951645"
+    },
+    {
+     "address": "Spinhuissteeg 7B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000951646"
+    },
+    {
+     "address": "Spinhuissteeg 9A",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000951647"
+    },
+    {
+     "address": "Spinhuissteeg 9B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000951648"
+    },
+    {
+     "address": "Spinhuissteeg 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000951649"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

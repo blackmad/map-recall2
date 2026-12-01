@@ -1,0 +1,381 @@
+{
+ "street": "Oude Doelenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178828",
+   "addresses": [
+    "Oude Doelenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 20",
+     "use": "winkelfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000766654"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249682,
+     "lngLat": [
+      4.8966302,
+      52.3714982
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "name": "Sensi Seeds Cornershop",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "shop": "growshop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://sensiseeds.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178826",
+   "addresses": [
+    "Oude Doelenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 18",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000766653"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249427,
+     "lngLat": [
+      4.896586,
+      52.371516
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "name": "Ter",
+      "phone": "+31 20 774 6829",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.ter-steakhouse.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178830",
+   "addresses": [
+    "Oude Doelenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 16",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000766652"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249374,
+     "lngLat": [
+      4.8965417,
+      52.3715338
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "name": "Sharp Gear",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178829",
+   "addresses": [
+    "Oude Doelenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 14",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000766651"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249322,
+     "lngLat": [
+      4.8965147,
+      52.3715512
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "name": "SH Suprmarkt",
+      "opening_hours": "Mo-Tu,Th-Fr,Su 10:00-20:00; We 09:30-20:00; Sa 08:00-20:00",
+      "phone": "+31 20 623 0272",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178827",
+   "addresses": [
+    "Oude Doelenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000766647"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212704749,
+     "lngLat": [
+      4.8964613,
+      52.3715761
+     ],
+     "tags": {
+      "shop": "convenience",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178824",
+   "addresses": [
+    "Oude Doelenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 10",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000766645"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249245,
+     "lngLat": [
+      4.8963943,
+      52.3715871
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "name": "Christine le Duc",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178755",
+   "addresses": [
+    "Oude Doelenstraat 6",
+    "Oude Doelenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000976438"
+    },
+    {
+     "address": "Oude Doelenstraat 8",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000968507"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212704746,
+     "lngLat": [
+      4.8963359,
+      52.3716227
+     ],
+     "tags": {
+      "name": "Vape4life",
+      "shop": "e-cigarette",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178754",
+   "addresses": [
+    "Oude Doelenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000766633"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724250224,
+     "lngLat": [
+      4.8962607,
+      52.3716569
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "amenity": "fast_food",
+      "branch": "Amsterdam Oudedoelenstraat",
+      "brand": "Wok To Go",
+      "brand:website": "https://www.woktogo.nl",
+      "brand:wikidata": "Q125169083",
+      "cuisine": "asian",
+      "name": "Wok To Go",
+      "opening_hours": "Mo-Su 11:30-02:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.woktogo.nl/nl/restaurants/oudedoelenstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178753",
+   "addresses": [
+    "Oude Doelenstraat 2",
+    "Oude Doelenstraat 2A",
+    "Oude Doelenstraat 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000762455"
+    },
+    {
+     "address": "Oude Doelenstraat 2A",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012138526"
+    },
+    {
+     "address": "Oude Doelenstraat 2B",
+     "use": "kantoorfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012138527"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724249593,
+     "lngLat": [
+      4.8961752,
+      52.3716816
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "name": "Amsterdam Duck Store",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.amsterdamduckstore.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

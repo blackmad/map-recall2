@@ -1,0 +1,833 @@
+{
+ "street": "Lange Niezel",
+ "seed": "0363100012178287",
+ "members": [
+  "0363100012178819",
+  "0363100012178287",
+  "0363100012178288",
+  "0363100012178286",
+  "0363100012178534",
+  "0363100012178550",
+  "0363100012178619",
+  "0363100012178358",
+  "0363100012178285",
+  "0363100012178620",
+  "0363100012171331",
+  "0363100012171498",
+  "0363100012178019",
+  "0363100012178018"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012178018 (face continues: 178039)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 55.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012165089",
+   "reason": "sightline to Lange Niezel crosses 0363100012178284"
+  },
+  {
+   "pandId": "0363100012165090",
+   "reason": "sightline to Lange Niezel crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012165091",
+   "reason": "frontage 30.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012165092",
+   "reason": "frontage 50.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012165093",
+   "reason": "frontage 109.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012165094",
+   "reason": "frontage 103.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171325",
+   "reason": "sightline to Lange Niezel crosses 0363100012171326"
+  },
+  {
+   "pandId": "0363100012171326",
+   "reason": "sightline to Lange Niezel crosses 0363100012171327"
+  },
+  {
+   "pandId": "0363100012171327",
+   "reason": "sightline to Lange Niezel crosses 0363100012171425"
+  },
+  {
+   "pandId": "0363100012171329",
+   "reason": "sightline to Lange Niezel crosses 0363100012171330"
+  },
+  {
+   "pandId": "0363100012171333",
+   "reason": "sightline to Lange Niezel crosses 0363100012178549"
+  },
+  {
+   "pandId": "0363100012171334",
+   "reason": "frontage 67.7 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171335",
+   "reason": "sightline to Lange Niezel crosses 0363100012178285"
+  },
+  {
+   "pandId": "0363100012171336",
+   "reason": "frontage 36.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171337",
+   "reason": "frontage 62.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171338",
+   "reason": "frontage 62.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171339",
+   "reason": "frontage 66.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171421",
+   "reason": "frontage 95.7 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171500",
+   "reason": "sightline to Lange Niezel crosses 0363100012178620"
+  },
+  {
+   "pandId": "0363100012171501",
+   "reason": "sightline to Lange Niezel crosses 0363100012171500"
+  },
+  {
+   "pandId": "0363100012171502",
+   "reason": "frontage 37.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171504",
+   "reason": "frontage 71.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171577",
+   "reason": "frontage 87.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171961",
+   "reason": "frontage 83.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171962",
+   "reason": "frontage 89.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171963",
+   "reason": "frontage 69.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171964",
+   "reason": "frontage 65.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171967",
+   "reason": "frontage 57.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171968",
+   "reason": "frontage 48.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172022",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172023",
+   "reason": "frontage 36.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172024",
+   "reason": "frontage 34.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172026",
+   "reason": "frontage 35.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172027",
+   "reason": "frontage 48.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172028",
+   "reason": "frontage 60.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172029",
+   "reason": "frontage 43.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172030",
+   "reason": "sightline to Lange Niezel crosses 0363100012178548"
+  },
+  {
+   "pandId": "0363100012172031",
+   "reason": "frontage 37.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172032",
+   "reason": "frontage 31.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172033",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172034",
+   "reason": "frontage 42.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172035",
+   "reason": "frontage 48.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172036",
+   "reason": "frontage 36.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012172037",
+   "reason": "frontage 53.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177723",
+   "reason": "frontage 100.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177724",
+   "reason": "frontage 105.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177725",
+   "reason": "frontage 102.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177726",
+   "reason": "frontage 100.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177727",
+   "reason": "frontage 85.7 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177728",
+   "reason": "frontage 91.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177730",
+   "reason": "frontage 103.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177731",
+   "reason": "frontage 92.7 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177734",
+   "reason": "frontage 107.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177739",
+   "reason": "frontage 101.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177741",
+   "reason": "frontage 80.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177743",
+   "reason": "frontage 93.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177744",
+   "reason": "frontage 97.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "frontage 32.7 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177968",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177975",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177980",
+   "reason": "frontage 38.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177981",
+   "reason": "frontage 36.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177982",
+   "reason": "frontage 34.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012177996",
+   "reason": "frontage 33.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178015",
+   "reason": "sightline to Lange Niezel crosses 0363100012171331"
+  },
+  {
+   "pandId": "0363100012178016",
+   "reason": "sightline to Lange Niezel crosses 0363100012178019"
+  },
+  {
+   "pandId": "0363100012178017",
+   "reason": "sightline to Lange Niezel crosses 0363100012178016"
+  },
+  {
+   "pandId": "0363100012178020",
+   "reason": "sightline to Lange Niezel crosses 0363100012171498"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "sightline to Lange Niezel crosses 0363100012171498"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "frontage 51.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178029",
+   "reason": "frontage 65.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178030",
+   "reason": "frontage 37.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178031",
+   "reason": "frontage 37.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178032",
+   "reason": "frontage 37.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178033",
+   "reason": "frontage 44.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "frontage 50.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178036",
+   "reason": "sightline to Lange Niezel crosses 0363100012178039"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "frontage 37.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178041",
+   "reason": "frontage 52.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178044",
+   "reason": "frontage 106.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178061",
+   "reason": "frontage 124.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178062",
+   "reason": "frontage 128.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178066",
+   "reason": "frontage 92.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178067",
+   "reason": "frontage 99.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178068",
+   "reason": "frontage 88.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178069",
+   "reason": "frontage 106.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178070",
+   "reason": "frontage 88.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178274",
+   "reason": "sightline to Lange Niezel crosses 0363100012171325"
+  },
+  {
+   "pandId": "0363100012178275",
+   "reason": "sightline to Lange Niezel crosses 0363100012171330"
+  },
+  {
+   "pandId": "0363100012178276",
+   "reason": "frontage 30.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178277",
+   "reason": "frontage 31.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178278",
+   "reason": "frontage 41.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178279",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178280",
+   "reason": "sightline to Lange Niezel crosses 0363100012178537"
+  },
+  {
+   "pandId": "0363100012178282",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178354",
+   "reason": "sightline to Lange Niezel crosses 0363100012178355"
+  },
+  {
+   "pandId": "0363100012178355",
+   "reason": "sightline to Lange Niezel crosses 0363100012178356"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "frontage 45.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178471",
+   "reason": "frontage 49.2 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178472",
+   "reason": "frontage 41.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178473",
+   "reason": "frontage 53.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178474",
+   "reason": "frontage 84.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178478",
+   "reason": "frontage 64.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178479",
+   "reason": "frontage 59.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178480",
+   "reason": "frontage 59.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178481",
+   "reason": "frontage 47.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178535",
+   "reason": "sightline to Lange Niezel crosses 0363100012178280"
+  },
+  {
+   "pandId": "0363100012178538",
+   "reason": "sightline to Lange Niezel crosses 0363100012178540"
+  },
+  {
+   "pandId": "0363100012178539",
+   "reason": "sightline to Lange Niezel crosses 0363100012178538"
+  },
+  {
+   "pandId": "0363100012178540",
+   "reason": "sightline to Lange Niezel crosses 0363100012178281"
+  },
+  {
+   "pandId": "0363100012178541",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178542",
+   "reason": "sightline to Lange Niezel crosses 0363100012178281"
+  },
+  {
+   "pandId": "0363100012178543",
+   "reason": "sightline to Lange Niezel crosses 0363100012178819"
+  },
+  {
+   "pandId": "0363100012178544",
+   "reason": "sightline to Lange Niezel crosses 0363100012178287"
+  },
+  {
+   "pandId": "0363100012178545",
+   "reason": "sightline to Lange Niezel crosses 0363100012178281"
+  },
+  {
+   "pandId": "0363100012178546",
+   "reason": "sightline to Lange Niezel crosses 0363100012178543"
+  },
+  {
+   "pandId": "0363100012178547",
+   "reason": "sightline to Lange Niezel crosses 0363100012178287"
+  },
+  {
+   "pandId": "0363100012178548",
+   "reason": "sightline to Lange Niezel crosses 0363100012178282"
+  },
+  {
+   "pandId": "0363100012178621",
+   "reason": "sightline to Lange Niezel crosses 0363100012178281"
+  },
+  {
+   "pandId": "0363100012178622",
+   "reason": "no frontage on Lange Niezel: No footprint edge faces Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178809",
+   "reason": "frontage 38.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178810",
+   "reason": "frontage 32.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178811",
+   "reason": "frontage 44.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178812",
+   "reason": "sightline to Lange Niezel crosses 0363100012178286"
+  },
+  {
+   "pandId": "0363100012178813",
+   "reason": "sightline to Lange Niezel crosses 0363100012178287"
+  },
+  {
+   "pandId": "0363100012178814",
+   "reason": "frontage 36.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178815",
+   "reason": "frontage 35.8 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178816",
+   "reason": "frontage 40.0 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178817",
+   "reason": "sightline to Lange Niezel crosses 0363100012178286"
+  },
+  {
+   "pandId": "0363100012178818",
+   "reason": "sightline to Lange Niezel crosses 0363100012178619"
+  },
+  {
+   "pandId": "0363100012178888",
+   "reason": "frontage 89.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178889",
+   "reason": "frontage 82.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178890",
+   "reason": "frontage 71.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178891",
+   "reason": "frontage 80.6 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012178892",
+   "reason": "frontage 76.1 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012238724",
+   "reason": "frontage 87.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012239839",
+   "reason": "frontage 63.7 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012248843",
+   "reason": "frontage 96.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012249040",
+   "reason": "frontage 47.9 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012252170",
+   "reason": "frontage 95.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012252174",
+   "reason": "frontage 77.4 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012253729",
+   "reason": "frontage 101.3 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012570731",
+   "reason": "frontage 106.5 m from Lange Niezel"
+  },
+  {
+   "pandId": "0363100012171328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171332",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171425",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178284",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178356",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178549",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178623",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178808",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178819",
+   "alongM": -7.51,
+   "widthM": 9.81,
+   "eavesM": 12.17,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 5,
+   "builtYear": 1772,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178287",
+   "alongM": 0,
+   "widthM": 5.22,
+   "eavesM": 10.8,
+   "roofMaxM": 13.92,
+   "storeys3dbag": 5,
+   "builtYear": 1780,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178288",
+   "alongM": 4.69,
+   "widthM": 4.17,
+   "eavesM": 8.26,
+   "roofMaxM": 10.86,
+   "storeys3dbag": 3,
+   "builtYear": 1874,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178286",
+   "alongM": 9.35,
+   "widthM": 5.11,
+   "eavesM": 9.31,
+   "roofMaxM": 12.21,
+   "storeys3dbag": 4,
+   "builtYear": 1821,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178534",
+   "alongM": 14.31,
+   "widthM": 4.81,
+   "eavesM": 10.13,
+   "roofMaxM": 13.44,
+   "storeys3dbag": 4,
+   "builtYear": 1735,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178550",
+   "alongM": 19.21,
+   "widthM": 5.01,
+   "eavesM": 11,
+   "roofMaxM": 12.35,
+   "storeys3dbag": 4,
+   "builtYear": 1770,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178619",
+   "alongM": 24.11,
+   "widthM": 4.79,
+   "eavesM": 9.02,
+   "roofMaxM": 11.98,
+   "storeys3dbag": 4,
+   "builtYear": 1994,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178358",
+   "alongM": 29.08,
+   "widthM": 5.06,
+   "eavesM": 10.03,
+   "roofMaxM": 12.96,
+   "storeys3dbag": 4,
+   "builtYear": 1717,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178285",
+   "alongM": 35.06,
+   "widthM": 6.91,
+   "eavesM": 10.17,
+   "roofMaxM": 14.66,
+   "storeys3dbag": 4,
+   "builtYear": 1873,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178620",
+   "alongM": 42.35,
+   "widthM": 7.69,
+   "eavesM": 8.74,
+   "roofMaxM": 12.21,
+   "storeys3dbag": 4,
+   "builtYear": 1838,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171331",
+   "alongM": 48.27,
+   "widthM": 4.15,
+   "eavesM": 10.72,
+   "roofMaxM": 12.94,
+   "storeys3dbag": 4,
+   "builtYear": 1823,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171498",
+   "alongM": 53.16,
+   "widthM": 5.62,
+   "eavesM": 10.69,
+   "roofMaxM": 14.13,
+   "storeys3dbag": 4,
+   "builtYear": 1752,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178019",
+   "alongM": 58.88,
+   "widthM": 5.83,
+   "eavesM": 13.67,
+   "roofMaxM": 17.89,
+   "storeys3dbag": 5,
+   "builtYear": 1771,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178018",
+   "alongM": 64.55,
+   "widthM": 5.52,
+   "eavesM": 13.12,
+   "roofMaxM": 13.3,
+   "storeys3dbag": 4,
+   "builtYear": 1773,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

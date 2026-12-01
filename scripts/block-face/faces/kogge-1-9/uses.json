@@ -1,0 +1,405 @@
+{
+ "street": "Koggestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171034",
+   "addresses": [
+    "Koggestraat 1A",
+    "Koggestraat 1C",
+    "Koggestraat 1D",
+    "Koggestraat 1E",
+    "Koggestraat 1F",
+    "Koggestraat 1G",
+    "Koggestraat 1H",
+    "Koggestraat 1K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koggestraat 1A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000949372"
+    },
+    {
+     "address": "Koggestraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000949374"
+    },
+    {
+     "address": "Koggestraat 1E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000949375"
+    },
+    {
+     "address": "Koggestraat 1F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000949376"
+    },
+    {
+     "address": "Koggestraat 1G",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000949377"
+    },
+    {
+     "address": "Koggestraat 1H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000949378"
+    },
+    {
+     "address": "Koggestraat 1K",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000949379"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521351,
+     "lngLat": [
+      4.8937331,
+      52.3774814
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1K",
+      "addr:postcode": "1012TA",
+      "addr:street": "Koggestraat",
+      "amenity": "restaurant",
+      "check_date": "2022-10-10",
+      "cuisine": "italian",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "name": "Il Pacioccone",
+      "opening_hours": "Mo,We-Su 17:00-23:00; Tu off",
+      "outdoor_seating": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 341 9099",
+      "source": "BAG;survey",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179348",
+   "addresses": [
+    "Koggestraat 3A",
+    "Koggestraat 3C",
+    "Koggestraat 3B",
+    "Koggestraat 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koggestraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000952616"
+    },
+    {
+     "address": "Koggestraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000952617"
+    },
+    {
+     "address": "Koggestraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000952618"
+    },
+    {
+     "address": "Koggestraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000952619"
+    },
+    {
+     "address": "Teerketelsteeg 2B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952620"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179347",
+   "addresses": [
+    "Koggestraat 5A",
+    "Koggestraat 5B",
+    "Koggestraat 5C",
+    "Koggestraat 5E",
+    "Koggestraat 5F",
+    "Koggestraat 5G",
+    "Koggestraat 5H",
+    "Koggestraat 5K",
+    "Koggestraat 5L",
+    "Koggestraat 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koggestraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000783711"
+    },
+    {
+     "address": "Koggestraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000783743"
+    },
+    {
+     "address": "Koggestraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000783744"
+    },
+    {
+     "address": "Koggestraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000783868"
+    },
+    {
+     "address": "Koggestraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000783898"
+    },
+    {
+     "address": "Koggestraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000783899"
+    },
+    {
+     "address": "Koggestraat 5H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000783992"
+    },
+    {
+     "address": "Koggestraat 5K",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000784023"
+    },
+    {
+     "address": "Koggestraat 5L",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000784147"
+    },
+    {
+     "address": "Koggestraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000783774"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171036",
+   "addresses": [
+    "Koggestraat 7A",
+    "Koggestraat 7B",
+    "Koggestraat 7C",
+    "Koggestraat 7D",
+    "Koggestraat 7E",
+    "Koggestraat 7F",
+    "Koggestraat 7G",
+    "Koggestraat 7H",
+    "Koggestraat 7K",
+    "Koggestraat 7L",
+    "Koggestraat 9A",
+    "Koggestraat 9B",
+    "Koggestraat 9C",
+    "Koggestraat 9D",
+    "Koggestraat 9E",
+    "Koggestraat 9F",
+    "Koggestraat 9G",
+    "Koggestraat 9H",
+    "Koggestraat 9K",
+    "Koggestraat 9L",
+    "Koggestraat 9M",
+    "Koggestraat 9N",
+    "Koggestraat 9P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koggestraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000708771"
+    },
+    {
+     "address": "Koggestraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000708772"
+    },
+    {
+     "address": "Koggestraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000708773"
+    },
+    {
+     "address": "Koggestraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000708774"
+    },
+    {
+     "address": "Koggestraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000708775"
+    },
+    {
+     "address": "Koggestraat 7F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000708776"
+    },
+    {
+     "address": "Koggestraat 7G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000708777"
+    },
+    {
+     "address": "Koggestraat 7H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000708780"
+    },
+    {
+     "address": "Koggestraat 7K",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000708781"
+    },
+    {
+     "address": "Koggestraat 7L",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000708782"
+    },
+    {
+     "address": "Koggestraat 9A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000708786"
+    },
+    {
+     "address": "Koggestraat 9B",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000708787"
+    },
+    {
+     "address": "Koggestraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000708788"
+    },
+    {
+     "address": "Koggestraat 9D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000708789"
+    },
+    {
+     "address": "Koggestraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000708790"
+    },
+    {
+     "address": "Koggestraat 9F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000708791"
+    },
+    {
+     "address": "Koggestraat 9G",
+     "use": "kantoorfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000708792"
+    },
+    {
+     "address": "Koggestraat 9H",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000708793"
+    },
+    {
+     "address": "Koggestraat 9K",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000708794"
+    },
+    {
+     "address": "Koggestraat 9L",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000708795"
+    },
+    {
+     "address": "Koggestraat 9M",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000708796"
+    },
+    {
+     "address": "Koggestraat 9N",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000708797"
+    },
+    {
+     "address": "Koggestraat 9P",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000708798"
+    },
+    {
+     "address": "Teerketelsteeg 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000825084"
+    },
+    {
+     "address": "Koggestraat 9A",
+     "use": "industriefunctie",
+     "areaM2": 234,
+     "bagId": "0363010012063305"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  }
+ ]
+}

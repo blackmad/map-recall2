@@ -1,0 +1,120 @@
+{
+ "street": "Heiligeweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176127",
+   "addresses": [
+    "Heiligeweg 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000977649"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038773,
+     "lngLat": [
+      4.8910473,
+      52.3678259
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-H",
+      "addr:postcode": "1012XR",
+      "addr:street": "Heiligeweg",
+      "email": "amsterdam@belicio.nl",
+      "name": "Belicio Cheats",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://belicio-cheats.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176128",
+   "addresses": [
+    "Heiligeweg 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 18",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000661128"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038580,
+     "lngLat": [
+      4.8911642,
+      52.3678803
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012XR",
+      "addr:street": "Heiligeweg",
+      "brand": "Seiko",
+      "brand:wikidata": "Q322601",
+      "name": "Seiko",
+      "shop": "watches",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 2724038690,
+     "lngLat": [
+      4.8910911,
+      52.367853
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012XR",
+      "addr:street": "Heiligeweg",
+      "amenity": "ice_cream",
+      "brand": "IJscuypje",
+      "brand:wikidata": "Q121742244",
+      "cuisine": "ice_cream",
+      "email": "info@ijscuypje.nl",
+      "name": "IJscuypje",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "phone": "+31 20 617 0039",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.ijscuypje.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

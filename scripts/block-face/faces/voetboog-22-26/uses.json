@@ -1,0 +1,140 @@
+{
+ "street": "Voetboogstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176060",
+   "addresses": [
+    "Voetboogstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heiligeweg 22",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000661132"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038773,
+     "lngLat": [
+      4.8910473,
+      52.3678259
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-H",
+      "addr:postcode": "1012XR",
+      "addr:street": "Heiligeweg",
+      "email": "amsterdam@belicio.nl",
+      "name": "Belicio Cheats",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://belicio-cheats.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176058",
+   "addresses": [
+    "Voetboogstraat 22",
+    "Voetboogstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Voetboogstraat 22-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000979818"
+    },
+    {
+     "address": "Voetboogstraat 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 136,
+     "bagId": "0363010012087310"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038797,
+     "lngLat": [
+      4.8908257,
+      52.3679144
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22-H",
+      "addr:postcode": "1012XL",
+      "addr:street": "Voetboogstraat",
+      "amenity": "cafe",
+      "brewery": "Grolsch",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Havelaar",
+      "outdoor_seating": "sidewalk",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://cafehavelaar.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724038841,
+     "lngLat": [
+      4.8909578,
+      52.3679513
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29A",
+      "addr:postcode": "1012XK",
+      "addr:street": "Voetboogstraat",
+      "craft": "tailor",
+      "name": "Kalver",
+      "shop": "dry_cleaning",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 5752469053,
+     "lngLat": [
+      4.8908398,
+      52.3679107
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Havelaar Café",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}
