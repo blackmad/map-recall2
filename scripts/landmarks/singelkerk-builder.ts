@@ -73,6 +73,23 @@ export function buildSingelkerk(_w:number,_d:number,b:BuildingTools){
  // The real stone rebus tablet is geometry only, with no painted invented lettering.
  box(.25,4.36,front+.18,1.05,.66,.11,'stone');add(new T.IcosahedronGeometry(.17,0),'stone',.25,4.65,front+.31);
  for(const x of [-3.25,3.75]){box(x,0,32.5,.17,.81,.17,'stone');add(new T.SphereGeometry(.11,6,4),'stone',x,.84,32.5);}
+ // The church's own 2.1 m Singel strip (BAG 0363100012171741 reaches the canal NW of 452: survey plane x 4.09-6.19, front
+ // z 31.51-31.56, eaves 11.06 SE rising to 14.06 NW). The survey shell drew it in the church's pale plaster, a pale slot
+ // between 452 and Singel 450 the photo does not have. Rectified data.amsterdam.nl fronts (CC BY 4.0; 2023-03-13
+ // TMX7316010203-002996_pano_0008_000020, 2025-01-09 b_20250109_1300_Track05_Sphere_00257, 50 px/m): a cream stucco
+ // ground storey to ~6.3 m with the round-arched gang door (1.4 m wide, ~2.8 m) under a tall fanlit window, a cream band,
+ // then brick carrying one window column in line with the stepped-gable neighbour's (7.3-9.5 m, 10.8-12.0 m; drawn 10.6-11.6 under the sloping strip eave).
+ // Lane landmark-r6-20261202.
+ {const zs=31.585,x0=4.10,x1=6.06,yA=11.06,yB=14.06,cx=5.36;
+  const wall=new T.Shape();wall.moveTo(x0,6.3);wall.lineTo(x1,6.3);wall.lineTo(x1,yB);wall.lineTo(x0,yA);wall.closePath();
+  add(new T.ShapeGeometry(wall),'brick',0,0,zs+.06);
+  box((x0+x1)/2,0,zs+.06,x1-x0,6.3,.12,'white');box((x0+x1)/2,6.85,zs+.06,x1-x0,.22,.12,'white');
+  archPanel(4.95,.02,zs+.12,1.4,2.8,'dark');box(4.95,3.3,zs+.14,1.3,2.55,.04,'glass');
+  for(const dx of [-.22,.22])box(4.95+dx,3.32,zs+.18,.05,2.5,.04,'white');for(let v=3.95;v<5.8;v+=.62)box(4.95,v,zs+.18,1.3,.05,.04,'white');
+  for(const [y,h] of [[7.3,2.2],[10.6,1.0]]){box(cx,y,zs+.08,1.3,h,.04,'glass');
+   for(const dx of [-.69,.69])box(cx+dx,y-.08,zs+.1,.08,h+.16,.08,'white');for(const v of [-.08,h])box(cx,y+v,zs+.1,1.46,.08,.08,'white');
+   for(const dx of [-.22,.22])box(cx+dx,y,zs+.12,.05,h,.04,'white');for(let v=.55;v<h-.1;v+=.55)box(cx,y+v,zs+.12,1.3,.05,.04,'white');}
+ }
  // Small white roof dormer from the dated2024 roof view; restrained native dimensions.
  box(-12.20,14.0,-3.4,.85,1.85,1.35,'white');box(-12.69,14.19,-3.4,.06,1.39,.99,'glass');box(-12.74,14.19,-3.4,.075,1.40,.06,'white');box(-12.74,14.85,-3.4,.075,.06,1.0,'white');box(-12.2,15.85,-3.4,1.05,.14,1.60,'white');
 }
