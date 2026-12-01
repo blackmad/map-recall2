@@ -1,0 +1,234 @@
+import * as T from 'three';
+import type {BuildingTools} from './cultural-builders';
+import {poly, put, slab, type Frame} from './nearbar-kit';
+import {balustrade as balustradeLayout} from '../../src/canalRecall/landmarks/balustrade';
+import {paneGrid} from '../../src/canalRecall/landmarks/paneGrid';
+
+/**
+ * Classical canal-house front assemblies (2026-12-01, famous-houses lane: Herengracht 475 and 476, the Burgemeesterswoning
+ * at Herengracht 502 and the Kleine Trippenhuis at Kloveniersburgwal 26). The Gouden Bocht fronts are sandstone or brick
+ * lijstgevels under a crowning cornice, with an attic or balustrade over it, rusticated corner strips (geblokte
+ * hoeklisenen), tall sash windows of many small panes in plain or eared surrounds, a raised bel-etage reached by a double
+ * stoop, and sculpture concentrated on the entrance bay and the crown. Earlier builders each wrote these by hand
+ * (Cromhouthuizen's stoop, the Trippenhuis cornice); this module holds them once, on the nearbar-kit wall frame:
+ * t along the wall from the viewer's left, y up from the pavement, `out` metres in front of the wall plane.
+ *
+ * Every solid's back face sits at `out` (sunk behind it by nearbar-kit's sink), so trims never sit flush with a wall;
+ * ornament stands 5 cm or more proud. The pure layout functions (`corniceProfile`, `quoinBlocks`, `stoopSteps`,
+ * `festoonPoints`) are unit-tested in canal-front-kit.test.ts; nothing in the existing builders calls this module, so
+ * every other model is byte-identical.
+ */
+type Col = Parameters<BuildingTools['add']>[1];
+
+export interface Layer {y: number; h: number; d: number}
+
+/**
+ * Crowning cornice as stacked layers, bottom-up: architrave fascia, frieze bed, bed moulding, the corona (the deep
+ * overhanging slab) and the cyma on top, which steps back a little. Heights sum to `h`; projections grow to `proj` at
+ * the corona. Pure.
+ */
+export function corniceProfile(h: number, proj: number): Layer[] {
+  if (!(h > 0 && proj > 0)) throw Error('corniceProfile: positive sizes required');
+  const parts: [number, number][] = [[0.16, 0.18], [0.14, 0.38], [0.14, 0.6], [0.36, 1.0], [0.2, 0.86]];
+  const out: Layer[] = [];
+  let y = 0;
+  for (const [fh, fd] of parts) { out.push({y, h: fh * h, d: fd * proj}); y += fh * h; }
+  return out;
+}
+
+/** Draw a cornice from t0 to t1 with its foot at y; returns its top. */
+export function cornice(b: BuildingTools, F: Frame, t0: number, t1: number, y: number, o: {h: number; proj: number; col: Col; out?: number; returns?: number}): number {
+  const out = o.out ?? 0, ret = o.returns ?? 0;
+  for (const L of corniceProfile(o.h, o.proj)) {
+    // the upper layers return round the ends by their projection (the cornice overhangs the corners)
+    const ext = ret > 0 ? Math.min(ret, L.d) : 0;
+    slab(b, F, (t0 + t1) / 2, y + L.y, t1 - t0 + 2 * ext, L.h, L.d, o.col, out);
+  }
+  return y + o.h;
+}
+
+/** Rusticated corner blocks (quoins), bottom-up: alternately long and short courses of `course` height. Pure. */
+export function quoinBlocks(y0: number, y1: number, course: number): {y: number; h: number; long: boolean}[] {
+  if (!(y1 > y0 && course > 0)) return [];
+  const n = Math.max(1, Math.round((y1 - y0) / course)), h = (y1 - y0) / n;
+  return Array.from({length: n}, (_, i) => ({y: y0 + i * h, h: h - 0.04, long: i % 2 === 0}));
+}
+
+/**
+ * A corner strip of quoins at t (the strip's outer edge on `side`: -1 = the wall's left end, +1 = its right end):
+ * long blocks `long` wide, short ones `short`, each `d` proud.
+ */
+export function quoins(b: BuildingTools, F: Frame, t: number, y0: number, y1: number, o: {side: -1 | 1; long: number; short: number; course: number; d: number; col: Col; out?: number}) {
+  for (const q of quoinBlocks(y0, y1, o.course)) {
+    const w = q.long ? o.long : o.short;
+    slab(b, F, t - o.side * w / 2, q.y, w, q.h, o.d, o.col, o.out ?? 0);
+  }
+}
+
+/** Plain pilaster with a base and a capital block; `cap` 'corinthian' adds a bell of acanthus lumps and volutes. */
+export function pilaster(b: BuildingTools, F: Frame, t: number, y0: number, y1: number, o: {w: number; d: number; col: Col; cap?: 'plain' | 'corinthian'; out?: number}) {
+  const out = o.out ?? 0, capH = o.cap === 'corinthian' ? Math.min(0.9, o.w * 1.1) : 0.3;
+  slab(b, F, t, y0, o.w + 0.12, 0.35, o.d + 0.05, o.col, out);
+  slab(b, F, t, y0 + 0.35, o.w, y1 - y0 - 0.35 - capH, o.d, o.col, out);
+  if (o.cap === 'corinthian') {
+    slab(b, F, t, y1 - capH, o.w * 0.92, capH - 0.16, o.d + 0.03, o.col, out);
+    for (const [dx, dy, r] of [[-0.3, 0.25, 0.11], [0, 0.22, 0.12], [0.3, 0.25, 0.11], [-0.2, 0.52, 0.1], [0.2, 0.52, 0.1]] as const) {
+      put(b, F, new T.SphereGeometry(r * o.w / 0.8, 6, 4).scale(1, 1.2, 0.6), t + dx * o.w, y1 - capH + dy * capH / 0.75, out + o.d + 0.02, o.col);
+    }
+    for (const s of [-1, 1]) put(b, F, new T.CylinderGeometry(0.08 * o.w / 0.8 + 0.02, 0.08 * o.w / 0.8 + 0.02, 0.12, 8).rotateX(Math.PI / 2), t + s * o.w * 0.46, y1 - 0.26, out + o.d + 0.06, o.col);
+    slab(b, F, t, y1 - 0.16, o.w + 0.16, 0.16, o.d + 0.1, o.col, out);
+  } else slab(b, F, t, y1 - capH, o.w + 0.14, capH, o.d + 0.08, o.col, out);
+}
+
+export interface SashOpts {
+  cols: number; rows: number; frame: Col; glass?: Col; bar?: number;
+  /** Stone or painted surround (architrave) of width surW, d proud; `ears` adds the eared corners at the head. */
+  surround?: Col; surW?: number; surD?: number; ears?: boolean;
+  sill?: Col | false; out?: number;
+  /** Row index (from the bottom) whose lower bar is the meeting rail between the two sashes. */
+  meeting?: number;
+}
+/** Sash window of cols x rows small panes (roedenverdeling) in a timber frame, on the wall at t, sill y0, head y1. */
+export function sash(b: BuildingTools, F: Frame, t: number, y0: number, y1: number, w: number, o: SashOpts) {
+  const out = o.out ?? 0, h = y1 - y0;
+  if (o.surround) {
+    const sw = o.surW ?? 0.16, sd = o.surD ?? 0.08;
+    for (const s of [-1, 1]) slab(b, F, t + s * (w / 2 + sw / 2), y0, sw, h, sd, o.surround, out);
+    slab(b, F, t, y1, w + 2 * sw + (o.ears ? 0.2 : 0), sw, sd, o.surround, out);
+    if (o.ears) for (const s of [-1, 1]) slab(b, F, t + s * (w / 2 + sw + 0.05), y1 - 0.22, 0.1, 0.22, sd, o.surround, out);
+  }
+  slab(b, F, t, y0, w, h, 0.06, o.glass ?? 'glass', out);
+  const rects = paneGrid({width: w, height: h, cols: o.cols, rows: o.rows, bar: o.bar ?? 0.035, frame: 0.07,
+    ...(o.meeting ? {transomRows: [o.meeting], transom: 0.07} : {})});
+  for (const r of rects) slab(b, F, t + r.x, y0 + r.y, r.w, r.h, r.w > 0.06 && r.h > 0.06 ? 0.11 : 0.1, o.frame, out);
+  if (o.sill !== false) slab(b, F, t, y0 - 0.12, w + 0.3, 0.12, 0.16, o.sill ?? 'stone', out);
+}
+
+/** Stone balustrade (plinth, turned balusters between dies, handrail) along the wall at height y. */
+export function balustradeRun(b: BuildingTools, F: Frame, t0: number, t1: number, y: number, o: {h: number; col: Col; out: number; depth?: number; pitch?: number; bays?: number; post?: number; seg?: number}) {
+  const W = t1 - t0, d = o.depth ?? 0.32, mid = (t0 + t1) / 2;
+  const L = balustradeLayout({width: W, height: o.h, post: o.post ?? 0.32, plinth: o.h * 0.16, rail: o.h * 0.14, baluster: 0.16, pitch: o.pitch ?? 0.26, bays: o.bays ?? 1});
+  slab(b, F, mid, y + L.plinth.y, W, L.plinth.h, d + 0.04, o.col, o.out - 0.02);
+  slab(b, F, mid, y + L.rail.y, W + 0.04, L.rail.h, d + 0.06, o.col, o.out - 0.03);
+  for (const p of L.posts) slab(b, F, mid + p.x, y + p.y, p.w, p.h, d, o.col, o.out);
+  for (const q of L.balusters) {
+    const r = q.w / 2, hh = q.h;
+    const prof = [[0.001, 0], [r * 0.8, 0], [r * 0.55, hh * 0.12], [r, hh * 0.4], [r * 0.45, hh * 0.78], [r * 0.7, hh * 0.9], [r * 0.7, hh], [0.001, hh]];
+    put(b, F, new T.LatheGeometry(prof.map(([x, yy]) => new T.Vector2(x, yy)), o.seg ?? 6), mid + q.x, y + q.y, o.out + d / 2, o.col);
+  }
+}
+
+/** Turned urn / vase (finial on a pedestal or attic), total height h, standing at y, centred d/2 in front of `out`. */
+export function urn(b: BuildingTools, F: Frame, t: number, y: number, h: number, col: Col, out: number, flame = false) {
+  const r = h * 0.3;
+  const prof = [[0.001, 0], [r * 0.7, 0], [r * 0.45, h * 0.12], [r, h * 0.42], [r * 0.6, h * 0.66], [r * 0.75, h * 0.74], [r * 0.3, h * 0.84], [0.001, h * (flame ? 1 : 0.86)]];
+  put(b, F, new T.LatheGeometry(prof.map(([x, yy]) => new T.Vector2(x, yy)), 7), t, y, out + r, col);
+}
+
+export interface StoopFlight {
+  /** t of the step nearest the landing, the direction the flight descends (+1 to the right, -1 left), step count. */
+  t: number; dir: -1 | 1; n: number;
+}
+/** Step boxes of one stoop flight down from a landing at `top`: each step's centre t, its top y, its run. Pure. */
+export function stoopSteps(top: number, f: StoopFlight, run = 0.28): {t: number; top: number; run: number}[] {
+  const rise = top / (f.n + 1);
+  return Array.from({length: f.n}, (_, i) => ({t: f.t + f.dir * run * (i + 0.5), top: +(top - rise * (i + 1)).toFixed(4), run}));
+}
+/**
+ * Raised stoop (stoep): a landing from t0 to t1 at height `top`, `depth` deep, on stone cheeks; flights descending
+ * sideways along the front; an iron railing (or a stone parapet) along the landing front and each flight.
+ */
+export function stoop(b: BuildingTools, F: Frame, o: {t0: number; t1: number; top: number; depth: number; flights: StoopFlight[]; stone: Col; rail: Col; parapet?: boolean; posts?: number[]; postCol?: Col}) {
+  const {t0, t1, top, depth} = o;
+  slab(b, F, (t0 + t1) / 2, top - 0.22, t1 - t0, 0.22, depth, o.stone, 0);
+  // the landing stands on two stone cheeks; the cellar door between them stays visible
+  for (const t of [t0 + 0.2, t1 - 0.2]) slab(b, F, t, 0, 0.4, top - 0.22, depth - 0.15, o.stone, 0);
+  const railY = top + 0.9;
+  if (o.parapet) slab(b, F, (t0 + t1) / 2, top, t1 - t0, 0.75, 0.22, o.stone, depth - 0.22);
+  else {
+    const n = Math.max(2, Math.round((t1 - t0) / 0.14));
+    for (let i = 0; i <= n; i++) slab(b, F, t0 + 0.04 + (t1 - t0 - 0.08) * i / n, top, 0.025, 0.9, 0.025, o.rail, depth - 0.08);
+    slab(b, F, (t0 + t1) / 2, railY - 0.05, t1 - t0, 0.05, 0.05, o.rail, depth - 0.1);
+  }
+  for (const f of o.flights) {
+    const steps = stoopSteps(top, f);
+    for (const s of steps) slab(b, F, s.t, 0, s.run + 0.01, s.top, depth - 0.1, o.stone, 0);
+    const len = f.n * 0.28, ang = Math.atan2(top, len + 0.28);
+    // sloping rail along the outer edge of the flight, with balusters every second step
+    const g = new T.BoxGeometry(Math.hypot(len + 0.28, top), 0.05, 0.05).rotateZ(-f.dir * ang);
+    put(b, F, g, f.t + f.dir * (len + 0.28) / 2, top / 2 + 0.9, depth - 0.12, o.rail);
+    for (let i = 0; i < steps.length; i += 2) slab(b, F, steps[i].t, steps[i].top, 0.025, 0.9, 0.025, o.rail, depth - 0.12);
+  }
+  for (const t of o.posts ?? []) { // free-standing stone posts (stoeppalen) at the pavement
+    put(b, F, new T.CylinderGeometry(0.11, 0.13, 0.85, 8), t, 0.425, depth + 0.3, o.postCol ?? o.stone);
+    put(b, F, new T.SphereGeometry(0.12, 8, 4), t, 0.88, depth + 0.3, o.postCol ?? o.stone);
+  }
+}
+
+/** Points of a festoon (swag) hanging between t0 and t1 at y with `drop` sag, n beads. Pure. */
+export function festoonPoints(t0: number, t1: number, y: number, drop: number, n: number): [number, number][] {
+  return Array.from({length: n + 1}, (_, i) => { const u = i / n, x = u * 2 - 1; return [t0 + (t1 - t0) * u, y - drop * (1 - x * x)] as [number, number]; });
+}
+/** A carved fruit swag: beads along `festoonPoints`, with tassel drops at both ends. */
+export function festoon(b: BuildingTools, F: Frame, t0: number, t1: number, y: number, drop: number, col: Col, out: number, n = 6) {
+  const pts = festoonPoints(t0, t1, y, drop, n), r = Math.max(0.05, Math.min(0.14, (t1 - t0) / n * 0.55));
+  pts.forEach(([t, yy], i) => { const k = 1 - Math.abs(i / n - 0.5); put(b, F, new T.SphereGeometry(r * (0.7 + 0.5 * k), 6, 4).scale(1.2, 1, 0.6), t, yy, out + 0.04, col); });
+  for (const t of [t0, t1]) put(b, F, new T.SphereGeometry(r * 0.7, 5, 4).scale(0.8, 2.2, 0.6), t, y - drop * 0.6, out + 0.04, col);
+}
+
+/** Sculpted mass built from ellipsoids [dt, dy, r, sx, sy, sz] about (t, y), each standing out of the wall at `out`. */
+export function lumps(b: BuildingTools, F: Frame, t: number, y: number, out: number, parts: readonly (readonly number[])[], col: Col, seg = 6) {
+  for (const [dt, dy, r, sx = 1, sy = 1, sz = 1] of parts) put(b, F, new T.SphereGeometry(r, seg, Math.max(3, seg - 2)).scale(sx, sy, sz), t + dt, y + dy, out + r * sz * 0.8, col);
+}
+
+/**
+ * Cartouche: an oval shield (coat of arms field) in a scrolled frame, centred at (t, y), w x h. The field stands 8 cm
+ * proud of a frame ring; leaf lumps round the ring and a small crown on top.
+ */
+export function cartouche(b: BuildingTools, F: Frame, t: number, y: number, w: number, h: number, col: Col, out: number, field: Col = col) {
+  const ring = new T.Shape(); ring.absellipse(0, 0, w / 2, h / 2, 0, Math.PI * 2, false, 0);
+  const hole = new T.Path(); hole.absellipse(0, 0, w * 0.34, h * 0.36, 0, Math.PI * 2, true, 0); ring.holes.push(hole);
+  put(b, F, new T.ExtrudeGeometry(ring, {depth: 0.16, bevelEnabled: false, curveSegments: 8}), t, y, out, col);
+  const sh = new T.Shape(); sh.absellipse(0, 0, w * 0.36, h * 0.38, 0, Math.PI * 2, false, 0);
+  put(b, F, new T.ExtrudeGeometry(sh, {depth: 0.1, bevelEnabled: false, curveSegments: 8}), t, y, out, field);
+  const k = Math.min(w, h);
+  lumps(b, F, t, y, out + 0.05, [[-w * 0.52, h * 0.25, k * 0.16, 1, 1.4, 0.6], [w * 0.52, h * 0.25, k * 0.16, 1, 1.4, 0.6], [-w * 0.5, -h * 0.3, k * 0.14, 1, 1.2, 0.6], [w * 0.5, -h * 0.3, k * 0.14, 1, 1.2, 0.6], [0, -h * 0.55, k * 0.13, 1.4, 1, 0.6]], col);
+  poly(b, F, t, y + h * 0.46, [[-w * 0.2, 0], [w * 0.2, 0], [w * 0.24, h * 0.16], [w * 0.1, h * 0.1], [0, h * 0.2], [-w * 0.1, h * 0.1], [-w * 0.24, h * 0.16]], 0.12, col, out + 0.02);
+}
+
+/** Round window (oeil-de-boeuf / oculus) with radial glazing bars and a moulded ring. */
+export function oculus(b: BuildingTools, F: Frame, t: number, y: number, r: number, o: {ring: Col; frame: Col; glass?: Col; out?: number; spokes?: number}) {
+  const out = o.out ?? 0;
+  const ring = new T.Shape(); ring.absarc(0, 0, r + 0.14, 0, Math.PI * 2, false);
+  const hole = new T.Path(); hole.absarc(0, 0, r, 0, Math.PI * 2, true); ring.holes.push(hole);
+  put(b, F, new T.ExtrudeGeometry(ring, {depth: 0.14, bevelEnabled: false, curveSegments: 12}), t, y, out, o.ring);
+  const disc = new T.Shape(); disc.absarc(0, 0, r, 0, Math.PI * 2, false);
+  put(b, F, new T.ExtrudeGeometry(disc, {depth: 0.05, bevelEnabled: false, curveSegments: 12}), t, y, out, o.glass ?? 'glass');
+  const n = o.spokes ?? 8;
+  for (let i = 0; i < n / 2; i++) put(b, F, new T.BoxGeometry(2 * r, 0.035, 0.04).rotateZ(Math.PI * i / (n / 2)).translate(0, 0, 0.07), t, y, out, o.frame);
+}
+
+type Surf = {type: string; rings: number[][][]};
+/**
+ * Cut every hole-free wall surface that crosses the vertical plane t = `t` of frame F into its two sides, so a 3DBAG front
+ * spanning two houses of one pand can take a different colour per house (Herengracht 473 / 475). Roofs and walls that do
+ * not cross are returned unchanged. Pure.
+ */
+export function splitWallsAt(surfaces: Surf[], F: Frame, t: number): Surf[] {
+  const along = (p: number[]) => (p[0] - F.origin[0]) * F.tangent[0] + (p[2] - F.origin[1]) * F.tangent[1] - t;
+  const out: Surf[] = [];
+  for (const s of surfaces) {
+    const r = s.rings[0];
+    if (s.type !== 'WallSurface' || s.rings.length > 1 || !(r.some(p => along(p) < -1e-6) && r.some(p => along(p) > 1e-6))) { out.push(s); continue; }
+    for (const side of [-1, 1]) {
+      const ring: number[][] = [];
+      for (let i = 0; i < r.length; i++) {
+        const a = r[i], b = r[(i + 1) % r.length], da = side * along(a), db = side * along(b);
+        if (da >= 0) ring.push(a);
+        if ((da >= 0) !== (db >= 0)) { const u = da / (da - db); ring.push(a.map((v, k) => v + (b[k] - v) * u)); }
+      }
+      if (ring.length >= 3) out.push({...s, rings: [ring]});
+    }
+  }
+  return out;
+}

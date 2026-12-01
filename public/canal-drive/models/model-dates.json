@@ -3296,6 +3296,11 @@
       "version": "4144c80c0210ace3",
       "dateSource": "asset-update"
     },
+    "herengracht-475": {
+      "updatedAt": "2026-12-01T07:16:54.550Z",
+      "version": "345faaef978f0aed",
+      "dateSource": "asset-update"
+    },
     "herepoort-bergpoort": {
       "updatedAt": "2026-10-20T10:12:58.145Z",
       "version": "04ba05c7a02dbb7d",
@@ -8122,13 +8127,13 @@
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.740Z",
-      "version": "616d0651a4291a90",
+      "updatedAt": "2026-12-01T06:46:26.097Z",
+      "version": "a460019c6f6ddf20",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.196Z",
-      "version": "54eb100d5c845b1b",
+      "updatedAt": "2026-12-01T06:46:26.097Z",
+      "version": "6198f9d5ef6a8726",
       "dateSource": "asset-update"
     },
     "victoriabad": {
