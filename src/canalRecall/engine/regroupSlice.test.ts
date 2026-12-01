@@ -99,3 +99,20 @@ test('the settle hold counts an unfinished regroup and hurrying finishes it', ()
   tb.hurryAtlas();
   assert.equal(tb.regroupJob, null);
 });
+
+test('the incremental resident cells equal the whole-set cells the gate plans from', async () => {
+  const { SegmentedGrouper } = await import('../segmentedGrouping.js');
+  type F = { id: string; cell: string };
+  const info = (f: F) => ({ id: f.id, kit: false, tile: 't', coarse: 'c', near: 'n', nearKey: 'near:n', extrasKey: 'extras:n', cell: f.cell });
+  const seg = (k: number) => Array.from({ length: 20 }, (_, i) => ({ id: `${k}-${i}`, cell: `c${(k * 7 + i) % 30}` }));
+  const planned: string[][] = [[], []];
+  const run = (incremental: boolean, slot: number) => {
+    const g = new SegmentedGrouper<F>(info, 'kit', 'boat:', [], incremental);
+    const gate = { plan: (cells: ReadonlySet<string>) => planned[slot].push([...cells].sort().join(',')), covers: (c: string) => c < 'c2' };
+    const segs = [seg(0), seg(1), seg(2), seg(3)];
+    const inputs = { detailTiles: new Set<string>(), hidden: new Set(['0-3']), boatIds: new Set<string>(), boatTiles: new Set<string>(), gate };
+    for (const list of [segs, segs.slice(1), segs.slice(1).concat([seg(4)]), [segs[2]], segs]) g.group(list, inputs);
+  };
+  run(false, 0); run(true, 1);
+  assert.deepEqual(planned[1], planned[0]);
+});

@@ -1276,7 +1276,7 @@ export class ThreeBuildings {
   /** `?tilesPublish=0` regroups the whole resident list on every call (segmentedGrouping.ts). */
   private readonly tilesPublish = tilesPublishEnabled();
   private grouper: SegmentedGrouper<Feature> | null = null;
-  private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_KEY, BOAT_PREFIX, NO_SOURCE); }
+  private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_KEY, BOAT_PREFIX, NO_SOURCE, this.regroupSliced); }
   private readonly groupInfo = new WeakMap<Feature, FeatureGroupInfo>();
   private groupOf(feature: Feature): FeatureGroupInfo {
     const held = this.groupInfo.get(feature);

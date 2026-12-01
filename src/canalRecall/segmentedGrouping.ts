@@ -152,7 +152,33 @@ export class SegmentedGrouper<T> {
   /** Segments regrouped by the last call (for tests and diagnostics). */
   lastRegrouped = 0;
 
-  constructor(private readonly info: (f: T) => GroupInfoLike, private readonly kitKey: string, private readonly boatPrefix: string, private readonly boatSource: T[]) {}
+  /**
+   * `incrementalCells` (`?loadSlice=regroup`): the resident cells the gate plans from are kept as a count per cell over
+   * the segments, updated by the segments that came and went, instead of a new set from every segment on every call
+   * (7-9 ms at David's pose: most of what a regroup still did in its own frame). The same cells (the set's order may differ;
+   * the plan sorts by distance).
+   */
+  constructor(private readonly info: (f: T) => GroupInfoLike, private readonly kitKey: string, private readonly boatPrefix: string, private readonly boatSource: T[], private readonly incrementalCells = false) {}
+  private cellCounts = new Map<string, number>();
+  private readonly cellSet = new Set<string>();
+  private counted = new Set<readonly T[]>();
+  private countedHidden: ReadonlySet<string> | null = null;
+  /** The resident cells of `segments`, kept incrementally. */
+  private residentCells(segments: readonly (readonly T[])[], hidden: ReadonlySet<string>): ReadonlySet<string> {
+    if (hidden !== this.countedHidden) { this.cellCounts.clear(); this.cellSet.clear(); this.counted = new Set(); this.countedHidden = hidden; }
+    const next = new Set(segments);
+    for (const s of this.counted) if (!next.has(s)) for (const c of this.cellsOf(s, hidden)) {
+      const n = this.cellCounts.get(c)! - 1;
+      if (n) this.cellCounts.set(c, n); else { this.cellCounts.delete(c); this.cellSet.delete(c); }
+    }
+    for (const s of next) if (!this.counted.has(s)) for (const c of this.cellsOf(s, hidden)) {
+      const n = this.cellCounts.get(c) ?? 0;
+      this.cellCounts.set(c, n + 1);
+      if (!n) this.cellSet.add(c);
+    }
+    this.counted = next;
+    return this.cellSet;
+  }
 
   /** The last call's ms: the resident cells, the gate's plan, the segments, the merge (diagnostics). */
   lastPhases = { cells: 0, plan: 0, segments: 0, merge: 0 };
@@ -163,8 +189,13 @@ export class SegmentedGrouper<T> {
     const t0 = now();
     let t1 = t0;
     if (gate) {
-      const cells = new Set<string>();
-      for (const s of segments) for (const c of this.cellsOf(s, inputs.hidden)) cells.add(c);
+      let cells: ReadonlySet<string>;
+      if (this.incrementalCells) cells = this.residentCells(segments, inputs.hidden);
+      else {
+        const all = new Set<string>();
+        for (const s of segments) for (const c of this.cellsOf(s, inputs.hidden)) all.add(c);
+        cells = all;
+      }
       t1 = now();
       gate.plan(cells);
     }
