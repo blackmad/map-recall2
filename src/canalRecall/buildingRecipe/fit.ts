@@ -69,6 +69,17 @@ export function barsThatFit(bars: WindowBars, widthM: number, heightM: number, t
   const {verticalBars: _v, horizontalBars: _h, horizontalBarWidthsM: _w, ...rest} = bars;
   return {...rest, ...(v.length ? {verticalBars: v} : {}), ...(hk.length ? {horizontalBars: hk.map(x => x.f), ...(bars.horizontalBarWidthsM ? {horizontalBarWidthsM: hk.map(x => x.w)} : {})} : {})};
 }
+/**
+ * Multi-light casements whose lights stand apart (face round 9, honthorst-42-50 2026-12-02: three white-framed lights
+ * between stone piers 0.15-0.2 m wide, drawn with 0.05 m mullions that vanish at street distance). With `windowFrames`
+ * set, the mullions of these kinds are as wide as the frame (at least their own width). No installed front combines
+ * `windowFrames` with a casement kind (70 intents checked, all sashes), so every installed front draws as before.
+ */
+export const LIGHT_PIER_KINDS: ReadonlySet<string> = new Set(['casement-triple', 'casement-sidelights-toplight', 'casement-toplight-double', 'casement-pair', 'casement-gridded-toplight-double']);
+export function lightPiers(kind: string, bars: WindowBars, frame: number | undefined): WindowBars {
+  if (frame === undefined || !LIGHT_PIER_KINDS.has(kind) || !bars.verticalBars?.length) return bars;
+  return {...bars, mullionWidthM: Math.max(bars.mullionWidthM ?? 0, frame)};
+}
 /** Canal-belt pane layouts (survey 2026-10-14): thin glazing bars, a heavier meeting rail/transom where the photo shows one. */
 const SASH_RAILS = {horizontalBars: [.25, .5, .75], horizontalBarWidthsM: [.03, .06, .03], mullionWidthM: .03};
 const WINDOW_BARS: Record<FrontIntent['windows'], WindowBars> = {
@@ -279,8 +290,8 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
   const barsFor = (s: number, axis?: number | null) => {
     // `axisWindows`: a per-axis kind on the window storeys wins over the storey's and the front's.
     const ak = s > 0 && axis !== undefined && axis !== null ? f.axisWindows?.[String(axis)] : undefined;
-    if (ak) return WINDOW_BARS[ak];
-    const k = f.storeyWindows?.[String(s)] ?? (s === n - 1 ? f.storeyWindows?.last : undefined); return k ? WINDOW_BARS[k] : bars;
+    if (ak) return lightPiers(ak, WINDOW_BARS[ak], f.windowFrames?.frame);
+    const k = f.storeyWindows?.[String(s)] ?? (s === n - 1 ? f.storeyWindows?.last : undefined); return k ? lightPiers(k, WINDOW_BARS[k], f.windowFrames?.frame) : lightPiers(f.windows, bars, f.windowFrames?.frame);
   };
   // `windowHead`: segmental (rise 0.14 x width) or round heads on the listed storeys (default every storey above the ground).
   const wh = f.windowHead, headStorey = (s: number) => !!wh && wh.kind !== 'flat' && wh.kind !== 'relieving' && (wh.storeys ? wh.storeys.includes(s) : s > 0);
