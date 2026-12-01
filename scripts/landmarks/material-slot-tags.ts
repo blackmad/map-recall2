@@ -56,6 +56,14 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // at HSL L >= 0.5 is lifted: darker stone is kept as authored (cityLook.ts STONE_KEEP_BELOW_L), and a measured tag would
   // draw it ~12 % lighter (hex / STONE_CELL_MEAN), so the dark stones (Trippenhuis #7c7870, De Uitkijk, Tolhuis, the
   // fire station, the Verzetsmonument stele) stay untagged.
+  westerkerk: {
+    // Lane landmark-r6-20261202: the Prinsengracht (west) front of the tower, rectified data.amsterdam.nl crops at 36 px/m
+    // (artifacts/landmark-r6/fronts/westerkerk3/, front.ts --pand=0363100012174220 --facing=274; tools/lref.cjs). The tower was
+    // restored 2023-24, so only 2024-11 onward counts, and its cleaned brick no longer matches the nave's (`brick`, untagged); the two camera systems disagree on hue (2024 warm, 2025 cool), so the
+    // values below sit between them and the ratios inside each frame are what is trusted. Nave brick and dressings (`brick`, `stone`) stay untagged.
+    ochre: {slot: 'brick', measured: '#9c8878', why: 'palette name only: the tower brick shaft (westerkerk-builder.ts `towerBrick`), a muted brown, not orange-red: per-channel against a white frame, 2025-07-03 01176 (west face in shade, sharp) reads #908c85-#968e85 (boxes 200,1700-260,1900 and 410,1700-500,1900); 2024-11-21 00119 against the white scaffold sheet reads #c6a282-#c79e7f (hazy, inflated). Chroma 0.08-0.34 in every post-2024 frame against 0.57 drawn before. Tower brick is 1.42-1.53x brick L of the low house north of the tower in all three dated frames.'},
+    greyBrick: {slot: 'stone', measured: '#75716b', why: 'palette name only: the tower dressings (westerkerk-builder.ts `towerStone`: quoins, string courses, window arches, the 40 m stone stage, its cornices and balustrades, clock surrounds). Neutral grey, 0.74x the tower brick L in 2025-07-03 01176 (quoin blocks 557,1667-573,1760; band 180,1611-520,1619), 0.82x in 2025-06-16 03137, 0.89-0.92x in the overexposed 2024-12-17 00017 and hazy 2024-11-21 00119; set at 0.81x of the brick above.'},
+  },
   'palace-on-the-dam': {
     // Lane landmark-tone3-20261202 (soot): re-read on the same rectified Dam-front crops, luminance-referenced (lref.cjs `lum`:
     // sample x L(#ece8dc) / L(pane peak), hue from the wall itself) because the 2025 crops carry a strong green-cyan cast. The

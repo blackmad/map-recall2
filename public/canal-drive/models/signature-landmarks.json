@@ -1649,18 +1649,18 @@
         "depthCoverage": 0.7762337337772733
       },
       "triangles": 30574,
-      "bytes": 340192,
+      "bytes": 342636,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "29cc7723458acc71",
+        "sourceHash": "e8ecbba6b515e3fd",
         "buildVersion": 2,
-        "bytes": 88112,
-        "triangles": 4797
+        "bytes": 94048,
+        "triangles": 4948
       },
       "lod2": {
-        "sourceHash": "29cc7723458acc71",
+        "sourceHash": "e8ecbba6b515e3fd",
         "buildVersion": 6,
-        "bytes": 26736,
+        "bytes": 27564,
         "triangles": 1315
       }
     },
