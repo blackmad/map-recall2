@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sunlitMeasuredWall } from './sunny.ts';
 import * as THREE from 'three';
-import { MATERIAL_SLOTS, CITY_ROOF, authoredGlassHex, cityMeasuredGlassTint, cityTint, hexToRgb, rgbToHsl, PHOTO_WALL_CELL_MEAN, BRICK_CELL_MEAN, rgbToHex } from './palette.ts';
+import { MATERIAL_SLOTS, CITY_ROOF, cityMeasuredGlassTint, cityTint, hexToRgb, rgbToHsl, PHOTO_WALL_CELL_MEAN, BRICK_CELL_MEAN, rgbToHex } from './palette.ts';
 import { BOX_PANE_UV, cityProgramKey, createCityLookMaterial, createCityUniforms, BRICK20_FROM, CITY_LIT_LEVEL, CITY_LIT_LEVELS, cityLitLevel, cityLookTint, SLOT_LAYERS, SLOT_LAYER_COUNT, cityLookEnabled, createCityLook, slotLayerOf, slotLayerBytes, slotParams, slotForMaterial, slotTintBytes, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
 import { photoMatchedWallTint } from './chunkWallExposure.ts';
 import { INFERRED_SLOT_SOURCE, inferMaterialSlot, inferredSlotExtras, linearToSrgbHex, materialWord, slotFromColour } from './materialSlotInference.ts';
@@ -296,9 +296,9 @@ test('measured glass samples the grey pane with the authored tint; measured bric
   const tintOf = (m: any) => [0, 1, 2].map(i => Math.round(m.geometry.getAttribute('tint').getComponent(0, i) * 255));
   assert.deepEqual(tintOf(dark), hexToRgb(cityMeasuredGlassTint('#1e262c')));
   assert.deepEqual(tintOf(pale), hexToRgb(cityMeasuredGlassTint('#8e9ea4')));
-  // 2026-12-01: an authored kit glass (a block face's #2a3a42) is drawn in its colour, a pale one at the stock pane's lightness.
+  // 2026-12-01: an authored kit glass (a block face's #2a3a42) is drawn in its colour; a pale one is not glass and keeps the stock pane.
   assert.deepEqual(tintOf(kit), hexToRgb(cityMeasuredGlassTint('#2a3a42')));
-  assert.deepEqual(tintOf(kitPale), hexToRgb(cityMeasuredGlassTint(authoredGlassHex('#8e9ea4'))));
+  assert.deepEqual(tintOf(kitPale), [255, 255, 255]);
   // Glass found by name keeps the stock pane (the unmeasured floor).
   assert.deepEqual(tintOf(named), [255, 255, 255]);
   assert.equal(SLOT_LAYERS[dark.userData.citySlot.layer].cell, 'glassTint');

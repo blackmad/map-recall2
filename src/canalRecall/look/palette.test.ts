@@ -1,7 +1,7 @@
 // node --import tsx --test src/canalRecall/look/*.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILDING_LOOKS, CITY_ROOF, FLAT_ROOF_GREYS, LOOK_VARIANTS, PERIOD_FROM, PERIOD_PRIORS, PERIODS, PHOTO_WALL_CELL_MEAN, ROOF_TONES, foliageDisplayHex, GROUND_TONES, hexToRgb, periodForYear, rgbToHsl, roofTone, cityTint, cityWallTint, BRICK_CELL_MEAN, GLASS_TINT_CELL_H, GLASS_TINT_CELL_MEAN, GLASS_TINT_CELL_W, cityMeasuredGlassTint, glassTintCellValue, authoredGlassHex, glassSlotTint, STOCK_GLASS_L, cityMeasuredStoneTint, cityStoneTint, isMeasuredTint, STONE_CELL_MEAN } from './palette.ts';
+import { BUILDING_LOOKS, CITY_ROOF, FLAT_ROOF_GREYS, LOOK_VARIANTS, PERIOD_FROM, PERIOD_PRIORS, PERIODS, PHOTO_WALL_CELL_MEAN, ROOF_TONES, foliageDisplayHex, GROUND_TONES, hexToRgb, periodForYear, rgbToHsl, roofTone, cityTint, cityWallTint, BRICK_CELL_MEAN, GLASS_TINT_CELL_H, GLASS_TINT_CELL_MEAN, GLASS_TINT_CELL_W, cityMeasuredGlassTint, glassTintCellValue, isGlassColour, glassSlotTint, STOCK_GLASS_L, GLASS_MAX_CHROMA, cityMeasuredStoneTint, cityStoneTint, isMeasuredTint, STONE_CELL_MEAN } from './palette.ts';
 import { PARITY_TOLERANCE, faceNormal, lumaSpread, meanLuma } from './lookParityMath.ts';
 
 test('one era scheme: 1860 / 1915 / 1945, a boundary belongs to the period it opens', () => {
@@ -104,19 +104,23 @@ test('measured glass draws as measured (2026-12-01): the stock pane in grey x ti
   assert.notEqual(cityTint('glass', '#1e262c', 'measured'), cityTint('glass', '#8e9ea4', 'measured'));
 });
 
-test('authored kit glass draws its colour like measured glass, never lighter than the stock pane; inferred glass keeps the stock pane', () => {
-  // The face kit's dark glass is drawn as authored.
-  assert.deepEqual(glassSlotTint('glass', '#2a3a42', undefined, false), { tint: '#2a3a42', source: 'measured' });
-  // A pale colour on a kit glass slot (a shopfront white that landed on glazing) is held at the stock pane's lightness, in its hue.
-  const pale = glassSlotTint('glass', '#ece9e0', undefined, false);
-  assert.equal(pale.source, 'measured');
-  assert.ok(Math.abs(rgbToHsl(hexToRgb(pale.tint))[2] - STOCK_GLASS_L) < 0.01, pale.tint);
-  assert.equal(authoredGlassHex('#1e2022'), '#1e2022');
-  // Measured glass is untouched (no cap: pale reflective glass keeps its own).
+test('authored kit glass draws its colour when it reads as glass (low chroma, no lighter than the stock pane); other colours and inferred glass keep the stock pane', () => {
+  // The face kit's dark glass and the kits' grey glass are drawn as authored.
+  for (const hex of ['#2a3a42', '#2a2a2a', '#3b4249', '#2e302d', '#4b5a6b']) {
+    assert.ok(isGlassColour(hex), hex);
+    assert.deepEqual(glassSlotTint('glass', hex, undefined, false), { tint: hex, source: 'measured' });
+  }
+  // Warm shop and door colours on a glass slot (chroma > 0.04) and pale ones (L > STOCK_GLASS_L) keep the stock pane.
+  for (const hex of ['#5a2a22', '#c05a28', '#7a5a38', '#6a3a22', '#2f5a3a', '#ece9e0']) {
+    assert.ok(!isGlassColour(hex), hex);
+    assert.deepEqual(glassSlotTint('glass', hex, undefined, false), { tint: hex, source: undefined });
+  }
+  assert.ok(STOCK_GLASS_L === 0.40 && GLASS_MAX_CHROMA === 0.04);
+  // Measured glass is untouched (no cap: pale reflective or warm lit glass keeps its own).
   assert.deepEqual(glassSlotTint('glass', '#8e9ea4', 'measured', false), { tint: '#8e9ea4', source: 'measured' });
-  assert.deepEqual(glassSlotTint('glass', '#8e9ea4', 'measured', true), { tint: '#8e9ea4', source: 'measured' });
+  assert.deepEqual(glassSlotTint('glass', '#e0b070', 'measured', true), { tint: '#e0b070', source: 'measured' });
   // Inferred (found by name; builder tags keep the inferred source) and non-glass slots are unchanged.
-  assert.deepEqual(glassSlotTint('glass', '#527787', undefined, true), { tint: '#527787', source: undefined });
+  assert.deepEqual(glassSlotTint('glass', '#2a3a42', undefined, true), { tint: '#2a3a42', source: undefined });
   assert.deepEqual(glassSlotTint('brick', '#2a3a42', undefined, false), { tint: '#2a3a42', source: undefined });
 });
 

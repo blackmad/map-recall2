@@ -7631,12 +7631,12 @@
   }
  },
  "herengracht-475": {
-  "sourceHash": "cfd0d96164f7ec16",
+  "sourceHash": "b52fe7ef78dc7970",
   "buildVersion": 2,
   "bytes": 56824,
   "triangles": 2410,
   "lod2": {
-   "sourceHash": "cfd0d96164f7ec16",
+   "sourceHash": "b52fe7ef78dc7970",
    "buildVersion": 6,
    "bytes": 10332,
    "triangles": 289
