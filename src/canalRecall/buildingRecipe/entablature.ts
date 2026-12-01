@@ -63,7 +63,10 @@ export function entablatureProblems(f: FrontIntent, at: string): string[] {
 export const HEAVY_ENTABLATURE = {capDepthM: 0.6, consoleM: 0.32, blockK: 0.55, maxBlockM: 0.5, blockDepthK: 0.8, plateM: 0.22, plateDepthM: 0.1} as const;
 
 /** The recipe cornice of a front with an entablature, its top at `eaves` across `width` metres (`heavy`: HEAVY_ENTABLATURE). */
-export function entablatureCornice(e: EntablatureIntent, eaves: number, width: number, heavy = false): Cornice {
+export function entablatureCornice(e: EntablatureIntent, eaves: number, width: number, heavyStyle = false): Cornice {
+  // Only an entablature that names its consoles turns heavy: dapper-1882 and helmers-1889 state `cornice: heavy` over a
+  // console-less entablature and stay byte-identical.
+  const heavy = heavyStyle && (e.consoles ?? 0) >= 2;
   const capDepth = heavy ? Math.max(e.capDepth ?? ENTABLATURE.capDepthM, HEAVY_ENTABLATURE.capDepthM) : e.capDepth ?? ENTABLATURE.capDepthM, arch = e.architrave ?? 0, bottom = r(eaves - e.rise);
   const friezeBottom = r(bottom + arch), friezeH = r(eaves - e.cap - friezeBottom);
   const layers: Cornice['layers'] = [{bottomM: r(eaves - e.cap), heightM: e.cap, depthM: capDepth, underside: {riseM: r(e.cap * 0.4), insetM: r(capDepth * 0.5)}}];

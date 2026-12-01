@@ -100,6 +100,8 @@ test('cornice heavy over an entablature with consoles: scrolled console blocks u
     assert.ok(Math.abs(c.bottomM + c.heightM - (14 - e.cap)) < 1e-6, 'hangs from the corona');
     assert.ok(c.depthM > plain.accents![0].depthM, 'projects further than the plain console');
   }
+  const bare = {rise: 1.6, cap: 0.35, frieze: 'trim' as const};
+  assert.deepEqual(entablatureCornice(bare, 14, 6.2, true), entablatureCornice(bare, 14, 6.2), 'dapper-1882: heavy without consoles is the plain entablature');
   for (const p of plates) assert.ok(p.bottomM >= 14 - e.rise - 1e-6 && p.depthM === HEAVY_ENTABLATURE.plateDepthM);
   // Every accent stays inside the cornice band (the recipe throws otherwise).
   for (const a of heavy.accents!) assert.ok(a.bottomM >= heavy.bottomM - 1e-6 && a.bottomM + a.heightM <= heavy.bottomM + heavy.heightM + 1e-6 && a.leftM >= 0 && a.leftM + a.widthM <= 6.2 + 1e-6, a.id);
