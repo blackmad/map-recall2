@@ -54,15 +54,19 @@ export class GroundBuildQueue {
 
   get size(): number { return this.cells.size + this.far.size + this.roads.size; }
 
+  /** The best-ranked stand-in waiting, or null: the worker's roads pump takes these while a cell build awaits its data. */
+  nextRoads(): RoadsJob | null {
+    let road: RoadsJob | null = null, top = Infinity;
+    for (const job of this.roads.values()) { const r = this.rank?.get(job.key) ?? Infinity; if (!road || r < top) { road = job; top = r; } }
+    if (road) this.roads.delete(road.key);
+    return road;
+  }
+
   /** The next job: the best-ranked cell (arrival order without a rank), then far blocks in arrival order. */
   next(): GroundJob | null {
     // Stand-ins first (none without roads-first): each is a fraction of a cell build and draws the roads meanwhile.
-    if (this.roads.size) {
-      let road: RoadsJob | null = null, top = Infinity;
-      for (const job of this.roads.values()) { const r = this.rank?.get(job.key) ?? Infinity; if (!road || r < top) { road = job; top = r; } }
-      this.roads.delete(road!.key);
-      return road;
-    }
+    const road = this.nextRoads();
+    if (road) return road;
     let pick: CellJob | null = null, best = Infinity;
     for (const job of this.cells.values()) {
       const r = this.rank?.get(job.key) ?? Infinity;

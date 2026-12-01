@@ -89,3 +89,15 @@ test('the build queue runs stand-ins before cells and far blocks, and drops unwa
   q.order(['b', 'a']);
   assert.deepEqual([q.next()?.key, q.next()?.key, q.next()], ['b', 'a', null]);
 });
+
+test('nextRoads hands the roads pump the best-ranked stand-in only, never a cell or far block', () => {
+  const q = new GroundBuildQueue();
+  q.build('c1', 0, 1);
+  q.requestFar('f1', 1);
+  q.requestRoads('r1', 1);
+  q.requestRoads('r2', 1);
+  q.order(['r2', 'c1', 'r1', 'f1']);
+  assert.deepEqual([q.nextRoads()?.key, q.nextRoads()?.key, q.nextRoads()], ['r2', 'r1', null]);
+  assert.equal(q.size, 2);
+  assert.equal(q.next()?.key, 'c1');
+});

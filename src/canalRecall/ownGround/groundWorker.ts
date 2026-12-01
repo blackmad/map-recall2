@@ -33,7 +33,7 @@ import { buildFarBlock, farColours, farTransferables, type FarColours } from './
 import { buildRoadsStandIn } from './roadsFirst.js';
 import { groundPalette, isRoadLookId, type GroundLook } from './groundLook.js';
 import { setKerbShadowRoadLook } from './roadSurfaces.js';
-import { GroundBuildQueue } from './buildQueue.js';
+import { GroundBuildQueue, type RoadsJob } from './buildQueue.js';
 import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
 import { cellGpuTransferables, compactCell, compactFar, farGpuTransferables } from './compactMesh.js';
 
@@ -116,6 +116,36 @@ function rawFetch(root: string): (path: string) => Promise<Uint8Array> {
   };
 }
 
+/** One roads-first stand-in (roadsFirst.ts): its data is the one cell's (usually loaded already), its build a few ms. */
+async function buildStandIn(s: GroundStore, job: RoadsJob): Promise<void> {
+  try {
+    const r0 = performance.now();
+    const input = await s.standInInput(job.key);
+    const r1 = performance.now();
+    // A cell build may be awaiting its data meanwhile (pumpRoads): leave its phase events as they were.
+    const phases = phaseEvents.length;
+    const built = input ? buildRoadsStandIn(input, colours) : null, far = built && compact ? compactFar(built) : built;
+    phaseEvents.length = phases;
+    trace.job({ kind: 'roads', key: job.key, start: r0 + clockOffset, inputEnd: r1 + clockOffset, end: performance.now() + clockOffset });
+    ctx.postMessage({ type: 'roads', gen: job.gen, key: job.key, far, inputMs: Math.round(r1 - r0), buildMs: Math.round(performance.now() - r1), worker: index }, far ? (compact ? farGpuTransferables(far) : farTransferables(far)) : []);
+  } catch (error) {
+    ctx.postMessage({ type: 'error', roads: job.key, gen: job.gen, message: String((error as Error)?.stack ?? error) });
+  }
+}
+
+let roadsRunning = false;
+/** Stand-ins beside the cell pump: a stand-in no longer waits for a cell build's cold data-in (~0.7-2 s after a jump). */
+async function pumpRoads(s: GroundStore): Promise<void> {
+  if (roadsRunning) return;
+  roadsRunning = true;
+  try {
+    await ready;
+    for (let job = queue.nextRoads(); job; job = queue.nextRoads()) await buildStandIn(s, job);
+  } finally {
+    roadsRunning = false;
+  }
+}
+
 async function pump(s: GroundStore): Promise<void> {
   if (running) return;
   running = true;
@@ -157,17 +187,7 @@ async function pump(s: GroundStore): Promise<void> {
           ctx.postMessage({ type: 'error', key: job.key, gen: job.gen, message: String((error as Error)?.stack ?? error) });
         }
       } else if (job.kind === 'roads') {
-        try {
-          const r0 = performance.now();
-          const input = await s.standInInput(job.key);
-          const r1 = performance.now();
-          phaseEvents.length = 0;
-          const built = input ? buildRoadsStandIn(input, colours) : null, far = built && compact ? compactFar(built) : built;
-          trace.job({ kind: 'roads', key: job.key, start: r0 + clockOffset, inputEnd: r1 + clockOffset, end: performance.now() + clockOffset });
-          ctx.postMessage({ type: 'roads', gen: job.gen, key: job.key, far, inputMs: Math.round(r1 - r0), buildMs: Math.round(performance.now() - r1), worker: index }, far ? (compact ? farGpuTransferables(far) : farTransferables(far)) : []);
-        } catch (error) {
-          ctx.postMessage({ type: 'error', roads: job.key, gen: job.gen, message: String((error as Error)?.stack ?? error) });
-        }
+        await buildStandIn(s, job);
       } else {
         try {
           const f0 = performance.now();
@@ -217,7 +237,7 @@ ctx.onmessage = event => {
   const s = store;
   if (msg.type === 'build') { askedAt.set(msg.key, performance.now()); if (msg.alone) aloneFirst.add(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
-  if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pump(s); return; }
+  if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
   if (msg.type === 'order') { queue.order(msg.keys); return; }
   if (msg.type === 'evict') {
     // Between builds, never under one (a build reads the relief it is evicting).

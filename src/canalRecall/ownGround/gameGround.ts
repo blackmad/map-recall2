@@ -476,6 +476,10 @@ export class OwnGround {
   /** Pull dispatch (groundWorkers.ts nextDispatch): the cells each worker holds, the best-first order, what to ask per cell. */
   private held: Set<string>[] = [];
   private readonly sentTo = new Map<string, number>();
+  /** Cells handed to a worker with nothing else held: their full build runs now, so they get no roads stand-in. */
+  private readonly startedNow = new Set<string>();
+  /** Nine cells have been drawn (the first ring): from then on every wanted cell may get a stand-in. */
+  private startRingDrawn = false;
   private wantedOrder: string[] = [];
   private readonly asks = new Map<string, { lod: 0 | 1; detail: CellDetail }>();
   /** Affinity (groundWorkers.ts sharedNeighbours): the cells whose data each worker has loaded. */
@@ -682,6 +686,8 @@ export class OwnGround {
     this.held = [];
     this.loadedBy = [];
     this.sentTo.clear();
+    this.startedNow.clear();
+    this.startRingDrawn = false;
     this.asks.clear();
     this.wantedOrder = [];
     this.worker = null;
@@ -945,8 +951,9 @@ export class OwnGround {
       this.asks.set(w.key, { lod: w.lod, detail: w.detail });
     }
     this.wantedOrder = wanted.map(w => w.key);
-    if (this.roadsFirstOn) this.askStandIns(keep);
+    // Full builds first, then stand-ins for the wanted cells no worker has taken yet.
     this.dispatch();
+    if (this.roadsFirstOn) this.askStandIns(keep);
     // Relief far behind is dropped on both sides (decks keep their placed heights).
     const keepM = this.radiusM + 2200;
     const evict = { type: 'evict', x: this.centre[0], y: this.centre[1], keepM, keep: [...keep].flatMap(k => GroundStore.neighbours(k)) };
@@ -970,6 +977,7 @@ export class OwnGround {
       if (!ask) continue;
       this.asks.delete(key);
       for (const n of GroundStore.neighbours(key)) this.loadedBy[wi].add(n);
+      if (!this.held[wi].size) this.startedNow.add(key);
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
@@ -980,6 +988,7 @@ export class OwnGround {
   /** A worker answered for `key` (built, or failed): its slot is free. */
   private release(key: string | undefined, wi: number | undefined): void {
     if (key == null || wi == null) return;
+    this.startedNow.delete(key);
     if (this.held[wi]?.delete(key) && this.sentTo.get(key) === wi) this.sentTo.delete(key);
   }
 
@@ -1064,7 +1073,11 @@ export class OwnGround {
     for (let i = this.standInQueue.length - 1; i >= 0; i--) if (!keep.has(this.standInQueue[i].key)) this.standInQueue.splice(i, 1);
     if (!this.workers.length) return;
     const queued = new Set(this.standInQueue.map(b => b.key));
-    const asks = standInAsks(this.wantedOrder, key => this.resident.has(key) || this.standIns.has(key) || this.standInAsked.has(key) || this.standInEmpty.has(key) || queued.has(key), STAND_IN_IN_FLIGHT - this.standInAsked.size);
+    // At the start (warm data, the hold prefetch), a cell whose full build an idle worker took gets no stand-in: asking
+    // for all of them put the stand-ins' data-in ahead of the first ring, which came in ~0.5-1 s later. After the first
+    // ring (a jump, a cold area: a cell on an idle worker still took ~2.8 s) every wanted cell gets one.
+    if (!this.startRingDrawn && this.resident.size >= 9) this.startRingDrawn = true;
+    const asks = standInAsks(this.wantedOrder, key => this.resident.has(key) || (!this.startRingDrawn && this.startedNow.has(key)) || this.standIns.has(key) || this.standInAsked.has(key) || this.standInEmpty.has(key) || queued.has(key), STAND_IN_IN_FLIGHT - this.standInAsked.size);
     for (const key of asks) {
       const loads = this.workers.map(() => 0);
       for (const wi of this.standInAsked.values()) loads[wi]++;
