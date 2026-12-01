@@ -53,7 +53,7 @@ import { GovernorExcuse } from './governorExcuse';
 import { GpuBurn, gpuBurnFromQuery } from './gpuBurn';
 import { RenderGovernor, applyGovernorStep } from '../renderGovernor';
 import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
-import { StagedPublish } from './publishStages';
+import { PUBLISH_MAX_SLICE_FRAMES, PUBLISH_MAX_SLICE_FRAMES_REGROUP, PUBLISH_SLICE_MS, StagedPublish } from './publishStages';
 import { loadSliceOn } from './loadSlice';
 import { AERIAL_EYE_MIN_M, eyeHeightM, isAerialView } from '../rendererShared/aerialView';
 import { AerialPower, aerialLeversFromQuery } from './aerialPower';
@@ -796,12 +796,31 @@ export class OwnWorldView implements WorldViewOracles {
       const facades = (features: any[]) => { try { this._threeBuildings.setFeatures(features); } catch (error) { console.warn('[engine] facade sync failed', error); } };
       // `?loadSlice=publish` (publishStages.ts, lane publish-wave 2026-12-01): the listeners one frame each, the facade
       // cache warmed in slices first, so `features-set` and `tiles-publish deliver` no longer share a frame.
+      const regroupWarm = loadSliceOn('regroup');
+      let facadeWarm: { list: any[] | null; frames: number } = { list: null, frames: 0 };
       const stages = loadSliceOn('publish') ? new StagedPublish<any[]>([
         { name: 'warm', slice: true, run: (features, budgetMs) => { if (!this._threeBuildings.warmFeatures) return true; hitchBegin(); try { return this._threeBuildings.warmFeatures(features, budgetMs); } finally { hitchEnd('features-set', 0, 'warm'); } } },
-        { name: 'facades', run: facades },
+        // `?loadSlice=regroup`: a list that arrived after the warm stage took the last one (the stages do not restart) is
+        // warmed here first, so the regroup call never meets cold tiles (7-25 ms at David's pose, lane regroup-slice).
+        regroupWarm ? { name: 'facades', slice: true, run: (features, budgetMs) => {
+          const tb = this._threeBuildings;
+          if (budgetMs !== Infinity && tb.warmFeatures) {
+            if (facadeWarm.list !== features) facadeWarm = { list: features, frames: 0 };
+            if (facadeWarm.frames < PUBLISH_MAX_SLICE_FRAMES_REGROUP - 4) {
+              const t0 = performance.now();
+              hitchBegin();
+              let done = true;
+              try { done = tb.warmFeatures(features, budgetMs); } finally { hitchEnd('features-set', 0, 'warm'); }
+              // Work done this frame: the call goes on the next one.
+              if (!done || performance.now() - t0 > 1) { facadeWarm.frames++; return false; }
+            }
+          }
+          facades(features);
+          return true;
+        } } : { name: 'facades', run: facades },
         { name: 'roofs', run: features => { hitchBegin(); try { this.extras.setBuildingFeatures(features); } finally { hitchEnd('tiles-publish', 0, 'deliver roofs'); } } },
         { name: 'overview', run: features => { hitchBegin(); try { this._overview?.setFootprints(features); } finally { hitchEnd('tiles-publish', 0, 'deliver overview'); } } },
-      ], { frame: cb => requestAnimationFrame(cb), hurried: () => this.cameraMap.idleWaiting }) : null;
+      ], { frame: cb => requestAnimationFrame(cb), hurried: () => this.cameraMap.idleWaiting }, PUBLISH_SLICE_MS, loadSliceOn('regroup') ? PUBLISH_MAX_SLICE_FRAMES_REGROUP : PUBLISH_MAX_SLICE_FRAMES) : null;
       this._publishStages = stages;
       const deliverFeatures = stages ? (features: any[]) => { this._tileFeatures = features; stages.push(features); } : (features: any[]) => {
         this._tileFeatures = features;
@@ -999,7 +1018,7 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse(), paceInstalls: !!arrivalPaceOption()?.baked, compact: bakedBytesEnabled(), releaseM: bakedReleaseM() });
       this._bakedCoarse = baked;
-      host.setGate({ plan: (cells: ReadonlySet<string>) => baked.plan(cells), covers: (cell: string) => baked.covers(cell), drawn: (cell: string) => baked.drawn(cell), holdsFar: (cell: string) => baked.holdsFar(cell), contextLost: () => baked.contextLost() });
+      host.setGate({ plan: (cells: ReadonlySet<string>) => baked.plan(cells), covers: (cell: string) => baked.covers(cell), previewCovers: (cells: ReadonlySet<string>) => baked.previewCovers(cells), drawn: (cell: string) => baked.drawn(cell), holdsFar: (cell: string) => baked.holdsFar(cell), contextLost: () => baked.contextLost() });
       host.setFrame(() => baked.frame());
     }
     const baked = this._bakedCoarse;

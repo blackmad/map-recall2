@@ -399,6 +399,21 @@ export class BakedCoarse {
     this.replan();
   }
 
+  /**
+   * What `plan(cells)` would cover, without planning (`?loadSlice=regroup`: the facade layer groups tiles ahead against
+   * it, so the regroup call after the plan finds them valid). The same computation as replan; nothing changes here.
+   */
+  previewCovers(cells: ReadonlySet<string>): (cell: string) => boolean {
+    if (!this.enabled) return () => false;
+    const same = cells.size === this.wanted.size && [...cells].every(c => this.wanted.has(c));
+    if (same && this.planAt && this.at && this.planAt[0] === this.at[0] && this.planAt[1] === this.at[1]) return cell => this.covers(cell);
+    const anchor = this.at ?? this.centreOf(cells);
+    if (!anchor) return cell => this.covers(cell);
+    const available = this.host.available();
+    const { keep } = planBakedCells(anchor[0], anchor[1], cells, available, this.budget, key => this.knownTriangles.get(key) ?? (available.get(key) ?? 0) * TRIS_PER_GZ_BYTE, [...this.residents.keys(), ...this.released]);
+    return cell => keep.has(cell) && !this.failed.has(cell);
+  }
+
   /** The rider (or camera subject) and whether the view is at street level (lift) rather than in the air. */
   update(lng: number, lat: number, street: boolean): void {
     this.liftOn = street;

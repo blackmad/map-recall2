@@ -502,6 +502,8 @@ for (;;) {
 await page.waitForTimeout(1500);
 clearInterval(recorderTimer);
 await pollRecorder();
+// The facade regroup's phase log (threeBuildingsBrowser.ts regroupLog, lane regroup-slice 2026-12-01): calls and slices over 4 ms.
+log.regroupLog = await page.evaluate(() => window.canalRecallGame?.vectorMap?._threeBuildings?.regroupLog ?? null).catch(() => null);
 const raw = await page.evaluate(() => {
   const R = window.__hz; R.on = false; clearInterval(R.glPoll); clearInterval(R.wrapTimer); clearInterval(R.tiltTimer);
   const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e);

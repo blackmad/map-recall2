@@ -20,21 +20,54 @@ export class BuildingContextIndex<T> {
   private seenAt = new Uint32Array(0);
   private seenAs = new Uint8Array(0);
   private stamp = 0;
-  constructor(features: readonly T[], private readonly bounds: (feature: T) => FootprintBox) {
-    const last = new Map<T, number>();
-    features.forEach((feature, index) => last.set(feature, index));
-    features.forEach((feature, index) => {
-      if (last.get(feature) !== index) return;
-      const box = bounds(feature);
+  /** Build state: the resident list, the last slot of each feature (phase 1), the next slot to insert (phase 2). */
+  private source: readonly T[] | null;
+  private last: Map<T, number> | null = new Map();
+  private at = 0;
+  /**
+   * `sliced` (`?loadSlice=regroup`, lane regroup-slice 2026-12-01): build nothing yet; `fill(deadline)` builds it a slice
+   * at a time (the whole resident set, ~41k buildings, was 5-7 ms in one frame). The same cells, buckets and order.
+   */
+  constructor(features: readonly T[], private readonly bounds: (feature: T) => FootprintBox, sliced = false) {
+    this.source = features;
+    if (!sliced) this.fill(Infinity);
+  }
+  /** Whether the index is built (`neighbors` may be asked). */
+  get complete(): boolean { return this.source === null; }
+  /** Build until `deadline` (performance.now() ms); true once complete. */
+  fill(deadline: number, now: () => number = () => performance.now()): boolean {
+    const features = this.source;
+    if (!features) return true;
+    const n = features.length;
+    if (this.last) {
+      const last = this.last;
+      for (; this.at < n; this.at++) {
+        last.set(features[this.at], this.at);
+        if ((this.at & 1023) === 1023 && now() > deadline) { this.at++; return false; }
+      }
+      this.at = 0;
+    }
+    const last = this.last ?? this.kept ?? new Map<T, number>();
+    this.last = null;
+    for (; this.at < n; this.at++) {
+      const index = this.at, feature = features[index];
+      if (last.get(feature) !== index) continue;
+      const box = this.bounds(feature);
       this.features[index] = feature; this.boxes[index] = box;
       this.eachCell(box, key => {
         const bucket = this.cells.get(key);
         if (bucket) bucket.push(index); else this.cells.set(key, [index]);
       });
-    });
-    this.seenAt = new Uint32Array(features.length);
-    this.seenAs = new Uint8Array(features.length);
+      if ((index & 255) === 255 && now() > deadline) { this.at++; this.kept = last; return false; }
+    }
+    this.kept = null;
+    this.source = null;
+    this.seenAt = new Uint32Array(n);
+    this.seenAs = new Uint8Array(n);
+    return true;
   }
+  /** Phase 1's map, held while phase 2 is part done. */
+  private kept: Map<T, number> | null = null;
   private eachCell(box: FootprintBox, visit: (key: number) => void): void {
     if (!(Number.isFinite(box[0]) && Number.isFinite(box[1]) && Number.isFinite(box[2]) && Number.isFinite(box[3]))) return;
     const xb = Math.floor((box[2] + PAD) / CELL_LNG), yb = Math.floor((box[3] + PAD) / CELL_LAT), y0 = Math.floor((box[1] - PAD) / CELL_LAT);
@@ -43,6 +76,7 @@ export class BuildingContextIndex<T> {
   }
   neighbors(source: readonly T[], excluded: (feature: T) => boolean): T[] {
     if (!source.length) return [];
+    if (this.source) this.fill(Infinity);
     if (++this.stamp === 0xffffffff) { this.seenAt.fill(0); this.stamp = 1; }
     const stamp = this.stamp, seenAt = this.seenAt, seenAs = this.seenAs, found: number[] = [];
     for (const own of source) {
