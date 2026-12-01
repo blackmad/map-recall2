@@ -153,6 +153,10 @@ export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageV
         if (!bad.length) holds.push({id: c.id, rule: '1', what: c.detail});
         break;
       }
+      case 'window-size':
+        // Rule 3 (David 2026-12-01): drawn windows much narrower or shorter than the photo's on a design the strip reads.
+        holds.push({id: c.id, rule: '3', what: c.detail, ...(c.pands?.length ? {plots: [...new Set(c.pands.map(nOf))]} : {})});
+        break;
       case 'dormers-on-roof': case 'strip-gaps': case 'render-gaps': case 'plots-drawn':
         holds.push({id: c.id, rule: '1', what: c.detail, ...(c.pands?.length ? {plots: [...new Set(c.pands.map(nOf))]} : {})});
         break;
