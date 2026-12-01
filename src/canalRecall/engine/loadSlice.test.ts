@@ -4,9 +4,9 @@ import { loadSliceParts } from './loadSlice';
 import { liftRanges } from './bakedCoarse';
 import { stepScan } from './liftRestart';
 
-test('?loadSlice: default ground, trees and publish, =all every part, =0 none, a list the listed parts, the window switch when the URL is silent', () => {
-  assert.deepEqual([...loadSliceParts('')].sort(), ['ground', 'publish', 'trees']);
-  assert.deepEqual([...loadSliceParts('?loadSlice=1')].sort(), ['ground', 'publish', 'trees']);
+test('?loadSlice: default ground, trees, publish and regroup, =all every part, =0 none, a list the listed parts, the window switch when the URL is silent', () => {
+  assert.deepEqual([...loadSliceParts('')].sort(), ['ground', 'publish', 'regroup', 'trees']);
+  assert.deepEqual([...loadSliceParts('?loadSlice=1')].sort(), ['ground', 'publish', 'regroup', 'trees']);
   assert.deepEqual([...loadSliceParts('?loadSlice=all')].sort(), ['bases', 'ground', 'publish', 'regroup', 'trees']);
   assert.equal(loadSliceParts('?a=1&loadSlice=0').size, 0);
   assert.equal(loadSliceParts('?loadSlice=off').size, 0);

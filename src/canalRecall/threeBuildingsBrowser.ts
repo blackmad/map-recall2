@@ -1114,7 +1114,8 @@ export class ThreeBuildings {
    * (stepRegroup). A whole-set regroup (the baked gate applying, ~41k buildings) was 20-67 ms in one frame. Nothing new is
    * drawn until its chunk rebuilds, as before; a group's rebuild is only queued a few frames later.
    */
-  private readonly regroupSliced = loadSliceOn('regroup');
+  // Only where there are animation frames to slice into (a Node test regroups in its call, as before).
+  private readonly regroupSliced = loadSliceOn('regroup') && typeof requestAnimationFrame === 'function';
   /** The call's dominant phase (the features-set mark's label): diff, group, contexts or commit. */
   private regroupPhase: string | null = null;
   /** Recent calls and slices over 4 ms, with their phases (diagnostics; `__canalRecallThreeBuildings.regroupLog`). */
