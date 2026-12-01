@@ -1,5 +1,5 @@
 {
-  "toolchain": "74e77571f6e8e768df10ff97158023809a9aab0d510f0c0ec36cc7fbc2551818",
+  "toolchain": "32c95767ec8ee6e68f451dd369121b5d259a998382b30b1a5c19b052023cc60b",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -423,7 +423,7 @@
     "paradiso": "bc8059cfa139be4dba4ddbea7e053fb8c15e162a77e9dac1e5a9e14eb09c74bf",
     "park-centraal-stadhouderskade": "a8fa2b016eb13a2dbd56701b9fcf3cb19d555cc776fa784985c31ad8be4af098",
     "passage-central": "c90e82f674c019ce5f70911fea2712d95a41d9e2efb26383049429fc04293f02",
-    "pathe-city": "b8144c0e164f12b2978bd9774fc1fabe8229b66254687f24afc30a2ef0c7cee1",
+    "pathe-city": "59afb163d8fd8927fd1e49cb0e646fb31d78de968522377f104af303af7728a2",
     "pathe-de-munt": "e8b04ccca8b3439fae6f87cf115eb89ec6af85100bf1f9d666f0ee5c51c32ac2",
     "pentagon": "e056f718589adfb8be2ce5fa44d2917a2ddd45b95718826a4e93ccaeb61d3bba",
     "perdu": "b39ac7ff7fa2dffba9a0f0ca97d1ae86fcaf2d5e3a53a6d1f0144e544aa7aa55",
@@ -547,7 +547,7 @@
     "trippenhuis": "0dc2e70de12cc13ea321ad3e9307493a1cd4a45e80eed683dfd0d08ecb8d34a7",
     "tropenmuseum": "0b71e4122ad2b2a46abe981b456f7d4979e8edd696fb97498e73de21adf85d8a",
     "tugelahuis-tugelaweg": "90c04edaf70d8720371e69bea108cb0adc725372d84096f37a14081300b4aabd",
-    "tuschinski": "3ac8a4fcda94114fc2de28d9136d413f70d125dcc088ecc0e72f66abe28791a4",
+    "tuschinski": "bde3388d01242fc2a77c175b06f3c71552cf2598f947281d38eecec1607f6328",
     "tweede-atjehstraat-2": "6fd27297ea63ad0d9641405fa3defea69e86b3fda62e92f81cad273f4d57095f",
     "tweede-hugo-de-grootstraat-43": "d7370351ce86bdd33b5e57b797ce6abc6926c0b7c09b11fdfae8b3fa95be4889",
     "uilenburger-synagoge": "102ea4c54ea931d29cb63bf28b0885c047d8b0832107aea6b6674e942912dc24",

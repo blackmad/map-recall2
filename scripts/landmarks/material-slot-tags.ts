@@ -80,6 +80,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // tools/lref.cjs: per-channel sample / white member x #ece8dc).
   tuschinski: {
     stone: {slot: 'stone', measured: '#766560', why: 'the brown-grey glazed stone and tile front of the 1921 theatre (91 % of the model). White reference: the white window frames of the neighbour west of it on Reguliersbreestraat in the same rectified crop (BAG 0363100012168188 north front). Towers 0.41-0.53 and the upper wall 0.38-0.51 of that white in three crops (2022-04-22 TMX7316010203-002537_pano_0000_000577, 2022-12-15 TMX…002858_pano_0000_000014, 2022-12-15 TMX…002865_pano_0002_000017; the 2025 crop is clipped and left out); per-channel mean #776560. Was the palette #cfc2a6, drawn #cfc5ae, a cream theatre where the photo is dark brown-grey. The model also uses this colour for the Reguliersdwarsstraat rear, which is a lighter grey-buff brick: the front wins'},
+    // Lane tuschinski-20261201: the rebuilt model's rear (Reguliersdwarsstraat) parts, from the brief crop of
+    // recording_2025-06-19_03-28-47_01697 (artifacts/landmark-briefs/tuschinski/w02-193.jpg), which has a blue evening cast:
+    // the grey-buff brick reads #6e8395 there, so the samples are corrected per channel by brick / neutral (x1.25 r, x0.8 b).
+    green: {slot: 'accent', measured: '#6e9f95', why: 'palette name only: the turquoise glazed tile of the two lettered diamond panels on the rear wall (median #62a3bd and #588a99 in two samples, corrected #7aa398 and #6e8a7b)'},
+    red: {slot: 'door', measured: '#935236', why: 'palette name only: the four orange-brown doors at the foot of the rear wall (median #765243, corrected #935236); the poster panels on the front pedestals share the name'},
   },
   'pathe-city': {
     stone: {slot: 'stone', measured: '#b8a88e', why: 'the tan brick front on Kleine-Gartmanplantsoen (75 % of the model). White reference: the white frames of the neighbour north of it in the same crop (BAG 0363100012174390). Wall 0.71-0.80 of that white in the two crops clear of the trees (2024-12-11 b_20241211_0954_Track09_Sphere_00073, 2025-07-14 recording_2025-07-14_06-43-08_00192), per-channel #b4a48a-#c5be78. Was the palette #cfc2a6, drawn #cfc5ae (~0.85)'},

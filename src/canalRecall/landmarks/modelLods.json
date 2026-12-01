@@ -985,15 +985,15 @@
   }
  },
  "tuschinski": {
-  "sourceHash": "a0e492c256a385ac",
+  "sourceHash": "ad6f31e557e3e1a4",
   "buildVersion": 2,
-  "bytes": 22844,
-  "triangles": 948,
+  "bytes": 51596,
+  "triangles": 2328,
   "lod2": {
-   "sourceHash": "a0e492c256a385ac",
+   "sourceHash": "ad6f31e557e3e1a4",
    "buildVersion": 6,
-   "bytes": 5060,
-   "triangles": 154
+   "bytes": 9692,
+   "triangles": 301
   }
  },
  "pathe-city": {
