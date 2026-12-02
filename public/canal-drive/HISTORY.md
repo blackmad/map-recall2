@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Van Mierisstraat 24–30 roofline: one parapet line, stepped claw gables (2026-12-02)
+
+- David rejected the Round D sheet: a tower beside a lower block where the photo shows one parapet line, plain pentagon gables, and a slate band where the roof is a mansard with brick gables rising through it.
+- Cause of the tower: no. 30's eaves came from the skyline over a plot that is mostly raised block, so the render took 3DBAG's 16.7 m as eaves and added a storey. `towerLine.ts` (resettle) measures eaves at the solid cornice beside a tower and joins towers that meet at a party wall to the strip's top.
+- Kit: shouldered gables take `steps`; `gableOrnament.stepPinnacles` (`true` | `"shoulders"`) and `crestFill` (`wall` | `shade`) draw claws and crest in brick. Absent, all 448 recipes identical.
+- First review at the integrator sent back pale spiky pinnacles on every tread; the second pass draws brick claws at the shoulders only.
+
 ## Faces Round D: settle the Round A intents, no re-author (2026-12-02)
 
 - Code (a8d289295f): `ridgeCap.ts` lowers a roof that stands >0.5 m over the strip beside a measured gable; `gableCount.ts` splits merged twin gables from skyline peaks; a tower must stand 0.8 m over the plot's median top, and a raised run wider than half the plot is a canopy; `bandFill` reads pale dormers against a blown sky (5/5 on hooch vs 1/5); `guardShopfronts` stops a settle turning a house ground into a pui; the apex settle stands down when one crown type's apexes disagree by >0.4 m (bellamy's identical necks). Fit golden identical, kit-digest unchanged.
