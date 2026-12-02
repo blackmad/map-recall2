@@ -29,6 +29,7 @@ import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/
 import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
+import {capDesignCrowns} from '../../../src/canalRecall/blockFace/lean/author.ts';
 import {compareRound} from './compare.ts';
 import {applyPatches, REVISE} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
@@ -187,6 +188,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
       if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam, d.id);
     }
     for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId), p.design); }
+    // Round 12: no crown taller than its span or 3DBAG allows, after any patch (author.ts crownShapeCap).
+    for (const n of capDesignCrowns(fd.designs, fd.plots as any, ff.plots)) console.log(`${face}: crown cap ${n}`);
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
