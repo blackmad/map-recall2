@@ -42,3 +42,20 @@ test('dormersOnRoofCheck: dormers the strip shows standing over their roof pass 
   assert.equal(dormersOnRoofCheck(pp, new Set(['0363100012155451'])).pass, true);
   assert.equal(dormersOnRoofCheck(pp, new Set(['0363100012999999'])).pass, false);
 });
+
+test('settleDormerTops round 19: a cream dormer against a blown white sky reads as sky; the plot is left uncapped (maes-113-121, heije-40-56)', () => {
+  const W = 100, H = 200, ppm = 10, rgb = new Uint8Array(W * H * 3);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const m = (H - y) / ppm, o = (y * W + x) * 3, roof = m <= 12, dormer = m <= 13.6 && x >= 40 && x < 60;
+    const c = roof ? [60, 60, 62] : dormer ? [242, 236, 218] : [254, 254, 253];
+    rgb[o] = c[0]; rgb[o + 1] = c[1]; rgb[o + 2] = c[2];
+  }
+  const s = {img: {rgb, width: W, height: H}, ppm, plots: [{pandId: '0363100012000001', px: [0, W] as [number, number]}]}, c = cont();
+  const out = settleDormerTops(c, s, [{pand: '0363100012000001', dormers: {topM: 14.45}}]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].unread, true);
+  assert.match(out[0].receipt, /not capped/);
+  assert.equal(c.photoTops, undefined);
+  // The same dormer in dark zinc is read and capped (hooch-30-48).
+  assert.equal(settleDormerTops(cont(), strip(12, 13.6, 20), [{pand: '0363100012000001', dormers: {topM: 14.45}}])[0].unread, undefined);
+});

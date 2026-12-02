@@ -7,6 +7,8 @@
  *        [--guard] drop guard balconies the strip shows on a sill (guardRails.ts) and recompile, before --windows
  *        [--windows] settle window size on this render (windowSize.ts) and recompile when it changes anything: the intent
  *        then differs from the staged one, so the judge samples are not reused ("not judged")
+ *        [--dormer-tops] settle dormer tops on this render (dormerTop.ts, continuity.photoTops) and recompile when a plot's
+ *        drawn dormers stand over the photo's roof top: the intent then changes, so the judge samples are not reused
  *        [--judge=<model>] when no samples are reused, judge this render once (one sample; stageVerdict rule 7 then
  *        needs that one sample) and score the verdict with it
  *        [--no-judge] decide as run-face.ts --no-judge does: every gating self-check, with opening-rows and colour unread
@@ -22,6 +24,8 @@ import {applyFrontRead, frontRead} from '../front-read.ts';
 import {selfCheck} from '../selfCheck.ts';
 import {designsFromIntent, expandToIntent} from '../../../../src/canalRecall/blockFace/lean/designs.ts';
 import {settleGuardRails} from '../../../../src/canalRecall/blockFace/lean/guardRails.ts';
+import {settleDormerTops} from '../../../../src/canalRecall/blockFace/lean/dormerTop.ts';
+import {readRaw} from '../windowSize.ts';
 import {settleFaceWindows} from '../../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/blockFace/intent.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
@@ -78,13 +82,25 @@ if (process.argv.includes('--windows')) {
     line(run, `${round}-ws`);
   }
 }
+const dormerTops: {pand: string; receipt: string; unread?: true}[] = [];
+if (process.argv.includes('--dormer-tops')) {
+  dormerTops.push(...settleDormerTops(intent.continuity, {img: await readRaw(ff.strip.image), ppm: ff.pixelsPerMetre, plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px}))},
+    JSON.parse(fs.readFileSync(path.join(run.dir, 'report.json'), 'utf8')).perPand ?? []));
+  for (const d of dormerTops) console.log(`  dormer top ${d.pand}: ${d.receipt}`);
+  if (dormerTops.some(d => !d.unread)) {
+    changed = true;
+    // Into `<round>-dt`: the newest judged* verdict is the one staged (never-worse.ts judgedDir).
+    run = await selfCheck(ff, intent, designOf, `${round}-dt`);
+    line(run, `${round}-dt`);
+  }
+}
 
 const samples: JudgeAnswer[] = [];
 if (judgeFrom && !changed) {
   const st = JSON.parse(fs.readFileSync(judgeFrom, 'utf8'));
   if (st.stages?.judge) samples.push(st.stages.judge, ...(st.stages.verdict?.judgeSamples ?? []));
 }
-const judgeModel = arg('judge');
+const judgeModel = arg('judge'), reused = samples.length > 0;
 if (judgeModel && !samples.length) {
   const j = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: run.modelOrtho, spans: ff.plots.map(p => p.px), outDir: run.dir}, {model: judgeModel, ledgerFace: `${face}#judge-${round}`, stage: 'judge'});
   if (j.answer) samples.push(j.answer as JudgeAnswer); else console.log(`${face}: judge failed (${j.error})`);
@@ -93,12 +109,12 @@ if (judgeModel && !samples.length) {
 const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts?.[0] ?? {}) as Record<string, unknown>) ? i + 1 : 0).filter(n => n);
 const v = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: run.checks, judge: samples, exposure: run.exposure, colourRatios: run.colour.ratios, parapetPlots,
   eaves: run.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
-const judgeNote = samples.length ? (judgeModel && !judgeFrom ? `1 judge sample (${judgeModel}) on this render` : `${samples.length} judge sample(s) of the staging run, reused (intent unchanged)`) : changed ? 'not judged: the intent changed (windows settled)' : 'not judged';
+const judgeNote = samples.length ? (!reused ? `1 judge sample (${judgeModel}) on this render` : `${samples.length} judge sample(s) of the staging run, reused (intent unchanged)`) : changed ? `not judged: the intent changed (${dormerTops.some(d => !d.unread) ? 'dormer tops' : 'windows'} settled)` : 'not judged';
 const exp = exposureUnread({plots: ff.plots, checks: run.checks, exposure: run.exposure, colourRatios: run.colour.ratios});
 const numeric = {verdict: exp.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass) ? 'stage' : 'hold',
   holds: exp.checks.filter(c => !c.pass && !RECAL_CHECKS.includes(c.id)).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`),
   unread: exp.unread.map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`)};
-fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, windows, judge: samples, numeric}, null, 1) + '\n');
+fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, windows, dormerTops, judge: samples, numeric}, null, 1) + '\n');
 // Round 13 (never-worse.ts): a final restage that judges worse than the face's previous judged result keeps that one.
 if (/^judged/.test(path.basename(run.dir)) && !process.argv.includes('--no-keep-previous')) {
   // Round 16: the previous draw is re-scored under the current code first (its intent and strip readings restaged into
