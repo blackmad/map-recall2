@@ -22,6 +22,9 @@ export interface CanalhouseGlazedBayMaterials {wall:T.Material;frame:T.Material;
  * independent pierced front/returns, one common vertical datum and plan caps.
  * Python geometry code is not imported or copied into this Three backend.
  */
+/** How far the pane's face stands under the frame grid's face (m): past the audit's 3 cm tight band. */
+export const GLASS_UNDER_FRAME_M = 0.035;
+
 export function canalhouseGlazedBay(input:CanalhouseGlazedBay,materials:CanalhouseGlazedBayMaterials):T.Group {
  const positive=(v:number,label:string)=>{if(!Number.isFinite(v)||v<=0)throw Error('Invalid glazed bay '+label);};
  for(const key of ['widthM','depthM','heightM','frontWidthM','frameWidthM','frameDepthM','glassDepthM'] as const)positive(input[key],key);
@@ -51,7 +54,10 @@ export function canalhouseGlazedBay(input:CanalhouseGlazedBay,materials:Canalhou
   box('wall','upper',0,top,length,h-top,fd,-fd/2);
   box('wall','left',0,bottom,l,top-bottom,fd,-fd/2);
   box('wall','right',r,bottom,length-r,top-bottom,fd,-fd/2);
-  box('glass','pane',l+f,bottom+f,r-l-2*f,top-bottom-2*f,gd,-gd/2);
+  // The pane's face stands GLASS_UNDER_FRAME_M under the frame grid's face: centred 1 cm under it (a 6 cm frame) the bars
+  // stood exactly 3 cm proud of the glass, the audit's band that bleeds through at distance (geometryAudit zTightTol),
+  // 0.07-0.08 m2 per bay module; four bays failed the new-export budget (obrecht-75-81, lean faces round 17).
+  box('glass','pane',l+f,bottom+f,r-l-2*f,top-bottom-2*f,gd,Math.min(-gd/2,fd/2-GLASS_UNDER_FRAME_M-gd/2));
   box('frame','sill',l,bottom,r-l,f,fd);
   box('frame','head',l,top-f,r-l,f,fd);
   box('frame','left',l,bottom+f,f,top-bottom-2*f,fd);

@@ -84,6 +84,13 @@ export interface FrontRoofSpec {
    * dormers are the evidence of the roof); the two faces still never cross. Absent = byte-identical.
    */
   floorM?: number;
+  /**
+   * Attic only: the highest drawn dormer top on the band (m above the pand ground, body top without its roof slab). A band top
+   * that lands on the dormer roof (within `DORMER_ROOF_BAND_M` of it) stands `DORMER_ROOF_BAND_M[1]` over it instead: a flat
+   * dormer reaching back under the attic's flat top 3 cm under it z-fought (honthorst-42-50 077492, 1.3 m2 a dormer, lean
+   * faces round 17). Absent = byte-identical.
+   */
+  dormerTopM?: number;
   /** Attic only (`RoofIntent.rearPitchDeg`): the rear face's own pitch (a long saddle's shallower back slope). */
   rearPitchDeg?: number;
   /**
@@ -105,6 +112,15 @@ export interface FrontRoofSpec {
 export const CHORD_LEAD_M = 0.005;
 /** How far an attic band's top stands over the highest dormer top it carries (`FrontRoofSpec.floorM`). */
 export const DORMER_FLOOR_MARGIN_M = 0.15;
+/** A band top this close to a dormer's body top (from 2 cm under it to 12 cm over it: the dormer's roof slab plus the 3 cm
+ *  z-fight band and a margin) is lifted to the upper end (`FrontRoofSpec.dormerTopM`). */
+export const DORMER_ROOF_BAND_M = [-0.02, 0.12] as const;
+/** A band top `topM` on the roof of a dormer whose body top is `dormerTopM`: lifted clear of it, up to `maxM` (else kept). */
+export function clearDormerRoof(topM: number, dormerTopM: number | undefined, maxM = Infinity): number {
+  if (dormerTopM === undefined || topM < dormerTopM + DORMER_ROOF_BAND_M[0] || topM >= dormerTopM + DORMER_ROOF_BAND_M[1]) return topM;
+  const to = Math.round((dormerTopM + DORMER_ROOF_BAND_M[1]) * 1000) / 1000;
+  return to <= maxM ? to : topM;
+}
 
 /** One cross-roof gable (see `FrontRoofSpec.crossGables`): feet `leftRD`/`rightRD` and `apexRD` on the facade line. */
 export interface CrossGable { leftRD: number[]; apexRD: number[]; rightRD: number[]; leftM: number; apexM: number; rightM: number }
@@ -547,7 +563,9 @@ export function recipeRoofFacts(facts: BuildingFacts, input: RecipeRoofInput, op
     }
     // Attic: the recipe's steep face, capped by the hint's top (a photo row, a row ridge) and, unless the hint says otherwise, by the 3DBAG p95.
     // `floorM` (RoofIntent.dormerFloor): the top lifted to carry the band's dormers, under the faces' meeting line only.
-    const floored = (rb: number, maxM: number) => spec.floorM === undefined || rb >= spec.floorM ? rb : r3(Math.max(rb, Math.min(spec.floorM, maxM)));
+    const lifted = (rb: number, maxM: number) => spec.floorM === undefined || rb >= spec.floorM ? rb : r3(Math.max(rb, Math.min(spec.floorM, maxM)));
+    // A top on a dormer's roof clears it (`dormerTopM`), under the faces' meeting line only.
+    const floored = (rb: number, maxM: number) => clearDormerRoof(lifted(rb, maxM), spec.dormerTopM, maxM);
     const bandCapM = (b as {ownCapM?: number}).ownCapM ?? capM;
     const pitch = spec.pitchDeg ?? o.frontPitchDeg, tb = Math.tan(pitch * Math.PI / 180);
     if (spec.riseM !== undefined) {
