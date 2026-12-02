@@ -45,14 +45,18 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **First batch held (David 2026-12-01, "not really capturing the feel"):** the kit now draws console cornices, stone dormers, painted grounds (see HISTORY, Lennepkade). Restaged all 7 plus new ring faces (see HISTORY 2026-12-02); dark glass merged. Next: judge pass on the held faces; curved erkers and dormer aedicules need schema approval. Kit still can't say: cream stone gable stripes, smooth/rusticated stucco, dormer scroll consoles/acroteria, a dentil course within budget, arched door on a painted ground, erker balustrade aprons.
   - **Face pipeline follow-ups (2026-12-02):** rounds 7–9 fixed big glass, budget, sash frames, casement lights, colour patch. Open:
     - **Glass tint** (no field; waits on David): the main reason rows read darker than photos.
+    - **Colour self-check vs authored colour:** when the patch leaves a design as authored (reading outside 0.55–1.8), the self-check still fails and holds the face (obrecht-12-20, vermeer-16-28).
+    - **mieris-14-22:** the round 11 rerun lost round 9's arched window heads, set the neck blocks half a storey low, and drew a tall mansard instead of a low roof with dormers.
+    - **Candidate screening:** skip plots under scaffold wrap (ruysdael-59-99 got through).
     - **Long faces:** one revise can make structure worse on 14–17 plots (bree-151-195).
     - **Front read on clipped pale brick:** it labels the brick red-brown (bellamy-127 plots 1–2); the colour patch can't correct that.
-    - **Kit gaps:** masonry mullions; coloured band courses (drawn grey-white); a raised flat tower or attic on one plot; neck/curved gables drawn as spikes; arched door surrounds; raised parapets.
+    - **Kit gaps:** masonry mullions; coloured band courses (drawn grey-white); a raised flat tower or attic on one plot; neck gables drawn narrow and tall like chimneys (obrecht-19-27, vermeer-16-28 plot 2: the reader now names plumb blocks as necks, but the author's neck width and rise come out chimney-shaped); a stepped top on a neck (bree plots 5, 7); wide gridded school windows (ruysdael-41-57); Amsterdam School horizontal bands and corner bays; red tile roof bands; arched ground-floor heads; arched door surrounds; raised parapets.
     - **Still open:** Haparandaweg glass tags go in the block-kit palette, not `apply-material-slot-tags`. The bilder 236474 storey-3 window read puts the sill below the floor. lennepkade 152612 reads 1 storey where it has 3.
     - **Kit gaps seen (no fields added):** a 4 m segmental carriage arch (`doorArch` is semicircular and ≤ 2.6 m); paired arched doors; stone balustrade balconies; tripartite stone-framed windows; stair-tower piers rising above a parapet; a perforated brick parapet.
-  - **Faces staged, not installed (2026-12-02):** about 23 lean faces from rounds 6–10. Sheets are in the face-r4 lane at `artifacts/face-r4/<face>/sheet-r10.png` (or the latest `-r9`/`-r8`).
+  - **Faces staged, not installed (2026-12-02):** about 28 lean faces from rounds 6–11. Sheets are in the face-r4 lane at `artifacts/face-r4/<face>/sheet-r11.png` (or the latest `-r10`/`-r9`/`-r8`).
     - Good: heije-40-56, bellamy-127-141, maes-113-121, obrecht-12-20.
-    - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192, hasebroek-90-98, miereveld-1-13.
+    - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192, hasebroek-90-98, miereveld-1-13, maes-106-114, obrecht-19-27, mieris-32-50.
+    - Fair: mieris-14-22, evertsen-145-155, vermeer-35-53, vermeer-16-28, ruysdael-41-57, ruysdael-15-55, obrecht-53-73, bree-151-195. Poor-fair, do not install: ruysdael-59-99.
     - Installing any of them is David's call. The proposed first batch is the good four plus honthorst and hasebroek.
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.

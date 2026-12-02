@@ -31,6 +31,13 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Faces round 11: the colour patch trusts less, and gables stop being spikes (2026-12-02)
+
+- **Colour patch trust band:** the patch still runs from 0.5 to 2, but a strip reading outside 0.55–1.8, or within about 10 % of the clamp, now leaves the design's authored colour, and the run logs it. Only designs the patch actually moved get the hue-only family clamp. vermeer-16-28's middle plots read x2.0–2.6 and had come out pink; they now stay the authored red-brown, as in the photo.
+- **Neck gables:** the spikes came from the reader, not the kit. The front read named plumb-sided gable blocks "point", and reconcile then forced point on the author. The prompt now says plumb sides make a neck. A glossary line describes the plumb-sided block, and reconcile accepts a neck or bell crown with a pediment cap as agreeing with a "point" read. No kit change. mieris-14-22's twin gables are now plumb blocks with ears. Necks elsewhere (obrecht-19-27, vermeer-16-28 plot 2) still come out narrow and chimney-like.
+- **Kit (`fit.ts`):** a stoop under a door that sits against the party wall keeps its front margins instead of refusing the face. fit-golden: all 448 identical.
+- **Five new faces:** obrecht-19-27 and mieris-32-50 fair-good; vermeer-35-53 and ruysdael-41-57 fair; ruysdael-59-99 poor-fair (one plot was under scaffold wrap and should have been screened out). About 90–150k author tokens per face.
+
 ## Faces round 10: a revise that can't make things worse (2026-12-02)
 
 **Revise guard.** `reviseGuard.ts` is pure code with no model call. For each plot it compares the pre- and post-revise designs on three measures:
