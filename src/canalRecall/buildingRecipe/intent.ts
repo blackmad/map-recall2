@@ -858,6 +858,13 @@ export interface FrontIntent {
    * red spandrels), 2 cm proud, cut round the openings; the painted bands stay 2 cm in front of it.
    */
   bandPiers?: boolean;
+  /**
+   * Glass tone (David 2026-12-02, "sure"): the window panes' colour as the photo shows them where they read pale (net
+   * curtains, sky reflections) instead of the stock dark glass, with the evidence. Every window of the front (not the shop
+   * glass, not doors) takes it as a measured pane tint on its glass material (the material stays glass, tagged
+   * `tintSource: measured`, so a later look can reskin it). Absent = the stock glass, byte-identical.
+   */
+  glassTone?: {colour: string; evidence: string};
   /** The same house module repeated along this front (rows built together, double fronts). */
   repeat?: { count: number | 'fit'; mirrorAlternate?: boolean;
     /**
@@ -2285,6 +2292,10 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (sf.shopShare !== undefined && !sf.residentialDoor) problems.push(`${at}.shopfront.shopShare: only with residentialDoor (it is ignored alone); give the shop its bays instead`);
     }
     if (f.windowSurround !== undefined) oneOf(f.windowSurround, WINDOW_SURROUNDS, `${at}.windowSurround`);
+    if (f.glassTone !== undefined) {
+      const g = f.glassTone as unknown as Record<string, unknown>;
+      if (!g || typeof g !== 'object' || typeof g.colour !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(g.colour) || typeof g.evidence !== 'string' || !g.evidence.trim() || Object.keys(g).some(k => k !== 'colour' && k !== 'evidence')) problems.push(`${at}.glassTone: {colour: "#rrggbb", evidence: "what the photo shows"}`);
+    }
     if (f.surroundStoreys !== undefined) { if (!Array.isArray(f.surroundStoreys)) problems.push(`${at}.surroundStoreys must be a list`); else f.surroundStoreys.forEach(v => count(v, `${at}.surroundStoreys`, 0, f.storeys - 1)); }
     if (f.surroundBays !== undefined) {
       if (!Array.isArray(f.surroundBays) || !f.surroundBays.length || f.surroundBays.some(v => !Number.isInteger(v) || v < 0 || v > 24)) problems.push(`${at}.surroundBays: a non-empty list of bay indices 0..24`);

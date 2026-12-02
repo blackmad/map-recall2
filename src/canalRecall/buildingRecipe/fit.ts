@@ -917,7 +917,9 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const elevation: CanalhouseElevation = {
       id: front.id, polygonIndex, edgeIndex, ...(endIndex !== (edgeIndex + 1) % n ? {endEdgeIndex: endIndex, frontageToleranceM: surveyed(round(Math.min(.3, deviation + .01)))} : {}),
       ...(deviation > .3 ? {frontagePlan: surveyed({maxInsetM: round(Math.min(1, Math.max(maxIn, .01) + .02)), maxOutsetM: round(Math.min(.5, maxOut + .02))})} : {}),
-      openings: seen(moduleOpenings.map(flip).map(o => (sashed && o.kind === 'window' && /^s\d+-b\d/.test(o.id) ? {...o, barSurface: 'joinery' as const} : o)).map(o => pieces.length > 1 ? {...o, id: `${front.id}-${o.id}`} : o)),
+      openings: seen(moduleOpenings.map(flip).map(o => (sashed && o.kind === 'window' && /^s\d+-b\d/.test(o.id) ? {...o, barSurface: 'joinery' as const} : o))
+        // `glassTone`: the front's windows (not shop glass or doors) take the photo's pane colour as a measured tint.
+        .map(o => front.glassTone && o.kind === 'window' && /^s\d+-b\d/.test(o.id) && !o.paneTint ? {...o, paneTint: front.glassTone.colour.toLowerCase()} : o).map(o => pieces.length > 1 ? {...o, id: `${front.id}-${o.id}`} : o)),
       ...(front.palette ? {palette: seen(paletteFor(intent, front))} : {}),
     };
     // Relieving arches over arched heads: a brick-on-edge ring (band brick or stone dressing).

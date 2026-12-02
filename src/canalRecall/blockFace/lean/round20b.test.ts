@@ -3,6 +3,7 @@
  * "missing arched detailing over windows" (the arch ring tone).
  */
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {poolPlotStoreys, settleWindows, type FrontWindowReading, type WindowsReading} from './windowSize.ts';
 import {ringOverWindow, settleArchTones, type Rgb, type Sampler} from './archTone.ts';
@@ -74,4 +75,17 @@ test('arch tone: a ring that reads as the wall stays, a stated band that is not 
   assert.equal((fd.designs[0].design as any).fronts[0].windowHead.archRing.colour, 'wall');
   assert.equal(settleArchTones(mk(undefined, 'relieving', 'stone'), [{design: 'd', front: 0, windows: [dark, dark, dark]}]).length, 0);
   assert.equal(settleArchTones(mk(), [{design: 'd', front: 0, windows: [dark, dark]}]).length, 0, 'too few windows');
+});
+
+test('glassTone (David "sure"): validated with evidence, glossary line, windows only take the tint', async () => {
+  const {validateIntent} = await import('../../buildingRecipe/intent.ts');
+  const {KIT_GLOSSARY} = await import('./kitDigest.ts');
+  assert.ok(KIT_GLOSSARY.some(l => l.startsWith('GLASS TONE')));
+  const base = JSON.parse(fs.readFileSync('src/canalRecall/blockFace/lean/fixtures/hooch-8-22-r19-intent.json', 'utf8'));
+  const h = base.houses.find((x: any) => x.design);
+  const mk = (g: unknown) => ({...h.design, fronts: [{...h.design.fronts[0], glassTone: g}]});
+  const probs = (g: unknown) => { try { validateIntent(mk(g) as any); return ''; } catch (e) { return (e as Error).message; } };
+  assert.match(probs({colour: 'pale'}), /glassTone/);
+  assert.match(probs({colour: '#c8d2d8'}), /glassTone/, 'needs evidence');
+  assert.doesNotMatch(probs({colour: '#c8d2d8', evidence: 'net curtains'}), /glassTone/);
 });
