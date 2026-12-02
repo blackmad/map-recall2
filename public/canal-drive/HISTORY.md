@@ -31,6 +31,18 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Faces round 15: a roof-over-sky gate, and the install list re-checked (2026-12-02)
+
+- **Wide windows on hofmeyr-2-14:** the per-cell window settle (windowSize.ts) took strip runs that a tree had merged (3.5 m, 5.8 m) and wrote them as bay widths. Revise pass 2 tried to undo it but was refused as "measured". The settle now refuses runs outside 0.5–3.2 m.
+- **Corner block too low (continuity.ts):** the tower's 15 m read was refused against the 13 m skyline, so the plot measured nothing and stood at 3DBAG's tower top. A refused read now keeps the skyline. A new `towerRise.ts` settle lifts a tower to the photo's top over its own bays.
+- **`roof-over-sky` gate:** `photoTopM` reads the photo's roof top for flat or cornice fronts whose roof the strip shows. Thresholds come from 91 plots on 83 faces: matching draws measure −0.13 to +0.10 m, staged faces reach at most +0.49 m, bad draws +0.63 m and up. A plot over 0.6 m holds; 0.45–0.6 m is a repair (the hysteresis band).
+- **Re-check of the install list:** ten staged draws were recompiled under current code, with no author calls. All compile byte-identical.
+  - Still stage: maes-113-121, hals-5-19, mieris-14-22, obrecht-75-81 (one repair), reij-8-24, heije-40-56, honthorst-42-50, hasebroek-90-98.
+  - Hold: obrecht-12-20 (storey-height gate on plot 5; the r11 draw is lost) and bellamy-127-141 (interference on plots 3–4).
+- **Guard flaw:** the never-worse guard compared a new draw against the previous draw's verdict as scored under older gates. It should re-score the previous draw under current code first.
+- **New:** concertgebouwplein-21-29 stages (fair: the bays are drawn flat and the corner loggia is missing); cronj-1-17 holds (grey-buff brick read as red-brown).
+- **Cost:** about 560k tokens.
+
 ## Landmark front pick: the real front, not a neighbour's wall (2026-12-02)
 
 The old pick (front-auto: select.ts `pickWall`, front.ts) went wrong in three places:

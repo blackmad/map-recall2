@@ -45,7 +45,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **First batch held (David 2026-12-01, "not really capturing the feel"):** the kit now draws console cornices, stone dormers, painted grounds (see HISTORY, Lennepkade). Restaged all 7 plus new ring faces (see HISTORY 2026-12-02); dark glass merged. Next: judge pass on the held faces; curved erkers and dormer aedicules need schema approval. Kit still can't say: cream stone gable stripes, smooth/rusticated stucco, dormer scroll consoles/acroteria, a dentil course within budget, arched door on a painted ground, erker balustrade aprons.
   - **Face pipeline follow-ups (2026-12-02):** rounds 7–9 fixed big glass, budget, sash frames, casement lights, colour patch. Open:
     - **Glass tint** (no field; waits on David): the main reason rows read darker than photos.
-    - **Roof drawn taller than the photo's skyline** has no gate (reij-28-42 r14: 9.7 m against 8.8 m).
+    - **Never-worse guard** should re-score the previous draw under current gates before comparing (hofmeyr-2-14 kept a worse r14 draw).
+    - **Front read calls grey-buff brick red-brown** (cronj-1-17 plots 1–4: #979387 read as #775749).
     - **reij-28-42:** the r14 author dropped the cream bays; the r13 draw is kept but holds on colour (drawn too light).
     - **Long faces:** one revise can make structure worse on 14–17 plots (bree-151-195).
     - **Front read on clipped pale brick:** it labels the brick red-brown (bellamy-127 plots 1–2); the colour patch can't correct that.
@@ -53,8 +54,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - **Still open:** Haparandaweg glass tags go in the block-kit palette, not `apply-material-slot-tags`. The bilder 236474 storey-3 window read puts the sill below the floor. lennepkade 152612 reads 1 storey where it has 3.
     - **Kit gaps seen (no fields added):** a 4 m segmental carriage arch (`doorArch` is semicircular and ≤ 2.6 m); paired arched doors; stone balustrade balconies; tripartite stone-framed windows; stair-tower piers rising above a parapet; a perforated brick parapet.
   - **Faces staged, not installed (2026-12-02):** about 28 lean faces from rounds 6–11. Sheets are in the face-r4 lane at `artifacts/face-r4/<face>/sheet-r11.png` (or the latest `-r10`/`-r9`/`-r8`).
-    - Good: heije-40-56, bellamy-127-141, maes-113-121, obrecht-12-20 (r11 draw), hals-5-19.
-    - Fair-good to good: mieris-14-22 (r13), reij-8-24 (r13), obrecht-75-81.
+    - Re-checked under current code on 2026-12-02, and they still stage: maes-113-121, hals-5-19, reij-8-24, mieris-14-22, honthorst-42-50, heije-40-56, hasebroek-90-98, obrecht-75-81. Proposed install batch: these eight.
+    - Now hold: obrecht-12-20 (plot 5 storey height; the r11 draw is lost) and bellamy-127-141 (interference).
     - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192, hasebroek-90-98, miereveld-1-13, maes-106-114, obrecht-19-27, mieris-32-50.
     - Fair: mieris-14-22, evertsen-145-155, vermeer-35-53, vermeer-16-28, ruysdael-41-57, ruysdael-15-55, obrecht-53-73, bree-151-195. Poor-fair, do not install: ruysdael-59-99.
     - Installing any of them is David's call. The proposed first batch is the good four plus honthorst and hasebroek.
