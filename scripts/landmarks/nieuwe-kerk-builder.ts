@@ -2,6 +2,11 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './nieuwe-kerk-footprints.json';
 type Colour=Parameters<BuildingTools['add']>[1];
+/** The transept (w747911439, 34 m): buff-grey sandstone ashlar in every crop of the south chapel edge, about 1.2x lighter
+ * than the banded brick-and-stone chapels and nave. Palette name only (`sandstone`), tagged in material-slot-tags.ts
+ * (lane landmark-r6-20261202); the walls and gable infill of every other part keep `brick`. */
+const transeptStone='sandstone' as Colour;
+const TRANSEPT_PARTS=new Set(['w747911439']);
 /** Original Gothic Nieuwe Kerk: exact current roof parts and native facade. */
 export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
@@ -9,7 +14,7 @@ export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
  function mesh(v:number[],c:Colour){if(!v.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();add(g,c);}
  // Explicit roof panels own the top surface. Retain extrusion walls/bottoms,
  // omitting upward caps that otherwise flicker against the gray flat roofs.
- function body(polys:number[][][][],base:number,h:number){for(const p of polys){const g=new T.ExtrudeGeometry(shape(p),{depth:h,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,base+h,0);const positions=g.getAttribute('position'),normals=g.getAttribute('normal'),v:number[]=[];for(let i=0;i<positions.count;i+=3){if(normals.getY(i)>.9&&normals.getY(i+1)>.9&&normals.getY(i+2)>.9)continue;for(let j=0;j<3;j++)v.push(positions.getX(i+j),positions.getY(i+j),positions.getZ(i+j));}g.dispose();mesh(v,'brick');}}
+ function body(polys:number[][][][],base:number,h:number,c:Colour='brick'){for(const p of polys){const g=new T.ExtrudeGeometry(shape(p),{depth:h,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,base+h,0);const positions=g.getAttribute('position'),normals=g.getAttribute('normal'),v:number[]=[];for(let i=0;i<positions.count;i+=3){if(normals.getY(i)>.9&&normals.getY(i+1)>.9&&normals.getY(i+2)>.9)continue;for(let j=0;j<3;j++)v.push(positions.getX(i+j),positions.getY(i+j),positions.getZ(i+j));}g.dispose();mesh(v,c);}}
  function arch(x:number,y:number,z:number,w:number,h:number,a:number,c:Colour){const s=new T.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h-w/2);s.absarc(0,h-w/2,w/2,0,Math.PI,false);s.closePath();add(new T.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false,curveSegments:5}),c,x,y,z,a);}
  function pairedWindow(x:number,y:number,z:number,a:number,w=2.1,h=2.4){const nx=Math.sin(a),nz=Math.cos(a);box(x,y,z,w+.28,h+.2,.11,'stone',a);box(x+nx*.1,y+.08,z+nz*.1,w,h,.09,'glass',a);box(x+nx*.2,y+.05,z+nz*.2,.12,h,.12,'stone',a);box(x+nx*.2,y+h*.52,z+nz*.2,w,.1,.12,'stone',a);box(x,y+h+.1,z,w+.42,.22,.35,'stone',a);}
  function band(ring:number[][],y:number,h:number,d:number,c:Colour){for(let i=0;i<ring.length-1;i++){const p=ring[i],q=ring[i+1];box((p[0]+q[0])/2,y,(p[1]+q[1])/2,Math.hypot(q[0]-p[0],q[1]-p[1]),h,d,c,-Math.atan2(q[1]-p[1],q[0]-p[0]));}}
@@ -17,7 +22,8 @@ export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
  for(const p of source.residualParentPolygons){const g=new T.ShapeGeometry(shape(p));g.rotateX(Math.PI/2);add(g,'slate',0,13,0);}
  for(const part of source.parts){
   const tags=part.properties as Record<string,string>,top=Number(tags.height),base=Number(tags.min_height||0),rise=Number(tags['roof:height']||0),eaves=top-rise,glass=tags['roof:material']==='glass';
-  if(!glass)body(part.localPolygons,base,eaves-base);
+  const wall:Colour=TRANSEPT_PARTS.has(part.osmId)?transeptStone:'brick';
+  if(!glass)body(part.localPolygons,base,eaves-base,wall);
   const roofHeight=(x:number,z:number)=>{
    if(tags['roof:shape']==='hipped'){const [x0,z0,x1,z1]=part.bounds,r=part.ridge,nx=r.normal[0],nz=r.normal[1],ux=-nz,uz=nx,dots=part.localPolygons[0][0].map(p=>p[0]*ux+p[1]*uz),lo=Math.min(...dots),hi=Math.max(...dots),edge=Math.min(x*ux+z*uz-lo,hi-x*ux-z*uz);return eaves+rise*Math.max(0,Math.min(1,1-Math.abs(x*nx+z*nz-r.mid)/r.halfSpan,edge/r.halfSpan));}
    if(tags['roof:shape']==='gabled'){const r=part.ridge;return eaves+rise*Math.max(0,1-Math.abs(x*r.normal[0]+z*r.normal[1]-r.mid)/r.halfSpan);}
@@ -36,7 +42,7 @@ export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
    const v:number[]=[];for(const p of part.localPolygons)for(const ring of p)for(let i=0;i<ring.length-1;i++){
     const a=ring[i],q=ring[i+1],segments=[a];if(tags['roof:shape']==='gabled'){const r=part.ridge,d0=a[0]*r.normal[0]+a[1]*r.normal[1]-r.mid,d1=q[0]*r.normal[0]+q[1]*r.normal[1]-r.mid;if(d0*d1<0){const t=d0/(d0-d1);segments.push([a[0]+(q[0]-a[0])*t,a[1]+(q[1]-a[1])*t]);}}if(tags['roof:shape']==='hipped')for(let k=1;k<4;k++)segments.push([a[0]+(q[0]-a[0])*k/4,a[1]+(q[1]-a[1])*k/4]);segments.push(q);
     for(let j=0;j<segments.length-1;j++){const p=segments[j],r=segments[j+1],h0=roofHeight(...p as [number,number]),h1=roofHeight(...r as [number,number]);if(h1>eaves+.001)v.push(p[0],eaves,p[1],r[0],eaves,r[1],r[0],h1,r[1]);if(h0>eaves+.001)v.push(p[0],eaves,p[1],r[0],h1,r[1],p[0],h0,p[1]);}
-   }mesh(v,'brick');
+   }mesh(v,wall);
   }
   if(base>=15)for(const p of part.localPolygons)band(p[0],eaves-.2,.25,.35,'stone');
  }

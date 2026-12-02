@@ -601,14 +601,14 @@
   }
  },
  "munttoren-amsterdam": {
-  "sourceHash": "94954a90302e22f0",
+  "sourceHash": "1663994245017436",
   "buildVersion": 2,
-  "bytes": 50128,
-  "triangles": 2273,
+  "bytes": 54736,
+  "triangles": 2501,
   "lod2": {
-   "sourceHash": "94954a90302e22f0",
+   "sourceHash": "1663994245017436",
    "buildVersion": 6,
-   "bytes": 31488,
+   "bytes": 31932,
    "triangles": 1479
   }
  },
@@ -830,9 +830,9 @@
  },
  "anne-frank-house": {
   "lod2": {
-   "sourceHash": "d626cc976cdc33bc",
+   "sourceHash": "21746e3d0215d3a1",
    "buildVersion": 6,
-   "bytes": 3564,
+   "bytes": 3616,
    "triangles": 48
   }
  },
@@ -1009,14 +1009,14 @@
   }
  },
  "nieuwe-kerk": {
-  "sourceHash": "eb89b13899afa000",
+  "sourceHash": "050b70ce3bc6fcce",
   "buildVersion": 2,
-  "bytes": 84180,
+  "bytes": 85484,
   "triangles": 4849,
   "lod2": {
-   "sourceHash": "eb89b13899afa000",
+   "sourceHash": "050b70ce3bc6fcce",
    "buildVersion": 6,
-   "bytes": 21220,
+   "bytes": 21688,
    "triangles": 1158
   }
  },
@@ -1065,14 +1065,14 @@
   }
  },
  "huis-bartolotti": {
-  "sourceHash": "22e4977c97d55677",
+  "sourceHash": "63e1ae82f7433fe0",
   "buildVersion": 2,
-  "bytes": 28200,
+  "bytes": 28304,
   "triangles": 1112,
   "lod2": {
-   "sourceHash": "22e4977c97d55677",
+   "sourceHash": "63e1ae82f7433fe0",
    "buildVersion": 6,
-   "bytes": 5552,
+   "bytes": 5656,
    "triangles": 167
   }
  },
@@ -2117,14 +2117,14 @@
   }
  },
  "canals-museum": {
-  "sourceHash": "a6eca24167c2892b",
+  "sourceHash": "8019075b6bc33a8d",
   "buildVersion": 2,
-  "bytes": 24720,
+  "bytes": 24772,
   "triangles": 1041,
   "lod2": {
-   "sourceHash": "a6eca24167c2892b",
+   "sourceHash": "8019075b6bc33a8d",
    "buildVersion": 6,
-   "bytes": 4928,
+   "bytes": 4980,
    "triangles": 130
   }
  },
