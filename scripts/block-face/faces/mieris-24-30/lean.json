@@ -459,6 +459,183 @@
      "receipt": "lean door read (doorRead.ts): the author's doorLeaf kept; unstated arch from the read (1 door(s) read; span 1.85 m (kit 0.95), two leaves (the kit default), panelled, glazed above (0.25), fanlight of 2 panes, arch over the door)"
     }
    ]
+  },
+  "rooflineLane": {
+   "when": "2026-12-02",
+   "code": "4e69ace2e1",
+   "mode": "anchored settle (resettle.ts --from=--anchor=<anchor>) on Round A plus face edits read off the strip at full resolution; no author, no model calls",
+   "review": "David rejected Round D: the two left houses share one flat parapet (strip x 60-266) but drew a tall narrow tower beside a lower block; the twin gables are stepped crests with pale tips and a pointed finial, plumb and flush, not pentagons on bell feet; the roof between and beside them is a pale steep mansard, not a low dark slate band",
+   "from": "artifacts/face-r4/roundA/mieris-24-30 (face-r4-20261202 worktree)",
+   "anchor": "Round A intent with the edits below (artifacts/face-mieris/anchor in face-mieris-20261202)",
+   "edits": [
+    {
+     "at": "houses[121101].design.fronts[0].bayWidths",
+     "value": [
+      1,
+      2
+     ],
+     "why": "the raised block covers no. 30's right axis from strip x 60 of its 0-183 span; the left axis is the narrow one"
+    },
+    {
+     "at": "houses[121101].design.fronts[0].bayFill",
+     "value": [
+      0.64,
+      0.32
+     ],
+     "why": "both axes show one window size (about 1.0 m)"
+    },
+    {
+     "at": "houses[121101].design.fronts[0].tower",
+     "value": {
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.46
+     },
+     "why": "the raised part's window stands from about the neighbours' cornice line up (strip rows 207-280)"
+    },
+    {
+     "at": "houses[109538].design.fronts[0].tower",
+     "value": {
+      "lightSill": 0,
+      "lightRise": 0.52
+     },
+     "why": "same window in no. 28's raised part (the stock 0.3 sill left it out under the top)"
+    },
+    {
+     "at": "types[mieris-24-30-d2].crowns.main",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 2.0,
+       "rise": 0.85,
+       "steps": 3
+      },
+      "crownEdge": "none",
+      "gableOrnament": {
+       "finial": "crab",
+       "stepPinnacles": true
+      },
+      "cornice": "simple",
+      "crownAt": {
+       "from": 0.52,
+       "to": 1
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.6,
+       "sill": 0
+      }
+     },
+     "why": "gable over no. 26 at strip x 560-678: a plumb brick block 2.0 m over the cornice, three treads a side with a pale tip on each, crest about 17.1 m, tips to 17.5 m; window 1.1 x 1.6 m from the cornice line"
+    },
+    {
+     "at": "types[mieris-24-30-d2].crowns.neckLeft",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 2.0,
+       "rise": 0.85,
+       "steps": 3
+      },
+      "crownEdge": "none",
+      "gableOrnament": {
+       "finial": "crab",
+       "stepPinnacles": true
+      },
+      "cornice": "simple",
+      "crownAt": {
+       "from": 0,
+       "to": 0.37
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.6,
+       "sill": 0
+      },
+      "hoist": true
+     },
+     "why": "twin gable over no. 24 at x 678-772, the one with a dark hoist hood"
+    },
+    {
+     "at": "types[mieris-24-30-d2].roof",
+     "value": {
+      "material": "zinc",
+      "rise": 0.38
+     },
+     "why": "mansard face between and beside the gables, about 1.2-1.4 m over the cornice (strip rows 223-247), pale on the strip (sky on the steep face): zinc, the palest roof material"
+    },
+    {
+     "at": "houses[109538].design.roof",
+     "value": {
+      "material": "zinc",
+      "rise": 0.39
+     },
+     "why": "the same mansard over no. 28 beside its raised block"
+    },
+    {
+     "at": "houses[121101].design.roof.material",
+     "value": "zinc",
+     "why": "one material along the row (slate beside zinc at the 121101|109538 wall laid 0.9 m2 coplanar roof, a glb audit fail)"
+    }
+   ],
+   "out": "artifacts/face-mieris/new (face-mieris-20261202 worktree)",
+   "intentSha256": "3ff8f8f117d4251ac95894e265f0d33aad121be23e509185e25b99546a4648c0",
+   "receipts": [
+    "lean tower line (towerLine.ts): the strip's cornice beside the tower at 14.88 m; the plot's 16.4 m eaves read the tower's 17.27 m top: measured eaves 121101 -> strip row 252",
+    "lean tower line (towerLine.ts): towers 121101 | 109538 meet on their party wall, strip tops 17.27 | 16.77 m: one raised block at the wall's 16.77 m",
+    "lean tower line (towerLine.ts): 121101 tower rise 1 -> 0.54 storeys (top 16.77 m over the 14.88 m eaves, upper storey 3.51 m)",
+    "lean tower line (towerLine.ts): 109538 tower rise 0.8 -> 0.76 storeys (top 16.77 m over the 14.2 m eaves, upper storey 3.4 m)",
+    "lean glass read (glassRead.ts): own-121101 glassTone #f2f2e9 (strip: median of 280 samples in 3 window cells, luminance 241 against the wall's 177)",
+    "lean glass read (glassRead.ts): own-109538 glassTone #fdfdf9 (strip: median of 380 samples in 6 window cells, luminance 253 against the wall's 152)",
+    "lean arch tone (archTone.ts): ring #aa9781 vs wall #ccd2b8 over 3 window(s) on the strip, 3 differ by 22+; read, not drawn: a band brick would recolour the lintel courses",
+    "lean arch tone (archTone.ts): ring #7c765e vs wall #bfb39d over 9 window(s) on the strip, 9 differ by 22+; read, not drawn: a band brick would recolour the lintel courses",
+    "lean arch tone (archTone.ts): ring #b39e81 vs wall #f8f9f1 over 11 window(s) on the strip, 11 differ by 22+; read, not drawn: a band brick would recolour the lintel courses"
+   ],
+   "sheet": "artifacts/face-mieris/new/sheet.png",
+   "rooflineCrop": "artifacts/face-mieris/new/roofline-pair.png",
+   "skylineM": {
+    "note": "photoTopM over strip spans [0-60, 60-183, 183-266, 266-432, 431-555, 560-678, 678-772, 772-930]",
+    "photo": [
+     16.38,
+     17.27,
+     16.77,
+     15.38,
+     15.38,
+     17.07,
+     17.27,
+     15.57
+    ],
+    "roundA": [
+     16.77,
+     20.68,
+     16.98,
+     16.77,
+     16.68,
+     17.07,
+     17.18,
+     16.77
+    ],
+    "new": [
+     14.97,
+     16.77,
+     16.77,
+     15.47,
+     15.47,
+     16.88,
+     16.77,
+     15.47
+    ]
+   },
+   "verdict": "better than Round A, no plot worse: no. 30 and no. 28 rise as one raised block to 16.8 m (Round A 20.7 | 17.0 m), no. 30 eaves 14.9 m with its rows level with no. 28; nos. 26 and 24 draw two plumb stepped gables with pale tips and finials meeting at their party wall with the notch between, and a zinc mansard face 1.2 m over the cornice beside them",
+   "notDrawn": [
+    "the cornice runs across under the gables and the raised block; the strip stops it at their sides and the gable/raised windows start about 0.4 m below that line",
+    "no. 30 left axis: a pale glazed roof structure over the cornice (strip to 16.4 m)",
+    "mansard colour: the strip reads the steep face near sky-white; the kit draws the zinc grey",
+    "no. 24's hoist: drawn as the kit's beam end under the crest, the strip shows a dark hood just over the gable window",
+    "tower and gable lights keep the stock dark glass; the body windows take the strip glass tone"
+   ]
   }
  },
  "status": "failed",
