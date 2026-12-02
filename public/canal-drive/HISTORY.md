@@ -31,6 +31,15 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Faces round 14: roofs seen over the eaves, bracketed iron balconies (2026-12-02)
+
+- **Parapet-roof false hold:** any front with a flat gable and no dormers counted as a parapet front, whatever the photo showed. The strip's skyline is the ridge, so nothing looked at the tiles above the drawn eaves. `roofSeen` (faceDefects.ts) now reads a 1 m band from 0.3 m over the eaves. Tile, slate or zinc covering 20 % or more of it means the roof is seen; leaves don't count. This released reij-28-42 plots 1–6, maes-32-42 plots 5–6 and ruysdael-59-99 plot 9. True parapets (0–0.10) still hold.
+- **Kit:** a new `iron-bracketed` value in the existing `balconies.style` enum, so no new schema field. It draws a thin iron plate on dark triangular brackets under a wrought-iron rail. fit-golden: all 448 recipes identical. Hondecoeter's balcony misses went from 7 of 7 plots to 2.
+- **Correction to round 13:** the lightness family rule flipped hondecoeter-18-30 plots 1–3 to buff, but those walls are 4–14 % clipped by low sun, and the lane's crop and judge read them as red-brown. The rule now needs a wall clipped no more than 3 %. The integrator could not settle this from the strip alone.
+- **reij-8-24:** the storey fold now persists in a fresh run. The fresh draw held, so the never-worse guard kept the staged round 13 draw.
+- **New faces:** hofmeyr-2-14 is fair-good but held (dormers over the roof, parapet on plot 5); hasebroek-105-115 is fair and held. Stepped-top necks were not done: a new gable kind touches crownOutline.ts and about eight houseSpec files.
+- **Cost:** about 570k tokens.
+
 ## Faces round 13: striped grounds, matching twin gables, measured buff brick (2026-12-02)
 
 - **Striped ground storeys:** reij-8-24's author wrote "striped red/cream brick" but drew plain brick. The glossary offered `brickStripes` only across a gable, and nothing compared the description with the fields. Fixed with:
