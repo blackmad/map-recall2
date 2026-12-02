@@ -1853,14 +1853,14 @@
   }
  },
  "oude-lutherse-kerk": {
-  "sourceHash": "35dd3bd53e42e37a",
+  "sourceHash": "25dff0aff7617d30",
   "buildVersion": 2,
-  "bytes": 45756,
+  "bytes": 45808,
   "triangles": 2162,
   "lod2": {
-   "sourceHash": "35dd3bd53e42e37a",
+   "sourceHash": "25dff0aff7617d30",
    "buildVersion": 6,
-   "bytes": 7428,
+   "bytes": 7480,
    "triangles": 260
   }
  },
@@ -4071,14 +4071,14 @@
   }
  },
  "maagdenhuis": {
-  "sourceHash": "c34fc876ce56972f",
+  "sourceHash": "9a287efd327a952f",
   "buildVersion": 2,
-  "bytes": 72348,
+  "bytes": 72400,
   "triangles": 3634,
   "lod2": {
-   "sourceHash": "c34fc876ce56972f",
+   "sourceHash": "9a287efd327a952f",
    "buildVersion": 6,
-   "bytes": 31336,
+   "bytes": 31388,
    "triangles": 1480
   }
  },
@@ -4131,14 +4131,14 @@
   }
  },
  "noorderkerk": {
-  "sourceHash": "a4227eb4d1476caf",
+  "sourceHash": "28a558c78571b4ec",
   "buildVersion": 2,
-  "bytes": 64464,
+  "bytes": 64516,
   "triangles": 2856,
   "lod2": {
-   "sourceHash": "a4227eb4d1476caf",
+   "sourceHash": "28a558c78571b4ec",
    "buildVersion": 6,
-   "bytes": 11956,
+   "bytes": 12008,
    "triangles": 417
   }
  },
