@@ -121,6 +121,7 @@ STRUCTURE (face-r4: the misses unaided authors left that the kit already draws),
 - the bay rhythm: unequal axes (wide-narrow-narrow-wide, a wide window beside a pair of narrow ones) = bayWidths weights per bay, counted by the brick piers between windows;
 - a dark base storey (stone, tile or dark brick under a lighter wall) = paintedStoreys {storeys: [0], colour}; a light painted ground = groundFront wall colour;
 - an arched entrance or gateway on the ground storey up to 2.6 m wide = doorArch {span, apex} on its doorBay; a wider carriage arch the kit cannot draw: name it in the note, and never draw a gable or tower for it;
+- the window heads, storey by storey: a brick relieving arch or hood over the windows (darker red or light voussoirs) = windowHead {kind relieving, storeys, archRing {colour band|stone}} with palette.band the arch brick; an arched window = segmental or round. A ring in colour wall cannot be seen; never leave flat heads under arches the photo shows;
 - the share of cream/white against brick on each front: deep cream cornices (entablature with its rise), cream stone stripes across the piers (bands painted + bandLines + bandHeights, pierBlocks), painted ground storeys (groundFront colour or paintedStoreys);
 ${roofline(skyPlots)}
 - dormers: their body material and window size (dormerBody, dormerWindow, dormerSize);

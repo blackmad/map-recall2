@@ -51,9 +51,11 @@ import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerd
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
-import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {poolPlotStoreys, settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRails.ts';
-import {measureSplits, readRaw} from './windowSize.ts';
+import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
+import {archToneReads} from './archTone.ts';
+import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.ts';
 import {recordedStripHold, spanGreyShare} from '../../../src/canalRecall/blockFace/strip.ts';
 import {frontageRefusal, probeIntent} from '../../../src/canalRecall/blockFace/lean/frontageProbe.ts';
 import {compileFace} from '../compile.ts';
@@ -305,6 +307,12 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // from the foot read (foot-read.ts, entrance.ts); a door off a short stoop is read, not drawn (a schema limit).
       const cornices = whiteCornices(fd, frNotes);
       if (cornices.length) state.stages.whiteCornice = cornices;
+      // Round 20 (archTone.ts, David on bast-18-30): a wall-coloured relieving ring the strip shows darker or lighter is
+      // drawn in the band brick or stone, so the arches survive at sheet size and in the game.
+      const archTones = settleArchTones(fd, archToneReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd, resolved: houseIntents(intent)}));
+      if (archTones.length) state.stages.archTone = archTones;
+      for (const x of archTones.filter(y => y.mode === 'read-not-drawn')) schemaLimits.push({component: 'windowHead', what: `${x.design}: ${x.receipt}`});
       let entrances: ReturnType<typeof settleEntrances> = [];
       if (hasSouterrain(fd)) {
         const foot = await footRead(ff, {ledgerFace});
@@ -314,7 +322,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
@@ -469,6 +477,27 @@ export async function runFace(face: string, o: RunOptions = {}) {
         try { rounds.push(await selfCheck(ff, intent, designOf, `p${pass}s`, rowEaves, splits)); }
         catch (e) { revise.push({pass, compileError: `after the measured split: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsplit); intent = expandToIntent(fd); }
       }
+    }
+  }
+  // Round 20 (bilder-52-58, David "windows are off here"): a plot the revise split into fronts was settled at r0 as part
+  // of a shared design, whose reading cut its windows by the design's shares (unread storeys kept the kit's 0.5 default).
+  // Its fronts are read once the split is measured: their windows settle on the last round (width, per-cell rhythm,
+  // heights), and the face is recompiled once.
+  if (revise.length && splits.size) {
+    // The last round was read before its split was measured (a confirmed split does not recompile): read it again.
+    const lastRun = rounds.at(-1)!, raw = await readRaw(ff.strip.image);
+    const reread = frontReadings(raw, {spans: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre, heightM: raw.height / ff.pixelsPerMetre,
+      fc: JSON.parse(fs.readFileSync(path.join(lastRun.dir, 'review', 'facade-compare.json'), 'utf8')), intent, designOf: p => fd.plots[ff.plots.findIndex(x => x.pandId === p)]?.design ?? '?', measured: splits});
+    const sa = settleFaceWindows(fd, houseIntents(intent), poolPlotStoreys(reread.filter(r => splits.has(r.pandId))));
+    const moved = sa.filter(a => Object.keys(a.changes).length);
+    if (moved.length) {
+      const unsettledDesigns = JSON.stringify(fd.designs);
+      state.stages.windows = [...(state.stages.windows ?? []), ...moved.map(a => ({design: a.design, front: a.front, where: `${a.where} (after the revise)`, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
+      keepFamilies();
+      intent = expandToIntent(fd);
+      console.log(`${face}: window size settled on the revised front splits (${moved.map(a => `${a.design}#${a.front}`).join(', ')}); recompiling`);
+      try { rounds.push(await selfCheck(ff, intent, designOf, 'pw', rowEaves, splits)); }
+      catch (e) { revise.push({pass: 'pw', compileError: `after the window settle: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsettledDesigns); intent = expandToIntent(fd); }
     }
   }
   if (revise.length) state.stages.revise = revise;

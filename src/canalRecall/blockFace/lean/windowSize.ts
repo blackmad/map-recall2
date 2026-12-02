@@ -77,6 +77,14 @@ export const WINDOW_RULES = {
    * the median share like any other. schuyt 237370's 2.5 m French window and 0.8 m sash stay inside it.
    */
   unequalRunM: [0.5, 3.2] as const,
+  /** Unread upper storeys follow the settled ones when at least this many storeys settled taller (round 20). */
+  unreadFollow: 2,
+  /** ... and the storeys over the highest settled one when at least this many settled (round 20). */
+  unreadTop: 3,
+  /** The sill share under a settled window whose head share is lower than its height (round 20). */
+  minSill: 0.08,
+  /** Median strip-minus-drawn height share over which taller windows settle on half the plots (round 20). */
+  tallMedian: 0.16,
   /** The kit's limits: `windowShare` 0.3..0.8 of the front; `bayFill` 0.3..1; heights 0.15..0.9; heads 0.4..0.98 (0.9 here). */
   share: [0.3, 0.8] as const,
   fill: [0.3, 0.92] as const,
@@ -329,13 +337,31 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
   for (const s of storeyIds) {
     if (s <= 0 || s >= f.storeys) continue;
     const hs = deltas.map(d => ({d, h: d.heights.get(s)})).filter((x): x is {d: typeof deltas[number]; h: NonNullable<typeof x.h>} => !!x.h);
-    const dir = agree(hs.map(x => x.h.d), rules.heightTol);
+    let dir = agree(hs.map(x => x.h.d), rules.heightTol);
     const sh = median(hs.map(x => x.h.strip.heightShare)), dh = median(hs.map(x => x.h.drawn.heightShare)), head = median(hs.map(x => x.h.strip.headShare));
+    // Round 20 (bilder-52-58 d3: storey 1 read 0.86 vs drawn 0.57 on two plots, one of them under a balcony rail): taller
+    // windows settle on half the plots when the median is twice the tolerance off, so one misread plot cannot keep them small.
+    if (!dir && hs.length >= 2 && sh - dh > rules.tallMedian && hs.filter(x => x.h.d > rules.heightTol).length * 2 >= hs.length) dir = 1;
     const say = `storey ${s}: strip window ${sh} of the storey (head ${head}) vs drawn ${dh} (${hs.length} plot(s): ${plots(hs.map(x => x.d))})`;
     if (!dir) { notes.push(`${say}; kept`); continue; }
-    const hd = r2(clamp(head, rules.head)), height = r2(Math.min(clamp(sh, rules.height), hd - 0.05));
+    // Round 20 (bilder-52-58): a window taller than its head share allows (the drawn storey lines sit half a metre off the
+    // photo's) keeps its measured height; the head rises to fit it (to the head cap) instead of the window being cut short.
+    const hd = r2(clamp(Math.max(head, clamp(sh, rules.height) + rules.minSill), rules.head)), height = r2(Math.min(clamp(sh, rules.height), hd - 0.05));
     set.set(s, {height, head: hd});
     notes.push(say);
+  }
+  // Round 20 (bilder-52-58, David "windows are off here"): upper storeys no plot reads (a balcony rail, a tree) keep the
+  // kit's default only when the read storeys say nothing; when at least `unreadFollow` storeys settled taller, an unread
+  // upper storey takes their median line (the front's own value, not the kit's 0.5 for a 3 m storey).
+  const up = [...set.entries()].filter(([s, v]) => v.height > defaultWindowLine(f, s).height);
+  if (up.length >= rules.unreadFollow && up.length === set.size) {
+    const mh = r2(median(up.map(([, v]) => v.height))), mhead = r2(median(up.map(([, v]) => v.head)));
+    // Gaps between settled storeys always; storeys over the highest settled one only when `unreadTop` storeys settled
+    // (a canal house's attic windows are often smaller, hals-69-79).
+    const top = Math.max(...up.map(([s]) => s));
+    const unread = Array.from({length: f.storeys - 1}, (_, k) => k + 1).filter(s => !storeyIds.includes(s) && (s < top || up.length >= rules.unreadTop));
+    for (const s of unread) set.set(s, {height: mh, head: mhead});
+    if (unread.length) notes.push(`storeys ${unread.join(', ')} unread: the settled storeys' median ${mh} (head ${mhead})`);
   }
   if (set.size) {
     const line = (s: number) => set.get(s) ?? defaultWindowLine(f, s);
@@ -369,6 +395,31 @@ export function windowSizeCheck(rs: FrontWindowReading[], rules = WINDOW_RULES):
 
 /** One design front's settlement as applied to the face's designs. */
 export interface AppliedWindows { design: string; front: number; where: string; changes: WindowSettlement['changes']; receipt: string; unsettled: string[] }
+
+/**
+ * Round 20 (bilder-52-58): the fronts of one plot cut from one block (twin gables over one storey grid) share their window
+ * lines; read front by front, a balcony rail or a reflection settles one storey on one front only and the twin fronts
+ * draw different windows. Per plot, every storey the fronts read takes the median over its fronts (sill, head and
+ * shares), when those fronts draw the same storey bands; widths stay each front's own.
+ */
+export function poolPlotStoreys(rs: FrontWindowReading[]): FrontWindowReading[] {
+  const byPlot = new Map<string, FrontWindowReading[]>();
+  for (const r of rs) byPlot.set(r.pandId, [...(byPlot.get(r.pandId) ?? []), r]);
+  return rs.map(r => {
+    const mates = byPlot.get(r.pandId)!.filter(m => m.strip && m.drawn);
+    if (mates.length < 2 || !r.strip) return r;
+    const bandsOf = (m: FrontWindowReading) => m.drawn!.storeys.map(s => s ? `${s.storey}:${s.heightM}` : '-').join('|');
+    if (new Set(mates.map(bandsOf)).size > 1) return r;
+    const n = Math.max(...mates.map(m => m.strip!.storeys.length));
+    const storeys = Array.from({length: n}, (_, k) => {
+      const got = mates.map(m => m.strip!.storeys[k]).filter((s): s is StoreyReading => !!s);
+      if (!got.length) return null;
+      const md = (f: (s: StoreyReading) => number) => r2(median(got.map(f)));
+      return {storey: got[0].storey, heightM: got[0].heightM, sillM: md(s => s.sillM), headM: md(s => s.headM), heightShare: md(s => s.heightShare), headShare: md(s => s.headShare)};
+    });
+    return {...r, strip: {...r.strip, storeys}};
+  });
+}
 
 /**
  * Settle every design front of a face and write the result into its designs (mutates `fd`): an own design's front
