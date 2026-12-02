@@ -31,6 +31,19 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Faces round 12: crowns capped, arches kept, scaffold screened (2026-12-02)
+
+- **Neck proportions:** the chimney necks were not a prompt problem. `measuredCrown` in author.ts replaced the author's crown height with a skyline-plus-crown reading, which raised obrecht-19-27's necks from 1.1 to 1.93 storeys, above 3DBAG's roof max. Two caps now apply:
+  - each reading is capped at the roof max + 0.3 m;
+  - a crown cap (height ≤ 1.25 × width + 0.6 m, and ≤ the roof max) runs after authoring and after every patch, including the revise.
+
+  obrecht-19-27's necks now stand about a storey, as in the photo.
+- **Arched heads:** reconcile folded segmental and relieving arches into one "arched" class, so mieris-14-22's segmental heads were drawn as relieving arches without a flag. A majority-arch-kind guard now flags the mismatch; the arches are back on every plot.
+- **Colour self-check:** a reading outside the patch's trust band no longer holds a face. It is left out of the median and noted as "authored colour kept".
+- **Scaffold screening:** the front read answers a per-plot `screen` field (none, scaffold or construction screen). A wrapped plot holds the face before authoring, at about 10k tokens instead of about 200k. Pixel measurement could not separate wrap from white stone.
+- **Teal-brick bug:** raising the chroma of a near-grey drawn wall pushed it along a meaningless hue (wenslauer-1-35 came out teal). Fixed.
+- **New this round:** reij-8-24, fair; it misses its banded ground floor. wenslauer-1-35 and hondecoeter-18-30 are held: buff brick drawn in the wrong family.
+
 ## Maagdenhuis, Noorderkerk and Oude Lutherse Kerk off the default orange (2026-12-02)
 
 Brick slots, measured against the window frames and drawn about 1.12× the measured value:
