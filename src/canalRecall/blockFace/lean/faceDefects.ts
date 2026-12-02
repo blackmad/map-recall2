@@ -157,6 +157,18 @@ export function roofOverSkyChecks(plots: RoofTopPlot[], r = ROOF_TOP): [CheckRes
   ];
 }
 
+/**
+ * Round 17: the install's own GLB audit as a lean gate. compile.ts --install refuses a face unless
+ * `audit.passWithPartyExemption` (every FAIL line of scripts/audit-glb-quality.ts except holes, and holes only off the
+ * party planes); round 16 staged maes-113-121, honthorst-42-50, heije-40-56 and obrecht-75-81, which it then refused
+ * (opening-outside, zfight-tight, coplanar overlap / geometry-regression). Same rule, so nothing stages that would not install.
+ */
+export function installAuditCheck(audit: {exit?: number; out?: string[]; passWithPartyExemption?: boolean} | undefined | null): CheckResult {
+  if (!audit || audit.passWithPartyExemption === undefined) return {id: 'install-audit', pass: true, detail: 'no GLB audit on this compile'};
+  const fails = (audit.out ?? []).filter(l => /^\s+FAIL [\w-]+:/.test(l) && !/FAIL holes:/.test(l)).map(l => l.trim().slice(0, 200));
+  return {id: 'install-audit', pass: audit.passWithPartyExemption, detail: audit.passWithPartyExemption ? 'the install\'s GLB audit passes (party-wall holes exempt)' : `the install's GLB audit refuses this compile: ${fails.join('; ') || 'holes off the party planes'}`};
+}
+
 /** Rule 1 (roof mass where the photo shows a parapet): a parapet front whose compiled roof stands over its eaves. */
 export function parapetRoofCheck(plots: ParapetPlot[], overM: number = FACE_DEFECTS.parapetRoofM): CheckResult {
   const bad = plots.filter(p => p.parapet && p.roofMaxM - p.eavesM > overM);

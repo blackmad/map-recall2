@@ -157,6 +157,10 @@ export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageV
         if (!bad.length) holds.push({id: c.id, rule: '1', what: c.detail});
         break;
       }
+      case 'install-audit':
+        // Round 17: what compile.ts --install would refuse (faceDefects.installAuditCheck) never stages.
+        holds.push({id: c.id, rule: 'kit', what: c.detail});
+        break;
       case 'roof-over-sky': case 'roof-over-sky-near': {
         // Rule 1 (round 15, faceDefects.ROOF_TOP): a roof drawn taller than the photo's roof top. Over holdM it holds,
         // in the dead band it is a repair; on a clipped strip a white roof reads as sky, so it is a repair there too.
