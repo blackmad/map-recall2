@@ -31,10 +31,10 @@ export function buildHashHempLandmark(id:string,_w:number,_d:number,b:BuildingTo
  }else{
   // Broad five-bay historical front block and lower service rooms behind it.
   const main=mass([-10,10,-3.50,20],18.52,.66);mass([-10,-1.2,-20,-3.50],11.28,.15);mass([-1.2,3.50,-20,-3.50],4.92,.10);mass([3.50,10,-20,-3.50],8.43,.20);exterior([-10,10,-3.50,20],18.52,true);exterior([-10,10,-20,-3.50],8.4);
-  const z=9.02,w=12.40,cx=-.02;box(cx,0,z,w,3.8,.31,'dark');
-  // Rusticated ground floor blockwork remains recognisable in the flat palette.
-  for(let y=.28;y<3.8;y+=.49){box(cx,y,z+.22,w,.052,.055,'stone');for(let k=0;k<10;k++){const x=-6.12+(k+.5+(Math.round(y/.49)%2)*.5)*1.25;if(x<6.12)box(x,y,z+.22,.045,.47,.055,'stone');}}
-  const cols=[-4.95,-2.47,0,2.47,4.95];for(const x of cols){const hh=x===0?2.6:2.23,ww=x===0?1.80:1.38;box(x,.23,z+.30,ww,hh,.09,x===0?'bronze':'glass');arc(x,2.53,z+.37,ww,'stone');for(const side of [-1,1])box(x+side*(ww/2+.13),.18,z+.32,.25,2.40,.26,'stone');if(x===0){box(x,.28,z+.40,.075,2.25,.07,'gold');for(const u of [-.42,.42])for(const yy of [.66,1.66])box(x+u,yy,z+.43,.68,.62,.08,'brick');}else{for(const u of [-.4,0,.4])box(x+u,.29,z+.42,.046,2.26,.07,'dark');}}
+  const z=9.02,w=12.40,cx=-.02;box(cx,0,z,w,3.8,.31,'greyBrick');
+  // Rusticated dark grey stone ground floor (photo: neutral grey, 0.29-0.32 of the white pilaster); the joints read as shadow lines, not cream.
+  for(let y=.28;y<3.8;y+=.49){box(cx,y,z+.22,w,.052,.055,'dark');for(let k=0;k<10;k++){const x=-6.12+(k+.5+(Math.round(y/.49)%2)*.5)*1.25;if(x<6.12)box(x,y,z+.22,.045,.47,.055,'dark');}}
+  const cols=[-4.95,-2.47,0,2.47,4.95];for(const x of cols){const hh=x===0?2.6:2.23,ww=x===0?1.80:1.38;box(x,.23,z+.30,ww,hh,.09,x===0?'bronze':'glass');arc(x,2.53,z+.37,ww,'stone');for(const side of [-1,1])box(x+side*(ww/2+.13),.18,z+.32,.25,2.40,.26,'stone');if(x===0){box(x,.28,z+.40,.075,2.25,.07,'gold');for(const u of [-.42,.42])for(const yy of [.66,1.66])box(x+u,yy,z+.385,.68,.62,.08,'dark');}else{for(const u of [-.4,0,.4])box(x+u,.29,z+.42,.046,2.26,.07,'dark');}}
   for(const y of [3.82,7.85,11.83,15.69])cornice(cx,y,z+.15,w+.13);
   for(let row=0;row<3;row++)for(const x of cols){const y=4.30+row*3.96;pane(x,y,z+.23,1.40,2.88);for(const side of [-1,1])box(x+side*.85,y-.08,z+.21,.23,3.08,.25,'white');box(x,y+3.06,z+.22,1.95,.20,.32,'white');if(row===0){if(Math.abs(x)>4)pediment(x,y+3.25,z+.27,2.15,.38);else arc(x,y+3.26,z+.29,1.97);}else if(row===2&&x===0)pediment(x,y+3.23,z+.29,2.15,.41);else{arc(x,y+3.09,z+.29,1.90);add(new T.SphereGeometry(.18,6,4),'stone',x,y+3.30,z+.42);}}
   // Two-storey Corinthian pilasters define the three-bay middle risalit.
