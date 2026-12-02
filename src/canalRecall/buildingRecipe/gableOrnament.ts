@@ -108,6 +108,24 @@ export function gableOrnaments({ornament: o, profile, eavesM, widthM, idPrefix}:
     const size = Math.min(0.75, Math.max(0.4, (lm ? lm.neckRight - lm.neckLeft : widthM) * 0.22));
     add('finial', finial(o.finial, cx, topY - 0.03, size), 0.12);
   }
+  if (o.stepPinnacles) {
+    // A pointed pinnacle on the outer corner of each tread and shoulder: on the left rake a corner is a rise followed by a
+    // tread (or the last rake) going in, on the right the mirror. It stands on the tread, its outer face flush with the step.
+    const k = profile.length;
+    const plumb = (a: CanalhousePoint, b: CanalhousePoint) => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) > 0.05;
+    const corners: {x: number; y: number; side: 1 | -1; tread: number}[] = [];
+    for (let i = 1; i + 1 < k; i++) {
+      const [a, v, b] = [profile[i - 1], profile[i], profile[i + 1]];
+      if (plumb(a, v) && v[1] > a[1] && b[0] > v[0] + 0.05 && b[1] >= v[1] - 1e-6) corners.push({x: v[0], y: v[1], side: 1, tread: b[0] - v[0]});
+      else if (a[0] < v[0] - 0.05 && a[1] >= v[1] - 1e-6 && plumb(v, b) && b[1] < v[1]) corners.push({x: v[0], y: v[1], side: -1, tread: v[0] - a[0]});
+    }
+    const tread = Math.min(1, ...corners.map(c => c.tread));
+    const w = Math.min(0.22, Math.max(0.1, tread * 0.6)), h = Math.min(0.42, w * 2);
+    corners.forEach((c, i) => {
+      const a = c.side === 1 ? c.x : c.x - w, b = a + w;
+      add(`pinnacle-${i}`, [pt(a, c.y), pt(b, c.y), pt(b, c.y + h * 0.4), pt((a + b) / 2, c.y + h), pt(a, c.y + h * 0.4)], 0.1);
+    });
+  }
   if (o.gablet) {
     // A crowning piece on the cornice line, centred: a carved crest (cartouche on a plinth), a small pointed gablet, or a
     // Louis XIV crest. `gabletSize` gives the measured span and rise; absent, the small default piece (byte-identical).
