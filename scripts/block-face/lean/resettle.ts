@@ -27,6 +27,7 @@ import {storeyRowsFromRound} from './storeyRows.ts';
 import {crownSettlesFromRound, stripCameras} from './skyline.ts';
 import {settleTowerLine} from '../../../src/canalRecall/blockFace/lean/towerLine.ts';
 import {photoTopM} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {settleSeriesWindows} from '../../../src/canalRecall/blockFace/lean/seriesWindow.ts';
 
 /** A face's plot facts for the Round C settles: the run record's storeys and eaves, 3DBAG's roof max per pand. */
 function plotFacts(face: string, strip: any) {
@@ -52,6 +53,8 @@ export const RESETTLE_HOOKS: ((c: HookContext) => string[] | Promise<string[]>)[
     const m = c.fd.continuity.measuredEaves?.find(x => x.pand === p.pandId);
     return {pandId: p.pandId, px: p.px, eavesM: m ? (c.raw.height - m.stripRow) / c.strip.pixelsPerMetre : p.eavesM};
   }), (px, solid) => photoTopM(c.raw, px, c.strip.pixelsPerMetre, solid), {heightPx: c.raw.height, ppm: c.strip.pixelsPerMetre}),
+  // Round E 2 (seriesWindow.ts): one window cell per series where the strip's windows stand off the drawn ones.
+  c => settleSeriesWindows(c.fd, houseIntents(c.intent), c.windows).map(x => x.receipt),
   c => settleGlassTones(c.fd, glassReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleFrameColours(c.fd, frameReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleArchTones(c.fd, archToneReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd, resolved: houseIntents(c.intent)})).map(x => x.receipt),
