@@ -63,6 +63,11 @@ export function frontBands(intentFronts: {id: string; basement?: string; shopfro
   });
 }
 
+/** The oblique panel's turn about the vertical (round 20, curved erkers only). */
+export const OBLIQUE_DEG = 30;
+/** ...and looked at from this far above the horizontal, so the erker caps show their plan. */
+export const OBLIQUE_ELEVATION_DEG = 20;
+
 export async function reviewFace(faceId: string, glbOverride?: string, label?: string, opts: {/** An intent other than faces/<face>/intent.json. */ intent?: unknown; /** Where report.json and chunk.glb are and review/ goes (default staging/block-face/<face>). */ stageDir?: string; /** The strip image (default strip.json `image`). */ stripImage?: string} = {}) {
   const dir = path.join(FACES, faceId), stage = opts.stageDir ?? path.join(STAGING, faceId), out = path.join(stage, 'review');
   await fs.mkdir(out, {recursive: true});
@@ -84,6 +89,12 @@ export async function reviewFace(faceId: string, glbOverride?: string, label?: s
   // Model: chunk frame (x along the face, y up, z outward); camera on +z looking back, same metres as the strip.
   const [model0] = await renderModels([{file: glb}], [{eye: [(x0 + x1) / 2, top / 2, 200], target: [(x0 + x1) / 2, top / 2, 0], fov: 30, width: W, height: H,
     ortho: [-(x1 - x0) / 2, (x1 - x0) / 2, top / 2, -top / 2], background: '#9fb8cf', noGround: true}]);
+  // Round 20: a face with a curved erker (`bayWindows.plan` segmental or round) gets one oblique panel, the same
+  // orthographic frame turned 30 degrees about the vertical, so a reviewer sees the bow the front elevation cannot show.
+  const curved = houseIntents(face).some(h => h.fronts.some(f => f.bayWindows?.plan === 'segmental' || f.bayWindows?.plan === 'round'));
+  const cx = (x0 + x1) / 2, OB = OBLIQUE_DEG * Math.PI / 180, EL = OBLIQUE_ELEVATION_DEG * Math.PI / 180;
+  const oblique = curved ? (await renderModels([{file: glb}], [{eye: [cx + 200 * Math.sin(OB) * Math.cos(EL), top / 2 + 200 * Math.sin(EL), 200 * Math.cos(OB) * Math.cos(EL)], target: [cx, top / 2, 0], fov: 30, width: W, height: H,
+    ortho: [-(x1 - x0) / 2, (x1 - x0) / 2, top / 2, -top / 2], background: '#9fb8cf', noGround: true}]))[0] : null;
   await closeRenderer();
   let model = model0;
   if (foot.offsetM) {
@@ -99,6 +110,8 @@ export async function reviewFace(faceId: string, glbOverride?: string, label?: s
   const modelPng = await sharp(model).resize(W, H, {fit: 'fill'}).png().toBuffer();
   await fs.writeFile(path.join(out, 'model-ortho.png'), modelPng);
   const photo = await sharp(strip.image).resize(W, H, {fit: 'fill'}).png().toBuffer();
+  const obliquePng = oblique ? await sharp(oblique).resize(W, H, {fit: 'fill'}).png().toBuffer() : null;
+  if (obliquePng) await fs.writeFile(path.join(out, 'model-oblique.png'), obliquePng);
   const overlay = await sharp(photo).composite([{input: await sharp(modelPng).removeAlpha().ensureAlpha(0.5).png().toBuffer(), blend: 'over'}]).png().toBuffer();
   await fs.writeFile(path.join(out, 'overlay.png'), overlay);
 
@@ -131,9 +144,9 @@ export async function reviewFace(faceId: string, glbOverride?: string, label?: s
   // Sheet.
   const LABEL = 30, INFO = 236, PARTY = 64, GAP = 6, titleH = 44;
   const lines = (yTop: number, h: number) => strip.spans.map((s: any) => `<line x1="${s.px[0]}" y1="${yTop}" x2="${s.px[0]}" y2="${yTop + h}" stroke="#ff2d55" stroke-width="2"/>`).join('') + `<line x1="${W - 1}" y1="${yTop}" x2="${W - 1}" y2="${yTop + h}" stroke="#ff2d55" stroke-width="2"/>`;
-  const rowY = [titleH, titleH + LABEL + H + GAP, titleH + 2 * (LABEL + H + GAP)], infoY = titleH + 3 * (LABEL + H + GAP), partyY = infoY + INFO;
+  const rows = obliquePng ? 4 : 3, rowY = Array.from({length: rows}, (_, k) => titleH + k * (LABEL + H + GAP)), infoY = titleH + rows * (LABEL + H + GAP), partyY = infoY + INFO;
   const totalH = partyY + PARTY + 10;
-  const rowLabels = [`1. photo strip, rectified, ${strip.date} (Gemeente Amsterdam panoramas, CC BY 4.0) · ${ppm} px/m`, `2. model, orthographic, same frame and scale${foot.offsetM ? ` · fitted between the photo's facade foot (${foot.offsetM} m above the strip's bottom row) and the eaves` : ''}${label ? ' · ' + label : ''}${(report.rears ?? []).length ? ' · street side only: rear facades are INFERRED (plain window grid, not shown here)' : ''}`, '3. overlay 50 %'];
+  const rowLabels = [`1. photo strip, rectified, ${strip.date} (Gemeente Amsterdam panoramas, CC BY 4.0) · ${ppm} px/m`, `2. model, orthographic, same frame and scale${foot.offsetM ? ` · fitted between the photo's facade foot (${foot.offsetM} m above the strip's bottom row) and the eaves` : ''}${label ? ' · ' + label : ''}${(report.rears ?? []).length ? ' · street side only: rear facades are INFERRED (plain window grid, not shown here)' : ''}`, '3. overlay 50 %', ...(obliquePng ? [`4. model, orthographic, turned ${OBLIQUE_DEG}° to the right, ${OBLIQUE_ELEVATION_DEG}° from above: the curved erkers' bow (front elevation cannot show it)`] : [])];
   let svg = `<svg width="${W}" height="${totalH}" xmlns="http://www.w3.org/2000/svg"><style>text{font-family:Helvetica,Arial}</style>`;
   svg += `<text x="10" y="30" font-size="22" font-weight="bold" fill="#1f2328">${esc(face.street)} · block face ${esc(face.id)} · ${face.houses.length} pands · ${report.triangles.chunk} tris · ${(report.bytes.chunk / 1024).toFixed(0)} KB · ${report.passed ? 'gates pass' : 'GATES FAIL'}</text>`;
   rowY.forEach((y, k) => { svg += `<rect x="0" y="${y}" width="${W}" height="${LABEL}" fill="#1f2328"/><text x="8" y="${y + 21}" font-size="16" fill="#fff">${esc(rowLabels[k])}</text>` + lines(y + LABEL, H); });
@@ -174,7 +187,7 @@ export async function reviewFace(faceId: string, glbOverride?: string, label?: s
   svg += '</svg>';
   const sheet = path.join(out, 'strip-sheet.png');
   await sharp({create: {width: W, height: totalH, channels: 3, background: '#f6f7f8'}})
-    .composite([{input: photo, left: 0, top: rowY[0] + LABEL}, {input: modelPng, left: 0, top: rowY[1] + LABEL}, {input: overlay, left: 0, top: rowY[2] + LABEL}, {input: Buffer.from(svg), left: 0, top: 0}])
+    .composite([{input: photo, left: 0, top: rowY[0] + LABEL}, {input: modelPng, left: 0, top: rowY[1] + LABEL}, {input: overlay, left: 0, top: rowY[2] + LABEL}, ...(obliquePng ? [{input: obliquePng, left: 0, top: rowY[3] + LABEL}] : []), {input: Buffer.from(svg), left: 0, top: 0}])
     .png().toFile(sheet);
   console.log(sheet);
   for (const f of fc) if (f.wallColour) console.log(`  ${f.pand.slice(-6)} wall: photo ${toHex(f.wallColour.photo)} model ${toHex(f.wallColour.model)} (${f.wallColour.pass ? 'ok' : f.wallColour.note})`);
