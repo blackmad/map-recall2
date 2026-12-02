@@ -63,6 +63,10 @@ export const WINDOW_RULES = {
   shortOutlier: 0.8,
   /** Round B: one settle makes a storey's windows shorter by at most this share of the storey. */
   maxShrink: 0.15,
+  /** Round B (heije-40-56 d2 storey 2 read 0.44 on six plots against 0.67-0.76 on the storeys over and under it, the photo's
+   *  rows all one size: the drawn storey lines sat off the photo's): a storey that would shrink to under this share of the
+   *  other upper storeys' median read keeps its drawn windows, when at least two other storeys read. */
+  storeyOutlier: 0.75,
   /**
    * Round B: the pre-1940 default cell, written when the strip reads nothing on a front that states no window size
    * (the receipt says so). Measured on the 46 faces of the 2026-12-02 critique: 0.63-0.68 of the bay, 0.67-0.74 of the
@@ -384,7 +388,7 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
   }
   // Heights and heads per storey.
   const storeyIds = [...new Set(deltas.flatMap(d => [...d.heights.keys()]))].sort((a, b) => a - b);
-  const set = new Map<number, {height: number; head: number}>();
+  const set = new Map<number, {height: number; head: number}>(), readSh = new Map<number, number>(), shrunk = new Set<number>();
   for (const s of storeyIds) {
     if (s <= 0 || s >= f.storeys) continue;
     const all = deltas.map(d => ({d, h: d.heights.get(s)})).filter((x): x is {d: typeof deltas[number]; h: NonNullable<typeof x.h>} => !!x.h);
@@ -396,6 +400,7 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
     let dir = agree(hs.map(x => x.h.d), rules.heightTol);
     const heads = hs.filter(x => x.h.headOk);
     const sh = median(hs.map(x => x.h.strip.heightShare)), dh = median(hs.map(x => x.h.drawn.heightShare)), head = heads.length ? median(heads.map(x => x.h.strip.headShare)) : median(hs.map(x => x.h.drawn.headShare));
+    readSh.set(s, sh);
     // Round 20 (bilder-52-58 d3: storey 1 read 0.86 vs drawn 0.57 on two plots, one of them under a balcony rail): taller
     // windows settle on half the plots when the median is twice the tolerance off, so one misread plot cannot keep them small.
     if (!dir && hs.length >= 2 && sh - dh > rules.tallMedian && hs.filter(x => x.h.d > rules.heightTol).length * 2 >= hs.length) dir = 1;
@@ -408,7 +413,14 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
     const shShrunk = dir < 0 && dh - sh > rules.maxShrink ? r2(dh - rules.maxShrink) : sh;
     const hd = r2(clamp(Math.max(head, clamp(shShrunk, rules.height) + rules.minSill), rules.head)), height = r2(Math.min(clamp(shShrunk, rules.height), hd - 0.05));
     set.set(s, {height, head: hd});
+    if (dir < 0) shrunk.add(s);
     notes.push(shShrunk !== sh ? `${say}; shrink capped at ${rules.maxShrink} of the storey (${shShrunk})` : say);
+  }
+  for (const s of shrunk) {
+    const others = [...readSh.entries()].filter(([k]) => k !== s).map(([, v]) => v);
+    if (others.length < 2 || readSh.get(s)! >= rules.storeyOutlier * median(others)) continue;
+    set.delete(s);
+    notes.push(`storey ${s}: its read ${readSh.get(s)} is under ${rules.storeyOutlier} x the other storeys' ${r2(median(others))}; the drawn windows kept (the storey lines sit off the photo's)`);
   }
   // Round 20 (bilder-52-58, David "windows are off here"): upper storeys no plot reads (a balcony rail, a tree) keep the
   // kit's default only when the read storeys say nothing; when at least `unreadFollow` storeys settled taller, an unread

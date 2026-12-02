@@ -226,3 +226,12 @@ test('round B: frame-inclusive strip read (bast-18-30 d1, heije-40-56 162489)', 
   // An implausible frames height (a band read as glass) is not taken.
   assert.equal(frameInclusive(rd(1, 2, [0.6]), rd(1, 2, [0.98]))!.storeys[0]!.heightShare, 0.6);
 });
+
+test('round B: a storey that would shrink far under the other storeys keeps its drawn windows (heije-40-56 d2 storey 2)', () => {
+  const st = (s: number, h: number) => ({storey: s, heightM: 3, sillM: 0, headM: 0, heightShare: h, headShare: 0.75});
+  const w = (hs: number[]): WindowsReading => ({windowM: 1, count: 2, runsM: [], storeys: hs.map((h, i) => st(i + 1, h))});
+  const rs = ['a', 'b', 'c'].map(p => reading(p, w([0.67, 0.44, 0.76]), w([0.59, 0.55, 0.62])));
+  const s = settleWindows(rs, {storeys: 4, bays: 2});
+  assert.notEqual(s.changes.windowHeights?.[2], 0.44);
+  assert.match(s.receipt, /storey 2: its read 0.44 is under 0.75 x the other storeys' 0.76; the drawn windows kept/);
+});
