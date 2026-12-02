@@ -34,6 +34,10 @@ export const GABLE_COUNT = {
   footShare: 0.5,
   /** Rises (m) forgiven on the way down a gable's side (brick ornament, the column median's noise). */
   noiseM: 0.1,
+  /** Round D sweep (miereveld-1-13 079958): a peak whose top stands within this (m) of its plot's edge while its side
+   *  falls on past that edge is a roof rising to the party wall (a side roof or the neighbour's), not one of the plot's
+   *  own twin gables. */
+  wallTopM: 0.5,
 } as const;
 
 type Obj = Record<string, any>;
@@ -118,6 +122,8 @@ export function settleGableCount(fd: FaceDesigns, sky: readonly PlotSkylines[], 
         const pc = plotCrown(fd, i);
         if (!pc || !a.gables.includes(pc.c.gable) || pc.c.crownGroups || pc.c.crownHalf) continue;
         const pand = fd.plots[i].pandId, say = `lean gable count (gableCount.ts): ${pand.slice(-6)} drew one ${pc.c.gable} gable; the strip shows two, apex ${x.topM.toFixed(2)} | ${y.topM.toFixed(2)} m`;
+        const wall = [x, y].find(p => atWall(p, startCol[p.plot], ss[p.plot].strip.tops.length, ss[p.plot].strip.stepM, r));
+        if (wall) { out.push({pands: [pand], drawn: false, receipt: `${say}; read, not drawn: the ${wall.topM.toFixed(2)} m peak tops out at the plot's edge with its side falling on past the party wall (a roof rising to the wall, not a gable of its own)`}); continue; }
         const bays = bayGrid(fd, i);
         if (!bays) { out.push({pands: [pand], drawn: false, receipt: `${say}; read, not drawn: the front has no even axis grid to place two groups on`}); continue; }
         const group = (p: Peak) => { const f = share(p.plot, p.baseFrom), t = share(p.plot, p.baseTo), ax = Array.from({length: bays}, (_, k) => k).filter(k => (k + 0.5) / bays >= f && (k + 0.5) / bays <= t); return ax.length ? {from: ax[0], to: ax.at(-1)!} : null; };
@@ -132,6 +138,12 @@ export function settleGableCount(fd: FaceDesigns, sky: readonly PlotSkylines[], 
     }
   }
   return out;
+}
+
+/** A peak at its plot's party wall: its top within `wallTopM` of an edge of columns [s0, s0 + n), its base past it. */
+export function atWall(p: Peak, s0: number, n: number, stepM: number, r = GABLE_COUNT): boolean {
+  const k = Math.round(r.wallTopM / stepM);
+  return (p.baseFrom < s0 && p.at - s0 < k) || (p.baseTo > s0 + n && s0 + n - 1 - p.at < k);
 }
 
 /** Why patchPlotCrown would refuse plot `i`, or null. */

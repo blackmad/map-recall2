@@ -208,3 +208,59 @@ test('gable apex (bellamy-113-121): one variant\'s apexes read 0.5 m apart are n
   assert.match(s[0].receipt, /read 0\.\d+ m apart/);
   assert.equal(JSON.stringify(fd), b);
 });
+
+// --- Round D sweep: apex and gable-count guards (vermeer-35-53, honthorst-30-40, heije-41-53, miereveld-1-13) ---------
+
+test('gable apex (vermeer-35-53 126885): a strip "apex" no higher than the crown\'s feet is a pale gable read as sky', async () => {
+  const {settleGableApex} = await import('./crownAnchor.ts');
+  const fd = typed(['p1'], {gable: 'point', crownRise: 0.6}), b = JSON.stringify(fd);
+  const s = settleGableApex(fd, [plot('p1', 12.3, gable(12.3, 1.25, 60, 10, 50, 3.05), gable(12.3, 3.47, 60, 0, 60, 0), {roofMaxM: 13.6})]);
+  assert.equal(s.filter(x => x.drawn).length, 0);
+  assert.match(s[0].receipt, /as high as the apex/);
+  assert.equal(JSON.stringify(fd), b);
+});
+
+test('gable apex (vermeer-35-53 121461): a point standing a sliver over its feet is no apex to raise to', async () => {
+  const {settleGableApex} = await import('./crownAnchor.ts');
+  const fd = typed(['p1'], {gable: 'point', crownRise: 1}), b = JSON.stringify(fd);
+  const s = settleGableApex(fd, [plot('p1', 8.61, Array.from({length: 60}, (_, i) => +(12.67 + (i >= 10 && i < 50 ? 0.3 * (1 - Math.abs(i - 29.5) / 20) : 0)).toFixed(2)), Array(60).fill(11.07), {roofMaxM: 13})]);
+  assert.equal(s.filter(x => x.drawn).length, 0);
+  assert.match(s[0].receipt, /no point peaks there/);
+  assert.equal(JSON.stringify(fd), b);
+});
+
+test('gable apex (miereveld-1-13): a gable whose feet stand under the drawn eaves is not lowered (it would only flatten)', async () => {
+  const {settleGableApex} = await import('./crownAnchor.ts');
+  const fd = typed(['p1'], {gable: 'point', crownRise: 0.95}), b = JSON.stringify(fd);
+  const s = settleGableApex(fd, [plot('p1', 13, gable(11, 5.3, 60, 0, 60, 0), gable(13, 4.05, 60, 0, 60, 0), {roofMaxM: 16.3})]);
+  assert.equal(s.filter(x => x.drawn).length, 0);
+  assert.match(s[0].receipt, /under the drawn eaves/);
+  assert.equal(JSON.stringify(fd), b);
+});
+
+test('gable apex (honthorst-30-40, heije-41-53): a neighbour drawing the same gable at the same rise keeps the series line', async () => {
+  const {settleGableApex} = await import('./crownAnchor.ts');
+  const twins = () => { const fd = typed(['p1', 'p2'], {gable: 'point', crownRise: 1}); typeOf(fd).crowns.twin = {gable: 'point', crownRise: 1}; (fd.plots[1] as {placement?: unknown}).placement = {crown: 'twin'}; return fd; };
+  const low = gable(14, 1.9, 60, 0, 60, 0), drawn = gable(14, 2.5, 60, 0, 60, 0);
+  // Only p1 reads low; p2 reads as drawn: one series, not settled.
+  const one = twins(), b = JSON.stringify(one);
+  const s = settleGableApex(one, [plot('p1', 14, low, drawn), plot('p2', 14, drawn, drawn)]);
+  assert.equal(s.filter(x => x.drawn).length, 0);
+  assert.match(s[0].receipt, /one series, one apex line/);
+  assert.equal(JSON.stringify(one), b);
+  // Both read low the same way: both settle.
+  const both = twins();
+  assert.equal(settleGableApex(both, [plot('p1', 14, low, drawn), plot('p2', 14, low, drawn)]).filter(x => x.drawn).length, 2);
+  assert.ok((typeOf(both).crowns.main.crownRise as number) < 1 && (typeOf(both).crowns.twin.crownRise as number) < 1);
+});
+
+test('gable count (miereveld-1-13 079958): a roof rising to the party wall is no twin of the plot\'s gable', () => {
+  // p0 lower and flat; p1 opens with a slope falling from its party wall, then its one central gable.
+  const p0 = Array(40).fill(12.0);
+  const p1 = Array.from({length: 104}, (_, i) => +(i < 45 ? 13.5 - i * 0.08 : 11 + Math.max(-1.1, 2.3 - Math.abs(i - 72) * 0.17)).toFixed(2));
+  const fd = typed(['p0', 'p1'], {gable: 'point', crownRise: 0.63}, undefined, {bays: 4}), b = JSON.stringify(fd);
+  const s = settleGableCount(fd, [plot('p0', 11, p0, p0), plot('p1', 11, p1, p1)]);
+  assert.equal(s.filter(x => x.drawn).length, 0, JSON.stringify(s));
+  assert.match(s[0]?.receipt ?? '', /party wall/);
+  assert.equal(JSON.stringify(fd), b);
+});
