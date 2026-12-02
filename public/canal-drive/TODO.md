@@ -58,6 +58,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - ground-run continuity (hals-5-19);
       - window size and rhythm (bilder-52-58);
       - raised gables (mieris-32-50; rerun under current code first).
+      - roofs (obrecht-12-20): an overhanging timber gable is drawn as a flush stone triangle; mansard dormers are drawn on a flat roof; a tree-hidden crown copied the neighbour's gable (invention under occlusion).
       Landmark lane: the Singelkerk strip's half-gable is a sliced roof plane; draw the real top from the panoramas. David flagged hals on 2026-12-02: its ground storey lacks continuity. The photo shows one cream run with a single fascia band and teal frames, but it is drawn plot by plot. The fix is row-level ground-storey continuity in the faces lane. David also flagged mieris-14-22: its doors are narrow flat slabs, against wide double panelled, glazed doors under multi-pane fanlights in segmental arches. And bilder-52-58: its windows are too small and evenly spaced, against the photo's tall grouped windows with dark spandrels. Round 18 narrowed the audit change, which had also passed real defects. Round 19 restaged all nine under current code, each identical to its judged draw.
     - Now hold: obrecht-12-20 (plot 5 storey height; the r11 draw is lost) and bellamy-127-141 (interference).
     - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192, hasebroek-90-98, miereveld-1-13, maes-106-114, obrecht-19-27, mieris-32-50.
