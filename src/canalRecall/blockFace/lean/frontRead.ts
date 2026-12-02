@@ -46,6 +46,53 @@ export function inFamily(lab: readonly number[], family: WallFamily): boolean {
   return c.L >= box.L[0] - e && c.L <= box.L[1] + e && c.C >= box.C[0] - e && c.C <= box.C[1] + e && Math.abs(clampHue(c.hue, [box.hue[0] - e, box.hue[1] + e]) - c.hue) < 1e-9;
 }
 
+/** How far a Lab colour lies outside a family's box (0 inside): L*, chroma (x1.5) and hue (x0.5, degrees) overshoots. */
+export function familyDistance(lab: readonly number[], family: Exclude<WallFamily, 'painted'>): number {
+  const box = FAMILY_BOX[family], c = lch(lab);
+  const over = (v: number, [a, b]: readonly [number, number]) => v < a ? a - v : v > b ? v - b : 0;
+  const dh = box.hue[1] - box.hue[0] >= 360 ? 0 : Math.abs(clampHue(c.hue, box.hue) - c.hue);
+  return Math.hypot(over(c.L, box.L), over(c.C, box.C) * 1.5, Math.min(dh, 360 - dh) * 0.5);
+}
+
+/**
+ * Round 13 (hondecoeter-18-30, wenslauer-1-35): the family by eye checked against the wall measured on the strip and
+ * white-balanced on its own white paint (colourPatch.ts whiteGains). Only two confusions are overruled; a blanket nearest
+ * box is not a family reader: measured against the boxes (set from drawn palettes), 60 of 140 ring plots read brown where
+ * the eye said red-brown, maes-113-121 and mieris-14-22 among them, and their drawn red-brown is liked.
+ *   1. Lightness the read family cannot have: the balanced wall lies `lightOver` or more outside the family's L* range
+ *      (hondecoeter plots 1-3: sunlit buff at L* 86-91 read red-brown, L* 22-46, drawn #8b5942): the nearest family.
+ *   2. Overcast buff: read yellow, the balanced wall inside the brown box and `yellowUnder` or more under the yellow
+ *      L* range (wenslauer plots 3-4: L* 43-48, C* 20-22, hue 75, lifted into the yellow box and drawn #d3ae81): brown,
+ *      so the wall is drawn as the photo shows it.
+ * Crushed walls (L* under `minL`) and `painted` reads keep the eye's family.
+ */
+export const FAMILY_CHECK = {lightOver: 20, yellowUnder: 5, minL: 15, run: 2} as const;
+export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAMILY_CHECK): {family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast'} {
+  if (read === 'painted' || lab[0] < c.minL) return {family: read, changed: false, why: read === 'painted' ? 'painted' : 'crushed'};
+  const L = lab[0], box = FAMILY_BOX[read], why = `balanced L*${L.toFixed(0)} C*${Math.hypot(lab[1], lab[2]).toFixed(0)} hue ${((Math.atan2(lab[2], lab[1]) * 180 / Math.PI + 360) % 360).toFixed(0)}`;
+  if (L - box.L[1] >= c.lightOver || box.L[0] - L >= c.lightOver) {
+    const best = (Object.keys(FAMILY_BOX) as Exclude<WallFamily, 'painted'>[]).map(f => [f, familyDistance(lab, f)] as const).sort((a, b) => a[1] - b[1])[0][0];
+    if (best !== read) return {family: best, changed: true, rule: 'light', why: `${why}: outside ${read}'s L* ${box.L.join('-')} by ${Math.max(L - box.L[1], box.L[0] - L).toFixed(0)}`};
+  }
+  if (read === 'yellow' && box.L[0] - L >= c.yellowUnder && familyDistance(lab, 'brown') === 0) return {family: 'brown', changed: true, rule: 'overcast', why: `${why}: buff under an overcast sky, ${(box.L[0] - L).toFixed(0)} under yellow's L* and inside brown`};
+  return {family: read, changed: false, why};
+}
+
+/**
+ * The face's families after the balanced check: a lightness overrule (rule 1) stands only on a run of `run` or more
+ * neighbouring plots that all take it (hondecoeter plots 1-3, one sunlit row); a lone plot that light is one washed-out
+ * panorama (mieris-14-22 plot 3 at L* 80 between red-brown neighbours at 50-54). The overcast rule is per plot.
+ */
+export function balancedFamilies(checks: readonly ({family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast'} | null)[], reads: readonly WallFamily[], c = FAMILY_CHECK): {family: WallFamily; why?: string}[] {
+  const light = checks.map(x => !!x?.changed && x.rule === 'light');
+  const runOk = light.map((v, i) => { if (!v) return false; let a = i, b = i; while (a > 0 && light[a - 1]) a--; while (b + 1 < light.length && light[b + 1]) b++; return b - a + 1 >= c.run; });
+  return reads.map((r, i) => {
+    const x = checks[i];
+    if (x?.changed && (x.rule === 'overcast' || runOk[i])) return {family: x.family, why: `read ${r}, measured ${x.family} (${x.why})`};
+    return {family: r};
+  });
+}
+
 /**
  * The nearest Lab colour inside the family box, clamped into its inner part (each range shrunk by `inset` of its width on
  * both ends), so a colour moved into the family reads as that family rather than on its border (a hue clamped to the

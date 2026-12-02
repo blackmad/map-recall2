@@ -94,3 +94,24 @@ test('keepBetterJudged: the previous judged result goes back in place, the new d
   assert.equal(fs.readFileSync(path.join(out, 'rejected-draw', 'intent.json'), 'utf8'), 'r12');
   fs.rmSync(tmp, {recursive: true, force: true});
 });
+
+test('balancedFamily: the eye\'s family yields to the balanced wall only on impossible lightness (a run) or overcast buff', async () => {
+  const {balancedFamily, balancedFamilies, labOfHex} = await import('./frontRead.ts');
+  // hondecoeter-18-30 plots 1-3: sunlit buff read red-brown
+  const hon = ['#f5e1ca', '#f5dbc3', '#f2d3b8'].map(h => balancedFamily(labOfHex(h), 'red-brown'));
+  for (const x of hon) { assert.equal(x.family, 'yellow'); assert.equal(x.rule, 'light'); }
+  // wenslauer-1-35 plots 3-4: overcast khaki read yellow (drawn #d3ae81)
+  for (const hex of ['#776145', '#876d4e']) { const x = balancedFamily(labOfHex(hex), 'yellow'); assert.equal(x.family, 'brown', hex); assert.equal(x.rule, 'overcast'); }
+  // reads the boxes would call brown but the eye says red-brown stay (maes-113-121, obrecht-12-20, reij-8-24)
+  for (const [hex, fam] of [['#834e36', 'red-orange'], ['#6a3d22', 'red-orange'], ['#7c675c', 'red-brown'], ['#5a4438', 'red-brown']] as const) assert.equal(balancedFamily(labOfHex(hex), fam).changed, false, hex);
+  assert.equal(balancedFamily(labOfHex('#f5e1ca'), 'painted').family, 'painted');
+  assert.equal(balancedFamily(labOfHex('#151210'), 'red-brown').family, 'red-brown', 'a crushed wall keeps the eye');
+  // the light rule needs a run: one washed-out plot between red-brown neighbours keeps its read (mieris-14-22 plot 3)
+  const lone = balancedFamily(labOfHex('#d2c4b8'), 'red-brown');
+  assert.equal(lone.rule, 'light');
+  const fams = balancedFamilies([null, lone, null], ['red-brown', 'red-brown', 'red-brown']);
+  assert.equal(fams[1].family, 'red-brown');
+  const run = balancedFamilies([...hon, null], ['red-brown', 'red-brown', 'red-brown', 'brown']);
+  assert.deepEqual(run.map(f => f.family), ['yellow', 'yellow', 'yellow', 'brown']);
+  assert.match(run[0].why!, /read red-brown, measured yellow/);
+});
