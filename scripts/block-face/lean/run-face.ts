@@ -31,6 +31,7 @@ import {foldThinTopStoreys, settleCrownSeries} from '../../../src/canalRecall/bl
 import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/groundStripes.ts';
 import {keepInFamily, screenedHold, seriesFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {kitRepairs} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {capDesignCrowns} from '../../../src/canalRecall/blockFace/lean/author.ts';
@@ -404,7 +405,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const prev = rounds.at(-1)!;
     const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: revise.filter(c => c.tokens).at(-1)?.tokens});
     if (!fits.ok) { revise.push({pass, stopped: 'reserve', why: fits.why}); break; }
-    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots}, focus: flaggedPlots(prev.checks, ff.plots.map(p => ({pandId: p.pandId, design: designOf.get(p.pandId) ?? ''})))},
+    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots, repairs: kitRepairs(prev.checks, p6 => { const i = ff.plots.findIndex(p => p.pandId.endsWith(p6)); return i < 0 ? null : i + 1; })}, focus: flaggedPlots(prev.checks, ff.plots.map(p => ({pandId: p.pandId, design: designOf.get(p.pandId) ?? ''})))},
       {model: o.authorModel, ledgerFace});
     const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
     revise.push({pass, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});

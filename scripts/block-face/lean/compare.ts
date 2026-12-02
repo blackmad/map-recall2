@@ -51,7 +51,7 @@ export async function compareImages(a: {strip: string; modelOrtho: string; overl
 export interface CompareResult { fd: FaceDesigns; answer?: PatchAnswer; outcomes: PatchOutcome[]; error?: string; usage: Usage; cached: boolean; images: string[] }
 
 /** One compare round: images, one call, the patches applied (validator-checked, one at a time). */
-export async function compareRound(fd: FaceDesigns, a: {street: string; strip: string; modelOrtho: string; overlay: string; spans: [number, number][]; outDir: string; round: number; judge?: string; revise?: {pass: number; of: number; skyPlots?: readonly number[]}; focus?: readonly number[]},
+export async function compareRound(fd: FaceDesigns, a: {street: string; strip: string; modelOrtho: string; overlay: string; spans: [number, number][]; outDir: string; round: number; judge?: string; revise?: {pass: number; of: number; skyPlots?: readonly number[]; repairs?: readonly string[]}; focus?: readonly number[]},
   o: {backend?: Backend; model?: string; ledgerFace: string; faceCapTokens?: number}): Promise<CompareResult> {
   const images = await compareImages(a);
   const r = await modelCall<PatchAnswer>({backend: o.backend ?? 'claude', model: o.model ?? 'claude-sonnet-5-5', system: PATCH_SYSTEM, schema: PATCH_SCHEMA as object,
