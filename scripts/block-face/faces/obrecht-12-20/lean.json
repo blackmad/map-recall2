@@ -1,6 +1,6 @@
 {
  "face": "obrecht-12-20",
- "startedAt": "2026-12-02T00:39:59.603Z",
+ "startedAt": "2026-12-02T00:58:21.796Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -362,8 +362,8 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 24973,
-    "note": "I made 6 patches, most visible first: plastered white gables on d1, arched stone dormers on d2, brick grounds on d2 instead of white panelling, two dormers on plot 5 and an arched door on plot 4.",
+    "tokens": 24932,
+    "note": "Four changes: white plastered gables on plots 1 and 4, rounded tops on the dormers of plots 2 and 3, brick instead of white on the ground floors of plots 2 and 3, and two top-floor windows instead of one dormer on plot 5.",
     "applied": [
      {
       "op": "set",
@@ -373,7 +373,7 @@
       "scope": "front",
       "field": "crowns.main.renderedGable",
       "valueJson": "{\"bargeboard\": 0.3, \"colour\": \"#e8e6dc\"}",
-      "why": "The gables on plots 4 and 1 are white plastered fronts with broad white bargeboards and timber tracery. They are not brick triangles."
+      "why": "Plot 4's gable is plastered and painted white, with a broad white timber bargeboard and fretwork at the apex. The gable on plot 1, half hidden by the tree, reads the same pale white. The render draws both as bare brick triangles."
      },
      {
       "op": "set",
@@ -383,17 +383,7 @@
       "scope": "front",
       "field": "crowns.main.dormerStyle",
       "valueJson": "\"arched\"",
-      "why": "The dormers on plots 2 and 3 have a curved, hooded top. They are not steep pointed roofs."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d2",
-      "front": null,
-      "scope": "front",
-      "field": "crowns.main.dormerBody",
-      "valueJson": "\"stone\"",
-      "why": "The dormers on plots 2 and 3 read as white or light grey stone-and-zinc bodies, not beige timber."
+      "why": "On plots 2 and 3 the white timber dormers have a rounded, hooded top, not the steep pointed roof the render draws."
      },
      {
       "op": "set",
@@ -402,35 +392,21 @@
       "front": null,
       "scope": "front",
       "field": "grounds.main.groundFront",
-      "valueJson": "{\"kind\": \"wall\", \"bays\": [\"window\", \"window\", \"door\"]}",
-      "why": "The ground storeys of plots 2 and 3 are brick with dark glazing and brown or red doors. They have no white-painted timber front."
+      "valueJson": "{\"kind\": \"wall\", \"bays\": [\"window\", \"window\", \"door\"], \"evidence\": \"ground storey of plots 2-3 is red brick piers with dark glazed openings and a brown/red double door, no white painted pui\"}",
+      "why": "On plots 2 and 3 the ground storey is brick piers continuing the wall, with separate dark windows and a reddish-brown double door. The render draws a white painted timber front instead."
      },
      {
       "op": "set",
       "plot": 5,
-      "design": null,
+      "design": "d3",
       "front": 0,
       "scope": "front",
       "field": "dormers",
       "valueJson": "2",
-      "why": "Plot 5's roof shows two dormer windows side by side, not one."
+      "why": "Plot 5's top floor has two windows side by side in a dark roof storey above the white band. The render shows a single small dormer."
      }
     ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": 4,
-       "design": null,
-       "front": null,
-       "scope": "front",
-       "field": "doorArch",
-       "valueJson": "{\"span\": 1.2, \"apex\": 2.9}",
-       "why": "Plot 4's residential door on the right of the ground storey sits in a round-arched opening with a brick arch ring."
-      },
-      "why": "Invalid block face obrecht-12-20: |  - Invalid intent obrecht-236714: |  - front front0.doorArch: needs a doorBay (not a shop's residential door or a ground front)"
-     }
-    ],
+    "refused": [],
     "guard": {
      "kept": [
       "d1",
@@ -761,7 +737,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.457 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.466 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -814,7 +790,7 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159380 too grey (-0.14), too light (+0.25); 159625 too light (+0.16); 235899 too light (+0.18); 236714 too light (+0.16); 164455 hue -15 deg"
+      "detail": "159380 too light (+0.26); 159625 too light (+0.17); 235899 too light (+0.19); 236714 too light (+0.15); 164455 hue -15 deg"
      }
     ],
     "triangles": 12550,
@@ -888,7 +864,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.457 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.466 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -941,7 +917,7 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159380 too grey (-0.14), too light (+0.25); 159625 too light (+0.16); 235899 too light (+0.18); 236714 too light (+0.16); 164455 hue -15 deg"
+      "detail": "159380 too light (+0.26); 159625 too light (+0.17); 235899 too light (+0.19); 236714 too light (+0.15); 164455 hue -15 deg"
      }
     ],
     "triangles": 12550,
@@ -1015,7 +991,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.457 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.466 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1068,10 +1044,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159380 too grey (-0.14), too light (+0.25); 159625 too light (+0.16); 235899 too light (+0.18); 236714 too light (+0.16); 164455 hue -15 deg"
+      "detail": "159380 too light (+0.26); 159625 too light (+0.17); 235899 too light (+0.19); 236714 too light (+0.15); 164455 hue -15 deg"
      }
     ],
-    "triangles": 12540,
+    "triangles": 12612,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1136,10 +1112,10 @@
   "sheet": "artifacts/lean-faces/obrecht-12-20/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "revise-p2": 24973
+  "revise-p2": 24932
  },
  "status": "held:self-check",
- "why": "compile-gates: 159625/height-vs-3dbag; opening-cols/d1: window columns: 159380 strip 2 vs model 4; 236714 read 4 vs model 4; opening-rows/d3: upper window storeys: strip 2 (100 % of 1 plots) vs model 1; colour: strip over drawn (linear) median 0.457 on 5 well-exposed plots of 5, bar 0.8-1.25",
- "tokens": 24973,
- "seconds": 49
+ "why": "compile-gates: 159625/height-vs-3dbag; opening-cols/d1: window columns: 159380 strip 2 vs model 4; 236714 read 4 vs model 4; opening-rows/d3: upper window storeys: strip 2 (100 % of 1 plots) vs model 1; colour: strip over drawn (linear) median 0.466 on 5 well-exposed plots of 5, bar 0.8-1.25",
+ "tokens": 24932,
+ "seconds": 84
 }

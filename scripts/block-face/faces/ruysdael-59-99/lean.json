@@ -1,0 +1,2205 @@
+{
+ "face": "ruysdael-59-99",
+ "startedAt": "2026-12-02T01:12:56.886Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012127925",
+     "address": "Ruysdaelstraat 59",
+     "year": 1923,
+     "widthM": 8.16,
+     "eaves": {
+      "bagM": 13.44,
+      "skylineM": 14.47,
+      "useM": 14.47,
+      "why": "strip skyline 14.47 m (3DBAG 13.44)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#7d6b55",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012154443",
+     "address": "Ruysdaelstraat 61",
+     "year": 1923,
+     "widthM": 8.55,
+     "eaves": {
+      "bagM": 13.32,
+      "skylineM": 14.57,
+      "useM": 14.57,
+      "why": "strip skyline 14.57 m (3DBAG 13.32)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#514e34",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012078452",
+     "address": "Ruysdaelstraat 63",
+     "year": 1923,
+     "widthM": 8.18,
+     "eaves": {
+      "bagM": 13.26,
+      "skylineM": 14.45,
+      "useM": 14.45,
+      "why": "strip skyline 14.45 m (3DBAG 13.26)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#7f6952",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012146977",
+     "address": "Ruysdaelstraat 65",
+     "year": 1923,
+     "widthM": 5,
+     "eaves": {
+      "bagM": 16.36,
+      "skylineM": 16.93,
+      "useM": 16.93,
+      "why": "strip skyline 16.93 m (3DBAG 16.36)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#705d45",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012200136",
+     "address": "Ruysdaelstraat (200136)",
+     "year": 1903,
+     "widthM": 2.93,
+     "eaves": {
+      "bagM": 3.93,
+      "skylineM": 11.13,
+      "useM": 3.93,
+      "why": "3DBAG (skyline 11.13 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#463f2d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012167149",
+     "address": "Ruysdaelstraat 67",
+     "year": 1903,
+     "widthM": 36.71,
+     "eaves": {
+      "bagM": 15.77,
+      "skylineM": 17.95,
+      "useM": 17.95,
+      "why": "strip skyline 17.95 m (3DBAG 15.77)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 3
+     },
+     "cols": 5,
+     "rows": 2,
+     "wall": "#828981",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012167274",
+     "address": "Ruysdaelstraat 71A",
+     "year": 1905,
+     "widthM": 10.25,
+     "eaves": {
+      "bagM": 16.16,
+      "skylineM": 15.93,
+      "useM": 15.93,
+      "why": "strip skyline 15.93 m (3DBAG 16.16)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 4,
+     "rows": 2,
+     "wall": "#816853",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012076109",
+     "address": "Ruysdaelstraat 73P",
+     "year": 1983,
+     "widthM": 16.84,
+     "eaves": {
+      "bagM": 14.43,
+      "skylineM": 14.05,
+      "useM": 14.05,
+      "why": "strip skyline 14.05 m (3DBAG 14.43)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 4
+     },
+     "cols": 6,
+     "rows": 3,
+     "wall": "#715943",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012246038",
+     "address": "Ruysdaelstraat 77",
+     "year": 2020,
+     "widthM": 40.06,
+     "eaves": {
+      "bagM": 15.12,
+      "skylineM": 16.75,
+      "useM": 16.75,
+      "why": "strip skyline 16.75 m (3DBAG 15.12)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 6,
+     "rows": null,
+     "wall": "#43463c",
+     "ground": "other",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      14.47,
+      14.5
+     ],
+     "wall": [
+      "#7d6b55",
+      "#806556"
+     ],
+     "family": "red-brown",
+     "how": "chosen"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.57,
+      14.5
+     ],
+     "wall": [
+      "#514e34",
+      "#624336"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.45,
+      14.5
+     ],
+     "wall": [
+      "#7f6952",
+      "#846555"
+     ],
+     "family": "red-brown",
+     "how": "chosen"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      16.93,
+      16.5
+     ],
+     "wall": [
+      "#705d45",
+      "#765648"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      3.93,
+      3.93
+     ],
+     "wall": [
+      "#463f2d",
+      "#463f2d"
+     ],
+     "family": "painted"
+    },
+    {
+     "n": 6,
+     "eaves": [
+      17.95,
+      17.5
+     ],
+     "wall": [
+      "#828981",
+      "#828981"
+     ],
+     "family": "painted"
+    },
+    {
+     "n": 7,
+     "eaves": [
+      15.93,
+      15.8
+     ],
+     "wall": [
+      "#816853",
+      "#846357"
+     ],
+     "family": "red-brown",
+     "how": "chosen"
+    },
+    {
+     "n": 8,
+     "eaves": [
+      14.05,
+      14.2
+     ],
+     "wall": [
+      "#715943",
+      "#926045"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 9,
+     "eaves": [
+      16.75,
+      14
+     ],
+     "wall": [
+      "#43463c",
+      "#444444"
+     ],
+     "family": "dark",
+     "how": "chosen"
+    }
+   ],
+   "notes": [
+    "1: flat brick parapet/cornice at about 14.5 m; roof edge slightly lower at the left",
+    "2: flat parapet, partly hidden by tree; top at about 14.5 m",
+    "3: flat parapet at about 14.5 m",
+    "4: narrow corner tower with flat top at about 16.5 m; white bays on the front",
+    "5: narrow plot, mostly hidden by tree and scaffolding; uncertain read",
+    "6: front wrapped in scaffold sheeting and hidden by tree; top uncertain at about 17.5 m",
+    "7: projecting eaves cornice with brackets at about 15.8 m",
+    "8: flat roof edge/parapet at about 14.2 m, with set-back top storey above",
+    "9: flat cornice band at about 14 m; central tower rises higher"
+   ]
+  },
+  "corniceBands": [
+   "#818981",
+   "#737869",
+   "#7c7b6f",
+   "#a4a79a",
+   "#70776b",
+   "#838d87",
+   "#757f72",
+   "#bccfc4",
+   "#606860"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012127925",
+      "0363100012154443",
+      "0363100012078452"
+     ],
+     "crowns": [
+      [
+       "0363100012127925",
+       "0363100012154443",
+       "0363100012078452"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012146977"
+     ],
+     "crowns": [
+      [
+       "0363100012146977"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012200136"
+     ],
+     "crowns": [
+      [
+       "0363100012200136"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012167149"
+     ],
+     "crowns": [
+      [
+       "0363100012167149"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d5",
+     "plots": [
+      "0363100012167274"
+     ],
+     "crowns": [
+      [
+       "0363100012167274"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d6",
+     "plots": [
+      "0363100012076109"
+     ],
+     "crowns": [
+      [
+       "0363100012076109"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d7",
+     "plots": [
+      "0363100012246038"
+     ],
+     "crowns": [
+      [
+       "0363100012246038"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 34696,
+     "cacheRead": 2028,
+     "output": 6938,
+     "total": 43664
+    },
+    "ms": 62301,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 17401,
+     "cacheRead": 2028,
+     "output": 4677,
+     "total": 24108
+    },
+    "ms": 34580,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 17854,
+     "cacheRead": 2028,
+     "output": 4909,
+     "total": 24793
+    },
+    "ms": 36020,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 1's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "bays",
+     "read": "3",
+     "drawn": "4",
+     "fix": "plot 1 shows 3 window openings per upper storey; the design draws 4"
+    },
+    {
+     "design": "d1",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d1",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d1",
+     "n": 3,
+     "field": "bays",
+     "read": "3",
+     "drawn": "4",
+     "fix": "plot 3 shows 3 window openings per upper storey; the design draws 4"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 4's erker is white: bayWindows.finish \"painted\""
+    },
+    {
+     "design": "d5",
+     "n": 7,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 7's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d6",
+     "n": 8,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 8's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d7",
+     "n": 9,
+     "field": "erker",
+     "read": "brick",
+     "drawn": "none",
+     "fix": "plot 9 has a brick erker (projecting bay window) on its upper storeys: bayWindows {bays, storeys}"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d5",
+     "n": 7,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d6",
+     "n": 8,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d7",
+     "n": 9,
+     "field": "erker",
+     "read": "brick",
+     "drawn": "none",
+     "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "bays",
+     "read": "3",
+     "drawn": "4",
+     "how": "not-drawn",
+     "why": "kit refused: Invalid block face ruysdael-59-99-d1:"
+    },
+    {
+     "design": "d1",
+     "n": 3,
+     "field": "bays",
+     "read": "3",
+     "drawn": "4",
+     "how": "not-drawn",
+     "why": "kit refused: Invalid block face ruysdael-59-99-d1:"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "code"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "kit refused: Invalid block face ruysdael-59-99-d2:"
+    },
+    {
+     "design": "d5",
+     "n": 7,
+     "field": "roof",
+     "read": "every crown a parapet (gable flat), no dormers: no roof mass over the parapet line",
+     "drawn": "the 3DBAG-bounded attic (3DBAG max over the eaves on plots 7 (6.45 m))",
+     "how": "code"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2,
+     3
+    ],
+    "firstErrors": [
+     "Invalid block face ruysdael-59-99-d1:",
+     "Invalid intent ruysdael-127925:",
+     "front front0.doorArch: needs a doorBay (not a shop's residential door or a ground front)",
+     "front front0.bandStoreys: only with bands \"painted\""
+    ],
+    "errors": [],
+    "settled": [
+     {
+      "component": "frontRead.bays",
+      "what": "plot 1: read 3, drawn 4; not drawn: kit refused: Invalid block face ruysdael-59-99-d1:"
+     },
+     {
+      "component": "frontRead.bays",
+      "what": "plot 3: read 3, drawn 4; not drawn: kit refused: Invalid block face ruysdael-59-99-d1:"
+     }
+    ]
+   },
+   {
+    "design": "d2",
+    "plots": [
+     4
+    ],
+    "firstErrors": [
+     "Invalid block face ruysdael-59-99-d2:",
+     "Invalid intent ruysdael-146977:",
+     "front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)",
+     "front front0.bayWindows.hood: a box frame spans axes (bays {from, to})",
+     "front front0.bayWindows.hood: a box frame has its own hoods and white finish; drop cap/finish"
+    ],
+    "errors": [],
+    "settled": [
+     {
+      "component": "frontRead.erker",
+      "what": "plot 4: read white, drawn brick erker; not drawn: kit refused: Invalid block face ruysdael-59-99-d2:"
+     }
+    ]
+   },
+   {
+    "design": "d3",
+    "plots": [
+     5
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
+     6
+    ],
+    "firstErrors": [
+     "Invalid block face ruysdael-59-99-d4:",
+     "Invalid intent ruysdael-167149:",
+     "front front0.groundFront.bays: 1..8 bays left to right"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d5",
+    "plots": [
+     7
+    ],
+    "firstErrors": [
+     "Invalid block face ruysdael-59-99-d5:",
+     "Invalid intent ruysdael-167274:",
+     "front front0.doorArch: needs a doorBay (not a shop's residential door or a ground front)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d6",
+    "plots": [
+     8
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d7",
+    "plots": [
+     9
+    ],
+    "firstErrors": [
+     "Invalid block face ruysdael-59-99-d7:",
+     "Invalid intent ruysdael-246038:",
+     "front front0.groundFront.bays: 1..8 bays left to right",
+     "front front0.groundFront: a ground front stands on the street; use basement \"none\""
+    ],
+    "errors": [],
+    "settled": [
+     {
+      "component": "basement",
+      "what": "a ground front stands on the street: basement none (a ground front stands on the street; use basement \"none\")"
+     },
+     {
+      "component": "groundFront",
+      "what": "plot 9: other ground without a shop read; plain wall ground front (door at axis 4)"
+     }
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "windowHeights": [
+      0.62,
+      0.58,
+      0.66,
+      0.54
+     ],
+     "headLines": [
+      0.82,
+      0.8,
+      0.9,
+      0.76
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.55 of the storey (head 0.85) vs drawn 0.56 (2 plot(s): 127925, 078452); kept; storey 2: strip window 0.66 of the storey (head 0.92) vs drawn 0.54 (2 plot(s): 127925, 078452); storey 3: strip window 0.44 of the storey (head 0.66) vs drawn 0.51 (2 plot(s): 127925, 078452); kept",
+    "unsettled": []
+   },
+   {
+    "design": "d5",
+    "front": 0,
+    "where": "design front 0",
+    "changes": {
+     "windowHeights": [
+      0.62,
+      0.75,
+      0.67,
+      0.54
+     ],
+     "headLines": [
+      0.82,
+      0.8,
+      0.72,
+      0.76
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.78 of the storey (head 0.8) vs drawn 0.56 (1 plot(s): 167274); storey 2: strip window 0.75 of the storey (head 0.72) vs drawn 0.54 (1 plot(s): 167274)",
+    "unsettled": []
+   },
+   {
+    "design": "d6",
+    "front": 0,
+    "where": "design front 0",
+    "changes": {
+     "windowHeights": [
+      0.62,
+      0.58,
+      0.56,
+      0.54,
+      0.82
+     ],
+     "headLines": [
+      0.82,
+      0.8,
+      0.78,
+      0.76,
+      0.9
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 1.2 m vs drawn 1.62 m (median over 1 plot(s): 076109), within 12 % or no consensus; kept; storey 1: strip window 0.61 of the storey (head 0.87) vs drawn 0.58 (1 plot(s): 076109); kept; storey 2: strip window 0.63 of the storey (head 0.86) vs drawn 0.56 (1 plot(s): 076109); kept; storey 3: strip window 0.59 of the storey (head 0.82) vs drawn 0.52 (1 plot(s): 076109); kept; storey 4: strip window 0.82 of the storey (head 0.96) vs drawn 0.51 (1 plot(s): 076109)",
+    "unsettled": []
+   }
+  ],
+  "skyOverCornice": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8
+  ],
+  "revise": [
+   {
+    "pass": 2,
+    "tokens": 24821,
+    "note": "I made four changes. On plot 9, the centre stone shaft loses its glass bay windows, rises higher and the windows get white frames. Plots 1–3 get arched front doors, though plot 1's door can't be seen behind the hoarding, so its arch is a guess. Plot 5 is under scaffolding and its front can't be read; the other plots already match closely enough.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 9,
+      "design": "d7",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "Photo: the centre axis of plot 9 is a solid dark stone shaft with no windows above the entrance. The render draws glazed bay windows on it."
+     },
+     {
+      "op": "set",
+      "plot": 9,
+      "design": "d7",
+      "front": 0,
+      "scope": "front",
+      "field": "tower.rise",
+      "valueJson": "1.44",
+      "why": "Photo: the stone shaft rises well above the roof line, about one and a half storeys. The render's tower stops about one storey up."
+     },
+     {
+      "op": "set",
+      "plot": 9,
+      "design": "d7",
+      "front": 0,
+      "scope": "palette",
+      "field": "frame",
+      "valueJson": "\"#e6e6e2\"",
+      "why": "Photo: the wide windows on plot 9's upper storeys have broad white frames. The render draws them in dark frames."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "front": null,
+      "scope": "front",
+      "field": "grounds.main.doorArch",
+      "valueJson": "{\"span\":1.3,\"apex\":2.6}",
+      "why": "Photo: plots 2 and 3 each have a dark round-arched entrance in the right-hand bay of the ground storey. The render draws a rectangular door."
+     }
+    ],
+    "refused": [],
+    "guard": {
+     "kept": [
+      "d7",
+      "d1"
+     ],
+     "worse": []
+    }
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/ruysdael-59-99/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "200136/storey-height | interference 127925|154443"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (67 % of 3 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 127925 read 3 vs model 4; 154443 strip 3 vs model 4; 078452 read 3 vs model 4",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 146977 strip-wide 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167149 strip-wide 5-22 vs model 8",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167274 read 4 vs model 4",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 076109 read 6 vs model 6",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 246038 strip-wide 6-20 vs model 9",
+      "design": "d7"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d6"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.895 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": false,
+      "detail": "roof mass over a parapet front: plot 9 (246038) roof 3.68 m over its eaves"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.17 (1 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: windows not read on the strip; not gated",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d5: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.22 (2 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d6: width strip/drawn 0.74 (1 plot(s)), height share strip-drawn 0.07 (4 storey reading(s))",
+      "design": "d6"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d7: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d7"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "127925 ok; 154443 hue -36 deg, too light (+0.18); 078452 ok; 146977 hue -24 deg; 200136 unread; 167149 ok; 167274 ok; 076109 too saturated (+0.15); 246038 ok"
+     }
+    ],
+    "triangles": 15722,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ]
+     ],
+     "savedPercent": 7.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/ruysdael-59-99/r0w",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "200136/storey-height | interference 127925|154443"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (67 % of 3 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 127925 read 3 vs model 4; 154443 strip 3 vs model 4; 078452 read 3 vs model 4",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 146977 strip-wide 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167149 strip-wide 5-22 vs model 8",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167274 read 4 vs model 4",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 076109 read 6 vs model 6",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 246038 strip-wide 6-20 vs model 9",
+      "design": "d7"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d6"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.895 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": false,
+      "detail": "roof mass over a parapet front: plot 9 (246038) roof 3.68 m over its eaves"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.17 (1 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: windows not read on the strip; not gated",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.1 (2 storey reading(s))",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d6: width strip/drawn 0.74 (1 plot(s)), height share strip-drawn 0.07 (4 storey reading(s))",
+      "design": "d6"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d7: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d7"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "127925 ok; 154443 hue -36 deg, too light (+0.18); 078452 ok; 146977 hue -24 deg; 200136 unread; 167149 ok; 167274 ok; 076109 too saturated (+0.15); 246038 ok"
+     }
+    ],
+    "triangles": 15722,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ]
+     ],
+     "savedPercent": 7.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/ruysdael-59-99/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "200136/storey-height | interference 127925|154443"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (67 % of 3 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 127925 read 3 vs model 4; 154443 strip 3 vs model 4; 078452 read 3 vs model 4",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 146977 strip-wide 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167149 strip-wide 5-22 vs model 8",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167274 read 4 vs model 4",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 076109 read 6 vs model 6",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 246038 strip-wide 6-20 vs model 9",
+      "design": "d7"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d6"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.895 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": false,
+      "detail": "roof mass over a parapet front: plot 9 (246038) roof 3.68 m over its eaves"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.17 (1 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: windows not read on the strip; not gated",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.1 (2 storey reading(s))",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d6: width strip/drawn 0.74 (1 plot(s)), height share strip-drawn 0.07 (4 storey reading(s))",
+      "design": "d6"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d7: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d7"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "127925 ok; 154443 hue -35 deg; 078452 ok; 146977 hue -23 deg; 200136 unread; 167149 ok; 167274 ok; 076109 too saturated (+0.15); 246038 ok"
+     }
+    ],
+    "triangles": 15722,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ]
+     ],
+     "savedPercent": 7.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/ruysdael-59-99/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "200136/storey-height | interference 127925|154443"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (67 % of 3 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 127925 read 3 vs model 4; 154443 strip 3 vs model 4; 078452 read 3 vs model 4",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 146977 strip-wide 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167149 strip-wide 5-22 vs model 8",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167274 read 4 vs model 4",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 076109 read 6 vs model 6",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 246038 strip-wide 6-20 vs model 9",
+      "design": "d7"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d6"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.917 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": false,
+      "detail": "roof mass over a parapet front: plot 9 (246038) roof 3.68 m over its eaves"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.17 (1 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: windows not read on the strip; not gated",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.1 (2 storey reading(s))",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d6: width strip/drawn 0.74 (1 plot(s)), height share strip-drawn 0.07 (4 storey reading(s))",
+      "design": "d6"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d7: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d7"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "127925 ok; 154443 hue -38 deg, too saturated (+0.11); 078452 ok; 146977 hue -23 deg; 200136 unread; 167149 ok; 167274 ok; 076109 too saturated (+0.15); 246038 ok"
+     }
+    ],
+    "triangles": 15722,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ]
+     ],
+     "savedPercent": 7.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/ruysdael-59-99/p2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "200136/storey-height | interference 127925|154443"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (67 % of 3 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 127925 read 3 vs model 4; 154443 strip 3 vs model 4; 078452 read 3 vs model 4",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 146977 strip-wide 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167149 strip-wide 5-22 vs model 8",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 167274 read 4 vs model 4",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 076109 read 6 vs model 6",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 246038 strip-wide 6-20 vs model 9",
+      "design": "d7"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d5"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d6"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d7"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.917 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": false,
+      "detail": "roof mass over a parapet front: plot 9 (246038) roof 5.25 m over its eaves"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0 (2 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d3: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.17 (1 storey reading(s))",
+      "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: windows not read on the strip; not gated",
+      "design": "d4"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d5: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.1 (2 storey reading(s))",
+      "design": "d5"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d6: width strip/drawn 0.74 (1 plot(s)), height share strip-drawn 0.07 (4 storey reading(s))",
+      "design": "d6"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d7: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.03 (2 storey reading(s))",
+      "design": "d7"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "127925 ok; 154443 hue -38 deg, too saturated (+0.11); 078452 ok; 146977 hue -23 deg; 200136 unread; 167149 ok; 167274 ok; 076109 too saturated (+0.15); 246038 ok"
+     }
+    ],
+    "triangles": 15656,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ]
+     ],
+     "savedPercent": 8.4
+    }
+   }
+  ]
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "own",
+   "plots": [
+    4
+   ]
+  },
+  {
+   "id": "d3",
+   "kind": "own",
+   "plots": [
+    5
+   ]
+  },
+  {
+   "id": "d4",
+   "kind": "own",
+   "plots": [
+    6
+   ]
+  },
+  {
+   "id": "d5",
+   "kind": "own",
+   "plots": [
+    7
+   ]
+  },
+  {
+   "id": "d6",
+   "kind": "own",
+   "plots": [
+    8
+   ]
+  },
+  {
+   "id": "d7",
+   "kind": "own",
+   "plots": [
+    9
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "windowSurround",
+   "what": "top-storey three windows set together in one continuous white-painted panel, plots 1-3 (plots 1, 2, 3)"
+  },
+  {
+   "component": "wallAnchors",
+   "what": "Amsterdam School brick sculpted ornaments/console bricks on the piers and a V brick motif at the parapet, plots 1-3 (plots 1, 2, 3)"
+  },
+  {
+   "component": "doorArch",
+   "what": "arched brick doorway on the stair axis (bay 3), not drawn, plots 1-3 (plots 1, 2, 3)"
+  },
+  {
+   "component": "bandStoreys",
+   "what": "brick string course only at the first-floor line, not on every storey, plots 1-3 (plots 1, 2, 3)"
+  },
+  {
+   "component": "bayWindows",
+   "what": "erkers are curved/rounded with sweeping curved brick hoods, plot 4 (plots 4)"
+  },
+  {
+   "component": "bayWindows.finish",
+   "what": "erker frames painted white with flat caps and hoods; kit rejects finish/cap/hood on this erker, plot 4 (plots 4)"
+  },
+  {
+   "component": "crownFinial",
+   "what": "V-shaped brick/steel sculpture on the tower top, plot 4 (plots 4)"
+  },
+  {
+   "component": "front",
+   "what": "plot 5 is a narrow gap/passage with a side wall and a crane boom, no facade to read (plots 5)"
+  },
+  {
+   "component": "front",
+   "what": "entire facade under scaffolding and white sheeting, plot 6; storeys and axes not readable (plots 6)"
+  },
+  {
+   "component": "groundFront.bays",
+   "what": "wide front of about 10 axes; ground front limited to 8 bays, plot 6 (plots 6)"
+  },
+  {
+   "component": "cornice",
+   "what": "zinc eave carried on long curved iron brackets over a brick dentil frieze, plot 7 (plots 7)"
+  },
+  {
+   "component": "windowHead",
+   "what": "top storey has brick relieving arches set in the wall above the window arches, plot 7 (plots 7)"
+  },
+  {
+   "component": "doorArch",
+   "what": "arched front door with carved tympanum on bay 3, not drawn, plot 7 (plots 7)"
+  },
+  {
+   "component": "paintedStoreys",
+   "what": "top storey windows set in light grey concrete panels between brick piers, plot 8 (plots 8)"
+  },
+  {
+   "component": "doorReveal",
+   "what": "recessed glazed entrance on the right, plot 8 (plots 8)"
+  },
+  {
+   "component": "bayWindows",
+   "what": "shallow projecting dark metal box frames round each wide window, plot 9 (plots 9)"
+  },
+  {
+   "component": "tower",
+   "what": "tower clad in rough sculpted brick texture, plot 9 (plots 9)"
+  },
+  {
+   "component": "roof",
+   "what": "pergola of sloped glass louvres on the setback roof storey, plot 9 (plots 9)"
+  },
+  {
+   "component": "windows",
+   "what": "end wings carry triple narrow slit windows per storey in deep reveals, plot 9 (plots 9)"
+  },
+  {
+   "component": "groundFront.bays",
+   "what": "dark plinth of 9 axes (8 low windows and a tall bronze central door) exceeds the 8-bay ground front, plot 9 (plots 9)"
+  },
+  {
+   "component": "groundFront",
+   "what": "plot 9: other ground without a shop read; plain wall ground front (door at axis 4) (plots 9)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/ruysdael-59-99/intent.json",
+  "manifestEntry": "artifacts/lean-faces/ruysdael-59-99/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/ruysdael-59-99/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "front-read": 11864,
+  "partition": 4062,
+  "author": 43664,
+  "author-repair": 24108,
+  "author-reconcile": 24793,
+  "revise-p2": 24821
+ },
+ "status": "held:self-check",
+ "why": "compile-gates: 200136/storey-height | interference 127925|154443; opening-rows/d1: upper window storeys: strip 2 (67 % of 3 plots) vs model 3; opening-cols/d1: window columns: 127925 read 3 vs model 4; 154443 strip 3 vs model 4; 078452 read 3 vs model 4; opening-rows/d2: upper window storeys: strip 3 (100 % of 1 plots) vs model 4; opening-rows/d4: upper window storeys: strip 2 (100 % of 1 plots) vs model 4; opening-rows/d5: upper window storeys: strip 2 (100 % of 1 plots) vs model 3; opening-rows/d6: upper window storeys: strip 3 (100 % of 1 plots) vs model 4; parapet-roof: roof mass over a parapet front: plot 9 (246038) roof 5.25 m over its eaves",
+ "tokens": 133312,
+ "seconds": 378
+}

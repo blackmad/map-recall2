@@ -1,0 +1,178 @@
+{
+ "face": "sarphatipark-2-14",
+ "startedAt": "2026-12-02T01:04:15.372Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012163624",
+     "address": "Sarphatipark 14",
+     "year": 1890,
+     "widthM": 5.79,
+     "eaves": {
+      "bagM": 13.97,
+      "skylineM": 16.52,
+      "useM": 13.97,
+      "why": "3DBAG (skyline 16.52 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#3d3a35",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012153033",
+     "address": "Sarphatipark 12",
+     "year": 1890,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 14.24,
+      "skylineM": 15.25,
+      "useM": 15.25,
+      "why": "strip skyline 15.25 m (3DBAG 14.24)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#3c3230",
+     "ground": "office",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012161847",
+     "address": "Sarphatipark 10",
+     "year": 1890,
+     "widthM": 6.08,
+     "eaves": {
+      "bagM": 16.68,
+      "skylineM": 16.9,
+      "useM": 16.9,
+      "why": "strip skyline 16.9 m (3DBAG 16.68)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#433532",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012236334",
+     "address": "Sarphatipark 8",
+     "year": 1890,
+     "widthM": 6.02,
+     "eaves": {
+      "bagM": 13.02,
+      "skylineM": 16.75,
+      "useM": 13.02,
+      "why": "3DBAG (skyline 16.75 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#443530",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163034",
+     "address": "Sarphatipark 6",
+     "year": 1890,
+     "widthM": 6.13,
+     "eaves": {
+      "bagM": 16.5,
+      "skylineM": 16.8,
+      "useM": 16.8,
+      "why": "strip skyline 16.8 m (3DBAG 16.50)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#3c3331",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012154143",
+     "address": "Sarphatipark 4",
+     "year": 1889,
+     "widthM": 5.81,
+     "eaves": {
+      "bagM": 13.41,
+      "skylineM": 17.7,
+      "useM": 13.41,
+      "why": "3DBAG (skyline 17.7 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#37322f",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012158877",
+     "address": "Sarphatipark 2",
+     "year": 1889,
+     "widthM": 6.21,
+     "eaves": {
+      "bagM": 12.26,
+      "skylineM": 15.55,
+      "useM": 12.26,
+      "why": "3DBAG (skyline 15.55 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#473732",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#49433f",
+   "#5c5754",
+   "#534a48",
+   "#5d5b5b",
+   "#564f4c",
+   "#3c3433",
+   "#504440"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "4 plot(s) carry a retail-template shopfront the chunk would replace: 153033, 163034, 154143, 158877",
+ "tokens": 0,
+ "seconds": 6
+}

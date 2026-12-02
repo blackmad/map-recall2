@@ -11,17 +11,35 @@ test('colour patch per design, on well-exposed plots only (bellamy-127-141, mier
   const ok = new Set(['075066']), r = designRatios(ratios, plots, p => ok.has(p));
   assert.equal(r.get('d1'), 1.1, 'd1 by its one well-exposed plot (half its plots read)');
   assert.equal(r.get('d2'), 1, 'd2 all crushed: left as authored, not darkened x0.5');
-  // all exposed: the median of the design's plots, clamped
-  const all = designRatios(ratios, plots, () => true);
+  // all exposed: the median of the design's plots; a median beyond the clamp leaves the design as authored (round 11)
+  const clamped: [string, number][] = [];
+  const all = designRatios(ratios, plots, () => true, 0.5, undefined, (d, v) => clamped.push([d, v]));
   assert.equal(all.get('d1'), 1.36);
-  assert.equal(all.get('d2'), 0.5, 'clamped');
+  assert.equal(all.get('d2'), 1, 'strip reads 0.385: beyond the 0.5 floor, authored colour kept');
+  assert.deepEqual(clamped, [['d2', 0.385]]);
   // mieris: one design over five plots, four clipped 13-18 %: not read, not lightened (it drew salmon at x2)
   const m = ['a', 'b', 'c', 'd', 'e'].map(pandId => ({pandId, design: 'd1'}));
   assert.equal(designRatios({a: 2.8, b: 2.9, c: 3.1, d: 2.7, e: 2.2}, m, p => p === 'e').get('d1'), 1);
   // a design with no measured plot takes the face's well-exposed median, when the face reads
   const x = [...plots, {pandId: 'stucco', design: 'd3'}];
-  assert.equal(designRatios(ratios, x, () => true).get('d3'), 0.5);
+  assert.equal(designRatios({...ratios, '134227': 0.8, '108097': 0.7, '081452': 0.75}, x, () => true).get('d3'), 0.8);
+  assert.equal(designRatios(ratios, x, () => true).get('d3'), 1, 'the face median 0.41 is beyond the floor');
   assert.equal(designRatios(ratios, x, p => ok.has(p)).get('d3'), 1, 'the face reads 1 of 5: no face median');
+});
+
+test('clamped ratios leave the authored colour (round 11): vermeer-16-28 d2/d3 lightened past x2, obrecht-12-20 d1/d2 darkened past 0.5', () => {
+  const p = (design: string, ...ids: string[]) => ids.map(pandId => ({pandId, design}));
+  const plots = [...p('d1', 'a'), ...p('d2', 'b', 'c'), ...p('d3', 'd', 'e'), ...p('d4', 'f')];
+  const seen: string[] = [];
+  const r = designRatios({a: 1.18, b: 2.3, c: 2.6, d: 1.95, e: 2.05, f: 1.33}, plots, () => true, 0.5, undefined, d => seen.push(d));
+  assert.deepEqual([...r], [['d1', 1.18], ['d2', 1], ['d3', 1], ['d4', 1.33]]);
+  assert.deepEqual(seen, ['d2', 'd3']);
+  const o = designRatios({a: 0.42, b: 0.45, c: 0.47, d: 0.8}, [...p('d1', 'a'), ...p('d2', 'b', 'c'), ...p('d3', 'd')], () => true);
+  assert.deepEqual([...o], [['d1', 1], ['d2', 1], ['d3', 0.8]]);
+  // near the clamp counts as the clamp (vermeer d3 read x1.998); inside the trust band is a reading
+  assert.equal(designRatios({a: 1.998}, p('d1', 'a'), () => true).get('d1'), 1);
+  assert.equal(designRatios({a: 1.75}, p('d1', 'a'), () => true).get('d1'), 1.75);
+  assert.equal(designRatios({a: 0.56}, p('d1', 'a'), () => true).get('d1'), 0.56);
 });
 
 test('family after a patch: honthorst-42-50 keeps the patched lightness, the hue stays red-brown', () => {

@@ -1,0 +1,432 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "ruysdael-41-57",
+ "street": "Ruysdaelstraat",
+ "sources": [
+  {
+   "id": "strip-2024-12-11",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-11",
+   "image": "staging/block-face/ruysdael-41-57/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 1,
+  "startedAt": "2026-12-02T01:04:15.372Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "ruysdael-41-57-d2",
+   "description": "Ruysdaelstraat 45-47: 1912 brick houses over a souterrain with garage doors, stacked iron balconies, a narrow window pair, bracketed eaves with no gable",
+   "body": {
+    "storeys": 4,
+    "storeyHeights": [
+     5,
+     3.1,
+     3.1,
+     3.7
+    ],
+    "bays": 4,
+    "bayWidths": [
+     1,
+     1,
+     1,
+     1.1
+    ],
+    "axisWindows": {
+     "3": "casement-pair"
+    },
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "flat"
+    },
+    "windowSurround": "sill",
+    "balconies": {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "bays": [
+      1
+     ],
+     "style": "guard",
+     "projecting": true
+    },
+    "partyClip": true
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "bracketed"
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "stoop-and-windows",
+     "doorBay": 3
+    },
+    "left-door": {
+     "doorBay": 0,
+     "basement": "stoop-and-windows"
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "#ffffff",
+     "door": "#1f2324",
+     "stone": "#fffffd",
+     "wallMaterial": "brick",
+     "cornice": "#ffffff",
+     "brick": "#7c5544",
+     "wallTint": "measured",
+     "whitePoint": "#c5c0aa"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "evidence": "only a sliver of roof behind the bracketed eaves",
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "4 axes on plot 2: three equal windows, a narrow pair right",
+    "windowsPerStorey": "souterrain: 2 garage doors | ground: 3 windows + door | 1-3: 4 (balcony on axis 1)",
+    "symmetry": "asymmetric",
+    "groundFloor": "raised ground windows over dark souterrain garage doors, door up steps on the right",
+    "signage": "none",
+    "roofline": "bracketed eaves, no gables",
+    "citation": "strip.jpg 2024-12-11 plot 2 (lean pipeline)",
+    "photoRows": [
+     2,
+     4,
+     4,
+     4,
+     4
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "ruysdael-41-57",
+     "pands": [
+      "092787",
+      "570892"
+     ],
+     "citation": "strip.jpg 2024-12-11, plots 2, 3"
+    }
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012112615",
+   "slug": "ruysdael-112615",
+   "address": "Ruysdaelstraat 41",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruysdaelstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 4,
+      "storeyHeights": [
+       4.7,
+       3.3,
+       3.3,
+       3.8
+      ],
+      "bays": 3,
+      "bayWidths": [
+       1.5,
+       1,
+       1.2
+      ],
+      "axisWindows": {
+       "2": "casement-pair"
+      },
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "flat"
+      },
+      "windowSurround": "sill",
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        0
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "window",
+        "window"
+       ],
+       "evidence": "residential ground: door left, a large glazed former shop window in the centre, a window and a second door right"
+      },
+      "doorBay": 0,
+      "partyClip": true
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "evidence": "only a sliver of roof behind the bracketed eaves",
+     "source": "front"
+    },
+    "palette": {
+     "frame": "#ffffff",
+     "door": "#2a3430",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ffffff",
+     "brick": "#7a5646",
+     "wallTint": "measured",
+     "whitePoint": "#bead94"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 axes: wide balcony axis, single centre, narrow pair right",
+    "windowsPerStorey": "ground: door, wide glazed window, window, door | 1-3: 3 (wide, single, pair)",
+    "symmetry": "asymmetric",
+    "groundFloor": "two doors flanking a large glazed window and a smaller window",
+    "signage": "none",
+    "roofline": "bracketed eaves, no gable",
+    "citation": "strip.jpg 2024-12-11 plot 1 (lean pipeline)",
+    "photoRows": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012092787",
+   "slug": "ruysdael-092787",
+   "address": "Ruysdaelstraat 45",
+   "type": {
+    "type": "ruysdael-41-57-d2"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "none"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-12-11 plot 2 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012570892",
+   "slug": "ruysdael-570892",
+   "address": "Ruysdaelstraat 47",
+   "type": {
+    "type": "ruysdael-41-57-d2",
+    "ground": "left-door"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "none"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-12-11 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012237248",
+   "slug": "ruysdael-237248",
+   "address": "Ruysdaelstraat 49A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruysdaelstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 5,
+      "storeyHeights": [
+       3.6,
+       4.1,
+       4.2,
+       4.1,
+       4
+      ],
+      "bays": 16,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "segmental",
+       "storeys": [
+        1
+       ],
+       "archRing": {
+        "colour": "stone",
+        "style": "blocks"
+       }
+      },
+      "windowSurround": "jack-blocks",
+      "bands": "storey",
+      "windowShare": 0.55,
+      "gable": "flat",
+      "cornice": "simple",
+      "dormers": 3,
+      "dormerStyle": "box",
+      "dormerBody": "zinc",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 1.5,
+       "setback": 0.8
+      },
+      "doorBay": 8
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "pitchDeg": 40,
+     "evidence": "hipped slate roof ends visible at both corners, three zinc box dormers on the ridge",
+     "source": "front",
+     "rise": 0.51
+    },
+    "palette": {
+     "frame": "#ffffff",
+     "door": "#c8a878",
+     "stone": "#ffffff",
+     "stoneMaterial": "painted",
+     "wallMaterial": "brick",
+     "cornice": "#ffffff",
+     "brick": "#bb7750",
+     "wallTint": "measured",
+     "whitePoint": "#c5c1a9"
+    }
+   },
+   "groundFloor": {
+    "use": "office",
+    "bag": [
+     "kantoorfunctie",
+     "overige gebruiksfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "about 31 regular axes in sections divided by brick pilasters, central risalit of 3",
+    "windowsPerStorey": "ground: 29 windows + 2 doors | 1: 31 segmental-arched | 2-4: 31 square-headed",
+    "symmetry": "near-symmetric about the central entrance",
+    "groundFloor": "office windows, stone portal entrance in the centre",
+    "signage": "small green sign at the right end",
+    "roofline": "simple cornice, hipped slate roof with three box dormers",
+    "citation": "strip.jpg 2024-12-11 plot 4 (lean pipeline)",
+    "photoRows": [
+     29,
+     31,
+     31,
+     31,
+     31,
+     3
+    ],
+    "photoGables": 0
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "groundFront",
+   "what": "a second front door at the right end of the ground on plot 1 next to the right window (plots 1)"
+  },
+  {
+   "component": "palette.wallMaterial",
+   "what": "plot 3 is painted light-grey brick while plot 2 is bare red-brown brick (plots 2, 3)"
+  },
+  {
+   "component": "bays",
+   "what": "plot 3 has 3 axes (narrow pair, balcony axis, window) against 4 on plot 2 (plots 2, 3)"
+  },
+  {
+   "component": "basement",
+   "what": "souterrain garage doors at street level under the ground windows on plot 2 (plots 2, 3)"
+  },
+  {
+   "component": "bays",
+   "what": "about 31 window axes on plot 4; the kit caps a front at 16 bays, drawn as 16 (plots 4)"
+  },
+  {
+   "component": "groundFront",
+   "what": "office ground of 29 separate square-headed windows with cream surrounds, a white side door and a central entrance in a pale stone portal on plot 4; the kit caps groundFront at 8 bays (plots 4)"
+  },
+  {
+   "component": "risalit",
+   "what": "central projecting bay with stone portal, ornamented panels and round-arched second-floor windows on plot 4 (plots 4)"
+  },
+  {
+   "component": "lisenes",
+   "what": "tall brick pilasters dividing the long front into sections on plot 4 (plots 4)"
+  },
+  {
+   "component": "windows",
+   "what": "paired/triple narrow windows in the side sections on plot 4 (plots 4)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012112615",
+    "stripRow": 521,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15 m (median of the face; skyline 15.25 m and 3DBAG 15.14 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012092787",
+    "stripRow": 521,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15 m (median of the face; skyline 14.85 m and 3DBAG 14.78 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012570892",
+    "stripRow": 521,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15 m (median of the face; skyline 14.88 m and 3DBAG 14.71 m read the gable's shoulders)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012092787",
+     "0363100012570892"
+    ],
+    "evidence": "lean pipeline: design d2, one row; its roof behind the cornice is one line on strip.jpg 2024-12-11"
+   }
+  ]
+ }
+}

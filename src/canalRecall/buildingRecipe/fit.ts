@@ -1216,7 +1216,10 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     } else if ((front.basement === 'stoop' || front.basement === 'stoop-and-windows') && layout.doorLeft !== null && layout.groundBase > 0) {
       // The library admits one entrance per elevation: the first module's stoop.
       const dl = flipX(place(0, layout.doorLeft, layout.doorWidth), layout.doorWidth);
-      elevation.entrance = seen({leftM: round(dl - 0.15), widthM: round(layout.doorWidth + 0.3), riseM: round(layout.groundBase), runM: round(Math.min(1.4, layout.groundBase * 1.4)), approximateRiserM: 0.18, surface: 'stone',
+      // A door against the party wall: the stoop's 0.15 m margins stay on the front (face round 11, ruysdael-41-57
+      // 570892 refused the face "Invalid measured entrance"); a stoop that fits is unchanged.
+      const sl = Math.max(0, dl - 0.15), sr = Math.min(width, dl + layout.doorWidth + 0.15);
+      elevation.entrance = seen({leftM: round(sl), widthM: round(sr - sl), riseM: round(layout.groundBase), runM: round(Math.min(1.4, layout.groundBase * 1.4)), approximateRiserM: 0.18, surface: 'stone',
         ...(front.stoopRails ? {rails: {heightM: front.stoopRails.rail, widthM: BELT_FRONT.railWidthM, sides: ['left', 'right'] as ('left' | 'right')[]}} : {})});
     }
     // Stone plinth band under ground storey, or across a shopfront.

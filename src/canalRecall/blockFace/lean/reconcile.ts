@@ -30,6 +30,12 @@ type Obj = Record<string, any>;
 const NO_GABLE = new Set(['cornice', 'flat', undefined, null, 'none']);
 const CURVED = new Set(['neck', 'bell', 'raised-neck']);
 export const gableClass = (g: unknown) => NO_GABLE.has(g as string) ? 'none' : CURVED.has(g as string) ? 'curved' : String(g);
+/**
+ * A plumb-sided gable block under a triangular top (face round 11: mieris-14-22 plots 3-4, bree-151-195 plots 4 and 6):
+ * a neck or bell crown with a pediment cap reads to the eye as a "point", and the read must not turn it back into a
+ * triangle that rises from the cornice (a spike: a plain triangle or a stepped point over a third of the front).
+ */
+export const plumbBlock = (crown: Record<string, unknown>) => CURVED.has(crown.gable as string) && crown.crownCap === 'pediment';
 const ARCHED = new Set(['relieving', 'segmental']);
 export const headClass = (k: unknown) => k === undefined || k === null || k === 'flat' ? 'flat' : ARCHED.has(k as string) ? 'arched' : String(k);
 
@@ -60,7 +66,7 @@ export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[
     const d = drawnOf(a, p.n, plots.length), at = d.crownName === 'main' ? (plots.length > 1 ? 'the design front (main crown)' : 'front0') : `crowns.${d.crownName}`;
     if (r.gable !== 'unsure') {
       const want = gableClass(r.gable), have = gableClass(d.crown.gable);
-      if (want !== have) out.push({design, n: p.n, field: 'gable', read: r.gable, drawn: String(d.crown.gable ?? 'none'), fix: `plot ${p.n} reads gable ${r.gable}${r.gable === 'step' && r.stepCap === 'point' ? ' ending in a point' : ''}; give its crown (${at}) gable ${r.gable === 'none' ? 'cornice (no gable; dormers stay)' : r.gable}${plots.length > 1 ? ' (a crown variant of its own when its neighbours differ)' : ''}`});
+      if (want !== have && !(want === 'point' && plumbBlock(d.crown))) out.push({design, n: p.n, field: 'gable', read: r.gable, drawn: String(d.crown.gable ?? 'none'), fix: `plot ${p.n} reads gable ${r.gable}${r.gable === 'step' && r.stepCap === 'point' ? ' ending in a point' : ''}; give its crown (${at}) gable ${r.gable === 'none' ? 'cornice (no gable; dormers stay)' : r.gable}${plots.length > 1 ? ' (a crown variant of its own when its neighbours differ)' : ''}`});
       else if (r.gable === 'step' && r.stepCap === 'point' && d.crown.crownStepCap !== 'point') out.push({design, n: p.n, field: 'stepCap', read: 'point', drawn: String(d.crown.crownStepCap ?? 'flat'), fix: `plot ${p.n}'s stepped gable ends in a pointed apex: set crownStepCap "point" on ${at}`});
     }
     if (r.windowHead !== 'unsure') {
