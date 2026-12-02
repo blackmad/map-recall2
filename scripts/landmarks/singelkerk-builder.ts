@@ -96,6 +96,10 @@ export function buildSingelkerk(_w:number,_d:number,b:BuildingTools){
   add(new T.ExtrudeGeometry(wall,{depth:.08,bevelEnabled:false}),'brick',0,0,zs-.02);
   for(const [a,b2,h] of steps)box((a+b2)/2,h,zs-.09,b2-a+.06,.12,.42,'white');
   box((x0+x1)/2,0,zs+.06,x1-x0,6.3,.12,'white');box((x0+x1)/2,6.85,zs+.06,x1-x0,.22,.12,'white');
+  // Speklagen: white stone courses across the brick shared with Singel 450's front, the ones the strip's own column
+  // profile shows in more than one date (2023-03-13 / 2023-03-27 / 2025-01-09 bright-row peaks): 9.6-9.7 m over the lower
+  // window's head and 12.9-13.0 m under the gable's first step. The other bright rows are the window sills and frames.
+  for(const y of [9.62,12.9])box((x0+x1)/2,y,zs+.07,x1-x0,.14,.1,'white');
   archPanel(4.95,.02,zs+.12,1.4,2.8,'dark');box(4.95,3.3,zs+.14,1.3,2.55,.04,'glass');
   for(const dx of [-.22,.22])box(4.95+dx,3.32,zs+.18,.05,2.5,.04,'white');for(let v=3.95;v<5.8;v+=.62)box(4.95,v,zs+.18,1.3,.05,.04,'white');
   for(const [y,h] of [[7.3,2.2],[10.8,1.2]]){box(cx,y,zs+.08,1.3,h,.04,'glass');

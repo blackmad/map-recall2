@@ -3521,6 +3521,16 @@
       "version": "d29b25d32835037b",
       "dateSource": "asset-update"
     },
+    "homo-sapiens-colonnade.lod1": {
+      "updatedAt": "2026-12-02T07:17:30.846Z",
+      "version": "3e16613d50dcfa61",
+      "dateSource": "asset-update"
+    },
+    "homo-sapiens-colonnade.lod2": {
+      "updatedAt": "2026-12-02T07:17:30.851Z",
+      "version": "44bfd154f78baf40",
+      "dateSource": "asset-update"
+    },
     "homomonument": {
       "updatedAt": "2026-10-16T08:00:41.867Z",
       "version": "22389b882ba0f541",
@@ -7192,8 +7202,8 @@
       "dateSource": "asset-update"
     },
     "singelkerk": {
-      "updatedAt": "2026-12-02T07:01:03.669Z",
-      "version": "373eb77c717ce9c8",
+      "updatedAt": "2026-12-02T07:24:18.262Z",
+      "version": "1568b8adef2c5d3f",
       "dateSource": "asset-update"
     },
     "singelkerk.lod1": {
