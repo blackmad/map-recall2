@@ -3,7 +3,7 @@
  * its render, runs the code settles that read the strip (glass, frame colour, arch ring tone, ground run, crown halves), writes the
  * settled intent to <out>/intent.json; render it with preview-intent.ts.
  *
- *   node --import tsx scripts/block-face/lean/resettle.ts --face=<id> --from=<dir with intent.json + review/> --out=<dir>
+ *   node --import tsx scripts/block-face/lean/resettle.ts --face=<id> --from=<dir with intent.json + report.json + review/> --out=<dir> [--anchor=<dir>]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,8 +22,28 @@ import {frameReads} from './frameRead.ts';
 import {settleFrameColours} from '../../../src/canalRecall/blockFace/lean/frameRead.ts';
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
+import {storeyRowsFromRound} from './storeyRows.ts';
+import {crownSettlesFromRound} from './skyline.ts';
 
-export const RESETTLE_HOOKS: ((c: {face: string; raw: Awaited<ReturnType<typeof readRaw>>; strip: any; fc: any[]; intent: BlockFaceIntent; fd: ReturnType<typeof designsFromIntent>; windows: ReturnType<typeof frontReadings>}) => string[])[] = [
+/** A face's plot facts for the Round C settles: the run record's storeys and eaves, 3DBAG's roof max per pand. */
+function plotFacts(face: string, strip: any) {
+  let facts: any[] = [];
+  try { facts = JSON.parse(fs.readFileSync(path.join('scripts/block-face/faces', face, 'lean.json'), 'utf8')).stages?.facts?.plots ?? []; } catch { /* no run record */ }
+  return (strip.spans as {pandId: string; px: [number, number]}[]).map(sp => {
+    const f = facts.find(x => x.pandId === sp.pandId);
+    let roofMaxM: number | null = null;
+    try { roofMaxM = JSON.parse(fs.readFileSync(path.join('scripts/block-face/faces', face, 'pands', sp.pandId, 'facts.json'), 'utf8')).heights?.roofMaxM ?? null; } catch { /* no pand facts */ }
+    return {pandId: sp.pandId, px: sp.px, storeys: {bag: f?.storeys?.bag ?? null, strip: f?.storeys?.strip ?? null}, eavesM: f?.eaves?.useM ?? 0, roofMaxM};
+  });
+}
+
+type HookContext = {face: string; from: string; anchor?: string; raw: Awaited<ReturnType<typeof readRaw>>; strip: any; fc: any[]; intent: BlockFaceIntent; fd: ReturnType<typeof designsFromIntent>; windows: ReturnType<typeof frontReadings>};
+export const RESETTLE_HOOKS: ((c: HookContext) => string[] | Promise<string[]>)[] = [
+  // Round C 1 (storeyRows.ts): the strip's window rows over a count taken from the plot facts.
+  c => storeyRowsFromRound(c.raw, {plots: plotFacts(c.face, c.strip), ppm: c.strip.pixelsPerMetre, fd: c.fd, report: JSON.parse(fs.readFileSync(path.join(c.from, 'report.json'), 'utf8'))}).settled.map(x => x.receipt),
+  // Round C 2-3 (crownAnchor.ts): the anchor's crowns where the strip shows them, the gable apex and the dormers (no front
+  // read here: dormers only from the anchor's).
+  async c => (await crownSettlesFromRound(c.raw, {plots: plotFacts(c.face, c.strip), ppm: c.strip.pixelsPerMetre, fd: c.fd, runDir: c.from, anchor: c.anchor, roofSeen: () => undefined})).map(x => x.receipt),
   c => settleGlassTones(c.fd, glassReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleFrameColours(c.fd, frameReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleArchTones(c.fd, archToneReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd, resolved: houseIntents(c.intent)})).map(x => x.receipt),
@@ -33,21 +53,21 @@ export const RESETTLE_HOOKS: ((c: {face: string; raw: Awaited<ReturnType<typeof 
   c => settleSeriesTints(c.fd),
 ];
 
-export async function resettle(face: string, from: string): Promise<{intent: BlockFaceIntent; receipts: string[]}> {
+export async function resettle(face: string, from: string, anchor?: string): Promise<{intent: BlockFaceIntent; receipts: string[]}> {
   const strip = JSON.parse(fs.readFileSync(path.join('scripts/block-face/faces', face, 'strip.json'), 'utf8'));
   const raw = await readRaw(path.join('staging/block-face', face, 'strip.jpg'));
   const fc = JSON.parse(fs.readFileSync(path.join(from, 'review', 'facade-compare.json'), 'utf8'));
   const intent = JSON.parse(fs.readFileSync(path.join(from, 'intent.json'), 'utf8')) as BlockFaceIntent;
   const windows = frontReadings(raw, {spans: strip.spans, ppm: strip.pixelsPerMetre, heightM: raw.height / strip.pixelsPerMetre, fc, intent, designOf: designOfIntent(intent)});
   const fd = designsFromIntent(intent), receipts: string[] = [];
-  for (const h of RESETTLE_HOOKS) { try { receipts.push(...h({face, raw, strip, fc, intent, fd, windows})); } catch (e) { receipts.push(`hook failed: ${(e as Error).message.slice(0, 160)}`); } }
+  for (const h of RESETTLE_HOOKS) { try { receipts.push(...await h({face, from, anchor, raw, strip, fc, intent, fd, windows})); } catch (e) { receipts.push(`hook failed: ${(e as Error).message.slice(0, 160)}`); } }
   return {intent: expandToIntent(fd), receipts};
 }
 
 if (process.argv[1]?.endsWith('lean/resettle.ts')) {
   const arg = (n: string) => process.argv.find(x => x.startsWith(`--${n}=`))?.slice(n.length + 3);
   const face = arg('face')!, from = arg('from')!, out = arg('out')!;
-  const r = await resettle(face, from);
+  const r = await resettle(face, from, arg('anchor'));
   fs.mkdirSync(out, {recursive: true});
   fs.writeFileSync(path.join(out, 'intent.json'), JSON.stringify(r.intent, null, 1) + '\n');
   fs.writeFileSync(path.join(out, 'resettle.txt'), r.receipts.join('\n') + '\n');
