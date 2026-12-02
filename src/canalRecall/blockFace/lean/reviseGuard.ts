@@ -23,8 +23,9 @@ export const REVISE_GUARD = {
   skylineRun: 4,
   /** The render's background: within this of the column's top pixel, per channel. */
   bgTol: 10,
-  /** Worse by more than this: silhouette (m), roof chroma distance (Lab a*b*). */
-  silhouetteM: 0.3, roofChroma: 8,
+  /** Worse by more than this: silhouette (m), roof chroma distance (Lab a*b*). Roof: bree-151-195 d6's red roof grew
+   *  by +5.5 (round 9) and +6.1 (round 10) on the median; on the round 9 faces it otherwise only fell or moved < 1. */
+  silhouetteM: 0.3, roofChroma: 4,
   /** A roof zone is read when at least this share of its pixels are building in both images. */
   roofMinShare: 0.15,
   /** The roof zone spans this many metres above the eaves line. */
@@ -92,7 +93,7 @@ export interface DesignVerdict { design: string; /** fails more self-checks */ c
  */
 export function judgeRevise(before: readonly PlotScore[], after: readonly PlotScore[], touched: readonly string[], c = REVISE_GUARD): {keep: string[]; worse: DesignVerdict[]} {
   const keep: string[] = [], worse: DesignVerdict[] = [];
-  const med = (s: readonly PlotScore[], k: 'silhouetteM' | 'roofChroma') => { const v = s.map(x => x[k]).filter((x): x is number => x !== null); return v.length ? median(v) : null; };
+  const med = (s: readonly PlotScore[], k: 'silhouetteM' | 'roofChroma') => { const v = s.map(x => x[k]).filter((x): x is number => x !== null); return v.length ? +median(v).toFixed(2) : null; };
   for (const d of touched) {
     const b = before.filter(p => p.design === d), a = after.filter(p => p.design === d), why: string[] = [];
     if (!b.length || !a.length) { keep.push(d); continue; }

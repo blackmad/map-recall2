@@ -13,7 +13,9 @@
  *  - Exposure. A design is patched only on plots the strip reads well (not clipped, not crushed), as the stage verdict
  *    already reads the colour check.
  *  - Chroma. The patch moves lightness only (`scaleLightness`); scaling linear RGB raised the chroma with it (salmon).
- *  - Cast. The per-plot wall patch reads the photo wall white-balanced on the strip's own white paint (`whiteGains`).
+ *  - Cast. The per-plot wall patch reads the photo wall white-balanced on the strip's own white paint (`whiteGains`), and
+ *    a colour-patched design takes its chroma from that balanced wall (`designChroma`). The kits' and buurten' measured
+ *    colours stay unbalanced (stripWhiteBalance.ts); this is the lean face's patch against its own strip only.
  * Pure. A face whose colour check passes before any patch is untouched.
  */
 import {labToRgb, rgbToLab} from '../../look/brickTone.ts';
@@ -81,13 +83,33 @@ export function whiteGains(raw: {rgb: Uint8Array; width: number; height: number}
 /** An sRGB colour with the gains applied in linear light. */
 export function balance(rgb: readonly number[], g: readonly number[]): number[] { return rgb.map((v, k) => Math.round(toSrgb(toLin(v) * g[k]))); }
 
-/** A patched brick kept in its family: hue and chroma in the family's inner box, lightness its own within the widened box. */
-export function keepHueInFamily(hex: string, family: WallFamily | undefined, r = COLOUR_PATCH): string {
+/**
+ * Per design, the chroma its patched wall takes: the median Lab chroma of its well-exposed plots' photo walls
+ * (facade-compare, the same pixels the render is read on), white-balanced on the strip's white paint. The viewer reads
+ * the brick against the white frames beside it: honthorst-42-50's strip walls read C 26-28 raw and 19-20 balanced, and
+ * the drawn C 27 at the patched lightness read salmon. Designs with none read are absent (they keep their own chroma).
+ */
+export function designChroma(walls: readonly ({photo: number[]} | null)[], plots: readonly {pandId: string; design: string}[], wellExposed: (pandId: string) => boolean, gains: readonly number[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const d of new Set(plots.map(p => p.design))) {
+    const cs = plots.flatMap((p, i) => p.design === d && walls[i] && wellExposed(p.pandId) ? [rgbToLab(balance(walls[i]!.photo, gains))] : []).map(l => Math.hypot(l[1], l[2]));
+    if (cs.length) out.set(d, +median(cs).toFixed(2));
+  }
+  return out;
+}
+
+/**
+ * A patched brick kept in its family: hue in the family's inner box, lightness its own (lighter: up to the box plus
+ * `lightSlackL`; darker: no lower than the inner box), chroma the design's measured balanced chroma when given (inside
+ * the family's full box), else the inner box's.
+ */
+export function keepHueInFamily(hex: string, family: WallFamily | undefined, chroma?: number, r = COLOUR_PATCH): string {
   if (!family || family === 'painted') return hex;
   const lab = labOfHex(hex), clamped = clampToFamily(lab, family), box = FAMILY_BOX[family];
   // Asymmetric: a lighter reading is the strip's (pale and sunlit brick, honthorst), a darker one is usually shade or a dull
   // panorama (bellamy-127-141 plots 3-9 at luma 35-44 drew #33190c, L* 12), so darkening stops at the inner box.
   const L = lab[0] < clamped[0] ? clamped[0] : Math.min(box.L[1] + r.lightSlackL, lab[0]);
-  // The clamped colour's chroma and hue at the measured lightness.
-  return toHex(labToRgb([L, clamped[1], clamped[2]]));
+  const C0 = Math.hypot(clamped[1], clamped[2]), C = chroma === undefined ? C0 : Math.max(box.C[0], Math.min(box.C[1], chroma));
+  const k = C0 > 1e-6 ? C / C0 : 0;
+  return toHex(labToRgb([L, clamped[1] * k, clamped[2] * k]));
 }

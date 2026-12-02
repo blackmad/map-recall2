@@ -26,7 +26,7 @@ import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/b
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
-import {balance, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {compareRound} from './compare.ts';
@@ -177,14 +177,14 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const familyOfPlot = (pandId: string) => ff.plots.find(p => p.pandId === pandId)?.family as WallFamily | undefined;
   const familyOfDesign = (id: string) => { const c = new Map<string, number>(); for (const p of fd.plots.filter(x => x.design === id)) { const f = familyOfPlot(p.pandId); if (f) c.set(f, (c.get(f) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] as WallFamily | undefined; };
   // After a measured colour patch the family keeps hue and chroma only; the lightness is the strip's (colourPatch.ts).
-  let colourPatched = false;
-  const keep = (hex: string, fam: WallFamily | undefined) => colourPatched ? keepHueInFamily(hex, fam) : keepInFamily(hex, fam);
+  let colourPatched = false, patchChroma = new Map<string, number>();
+  const keep = (hex: string, fam: WallFamily | undefined, design: string) => colourPatched ? keepHueInFamily(hex, fam, patchChroma.get(design)) : keepInFamily(hex, fam);
   const keepFamilies = () => {
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
-      if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam);
+      if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam, d.id);
     }
-    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId)); }
+    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId), p.design); }
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
@@ -343,6 +343,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     }
     for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleLightness(p.placement.paletteOverrides.brick, ratios.get(p.design)!);
     colourPatched = true;
+    gains ??= whiteGains(await readRaw(ff.strip.image), ff.pixelsPerMetre);
+    patchChroma = designChroma(run.walls, ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, gains);
     keepFamilies();
     intent = expandToIntent(fd);
     console.log(`${face}: colour patch ${[...ratios].map(([d, r]) => `${d} x${r.toFixed(3)}`).join(', ')} (bar ${lo}-${hi})`);

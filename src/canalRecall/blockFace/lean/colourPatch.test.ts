@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {balance, designRatios, keepHueInFamily, scaleLightness, whiteGains} from './colourPatch.ts';
+import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from './colourPatch.ts';
 import {keepInFamily, labOfHex} from './frontRead.ts';
 import {scaleWall} from './selfCheck.ts';
 
@@ -66,4 +66,19 @@ test('white balance on the strip\'s white paint: a warm cast is taken off the ph
   assert.ok(Math.abs(after[0] - before[0]) < 3, 'lightness about kept');
   // too few white pixels: no correction
   assert.deepEqual(whiteGains({rgb: new Uint8Array(W * H * 3).fill(90), width: W, height: H}, 20), [1, 1, 1]);
+});
+
+test('a patched design takes its balanced photo chroma (honthorst-42-50 d3 plots 3-4: C 27 drawn, 19 balanced)', () => {
+  const g = [0.929, 1, 1.294];
+  // facade-compare photo walls of plots 3 and 4 (raw C 26) and an unread plot
+  const walls = [{photo: [165, 130, 95]}, {photo: [166, 129, 94]}, null];
+  const plots = [{pandId: 'a', design: 'd3'}, {pandId: 'b', design: 'd3'}, {pandId: 'c', design: 'd4'}];
+  const m = designChroma(walls, plots, () => true, g);
+  assert.ok(m.get('d3')! > 15 && m.get('d3')! < 22, `d3 C ${m.get('d3')}`);
+  assert.equal(m.has('d4'), false);
+  const patched = scaleLightness('#82533d', 1.773), kept = labOfHex(keepHueInFamily(patched, 'red-brown', m.get('d3')));
+  assert.ok(Math.abs(Math.hypot(kept[1], kept[2]) - m.get('d3')!) < 0.8, 'chroma the measured one');
+  assert.ok(kept[0] > 50, 'lightness the patch\'s');
+  // below the family's floor: the floor
+  assert.ok(Math.hypot(...labOfHex(keepHueInFamily(patched, 'red-brown', 4)).slice(1) as [number, number]) > 11.4);
 });

@@ -33,6 +33,10 @@ test('judgeRevise: bree-151-195 round 9, d6 grew its roof (silhouette worse), d2
   assert.equal(g.worse[0].design, 'd6');
   assert.equal(g.worse[0].shape, true);
   assert.equal(g.worse[0].checks, false);
+  // round 10: the same roof grew again with the skyline unchanged (roof chroma medians 30.2 -> 36.7): worse on colour alone
+  const r10b = [s('d6', 0, 1.07, 30.62, 12), s('d6', 0, 1.75, 29.8, 13), s('d6', 0, 1.8, 29.07, 14), s('d6', 0, 1.73, 30.42, 15)];
+  const r10a = [s('d6', 0, 1.07, 36.71, 12), s('d6', 0, 1.75, 36.71, 13), s('d6', 0, 1.8, 35.55, 14), s('d6', 0, 1.73, 37.27, 15)];
+  assert.match(judgeRevise(r10b, r10a, ['d6']).worse[0]?.why ?? '', /^roof colour/);
   // a design that fails one more self-check is worse on checks; unread readings do not vote
   const c = judgeRevise([s('d1', 1, null, null, 1)], [s('d1', 2, null, null, 1)], ['d1']);
   assert.equal(c.worse[0].checks, true);
