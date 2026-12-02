@@ -1,0 +1,134 @@
+{
+ "face": "bilderdijkkade-60-70",
+ "startedAt": "2026-12-02T01:17:14.571Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012167037",
+     "address": "Bilderdijkkade 70",
+     "year": 1895,
+     "widthM": 6.08,
+     "eaves": {
+      "bagM": 16.48,
+      "skylineM": 15.3,
+      "useM": 15.3,
+      "why": "strip skyline 15.3 m (3DBAG 16.48)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#826144",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161375",
+     "address": "Bilderdijkkade 68",
+     "year": 1895,
+     "widthM": 4,
+     "eaves": {
+      "bagM": 15.33,
+      "skylineM": 14.85,
+      "useM": 14.85,
+      "why": "strip skyline 14.85 m (3DBAG 15.33)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#6a4f38",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012158550",
+     "address": "Bilderdijkkade 66",
+     "year": 1895,
+     "widthM": 3.93,
+     "eaves": {
+      "bagM": 15.23,
+      "skylineM": 14.78,
+      "useM": 14.78,
+      "why": "strip skyline 14.78 m (3DBAG 15.23)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#6a4f3d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166144",
+     "address": "Bilderdijkkade 64",
+     "year": 1895,
+     "widthM": 4.1,
+     "eaves": {
+      "bagM": 15.19,
+      "skylineM": 14.32,
+      "useM": 14.32,
+      "why": "strip skyline 14.32 m (3DBAG 15.19)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#664b39",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159806",
+     "address": "Bilderdijkkade 60",
+     "year": 1904,
+     "widthM": 7.81,
+     "eaves": {
+      "bagM": 13.44,
+      "skylineM": 12.75,
+      "useM": 12.75,
+      "why": "strip skyline 12.75 m (3DBAG 13.44)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#5e4c36",
+     "ground": "other",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#9bb18c",
+   "#add1cc",
+   "#746252",
+   "#948566",
+   "#5e5845"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 161375",
+ "tokens": 0,
+ "seconds": 13
+}
