@@ -1,6 +1,6 @@
 {
  "face": "maes-113-121",
- "startedAt": "2026-12-01T23:54:52.640Z",
+ "startedAt": "2026-12-02T00:37:51.357Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -231,7 +231,7 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 19827,
@@ -239,12 +239,12 @@
      "output": 3264,
      "total": 25121
     },
-    "ms": 32568,
+    "ms": 1,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 14554,
@@ -252,12 +252,12 @@
      "output": 1781,
      "total": 18365
     },
-    "ms": 16520,
+    "ms": 0,
     "repair": true
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 14840,
@@ -265,7 +265,7 @@
      "output": 1557,
      "total": 18427
     },
-    "ms": 12464,
+    "ms": 0,
     "repair": true
    }
   ],
@@ -413,8 +413,8 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 19864,
-    "note": "Two things the kit fields can't draw are left as they are: the ground floors have two arched doors and five openings over four bays, and plots 1 and 3 have a raised brick parapet over bays 2–3.",
+    "tokens": 20471,
+    "note": "This pass shortens the top-floor windows, adds a second door to every ground floor, lowers plot 2's gable, makes the dormers white stone and lowers the roof pitch so the dormers stand against the sky, and gives plot 2 its yellow stone bands. Two things are left alone: the low raised brick parapets over axes 2-3 on plots 1 and 3 are too small to draw (smaller than the kit's 0.5 minimum rise), and plot 2's bands still need their bandLines and bandHeights set, which this pass did not include.",
     "applied": [
      {
       "op": "set",
@@ -422,35 +422,53 @@
       "design": "d1",
       "scope": "front",
       "field": "windowHeights",
-      "valueJson": "[0.62,0.6,0.6,0.68]",
-      "why": "In the photo the top-floor windows are about as tall as the ones below (about 0.68 of the storey). The render draws them much taller, at 0.85."
+      "valueJson": "[0.62,0.58,0.56,0.64]",
+      "why": "In the photo the top-floor windows are as short as the ones on the floors below, about 0.64 of the storey. The render draws them much taller, almost up to the cornice."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "windowHead.storeys",
-      "valueJson": "[0,1,2,3]",
-      "why": "The ground-floor doors and windows have brick segmental relieving arches (some painted) in the photo, the same as the upper floors. The render gives the ground floor square heads."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "roof",
-      "field": "roof.dormerFloor",
-      "valueJson": "null",
-      "why": "Every plot shows sky straight above the cornice, with the small white dormers standing against it. The render shows a grey slate face behind them."
+      "field": "headLines",
+      "valueJson": "[0.82,0.8,0.78,0.82]",
+      "why": "The photo shows brick wall and a brick arch between the top window heads and the cornice. Lowering the head line to match the floors below gives that gap."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "dormerBody",
+      "field": "grounds.main.groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"door\",\"window\",\"door\",\"window\"],\"evidence\":\"every house shows two red-brown doors on the ground floor (street door at the left and a second door at the third axis) with windows between and beside them\"}",
+      "why": "Every plot in the photo has two red-brown entrance doors on the ground floor, at axes 0 and 2. The render draws only one door."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "scope": "front",
+      "field": "crowns.gable.crownRise",
+      "valueJson": "0.6",
+      "why": "On plot 2 the pointed gable's apex stands about 0.6 of the top-storey height above the cornice. The render draws it taller."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "scope": "front",
+      "field": "crowns.main.dormerBody",
       "valueJson": "\"stone\"",
-      "why": "The dormers in the photo are white, ornamented aedicules with flat lids, not grey timber boxes."
+      "why": "The dormers in the photo are white ornate aedicules that stand against the sky, not dark timber boxes."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "scope": "front",
+      "field": "crowns.gable.dormerBody",
+      "valueJson": "\"stone\"",
+      "why": "The dormer on plot 2 is also a white ornamented aedicule."
      },
      {
       "op": "set",
@@ -460,27 +478,7 @@
       "scope": "front",
       "field": "bands",
       "valueJson": "\"painted\"",
-      "why": "Plot 2 (no. 115) has yellow painted stone bands running across the piers at the window transom height on every upper floor. The other plots don't have them."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bandLines",
-      "valueJson": "[\"transom\"]",
-      "why": "The yellow bands on plot 2 sit at the transom line of the windows."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bandHeights",
-      "valueJson": "{\"transom\":0.1}",
-      "why": "The yellow bands on plot 2 are thin, about 0.1 m."
+      "why": "Plot 2 alone has yellow stone stripes across the piers at transom height on storeys 1 to 3, plus yellow blocks at the window heads and the ground-floor arches."
      },
      {
       "op": "set",
@@ -488,9 +486,9 @@
       "design": null,
       "front": 0,
       "scope": "palette",
-      "field": "palette.band",
-      "valueJson": "\"#c8a640\"",
-      "why": "The bands on plot 2 read clearly yellow-ochre in the photo."
+      "field": "palette.stone",
+      "valueJson": "\"#c9b25a\"",
+      "why": "The stone stripes, blocks and ground-floor arch dressings on plot 2 read clearly yellow-ochre in the photo, not white."
      }
     ],
     "refused": [
@@ -500,13 +498,20 @@
        "plot": null,
        "design": "d1",
        "scope": "roof",
-       "field": "roof.rise",
-       "valueJson": "0.25",
-       "why": "The photo shows no slate face above the cornice. The roof is low and can't be seen from the street."
+       "field": "roof.pitchDeg",
+       "valueJson": "25",
+       "why": "On all five plots the photo shows sky directly above the cornice, with no slate face. Only the white dormers stand up against the sky, so the roof should be low and out of sight."
       },
       "why": "Invalid block face maes-113-121: |  - Invalid intent maes-101217: |  - roof: unknown field roof"
      }
-    ]
+    ],
+    "guard": {
+     "kept": [
+      "d1",
+      "own-101863"
+     ],
+     "worse": []
+    }
    }
   ],
   "selfCheck": [
@@ -711,7 +716,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.008 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.980 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -752,7 +757,7 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -14 deg, too saturated (+0.10); 101863 hue -16 deg; 149750 hue -17 deg, too saturated (+0.10); 097793 hue -12 deg, too saturated (+0.09); 107170 hue -15 deg, too saturated (+0.10)"
+      "detail": "101217 hue -14 deg; 101863 hue -16 deg; 149750 hue -17 deg; 097793 hue -12 deg; 107170 hue -14 deg"
      }
     ],
     "triangles": 14193,
@@ -797,7 +802,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.008 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.012 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -838,7 +843,7 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -15 deg; 101863 hue -15 deg; 149750 hue -18 deg; 097793 hue -13 deg; 107170 hue -15 deg, too saturated (+0.10)"
+      "detail": "101217 hue -14 deg; 101863 hue -17 deg; 149750 hue -19 deg; 097793 hue -13 deg; 107170 hue -14 deg"
      }
     ],
     "triangles": 14193,
@@ -876,7 +881,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.033 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.032 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -911,16 +916,16 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn -0.03 (8 storey reading(s))",
+      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn 0.02 (8 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -15 deg; 101863 hue -15 deg; 149750 hue -20 deg; 097793 hue -13 deg; 107170 hue -14 deg, too saturated (+0.10)"
+      "detail": "101217 hue -14 deg; 101863 hue -15 deg; 149750 hue -18 deg; 097793 hue -13 deg; 107170 hue -14 deg"
      }
     ],
-    "triangles": 14685,
+    "triangles": 14521,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -979,14 +984,10 @@
   "sheet": "artifacts/lean-faces/maes-113-121/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 9457,
-  "author": 25121,
-  "author-repair": 18365,
-  "author-reconcile": 18427,
-  "revise-p2": 19864
+  "revise-p2": 20471
  },
  "status": "staged",
  "why": "self-check and judge pass; manifest entry staged, not installed",
- "tokens": 91234,
- "seconds": 133
+ "tokens": 20471,
+ "seconds": 75
 }

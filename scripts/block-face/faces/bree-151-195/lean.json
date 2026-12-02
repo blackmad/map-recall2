@@ -1,6 +1,6 @@
 {
  "face": "bree-151-195",
- "startedAt": "2026-12-01T23:54:52.640Z",
+ "startedAt": "2026-12-02T00:30:26.097Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -753,7 +753,7 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 28673,
@@ -761,12 +761,12 @@
      "output": 9964,
      "total": 40667
     },
-    "ms": 85149,
+    "ms": 0,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 18658,
@@ -774,12 +774,12 @@
      "output": 5636,
      "total": 26324
     },
-    "ms": 38371,
+    "ms": 0,
     "repair": true
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 20301,
@@ -787,7 +787,7 @@
      "output": 5754,
      "total": 28085
     },
-    "ms": 38056,
+    "ms": 1,
     "repair": true
    }
   ],
@@ -1348,9 +1348,27 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 27954,
-    "note": "Plots 4 and 6 now get stepped gables ending in a point, and plots 12-15 get four storeys with one tall white dormer each on a low slate roof instead of the red-tile roof band.",
+    "tokens": 28025,
+    "note": "I made 14 changes. The biggest: plots 12–15 now get a fourth storey under a low roof with one white dormer each, in place of the red tile roof with three dormers apiece. On plots 4–7 the gables now step up to a pointed top, and the gables on plots 5 and 7 are wider. The fourth storey on plots 12–15 may clash with their measured eaves line, which I left alone because I couldn't find which field holds it.",
     "applied": [
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "crowns.main.crownStepCap",
+      "valueJson": "\"point\"",
+      "why": "Plots 5 and 7: the stepped gables climb to a pointed apex, not a flat-topped step"
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "crowns.main.crownAt",
+      "valueJson": "{\"from\":0.27,\"to\":0.73}",
+      "why": "Plot 5 crop: the stepped gable with its scrolled base is broader than drawn, covering about the middle 46% of the front"
+     },
      {
       "op": "set",
       "plot": null,
@@ -1358,7 +1376,7 @@
       "scope": "front",
       "field": "crowns.main.gable",
       "valueJson": "\"step\"",
-      "why": "Plots 4 and 6 show stepped gables ending in a point, like the gables on plots 5 and 7. The model draws a plain triangle with slate faces."
+      "why": "Plots 4 and 6: the gables have stepped and curved shoulders that rise to a point, not a plain triangle"
      },
      {
       "op": "set",
@@ -1367,7 +1385,7 @@
       "scope": "front",
       "field": "crowns.main.crownStepCap",
       "valueJson": "\"point\"",
-      "why": "The stepped gables on plots 4 and 6 end in a pointed top."
+      "why": "Plots 4 and 6: the gable ends in a pointed apex above the steps"
      },
      {
       "op": "set",
@@ -1375,35 +1393,8 @@
       "design": "d2",
       "scope": "front",
       "field": "crowns.main.crownSteps",
-      "valueJson": "3",
-      "why": "About three steps climb each side of the gable on plots 4 and 6."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d6",
-      "scope": "front",
-      "field": "crowns.main.dormers",
-      "valueJson": "1",
-      "why": "Each of plots 12-15 shows one tall white pointed dormer over the cornice, not three small ones."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d6",
-      "scope": "front",
-      "field": "crowns.main.dormerBody",
-      "valueJson": "\"timber\"",
-      "why": "The dormers in the photo are white painted timber, not brick."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d6",
-      "scope": "front",
-      "field": "crowns.main.dormerSize",
-      "valueJson": "{\"sill\":0.3,\"rise\":2.0,\"setback\":0.4}",
-      "why": "The dormers stand tall above the cornice, at about two-thirds of a storey."
+      "valueJson": "2",
+      "why": "Plots 4 and 6: two small steps on each flank below the point"
      },
      {
       "op": "set",
@@ -1412,7 +1403,34 @@
       "scope": "roof",
       "field": "roof.dormerFloor",
       "valueJson": "null",
-      "why": "There is no tall roof storey. Sky shows beside the dormers just above the cornice."
+      "why": "The dormers stand on the cornice against the sky, not in a tall roof storey"
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d6",
+      "scope": "front",
+      "field": "crowns.main.dormers",
+      "valueJson": "1",
+      "why": "Plots 12-15: each house has one central white dormer, not three"
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d6",
+      "scope": "front",
+      "field": "crowns.main.dormerStyle",
+      "valueJson": "\"pediment\"",
+      "why": "The dormers have white triangular pediment tops"
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d6",
+      "scope": "front",
+      "field": "crowns.main.dormerBody",
+      "valueJson": "\"timber\"",
+      "why": "The dormer bodies read as white painted timber, not brick"
      }
     ],
     "refused": [
@@ -1424,7 +1442,7 @@
        "scope": "front",
        "field": "body.storeys",
        "valueJson": "4",
-       "why": "Plots 12-15 show four window rows under the cornice. The model draws three storeys plus attic windows in a tall red roof band."
+       "why": "Plots 12-15: the photo shows four window rows under the cornice (ground plus three upper storeys); the render puts the top row in a red tile roof"
       },
       "why": "body.storeys: name the variant (body.<name>.<field>) or give the bare field"
      },
@@ -1435,8 +1453,8 @@
        "design": "d6",
        "scope": "front",
        "field": "body.storeyHeights",
-       "valueJson": "[3.8,3.3,3.2,3.0]",
-       "why": "The four storeys fill the same wall height as the photo, with the cornice just above the top window row."
+       "valueJson": "[3.6,3.4,3.3,3.1]",
+       "why": "Four storeys that together reach about the same height as the neighbouring blocks on plots 1-3"
       },
       "why": "body.storeyHeights: name the variant (body.<name>.<field>) or give the bare field"
      },
@@ -1448,7 +1466,7 @@
        "scope": "roof",
        "field": "roof.material",
        "valueJson": "\"slate\"",
-       "why": "The roof behind the cornice on plots 12-15 reads grey or dark, not red tile."
+       "why": "Plots 12-15: no red tile roof face shows; the dormers stand on a dark, low roof"
       },
       "why": "Invalid block face bree-151-195: |  - Invalid intent bree-153143: |  - roof: unknown field roof"
      },
@@ -1460,7 +1478,7 @@
        "scope": "roof",
        "field": "roof.rise",
        "valueJson": "0.3",
-       "why": "The photo shows only a low roof behind the cornice, with the dormers standing proud. The model draws a tall red roof face."
+       "why": "Plots 13 and 15 show sky right above the cornice, with only the dormers standing proud"
       },
       "why": "Invalid block face bree-151-195: |  - Invalid intent bree-153143: |  - roof: unknown field roof"
      },
@@ -1472,11 +1490,75 @@
        "scope": "roof",
        "field": "roof.pitchDeg",
        "valueJson": "30",
-       "why": "A low roof that is out of sight, so the dormers stand against the sky as in the photo."
+       "why": "A low roof that stays out of sight behind the cornice"
       },
       "why": "Invalid block face bree-151-195: |  - Invalid intent bree-153143: |  - roof: unknown field roof"
      }
-    ]
+    ],
+    "guard": {
+     "kept": [
+      "d3",
+      "d2"
+     ],
+     "worse": [
+      {
+       "design": "d6",
+       "checks": false,
+       "shape": true,
+       "why": "roof colour 30.060000000000002 -> 36.71 (Lab a*b*)"
+      }
+     ],
+     "dropped": [
+      {
+       "patch": {
+        "op": "set",
+        "plot": null,
+        "design": "d6",
+        "scope": "roof",
+        "field": "roof.dormerFloor",
+        "valueJson": "null",
+        "why": "The dormers stand on the cornice against the sky, not in a tall roof storey"
+       },
+       "why": "roof colour 30.060000000000002 -> 36.71 (Lab a*b*)"
+      },
+      {
+       "patch": {
+        "op": "set",
+        "plot": null,
+        "design": "d6",
+        "scope": "front",
+        "field": "crowns.main.dormers",
+        "valueJson": "1",
+        "why": "Plots 12-15: each house has one central white dormer, not three"
+       },
+       "why": "roof colour 30.060000000000002 -> 36.71 (Lab a*b*)"
+      },
+      {
+       "patch": {
+        "op": "set",
+        "plot": null,
+        "design": "d6",
+        "scope": "front",
+        "field": "crowns.main.dormerStyle",
+        "valueJson": "\"pediment\"",
+        "why": "The dormers have white triangular pediment tops"
+       },
+       "why": "roof colour 30.060000000000002 -> 36.71 (Lab a*b*)"
+      },
+      {
+       "patch": {
+        "op": "set",
+        "plot": null,
+        "design": "d6",
+        "scope": "front",
+        "field": "crowns.main.dormerBody",
+        "valueJson": "\"timber\"",
+        "why": "The dormer bodies read as white painted timber, not brick"
+       },
+       "why": "roof colour 30.060000000000002 -> 36.71 (Lab a*b*)"
+      }
+     ]
+    }
    }
   ],
   "selfCheck": [
@@ -2099,7 +2181,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.022 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.001 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -2176,7 +2258,7 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "156875 hue -26 deg, too saturated (+0.16); 159289 hue -40 deg, too saturated (+0.15); 155511 hue -27 deg, too saturated (+0.15); 156525 hue -50 deg; 163773 hue -26 deg, too saturated (+0.15); 156367 hue -14 deg, too saturated (+0.16); 162067 hue -68 deg; 162004 hue -29 deg, too saturated (+0.23), too light (+0.19); 166492 hue -23 deg, too saturated (+0.10); 161756 hue -26 deg, too saturated (+0.09); 161809 hue -23 deg, too saturated (+0.13); 153143 hue -42 deg, too saturated (+0.19); 166354 hue -42 deg, too saturated (+0.19); 153471 hue -46 deg, too saturated (+0.17); 163926 hue -13 deg; 152564 hue -52 deg; 156952 hue -43 deg, too saturated (+0.16)"
+      "detail": "156875 hue -26 deg, too saturated (+0.16); 159289 hue -40 deg, too saturated (+0.15); 155511 hue -27 deg, too saturated (+0.15); 156525 hue -50 deg; 163773 hue -24 deg, too saturated (+0.15); 156367 too saturated (+0.09); 162067 hue -68 deg; 162004 hue -26 deg, too saturated (+0.23), too light (+0.18); 166492 hue -23 deg, too saturated (+0.10); 161756 hue -26 deg, too saturated (+0.09); 161809 hue -23 deg, too saturated (+0.13); 153143 hue -42 deg, too saturated (+0.19); 166354 hue -42 deg, too saturated (+0.19); 153471 hue -46 deg, too saturated (+0.17); 163926 hue -20 deg; 152564 hue -52 deg; 156952 hue -47 deg, too saturated (+0.15)"
      }
     ],
     "triangles": 36253,
@@ -2327,7 +2409,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.015 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.998 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -2404,7 +2486,7 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "156875 hue -26 deg, too saturated (+0.16); 159289 hue -43 deg, too saturated (+0.15); 155511 hue -27 deg, too saturated (+0.15); 156525 hue -50 deg; 163773 hue -25 deg, too saturated (+0.14); 156367 hue -15 deg, too saturated (+0.15); 162067 hue -68 deg; 162004 hue -29 deg, too saturated (+0.23), too light (+0.19); 166492 hue -23 deg, too saturated (+0.12); 161756 hue -26 deg, too saturated (+0.09); 161809 hue -24 deg, too saturated (+0.12); 153143 hue -42 deg, too saturated (+0.19); 166354 hue -42 deg, too saturated (+0.19); 153471 hue -46 deg, too saturated (+0.17); 163926 hue -13 deg; 152564 hue -52 deg; 156952 hue -43 deg, too saturated (+0.14)"
+      "detail": "156875 hue -26 deg, too saturated (+0.16); 159289 hue -42 deg, too saturated (+0.15); 155511 hue -27 deg, too saturated (+0.15); 156525 hue -50 deg; 163773 hue -24 deg, too saturated (+0.15); 156367 ok; 162067 hue -68 deg; 162004 hue -28 deg, too saturated (+0.23), too light (+0.19); 166492 hue -23 deg, too saturated (+0.12); 161756 hue -26 deg, too saturated (+0.09); 161809 hue -23 deg, too saturated (+0.13); 153143 hue -42 deg, too saturated (+0.19); 166354 hue -42 deg, too saturated (+0.19); 153471 hue -46 deg, too saturated (+0.17); 163926 hue -21 deg; 152564 hue -52 deg; 156952 hue -44 deg, too saturated (+0.13)"
      }
     ],
     "triangles": 36253,
@@ -2419,7 +2501,7 @@
     }
    },
    {
-    "dir": "artifacts/lean-faces/bree-151-195/p2",
+    "dir": "artifacts/lean-faces/bree-151-195/p2g",
     "checks": [
      {
       "id": "compile-gates",
@@ -2555,7 +2637,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.015 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.998 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -2632,10 +2714,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "156875 hue -26 deg, too saturated (+0.16); 159289 hue -43 deg, too saturated (+0.15); 155511 hue -27 deg, too saturated (+0.15); 156525 hue -50 deg; 163773 hue -25 deg, too saturated (+0.14); 156367 hue -15 deg, too saturated (+0.15); 162067 hue -68 deg; 162004 hue -29 deg, too saturated (+0.23), too light (+0.19); 166492 hue -23 deg, too saturated (+0.12); 161756 hue -26 deg, too saturated (+0.09); 161809 hue -24 deg, too saturated (+0.12); 153143 hue -42 deg, too saturated (+0.19); 166354 hue -42 deg, too saturated (+0.19); 153471 hue -46 deg, too saturated (+0.17); 163926 hue -13 deg; 152564 hue -52 deg; 156952 hue -43 deg, too saturated (+0.14)"
+      "detail": "156875 hue -26 deg, too saturated (+0.16); 159289 hue -42 deg, too saturated (+0.15); 155511 hue -27 deg, too saturated (+0.15); 156525 hue -50 deg; 163773 hue -24 deg, too saturated (+0.15); 156367 ok; 162067 hue -68 deg; 162004 hue -28 deg, too saturated (+0.23), too light (+0.19); 166492 hue -23 deg, too saturated (+0.12); 161756 hue -26 deg, too saturated (+0.09); 161809 hue -23 deg, too saturated (+0.13); 153143 hue -42 deg, too saturated (+0.19); 166354 hue -42 deg, too saturated (+0.19); 153471 hue -46 deg, too saturated (+0.17); 163926 hue -21 deg; 152564 hue -52 deg; 156952 hue -44 deg, too saturated (+0.13)"
      }
     ],
-    "triangles": 35778,
+    "triangles": 36565,
     "instancing": {
      "groups": [
       [
@@ -2643,7 +2725,7 @@
        14
       ]
      ],
-     "savedPercent": 4.5
+     "savedPercent": 5
     }
    }
   ]
@@ -2769,15 +2851,10 @@
   "sheet": "artifacts/lean-faces/bree-151-195/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 13829,
-  "partition": 4681,
-  "author": 40667,
-  "author-repair": 26324,
-  "author-reconcile": 28085,
-  "revise-p2": 27954
+  "revise-p2": 28025
  },
  "status": "held:self-check",
  "why": "opening-rows/d1: upper window storeys: strip 2 (100 % of 3 plots) vs model 3; opening-rows/d3: upper window storeys: strip 2 (100 % of 3 plots) vs model 3; parapet-roof: roof mass over a parapet front: plot 10 (161756) roof 1.00 m over its eaves; plot 11 (161809) roof 1.01 m over its eaves",
- "tokens": 141540,
- "seconds": 282
+ "tokens": 28025,
+ "seconds": 76
 }
