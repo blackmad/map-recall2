@@ -3,6 +3,44 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "The former C&A and two hemp museums get their real brick",
+      "text": "Three more landmarks lose the generic orange brick. The former C&A on the Damrak is now its deep purple-brown, and the Hash Marihuana & Hemp Museum and the Hemp Gallery on the Oudezijds Achterburgwal are their real browns. Each was measured against its white window frames in several years of street photos.",
+      "where": "Damrak 70–79; Oudezijds Achterburgwal",
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-former-ca-damrak.jpg",
+          "alt": "The former C&A on the Damrak, before and after",
+          "caption": "Before | after: orange-red becomes the deep purple-brown of the photo.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.1,
+              0.05,
+              0.08,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-hemp-gallery.jpg",
+          "alt": "The Hemp Gallery, before and after",
+          "caption": "Before | after: the red piers become grey-brown.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.27,
+              0.0,
+              0.06,
+              0.15
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "The Amsterdam Museum takes its real dark brown brick",
       "text": "The Amsterdam Museum’s long front on the Nieuwezijds Voorburgwal is now the dark brown brick of the old orphanage, measured from street photos, instead of a generic orange.",
       "where": [

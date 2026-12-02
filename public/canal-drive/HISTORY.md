@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Faces round 16 (part 1) and three more landmarks (2026-12-02)
+
+Faces:
+- **Never-worse guard:** it now re-scores the previous draw under the current code before comparing, and restores that compile when it keeps it. Hofmeyrstraat 2–14 in round 15 had kept round 14 on a verdict from round 14's gates.
+- **Grey-buff brick:** a red-brown front read whose balanced wall is greyer (C* ≤ 10.5) and lighter (L* > 51) than any red-brown brick goes to the nearest of brown or yellow. This applies per plot. On Cronjéstraat 1–17 it changes plots 1–4; across 98 faces' 171 front-read plots it changes nothing else.
+- **`lean/stage-install.ts`:** stages a face's judged draw into `staging/block-face/<face>/` for the integrator's install. It compiles, writes a receipt and checks GLB identity against the judged draw. It never installs.
+
+Landmarks:
+- **Nassaukerk and De Hallen:** both get the right front from named overrides in `landmark-front.ts` (`FRONT_OVERRIDES`). The test checks that the ranking alone still picks the wrong wall, so the override is visibly needed. Neither is tagged. The Nassaukerk frames are all under leaves, and the De Hallen doors give 0.43–0.65 of white across dates.
+- **Stone as the white reference:** tested and not usable. On one building the ratio is stable across dates (1–9 %). Across buildings the CV is 11 %, in two groups: weathered grey stone at about 0.6 and buff sandstone at about 0.75. Picking the group is a judgement from the same photo.
+- **Measured brick against in-frame white, four or five dates each:**
+  - the former C&A on the Damrak, `#664d49` (was `#7d4b40`);
+  - Hash Marihuana & Hemp Museum, `#876c60`;
+  - Hemp Gallery, `#6d615d`.
+  The Hemp Gallery's ground floor is drawn navy, but the photo shows grey stone with arched doors; that is noted, not changed. Untagged with reasons: De Dolphijn and Sint Jorishof (one clean date each), Magna Plaza and the Effectenbeurs (no white member), W139, Frascati, the Wijnkopersgildehuis, the Tobacco Theater, the Amsterdam Dungeon.
+
 ## Four more landmarks off the default orange (2026-12-02)
 
 Each was measured on two dated panorama frames, as brick lightness relative to an in-frame white:
