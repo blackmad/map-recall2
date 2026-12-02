@@ -943,9 +943,8 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
 
   const out: OpeningOutsideWall[] = [];
   let judged = 0, hostless = 0, total = 0;
-  for (const p of openingParts) {
-    const {tris} = p, bb = {min: p.min, max: p.max}, c = centreOf(bb);
-    // Facing axis (as auditOpenings): principal direction of the area-weighted horizontal normals.
+  // Facing axis (as auditOpenings): principal direction of the area-weighted horizontal normals.
+  const facing = (tris: number[]) => {
     let mxx = 0, mxz = 0, mzz = 0, skin = 0;
     for (const t of tris) {
       const [a, b, cc] = triVerts(s, t), {n, area} = triNormal(a, b, cc);
@@ -953,17 +952,25 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
       skin += area;
       mxx += area * n[0] * n[0]; mxz += area * n[0] * n[2]; mzz += area * n[2] * n[2];
     }
-    const ang = 0.5 * Math.atan2(2 * mxz, mxx - mzz), axis: [number, number] = [Math.cos(ang), Math.sin(ang)];
-    const axisStrength = (mxx + mzz) > 0 ? Math.hypot(mxx - mzz, 2 * mxz) / (mxx + mzz) : 0;
+    const ang = 0.5 * Math.atan2(2 * mxz, mxx - mzz);
+    return {axis: [Math.cos(ang), Math.sin(ang)] as [number, number], strength: (mxx + mzz) > 0 ? Math.hypot(mxx - mzz, 2 * mxz) / (mxx + mzz) : 0, skin};
+  };
+  const isGlazed = (tris: number[]) => tris.some(t => { const m = s.materials[s.triMaterial[t]]; return (m.materialSlot ?? m.slot) === 'glass' || /^(glass|window|pane|sash)/i.test(m.name); });
+  const facings = openingParts.map(p => facing(p.tris)), panes = openingParts.map((p, k) => ({p, f: facings[k]})).filter(x => x.f.strength > 0.3 && isGlazed(x.p.tris));
+  for (const [k, p] of openingParts.entries()) {
+    const {tris} = p, bb = {min: p.min, max: p.max}, c = centreOf(bb);
+    const {axis, strength: axisStrength, skin} = facings[k];
     if (nonOpeningShape(s, tris, axis)) continue;
-    const glazed = tris.some(t => { const m = s.materials[s.triMaterial[t]]; return (m.materialSlot ?? m.slot) === 'glass' || /^(glass|window|pane|sash)/i.test(m.name); });
+    const glazed = isGlazed(tris);
     if (glazed && skin / 2 >= th.glazedSkinArea) continue;
+    /** The host wall read on a facing `axis` (its `axisStrength`): null when no wall in reach hosts the part. */
+    const readHost = (axis: [number, number], axisStrength: number) => {
     // Candidate host walls: within 0.8 m either way, laterally/vertically overlapping, facing along the part's axis, and at least
     // three times the part's own face (a window's stone ring, a surround or a sill is host material too, but it is not the wall:
     // judged against its own ring every lancet fits).
     const corners = [[bb.min[0], bb.min[2]], [bb.max[0], bb.min[2]], [bb.min[0], bb.max[2]], [bb.max[0], bb.max[2]]];
     const partFace = Math.max(skin / 2, (bb.max[1] - bb.min[1]) * Math.max(bb.max[0] - bb.min[0], bb.max[2] - bb.min[2]) * 0.5);
-    const cands: {w: WallSegment; sd: number}[] = [], pieces: WallSegment[] = [];
+    const cands: {w: WallSegment; sd: number; sparse: boolean}[] = [], pieces: WallSegment[] = [];
     // Backed: a plane in reach facing as the wall beside it stands under the part's span with its top below the part's foot (a front under a dormer or a
     // roof light). Only such a part, or one turned off the wall (below), may skip a wall it stands wholly beside; any other
     // part is judged against the wall beside it and fails as outside, as before round 17 (a window past a wall's end, wou-12-22; a ground-floor glass box beside its
@@ -996,11 +1003,10 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
       if (footClearsWall(raster(w), Math.min(...us), Math.max(...us), bb.min[1])) continue;
       // smaller planes in reach: fragments of a host wall (they extend its silhouette, see `measure`), never hosts themselves
       if (w.area < 3 * partFace || !isHostSize(w)) { pieces.push(w); continue; }
-      cands.push({w, sd: Math.max(0, lo, -hi) + (hi < 0.02 ? 5 : 0)});
+      cands.push({w, sd: Math.max(0, lo, -hi) + (hi < 0.02 ? 5 : 0), sparse: w.area < SPARSE_PLANE * (w.uMax - w.uMin) * (w.vMax - w.vMin)});
     }
     cands.sort((p, q) => (Math.abs(p.sd - q.sd) > 0.02 ? p.sd - q.sd : q.w.area - p.w.area));
-    if (!cands.length) { hostless++; continue; }
-    judged++;
+    if (!cands.length) return null;
     /** The part's face turned to `w`'s outside, sampled against the parallel planes and curved facets around `w`: projected area and the share outside. */
     const measure = (w: WallSegment): {faceM2: number; outsideM2: number; samples: V3[]; weights: number[]} => {
       // Fragments of the same wall: one 3DBAG wall is often clustered into several planes (member normals a few tenths of a degree
@@ -1037,14 +1043,44 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     };
     // Host wall: of the planes in reach (nearest first, at most six), the one the part fits best. A kit window sits 20-30 cm behind its
     // wall plane inside the reveal, so "in front of" cannot decide; a closed pane's back face must not be judged against an inner plane.
-    let best: WallSegment | undefined, fit: ReturnType<typeof measure> | undefined;
-    for (const cnd of cands.slice(0, 6)) {
-      const m = measure(cnd.w);
-      if (m.faceM2 <= 0) continue;
-      if (!fit || m.outsideM2 < fit.outsideM2 - 1e-6) { best = cnd.w; fit = m; }
-      if (fit.outsideM2 <= 1e-6) break;
+    const measured = new Map<WallSegment, ReturnType<typeof measure>>();
+    // A sparse plane (faces on under SPARSE_PLANE of its box) is scattered fragments clustered into one plane, not a wall: it hosts
+    // only a part that mostly stands on it, as in auditOpenings' bare-plane reading (Hotel Schiller). ruysch-307-393 162696: a
+    // stone dormer's pane judged against 8.1 m2 over a 9 x 16.6 m box (5 %), the dormer's pediment 15 m over two door reveals,
+    // the pane wholly under the pediment and so "outside"; before the door reveals that plane did not exist and the pane was hostless.
+    const offSparse = (c: {sparse: boolean}, m: {faceM2: number; outsideM2: number}) => c.sparse && m.outsideM2 > m.faceM2 / 2;
+    const select = (skipSparse: boolean) => {
+      let best: WallSegment | undefined, fit: ReturnType<typeof measure> | undefined, sparse = false;
+      for (const cnd of cands.slice(0, 6)) {
+        let m = measured.get(cnd.w);
+        if (!m) measured.set(cnd.w, m = measure(cnd.w));
+        if (m.faceM2 <= 0) continue;
+        if (skipSparse && offSparse(cnd, m)) continue;
+        if (!fit || m.outsideM2 < fit.outsideM2 - 1e-6) { best = cnd.w; fit = m; sparse = offSparse(cnd, m); }
+        if (fit.outsideM2 <= 1e-6) break;
+      }
+      return best && fit ? {best, fit, sparse} : null;
+    };
+    // Read with every plane first; a host that is such a sparse plane is read again without them, kept when better (never worse):
+    // no other plane in reach leaves the part hostless.
+    const all = select(false);
+    if (all?.sparse) { const dense = select(true); if (!dense || dense.fit.outsideM2 < all.fit.outsideM2) return dense; }
+    return all;
+    };
+    let host = readHost(axis, axisStrength);
+    // A frame ring's own axis is weak: its reveal and edge faces weigh about as much as its front and back (schuyt-18-34, a canted
+    // erker's return light at the corner: 0.08, its pane 0.92), so walls turned well off its pane stay in reach and judge it
+    // (the corner's side wall, 24 degrees off its pane, and a sparse plane of the erker's back faces), while its pane is hostless.
+    // A frame that fails on its own axis is read again facing as the pane it encloses (the pane's box inside its own, 3 cm); the
+    // second reading is kept only when better (never worse), so no part that passes today changes.
+    if (host && host.fit.outsideM2 > opt.failM2 && !glazed && axisStrength <= 0.3) {
+      const pane = panes.find(x => [0, 1, 2].every(a => x.p.min[a] >= p.min[a] - 0.03 && x.p.max[a] <= p.max[a] + 0.03));
+      const again = pane ? readHost(pane.f.axis, pane.f.strength) : undefined;
+      if (pane && (!again || again.fit.outsideM2 < host.fit.outsideM2)) host = again ?? null;
     }
-    if (!best || !fit) { hostless++; judged--; continue; }
+    if (!host) { hostless++; continue; }
+    judged++;
+    const {best, fit} = host;
     // Pierced roof planes: an edge of the part crosses a roof-class triangle (a roof drawn across a window, a lancet through a rake).
     const pierced: {n: V3; d: number; a: V3; b: V3; c: V3}[] = [];
     const nearRoof = grid.near([bb.min[0] - 0.05, bb.min[1] - 0.05, bb.min[2] - 0.05], [bb.max[0] + 0.05, bb.max[1] + 0.05, bb.max[2] + 0.05]).filter(t => roofTri[t]);
