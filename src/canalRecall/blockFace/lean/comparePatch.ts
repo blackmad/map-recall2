@@ -349,8 +349,13 @@ export function applyPatch(fd: FaceDesigns, raw: Patch): void {
     }
     // One plot of a shared type, a body field: a placement override; a crown/ground/roof/palette field: its own design.
     if (d.type && patch.scope === 'front' && !isCrown(top) && !isGround(top) && !patch.field.includes('.') && patch.front === null) {
-      const p = fd.plots[i];
-      fd.plots[i] = {...p, placement: {...(p.placement ?? {}), overrides: {...((p.placement?.overrides ?? {}) as object), [top]: value}} as LeanPlot['placement']};
+      // The coupled fields move with it, as on an own design (schuyt-18-34 approved 2026-12-02, plot 5 on type d2: five
+      // storeys over the type's three windowHeights was refused); a field with nothing coupled overrides alone, as before.
+      const p = fd.plots[i], prev = (p.placement?.overrides ?? {}) as Record<string, unknown>;
+      const merged = structuredClone({...(d.type.body as unknown as Record<string, unknown>), ...prev}), was = structuredClone(merged);
+      applyToFront(merged, patch.field, value);
+      const coupled = Object.fromEntries(Object.keys(merged).filter(k => k !== top && JSON.stringify(merged[k]) !== JSON.stringify(was[k])).map(k => [k, merged[k]]));
+      fd.plots[i] = {...p, placement: {...(p.placement ?? {}), overrides: {...prev, ...coupled, [top]: value}} as LeanPlot['placement']};
       continue;
     }
     const id = d.type ? detach(fd, i) : (fd.plots.filter(x => x.design === d.id).length > 1 ? detach(fd, i) : d.id);

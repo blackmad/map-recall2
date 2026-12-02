@@ -1,0 +1,117 @@
+{
+ "note": "Frozen author exemplar: Cornelis Schuytstraat 28 as schuyt-18-34 described it before David's 2026-12-02 re-author (the face record now carries the approved design). Every author prompt quotes this; change it only on purpose.",
+ "face": "schuyt-18-34",
+ "house": {
+  "pandId": "0363100012157345",
+  "slug": "hface-157345",
+  "address": "Cornelis Schuytstraat 28",
+  "design": {
+   "fronts": [
+    {
+     "id": "front0",
+     "street": "Cornelis Schuytstraat",
+     "basement": "none",
+     "hoist": false,
+     "gable": "step",
+     "cornice": "none",
+     "doorBay": null,
+     "windows": "sash",
+     "crownSteps": 3,
+     "crownFinial": true,
+     "crownRise": 0.75,
+     "bays": 3,
+     "storeys": 3,
+     "storeyHeights": [
+      3.7,
+      3.45,
+      3.3
+     ],
+     "windowHeights": [
+      0.6,
+      0.64,
+      0.64
+     ],
+     "windowSurround": "jack-blocks",
+     "bands": "painted",
+     "bandLines": [
+      "transom"
+     ],
+     "bandTransomAt": 0.76,
+     "bandHeights": {
+      "transom": 0.14
+     },
+     "balconies": {
+      "storeys": [
+       1,
+       2
+      ],
+      "bays": [
+       1
+      ],
+      "style": "guard"
+     },
+     "shopfront": {
+      "colour": "#1e1e1c",
+      "fascia": true,
+      "name": "Organic",
+      "display": "#a89060",
+      "entrance": "right",
+      "glazing": "split",
+      "displayWindows": 2,
+      "awning": {
+       "style": "fabric-straight",
+       "colour": "#4c7046"
+      },
+      "evidence": "strip 2022-03-21 x 673-890: a black fascia over a green fabric awning that runs on over 26; the Organic shop",
+      "stallriser": "low",
+      "stallriserColour": "#1e1e1c"
+     },
+     "partyClip": true
+    }
+   ],
+   "roof": {
+    "material": "slate"
+   },
+   "palette": {
+    "brick": "#9a6a50",
+    "frame": "white",
+    "door": "#2a2a28",
+    "stone": "#e8e6de",
+    "cornice": "#e8e6de",
+    "wallTint": "measured",
+    "whitePoint": "#d6d0c0"
+   }
+  },
+  "groundFloor": {
+   "use": "shop",
+   "photoDate": "2022-03-21",
+   "agreement": "photo-only",
+   "note": "BAG lists no unit at 28; the Organic shop (OSM node 2297199268, addr 26-28) runs on under one awning from 26.",
+   "bag": [
+    "none"
+   ],
+   "name": "Organic",
+   "category": "shop=convenience"
+  },
+  "rhythm": {
+   "bays": "3 equal axes",
+   "windowsPerStorey": "ground: shop | first: 3 | second: 3 | gable: 1",
+   "symmetry": "symmetric",
+   "groundFloor": "black fascia, green awning",
+   "signage": "none on this pand",
+   "roofline": "brick stepped gable with white shoulder plaques and a finial",
+   "photoRows": [
+    2,
+    3,
+    3,
+    1
+   ],
+   "photoGables": 1,
+   "schemaLimits": [
+    "the white shoulder plaques and the gable ornament are left out",
+    "brick set by judgement to #9a6a50: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
+   ],
+   "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 673-890 px"
+  }
+ }
+}

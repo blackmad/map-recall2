@@ -14,6 +14,7 @@ import {fitIntent} from './fit.ts';
 import {validateIntent, type CanalHouseIntent, type FrontIntent} from './intent.ts';
 import {brickStripeBlocks, mirrorStripeZone} from './brickStripes.ts';
 import {bargeboardOrnaments} from './bargeboards.ts';
+import {RENDERED_GABLE_PROUD_M} from './oudWest.ts';
 import {mirrorFront, resolvePlacement} from '../blockFace/houseType.ts';
 import {defaultTypeLoader} from '../blockFace/typeLibrary.ts';
 
@@ -158,6 +159,11 @@ test('renderedGable: the Zaanhof crown painted white, two bargeboards inside its
   const face = meshes(built.group, /(?:^|\/)crown\/punt$/), board = meshes(built.group, /ornament\/bargeboard-0\/field$/);
   assert.equal((face[0].material as T.MeshStandardMaterial).color.getHexString(), 'f2efe6');
   assert.equal((board[0].material as T.MeshStandardMaterial).color.getHexString(), 'd8aa3c');
+  // The render face stands RENDERED_GABLE_PROUD_M further out than a brick crown (3.5 cm proud of the front in all):
+  // clear of the audit's 3 cm zfight-tight band (lennepkade-1-17 161673). A plain crown stays where the library puts it.
+  assert.equal(face[0].position.z, RENDERED_GABLE_PROUD_M);
+  const plainBuilt = await compileBuilding(house('zaanhof-1919-white-gable', pand, 'Zaanhof', f => { delete f.renderedGable; }), facts);
+  assert.equal(meshes(plainBuilt.group, /(?:^|\/)crown\/punt$/)[0].position.z, 0);
   assert.throws(() => house('zaanhof-1919-white-gable', pand, 'Zaanhof', f => { f.renderedGable = {bargeboard: 0.5, colour: '#ffffff'}; }), /renderedGable/);
   assert.throws(() => house('zaanhof-1919-white-gable', pand, 'Zaanhof', f => { f.renderedGable = {bargeboard: 0.2} as never; }), /renderedGable/);
   // Without the key: no boards.
@@ -166,6 +172,26 @@ test('renderedGable: the Zaanhof crown painted white, two bargeboards inside its
   // The boards replace the crown's frame-class edge boxes.
   assert.equal(e.crown!.value.trimWidthM, 0);
   assert.equal(plain.recipe.elevations[0].crown!.value.trimWidthM, 0.08);
+});
+
+test('renderedGable: band stripes lying on the rendered crown move out with it, the stripes below stay (lennepkade-1-17 161673)', async () => {
+  // Jacob van Lennepkade 13: brick, crown and gable speklagen were -17, +3 and +40..46 mm; no crown depth between the
+  // brick and the stripes clears the audit's 3 cm band from both, so the stripes on the crown stand out with it.
+  const pand = '0363100012161673', face = JSON.parse(fs.readFileSync('scripts/block-face/faces/lennepkade-1-17/intent.json', 'utf8'));
+  const {houseIntents} = await import('../blockFace/intent.ts');
+  const intent = houseIntents(face).find(h => h.pandId === pand)!;
+  assert.ok(intent.fronts[0].renderedGable);
+  const built = await compileBuilding(intent, factsOf('lennepkade-1-17', pand));
+  const crown = meshes(built.group, /(?:^|\/)crown\/punt$/)[0], top = box(crown);
+  const stripes = meshes(built.group, /facadeDetail\/bands\/stripe-[^/]+\/piece-\d+$/);
+  const onCrown = stripes.filter(m => box(m).min.y >= top.min.y - 0.01);
+  assert.ok(onCrown.length >= 5, `${onCrown.length} stripes on the crown`);
+  assert.ok(stripes.every(m => m.position.z === (onCrown.includes(m) ? RENDERED_GABLE_PROUD_M : 0)));
+  // Without the render the same stripes stay where the band pass puts them.
+  const plain = await compileBuilding({...intent, fronts: intent.fronts.map(f => { const {renderedGable: _r, ...rest} = f; return rest; })}, factsOf('lennepkade-1-17', pand));
+  const plainStripes = meshes(plain.group, /facadeDetail\/bands\/stripe-[^/]+\/piece-\d+$/);
+  assert.equal(plainStripes.length, stripes.length);
+  assert.ok(plainStripes.every(m => m.position.z === 0));
 });
 
 test('bargeboardOrnaments: raking edges only, cut level at the eaves', () => {

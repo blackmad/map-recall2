@@ -163,6 +163,22 @@ export function markPaintedStone(group: T.Group): number {
 }
 
 /**
+ * A rendered crown face (`renderedGable`) stands this much further out than the library's crown (2 cm proud of the front).
+ * The brick front behind it runs up into a full-width gable (lennepkade-1-17 161673, Jacob van Lennepkade 13: 7.1 m2 of
+ * render 20 mm in front of the wall's brick, install audit zfight-tight, 2-3 cm); a brick crown on brick never showed it
+ * because both faces are one colour. 3.5 cm clears the 3 cm band. The band stripes laid across that gable (the face's
+ * speklagen, 6 cm proud of the brick) move out with it, so the crown never stands 2.5 cm under them (lennepkade 161673:
+ * brick -17 mm, crown +3, stripes +40..46 mm; no crown depth between brick and stripes clears both).
+ */
+export const RENDERED_GABLE_PROUD_M = 0.015;
+
+/** A mesh's box in its parent's frame (geometry box moved by its position; the facade parts carry no rotation). */
+function meshBox(m: T.Mesh): T.Box3 {
+  if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+  return m.geometry.boundingBox!.clone().translate(m.position);
+}
+
+/**
  * Painted storeys (`paintedStoreys`): on each front that lists them, the painted-storey facings (fit.ts, band ids
  * `painted-storey-s<n>`) take the front's paint colour as a measured tint (one material clone per front).
  */
@@ -173,13 +189,13 @@ export function paintStoreys(group: T.Group, intent: CanalHouseIntent): number {
     const ps = groundPaint(f);
     if (!(ps || f.renderedGable) || !facade) continue;
     let paint: T.Material | null = null, render: T.Material | null = null, board: T.Material | null = null;
-    const panels = new Map<number, T.Material>();
+    const panels = new Map<number, T.Material>(), crowns: T.Mesh[] = [];
     facade.traverse(o => {
       if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
       // `renderedGable`: the crown face (not its edges, cap or wings) in the render colour.
       if (f.renderedGable && /(?:^|\/)crown\/(?!edge$|cap-|wing-)[^/]+$/.test(o.name)) {
         if (!render) { const c = (o.material as T.MeshStandardMaterial).clone(); c.color.set(f.renderedGable.colour); c.userData = {...o.material.userData, tintSource: 'measured'}; render = c; }
-        o.material = render; painted++;
+        o.material = render; o.position.z += RENDERED_GABLE_PROUD_M; crowns.push(o); painted++;
         return;
       }
       // Its bargeboards (bargeboards.ts) in the front's trim colour.
@@ -200,6 +216,15 @@ export function paintStoreys(group: T.Group, intent: CanalHouseIntent): number {
       if (!paint) { const c = (o.material as T.MeshStandardMaterial).clone(); c.color.set(ps.colour); c.userData = {...o.material.userData, tintSource: 'measured'}; paint = c; }
       o.material = paint; painted++;
     });
+    if (crowns.length) {
+      // Band stripes lying wholly on the rendered crown (x and y inside its extent) stand out with it.
+      const on = crowns.map(c => meshBox(c));
+      facade.traverse(o => {
+        if (!(o instanceof T.Mesh) || !/(?:^|\/)facadeDetail\/bands\/stripe-[^/]+\/piece-\d+$/.test(o.name)) return;
+        const b = meshBox(o);
+        if (on.some(c => b.min.x >= c.min.x - 0.01 && b.max.x <= c.max.x + 0.01 && b.min.y >= c.min.y - 0.01 && b.max.y <= c.max.y + 0.01)) o.position.z += RENDERED_GABLE_PROUD_M;
+      });
+    }
   }
   return painted;
 }

@@ -171,3 +171,19 @@ test('mullion width (round B: hooch-8-22, bellamy-113-121, obrecht-75-81): casem
   assert.notEqual(ops({windows: 'casement-toplight'}).mullionWidthM, 0.14);
   assert.deepEqual(ops({windows: 'sash-6-over-6', mullionWidth: 0.14}), ops({windows: 'sash-6-over-6'}), 'a sash keeps its glazing bars');
 });
+
+test('a dormer that would stand on a tower\'s bays is not drawn; the tower draws the light (Tweede Helmersstraat 2, helmers-2-10 164710)', () => {
+  // The photo shows the wall-dormer tower over bay 1 and no dormer beside it; one centred flat dormer overlapped the
+  // tower by ~0.95 m and its side pane stood on the roof with no wall behind it (install audit opening-outside).
+  const face = JSON.parse(fs.readFileSync('scripts/block-face/faces/helmers-2-10/intent.json', 'utf8'));
+  const design = face.houses.find((h: {pandId: string}) => h.pandId === '0363100012164710').design;
+  const mk = (edit?: (f: FrontIntent) => void) => { const d = structuredClone(design); if (edit) d.fronts.forEach(edit); return validateIntent({schemaVersion: 1, kind: 'canal-house', id: 'helmers-164710', pandId: '0363100012164710', address: 'Tweede Helmersstraat 2', sources: [{id: 'strip', kind: 'street-panorama', capturedAt: '2024-11-29'}], ...d, notes: []} as CanalHouseIntent); };
+  const f = facts('helmers-2-10', '0363100012164710');
+  const onTower = fitIntent(mk(), f);
+  assert.equal(onTower.recipe.elevations[0].dormers, undefined);
+  assert.ok(onTower.report.warnings.some(w => /dormer 0 stands on a tower's bays/.test(w)), onTower.report.warnings.join('\n'));
+  // Without the tower the same dormer is drawn, and no warning: the rule only acts where a tower takes the bays.
+  const plain = fitIntent(mk(fr => { delete fr.tower; }), f);
+  assert.equal(plain.recipe.elevations[0].dormers?.value.length, 1);
+  assert.ok(!plain.report.warnings.some(w => /tower's bays/.test(w)));
+});
