@@ -14125,20 +14125,20 @@
         "depthMetres": 54.39823341369629,
         "depthCoverage": 1.8758011521964237
       },
-      "triangles": 6726,
-      "bytes": 96024,
+      "triangles": 6808,
+      "bytes": 97132,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "28d0279e431b7354",
+        "sourceHash": "373eb77c717ce9c8",
         "buildVersion": 2,
-        "bytes": 34488,
-        "triangles": 1404
+        "bytes": 35048,
+        "triangles": 1428
       },
       "lod2": {
-        "sourceHash": "28d0279e431b7354",
+        "sourceHash": "373eb77c717ce9c8",
         "buildVersion": 6,
-        "bytes": 15080,
-        "triangles": 603
+        "bytes": 14968,
+        "triangles": 597
       }
     },
     "sint-agneskerk": {

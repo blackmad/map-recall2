@@ -78,15 +78,27 @@ export function buildSingelkerk(_w:number,_d:number,b:BuildingTools){
  // between 452 and Singel 450 the photo does not have. Rectified data.amsterdam.nl fronts (CC BY 4.0; 2023-03-13
  // TMX7316010203-002996_pano_0008_000020, 2025-01-09 b_20250109_1300_Track05_Sphere_00257, 50 px/m): a cream stucco
  // ground storey to ~6.3 m with the round-arched gang door (1.4 m wide, ~2.8 m) under a tall fanlit window, a cream band,
- // then brick carrying one window column in line with the stepped-gable neighbour's (7.3-9.5 m, 10.8-12.0 m; drawn 10.6-11.6 under the sloping strip eave).
+ // then brick carrying one window column in line with the stepped-gable neighbour's (7.3-9.5 m, 10.8-12.0 m).
+ // Top (David 2026-12-02, "half house / right triangle roof"): the 11.06-14.06 slope was the church's 3DBAG roof plane
+ // cut to the strip, which no street frame shows. Rectified fronts of the strip edge itself (front-edge.ts, ring edge 4,
+ // facing 48.7; 2023-03-13 _002996_pano_0008_000021, 2023-03-27 _003013_pano_0015_000021, 2025-01-09 Track05_Sphere
+ // _00255/_00256; artifacts/landmark-r6/fronts2/singelkerk-strip) agree it is the NW flank of the crow-stepped gable the
+ // strip shares with its SE neighbour (peak ~16.7-17.0 m, axis ~2.6-3.2 m from the 452 side, so the SE half is the neighbour pand's): four level steps, white-capped, at
+ // 13.8 / 14.6 / 15.4 / 16.3 m (dates within +-0.3 m), risers at 0.84 / 1.32 / 1.76 m from the 452 side (+-0.3 m), sky
+ // above every step in every date, so no church roof is visible behind. Each step is a level white-capped brick parapet.
  // Lane landmark-r6-20261202.
- {const zs=31.585,x0=4.10,x1=6.06,yA=11.06,yB=14.06,cx=5.36;
-  const wall=new T.Shape();wall.moveTo(x0,6.3);wall.lineTo(x1,6.3);wall.lineTo(x1,yB);wall.lineTo(x0,yA);wall.closePath();
-  add(new T.ShapeGeometry(wall),'brick',0,0,zs+.06);
+ {const zs=31.585,x0=4.10,x1=6.06,cx=5.36;
+  const steps:[number,number,number][]=[[x0,x0+.84,13.8],[x0+.84,x0+1.32,14.6],[x0+1.32,x0+1.76,15.4],[x0+1.76,x1,16.3]];
+  // A brick slab 8 cm deep standing just proud of the survey shell's front (z 31.51-31.56), so its sides never meet the
+  // shell's; the white copings give each step its depth.
+  const wall=new T.Shape();wall.moveTo(x0,6.3);wall.lineTo(x1,6.3);
+  for(let i=steps.length-1;i>=0;i--){const [a,b2,h]=steps[i];wall.lineTo(b2,h);wall.lineTo(a,h);}wall.closePath();
+  add(new T.ExtrudeGeometry(wall,{depth:.08,bevelEnabled:false}),'brick',0,0,zs-.02);
+  for(const [a,b2,h] of steps)box((a+b2)/2,h,zs-.09,b2-a+.06,.12,.42,'white');
   box((x0+x1)/2,0,zs+.06,x1-x0,6.3,.12,'white');box((x0+x1)/2,6.85,zs+.06,x1-x0,.22,.12,'white');
   archPanel(4.95,.02,zs+.12,1.4,2.8,'dark');box(4.95,3.3,zs+.14,1.3,2.55,.04,'glass');
   for(const dx of [-.22,.22])box(4.95+dx,3.32,zs+.18,.05,2.5,.04,'white');for(let v=3.95;v<5.8;v+=.62)box(4.95,v,zs+.18,1.3,.05,.04,'white');
-  for(const [y,h] of [[7.3,2.2],[10.6,1.0]]){box(cx,y,zs+.08,1.3,h,.04,'glass');
+  for(const [y,h] of [[7.3,2.2],[10.8,1.2]]){box(cx,y,zs+.08,1.3,h,.04,'glass');
    for(const dx of [-.69,.69])box(cx+dx,y-.08,zs+.1,.08,h+.16,.08,'white');for(const v of [-.08,h])box(cx,y+v,zs+.1,1.46,.08,.08,'white');
    for(const dx of [-.22,.22])box(cx+dx,y,zs+.12,.05,h,.04,'white');for(let v=.55;v<h-.1;v+=.55)box(cx,y+v,zs+.12,1.3,.05,.04,'white');}
  }
