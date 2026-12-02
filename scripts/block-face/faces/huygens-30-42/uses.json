@@ -1,0 +1,300 @@
+{
+ "street": "Tweede Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163329",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 42B",
+    "Tweede Constantijn Huygensstraat 42C",
+    "Tweede Constantijn Huygensstraat 42D",
+    "Tweede Constantijn Huygensstraat 42A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000550198"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000550200"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000550201"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000550197"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6655895038,
+     "lngLat": [
+      4.8730376,
+      52.3629962
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152804",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 40B",
+    "Tweede Constantijn Huygensstraat 40C",
+    "Tweede Constantijn Huygensstraat 40A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000550195"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000550196"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000550194"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158353",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 38D",
+    "Tweede Constantijn Huygensstraat 38E",
+    "Tweede Constantijn Huygensstraat 38B",
+    "Tweede Constantijn Huygensstraat 38C",
+    "Tweede Constantijn Huygensstraat 38A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000550191"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 38E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000550192"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000550189"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000550190"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000550188"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158240",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 36C",
+    "Tweede Constantijn Huygensstraat 36A",
+    "Tweede Constantijn Huygensstraat 36D",
+    "Tweede Constantijn Huygensstraat 36B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000550185"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000550183"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000550186"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000550184"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157315",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 34B",
+    "Tweede Constantijn Huygensstraat 34C",
+    "Tweede Constantijn Huygensstraat 34A",
+    "Tweede Constantijn Huygensstraat 34D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000550180"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000550181"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000550179"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000550182"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166855",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 32A",
+    "Tweede Constantijn Huygensstraat 32B",
+    "Tweede Constantijn Huygensstraat 32C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550176"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550177"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000550178"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164809",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 30A",
+    "Tweede Constantijn Huygensstraat 30B",
+    "Tweede Constantijn Huygensstraat 30C",
+    "Tweede Constantijn Huygensstraat 30D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000550171"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000550172"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000550173"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000550174"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 936546307,
+     "lngLat": [
+      4.8727157,
+      52.3634213
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "fountain": "bubbler",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "street": "Eerste Boerhaavestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152411",
+   "addresses": [
+    "Eerste Boerhaavestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010002001815"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152308",
+   "addresses": [
+    "Eerste Boerhaavestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000543994"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162326",
+   "addresses": [
+    "Eerste Boerhaavestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001007806"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167184",
+   "addresses": [
+    "Eerste Boerhaavestraat 10",
+    "Eerste Boerhaavestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001030316"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010001030317"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143801",
+   "addresses": [
+    "Eerste Boerhaavestraat 6A",
+    "Eerste Boerhaavestraat 6B",
+    "Eerste Boerhaavestraat 6C",
+    "Eerste Boerhaavestraat 6D",
+    "Eerste Boerhaavestraat 6E",
+    "Eerste Boerhaavestraat 6F",
+    "Eerste Boerhaavestraat 8A",
+    "Eerste Boerhaavestraat 8B",
+    "Eerste Boerhaavestraat 8C",
+    "Eerste Boerhaavestraat 8D",
+    "Eerste Boerhaavestraat 8E",
+    "Eerste Boerhaavestraat 8F",
+    "Eerste Boerhaavestraat 8G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000995505"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000995506"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000995507"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000995508"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000995509"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000995510"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000995511"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000995513"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000995514"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000995515"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000995516"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000995517"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 8G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000995518"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152835",
+   "addresses": [
+    "Eerste Boerhaavestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 4-H",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000543959"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159916",
+   "addresses": [
+    "Eerste Boerhaavestraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000543952"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 2-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000543953"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

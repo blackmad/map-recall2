@@ -1,0 +1,127 @@
+{
+ "street": "Blasiusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165173",
+   "addresses": [
+    "Blasiusstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000587658"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153092",
+   "addresses": [
+    "Blasiusstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000587661"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160848",
+   "addresses": [
+    "Blasiusstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000587665"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154303",
+   "addresses": [
+    "Blasiusstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010001171665"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165706",
+   "addresses": [
+    "Blasiusstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001983607"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161753",
+   "addresses": [
+    "Blasiusstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000587688"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237007",
+   "addresses": [
+    "Blasiusstraat 13",
+    "Blasiusstraat 13A",
+    "Blasiusstraat 15",
+    "Blasiusstraat 15A",
+    "Blasiusstraat 17",
+    "Blasiusstraat 17A",
+    "Blasiusstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 15A",
+     "use": "kantoorfunctie",
+     "areaM2": 330,
+     "bagId": "0363010000748297"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  }
+ ]
+}

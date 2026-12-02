@@ -1,0 +1,222 @@
+{
+ "street": "Willem de Zwijgerlaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111557",
+   "addresses": [
+    "Willem de Zwijgerlaan 104",
+    "Willem de Zwijgerlaan 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 106-O",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010000681244"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 106-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871252"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 104-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000871244"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082572",
+   "addresses": [
+    "Willem de Zwijgerlaan 100",
+    "Willem de Zwijgerlaan 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 100-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871228"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 102-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871236"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065760",
+   "addresses": [
+    "Willem de Zwijgerlaan 96",
+    "Willem de Zwijgerlaan 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 96-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871213"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 98-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871220"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063058",
+   "addresses": [
+    "Willem de Zwijgerlaan 92",
+    "Willem de Zwijgerlaan 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 94-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000871205"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 92-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871197"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108938",
+   "addresses": [
+    "Willem de Zwijgerlaan 88",
+    "Willem de Zwijgerlaan 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 90-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000871189"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 88-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871181"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138292",
+   "addresses": [
+    "Willem de Zwijgerlaan 84",
+    "Willem de Zwijgerlaan 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 84-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000871165"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 86-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000871173"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127191",
+   "addresses": [
+    "Willem de Zwijgerlaan 80",
+    "Willem de Zwijgerlaan 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 80-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871149"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 82-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871157"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104370",
+   "addresses": [
+    "Willem de Zwijgerlaan 76",
+    "Willem de Zwijgerlaan 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 76-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871134"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 78-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000871141"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096238",
+   "addresses": [
+    "Willem de Zwijgerlaan 72",
+    "Willem de Zwijgerlaan 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 72-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000871118"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 74-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000871126"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

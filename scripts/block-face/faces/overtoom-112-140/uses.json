@@ -1,0 +1,345 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165322",
+   "addresses": [
+    "Overtoom 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 140-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000768583"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 977340213,
+     "lngLat": [
+      4.8737366,
+      52.3625752
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Peperwortel",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157628",
+   "addresses": [
+    "Overtoom 138"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160751",
+   "addresses": [
+    "Overtoom 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 136-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000768575"
+    },
+    {
+     "address": "Overtoom 136-2",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000768577"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155951",
+   "addresses": [
+    "Overtoom 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 134-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000768569"
+    },
+    {
+     "address": "Overtoom 134-O",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000768570"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153279",
+   "addresses": [
+    "Overtoom 132",
+    "Overtoom 132A",
+    "Overtoom 132B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 132A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012149214"
+    },
+    {
+     "address": "Overtoom 132B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012149215"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152489",
+   "addresses": [
+    "Overtoom 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 130-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000768559"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159534",
+   "addresses": [
+    "Overtoom 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 128-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000768555"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089314",
+   "addresses": [
+    "Overtoom 116",
+    "Overtoom 118",
+    "Overtoom 120",
+    "Overtoom 122",
+    "Overtoom 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 65-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000544671"
+    },
+    {
+     "address": "Overtoom 120-H",
+     "use": "winkelfunctie",
+     "areaM2": 1315,
+     "bagId": "0363010000768532"
+    },
+    {
+     "address": "Overtoom 118-2",
+     "use": "logiesfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000768536"
+    },
+    {
+     "address": "Overtoom 120-1",
+     "use": "logiesfunctie",
+     "areaM2": 445,
+     "bagId": "0363010000768544"
+    },
+    {
+     "address": "Overtoom 126-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000768550"
+    },
+    {
+     "address": "Overtoom 126-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000768551"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34044774,
+     "lngLat": [
+      4.8746398,
+      52.3627631
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "116-H",
+      "addr:postcode": "1054HM",
+      "addr:street": "Overtoom",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+      "phone": "+31 20 612 0333",
+      "ref": "1460",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2021-10-03",
+      "website": "https://www.ah.nl/winkel/1460",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 977338029,
+     "lngLat": [
+      4.8745728,
+      52.3627648
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "118-120",
+      "addr:postcode": "1054HM",
+      "addr:street": "Overtoom",
+      "check_date": "2025-03-10",
+      "email": "info@hotel-abba.nl",
+      "name": "Hotel ABBA",
+      "phone": "+31 20 618 3058",
+      "source": "knowledge",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.hotel-abba.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12974707630,
+     "lngLat": [
+      4.8747461,
+      52.362777
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "cash_in": "no",
+      "cash_out": "yes",
+      "description": "Inside Albert Heijn",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00; \"opening hours of Albert Heijn\"",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "ref": "1054002",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164234",
+   "addresses": [
+    "Overtoom 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 114-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000768525"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166362",
+   "addresses": [
+    "Overtoom 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 98",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544382"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809968484,
+     "lngLat": [
+      4.8749217,
+      52.3628368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "112",
+      "addr:postcode": "1054HL",
+      "addr:street": "Overtoom",
+      "brand": "STACH",
+      "brand:wikidata": "Q124807442",
+      "check_date": "2026-07-14",
+      "name": "STACH",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+      "phone": "+31 20 2258900",
+      "shop": "deli",
+      "website": "https://stach-food.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

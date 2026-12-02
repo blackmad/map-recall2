@@ -1,0 +1,330 @@
+{
+ "street": "Wibautstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160786",
+   "addresses": [
+    "Wibautstraat 54C",
+    "Wibautstraat 54E",
+    "Wibautstraat 54G",
+    "Wibautstraat 54K",
+    "Wibautstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000868010"
+    },
+    {
+     "address": "Wibautstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085860"
+    },
+    {
+     "address": "Wibautstraat 54E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085891"
+    },
+    {
+     "address": "Wibautstraat 54G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085893"
+    },
+    {
+     "address": "Wibautstraat 54K",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012085895"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160785",
+   "addresses": [
+    "Wibautstraat 54A",
+    "Wibautstraat 54B",
+    "Wibautstraat 54D",
+    "Wibautstraat 54F",
+    "Wibautstraat 54H",
+    "Wibautstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000868006"
+    },
+    {
+     "address": "Wibautstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012085849"
+    },
+    {
+     "address": "Wibautstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012085859"
+    },
+    {
+     "address": "Wibautstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012085890"
+    },
+    {
+     "address": "Wibautstraat 54F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012085892"
+    },
+    {
+     "address": "Wibautstraat 54H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012085894"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156180",
+   "addresses": [
+    "Wibautstraat 52B",
+    "Wibautstraat 52D",
+    "Wibautstraat 52F",
+    "Wibautstraat 52H",
+    "Wibautstraat 52L",
+    "Wibautstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000868002"
+    },
+    {
+     "address": "Wibautstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085848"
+    },
+    {
+     "address": "Wibautstraat 52D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085858"
+    },
+    {
+     "address": "Wibautstraat 52F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085885"
+    },
+    {
+     "address": "Wibautstraat 52H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085887"
+    },
+    {
+     "address": "Wibautstraat 52L",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012085889"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156181",
+   "addresses": [
+    "Wibautstraat 52A",
+    "Wibautstraat 52C",
+    "Wibautstraat 52E",
+    "Wibautstraat 52G",
+    "Wibautstraat 52K",
+    "Wibautstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000867998"
+    },
+    {
+     "address": "Wibautstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012085847"
+    },
+    {
+     "address": "Wibautstraat 52C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012085857"
+    },
+    {
+     "address": "Wibautstraat 52E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012085884"
+    },
+    {
+     "address": "Wibautstraat 52G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012085886"
+    },
+    {
+     "address": "Wibautstraat 52K",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012085888"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158753",
+   "addresses": [
+    "Wibautstraat 50B",
+    "Wibautstraat 50D",
+    "Wibautstraat 50F",
+    "Wibautstraat 50H",
+    "Wibautstraat 50L",
+    "Wibautstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000867990"
+    },
+    {
+     "address": "Wibautstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085846"
+    },
+    {
+     "address": "Wibautstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085856"
+    },
+    {
+     "address": "Wibautstraat 50F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085879"
+    },
+    {
+     "address": "Wibautstraat 50H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085881"
+    },
+    {
+     "address": "Wibautstraat 50L",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012085883"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166324",
+   "addresses": [
+    "Wibautstraat 50A",
+    "Wibautstraat 50C",
+    "Wibautstraat 50E",
+    "Wibautstraat 50G",
+    "Wibautstraat 50K",
+    "Wibautstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000867983"
+    },
+    {
+     "address": "Wibautstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085845"
+    },
+    {
+     "address": "Wibautstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085855"
+    },
+    {
+     "address": "Wibautstraat 50E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085878"
+    },
+    {
+     "address": "Wibautstraat 50G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085880"
+    },
+    {
+     "address": "Wibautstraat 50K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012085882"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3955061222,
+     "lngLat": [
+      4.9102694,
+      52.3566555
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50A",
+      "addr:postcode": "1091GN",
+      "addr:street": "Wibautstraat",
+      "source": "BAG",
+      "source:date": "2016-01-19",
+      "tourism": "apartment",
+      "website": "https://eatbu.nl/2-bedroom-apartment-with-garden-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

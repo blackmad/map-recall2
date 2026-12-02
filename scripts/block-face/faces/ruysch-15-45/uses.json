@@ -1,0 +1,353 @@
+{
+ "street": "Ruyschstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237349",
+   "addresses": [
+    "Ruyschstraat 15",
+    "Ruyschstraat 17",
+    "Ruyschstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 449,
+     "bagId": "0363010001172482"
+    },
+    {
+     "address": "Swammerdamstraat 59-O",
+     "use": "industriefunctie",
+     "areaM2": 98,
+     "bagId": "0363010001172515"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2825110156,
+     "lngLat": [
+      4.9082709,
+      52.3571616
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15-H",
+      "addr:postcode": "1091BR",
+      "addr:street": "Ruyschstraat",
+      "alt_name": "Loetje Oost",
+      "amenity": "restaurant",
+      "branch": "Amsterdam Oost",
+      "brand": "Loetje",
+      "brand:website": "https://www.loetje.nl",
+      "brand:wikidata": "Q60729740",
+      "brand:wikipedia": "nl:Loetje",
+      "check_date": "2024-08-23",
+      "cuisine": "steak_house",
+      "diet:meat": "yes",
+      "diet:vegan": "no",
+      "diet:vegetarian": "limited",
+      "name": "Loetje",
+      "opening_hours": "Mo-Th,Su 11:30-21:30; Fr-Sa 11:30-22:00",
+      "phone": "+31 20 362 4709",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.loetje.nl/locaties/amsterdam-oost/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012063370",
+   "addresses": [
+    "Ruyschstraat 19"
+   ],
+   "groundUnits": [],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136324",
+   "addresses": [
+    "Ruyschstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001000502"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063049",
+   "addresses": [
+    "Ruyschstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010001002053"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153373",
+   "addresses": [
+    "Ruyschstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000800647"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155729",
+   "addresses": [
+    "Ruyschstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000800652"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158330",
+   "addresses": [
+    "Ruyschstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 236,
+     "bagId": "0363010000800657"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163592",
+   "addresses": [
+    "Ruyschstraat 31C",
+    "Ruyschstraat 31A",
+    "Ruyschstraat 31B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000800667"
+    },
+    {
+     "address": "Ruyschstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010001020001"
+    },
+    {
+     "address": "Ruyschstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001020002"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156532",
+   "addresses": [
+    "Ruyschstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000800673"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116519",
+   "addresses": [
+    "Ruyschstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000800679"
+    },
+    {
+     "address": "Ruyschstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012069230"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079694",
+   "addresses": [
+    "Ruyschstraat 37A",
+    "Ruyschstraat 37B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010003684084"
+    },
+    {
+     "address": "Ruyschstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010003684085"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082560",
+   "addresses": [
+    "Ruyschstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010001964647"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162902",
+   "addresses": [
+    "Ruyschstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000800697"
+    },
+    {
+     "address": "Ruyschstraat 41-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000800698"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159554",
+   "addresses": [
+    "Ruyschstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000800705"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158358",
+   "addresses": [
+    "Ruyschstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000800711"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12057649612,
+     "lngLat": [
+      4.9096546,
+      52.3574728
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "node",
+     "id": 12676332409,
+     "lngLat": [
+      4.9096803,
+      52.3574802
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

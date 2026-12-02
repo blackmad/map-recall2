@@ -1,0 +1,194 @@
+{
+ "street": "Eerste Boerhaavestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012241772",
+   "addresses": [
+    "Eerste Boerhaavestraat 31",
+    "Eerste Boerhaavestraat 33A",
+    "Eerste Boerhaavestraat 33B",
+    "Eerste Boerhaavestraat 33C",
+    "Eerste Boerhaavestraat 33D",
+    "Eerste Boerhaavestraat 33E",
+    "Eerste Boerhaavestraat 33F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 31",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 3585,
+     "bagId": "0363010012076425"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 33A",
+     "use": "onderwijsfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012076426"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 33B",
+     "use": "onderwijsfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076427"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 33C",
+     "use": "onderwijsfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076428"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 33D",
+     "use": "onderwijsfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076429"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 33E",
+     "use": "onderwijsfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076430"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 33F",
+     "use": "onderwijsfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012076431"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2105912050,
+     "lngLat": [
+      4.9083275,
+      52.3589209
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "fountain": "bottle_refill",
+      "name": "Join The Pipe",
+      "operator": "Join The Pipe",
+      "operator:website": "https://join-the-pipe.org",
+      "operator:wikidata": "Q138113959"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 641606857,
+     "lngLat": [
+      4.9081417,
+      52.358802
+     ],
+     "tags": {
+      "amenity": "parking",
+      "brand": "Q-Park",
+      "brand:wikidata": "Q1127798",
+      "brand:wikipedia": "en:Q-Park",
+      "fee": "yes",
+      "layer": "-1",
+      "level": "-1",
+      "name": "Q-Park Weesperplein",
+      "operator": "Q-Park",
+      "operator:wikidata": "Q1127798",
+      "operator:wikipedia": "en:Q-Park",
+      "park_ride": "no",
+      "parking": "underground",
+      "ref:bag": "0363100012241772",
+      "source": "BAG",
+      "source:date": "2022-08-04",
+      "start_date": "2013",
+      "supervised": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 641606857,
+     "lngLat": [
+      4.9081417,
+      52.358802
+     ],
+     "tags": {
+      "amenity": "parking",
+      "brand": "Q-Park",
+      "brand:wikidata": "Q1127798",
+      "brand:wikipedia": "en:Q-Park",
+      "fee": "yes",
+      "layer": "-1",
+      "level": "-1",
+      "name": "Q-Park Weesperplein",
+      "operator": "Q-Park",
+      "operator:wikidata": "Q1127798",
+      "operator:wikipedia": "en:Q-Park",
+      "park_ride": "no",
+      "parking": "underground",
+      "ref:bag": "0363100012241772",
+      "source": "BAG",
+      "source:date": "2022-08-04",
+      "start_date": "2013",
+      "supervised": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012125963",
+   "addresses": [
+    "Eerste Boerhaavestraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 35",
+     "use": "onderwijsfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544024"
+    },
+    {
+     "address": "Swammerdamstraat 7",
+     "use": "onderwijsfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000824426"
+    },
+    {
+     "address": "Wibautstraat 2",
+     "use": "onderwijsfunctie",
+     "areaM2": 25653,
+     "bagId": "0363010000867914"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6041958762,
+     "lngLat": [
+      4.9087739,
+      52.3587674
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "building",
+      "covered": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1748 @@
+{
+ "street": "Willem de Zwijgerlaan",
+ "seed": "0363100012096238",
+ "members": [
+  "0363100012111557",
+  "0363100012082572",
+  "0363100012065760",
+  "0363100012063058",
+  "0363100012108938",
+  "0363100012138292",
+  "0363100012127191",
+  "0363100012104370",
+  "0363100012096238"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012111557 (face continues: 124221 106164 078501 063550 100638 138695 062742 206981)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012096238 (face continues: 114316)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061590",
+   "reason": "frontage 48.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012061795",
+   "reason": "frontage 116.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012061830",
+   "reason": "frontage 121.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012061920",
+   "reason": "frontage 138.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012062308",
+   "reason": "frontage 193.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012063633",
+   "reason": "frontage 48.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012064748",
+   "reason": "frontage 189.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012065446",
+   "reason": "frontage 80.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012065652",
+   "reason": "frontage 54.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012065941",
+   "reason": "frontage 51.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012066378",
+   "reason": "frontage 54.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012066599",
+   "reason": "frontage 80.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012066806",
+   "reason": "frontage 76.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012067297",
+   "reason": "frontage 120.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012067641",
+   "reason": "frontage 109.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012067945",
+   "reason": "frontage 51.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012068579",
+   "reason": "frontage 48.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012068752",
+   "reason": "frontage 142.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012068938",
+   "reason": "frontage 78.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012069270",
+   "reason": "frontage 45.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012070135",
+   "reason": "frontage 152.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012070791",
+   "reason": "frontage 53.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012071698",
+   "reason": "frontage 49.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012071855",
+   "reason": "frontage 42.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012072157",
+   "reason": "frontage 110.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012073068",
+   "reason": "frontage 102.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012073890",
+   "reason": "frontage 42.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012074179",
+   "reason": "frontage 52.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012074490",
+   "reason": "frontage 80.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012074818",
+   "reason": "frontage 59.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012075156",
+   "reason": "frontage 100.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012075370",
+   "reason": "sightline to Willem de Zwijgerlaan crosses 0363100012121165"
+  },
+  {
+   "pandId": "0363100012076710",
+   "reason": "frontage 53.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012076832",
+   "reason": "frontage 118.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012076927",
+   "reason": "frontage 77.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012077653",
+   "reason": "frontage 121.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012079398",
+   "reason": "frontage 51.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012079911",
+   "reason": "frontage 122.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012080232",
+   "reason": "frontage 46.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012080472",
+   "reason": "frontage 122.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012080524",
+   "reason": "frontage 121.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012080968",
+   "reason": "frontage 52.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012081728",
+   "reason": "frontage 39.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012081781",
+   "reason": "frontage 79.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012081794",
+   "reason": "frontage 144.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012082125",
+   "reason": "frontage 80.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012082179",
+   "reason": "frontage 75.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012083013",
+   "reason": "frontage 121.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012085190",
+   "reason": "frontage 40.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012085374",
+   "reason": "frontage 48.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012085444",
+   "reason": "frontage 140.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012085471",
+   "reason": "frontage 53.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012085816",
+   "reason": "frontage 108.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012086159",
+   "reason": "frontage 38.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012086201",
+   "reason": "frontage 132.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012086716",
+   "reason": "frontage 48.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012089628",
+   "reason": "frontage 41.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012089767",
+   "reason": "frontage 46.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012089857",
+   "reason": "frontage 122.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012091097",
+   "reason": "frontage 145.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012091098",
+   "reason": "frontage 142.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012091216",
+   "reason": "frontage 81.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012091395",
+   "reason": "frontage 154.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012092045",
+   "reason": "frontage 50.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012093079",
+   "reason": "frontage 154.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012093620",
+   "reason": "frontage 119.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012094440",
+   "reason": "sightline to Willem de Zwijgerlaan crosses 0363100012111855"
+  },
+  {
+   "pandId": "0363100012094528",
+   "reason": "frontage 76.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012094559",
+   "reason": "frontage 154.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012095019",
+   "reason": "frontage 30.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012095336",
+   "reason": "frontage 132.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012095363",
+   "reason": "frontage 50.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012097114",
+   "reason": "frontage 115.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012097195",
+   "reason": "frontage 76.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012097706",
+   "reason": "frontage 118.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012098573",
+   "reason": "frontage 49.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012098702",
+   "reason": "frontage 78.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012098779",
+   "reason": "frontage 130.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012099757",
+   "reason": "frontage 35.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012100240",
+   "reason": "frontage 54.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012100245",
+   "reason": "frontage 75.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012100509",
+   "reason": "frontage 129.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012100698",
+   "reason": "frontage 52.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012101744",
+   "reason": "frontage 147.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012102029",
+   "reason": "frontage 102.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012102654",
+   "reason": "frontage 149.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012102832",
+   "reason": "frontage 144.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012103103",
+   "reason": "frontage 51.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012103405",
+   "reason": "frontage 80.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012103704",
+   "reason": "frontage 54.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012103717",
+   "reason": "sightline to Willem de Zwijgerlaan crosses 0363100012104696"
+  },
+  {
+   "pandId": "0363100012105162",
+   "reason": "frontage 106.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012106124",
+   "reason": "frontage 135.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012106649",
+   "reason": "frontage 115.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012106936",
+   "reason": "frontage 79.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012108956",
+   "reason": "frontage 42.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012110477",
+   "reason": "frontage 45.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012110652",
+   "reason": "frontage 47.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012110653",
+   "reason": "frontage 53.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012110912",
+   "reason": "frontage 123.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012111006",
+   "reason": "frontage 117.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012111402",
+   "reason": "frontage 49.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012112034",
+   "reason": "frontage 44.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012112884",
+   "reason": "frontage 49.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012113217",
+   "reason": "frontage 110.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012114193",
+   "reason": "frontage 210.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012114294",
+   "reason": "frontage 100.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012114497",
+   "reason": "frontage 153.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012114531",
+   "reason": "frontage 51.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012114892",
+   "reason": "frontage 80.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012114982",
+   "reason": "frontage 44.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012115859",
+   "reason": "frontage 133.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012116121",
+   "reason": "sightline to Willem de Zwijgerlaan crosses 0363100012068700"
+  },
+  {
+   "pandId": "0363100012116352",
+   "reason": "frontage 80.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012117123",
+   "reason": "frontage 54.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012117277",
+   "reason": "frontage 44.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012117417",
+   "reason": "frontage 118.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012117561",
+   "reason": "frontage 173.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012117683",
+   "reason": "frontage 43.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012118188",
+   "reason": "frontage 49.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012118328",
+   "reason": "frontage 117.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012118713",
+   "reason": "frontage 48.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012120024",
+   "reason": "frontage 80.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012120053",
+   "reason": "frontage 80.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012120186",
+   "reason": "frontage 118.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012120633",
+   "reason": "frontage 79.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012120892",
+   "reason": "sightline to Willem de Zwijgerlaan crosses 0363100012114316"
+  },
+  {
+   "pandId": "0363100012121061",
+   "reason": "frontage 89.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012121113",
+   "reason": "frontage 127.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012121284",
+   "reason": "frontage 49.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012121373",
+   "reason": "frontage 50.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012121922",
+   "reason": "frontage 79.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012122142",
+   "reason": "frontage 82.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012122905",
+   "reason": "frontage 119.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012123232",
+   "reason": "frontage 147.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012123335",
+   "reason": "frontage 119.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012123588",
+   "reason": "frontage 41.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012123892",
+   "reason": "frontage 75.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012123983",
+   "reason": "frontage 153.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012124479",
+   "reason": "frontage 74.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012124995",
+   "reason": "frontage 76.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125061",
+   "reason": "frontage 93.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125348",
+   "reason": "frontage 88.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125526",
+   "reason": "frontage 122.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125592",
+   "reason": "frontage 79.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125670",
+   "reason": "frontage 118.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125717",
+   "reason": "frontage 136.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012125974",
+   "reason": "frontage 52.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012126043",
+   "reason": "frontage 53.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012126285",
+   "reason": "frontage 112.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012126519",
+   "reason": "frontage 75.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012126909",
+   "reason": "frontage 42.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012127433",
+   "reason": "frontage 43.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012127849",
+   "reason": "frontage 120.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012128362",
+   "reason": "frontage 122.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012128449",
+   "reason": "frontage 96.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012129184",
+   "reason": "frontage 53.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012129261",
+   "reason": "frontage 34.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012129548",
+   "reason": "frontage 45.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012130740",
+   "reason": "frontage 114.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012130852",
+   "reason": "frontage 113.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012131441",
+   "reason": "frontage 124.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012132050",
+   "reason": "frontage 42.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012132492",
+   "reason": "frontage 86.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012132611",
+   "reason": "frontage 118.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012132684",
+   "reason": "frontage 119.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012134483",
+   "reason": "frontage 121.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012134562",
+   "reason": "frontage 145.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012135154",
+   "reason": "frontage 81.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012135616",
+   "reason": "frontage 32.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012136889",
+   "reason": "frontage 94.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012137025",
+   "reason": "frontage 53.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012138133",
+   "reason": "frontage 79.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012138556",
+   "reason": "frontage 138.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012139215",
+   "reason": "frontage 49.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012139792",
+   "reason": "frontage 81.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012140405",
+   "reason": "frontage 53.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012140846",
+   "reason": "frontage 53.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012141120",
+   "reason": "frontage 49.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012141266",
+   "reason": "frontage 126.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012141717",
+   "reason": "frontage 47.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012141848",
+   "reason": "frontage 105.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012141894",
+   "reason": "frontage 44.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012142344",
+   "reason": "frontage 50.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012142392",
+   "reason": "frontage 54.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012142878",
+   "reason": "frontage 42.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012143138",
+   "reason": "frontage 152.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012143912",
+   "reason": "frontage 51.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012144111",
+   "reason": "frontage 96.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012144149",
+   "reason": "frontage 85.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012144486",
+   "reason": "frontage 54.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012144505",
+   "reason": "frontage 119.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012144569",
+   "reason": "frontage 150.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012145270",
+   "reason": "frontage 119.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012145373",
+   "reason": "frontage 71.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012145575",
+   "reason": "frontage 46.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012145593",
+   "reason": "frontage 153.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012146821",
+   "reason": "frontage 154.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012146904",
+   "reason": "frontage 122.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012148168",
+   "reason": "frontage 113.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012148600",
+   "reason": "frontage 81.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012148946",
+   "reason": "frontage 53.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012149051",
+   "reason": "frontage 49.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012149058",
+   "reason": "frontage 45.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012149249",
+   "reason": "frontage 80.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012149293",
+   "reason": "frontage 43.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012150258",
+   "reason": "frontage 80.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012150299",
+   "reason": "frontage 151.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012151000",
+   "reason": "frontage 120.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012151455",
+   "reason": "frontage 78.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012151582",
+   "reason": "frontage 51.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012151612",
+   "reason": "frontage 51.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012151655",
+   "reason": "frontage 45.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012152586",
+   "reason": "frontage 79.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012152913",
+   "reason": "frontage 51.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012153284",
+   "reason": "frontage 80.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012153308",
+   "reason": "frontage 78.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012153438",
+   "reason": "frontage 127.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012153612",
+   "reason": "frontage 118.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012154047",
+   "reason": "frontage 80.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012154082",
+   "reason": "frontage 99.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012154095",
+   "reason": "frontage 79.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012154852",
+   "reason": "frontage 119.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012155233",
+   "reason": "frontage 80.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012155501",
+   "reason": "frontage 102.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012155569",
+   "reason": "frontage 77.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012156053",
+   "reason": "frontage 84.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012156453",
+   "reason": "frontage 110.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012157910",
+   "reason": "frontage 102.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012157991",
+   "reason": "frontage 126.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012159584",
+   "reason": "frontage 118.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012159842",
+   "reason": "frontage 163.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012159937",
+   "reason": "frontage 94.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012160439",
+   "reason": "frontage 136.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012160534",
+   "reason": "frontage 78.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012160690",
+   "reason": "frontage 93.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012160729",
+   "reason": "frontage 80.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012161414",
+   "reason": "frontage 101.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012161574",
+   "reason": "frontage 86.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012162000",
+   "reason": "frontage 74.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012162032",
+   "reason": "frontage 52.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012162130",
+   "reason": "frontage 80.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012162324",
+   "reason": "frontage 85.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012162432",
+   "reason": "frontage 110.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012163178",
+   "reason": "frontage 73.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012163200",
+   "reason": "frontage 79.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012163525",
+   "reason": "frontage 77.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012164194",
+   "reason": "frontage 110.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012164435",
+   "reason": "frontage 135.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012164681",
+   "reason": "frontage 118.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012166228",
+   "reason": "frontage 81.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012166733",
+   "reason": "frontage 80.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012166831",
+   "reason": "frontage 94.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012183176",
+   "reason": "frontage 139.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012183195",
+   "reason": "frontage 37.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012183196",
+   "reason": "frontage 36.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012183311",
+   "reason": "frontage 35.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012183312",
+   "reason": "frontage 34.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012184110",
+   "reason": "frontage 35.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012184111",
+   "reason": "frontage 36.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012184239",
+   "reason": "frontage 134.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012184607",
+   "reason": "frontage 142.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012184706",
+   "reason": "frontage 33.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012186323",
+   "reason": "frontage 35.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012187325",
+   "reason": "frontage 136.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012187921",
+   "reason": "frontage 100.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012189302",
+   "reason": "frontage 136.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012191971",
+   "reason": "frontage 133.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012192298",
+   "reason": "frontage 37.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012193007",
+   "reason": "frontage 95.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012193008",
+   "reason": "frontage 95.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012194173",
+   "reason": "frontage 97.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012194174",
+   "reason": "frontage 94.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012194963",
+   "reason": "frontage 101.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012196509",
+   "reason": "frontage 77.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012196719",
+   "reason": "frontage 104.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012197611",
+   "reason": "frontage 98.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012198504",
+   "reason": "frontage 107.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012198505",
+   "reason": "frontage 107.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012199364",
+   "reason": "frontage 139.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012199466",
+   "reason": "frontage 140.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012200337",
+   "reason": "no frontage on Willem de Zwijgerlaan: No footprint edge faces Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012200859",
+   "reason": "frontage 33.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201490",
+   "reason": "frontage 32.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201491",
+   "reason": "frontage 32.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201492",
+   "reason": "frontage 34.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201493",
+   "reason": "frontage 36.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201494",
+   "reason": "frontage 37.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201495",
+   "reason": "frontage 37.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201496",
+   "reason": "frontage 37.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012201497",
+   "reason": "frontage 32.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012202517",
+   "reason": "sightline to Willem de Zwijgerlaan crosses 0363100012096238"
+  },
+  {
+   "pandId": "0363100012202869",
+   "reason": "frontage 38.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012202870",
+   "reason": "frontage 38.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012203766",
+   "reason": "frontage 96.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012203875",
+   "reason": "frontage 129.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012203876",
+   "reason": "frontage 134.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012203877",
+   "reason": "frontage 135.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012203878",
+   "reason": "frontage 128.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012204035",
+   "reason": "frontage 107.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012205203",
+   "reason": "frontage 104.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012205316",
+   "reason": "frontage 38.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012205317",
+   "reason": "frontage 38.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012205722",
+   "reason": "frontage 99.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012205959",
+   "reason": "frontage 130.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012205970",
+   "reason": "frontage 142.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012206189",
+   "reason": "frontage 119.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012206422",
+   "reason": "frontage 34.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012207005",
+   "reason": "frontage 34.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012207996",
+   "reason": "frontage 119.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012208123",
+   "reason": "frontage 96.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012208729",
+   "reason": "frontage 138.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012209574",
+   "reason": "frontage 36.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012209575",
+   "reason": "frontage 36.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012212102",
+   "reason": "frontage 32.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012212820",
+   "reason": "frontage 99.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012213758",
+   "reason": "frontage 34.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012215464",
+   "reason": "frontage 121.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012215465",
+   "reason": "frontage 120.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012215929",
+   "reason": "frontage 37.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012216066",
+   "reason": "frontage 37.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012216955",
+   "reason": "frontage 131.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012217063",
+   "reason": "frontage 104.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012217467",
+   "reason": "frontage 134.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012219045",
+   "reason": "frontage 142.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012219626",
+   "reason": "frontage 121.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012221152",
+   "reason": "frontage 142.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012221228",
+   "reason": "frontage 35.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012221806",
+   "reason": "frontage 35.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012222219",
+   "reason": "frontage 38.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012223113",
+   "reason": "frontage 137.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012223433",
+   "reason": "frontage 139.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012223482",
+   "reason": "frontage 139.6 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012223563",
+   "reason": "frontage 138.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012223618",
+   "reason": "frontage 122.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012224350",
+   "reason": "frontage 33.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012224530",
+   "reason": "frontage 129.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012225487",
+   "reason": "frontage 134.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012225797",
+   "reason": "frontage 34.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012226261",
+   "reason": "frontage 141.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012226262",
+   "reason": "frontage 141.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012226263",
+   "reason": "frontage 142.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012226264",
+   "reason": "frontage 142.3 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012227923",
+   "reason": "frontage 135.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012228426",
+   "reason": "frontage 32.2 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012228427",
+   "reason": "frontage 32.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229424",
+   "reason": "frontage 37.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229425",
+   "reason": "frontage 38.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229426",
+   "reason": "frontage 38.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229427",
+   "reason": "frontage 38.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229664",
+   "reason": "frontage 103.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229686",
+   "reason": "frontage 112.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012229934",
+   "reason": "frontage 38.0 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012230356",
+   "reason": "frontage 96.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012230857",
+   "reason": "frontage 114.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012231385",
+   "reason": "frontage 124.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012232461",
+   "reason": "frontage 98.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012232846",
+   "reason": "frontage 138.4 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012233643",
+   "reason": "frontage 84.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012234760",
+   "reason": "frontage 97.1 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012235709",
+   "reason": "frontage 105.5 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012237123",
+   "reason": "frontage 188.7 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100100092288",
+   "reason": "frontage 127.9 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100100092289",
+   "reason": "frontage 128.8 m from Willem de Zwijgerlaan"
+  },
+  {
+   "pandId": "0363100012062770",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012062930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066893",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070368",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081680",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082688",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082874",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084234",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095663",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095717",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101178",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104696",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104799",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106299",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107755",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111855",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114304",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120567",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121165",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122418",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123745",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125008",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136098",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140237",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141028",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141151",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141161",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150936",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012111557",
+   "alongM": -91.9,
+   "widthM": 11.22,
+   "eavesM": 14.78,
+   "roofMaxM": 14.99,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012082572",
+   "alongM": -80.55,
+   "widthM": 11.51,
+   "eavesM": 14.75,
+   "roofMaxM": 14.94,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012065760",
+   "alongM": -69.05,
+   "widthM": 11.51,
+   "eavesM": 14.75,
+   "roofMaxM": 14.91,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012063058",
+   "alongM": -57.54,
+   "widthM": 11.51,
+   "eavesM": 14.79,
+   "roofMaxM": 14.94,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012108938",
+   "alongM": -46.04,
+   "widthM": 11.51,
+   "eavesM": 14.81,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012138292",
+   "alongM": -34.53,
+   "widthM": 11.51,
+   "eavesM": 14.82,
+   "roofMaxM": 14.99,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012127191",
+   "alongM": -23.02,
+   "widthM": 11.51,
+   "eavesM": 14.82,
+   "roofMaxM": 15.01,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012104370",
+   "alongM": -11.51,
+   "widthM": 11.51,
+   "eavesM": 14.8,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012096238",
+   "alongM": 0,
+   "widthM": 11.51,
+   "eavesM": 14.75,
+   "roofMaxM": 14.94,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  }
+ ]
+}

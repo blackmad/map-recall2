@@ -1,0 +1,627 @@
+{
+ "street": "Gerard Brandtstraat",
+ "seed": "0363100012155670",
+ "members": [
+  "0363100012155670",
+  "0363100012236927"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012155670 (face continues: 157930)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236927 (face continues: 086618)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061194",
+   "reason": "frontage 110.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012072625",
+   "reason": "frontage 113.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012091912",
+   "reason": "frontage 31.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012094328",
+   "reason": "frontage 99.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012094855",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012157064"
+  },
+  {
+   "pandId": "0363100012103620",
+   "reason": "frontage 51.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012121894",
+   "reason": "frontage 37.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012139204",
+   "reason": "frontage 71.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012143916",
+   "reason": "frontage 89.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012152330",
+   "reason": "frontage 62.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153209",
+   "reason": "frontage 53.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153367",
+   "reason": "frontage 75.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153785",
+   "reason": "frontage 39.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012154297",
+   "reason": "frontage 80.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012154343",
+   "reason": "frontage 117.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012155308",
+   "reason": "frontage 31.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012155425",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012157930"
+  },
+  {
+   "pandId": "0363100012155808",
+   "reason": "frontage 42.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012155975",
+   "reason": "frontage 111.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012156128",
+   "reason": "frontage 78.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012156155",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012086618"
+  },
+  {
+   "pandId": "0363100012156585",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012086618"
+  },
+  {
+   "pandId": "0363100012156698",
+   "reason": "frontage 81.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012157064",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012164122"
+  },
+  {
+   "pandId": "0363100012157571",
+   "reason": "frontage 44.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012157789",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012084999",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012094855"
+  },
+  {
+   "pandId": "0363100012152688",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012152877",
+   "reason": "frontage 34.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153120",
+   "reason": "frontage 64.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153229",
+   "reason": "frontage 68.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153306",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154094"
+  },
+  {
+   "pandId": "0363100012153574",
+   "reason": "frontage 49.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153732",
+   "reason": "frontage 89.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153736",
+   "reason": "frontage 38.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012154309",
+   "reason": "frontage 38.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012154320",
+   "reason": "frontage 72.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012154337",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012155850",
+   "reason": "frontage 72.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012156413",
+   "reason": "frontage 64.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012156440",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012156547",
+   "reason": "frontage 37.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012157467",
+   "reason": "frontage 77.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012157800",
+   "reason": "frontage 73.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012157970",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012157930"
+  },
+  {
+   "pandId": "0363100012158135",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158934",
+   "reason": "frontage 38.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158989",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159328",
+   "reason": "frontage 85.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159931",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012162661"
+  },
+  {
+   "pandId": "0363100012160147",
+   "reason": "frontage 57.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160390",
+   "reason": "frontage 31.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160995",
+   "reason": "frontage 93.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012161431",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154094"
+  },
+  {
+   "pandId": "0363100012161660",
+   "reason": "frontage 35.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012161808",
+   "reason": "frontage 99.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012161908",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012156912"
+  },
+  {
+   "pandId": "0363100012162539",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154094"
+  },
+  {
+   "pandId": "0363100012162661",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012166218"
+  },
+  {
+   "pandId": "0363100012163367",
+   "reason": "frontage 69.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012163462",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012086618"
+  },
+  {
+   "pandId": "0363100012163585",
+   "reason": "frontage 57.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012157819",
+   "reason": "frontage 75.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158285",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012159059"
+  },
+  {
+   "pandId": "0363100012158332",
+   "reason": "frontage 43.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158428",
+   "reason": "frontage 65.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158534",
+   "reason": "frontage 67.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158709",
+   "reason": "frontage 65.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158780",
+   "reason": "frontage 62.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012158808",
+   "reason": "frontage 95.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159050",
+   "reason": "frontage 31.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159059",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154337"
+  },
+  {
+   "pandId": "0363100012159191",
+   "reason": "frontage 50.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159430",
+   "reason": "frontage 60.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159502",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159507",
+   "reason": "frontage 44.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159632",
+   "reason": "frontage 58.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159737",
+   "reason": "frontage 46.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159748",
+   "reason": "frontage 40.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012159862",
+   "reason": "frontage 52.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160144",
+   "reason": "frontage 68.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160257",
+   "reason": "frontage 55.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160441",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160448",
+   "reason": "frontage 33.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160853",
+   "reason": "frontage 67.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012160989",
+   "reason": "frontage 44.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012161695",
+   "reason": "frontage 83.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012162609",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012162813",
+   "reason": "frontage 66.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012163711",
+   "reason": "frontage 63.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012164122",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012237209"
+  },
+  {
+   "pandId": "0363100012164165",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012155425"
+  },
+  {
+   "pandId": "0363100012164259",
+   "reason": "frontage 55.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012164395",
+   "reason": "frontage 43.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012164698",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012156912"
+  },
+  {
+   "pandId": "0363100012165851",
+   "reason": "frontage 68.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012165860",
+   "reason": "frontage 105.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166080",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166218",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166238",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166494",
+   "reason": "frontage 87.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166522",
+   "reason": "frontage 49.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012167202",
+   "reason": "no frontage on Gerard Brandtstraat: No footprint edge faces Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012189326",
+   "reason": "frontage 51.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012195192",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154094"
+  },
+  {
+   "pandId": "0363100012195214",
+   "reason": "frontage 105.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012196818",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154094"
+  },
+  {
+   "pandId": "0363100012201919",
+   "reason": "frontage 52.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012203531",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012155670"
+  },
+  {
+   "pandId": "0363100012209918",
+   "reason": "frontage 49.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012218959",
+   "reason": "frontage 81.2 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012230397",
+   "reason": "frontage 100.0 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012235956",
+   "reason": "frontage 30.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012236423",
+   "reason": "frontage 82.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012236493",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012163447"
+  },
+  {
+   "pandId": "0363100012164059",
+   "reason": "frontage 37.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012164060",
+   "reason": "frontage 38.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012164243",
+   "reason": "frontage 66.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012164448",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012154337"
+  },
+  {
+   "pandId": "0363100012164583",
+   "reason": "sightline to Gerard Brandtstraat crosses 0363100012236001"
+  },
+  {
+   "pandId": "0363100012164920",
+   "reason": "frontage 76.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012165223",
+   "reason": "frontage 64.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012165336",
+   "reason": "frontage 78.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012165673",
+   "reason": "frontage 56.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166468",
+   "reason": "frontage 40.5 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166546",
+   "reason": "frontage 37.6 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166885",
+   "reason": "frontage 70.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166890",
+   "reason": "frontage 65.9 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012166998",
+   "reason": "frontage 70.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012167172",
+   "reason": "frontage 43.3 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012192240",
+   "reason": "frontage 59.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012202866",
+   "reason": "frontage 65.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012208467",
+   "reason": "frontage 77.4 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012219337",
+   "reason": "frontage 82.7 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012225495",
+   "reason": "frontage 71.1 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012237128",
+   "reason": "frontage 62.8 m from Gerard Brandtstraat"
+  },
+  {
+   "pandId": "0363100012153803",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167162",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164727",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236001",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237209",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012155670",
+   "alongM": 0,
+   "widthM": 7.38,
+   "eavesM": 3.58,
+   "roofMaxM": 14.36,
+   "storeys3dbag": 4,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236927",
+   "alongM": 13.2,
+   "widthM": 19.01,
+   "eavesM": 3.73,
+   "roofMaxM": 17.43,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,1350 @@
+{
+ "street": "Eerste Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080855",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 40",
+    "Eerste Constantijn Huygensstraat 42",
+    "Eerste Constantijn Huygensstraat 44",
+    "Eerste Constantijn Huygensstraat 46",
+    "Eerste Constantijn Huygensstraat 48A",
+    "Eerste Constantijn Huygensstraat 48B",
+    "Eerste Constantijn Huygensstraat 48F",
+    "Eerste Constantijn Huygensstraat 48G",
+    "Eerste Constantijn Huygensstraat 48C",
+    "Eerste Constantijn Huygensstraat 48D",
+    "Eerste Constantijn Huygensstraat 48E",
+    "Eerste Constantijn Huygensstraat 50A",
+    "Eerste Constantijn Huygensstraat 50B",
+    "Eerste Constantijn Huygensstraat 50C",
+    "Eerste Constantijn Huygensstraat 50F",
+    "Eerste Constantijn Huygensstraat 50G",
+    "Eerste Constantijn Huygensstraat 50H",
+    "Eerste Constantijn Huygensstraat 50E",
+    "Eerste Constantijn Huygensstraat 50D",
+    "Eerste Constantijn Huygensstraat 52A",
+    "Eerste Constantijn Huygensstraat 52B",
+    "Eerste Constantijn Huygensstraat 52C",
+    "Eerste Constantijn Huygensstraat 52H",
+    "Eerste Constantijn Huygensstraat 52K",
+    "Eerste Constantijn Huygensstraat 52F",
+    "Eerste Constantijn Huygensstraat 52G",
+    "Eerste Constantijn Huygensstraat 52D",
+    "Eerste Constantijn Huygensstraat 52E",
+    "Eerste Constantijn Huygensstraat 54H",
+    "Eerste Constantijn Huygensstraat 54K",
+    "Eerste Constantijn Huygensstraat 54A",
+    "Eerste Constantijn Huygensstraat 54B",
+    "Eerste Constantijn Huygensstraat 54C",
+    "Eerste Constantijn Huygensstraat 54D",
+    "Eerste Constantijn Huygensstraat 54E",
+    "Eerste Constantijn Huygensstraat 54F",
+    "Eerste Constantijn Huygensstraat 54G",
+    "Eerste Constantijn Huygensstraat 56A",
+    "Eerste Constantijn Huygensstraat 56B",
+    "Eerste Constantijn Huygensstraat 56G",
+    "Eerste Constantijn Huygensstraat 56H",
+    "Eerste Constantijn Huygensstraat 56E",
+    "Eerste Constantijn Huygensstraat 56F",
+    "Eerste Constantijn Huygensstraat 56D",
+    "Eerste Constantijn Huygensstraat 56C",
+    "Eerste Constantijn Huygensstraat 58A",
+    "Eerste Constantijn Huygensstraat 58B",
+    "Eerste Constantijn Huygensstraat 58C",
+    "Eerste Constantijn Huygensstraat 60",
+    "Eerste Constantijn Huygensstraat 62",
+    "Eerste Constantijn Huygensstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 64",
+     "use": "winkelfunctie",
+     "areaM2": 181,
+     "bagId": "0363010003701640"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010011951711"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010011951712"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010011951713"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 46",
+     "use": "kantoorfunctie",
+     "areaM2": 103,
+     "bagId": "0363010011951714"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011951715"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010011951716"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 48F",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010011951720"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 48G",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010011951721"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011951722"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010011951723"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011951724"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011951727"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50G",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010011951728"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011951729"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011951730"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010011951731"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011951732"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010011951737"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52K",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011951738"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010011951740"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54K",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011951741"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011951742"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010011951743"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011951744"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011951748"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010011951749"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56G",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010011951754"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010011951755"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010011951756"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010011951757"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010011951758"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 60",
+     "use": "kantoorfunctie",
+     "areaM2": 140,
+     "bagId": "0363010011951759"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 62",
+     "use": "kantoorfunctie",
+     "areaM2": 98,
+     "bagId": "0363010011951760"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951752"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011951717"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011951735"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951736"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951745"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951753"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951746"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951751"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951733"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 52E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951734"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951747"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951726"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 54G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951739"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951750"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011951725"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 48E",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011951719"
+    }
+   ],
+   "units": 52,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1811018171,
+     "lngLat": [
+      4.8741521,
+      52.3638818
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1054BR",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "cuisine": "coffee_shop",
+      "indoor_seating": "yes",
+      "name": "Vlaamsch Broodhuis",
+      "outdoor_seating": "yes",
+      "shop": "bakery",
+      "website": "https://www.vlaamschbroodhuys.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2423888956,
+     "lngLat": [
+      4.8741572,
+      52.3639766
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62",
+      "addr:postcode": "1054BR",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "branch": "Amsterdam Oud West",
+      "brand": "Grapedistrict",
+      "brand:website": "https://www.grapedistrict.nl",
+      "brand:wikidata": "Q140023063",
+      "check_date": "2024-06-20",
+      "drink:wine": "retail",
+      "email": "oudwest@grapedistrict.nl",
+      "name": "Grapedistrict",
+      "phone": "+31 20 6124416",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.grapedistrict.nl/winkel-amsterdam-oud-west"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6654727504,
+     "lngLat": [
+      4.8742482,
+      52.3638182
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "recycling",
+      "colour": "grey",
+      "fee": "no",
+      "location": "underground",
+      "material": "metal",
+      "operator": "Gemeente Amsterdam",
+      "operator:wikidata": "Q9899",
+      "recycling:clothes": "yes",
+      "recycling:shoes": "yes",
+      "recycling:textiles": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    },
+    {
+     "type": "node",
+     "id": 6654727505,
+     "lngLat": [
+      4.8742288,
+      52.3638149
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "recycling",
+      "colour": "grey",
+      "fee": "no",
+      "location": "underground",
+      "material": "metal",
+      "operator": "Gemeente Amsterdam",
+      "operator:wikidata": "Q9899",
+      "recycling:drink_cartons": "yes",
+      "recycling:plastic": "yes",
+      "recycling:plastic_bottles": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "node",
+     "id": 8334919562,
+     "lngLat": [
+      4.8741057,
+      52.3640237
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1054BR",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-06-20",
+      "cuisine": "italian_pizza",
+      "indoor_seating": "yes",
+      "name": "Fiko",
+      "name:en": "Fiko",
+      "opening_hours": "Mo-Su 18:00-23:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 846 6706",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://www.fikoamsterdam.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105621069,
+     "lngLat": [
+      4.8740864,
+      52.3642883
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "2",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 13105629077,
+     "lngLat": [
+      4.8742902,
+      52.3638478
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "node",
+     "id": 13105637206,
+     "lngLat": [
+      4.874096,
+      52.3642713
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 13105645249,
+     "lngLat": [
+      4.8741634,
+      52.3641707
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012095320",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 2",
+    "Eerste Constantijn Huygensstraat 4",
+    "Eerste Constantijn Huygensstraat 6",
+    "Eerste Constantijn Huygensstraat 8",
+    "Eerste Constantijn Huygensstraat 10D",
+    "Eerste Constantijn Huygensstraat 10F",
+    "Eerste Constantijn Huygensstraat 10E",
+    "Eerste Constantijn Huygensstraat 10G",
+    "Eerste Constantijn Huygensstraat 10A",
+    "Eerste Constantijn Huygensstraat 10B",
+    "Eerste Constantijn Huygensstraat 10C",
+    "Eerste Constantijn Huygensstraat 12B",
+    "Eerste Constantijn Huygensstraat 12C",
+    "Eerste Constantijn Huygensstraat 12D",
+    "Eerste Constantijn Huygensstraat 12E",
+    "Eerste Constantijn Huygensstraat 12G",
+    "Eerste Constantijn Huygensstraat 12F",
+    "Eerste Constantijn Huygensstraat 12A",
+    "Eerste Constantijn Huygensstraat 14A",
+    "Eerste Constantijn Huygensstraat 14C",
+    "Eerste Constantijn Huygensstraat 14E",
+    "Eerste Constantijn Huygensstraat 14G",
+    "Eerste Constantijn Huygensstraat 14B",
+    "Eerste Constantijn Huygensstraat 14D",
+    "Eerste Constantijn Huygensstraat 14F",
+    "Eerste Constantijn Huygensstraat 16C",
+    "Eerste Constantijn Huygensstraat 16E",
+    "Eerste Constantijn Huygensstraat 16G",
+    "Eerste Constantijn Huygensstraat 16B",
+    "Eerste Constantijn Huygensstraat 16D",
+    "Eerste Constantijn Huygensstraat 16F",
+    "Eerste Constantijn Huygensstraat 16A",
+    "Eerste Constantijn Huygensstraat 18B",
+    "Eerste Constantijn Huygensstraat 18D",
+    "Eerste Constantijn Huygensstraat 18F",
+    "Eerste Constantijn Huygensstraat 18A",
+    "Eerste Constantijn Huygensstraat 18C",
+    "Eerste Constantijn Huygensstraat 18E",
+    "Eerste Constantijn Huygensstraat 18G",
+    "Eerste Constantijn Huygensstraat 20B",
+    "Eerste Constantijn Huygensstraat 20D",
+    "Eerste Constantijn Huygensstraat 20F",
+    "Eerste Constantijn Huygensstraat 20A",
+    "Eerste Constantijn Huygensstraat 20E",
+    "Eerste Constantijn Huygensstraat 20G",
+    "Eerste Constantijn Huygensstraat 20C",
+    "Eerste Constantijn Huygensstraat 22A",
+    "Eerste Constantijn Huygensstraat 22C",
+    "Eerste Constantijn Huygensstraat 22E",
+    "Eerste Constantijn Huygensstraat 22F",
+    "Eerste Constantijn Huygensstraat 22G",
+    "Eerste Constantijn Huygensstraat 22B",
+    "Eerste Constantijn Huygensstraat 22D",
+    "Eerste Constantijn Huygensstraat 24D",
+    "Eerste Constantijn Huygensstraat 24A",
+    "Eerste Constantijn Huygensstraat 24G",
+    "Eerste Constantijn Huygensstraat 24B",
+    "Eerste Constantijn Huygensstraat 24E",
+    "Eerste Constantijn Huygensstraat 24F",
+    "Eerste Constantijn Huygensstraat 24C",
+    "Eerste Constantijn Huygensstraat 26A",
+    "Eerste Constantijn Huygensstraat 26B",
+    "Eerste Constantijn Huygensstraat 26D",
+    "Eerste Constantijn Huygensstraat 26F",
+    "Eerste Constantijn Huygensstraat 26C",
+    "Eerste Constantijn Huygensstraat 26E",
+    "Eerste Constantijn Huygensstraat 26G",
+    "Eerste Constantijn Huygensstraat 28G",
+    "Eerste Constantijn Huygensstraat 28A",
+    "Eerste Constantijn Huygensstraat 28C",
+    "Eerste Constantijn Huygensstraat 28E",
+    "Eerste Constantijn Huygensstraat 28B",
+    "Eerste Constantijn Huygensstraat 28D",
+    "Eerste Constantijn Huygensstraat 28F",
+    "Eerste Constantijn Huygensstraat 30A",
+    "Eerste Constantijn Huygensstraat 30C",
+    "Eerste Constantijn Huygensstraat 30E",
+    "Eerste Constantijn Huygensstraat 30G",
+    "Eerste Constantijn Huygensstraat 30B",
+    "Eerste Constantijn Huygensstraat 30D",
+    "Eerste Constantijn Huygensstraat 30F",
+    "Eerste Constantijn Huygensstraat 32C",
+    "Eerste Constantijn Huygensstraat 32E",
+    "Eerste Constantijn Huygensstraat 32A",
+    "Eerste Constantijn Huygensstraat 32F",
+    "Eerste Constantijn Huygensstraat 32G",
+    "Eerste Constantijn Huygensstraat 32B",
+    "Eerste Constantijn Huygensstraat 32D",
+    "Eerste Constantijn Huygensstraat 34B",
+    "Eerste Constantijn Huygensstraat 34C",
+    "Eerste Constantijn Huygensstraat 34A",
+    "Eerste Constantijn Huygensstraat 34D",
+    "Eerste Constantijn Huygensstraat 36",
+    "Eerste Constantijn Huygensstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 10D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323315"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 10F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323316"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 10E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323317"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 10G",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 113,
+     "bagId": "0363010011323318"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323319"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323320"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323321"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323322"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323323"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323324"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 12A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323325"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14A",
+     "use": "logiesfunctie",
+     "areaM2": 1097,
+     "bagId": "0363010011323326"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323327"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323328"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323329"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323330"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323331"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 14F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323332"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323333"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323334"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323335"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323336"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323337"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323338"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 16A",
+     "use": "logiesfunctie",
+     "areaM2": 806,
+     "bagId": "0363010011323339"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323340"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323341"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323342"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18A",
+     "use": "logiesfunctie",
+     "areaM2": 542,
+     "bagId": "0363010011323343"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323344"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323345"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 18G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323346"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011323347"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011323348"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20F",
+     "use": "logiesfunctie",
+     "areaM2": 88,
+     "bagId": "0363010011323349"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011323350"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011323352"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011323353"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010011323354"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 22C",
+     "use": "logiesfunctie",
+     "areaM2": 81,
+     "bagId": "0363010011323355"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011323356"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 22G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 74,
+     "bagId": "0363010011323358"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011323359"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011323360"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011323361"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010011323362"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011323363"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010011323364"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011323365"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24F",
+     "use": "logiesfunctie",
+     "areaM2": 154,
+     "bagId": "0363010011323366"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 24C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011323367"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26A",
+     "use": "gezondheidszorgfunctie,woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010011323368"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011323369"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011323370"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 74,
+     "bagId": "0363010011323371"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26C",
+     "use": "logiesfunctie",
+     "areaM2": 82,
+     "bagId": "0363010011323372"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011323373"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 26G",
+     "use": "logiesfunctie",
+     "areaM2": 113,
+     "bagId": "0363010011323374"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28G",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010011323375"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010011323376"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28C",
+     "use": "logiesfunctie",
+     "areaM2": 74,
+     "bagId": "0363010011323377"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011323378"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011323379"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011323380"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 28F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 88,
+     "bagId": "0363010011323381"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323382"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323383"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323384"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323385"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323386"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323387"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 30F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323388"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010011323389"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 62,
+     "bagId": "0363010011323390"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011323391"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 88,
+     "bagId": "0363010011323392"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32G",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010011323393"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011323394"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 32D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011323395"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 34B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323396"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 34C",
+     "use": "logiesfunctie",
+     "areaM2": 188,
+     "bagId": "0363010011323397"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 34A",
+     "use": "logiesfunctie",
+     "areaM2": 193,
+     "bagId": "0363010011323398"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 34D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323399"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323308"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 3,
+     "bagId": "0363010011323309"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323310"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 8",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323311"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 10A",
+     "use": "logiesfunctie",
+     "areaM2": 939,
+     "bagId": "0363010011323312"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 10B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323313"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 10C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011323314"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 38",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 8878,
+     "bagId": "0363010012064908"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 36",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 11225,
+     "bagId": "0363010012065092"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011323351"
+    }
+   ],
+   "units": 101,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1667654383,
+     "lngLat": [
+      4.8735254,
+      52.3648311
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking",
+      "layer": "-1",
+      "parking": "underground",
+      "source": "knowledge"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2414322869,
+     "lngLat": [
+      4.8734508,
+      52.36497
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10G",
+      "addr:postcode": "1054BR",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "email": "info@hotelmosaic.nl",
+      "name": "Hotel Mosaic",
+      "phone": "+31 20 489 9000",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://www.hotelmosaic.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2414327822,
+     "lngLat": [
+      4.8730982,
+      52.3646036
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "50",
+      "check_date": "2024-07-22",
+      "covered": "yes",
+      "source": "knowledge"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2809964354,
+     "lngLat": [
+      4.8733328,
+      52.3649396
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26G",
+      "addr:postcode": "1054BR",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "name": "Amadi Park Hotel",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://park.amadihotels.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4370206877,
+     "lngLat": [
+      4.8733336,
+      52.3647811
+     ],
+     "tags": {
+      "access": "private",
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1054BR",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "amenity": "parking",
+      "capacity": "364",
+      "layer": "-1",
+      "name": "Furore",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105637382,
+     "lngLat": [
+      4.8733606,
+      52.365341
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  }
+ ]
+}

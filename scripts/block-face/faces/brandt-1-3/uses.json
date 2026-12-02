@@ -1,0 +1,41 @@
+{
+ "street": "Gerard Brandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155670",
+   "addresses": [
+    "Gerard Brandtstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000643195"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236927",
+   "addresses": [
+    "Gerard Brandtstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000643202"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

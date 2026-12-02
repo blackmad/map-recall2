@@ -1,0 +1,108 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161998",
+   "addresses": [
+    "Weesperzijde 39",
+    "Weesperzijde 39A",
+    "Weesperzijde 39B",
+    "Weesperzijde 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 39-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000864412"
+    },
+    {
+     "address": "Weesperzijde 39A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012091112"
+    },
+    {
+     "address": "Weesperzijde 39B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012091113"
+    },
+    {
+     "address": "Weesperzijde 39D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012091114"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12733309950,
+     "lngLat": [
+      4.9073513,
+      52.3561022
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "panoramax": "dfcb01a1-030f-430d-8cb8-35772deb1b78"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156269",
+   "addresses": [
+    "Weesperzijde 39C",
+    "Weesperzijde 39E",
+    "Weesperzijde 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 40",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000864414"
+    },
+    {
+     "address": "Weesperzijde 39C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012091110"
+    },
+    {
+     "address": "Weesperzijde 39E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012091111"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156190",
+   "addresses": [
+    "Weesperzijde 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 41-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000864415"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

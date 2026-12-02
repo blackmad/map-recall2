@@ -1,0 +1,581 @@
+{
+ "street": "Eerste Helmersstraat",
+ "seed": "0363100012236496",
+ "members": [
+  "0363100012236496",
+  "0363100012165365",
+  "0363100012165681",
+  "0363100012158136",
+  "0363100012162893",
+  "0363100012155498",
+  "0363100012160139",
+  "0363100012160110",
+  "0363100012155391",
+  "0363100012237230"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012236496 (face continues: 162951 163912 089314)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012141334 38.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012099309",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012126847"
+  },
+  {
+   "pandId": "0363100012122790",
+   "reason": "frontage 94.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012124793",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012099309"
+  },
+  {
+   "pandId": "0363100012126894",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012099309"
+  },
+  {
+   "pandId": "0363100012149493",
+   "reason": "frontage 96.0 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012153215",
+   "reason": "frontage 115.0 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012153719",
+   "reason": "frontage 37.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012155990",
+   "reason": "frontage 94.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012156928",
+   "reason": "frontage 39.4 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012157093",
+   "reason": "frontage 135.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012157398",
+   "reason": "frontage 96.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012080855",
+   "reason": "frontage 65.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012102084",
+   "reason": "frontage 59.9 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012129283",
+   "reason": "frontage 95.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012136248",
+   "reason": "frontage 31.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012142082",
+   "reason": "frontage 53.0 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012152489",
+   "reason": "frontage 43.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012152854",
+   "reason": "frontage 37.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012152950",
+   "reason": "frontage 62.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012153279",
+   "reason": "frontage 43.7 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012153659",
+   "reason": "frontage 35.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012154310",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012237230"
+  },
+  {
+   "pandId": "0363100012155367",
+   "reason": "frontage 34.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012155403",
+   "reason": "frontage 32.7 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012155436",
+   "reason": "frontage 33.7 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012155910",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012163872"
+  },
+  {
+   "pandId": "0363100012155951",
+   "reason": "frontage 49.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012156161",
+   "reason": "frontage 62.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012156177",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012152759"
+  },
+  {
+   "pandId": "0363100012156271",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012152759"
+  },
+  {
+   "pandId": "0363100012156775",
+   "reason": "frontage 64.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012157514",
+   "reason": "frontage 34.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012157574",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012141334"
+  },
+  {
+   "pandId": "0363100012157628",
+   "reason": "frontage 51.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012158176",
+   "reason": "frontage 114.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012158585",
+   "reason": "frontage 36.8 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012158719",
+   "reason": "frontage 120.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012158996",
+   "reason": "frontage 35.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012161004",
+   "reason": "frontage 58.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012161296",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012122183"
+  },
+  {
+   "pandId": "0363100012162865",
+   "reason": "frontage 38.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012163092",
+   "reason": "frontage 121.4 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012163204",
+   "reason": "frontage 96.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012163678",
+   "reason": "frontage 94.0 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012163936",
+   "reason": "frontage 39.8 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012164234",
+   "reason": "frontage 49.9 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012164501",
+   "reason": "frontage 37.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012164734",
+   "reason": "frontage 128.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012165334",
+   "reason": "frontage 43.4 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012158217",
+   "reason": "frontage 61.7 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012159023",
+   "reason": "frontage 35.8 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012159534",
+   "reason": "frontage 48.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012160012",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012152759"
+  },
+  {
+   "pandId": "0363100012160072",
+   "reason": "frontage 52.9 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012160097",
+   "reason": "frontage 63.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012160269",
+   "reason": "frontage 95.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012160751",
+   "reason": "frontage 49.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012160948",
+   "reason": "frontage 31.1 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012161191",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012141334"
+  },
+  {
+   "pandId": "0363100012161303",
+   "reason": "frontage 37.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012161941",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012162951"
+  },
+  {
+   "pandId": "0363100012162206",
+   "reason": "frontage 35.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012162430",
+   "reason": "frontage 33.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012162664",
+   "reason": "frontage 33.4 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012162981",
+   "reason": "frontage 32.4 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012163208",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012154310"
+  },
+  {
+   "pandId": "0363100012165322",
+   "reason": "frontage 49.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012165956",
+   "reason": "frontage 40.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012166362",
+   "reason": "frontage 49.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012166425",
+   "reason": "frontage 38.6 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012166619",
+   "reason": "frontage 34.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012226324",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012237293"
+  },
+  {
+   "pandId": "0363100012229332",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012236706"
+  },
+  {
+   "pandId": "0363100012235976",
+   "reason": "frontage 47.0 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012236652",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012157870"
+  },
+  {
+   "pandId": "0363100012165865",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012154310"
+  },
+  {
+   "pandId": "0363100012166791",
+   "reason": "frontage 43.2 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012167081",
+   "reason": "frontage 50.8 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012167355",
+   "reason": "frontage 63.5 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012214657",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012165881"
+  },
+  {
+   "pandId": "0363100012235938",
+   "reason": "frontage 31.4 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012236212",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012162951"
+  },
+  {
+   "pandId": "0363100012236368",
+   "reason": "frontage 39.3 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012236373",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012161941"
+  },
+  {
+   "pandId": "0363100012236725",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012163872"
+  },
+  {
+   "pandId": "0363100012236976",
+   "reason": "frontage 95.0 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012237187",
+   "reason": "frontage 94.7 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012237217",
+   "reason": "frontage 34.9 m from Eerste Helmersstraat"
+  },
+  {
+   "pandId": "0363100012237233",
+   "reason": "sightline to Eerste Helmersstraat crosses 0363100012141334"
+  },
+  {
+   "pandId": "0363100012157357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152759",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153467",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157681",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161460",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165303",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158531",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159903",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161078",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163872",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167041",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236706",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166644",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236496",
+   "alongM": 0,
+   "widthM": 5.16,
+   "eavesM": 16.05,
+   "roofMaxM": 16.12,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165365",
+   "alongM": 5.82,
+   "widthM": 6.49,
+   "eavesM": 15.42,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012165681",
+   "alongM": 11.84,
+   "widthM": 5.54,
+   "eavesM": 15.41,
+   "roofMaxM": 15.41,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012158136",
+   "alongM": 17.7,
+   "widthM": 6.19,
+   "eavesM": 15.81,
+   "roofMaxM": 15.83,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162893",
+   "alongM": 24.07,
+   "widthM": 6.54,
+   "eavesM": 13.1,
+   "roofMaxM": 16.86,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155498",
+   "alongM": 30.44,
+   "widthM": 6.2,
+   "eavesM": 15.58,
+   "roofMaxM": 15.58,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160139",
+   "alongM": 36.46,
+   "widthM": 5.85,
+   "eavesM": 13.05,
+   "roofMaxM": 15.52,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160110",
+   "alongM": 42.52,
+   "widthM": 6.28,
+   "eavesM": 13.28,
+   "roofMaxM": 15.32,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155391",
+   "alongM": 48.55,
+   "widthM": 5.77,
+   "eavesM": 15.39,
+   "roofMaxM": 15.41,
+   "storeys3dbag": 5,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237230",
+   "alongM": 61.38,
+   "widthM": 19.88,
+   "eavesM": 6.59,
+   "roofMaxM": 13.55,
+   "storeys3dbag": 4,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

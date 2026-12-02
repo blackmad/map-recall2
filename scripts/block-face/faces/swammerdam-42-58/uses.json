@@ -1,0 +1,169 @@
+{
+ "street": "Swammerdamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157675",
+   "addresses": [
+    "Swammerdamstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001040484"
+    },
+    {
+     "address": "Ruyschstraat 13A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001040485"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12057649613,
+     "lngLat": [
+      4.9079909,
+      52.3571417
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "node",
+     "id": 12733385481,
+     "lngLat": [
+      4.907905,
+      52.3570811
+     ],
+     "tags": {
+      "name": "Alpha Coiffures",
+      "opening_hours": "Tu-Fr 10:30-19:00; Sa 09:00-17:00",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068956",
+   "addresses": [
+    "Swammerdamstraat 48",
+    "Swammerdamstraat 50",
+    "Swammerdamstraat 52",
+    "Swammerdamstraat 56A",
+    "Swammerdamstraat 56B",
+    "Swammerdamstraat 56C",
+    "Swammerdamstraat 56D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 48-H",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 695,
+     "bagId": "0363010000824551"
+    },
+    {
+     "address": "Swammerdamstraat 50-1",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000824558"
+    },
+    {
+     "address": "Swammerdamstraat 56A",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001001449"
+    },
+    {
+     "address": "Swammerdamstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001001450"
+    },
+    {
+     "address": "Swammerdamstraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001001451"
+    },
+    {
+     "address": "Swammerdamstraat 56D",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001001452"
+    },
+    {
+     "address": "Swammerdamstraat 56A",
+     "use": "bijeenkomstfunctie,sportfunctie",
+     "areaM2": 560,
+     "bagId": "0363010012101683"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153325",
+   "addresses": [
+    "Swammerdamstraat 46"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157849",
+   "addresses": [
+    "Swammerdamstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 44-H",
+     "use": "industriefunctie",
+     "areaM2": 695,
+     "bagId": "0363010012063362"
+    },
+    {
+     "address": "Swammerdamstraat 44-H",
+     "use": "kantoorfunctie",
+     "areaM2": 202,
+     "bagId": "0363010012101682"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156895",
+   "addresses": [
+    "Swammerdamstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 42-H",
+     "use": "kantoorfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000824532"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

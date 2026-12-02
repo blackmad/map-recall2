@@ -1,0 +1,361 @@
+{
+ "street": "Deymanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012130654",
+   "addresses": [
+    "Deymanstraat 18B",
+    "Deymanstraat 18H",
+    "Deymanstraat 18K",
+    "Deymanstraat 18L",
+    "Deymanstraat 18M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 22",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000622062"
+    },
+    {
+     "address": "Wibautstraat 20",
+     "use": "industriefunctie",
+     "areaM2": 1000,
+     "bagId": "0363010000867924"
+    },
+    {
+     "address": "Wibautstraat 20-2",
+     "use": "sportfunctie",
+     "areaM2": 261,
+     "bagId": "0363010001030325"
+    },
+    {
+     "address": "Deymanstraat 18B",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010011291161"
+    },
+    {
+     "address": "Deymanstraat 18H",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010011291167"
+    },
+    {
+     "address": "Deymanstraat 18K",
+     "use": "kantoorfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011291168"
+    },
+    {
+     "address": "Deymanstraat 18L",
+     "use": "kantoorfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011291169"
+    },
+    {
+     "address": "Deymanstraat 18M",
+     "use": "kantoorfunctie",
+     "areaM2": 46,
+     "bagId": "0363010011291170"
+    },
+    {
+     "address": "Wibautstraat 20",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010011291171"
+    },
+    {
+     "address": "Wibautstraat 22",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010011291172"
+    },
+    {
+     "address": "Wibautstraat 22",
+     "use": "kantoorfunctie",
+     "areaM2": 354,
+     "bagId": "0363010012072100"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236727",
+   "addresses": [
+    "Deymanstraat 16",
+    "Deymanstraat 18",
+    "Deymanstraat 18A",
+    "Deymanstraat 18C",
+    "Deymanstraat 18D",
+    "Deymanstraat 18E",
+    "Deymanstraat 18F",
+    "Deymanstraat 18G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 16-H",
+     "use": "industriefunctie",
+     "areaM2": 89,
+     "bagId": "0363010001014277"
+    },
+    {
+     "address": "Deymanstraat 18-H",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014278"
+    },
+    {
+     "address": "Deymanstraat 18A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 308,
+     "bagId": "0363010011291160"
+    },
+    {
+     "address": "Deymanstraat 18C",
+     "use": "kantoorfunctie",
+     "areaM2": 124,
+     "bagId": "0363010011291162"
+    },
+    {
+     "address": "Deymanstraat 18D",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010011291163"
+    },
+    {
+     "address": "Deymanstraat 18E",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011291164"
+    },
+    {
+     "address": "Deymanstraat 18F",
+     "use": "kantoorfunctie",
+     "areaM2": 58,
+     "bagId": "0363010011291165"
+    },
+    {
+     "address": "Deymanstraat 18G",
+     "use": "kantoorfunctie",
+     "areaM2": 53,
+     "bagId": "0363010011291166"
+    },
+    {
+     "address": "Wibautstraat 24-H",
+     "use": "industriefunctie",
+     "areaM2": 290,
+     "bagId": "0363010011291173"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237069",
+   "addresses": [
+    "Deymanstraat 14",
+    "Deymanstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 14A-H",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010001014271"
+    },
+    {
+     "address": "Deymanstraat 14A-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 266,
+     "bagId": "0363010012075451"
+    },
+    {
+     "address": "Deymanstraat 14-H",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012077531"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067200",
+   "addresses": [
+    "Deymanstraat 40",
+    "Deymanstraat 42",
+    "Deymanstraat 44",
+    "Deymanstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622083"
+    },
+    {
+     "address": "Deymanstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622084"
+    },
+    {
+     "address": "Deymanstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622085"
+    },
+    {
+     "address": "Deymanstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000622086"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110120",
+   "addresses": [
+    "Deymanstraat 34",
+    "Deymanstraat 36",
+    "Deymanstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000622082"
+    },
+    {
+     "address": "Deymanstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000622080"
+    },
+    {
+     "address": "Deymanstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000622081"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153964",
+   "addresses": [
+    "Deymanstraat 28",
+    "Deymanstraat 30",
+    "Deymanstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622077"
+    },
+    {
+     "address": "Deymanstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622078"
+    },
+    {
+     "address": "Deymanstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000622079"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151856",
+   "addresses": [
+    "Deymanstraat 20",
+    "Deymanstraat 22",
+    "Deymanstraat 24",
+    "Deymanstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622073"
+    },
+    {
+     "address": "Deymanstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622074"
+    },
+    {
+     "address": "Deymanstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000622075"
+    },
+    {
+     "address": "Deymanstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000622076"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162503",
+   "addresses": [
+    "Deymanstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001171269"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161361",
+   "addresses": [
+    "Deymanstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Deymanstraat 2-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000622054"
+    },
+    {
+     "address": "Deymanstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000622053"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

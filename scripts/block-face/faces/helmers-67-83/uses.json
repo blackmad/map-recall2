@@ -1,0 +1,259 @@
+{
+ "street": "Eerste Helmersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236496",
+   "addresses": [
+    "Eerste Helmersstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000544677"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165365",
+   "addresses": [
+    "Eerste Helmersstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001019753"
+    },
+    {
+     "address": "Eerste Helmersstraat 69-O",
+     "use": "kantoorfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001019754"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165681",
+   "addresses": [
+    "Eerste Helmersstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000544691"
+    },
+    {
+     "address": "Eerste Helmersstraat 71-O",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000544692"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158136",
+   "addresses": [
+    "Eerste Helmersstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000544697"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162893",
+   "addresses": [
+    "Eerste Helmersstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001024009"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155498",
+   "addresses": [
+    "Eerste Helmersstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000544711"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809968030,
+     "lngLat": [
+      4.8739672,
+      52.3630921
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77-2",
+      "addr:postcode": "1054DD",
+      "addr:street": "Eerste Helmersstraat",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "apartment",
+      "website": "https://eatbu.nl/city-centre-4-room-apartment-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160139",
+   "addresses": [
+    "Eerste Helmersstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000544718"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160110",
+   "addresses": [
+    "Eerste Helmersstraat 81",
+    "Eerste Helmersstraat 81B",
+    "Eerste Helmersstraat 81A",
+    "Eerste Helmersstraat 81D",
+    "Eerste Helmersstraat 81C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000544724"
+    },
+    {
+     "address": "Eerste Helmersstraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012582689"
+    },
+    {
+     "address": "Eerste Helmersstraat 81A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012582688"
+    },
+    {
+     "address": "Eerste Helmersstraat 81D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012582691"
+    },
+    {
+     "address": "Eerste Helmersstraat 81C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012582690"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155391",
+   "addresses": [
+    "Eerste Helmersstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000544728"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237230",
+   "addresses": [
+    "Eerste Helmersstraat 83A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000544733"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 977340214,
+     "lngLat": [
+      4.8734762,
+      52.3629634
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83-A",
+      "addr:postcode": "1054DD",
+      "addr:street": "Eerste Helmersstraat",
+      "amenity": "cafe",
+      "contact:email": "info@lunchroomwilhelmina.nl",
+      "contact:facebook": "https://www.facebook.com/lunchroomwilhelmina/",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Lunchroom Wilhelmina",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 6189778",
+      "website": "http://www.lunchroomwilhelmina.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

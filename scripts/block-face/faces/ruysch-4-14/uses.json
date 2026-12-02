@@ -1,0 +1,170 @@
+{
+ "street": "Ruyschstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012117484",
+   "addresses": [
+    "Ruyschstraat 14B",
+    "Ruyschstraat 14C",
+    "Ruyschstraat 14D",
+    "Ruyschstraat 14A",
+    "Ruyschstraat 14E",
+    "Ruyschstraat 14F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000800607"
+    },
+    {
+     "address": "Ruyschstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000800608"
+    },
+    {
+     "address": "Ruyschstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000800609"
+    },
+    {
+     "address": "Ruyschstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001036986"
+    },
+    {
+     "address": "Ruyschstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001036987"
+    },
+    {
+     "address": "Ruyschstraat 14F",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001036988"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12733329321,
+     "lngLat": [
+      4.9080542,
+      52.3568207
+     ],
+     "tags": {
+      "craft": "shoemaker",
+      "name": "Charles"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165975",
+   "addresses": [
+    "Ruyschstraat 12",
+    "Ruyschstraat 12A",
+    "Ruyschstraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 12-H",
+     "use": "kantoorfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000800599"
+    },
+    {
+     "address": "Ruyschstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012154832"
+    },
+    {
+     "address": "Ruyschstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012154833"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164544",
+   "addresses": [
+    "Ruyschstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000800592"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236657",
+   "addresses": [
+    "Ruyschstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000800589"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235960",
+   "addresses": [
+    "Ruyschstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000800584"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236136",
+   "addresses": [
+    "Ruyschstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000800578"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

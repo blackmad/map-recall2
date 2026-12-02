@@ -1,0 +1,117 @@
+{
+ "street": "Pazzanistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236527",
+   "addresses": [
+    "Pazzanistraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000992783"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449212,
+     "lngLat": [
+      4.8738766,
+      52.3861505
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "craft": "caterer",
+      "name": "Amsterdam Flavours",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236702",
+   "addresses": [
+    "Pazzanistraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000992785"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449273,
+     "lngLat": [
+      4.8738031,
+      52.3861502
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "name": "D.O.L.HOUSE",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237301",
+   "addresses": [
+    "Pazzanistraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000992787"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236443",
+   "addresses": [
+    "Pazzanistraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 13",
+     "use": "industriefunctie",
+     "areaM2": 76,
+     "bagId": "0363010000992788"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

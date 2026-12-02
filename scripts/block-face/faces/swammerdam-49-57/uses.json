@@ -1,0 +1,101 @@
+{
+ "street": "Swammerdamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162016",
+   "addresses": [
+    "Swammerdamstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012061436"
+    },
+    {
+     "address": "Deymanstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012061438"
+    },
+    {
+     "address": "Swammerdamstraat 49-H",
+     "use": "kantoorfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012065267"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126618",
+   "addresses": [
+    "Swammerdamstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000997118"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123169",
+   "addresses": [
+    "Swammerdamstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000997110"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085232",
+   "addresses": [
+    "Swammerdamstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000997109"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155650",
+   "addresses": [
+    "Swammerdamstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001955297"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

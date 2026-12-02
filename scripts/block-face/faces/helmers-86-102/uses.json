@@ -1,0 +1,322 @@
+{
+ "street": "Eerste Helmersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012100078",
+   "addresses": [
+    "Eerste Helmersstraat 102A",
+    "Eerste Helmersstraat 102B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 102A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000954729"
+    },
+    {
+     "address": "Eerste Helmersstraat 102B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000954737"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233569",
+   "addresses": [
+    "Eerste Helmersstraat 98A",
+    "Eerste Helmersstraat 98B",
+    "Eerste Helmersstraat 98C",
+    "Eerste Helmersstraat 100A",
+    "Eerste Helmersstraat 100B",
+    "Eerste Helmersstraat 100C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 98A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000954720"
+    },
+    {
+     "address": "Eerste Helmersstraat 100A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000954721"
+    },
+    {
+     "address": "Eerste Helmersstraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954726"
+    },
+    {
+     "address": "Eerste Helmersstraat 100B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954727"
+    },
+    {
+     "address": "Eerste Helmersstraat 98C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954735"
+    },
+    {
+     "address": "Eerste Helmersstraat 100C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954736"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154057",
+   "addresses": [
+    "Eerste Helmersstraat 96A",
+    "Eerste Helmersstraat 96B",
+    "Eerste Helmersstraat 96C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 96A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000954719"
+    },
+    {
+     "address": "Eerste Helmersstraat 96B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954725"
+    },
+    {
+     "address": "Eerste Helmersstraat 96C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954734"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104400",
+   "addresses": [
+    "Eerste Helmersstraat 94A",
+    "Eerste Helmersstraat 94B",
+    "Eerste Helmersstraat 94C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 94A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000954718"
+    },
+    {
+     "address": "Eerste Helmersstraat 94B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954724"
+    },
+    {
+     "address": "Eerste Helmersstraat 94C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954733"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104766",
+   "addresses": [
+    "Eerste Helmersstraat 92A",
+    "Eerste Helmersstraat 92B",
+    "Eerste Helmersstraat 92C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 92A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954717"
+    },
+    {
+     "address": "Eerste Helmersstraat 92B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954723"
+    },
+    {
+     "address": "Eerste Helmersstraat 92C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954732"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143238",
+   "addresses": [
+    "Eerste Helmersstraat 90A",
+    "Eerste Helmersstraat 90B",
+    "Eerste Helmersstraat 90C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 90A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000954716"
+    },
+    {
+     "address": "Eerste Helmersstraat 90B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954722"
+    },
+    {
+     "address": "Eerste Helmersstraat 90C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000954731"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133004",
+   "addresses": [
+    "Eerste Helmersstraat 88A",
+    "Eerste Helmersstraat 88B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 88A",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000954713"
+    },
+    {
+     "address": "Eerste Helmersstraat 88B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000954714"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061244",
+   "addresses": [
+    "Eerste Helmersstraat 86B",
+    "Eerste Helmersstraat 86C",
+    "Eerste Helmersstraat 86D",
+    "Eerste Helmersstraat 86A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 86B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000954710"
+    },
+    {
+     "address": "Eerste Helmersstraat 86C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000954711"
+    },
+    {
+     "address": "Eerste Helmersstraat 86D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000954712"
+    },
+    {
+     "address": "Eerste Helmersstraat 86A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000954709"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1637833125,
+     "lngLat": [
+      4.8727993,
+      52.3629392
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "node",
+     "id": 2411519204,
+     "lngLat": [
+      4.8728233,
+      52.3629458
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "recycling",
+      "colour": "grey",
+      "fee": "no",
+      "location": "underground",
+      "material": "metal",
+      "operator": "Gemeente Amsterdam",
+      "operator:wikidata": "Q9899",
+      "recycling:clothes": "yes",
+      "recycling:shoes": "yes",
+      "recycling:textiles": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "node",
+     "id": 6655895037,
+     "lngLat": [
+      4.872772,
+      52.3629331
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "colour": "grey",
+      "fee": "no",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  }
+ ]
+}

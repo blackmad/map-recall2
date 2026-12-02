@@ -1,0 +1,427 @@
+{
+ "street": "Eerste Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012064223",
+   "addresses": [
+    "Eerste Oosterparkstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000547659"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 219,
+     "bagId": "0363010012061372"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143743",
+   "addresses": [
+    "Eerste Oosterparkstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000547666"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138135,
+     "lngLat": [
+      4.9078035,
+      52.3557623
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3-5",
+      "addr:postcode": "1091GT",
+      "addr:street": "Eerste Oosterparkstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-11-09",
+      "check_date:opening_hours": "2025-11-09",
+      "cuisine": "italian",
+      "email": "info@restaurantpepenero.nl",
+      "name": "PepeNero",
+      "opening_hours": "Mo-Sa 18:00-23:00",
+      "opening_hours:signed": "no",
+      "operator": "Marco Spina, Daniele Laurintano",
+      "phone": "+31 20 663 3276",
+      "website": "https://www.restaurantpepenero.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237393",
+   "addresses": [
+    "Eerste Oosterparkstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001023301"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12073773169,
+     "lngLat": [
+      4.9079758,
+      52.3558053
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2024-07-25",
+      "cuisine": "sandwich;italian",
+      "name": "Dough Studio"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092631",
+   "addresses": [
+    "Eerste Oosterparkstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000547676"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012241549",
+   "addresses": [
+    "Eerste Oosterparkstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012071262"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162242",
+   "addresses": [
+    "Eerste Oosterparkstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000547725"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153766",
+   "addresses": [
+    "Eerste Oosterparkstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000547737"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236182",
+   "addresses": [
+    "Eerste Oosterparkstraat 31",
+    "Eerste Oosterparkstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 33-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001028517"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000547749"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11978158888,
+     "lngLat": [
+      4.9084198,
+      52.3559134
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1091GT",
+      "addr:street": "Eerste Oosterparkstraat",
+      "check_date": "2024-07-25",
+      "name": "Velespit",
+      "opening_hours": "Mo-Th 10:00-19:00; Fr 15:00-19:00; Sa 10:00-19:00",
+      "service:bicycle:pump": "yes",
+      "service:bicycle:rental": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "service:bicycle:second_hand": "yes",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165506",
+   "addresses": [
+    "Eerste Oosterparkstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000547769"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237348",
+   "addresses": [
+    "Eerste Oosterparkstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000547781"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233603",
+   "addresses": [
+    "Eerste Oosterparkstraat 39",
+    "Eerste Oosterparkstraat 41",
+    "Eerste Oosterparkstraat 43",
+    "Eerste Oosterparkstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001975600"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 41",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001975601"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140373",
+   "addresses": [
+    "Eerste Oosterparkstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 47-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010011950756"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12073756871,
+     "lngLat": [
+      4.9088074,
+      52.355999
+     ],
+     "tags": {
+      "check_date": "2025-04-06",
+      "check_date:opening_hours": "2025-04-06",
+      "name": "The Plug",
+      "opening_hours": "Su-Th 08:00-24:00, Fr,Sa 08:00-01:00",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164488",
+   "addresses": [
+    "Eerste Oosterparkstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003691843"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12073773272,
+     "lngLat": [
+      4.9088714,
+      52.3560079
+     ],
+     "tags": {
+      "amenity": "bar",
+      "check_date": "2024-07-25",
+      "name": "Five Stars"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012093813",
+   "addresses": [
+    "Eerste Oosterparkstraat 51A",
+    "Eerste Oosterparkstraat 51B",
+    "Eerste Oosterparkstraat 51C",
+    "Eerste Oosterparkstraat 51D",
+    "Eerste Oosterparkstraat 53",
+    "Eerste Oosterparkstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 53",
+     "use": "winkelfunctie",
+     "areaM2": 600,
+     "bagId": "0363010001018778"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001018779"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001018780"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001018781"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010001018782"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138097,
+     "lngLat": [
+      4.9090995,
+      52.3560755
+     ],
+     "tags": {
+      "check_date": "2024-07-25",
+      "name": "Bo-Mij",
+      "shop": "doityourself"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2366138124,
+     "lngLat": [
+      4.9091135,
+      52.3561092
+     ],
+     "tags": {
+      "check_date": "2025-05-29",
+      "name": "Bo-Rent",
+      "shop": "doityourself"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

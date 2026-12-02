@@ -1,0 +1,112 @@
+{
+ "street": "Eerste Boerhaavestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236021",
+   "addresses": [
+    "Eerste Boerhaavestraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 1-H",
+     "use": "industriefunctie",
+     "areaM2": 109,
+     "bagId": "0363010000543948"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 1-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012095108"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160348",
+   "addresses": [
+    "Eerste Boerhaavestraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001002144"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 3-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012159874"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160950",
+   "addresses": [
+    "Eerste Boerhaavestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000543962"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156395",
+   "addresses": [
+    "Eerste Boerhaavestraat 7"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152525",
+   "addresses": [
+    "Eerste Boerhaavestraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000543975"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10689098539,
+     "lngLat": [
+      4.9072697,
+      52.3581938
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "capacity": "37",
+      "noname": "yes",
+      "panoramax": "c5cfde5b-cda0-4b4e-96fe-9bbecbdfda1a"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    }
+   ]
+  }
+ ]
+}

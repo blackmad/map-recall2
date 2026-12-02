@@ -1,0 +1,66 @@
+{
+ "street": "Klönne plein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236238",
+   "addresses": [
+    "Klönne plein 6",
+    "Klönne plein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Klönne plein 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1230,
+     "bagId": "0363010000992814"
+    },
+    {
+     "address": "Klönne plein 8",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000992815"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2071654955,
+     "lngLat": [
+      4.869988,
+      52.3871347
+     ],
+     "tags": {
+      "amenity": "nightclub;restaurant",
+      "name": "WestWeelde",
+      "website": "https://www.westweelde.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237299",
+   "addresses": [
+    "Klönne plein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Klönne plein 4",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 3458,
+     "bagId": "0363010000992813"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

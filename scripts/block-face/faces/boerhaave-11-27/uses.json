@@ -1,0 +1,666 @@
+{
+ "street": "Eerste Boerhaavestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012079509",
+   "addresses": [
+    "Eerste Boerhaavestraat 11A",
+    "Eerste Boerhaavestraat 11B",
+    "Eerste Boerhaavestraat 11C",
+    "Eerste Boerhaavestraat 11D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 11A",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001001789"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001001790"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001001791"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001001792"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066791",
+   "addresses": [
+    "Eerste Boerhaavestraat 13A",
+    "Eerste Boerhaavestraat 13B",
+    "Eerste Boerhaavestraat 13C",
+    "Eerste Boerhaavestraat 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001001793"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001001794"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001001795"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001001796"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128865",
+   "addresses": [
+    "Eerste Boerhaavestraat 15A",
+    "Eerste Boerhaavestraat 15B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001022449"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001022451"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061854",
+   "addresses": [
+    "Eerste Boerhaavestraat 17A",
+    "Eerste Boerhaavestraat 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001022450"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001022452"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012247344",
+   "addresses": [
+    "Eerste Boerhaavestraat 19A",
+    "Eerste Boerhaavestraat 19B",
+    "Eerste Boerhaavestraat 19C",
+    "Eerste Boerhaavestraat 19D",
+    "Eerste Boerhaavestraat 19F",
+    "Eerste Boerhaavestraat 19G",
+    "Eerste Boerhaavestraat 19K",
+    "Eerste Boerhaavestraat 19H",
+    "Eerste Boerhaavestraat 19E",
+    "Eerste Boerhaavestraat 21D",
+    "Eerste Boerhaavestraat 21E",
+    "Eerste Boerhaavestraat 21F",
+    "Eerste Boerhaavestraat 21G",
+    "Eerste Boerhaavestraat 21L",
+    "Eerste Boerhaavestraat 21M",
+    "Eerste Boerhaavestraat 21N",
+    "Eerste Boerhaavestraat 21P",
+    "Eerste Boerhaavestraat 21R",
+    "Eerste Boerhaavestraat 21S",
+    "Eerste Boerhaavestraat 21A",
+    "Eerste Boerhaavestraat 21B",
+    "Eerste Boerhaavestraat 21C",
+    "Eerste Boerhaavestraat 21H",
+    "Eerste Boerhaavestraat 21K",
+    "Eerste Boerhaavestraat 23D",
+    "Eerste Boerhaavestraat 23E",
+    "Eerste Boerhaavestraat 23F",
+    "Eerste Boerhaavestraat 23G",
+    "Eerste Boerhaavestraat 23L",
+    "Eerste Boerhaavestraat 23M",
+    "Eerste Boerhaavestraat 23N",
+    "Eerste Boerhaavestraat 23P",
+    "Eerste Boerhaavestraat 23R",
+    "Eerste Boerhaavestraat 23S",
+    "Eerste Boerhaavestraat 23A",
+    "Eerste Boerhaavestraat 23B",
+    "Eerste Boerhaavestraat 23C",
+    "Eerste Boerhaavestraat 23K",
+    "Eerste Boerhaavestraat 23H",
+    "Eerste Boerhaavestraat 25D",
+    "Eerste Boerhaavestraat 25E",
+    "Eerste Boerhaavestraat 25F",
+    "Eerste Boerhaavestraat 25G",
+    "Eerste Boerhaavestraat 25L",
+    "Eerste Boerhaavestraat 25M",
+    "Eerste Boerhaavestraat 25N",
+    "Eerste Boerhaavestraat 25P",
+    "Eerste Boerhaavestraat 25R",
+    "Eerste Boerhaavestraat 25S",
+    "Eerste Boerhaavestraat 25B",
+    "Eerste Boerhaavestraat 25A",
+    "Eerste Boerhaavestraat 25C",
+    "Eerste Boerhaavestraat 25K",
+    "Eerste Boerhaavestraat 25H",
+    "Eerste Boerhaavestraat 27D",
+    "Eerste Boerhaavestraat 27E",
+    "Eerste Boerhaavestraat 27F",
+    "Eerste Boerhaavestraat 27G",
+    "Eerste Boerhaavestraat 27H",
+    "Eerste Boerhaavestraat 27K",
+    "Eerste Boerhaavestraat 27L",
+    "Eerste Boerhaavestraat 27M",
+    "Eerste Boerhaavestraat 27N",
+    "Eerste Boerhaavestraat 27P",
+    "Eerste Boerhaavestraat 27R",
+    "Eerste Boerhaavestraat 27S",
+    "Eerste Boerhaavestraat 27B",
+    "Eerste Boerhaavestraat 27C",
+    "Eerste Boerhaavestraat 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boerhaavestraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012107435"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012107436"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012107437"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012107438"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012107440"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19G",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012107441"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19K",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012107443"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107447"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107448"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21F",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107449"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21G",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107450"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21L",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107453"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21M",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107454"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21N",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107455"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21P",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107456"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21R",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107457"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21S",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107458"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107462"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107463"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23F",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107464"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23G",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107465"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23L",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107468"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23M",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107469"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23N",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107470"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23P",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107471"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23R",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107472"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23S",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107473"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107477"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25E",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107478"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25F",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107479"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25G",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107480"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25L",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107483"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25M",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107484"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25N",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107485"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25P",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107486"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25R",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107487"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25S",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107488"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107492"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27E",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107493"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27F",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107494"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27G",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107495"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012107496"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27K",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012107497"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27L",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107498"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27M",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107499"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27N",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107500"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27P",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107501"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27R",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107502"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27S",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107503"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107459"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107444"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107445"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107475"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107474"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107460"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107446"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107490"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107461"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107476"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012107491"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012107467"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012107451"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010012107489"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012107482"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 21K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012107452"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 23H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012107466"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012107442"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012107439"
+    },
+    {
+     "address": "Eerste Boerhaavestraat 25H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012107481"
+    }
+   ],
+   "units": 69,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4718630695,
+     "lngLat": [
+      4.9083512,
+      52.3583999
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    },
+    {
+     "type": "node",
+     "id": 6376161147,
+     "lngLat": [
+      4.9082803,
+      52.3584748
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25P",
+      "addr:postcode": "1091RZ",
+      "addr:street": "Eerste Boerhaavestraat",
+      "name": "Goochem Media",
+      "office": "company",
+      "opening_hours": "Mo-Fr 09:00-18:00",
+      "phone": "+31 6 39118982",
+      "source": "BAG",
+      "source:date": "2019-04-01",
+      "website": "https://www.goochemmedia.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,895 @@
+{
+ "street": "Centrale Groothandelsmarkt",
+ "seed": "0363100012201616",
+ "members": [
+  "0363100012201615",
+  "0363100012204909",
+  "0363100012201926",
+  "0363100012188909",
+  "0363100012185555",
+  "0363100012201616"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012197414 46.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062538",
+   "reason": "frontage 87.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012063302",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012065708",
+   "reason": "frontage 174.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012067155",
+   "reason": "frontage 203.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012067269",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012067809",
+   "reason": "frontage 124.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012068720",
+   "reason": "frontage 176.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012069971",
+   "reason": "frontage 130.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012070250",
+   "reason": "frontage 100.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012074067",
+   "reason": "frontage 109.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012074663",
+   "reason": "frontage 133.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012076192",
+   "reason": "frontage 122.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012077697",
+   "reason": "frontage 94.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012078521",
+   "reason": "frontage 110.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012079348",
+   "reason": "frontage 133.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012079488",
+   "reason": "frontage 112.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012079524",
+   "reason": "frontage 104.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012079546",
+   "reason": "frontage 111.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012079698",
+   "reason": "frontage 108.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012080171",
+   "reason": "frontage 115.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012080315",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012080643",
+   "reason": "frontage 85.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012080992",
+   "reason": "frontage 136.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012081225",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012081851",
+   "reason": "frontage 132.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012082118",
+   "reason": "frontage 190.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012083411",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012083825",
+   "reason": "frontage 75.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012084074",
+   "reason": "frontage 92.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012084468",
+   "reason": "frontage 119.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012086214",
+   "reason": "frontage 125.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012086704",
+   "reason": "frontage 144.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012087173",
+   "reason": "frontage 161.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012087389",
+   "reason": "frontage 152.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012087596",
+   "reason": "frontage 65.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012087736",
+   "reason": "frontage 156.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012087752",
+   "reason": "frontage 90.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012089238",
+   "reason": "frontage 82.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012090370",
+   "reason": "frontage 151.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012090509",
+   "reason": "frontage 87.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012090997",
+   "reason": "frontage 116.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012091108",
+   "reason": "frontage 129.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012091496",
+   "reason": "frontage 134.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012091573",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012092032",
+   "reason": "frontage 139.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012096416",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012097121",
+   "reason": "frontage 70.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012062644",
+   "reason": "frontage 74.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012079667",
+   "reason": "frontage 89.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012083932",
+   "reason": "frontage 122.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012086087",
+   "reason": "frontage 81.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012099456",
+   "reason": "frontage 142.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012100041",
+   "reason": "frontage 106.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012101015",
+   "reason": "frontage 93.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012102050",
+   "reason": "frontage 95.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012102584",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012103015",
+   "reason": "frontage 179.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012103025",
+   "reason": "frontage 100.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012103130",
+   "reason": "frontage 130.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012103920",
+   "reason": "frontage 63.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012105201",
+   "reason": "frontage 121.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012105986",
+   "reason": "frontage 121.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012106908",
+   "reason": "frontage 134.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012107043",
+   "reason": "frontage 63.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012107201",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012107564",
+   "reason": "frontage 126.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012109556",
+   "reason": "frontage 99.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012109597",
+   "reason": "frontage 106.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012110642",
+   "reason": "frontage 144.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012112385",
+   "reason": "frontage 123.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012112478",
+   "reason": "frontage 143.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012112525",
+   "reason": "frontage 120.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012113799",
+   "reason": "frontage 179.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012114337",
+   "reason": "frontage 119.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012114768",
+   "reason": "frontage 125.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012115163",
+   "reason": "frontage 120.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012116726",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012117636",
+   "reason": "frontage 165.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012118556",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012119374",
+   "reason": "frontage 98.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012120163",
+   "reason": "frontage 118.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012120305",
+   "reason": "frontage 142.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012120687",
+   "reason": "frontage 61.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012121239",
+   "reason": "frontage 183.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012121962",
+   "reason": "frontage 74.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012122434",
+   "reason": "frontage 106.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012122662",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012122711",
+   "reason": "frontage 171.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012124644",
+   "reason": "frontage 96.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012126060",
+   "reason": "frontage 107.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012126272",
+   "reason": "frontage 65.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012127839",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012127932",
+   "reason": "frontage 128.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012129072",
+   "reason": "frontage 147.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012129760",
+   "reason": "frontage 167.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012130110",
+   "reason": "frontage 98.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012132037",
+   "reason": "frontage 113.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012132803",
+   "reason": "frontage 107.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012133193",
+   "reason": "frontage 172.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012110905",
+   "reason": "frontage 89.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012130868",
+   "reason": "frontage 85.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012133817",
+   "reason": "frontage 95.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012134894",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012135348",
+   "reason": "frontage 87.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012135417",
+   "reason": "frontage 138.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012136744",
+   "reason": "frontage 87.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012136905",
+   "reason": "frontage 118.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012137034",
+   "reason": "frontage 147.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012138348",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012138606",
+   "reason": "frontage 115.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012138938",
+   "reason": "frontage 87.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012139640",
+   "reason": "frontage 154.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012140589",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012141239",
+   "reason": "frontage 103.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012144707",
+   "reason": "frontage 153.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012146087",
+   "reason": "frontage 159.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012146680",
+   "reason": "frontage 67.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012146718",
+   "reason": "frontage 95.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012146833",
+   "reason": "frontage 62.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012149501",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012149559",
+   "reason": "frontage 60.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012151155",
+   "reason": "frontage 110.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012151909",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012155134",
+   "reason": "frontage 133.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012184416",
+   "reason": "frontage 122.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012187337",
+   "reason": "frontage 121.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012187642",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012188298",
+   "reason": "frontage 108.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012192883",
+   "reason": "frontage 43.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012198386",
+   "reason": "frontage 160.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012198491",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012198801",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012201938",
+   "reason": "frontage 162.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012202140",
+   "reason": "frontage 117.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012140238",
+   "reason": "frontage 67.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012149958",
+   "reason": "frontage 93.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012197508",
+   "reason": "frontage 110.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012205290",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012205291",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012205513",
+   "reason": "frontage 115.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012209871",
+   "reason": "frontage 78.4 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012210514",
+   "reason": "frontage 65.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012210515",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012214798",
+   "reason": "frontage 120.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012215654",
+   "reason": "frontage 123.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012216005",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217673",
+   "reason": "frontage 55.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217674",
+   "reason": "frontage 66.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217675",
+   "reason": "frontage 65.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217676",
+   "reason": "frontage 60.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217677",
+   "reason": "frontage 59.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217678",
+   "reason": "frontage 56.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217679",
+   "reason": "frontage 54.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217680",
+   "reason": "frontage 53.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012217896",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012221208",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012221211",
+   "reason": "frontage 113.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012223917",
+   "reason": "frontage 116.0 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012224251",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012225136",
+   "reason": "frontage 108.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012229158",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012229411",
+   "reason": "frontage 119.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012233444",
+   "reason": "frontage 129.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012234599",
+   "reason": "frontage 166.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012234600",
+   "reason": "frontage 164.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012234601",
+   "reason": "frontage 162.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012234602",
+   "reason": "frontage 161.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012234604",
+   "reason": "frontage 158.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012234612",
+   "reason": "frontage 165.7 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012237330",
+   "reason": "frontage 124.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012237936",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240949",
+   "reason": "frontage 86.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240950",
+   "reason": "frontage 141.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240951",
+   "reason": "frontage 167.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240952",
+   "reason": "frontage 154.6 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240953",
+   "reason": "frontage 121.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012204847",
+   "reason": "no frontage on Centrale Groothandelsmarkt: No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012210503",
+   "reason": "frontage 65.3 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240954",
+   "reason": "frontage 140.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240955",
+   "reason": "frontage 153.2 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240956",
+   "reason": "frontage 166.1 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240959",
+   "reason": "frontage 92.5 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012240958",
+   "reason": "frontage 173.9 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012241004",
+   "reason": "frontage 115.8 m from Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012201930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202276",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201619",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201922",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202277",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202278",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202596",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210505",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202381",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246513",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246515",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012201615",
+   "alongM": -67.29,
+   "widthM": 9.75,
+   "eavesM": 5.09,
+   "roofMaxM": 5.52,
+   "storeys3dbag": 0,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012204909",
+   "alongM": -57.65,
+   "widthM": 9.53,
+   "eavesM": 4.97,
+   "roofMaxM": 4.98,
+   "storeys3dbag": 0,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012201926",
+   "alongM": -48.13,
+   "widthM": 9.5,
+   "eavesM": 5.03,
+   "roofMaxM": 8.48,
+   "storeys3dbag": 0,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012188909",
+   "alongM": -38.63,
+   "widthM": 9.5,
+   "eavesM": 5,
+   "roofMaxM": 5.01,
+   "storeys3dbag": 0,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012185555",
+   "alongM": -29.13,
+   "widthM": 9.5,
+   "eavesM": 4.99,
+   "roofMaxM": 5,
+   "storeys3dbag": 0,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012201616",
+   "alongM": 0,
+   "widthM": 28.79,
+   "eavesM": 5.13,
+   "roofMaxM": 7.61,
+   "storeys3dbag": 0,
+   "builtYear": 1929,
+   "uncertainty": []
+  }
+ ]
+}

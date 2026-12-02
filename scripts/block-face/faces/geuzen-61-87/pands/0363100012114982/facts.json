@@ -1,0 +1,378 @@
+{
+ "schemaVersion": 1,
+ "pandId": "0363100012114982",
+ "source": {
+  "threeDBag": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012114982",
+  "fetchedAt": "2026-12-02",
+  "streets": "public/data/extracts/amsterdam/streets-routing.json"
+ },
+ "attributes": {
+  "b3_bag_bag_overlap": 0,
+  "b3_bouwlagen": 5,
+  "b3_dak_type": "horizontal",
+  "b3_extrusie": "standard",
+  "b3_h_dak_50p": 15.142999649047852,
+  "b3_h_dak_70p": 15.175999641418457,
+  "b3_h_dak_max": 15.37399959564209,
+  "b3_h_dak_min": 15.053999900817871,
+  "b3_h_maaiveld": 0.2639999985694885,
+  "b3_h_nok": null,
+  "b3_is_glas_dak": false,
+  "b3_kas_warenhuis": false,
+  "b3_kwaliteitsindicator": true,
+  "b3_mutatie_ahn3_ahn4": false,
+  "b3_mutatie_ahn4_ahn5": false,
+  "b3_n_nok": 0,
+  "b3_n_vlakken": 1,
+  "b3_nodata_fractie_ahn3": 0,
+  "b3_nodata_fractie_ahn4": 0,
+  "b3_nodata_fractie_ahn5": 0,
+  "b3_nodata_radius_ahn3": 0,
+  "b3_nodata_radius_ahn4": 0,
+  "b3_nodata_radius_ahn5": 0,
+  "b3_opp_buitenmuur": 342.75,
+  "b3_opp_dak_plat": 126.62,
+  "b3_opp_dak_schuin": 0,
+  "b3_opp_grond": 126.61,
+  "b3_opp_scheidingsmuur": 327.39,
+  "b3_puntdichtheid_ahn3": 13.596837997436523,
+  "b3_puntdichtheid_ahn4": 43.359683990478516,
+  "b3_puntdichtheid_ahn5": 14.316205978393555,
+  "b3_pw_bron": "ahn5",
+  "b3_pw_datum": 2023,
+  "b3_pw_onvoldoende": false,
+  "b3_pw_selectie_reden": "PREFERRED_AND_LATEST",
+  "b3_rmse_lod12": 0.11461004614830017,
+  "b3_rmse_lod13": 0.11461004614830017,
+  "b3_rmse_lod22": 0.11181986331939697,
+  "b3_t_run": 44,
+  "b3_val3dity_lod12": "[]",
+  "b3_val3dity_lod13": "[]",
+  "b3_val3dity_lod22": "[]",
+  "b3_volume_lod12": 1888.0709228515625,
+  "b3_volume_lod13": 1888.0709228515625,
+  "b3_volume_lod22": 1884.5400390625,
+  "begingeldigheid": "2023-09-15",
+  "documentdatum": "2023-09-15",
+  "documentnummer": "GV00007156_AC00AC",
+  "eindgeldigheid": null,
+  "eindregistratie": null,
+  "fid": 8258491,
+  "geconstateerd": false,
+  "identificatie": "NL.IMBAG.Pand.0363100012114982",
+  "oorspronkelijkbouwjaar": 1934,
+  "status": "Pand in gebruik",
+  "tijdstipeindregistratielv": null,
+  "tijdstipinactief": null,
+  "tijdstipinactieflv": null,
+  "tijdstipnietbaglv": null,
+  "tijdstipregistratie": "2023-09-15T18:29:47Z",
+  "tijdstipregistratielv": "2023-09-15T21:03:11Z",
+  "voorkomenidentificatie": 2
+ },
+ "bagFootprintRD": [
+  [
+   [
+    119390.5954375,
+    487376.8635
+   ],
+   [
+    119391.2174375,
+    487365.3695
+   ],
+   [
+    119402.2014375,
+    487365.9625
+   ],
+   [
+    119401.5794375,
+    487377.4555
+   ]
+  ]
+ ],
+ "surveyFootprintPolygonsRD": [
+  [
+   [
+    [
+     119391.2174375,
+     487365.3695
+    ],
+    [
+     119390.5954375,
+     487376.8635
+    ],
+    [
+     119401.5794375,
+     487377.4555
+    ],
+    [
+     119402.2014375,
+     487365.9625
+    ]
+   ]
+  ]
+ ],
+ "roofsRD": [
+  {
+   "surfaceId": "NL.IMBAG.Pand.0363100012114982-0:lod22:roof:5",
+   "vertices": [
+    [
+     119390.5954375,
+     487376.8635,
+     15.227001266479492
+    ],
+    [
+     119391.2174375,
+     487365.3695,
+     15.196001266479492
+    ],
+    [
+     119402.2014375,
+     487365.9625,
+     15.070001266479492
+    ],
+    [
+     119401.5794375,
+     487377.4555,
+     15.100001266479492
+    ]
+   ],
+   "ringsRD": [
+    [
+     [
+      119390.5954375,
+      487376.8635,
+      15.227001266479492
+     ],
+     [
+      119391.2174375,
+      487365.3695,
+      15.196001266479492
+     ],
+     [
+      119402.2014375,
+      487365.9625,
+      15.070001266479492
+     ],
+     [
+      119401.5794375,
+      487377.4555,
+      15.100001266479492
+     ]
+    ]
+   ],
+   "slopeDeg": 0.6761110647432391,
+   "areaM2": 126.61314010620117
+  }
+ ],
+ "heights": {
+  "groundNAP": 0.2639999985694885,
+  "roofMinM": 14.806001267910004,
+  "roofMaxM": 14.963001267910004,
+  "ridgeM": 15.109999597072601,
+  "dak50pM": 14.878999650478363,
+  "dak70pM": 14.911999642848969,
+  "storeys": 5,
+  "builtYear": 1934
+ },
+ "fronts": [
+  {
+   "street": "Geuzenstraat",
+   "endpointsRD": [
+    [
+     119402.2014375,
+     487365.9625
+    ],
+    [
+     119401.5794375,
+     487377.4555
+    ]
+   ],
+   "chainRD": [
+    [
+     119402.2014375,
+     487365.9625
+    ],
+    [
+     119401.5794375,
+     487377.4555
+    ]
+   ],
+   "widthM": 11.50981898202796,
+   "outwardNormalRD": [
+    0.998538727490357,
+    0.054040815148722186
+   ],
+   "streetDistanceM": 13.262229205067301,
+   "topProfile": [
+    {
+     "alongM": 0.11509818980202566,
+     "heightM": 14.806976718959838
+    },
+    {
+     "alongM": 0.3970887548611703,
+     "heightM": 14.807723944689904
+    },
+    {
+     "alongM": 0.6790793199203149,
+     "heightM": 14.808471170419974
+    },
+    {
+     "alongM": 0.9610698849794596,
+     "heightM": 14.809218396150042
+    },
+    {
+     "alongM": 1.2430604500386042,
+     "heightM": 14.809965621880108
+    },
+    {
+     "alongM": 1.5250510150977488,
+     "heightM": 14.810712847610176
+    },
+    {
+     "alongM": 1.8070415801568933,
+     "heightM": 14.811460073340243
+    },
+    {
+     "alongM": 2.089032145216038,
+     "heightM": 14.81220729907031
+    },
+    {
+     "alongM": 2.3710227102751826,
+     "heightM": 14.812954524800377
+    },
+    {
+     "alongM": 2.6530132753343274,
+     "heightM": 14.813701750530445
+    },
+    {
+     "alongM": 2.9350038403934717,
+     "heightM": 14.814448976260513
+    },
+    {
+     "alongM": 3.2169944054526165,
+     "heightM": 14.81519620199058
+    },
+    {
+     "alongM": 3.498984970511761,
+     "heightM": 14.815943427720647
+    },
+    {
+     "alongM": 3.7809755355709056,
+     "heightM": 14.816690653450715
+    },
+    {
+     "alongM": 4.06296610063005,
+     "heightM": 14.817437879180783
+    },
+    {
+     "alongM": 4.344956665689194,
+     "heightM": 14.818185104910851
+    },
+    {
+     "alongM": 4.626947230748339,
+     "heightM": 14.818932330640918
+    },
+    {
+     "alongM": 4.908937795807485,
+     "heightM": 14.819679556370986
+    },
+    {
+     "alongM": 5.190928360866629,
+     "heightM": 14.820426782101052
+    },
+    {
+     "alongM": 5.472918925925773,
+     "heightM": 14.82117400783112
+    },
+    {
+     "alongM": 5.7549094910430405,
+     "heightM": 14.821921233561305
+    },
+    {
+     "alongM": 6.036900056102185,
+     "heightM": 14.822668459291373
+    },
+    {
+     "alongM": 6.318890621161329,
+     "heightM": 14.82341568502144
+    },
+    {
+     "alongM": 6.600881186220474,
+     "heightM": 14.82416291075151
+    },
+    {
+     "alongM": 6.882871751279619,
+     "heightM": 14.824910136481575
+    },
+    {
+     "alongM": 7.164862316338764,
+     "heightM": 14.825657362211643
+    },
+    {
+     "alongM": 7.446852881397908,
+     "heightM": 14.826404587941711
+    },
+    {
+     "alongM": 7.728843446457053,
+     "heightM": 14.827151813671778
+    },
+    {
+     "alongM": 8.010834011516197,
+     "heightM": 14.827899039401846
+    },
+    {
+     "alongM": 8.292824576575342,
+     "heightM": 14.828646265131912
+    },
+    {
+     "alongM": 8.574815141634486,
+     "heightM": 14.82939349086198
+    },
+    {
+     "alongM": 8.856805706693631,
+     "heightM": 14.830140716592048
+    },
+    {
+     "alongM": 9.138796271752776,
+     "heightM": 14.830887942322114
+    },
+    {
+     "alongM": 9.42078683681192,
+     "heightM": 14.831635168052182
+    },
+    {
+     "alongM": 9.702777401871066,
+     "heightM": 14.83238239378225
+    },
+    {
+     "alongM": 9.98476796693021,
+     "heightM": 14.833129619512318
+    },
+    {
+     "alongM": 10.266758531989355,
+     "heightM": 14.833876845242386
+    },
+    {
+     "alongM": 10.5487490970485,
+     "heightM": 14.834624070972453
+    },
+    {
+     "alongM": 10.830739662107645,
+     "heightM": 14.83537129670252
+    },
+    {
+     "alongM": 11.112730227166788,
+     "heightM": 14.836118522432587
+    },
+    {
+     "alongM": 11.394720792225932,
+     "heightM": 14.836865748162655
+    }
+   ],
+   "eavesM": 14.809965621880108,
+   "topM": 14.836865748162655,
+   "uncertainty": []
+  }
+ ]
+}

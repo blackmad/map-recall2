@@ -1,0 +1,289 @@
+{
+ "street": "Eerste Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165334",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000544378"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4264237400,
+     "lngLat": [
+      4.874841,
+      52.3629412
+     ],
+     "tags": {
+      "name": "Black Bikes",
+      "service:bicycle:rental": "yes",
+      "shop": "bicycle",
+      "website": "https://black-bikes.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158585",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011290836"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2423888963,
+     "lngLat": [
+      4.8748259,
+      52.362993
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "92",
+      "addr:postcode": "1054BX",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "check_date": "2025-08-25",
+      "name": "Volendammer Vishandel Smit",
+      "opening_hours": "Mo-Fr 08:30-18:00; Sa 08:00-16:30",
+      "shop": "seafood",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012235938",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 90-H",
+     "use": "kantoorfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000544369"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2423888954,
+     "lngLat": [
+      4.874784,
+      52.3630541
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90",
+      "addr:postcode": "1054BX",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "check_date": "2026-07-14",
+      "name": "Serge",
+      "shop": "butcher"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236373",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 88-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001043953"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2423888957,
+     "lngLat": [
+      4.8747344,
+      52.3630876
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88",
+      "addr:postcode": "1054BX",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "name": "Het Zwarte Fietsenplan",
+      "opening_hours": "Mo-Fr 08:30-18:30; Sa,Su 09:00-18:00",
+      "service:bicycle:pump": "yes",
+      "service:bicycle:rental": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "shop": "bicycle",
+      "website": "https://www.hetzwartefietsenplan.com/content/71-oud-west",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161941",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 86-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000544362"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12633116465,
+     "lngLat": [
+      4.8747436,
+      52.3631406
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "un.common",
+      "opening_hours": "Mo,We-Fr 07:30-15:00, Sa,Su 08:30-15:00, Th-Sa 17:00-23:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236212",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 84-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000544358"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1811018170,
+     "lngLat": [
+      4.87469,
+      52.363192
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2025-08-25",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "no",
+      "name": "Constantijn",
+      "outdoor_seating": "no",
+      "takeaway": "only",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162951",
+   "addresses": [
+    "Eerste Constantijn Huygensstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 82-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000544354"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497286512,
+     "lngLat": [
+      4.874655,
+      52.3632404
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-08-25",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "De Koffie Salon",
+      "opening_hours": "PH,Mo-Su 07:00-19:00",
+      "outdoor_seating": "yes",
+      "website": "https://www.dekoffiesalon.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105606383,
+     "lngLat": [
+      4.8746283,
+      52.3632966
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  }
+ ]
+}

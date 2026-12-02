@@ -1,0 +1,502 @@
+{
+ "street": "Eerste Boerhaavestraat",
+ "seed": "0363100012079509",
+ "members": [
+  "0363100012079509",
+  "0363100012066791",
+  "0363100012128865",
+  "0363100012061854",
+  "0363100012247344"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012152525 26.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012241772 22.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064740",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012195326"
+  },
+  {
+   "pandId": "0363100012067200",
+   "reason": "frontage 79.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012068146",
+   "reason": "frontage 87.4 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012074837",
+   "reason": "frontage 46.5 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012078790",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012236558"
+  },
+  {
+   "pandId": "0363100012080744",
+   "reason": "frontage 37.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012081040",
+   "reason": "frontage 84.7 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012081534",
+   "reason": "frontage 35.1 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012084268",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012075650"
+  },
+  {
+   "pandId": "0363100012091132",
+   "reason": "frontage 40.6 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012091537",
+   "reason": "frontage 36.7 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012096237",
+   "reason": "frontage 45.5 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012104938",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012075650"
+  },
+  {
+   "pandId": "0363100012107373",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012152525"
+  },
+  {
+   "pandId": "0363100012110024",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012078790"
+  },
+  {
+   "pandId": "0363100012110120",
+   "reason": "frontage 79.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012116374",
+   "reason": "frontage 32.6 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012117635",
+   "reason": "frontage 49.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012119799",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012079509"
+  },
+  {
+   "pandId": "0363100012122901",
+   "reason": "frontage 94.8 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012126618",
+   "reason": "frontage 84.7 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012127170",
+   "reason": "frontage 47.7 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012129661",
+   "reason": "frontage 94.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012132605",
+   "reason": "frontage 54.4 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012137739",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012075650"
+  },
+  {
+   "pandId": "0363100012149402",
+   "reason": "frontage 55.1 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012151856",
+   "reason": "frontage 79.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012152538",
+   "reason": "frontage 64.8 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012153170",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012161139"
+  },
+  {
+   "pandId": "0363100012153226",
+   "reason": "frontage 50.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012153929",
+   "reason": "frontage 41.1 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012153964",
+   "reason": "frontage 79.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012154252",
+   "reason": "frontage 71.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012155314",
+   "reason": "frontage 41.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012155714",
+   "reason": "frontage 78.0 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012155765",
+   "reason": "frontage 55.1 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012156869",
+   "reason": "frontage 53.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012156895",
+   "reason": "frontage 75.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012157473",
+   "reason": "frontage 31.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012157849",
+   "reason": "frontage 80.4 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012157881",
+   "reason": "frontage 40.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012157988",
+   "reason": "frontage 38.0 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012158061",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012161295"
+  },
+  {
+   "pandId": "0363100012158093",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012153170"
+  },
+  {
+   "pandId": "0363100012158326",
+   "reason": "frontage 49.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012158789",
+   "reason": "frontage 63.8 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012158793",
+   "reason": "frontage 44.7 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012158835",
+   "reason": "frontage 51.5 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012159825",
+   "reason": "frontage 43.7 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012159917",
+   "reason": "frontage 60.6 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012161139",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012164824"
+  },
+  {
+   "pandId": "0363100012161361",
+   "reason": "frontage 79.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012161679",
+   "reason": "frontage 67.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012161710",
+   "reason": "frontage 60.5 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012162016",
+   "reason": "frontage 79.0 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012162503",
+   "reason": "frontage 79.1 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012162977",
+   "reason": "frontage 59.1 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012163000",
+   "reason": "frontage 73.8 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012164018",
+   "reason": "frontage 52.4 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012164655",
+   "reason": "frontage 45.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012164716",
+   "reason": "frontage 40.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012164824",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012165668"
+  },
+  {
+   "pandId": "0363100012164908",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012107373"
+  },
+  {
+   "pandId": "0363100012165714",
+   "reason": "frontage 34.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012165805",
+   "reason": "frontage 45.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012165937",
+   "reason": "frontage 34.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012166169",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012161295"
+  },
+  {
+   "pandId": "0363100012166759",
+   "reason": "frontage 80.5 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012195325",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012195326"
+  },
+  {
+   "pandId": "0363100012203310",
+   "reason": "frontage 62.0 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012206245",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012167184"
+  },
+  {
+   "pandId": "0363100012207605",
+   "reason": "frontage 58.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012209179",
+   "reason": "frontage 31.0 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012209505",
+   "reason": "frontage 35.2 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012226418",
+   "reason": "frontage 58.4 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012231464",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012159916"
+  },
+  {
+   "pandId": "0363100012236098",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012152308"
+  },
+  {
+   "pandId": "0363100012236511",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012161295"
+  },
+  {
+   "pandId": "0363100012236727",
+   "reason": "frontage 79.4 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012236818",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012079509"
+  },
+  {
+   "pandId": "0363100012237069",
+   "reason": "frontage 79.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012237127",
+   "reason": "frontage 65.8 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012241088",
+   "reason": "frontage 51.8 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012241766",
+   "reason": "sightline to Eerste Boerhaavestraat crosses 0363100012247344"
+  },
+  {
+   "pandId": "0363100012241767",
+   "reason": "frontage 31.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012241768",
+   "reason": "frontage 38.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012241769",
+   "reason": "frontage 45.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012241770",
+   "reason": "frontage 52.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012241771",
+   "reason": "frontage 59.9 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012246127",
+   "reason": "frontage 58.3 m from Eerste Boerhaavestraat"
+  },
+  {
+   "pandId": "0363100012075650",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116088",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143801",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152308",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152411",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152835",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164889",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167184",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012195326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236129",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236229",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236558",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012079509",
+   "alongM": 0,
+   "widthM": 9.07,
+   "eavesM": 14.47,
+   "roofMaxM": 16.63,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012066791",
+   "alongM": 7.93,
+   "widthM": 6.75,
+   "eavesM": 13.94,
+   "roofMaxM": 17.63,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012128865",
+   "alongM": 14.01,
+   "widthM": 5.42,
+   "eavesM": 13.62,
+   "roofMaxM": 16.55,
+   "storeys3dbag": 5,
+   "builtYear": 2004,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012061854",
+   "alongM": 19.72,
+   "widthM": 6,
+   "eavesM": 13.58,
+   "roofMaxM": 16.46,
+   "storeys3dbag": 5,
+   "builtYear": 2004,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012247344",
+   "alongM": 43.93,
+   "widthM": 42.47,
+   "eavesM": 16.28,
+   "roofMaxM": 17.23,
+   "storeys3dbag": 5,
+   "builtYear": 2017,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

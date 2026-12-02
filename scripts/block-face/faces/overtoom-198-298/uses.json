@@ -1,0 +1,407 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237036",
+   "addresses": [
+    "Overtoom 230",
+    "Overtoom 232",
+    "Overtoom 238"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 230-H",
+     "use": "winkelfunctie",
+     "areaM2": 528,
+     "bagId": "0363010000768876"
+    },
+    {
+     "address": "Overtoom 232-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000986048"
+    },
+    {
+     "address": "Overtoom 238-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087751"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235886",
+   "addresses": [
+    "Overtoom 226",
+    "Overtoom 228"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 226-H",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000768864"
+    },
+    {
+     "address": "Overtoom 228-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001005496"
+    },
+    {
+     "address": "Overtoom 226-3",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012163054"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136399",
+   "addresses": [
+    "Overtoom 224",
+    "Overtoom 224A",
+    "Overtoom 224B",
+    "Overtoom 224C",
+    "Overtoom 224D",
+    "Overtoom 224E",
+    "Overtoom 224F",
+    "Overtoom 224G",
+    "Overtoom 224H",
+    "Overtoom 224J",
+    "Overtoom 224K",
+    "Overtoom 224L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 224",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000768851"
+    },
+    {
+     "address": "Overtoom 224A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012628"
+    },
+    {
+     "address": "Overtoom 224B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012629"
+    },
+    {
+     "address": "Overtoom 224C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012630"
+    },
+    {
+     "address": "Overtoom 224D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012631"
+    },
+    {
+     "address": "Overtoom 224E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012632"
+    },
+    {
+     "address": "Overtoom 224F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012633"
+    },
+    {
+     "address": "Overtoom 224G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012634"
+    },
+    {
+     "address": "Overtoom 224H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012635"
+    },
+    {
+     "address": "Overtoom 224J",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012636"
+    },
+    {
+     "address": "Overtoom 224K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012637"
+    },
+    {
+     "address": "Overtoom 224L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012638"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161374",
+   "addresses": [
+    "Overtoom 222"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 222-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000768840"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156618",
+   "addresses": [
+    "Overtoom 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 220-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000768834"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165145",
+   "addresses": [
+    "Overtoom 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 218-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000768828"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156406",
+   "addresses": [
+    "Overtoom 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 216-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010011117137"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152553",
+   "addresses": [
+    "Overtoom 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 214-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000768813"
+    },
+    {
+     "address": "Overtoom 214-O",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000768814"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155518",
+   "addresses": [
+    "Overtoom 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 212-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000768806"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156957",
+   "addresses": [
+    "Overtoom 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 210-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000768800"
+    },
+    {
+     "address": "Overtoom 210-H",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010012582702"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113945",
+   "addresses": [
+    "Overtoom 208"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 208-H",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000949341"
+    },
+    {
+     "address": "Overtoom 208-H",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010012582698"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152352",
+   "addresses": [
+    "Overtoom 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 206-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000768789"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158016",
+   "addresses": [
+    "Overtoom 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 204-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000768779"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155869",
+   "addresses": [
+    "Overtoom 202"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 202-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012075428"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062324",
+   "addresses": [
+    "Overtoom 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 200-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000768769"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159386",
+   "addresses": [
+    "Overtoom 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 198",
+     "use": "woonfunctie",
+     "areaM2": 281,
+     "bagId": "0363010000768768"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4710853136,
+     "lngLat": [
+      4.8719696,
+      52.3619711
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  }
+ ]
+}

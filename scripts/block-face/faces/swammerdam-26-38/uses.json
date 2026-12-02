@@ -1,0 +1,179 @@
+{
+ "street": "Swammerdamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012149402",
+   "addresses": [
+    "Swammerdamstraat 38",
+    "Swammerdamstraat 38A",
+    "Swammerdamstraat 38B",
+    "Swammerdamstraat 38C",
+    "Swammerdamstraat 38D",
+    "Swammerdamstraat 38E",
+    "Swammerdamstraat 38F",
+    "Swammerdamstraat 38G",
+    "Swammerdamstraat 38H",
+    "Swammerdamstraat 38K",
+    "Swammerdamstraat 38L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 38-H",
+     "use": "kantoorfunctie",
+     "areaM2": 443,
+     "bagId": "0363010000824522"
+    },
+    {
+     "address": "Swammerdamstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012101781"
+    },
+    {
+     "address": "Swammerdamstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010012101782"
+    },
+    {
+     "address": "Swammerdamstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012101783"
+    },
+    {
+     "address": "Swammerdamstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012101784"
+    },
+    {
+     "address": "Swammerdamstraat 38E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012101785"
+    },
+    {
+     "address": "Swammerdamstraat 38F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012101786"
+    },
+    {
+     "address": "Swammerdamstraat 38G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012101787"
+    },
+    {
+     "address": "Swammerdamstraat 38H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012101788"
+    },
+    {
+     "address": "Swammerdamstraat 38K",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010012101789"
+    },
+    {
+     "address": "Swammerdamstraat 38L",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012101790"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153226",
+   "addresses": [
+    "Swammerdamstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 36-O",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010003684701"
+    },
+    {
+     "address": "Swammerdamstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003684702"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165805",
+   "addresses": [
+    "Swammerdamstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000824513"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164716",
+   "addresses": [
+    "Swammerdamstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000824507"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236098",
+   "addresses": [
+    "Swammerdamstraat 26",
+    "Swammerdamstraat 28",
+    "Swammerdamstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001013002"
+    },
+    {
+     "address": "Swammerdamstraat 26-H",
+     "use": "kantoorfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001023300"
+    },
+    {
+     "address": "Swammerdamstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000994414"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

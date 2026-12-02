@@ -1,0 +1,131 @@
+{
+ "street": "Polonceau-kade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237241",
+   "addresses": [
+    "Polonceau-kade 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polonceau-kade 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 227,
+     "bagId": "0363010000992766"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235989",
+   "addresses": [
+    "Polonceau-kade 5",
+    "Polonceau-kade 6",
+    "Polonceau-kade 7",
+    "Polonceau-kade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polonceau-kade 5",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000992763"
+    },
+    {
+     "address": "Polonceau-kade 6",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000992764"
+    },
+    {
+     "address": "Polonceau-kade 7",
+     "use": "industriefunctie",
+     "areaM2": 2002,
+     "bagId": "0363010000992765"
+    },
+    {
+     "address": "Pazzanistraat 5",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000992781"
+    },
+    {
+     "address": "Polonceau-kade 8",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001018059"
+    },
+    {
+     "address": "Pazzanistraat 15",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001018068"
+    },
+    {
+     "address": "Polonceau-kade 5",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 3205,
+     "bagId": "0363010003695365"
+    },
+    {
+     "address": "Pazzanistraat 15",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 1748,
+     "bagId": "0363010012572528"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2079965410,
+     "lngLat": [
+      4.8735482,
+      52.386148
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "amenity": "theatre",
+      "name": "De Krakeling",
+      "source": "BAG",
+      "source:date": "2023-01-13",
+      "website": "https://krakeling.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q17291570",
+      "wikimedia_commons": "Category:De Krakeling"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11271370044,
+     "lngLat": [
+      4.873556,
+      52.3861229
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "amenity": "arts_centre",
+      "name": "De Krakeling"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

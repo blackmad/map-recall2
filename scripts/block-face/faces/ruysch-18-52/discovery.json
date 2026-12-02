@@ -1,0 +1,1392 @@
+{
+ "street": "Ruyschstraat",
+ "seed": "0363100012157324",
+ "members": [
+  "0363100012159381",
+  "0363100012160422",
+  "0363100012166075",
+  "0363100012159089",
+  "0363100012162457",
+  "0363100012162657",
+  "0363100012162376",
+  "0363100012100361",
+  "0363100012157622",
+  "0363100012236019",
+  "0363100012155499",
+  "0363100012160770",
+  "0363100012161976",
+  "0363100012127230",
+  "0363100012157769",
+  "0363100012158507",
+  "0363100012157324"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012064686 72.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012157324 (face continues: 076739)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061854",
+   "reason": "frontage 141.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012063882",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012064223",
+   "reason": "frontage 88.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012064740",
+   "reason": "frontage 74.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012066244",
+   "reason": "frontage 107.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012066791",
+   "reason": "frontage 142.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012066899",
+   "reason": "frontage 102.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012067200",
+   "reason": "frontage 43.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012067428",
+   "reason": "frontage 118.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012068956",
+   "reason": "sightline to Ruyschstraat crosses 0363100012157675"
+  },
+  {
+   "pandId": "0363100012074118",
+   "reason": "frontage 139.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012074837",
+   "reason": "frontage 187.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012075650",
+   "reason": "frontage 122.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012076514",
+   "reason": "frontage 38.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012077895",
+   "reason": "frontage 41.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012078670",
+   "reason": "frontage 102.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012078790",
+   "reason": "frontage 110.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012078936",
+   "reason": "frontage 38.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012079509",
+   "reason": "frontage 143.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012079691",
+   "reason": "frontage 68.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012079728",
+   "reason": "frontage 60.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012080744",
+   "reason": "frontage 93.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012081534",
+   "reason": "frontage 172.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012084268",
+   "reason": "frontage 116.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012085232",
+   "reason": "frontage 35.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012091537",
+   "reason": "frontage 94.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012092631",
+   "reason": "frontage 87.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012092761",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012093163",
+   "reason": "frontage 42.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012093813",
+   "reason": "frontage 97.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012095804",
+   "reason": "frontage 133.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012096237",
+   "reason": "frontage 85.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012098411",
+   "reason": "sightline to Ruyschstraat crosses 0363100012104007"
+  },
+  {
+   "pandId": "0363100012098885",
+   "reason": "frontage 104.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012099939",
+   "reason": "frontage 104.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012067300",
+   "reason": "frontage 161.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012070288",
+   "reason": "frontage 217.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012090510",
+   "reason": "frontage 220.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012101108",
+   "reason": "frontage 239.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012101665",
+   "reason": "frontage 79.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012104938",
+   "reason": "frontage 110.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012106090",
+   "reason": "frontage 31.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012107063",
+   "reason": "frontage 66.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012107253",
+   "reason": "no frontage on Ruyschstraat: No footprint edge faces Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012107373",
+   "reason": "frontage 153.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012110024",
+   "reason": "frontage 104.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012110120",
+   "reason": "frontage 43.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012111285",
+   "reason": "frontage 39.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012111748",
+   "reason": "frontage 107.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012114602",
+   "reason": "frontage 102.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012114742",
+   "reason": "frontage 42.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012115822",
+   "reason": "frontage 41.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012116088",
+   "reason": "frontage 73.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012116374",
+   "reason": "frontage 99.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012117635",
+   "reason": "frontage 80.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012118749",
+   "reason": "frontage 68.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012119799",
+   "reason": "frontage 161.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012123169",
+   "reason": "frontage 41.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012125123",
+   "reason": "frontage 41.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012125226",
+   "reason": "frontage 43.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012126618",
+   "reason": "frontage 46.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012127170",
+   "reason": "frontage 64.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012128865",
+   "reason": "frontage 142.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012129127",
+   "reason": "frontage 149.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012130654",
+   "reason": "frontage 36.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012132605",
+   "reason": "frontage 67.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012132728",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012133227",
+   "reason": "frontage 36.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012137739",
+   "reason": "frontage 98.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012140373",
+   "reason": "frontage 104.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012143521",
+   "reason": "frontage 65.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012143743",
+   "reason": "frontage 90.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012143801",
+   "reason": "frontage 105.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012145925",
+   "reason": "frontage 66.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012146721",
+   "reason": "frontage 49.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012149402",
+   "reason": "frontage 71.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012150775",
+   "reason": "sightline to Ruyschstraat crosses 0363100012104007"
+  },
+  {
+   "pandId": "0363100012150951",
+   "reason": "frontage 102.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012151856",
+   "reason": "frontage 44.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012152308",
+   "reason": "frontage 120.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012152411",
+   "reason": "frontage 120.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012152525",
+   "reason": "frontage 145.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012152636",
+   "reason": "frontage 68.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012152835",
+   "reason": "frontage 123.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012152945",
+   "reason": "sightline to Ruyschstraat crosses 0363100012236041"
+  },
+  {
+   "pandId": "0363100012152991",
+   "reason": "sightline to Ruyschstraat crosses 0363100012117484"
+  },
+  {
+   "pandId": "0363100012153092",
+   "reason": "frontage 40.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153170",
+   "reason": "frontage 113.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153174",
+   "reason": "sightline to Ruyschstraat crosses 0363100012076739"
+  },
+  {
+   "pandId": "0363100012153175",
+   "reason": "sightline to Ruyschstraat crosses 0363100012076739"
+  },
+  {
+   "pandId": "0363100012153226",
+   "reason": "frontage 83.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153325",
+   "reason": "frontage 49.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153446",
+   "reason": "frontage 30.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153579",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153766",
+   "reason": "frontage 86.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153929",
+   "reason": "frontage 89.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153964",
+   "reason": "frontage 44.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012154249",
+   "reason": "frontage 68.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012154303",
+   "reason": "frontage 35.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012155314",
+   "reason": "frontage 93.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012155375",
+   "reason": "frontage 51.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012155643",
+   "reason": "frontage 55.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012155650",
+   "reason": "sightline to Ruyschstraat crosses 0363100012237349"
+  },
+  {
+   "pandId": "0363100012155765",
+   "reason": "frontage 76.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012155923",
+   "reason": "frontage 68.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156084",
+   "reason": "frontage 133.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156180",
+   "reason": "frontage 94.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156181",
+   "reason": "frontage 90.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156190",
+   "reason": "frontage 66.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156269",
+   "reason": "frontage 57.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156341",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156394",
+   "reason": "frontage 102.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156395",
+   "reason": "frontage 146.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156541",
+   "reason": "frontage 68.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156611",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156869",
+   "reason": "frontage 194.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156874",
+   "reason": "frontage 73.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012156895",
+   "reason": "frontage 58.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157057",
+   "reason": "frontage 68.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157281",
+   "reason": "frontage 82.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157317",
+   "reason": "frontage 66.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157385",
+   "reason": "frontage 67.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157473",
+   "reason": "frontage 170.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157499",
+   "reason": "frontage 67.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012153192",
+   "reason": "frontage 128.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012155121",
+   "reason": "frontage 223.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157711",
+   "reason": "frontage 68.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157849",
+   "reason": "frontage 53.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157881",
+   "reason": "frontage 181.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012157988",
+   "reason": "frontage 176.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158061",
+   "reason": "frontage 169.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158093",
+   "reason": "frontage 106.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158254",
+   "reason": "frontage 56.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158326",
+   "reason": "frontage 82.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158420",
+   "reason": "frontage 69.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158582",
+   "reason": "frontage 128.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158586",
+   "reason": "frontage 67.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158753",
+   "reason": "frontage 85.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158773",
+   "reason": "frontage 101.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158789",
+   "reason": "frontage 72.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158793",
+   "reason": "frontage 183.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012158872",
+   "reason": "frontage 68.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012159574",
+   "reason": "frontage 133.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012159746",
+   "reason": "frontage 108.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012159825",
+   "reason": "frontage 87.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012159916",
+   "reason": "frontage 123.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012159917",
+   "reason": "frontage 71.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012159983",
+   "reason": "frontage 69.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160005",
+   "reason": "frontage 68.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160061",
+   "reason": "frontage 40.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160164",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160270",
+   "reason": "frontage 37.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160348",
+   "reason": "frontage 147.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160785",
+   "reason": "frontage 99.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160786",
+   "reason": "frontage 104.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160848",
+   "reason": "frontage 37.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012160950",
+   "reason": "frontage 146.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161139",
+   "reason": "frontage 119.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161295",
+   "reason": "frontage 148.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161357",
+   "reason": "sightline to Ruyschstraat crosses 0363100012159381"
+  },
+  {
+   "pandId": "0363100012161361",
+   "reason": "frontage 41.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161394",
+   "reason": "frontage 35.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161710",
+   "reason": "frontage 201.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161753",
+   "reason": "frontage 36.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161871",
+   "reason": "frontage 34.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012161998",
+   "reason": "frontage 52.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162016",
+   "reason": "frontage 52.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162213",
+   "reason": "frontage 68.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162238",
+   "reason": "frontage 92.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162242",
+   "reason": "frontage 92.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162326",
+   "reason": "frontage 121.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162503",
+   "reason": "frontage 41.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162640",
+   "reason": "frontage 68.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162662",
+   "reason": "frontage 103.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162679",
+   "reason": "sightline to Ruyschstraat crosses 0363100012117484"
+  },
+  {
+   "pandId": "0363100012162884",
+   "reason": "frontage 67.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012162896",
+   "reason": "frontage 68.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012163568",
+   "reason": "frontage 67.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012163732",
+   "reason": "frontage 40.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012163746",
+   "reason": "frontage 66.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164199",
+   "reason": "sightline to Ruyschstraat crosses 0363100012159381"
+  },
+  {
+   "pandId": "0363100012164233",
+   "reason": "frontage 69.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164320",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164445",
+   "reason": "frontage 91.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164447",
+   "reason": "frontage 131.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164488",
+   "reason": "frontage 104.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164538",
+   "reason": "frontage 114.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164676",
+   "reason": "sightline to Ruyschstraat crosses 0363100012117484"
+  },
+  {
+   "pandId": "0363100012164677",
+   "reason": "sightline to Ruyschstraat crosses 0363100012117484"
+  },
+  {
+   "pandId": "0363100012164694",
+   "reason": "frontage 77.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164716",
+   "reason": "frontage 93.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164824",
+   "reason": "frontage 125.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164889",
+   "reason": "frontage 115.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012164908",
+   "reason": "frontage 164.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165156",
+   "reason": "frontage 133.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165173",
+   "reason": "no frontage on Ruyschstraat: No footprint edge faces Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165244",
+   "reason": "sightline to Ruyschstraat crosses 0363100012159381"
+  },
+  {
+   "pandId": "0363100012165361",
+   "reason": "frontage 42.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165506",
+   "reason": "frontage 102.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165512",
+   "reason": "frontage 87.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165573",
+   "reason": "sightline to Ruyschstraat crosses 0363100012159377"
+  },
+  {
+   "pandId": "0363100012165668",
+   "reason": "frontage 131.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165706",
+   "reason": "frontage 36.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165714",
+   "reason": "frontage 175.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165805",
+   "reason": "frontage 88.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165910",
+   "reason": "frontage 41.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165918",
+   "reason": "frontage 68.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012165937",
+   "reason": "frontage 99.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166169",
+   "reason": "frontage 162.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166324",
+   "reason": "frontage 79.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166325",
+   "reason": "frontage 69.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166455",
+   "reason": "frontage 66.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166470",
+   "reason": "frontage 69.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166518",
+   "reason": "frontage 68.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166893",
+   "reason": "frontage 53.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012166931",
+   "reason": "frontage 40.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012167044",
+   "reason": "no frontage on Ruyschstraat: No footprint edge faces Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012167184",
+   "reason": "frontage 121.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012167335",
+   "reason": "frontage 133.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012193082",
+   "reason": "frontage 147.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012193257",
+   "reason": "frontage 84.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012194834",
+   "reason": "frontage 97.6 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012195325",
+   "reason": "frontage 95.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012195326",
+   "reason": "frontage 116.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012203310",
+   "reason": "frontage 67.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012204875",
+   "reason": "frontage 97.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012206009",
+   "reason": "frontage 97.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012206245",
+   "reason": "frontage 117.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012207605",
+   "reason": "frontage 70.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012209179",
+   "reason": "frontage 170.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012209505",
+   "reason": "frontage 102.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012210110",
+   "reason": "sightline to Ruyschstraat crosses 0363100012098315"
+  },
+  {
+   "pandId": "0363100012210958",
+   "reason": "frontage 72.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012215469",
+   "reason": "sightline to Ruyschstraat crosses 0363100012158358"
+  },
+  {
+   "pandId": "0363100012222580",
+   "reason": "frontage 106.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012228609",
+   "reason": "frontage 96.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012229460",
+   "reason": "frontage 91.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012230428",
+   "reason": "frontage 84.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012231464",
+   "reason": "frontage 116.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012233603",
+   "reason": "frontage 87.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236021",
+   "reason": "frontage 147.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236041",
+   "reason": "no frontage on Ruyschstraat: No footprint edge faces Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236098",
+   "reason": "frontage 98.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236129",
+   "reason": "frontage 120.4 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236175",
+   "reason": "no frontage on Ruyschstraat: No footprint edge faces Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236182",
+   "reason": "frontage 101.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236229",
+   "reason": "frontage 120.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236298",
+   "reason": "sightline to Ruyschstraat crosses 0363100012159377"
+  },
+  {
+   "pandId": "0363100012236444",
+   "reason": "frontage 116.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236511",
+   "reason": "frontage 155.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236530",
+   "reason": "frontage 30.5 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236558",
+   "reason": "frontage 115.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236626",
+   "reason": "frontage 102.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236708",
+   "reason": "sightline to Ruyschstraat crosses 0363100012236041"
+  },
+  {
+   "pandId": "0363100012236727",
+   "reason": "sightline to Ruyschstraat crosses 0363100012082560"
+  },
+  {
+   "pandId": "0363100012236800",
+   "reason": "frontage 122.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012236818",
+   "reason": "frontage 151.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012237007",
+   "reason": "frontage 30.3 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012237069",
+   "reason": "frontage 37.0 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012237348",
+   "reason": "frontage 98.8 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012237393",
+   "reason": "frontage 83.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012240319",
+   "reason": "frontage 70.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012241549",
+   "reason": "frontage 88.7 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012241766",
+   "reason": "frontage 158.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012241772",
+   "reason": "frontage 148.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012247344",
+   "reason": "frontage 140.2 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012252179",
+   "reason": "frontage 49.1 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012252826",
+   "reason": "sightline to Ruyschstraat crosses 0363100012082560"
+  },
+  {
+   "pandId": "0363100012237302",
+   "reason": "frontage 136.9 m from Ruyschstraat"
+  },
+  {
+   "pandId": "0363100012063049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012063370",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079694",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082560",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083461",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097877",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136324",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153091",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154149",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155729",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157675",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158358",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159377",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159554",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162323",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162902",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163592",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237349",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012159381",
+   "alongM": -100.15,
+   "widthM": 5.37,
+   "eavesM": 14.36,
+   "roofMaxM": 16.85,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160422",
+   "alongM": -94.01,
+   "widthM": 6.9,
+   "eavesM": 14,
+   "roofMaxM": 16.28,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166075",
+   "alongM": -87.42,
+   "widthM": 6.28,
+   "eavesM": 16.25,
+   "roofMaxM": 16.31,
+   "storeys3dbag": 5,
+   "builtYear": 1893,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159089",
+   "alongM": -81.17,
+   "widthM": 6.24,
+   "eavesM": 12.91,
+   "roofMaxM": 16.08,
+   "storeys3dbag": 4,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162457",
+   "alongM": -74.93,
+   "widthM": 6.24,
+   "eavesM": 12.8,
+   "roofMaxM": 16.04,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162657",
+   "alongM": -68.66,
+   "widthM": 6.29,
+   "eavesM": 13.42,
+   "roofMaxM": 17.66,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162376",
+   "alongM": -62.37,
+   "widthM": 6.29,
+   "eavesM": 13.59,
+   "roofMaxM": 17.15,
+   "storeys3dbag": 4,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100361",
+   "alongM": -56.72,
+   "widthM": 5.02,
+   "eavesM": 15.45,
+   "roofMaxM": 18.57,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157622",
+   "alongM": -51.69,
+   "widthM": 5.03,
+   "eavesM": 15.42,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236019",
+   "alongM": -44.15,
+   "widthM": 10.05,
+   "eavesM": 15.4,
+   "roofMaxM": 16.05,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155499",
+   "alongM": -36.6,
+   "widthM": 5.04,
+   "eavesM": 15.56,
+   "roofMaxM": 15.74,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160770",
+   "alongM": -30.98,
+   "widthM": 6.2,
+   "eavesM": 15.49,
+   "roofMaxM": 15.94,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161976",
+   "alongM": -24.75,
+   "widthM": 6.25,
+   "eavesM": 12.74,
+   "roofMaxM": 16.07,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127230",
+   "alongM": -18.48,
+   "widthM": 6.3,
+   "eavesM": 12.86,
+   "roofMaxM": 16.92,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157769",
+   "alongM": -12.26,
+   "widthM": 6.13,
+   "eavesM": 15.81,
+   "roofMaxM": 16.26,
+   "storeys3dbag": 5,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158507",
+   "alongM": -6.13,
+   "widthM": 6.13,
+   "eavesM": 12.53,
+   "roofMaxM": 15.42,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157324",
+   "alongM": 0,
+   "widthM": 6.13,
+   "eavesM": 12.16,
+   "roofMaxM": 17.56,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  }
+ ]
+}

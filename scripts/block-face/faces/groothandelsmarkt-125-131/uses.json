@@ -1,0 +1,110 @@
+{
+ "street": "Centrale Groothandelsmarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012201615",
+   "addresses": [
+    "Centrale Groothandelsmarkt 127",
+    "Centrale Groothandelsmarkt 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Centrale Groothandelsmarkt 127",
+     "use": "winkelfunctie",
+     "areaM2": 225,
+     "bagId": "0363010012101190"
+    },
+    {
+     "address": "Centrale Groothandelsmarkt 131",
+     "use": "winkelfunctie",
+     "areaM2": 450,
+     "bagId": "0363010012101194"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012204909",
+   "addresses": [
+    "Centrale Groothandelsmarkt 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Centrale Groothandelsmarkt 130",
+     "use": "winkelfunctie",
+     "areaM2": 660,
+     "bagId": "0363010012101193"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012201926",
+   "addresses": [
+    "Centrale Groothandelsmarkt 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Centrale Groothandelsmarkt 129",
+     "use": "winkelfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012101192"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012188909",
+   "addresses": [
+    "Centrale Groothandelsmarkt 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Centrale Groothandelsmarkt 128",
+     "use": "winkelfunctie",
+     "areaM2": 440,
+     "bagId": "0363010012101191"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185555",
+   "addresses": [],
+   "groundUnits": [],
+   "units": 0,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012201616",
+   "addresses": [
+    "Centrale Groothandelsmarkt 125",
+    "Centrale Groothandelsmarkt 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Centrale Groothandelsmarkt 125",
+     "use": "winkelfunctie",
+     "areaM2": 600,
+     "bagId": "0363010012101188"
+    },
+    {
+     "address": "Centrale Groothandelsmarkt 126",
+     "use": "winkelfunctie",
+     "areaM2": 1240,
+     "bagId": "0363010012101189"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

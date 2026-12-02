@@ -1,0 +1,9462 @@
+{
+ "buurt": "WG-terrein",
+ "code": "EU02",
+ "identificatie": "03630980000168",
+ "slug": "wg-terrein",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   120130.694,
+   486218.631
+  ],
+  [
+   120016.875,
+   486171.765
+  ],
+  [
+   119700.029,
+   486038.217
+  ],
+  [
+   119654.906,
+   486019.393
+  ],
+  [
+   119626.665,
+   486008.762
+  ],
+  [
+   119596.469,
+   486082.124
+  ],
+  [
+   119644.562,
+   486102.92
+  ],
+  [
+   119547.082,
+   486337.577
+  ],
+  [
+   119735.602,
+   486409.027
+  ],
+  [
+   119872.534,
+   486469.36
+  ],
+  [
+   119907.181,
+   486486.832
+  ],
+  [
+   120000.683,
+   486531.025
+  ],
+  [
+   120130.694,
+   486218.631
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "spengler-6-44",
+   "street": "Anna Spenglerstraat",
+   "side": "even",
+   "seed": "0363100012074725",
+   "members": [
+    "0363100012074725"
+   ],
+   "numbers": [
+    6,
+    44
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "spengler-48-82",
+   "street": "Anna Spenglerstraat",
+   "side": "even",
+   "seed": "0363100012143527",
+   "members": [
+    "0363100012143527"
+   ],
+   "numbers": [
+    48,
+    82
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "spengler-86-124",
+   "street": "Anna Spenglerstraat",
+   "side": "even",
+   "seed": "0363100012108193",
+   "members": [
+    "0363100012108193"
+   ],
+   "numbers": [
+    86,
+    124
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "spengler-35-59",
+   "street": "Anna Spenglerstraat",
+   "side": "odd",
+   "seed": "0363100012091899",
+   "members": [
+    "0363100012091899"
+   ],
+   "numbers": [
+    35,
+    59
+   ],
+   "lengthM": 18.1
+  },
+  {
+   "id": "spengler-101-119",
+   "street": "Anna Spenglerstraat",
+   "side": "odd",
+   "seed": "0363100012094934",
+   "members": [
+    "0363100012094934"
+   ],
+   "numbers": [
+    101,
+    119
+   ],
+   "lengthM": 29.3
+  },
+  {
+   "id": "biemond-102-168",
+   "street": "Arie Biemondstraat",
+   "side": "even",
+   "seed": "0363100012115720",
+   "members": [
+    "0363100012115720",
+    "0363100012142395",
+    "0363100012126362"
+   ],
+   "numbers": [
+    102,
+    168
+   ],
+   "lengthM": 35.1
+  },
+  {
+   "id": "biemond-3-61",
+   "street": "Arie Biemondstraat",
+   "side": "odd",
+   "seed": "0363100012229139",
+   "members": [
+    "0363100012229139"
+   ],
+   "numbers": [
+    3,
+    61
+   ],
+   "lengthM": 12
+  },
+  {
+   "id": "biemond-101-103",
+   "street": "Arie Biemondstraat",
+   "side": "odd",
+   "seed": "0363100012236805",
+   "members": [
+    "0363100012236805"
+   ],
+   "numbers": [
+    101,
+    103
+   ],
+   "lengthM": 11.8
+  },
+  {
+   "id": "biemond-105-111",
+   "street": "Arie Biemondstraat",
+   "side": "odd",
+   "seed": "0363100012237077",
+   "members": [
+    "0363100012237077"
+   ],
+   "numbers": [
+    105,
+    111
+   ],
+   "lengthM": 10.1
+  },
+  {
+   "id": "huygens-4-64",
+   "street": "Eerste Constantijn Huygensstraat",
+   "side": "even",
+   "seed": "0363100012095320",
+   "members": [
+    "0363100012080855",
+    "0363100012239844",
+    "0363100012095320"
+   ],
+   "numbers": [
+    4,
+    64
+   ],
+   "lengthM": 124.7
+  },
+  {
+   "id": "huygens-72-80",
+   "street": "Eerste Constantijn Huygensstraat",
+   "side": "even",
+   "seed": "0363100012155910",
+   "members": [
+    "0363100012163872",
+    "0363100012236725",
+    "0363100012155910"
+   ],
+   "numbers": [
+    72,
+    80
+   ],
+   "lengthM": 28.7
+  },
+  {
+   "id": "huygens-82-94",
+   "street": "Eerste Constantijn Huygensstraat",
+   "side": "even",
+   "seed": "0363100012162951",
+   "members": [
+    "0363100012165334",
+    "0363100012158585",
+    "0363100012235938",
+    "0363100012236373",
+    "0363100012161941",
+    "0363100012236212",
+    "0363100012162951"
+   ],
+   "numbers": [
+    82,
+    94
+   ],
+   "lengthM": 41.8
+  },
+  {
+   "id": "helmers-62-82",
+   "street": "Eerste Helmersstraat",
+   "side": "even",
+   "seed": "0363100012152376",
+   "members": [
+    "0363100012165194",
+    "0363100012153467",
+    "0363100012165881",
+    "0363100012166644",
+    "0363100012158531",
+    "0363100012159903",
+    "0363100012157681",
+    "0363100012159374",
+    "0363100012161078",
+    "0363100012161651",
+    "0363100012152376"
+   ],
+   "numbers": [
+    62,
+    82
+   ],
+   "lengthM": 66.3
+  },
+  {
+   "id": "helmers-86-102",
+   "street": "Eerste Helmersstraat",
+   "side": "even",
+   "seed": "0363100012061244",
+   "members": [
+    "0363100012100078",
+    "0363100012233569",
+    "0363100012154057",
+    "0363100012104400",
+    "0363100012104766",
+    "0363100012143238",
+    "0363100012133004",
+    "0363100012061244"
+   ],
+   "numbers": [
+    86,
+    102
+   ],
+   "lengthM": 55.1
+  },
+  {
+   "id": "helmers-104-106",
+   "street": "Eerste Helmersstraat",
+   "side": "even",
+   "seed": "0363100012072625",
+   "members": [
+    "0363100012072625"
+   ],
+   "numbers": [
+    104,
+    106
+   ],
+   "lengthM": 45.1
+  },
+  {
+   "id": "helmers-63-63",
+   "street": "Eerste Helmersstraat",
+   "side": "odd",
+   "seed": "0363100012163912",
+   "members": [
+    "0363100012163912"
+   ],
+   "numbers": [
+    63,
+    63
+   ],
+   "lengthM": 5.1
+  },
+  {
+   "id": "helmers-67-83",
+   "street": "Eerste Helmersstraat",
+   "side": "odd",
+   "seed": "0363100012236496",
+   "members": [
+    "0363100012236496",
+    "0363100012165365",
+    "0363100012165681",
+    "0363100012158136",
+    "0363100012162893",
+    "0363100012155498",
+    "0363100012160139",
+    "0363100012160110",
+    "0363100012155391",
+    "0363100012237230"
+   ],
+   "numbers": [
+    67,
+    83
+   ],
+   "lengthM": 73.9
+  },
+  {
+   "id": "helmers-85-205",
+   "street": "Eerste Helmersstraat",
+   "side": "odd",
+   "seed": "0363100012237097",
+   "members": [
+    "0363100012237097",
+    "0363100012159506",
+    "0363100012161915",
+    "0363100012154392",
+    "0363100012156135",
+    "0363100012153090",
+    "0363100012164091",
+    "0363100012153150",
+    "0363100012161606",
+    "0363100012163095",
+    "0363100012162277",
+    "0363100012156777",
+    "0363100012158595",
+    "0363100012162615",
+    "0363100012164137",
+    "0363100012157828",
+    "0363100012164658",
+    "0363100012167128",
+    "0363100012164418",
+    "0363100012159536",
+    "0363100012165178",
+    "0363100012166315",
+    "0363100012162493",
+    "0363100012155958",
+    "0363100012166383",
+    "0363100012167287",
+    "0363100012159988",
+    "0363100012164312",
+    "0363100012166449",
+    "0363100012155407",
+    "0363100012158910",
+    "0363100012152434",
+    "0363100012162820",
+    "0363100012162817",
+    "0363100012154367",
+    "0363100012152533",
+    "0363100012158237",
+    "0363100012155402",
+    "0363100012159132",
+    "0363100012153669",
+    "0363100012159923",
+    "0363100012157252",
+    "0363100012154343",
+    "0363100012155975",
+    "0363100012165860",
+    "0363100012161808",
+    "0363100012160995",
+    "0363100012166494",
+    "0363100012156698",
+    "0363100012153367",
+    "0363100012163367",
+    "0363100012163711",
+    "0363100012160147",
+    "0363100012103620",
+    "0363100012157571",
+    "0363100012158934",
+    "0363100012155308",
+    "0363100012164165",
+    "0363100012155425",
+    "0363100012157970",
+    "0363100012157930"
+   ],
+   "numbers": [
+    85,
+    205
+   ],
+   "lengthM": 383.9,
+   "dropped": [
+    "0363100012167128",
+    "0363100012164418",
+    "0363100012159536",
+    "0363100012165178",
+    "0363100012166315",
+    "0363100012162493",
+    "0363100012155958",
+    "0363100012166383",
+    "0363100012167287",
+    "0363100012159988",
+    "0363100012164312",
+    "0363100012166449",
+    "0363100012155407",
+    "0363100012158910",
+    "0363100012152434",
+    "0363100012162820",
+    "0363100012162817",
+    "0363100012154367",
+    "0363100012152533",
+    "0363100012158237",
+    "0363100012155402",
+    "0363100012159132",
+    "0363100012153669",
+    "0363100012159923",
+    "0363100012157252",
+    "0363100012154343",
+    "0363100012155975",
+    "0363100012165860",
+    "0363100012161808",
+    "0363100012160995",
+    "0363100012166494",
+    "0363100012156698",
+    "0363100012153367",
+    "0363100012163367",
+    "0363100012163711",
+    "0363100012160147",
+    "0363100012103620",
+    "0363100012157571",
+    "0363100012158934",
+    "0363100012155308",
+    "0363100012164165",
+    "0363100012155425",
+    "0363100012157970",
+    "0363100012157930"
+   ]
+  },
+  {
+   "id": "borstkade-2-27",
+   "street": "Gerard Borstkade",
+   "side": "even",
+   "seed": "0363100012120928",
+   "members": [
+    "0363100012120928",
+    "0363100012069322"
+   ],
+   "numbers": [
+    2,
+    27
+   ],
+   "lengthM": 26.8,
+   "intakeError": "--from/--to not on the face (072875 120928)"
+  },
+  {
+   "id": "borstkade-29-39",
+   "street": "Gerard Borstkade",
+   "side": "odd",
+   "seed": "0363100012087230",
+   "members": [
+    "0363100012087230"
+   ],
+   "numbers": [
+    29,
+    39
+   ],
+   "lengthM": 11.9
+  },
+  {
+   "id": "brandt-1-3",
+   "street": "Gerard Brandtstraat",
+   "side": "odd",
+   "seed": "0363100012155670",
+   "members": [
+    "0363100012155670",
+    "0363100012236927"
+   ],
+   "numbers": [
+    1,
+    3
+   ],
+   "lengthM": 26.4
+  },
+  {
+   "id": "boerema-2-2",
+   "street": "Ite Boeremastraat",
+   "side": "even",
+   "seed": "0363100012062460",
+   "members": [
+    "0363100012062460"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 3.7
+  },
+  {
+   "id": "boerema-1-105",
+   "street": "Ite Boeremastraat",
+   "side": "odd",
+   "seed": "0363100012077372",
+   "members": [
+    "0363100012077372"
+   ],
+   "numbers": [
+    1,
+    105
+   ],
+   "lengthM": 18.1
+  },
+  {
+   "id": "boerema-125-189",
+   "street": "Ite Boeremastraat",
+   "side": "odd",
+   "seed": "0363100012061194",
+   "members": [
+    "0363100012061194",
+    "0363100012139204"
+   ],
+   "numbers": [
+    125,
+    189
+   ],
+   "lengthM": 13.7,
+   "intakeError": "--from/--to not on the face (072625 061194)"
+  },
+  {
+   "id": "kemperpad-4-70",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "even",
+   "seed": "0363100012137353",
+   "members": [
+    "0363100012114910",
+    "0363100012137353",
+    "0363100012115165"
+   ],
+   "numbers": [
+    4,
+    70
+   ],
+   "lengthM": 36.4,
+   "intakeError": "--from/--to not on the face (137353)"
+  },
+  {
+   "id": "kemperpad-74-140",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "even",
+   "seed": "0363100012143262",
+   "members": [
+    "0363100012071109",
+    "0363100012143262",
+    "0363100012113845"
+   ],
+   "numbers": [
+    74,
+    140
+   ],
+   "lengthM": 36.8,
+   "intakeError": "--from/--to not on the face (143262)"
+  },
+  {
+   "id": "kemperpad-142-208",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "even",
+   "seed": "0363100012112304",
+   "members": [
+    "0363100012137907",
+    "0363100012112304",
+    "0363100012114410"
+   ],
+   "numbers": [
+    142,
+    208
+   ],
+   "lengthM": 36.5,
+   "intakeError": "--from/--to not on the face (112304)"
+  },
+  {
+   "id": "kemperpad-3-41",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "odd",
+   "seed": "0363100012066844",
+   "members": [
+    "0363100012066844"
+   ],
+   "numbers": [
+    3,
+    41
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "kemperpad-45-79",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "odd",
+   "seed": "0363100012147811",
+   "members": [
+    "0363100012147811"
+   ],
+   "numbers": [
+    45,
+    79
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "kemperpad-83-117",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "odd",
+   "seed": "0363100012086079",
+   "members": [
+    "0363100012086079"
+   ],
+   "numbers": [
+    83,
+    117
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "kemperpad-121-159",
+   "street": "Jeltje de Bosch Kemperpad",
+   "side": "odd",
+   "seed": "0363100012136301",
+   "members": [
+    "0363100012136301"
+   ],
+   "numbers": [
+    121,
+    159
+   ],
+   "lengthM": 5.4
+  },
+  {
+   "id": "ketelhuisplein-2-64",
+   "street": "Ketelhuisplein",
+   "side": "even",
+   "seed": "0363100012072875",
+   "members": [
+    "0363100012072875"
+   ],
+   "numbers": [
+    2,
+    64
+   ],
+   "lengthM": 19.7
+  },
+  {
+   "id": "bastiaanse-2-22",
+   "street": "Marius van Bouwdijk Bastiaansestraat",
+   "side": "even",
+   "seed": "0363100012233702",
+   "members": [
+    "0363100012233702"
+   ],
+   "numbers": [
+    2,
+    22
+   ],
+   "lengthM": 35.9
+  },
+  {
+   "id": "bastiaanse-1-215",
+   "street": "Marius van Bouwdijk Bastiaansestraat",
+   "side": "odd",
+   "seed": "0363100012237253",
+   "members": [
+    "0363100012237253"
+   ],
+   "numbers": [
+    1,
+    215
+   ],
+   "lengthM": 24.5
+  },
+  {
+   "id": "beets-139-139",
+   "street": "Nicolaas Beetsstraat",
+   "side": "odd",
+   "seed": "0363100012218491",
+   "members": [
+    "0363100012218491"
+   ],
+   "numbers": [
+    139,
+    139
+   ],
+   "lengthM": 4.1
+  },
+  {
+   "id": "overtoom-112-140",
+   "street": "Overtoom",
+   "side": "even",
+   "seed": "0363100012166362",
+   "members": [
+    "0363100012165322",
+    "0363100012157628",
+    "0363100012160751",
+    "0363100012155951",
+    "0363100012153279",
+    "0363100012152489",
+    "0363100012159534",
+    "0363100012089314",
+    "0363100012164234",
+    "0363100012166362"
+   ],
+   "numbers": [
+    112,
+    140
+   ],
+   "lengthM": 91.5
+  },
+  {
+   "id": "overtoom-148-194",
+   "street": "Overtoom",
+   "side": "even",
+   "seed": "0363100012167081",
+   "members": [
+    "0363100012237254",
+    "0363100012164178",
+    "0363100012136240",
+    "0363100012073850",
+    "0363100012116218",
+    "0363100012167421",
+    "0363100012157771",
+    "0363100012164589",
+    "0363100012162391",
+    "0363100012236002",
+    "0363100012160072",
+    "0363100012142082",
+    "0363100012167081"
+   ],
+   "numbers": [
+    148,
+    194
+   ],
+   "lengthM": 103.1
+  },
+  {
+   "id": "overtoom-198-298",
+   "street": "Overtoom",
+   "side": "even",
+   "seed": "0363100012159386",
+   "members": [
+    "0363100012086618",
+    "0363100012163462",
+    "0363100012156585",
+    "0363100012156155",
+    "0363100012160390",
+    "0363100012121894",
+    "0363100012164395",
+    "0363100012166522",
+    "0363100012164259",
+    "0363100012152330",
+    "0363100012165851",
+    "0363100012157800",
+    "0363100012154297",
+    "0363100012159328",
+    "0363100012143916",
+    "0363100012094328",
+    "0363100012164171",
+    "0363100012163364",
+    "0363100012165348",
+    "0363100012155872",
+    "0363100012156642",
+    "0363100012163426",
+    "0363100012163573",
+    "0363100012158630",
+    "0363100012157266",
+    "0363100012159155",
+    "0363100012159887",
+    "0363100012153201",
+    "0363100012237036",
+    "0363100012235886",
+    "0363100012136399",
+    "0363100012161374",
+    "0363100012156618",
+    "0363100012165145",
+    "0363100012156406",
+    "0363100012152553",
+    "0363100012155518",
+    "0363100012156957",
+    "0363100012113945",
+    "0363100012152352",
+    "0363100012158016",
+    "0363100012155869",
+    "0363100012062324",
+    "0363100012159386"
+   ],
+   "numbers": [
+    198,
+    298
+   ],
+   "lengthM": 284,
+   "dropped": [
+    "0363100012086618",
+    "0363100012163462",
+    "0363100012156585",
+    "0363100012156155",
+    "0363100012160390",
+    "0363100012121894",
+    "0363100012164395",
+    "0363100012166522",
+    "0363100012164259",
+    "0363100012152330",
+    "0363100012165851",
+    "0363100012157800",
+    "0363100012154297",
+    "0363100012159328",
+    "0363100012143916",
+    "0363100012094328",
+    "0363100012164171",
+    "0363100012163364",
+    "0363100012165348",
+    "0363100012155872",
+    "0363100012156642",
+    "0363100012163426",
+    "0363100012163573",
+    "0363100012158630",
+    "0363100012157266",
+    "0363100012159155",
+    "0363100012159887",
+    "0363100012153201"
+   ]
+  },
+  {
+   "id": "huygens-30-42",
+   "street": "Tweede Constantijn Huygensstraat",
+   "side": "even",
+   "seed": "0363100012164809",
+   "members": [
+    "0363100012163329",
+    "0363100012152804",
+    "0363100012158353",
+    "0363100012158240",
+    "0363100012157315",
+    "0363100012166855",
+    "0363100012164809"
+   ],
+   "numbers": [
+    30,
+    42
+   ],
+   "lengthM": 46.3
+  },
+  {
+   "id": "huygens-44-62",
+   "street": "Tweede Constantijn Huygensstraat",
+   "side": "even",
+   "seed": "0363100012141334",
+   "members": [
+    "0363100012236368",
+    "0363100012237217",
+    "0363100012236468",
+    "0363100012236697",
+    "0363100012162664",
+    "0363100012157574",
+    "0363100012161191",
+    "0363100012237233",
+    "0363100012141334"
+   ],
+   "numbers": [
+    44,
+    62
+   ],
+   "lengthM": 86.9
+  },
+  {
+   "id": "huygens-31-31",
+   "street": "Tweede Constantijn Huygensstraat",
+   "side": "odd",
+   "seed": "0363100012133077",
+   "members": [
+    "0363100012133077"
+   ],
+   "numbers": [
+    31,
+    31
+   ],
+   "lengthM": 17.8
+  },
+  {
+   "id": "huygens-37-39",
+   "street": "Tweede Constantijn Huygensstraat",
+   "side": "odd",
+   "seed": "0363100012118170",
+   "members": [
+    "0363100012118170"
+   ],
+   "numbers": [
+    37,
+    39
+   ],
+   "lengthM": 23
+  },
+  {
+   "id": "huygens-43-53",
+   "street": "Tweede Constantijn Huygensstraat",
+   "side": "odd",
+   "seed": "0363100012161303",
+   "members": [
+    "0363100012161303",
+    "0363100012160948",
+    "0363100012156177",
+    "0363100012156271",
+    "0363100012160012",
+    "0363100012152759"
+   ],
+   "numbers": [
+    43,
+    53
+   ],
+   "lengthM": 36.9
+  },
+  {
+   "id": "huygens-57-67",
+   "street": "Tweede Constantijn Huygensstraat",
+   "side": "odd",
+   "seed": "0363100012154310",
+   "members": [
+    "0363100012154310",
+    "0363100012163208",
+    "0363100012165865",
+    "0363100012136248",
+    "0363100012152854",
+    "0363100012166791"
+   ],
+   "numbers": [
+    57,
+    67
+   ],
+   "lengthM": 37.2
+  },
+  {
+   "id": "helmers-104-206",
+   "street": "Tweede Helmersstraat",
+   "side": "even",
+   "seed": "0363100012156775",
+   "members": [
+    "0363100012102084",
+    "0363100012158217",
+    "0363100012152950",
+    "0363100012156161",
+    "0363100012160097",
+    "0363100012167355",
+    "0363100012156775"
+   ],
+   "numbers": [
+    104,
+    206
+   ],
+   "lengthM": 81.3
+  },
+  {
+   "id": "helmers-101-123",
+   "street": "Tweede Helmersstraat",
+   "side": "odd",
+   "seed": "0363100012159023",
+   "members": [
+    "0363100012159023",
+    "0363100012162206",
+    "0363100012153659",
+    "0363100012157514",
+    "0363100012155367",
+    "0363100012155436",
+    "0363100012162430",
+    "0363100012155403",
+    "0363100012162981"
+   ],
+   "numbers": [
+    101,
+    123
+   ],
+   "lengthM": 75.8
+  },
+  {
+   "id": "wgplein-100-873",
+   "street": "WG-plein",
+   "side": "even",
+   "seed": "0363100012233657",
+   "members": [
+    "0363100012233657"
+   ],
+   "numbers": [
+    100,
+    873
+   ],
+   "lengthM": 29.3
+  },
+  {
+   "id": "wgplein-874-881",
+   "street": "WG-plein",
+   "side": "even",
+   "seed": "0363100012150383",
+   "members": [
+    "0363100012150383"
+   ],
+   "numbers": [
+    874,
+    881
+   ],
+   "lengthM": 9.3
+  },
+  {
+   "id": "wgplein-1-99",
+   "street": "WG-plein",
+   "side": "odd",
+   "seed": "0363100012079015",
+   "members": [
+    "0363100012079015"
+   ],
+   "numbers": [
+    1,
+    99
+   ],
+   "lengthM": 15.1
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012063827",
+   "street": "Anna Spenglerstraat",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    31,
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "No footprint edge faces Anna Spenglerstraat"
+  },
+  {
+   "pandId": "0363100012074725",
+   "street": "Anna Spenglerstraat",
+   "numbers": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.4,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    119712.25,
+    486322.83
+   ]
+  },
+  {
+   "pandId": "0363100012091899",
+   "street": "Anna Spenglerstraat",
+   "numbers": [
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1990,
+   "storeys3dbag": 4,
+   "units": 13,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.1,
+   "eavesM": 14.2,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.924,
+    -0.382
+   ],
+   "frontMidRD": [
+    119716.72,
+    486350.18
+   ]
+  },
+  {
+   "pandId": "0363100012143527",
+   "street": "Anna Spenglerstraat",
+   "numbers": [
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 4,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.3,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.922,
+    0.388
+   ],
+   "frontMidRD": [
+    119726.34,
+    486289.38
+   ]
+  },
+  {
+   "pandId": "0363100012108193",
+   "street": "Anna Spenglerstraat",
+   "numbers": [
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 3.5,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.922,
+    0.386
+   ],
+   "frontMidRD": [
+    119740.33,
+    486256.07
+   ]
+  },
+  {
+   "pandId": "0363100012094934",
+   "street": "Anna Spenglerstraat",
+   "numbers": [
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119
+   ],
+   "otherStreets": {
+    "Helmersplantsoen": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 4,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie",
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 29.3,
+   "eavesM": 14.4,
+   "ridgeM": 18,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119773,
+    486196.8
+   ]
+  },
+  {
+   "pandId": "0363100012229139",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 0,
+   "units": 30,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 22.2,
+   "ridgeM": 25.8,
+   "roofMaxM": 25.7,
+   "normal": [
+    0.388,
+    -0.921
+   ],
+   "frontMidRD": [
+    119676.2,
+    486352.43
+   ]
+  },
+  {
+   "pandId": "0363100012236805",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    101,
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1930,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 3.5,
+   "ridgeM": 7.8,
+   "roofMaxM": 7.8,
+   "normal": [
+    0.382,
+    -0.924
+   ],
+   "frontMidRD": [
+    119632.5,
+    486338.93
+   ]
+  },
+  {
+   "pandId": "0363100012115720",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 10.1,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.369,
+    0.929
+   ],
+   "frontMidRD": [
+    119632.54,
+    486297.49
+   ]
+  },
+  {
+   "pandId": "0363100012237077",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    105,
+    107,
+    109,
+    111
+   ],
+   "otherStreets": {
+    "Nicolaas Beetsstraat": [
+     305
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1928,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "kantoorfunctie",
+    "industriefunctie",
+    "bijeenkomstfunctie",
+    "sportfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 11.9,
+   "ridgeM": 22.1,
+   "roofMaxM": 22.1,
+   "normal": [
+    0.384,
+    -0.923
+   ],
+   "frontMidRD": [
+    119587.53,
+    486300.66
+   ]
+  },
+  {
+   "pandId": "0363100012185426",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "factsError": "No footprint edge faces Arie Biemondstraat"
+  },
+  {
+   "pandId": "0363100012142395",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.7,
+   "eavesM": 12.3,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.374,
+    0.928
+   ],
+   "frontMidRD": [
+    119621.22,
+    486292.96
+   ]
+  },
+  {
+   "pandId": "0363100012126362",
+   "street": "Arie Biemondstraat",
+   "numbers": [
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 10,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.362,
+    0.932
+   ],
+   "frontMidRD": [
+    119609.89,
+    486288.48
+   ]
+  },
+  {
+   "pandId": "0363100012095320",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    4,
+    6,
+    10,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 0,
+   "units": 51,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "logiesfunctie",
+    "woonfunctie",
+    "gezondheidszorgfunctie,woonfunctie",
+    "overige gebruiksfunctie",
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 47.1,
+   "eavesM": 5.6,
+   "ridgeM": 25.8,
+   "roofMaxM": 26.9,
+   "normal": [
+    0.922,
+    0.386
+   ],
+   "frontMidRD": [
+    120004.86,
+    486481.52
+   ]
+  },
+  {
+   "pandId": "0363100012239844",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2012,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 30.5,
+   "eavesM": 21,
+   "ridgeM": 25.2,
+   "roofMaxM": 25.2,
+   "normal": [
+    0.922,
+    0.386
+   ],
+   "frontMidRD": [
+    120024.18,
+    486430.8
+   ]
+  },
+  {
+   "pandId": "0363100012080855",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2006,
+   "storeys3dbag": 0,
+   "units": 50,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 47.1,
+   "eavesM": 15.9,
+   "ridgeM": 25.1,
+   "roofMaxM": 24.9,
+   "normal": [
+    0.922,
+    0.386
+   ],
+   "frontMidRD": [
+    120052.79,
+    486366.98
+   ]
+  },
+  {
+   "pandId": "0363100012155910",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    72,
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 13.6,
+   "ridgeM": 13.8,
+   "roofMaxM": 13.6,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    120074.51,
+    486314.74
+   ]
+  },
+  {
+   "pandId": "0363100012236725",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    76,
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 15.2,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.926,
+    0.377
+   ],
+   "frontMidRD": [
+    120079.02,
+    486303.92
+   ]
+  },
+  {
+   "pandId": "0363100012163872",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    80
+   ],
+   "otherStreets": {
+    "Eerste Helmersstraat": [
+     60
+    ]
+   },
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 15.1,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.916,
+    0.402
+   ],
+   "frontMidRD": [
+    120082.23,
+    486296.19
+   ]
+  },
+  {
+   "pandId": "0363100012162951",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.4,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.92,
+    0.393
+   ],
+   "frontMidRD": [
+    120090.97,
+    486275.04
+   ]
+  },
+  {
+   "pandId": "0363100012236212",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    84
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 16.9,
+   "ridgeM": 16.9,
+   "roofMaxM": 17,
+   "normal": [
+    0.919,
+    0.395
+   ],
+   "frontMidRD": [
+    120093.22,
+    486269.74
+   ]
+  },
+  {
+   "pandId": "0363100012161941",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 16.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.92,
+    0.393
+   ],
+   "frontMidRD": [
+    120095.64,
+    486264.07
+   ]
+  },
+  {
+   "pandId": "0363100012236373",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 16.9,
+   "ridgeM": 19.9,
+   "roofMaxM": 19.9,
+   "normal": [
+    0.926,
+    0.379
+   ],
+   "frontMidRD": [
+    120097.96,
+    486258.49
+   ]
+  },
+  {
+   "pandId": "0363100012235938",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    90
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 17.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.92,
+    0.391
+   ],
+   "frontMidRD": [
+    120100.2,
+    486253.2
+   ]
+  },
+  {
+   "pandId": "0363100012158585",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    92
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 17.6,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.924,
+    0.382
+   ],
+   "frontMidRD": [
+    120102.53,
+    486247.63
+   ]
+  },
+  {
+   "pandId": "0363100012165334",
+   "street": "Eerste Constantijn Huygensstraat",
+   "numbers": [
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 17.3,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.922,
+    0.388
+   ],
+   "frontMidRD": [
+    120105.02,
+    486241.79
+   ]
+  },
+  {
+   "pandId": "0363100012152376",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 15.4,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.366,
+    -0.93
+   ],
+   "frontMidRD": [
+    120068.33,
+    486286.42
+   ]
+  },
+  {
+   "pandId": "0363100012163912",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    63
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 17,
+   "ridgeM": 17,
+   "roofMaxM": 17,
+   "normal": [
+    -0.382,
+    0.924
+   ],
+   "frontMidRD": [
+    120077.46,
+    486274.01
+   ]
+  },
+  {
+   "pandId": "0363100012161651",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.363,
+    -0.932
+   ],
+   "frontMidRD": [
+    120062.68,
+    486284.27
+   ]
+  },
+  {
+   "pandId": "0363100012161078",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 14,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.377,
+    -0.926
+   ],
+   "frontMidRD": [
+    120056.99,
+    486282
+   ]
+  },
+  {
+   "pandId": "0363100012236496",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 16,
+   "ridgeM": 16,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.37,
+    0.929
+   ],
+   "frontMidRD": [
+    120067.8,
+    486270.1
+   ]
+  },
+  {
+   "pandId": "0363100012159374",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.7,
+   "ridgeM": 17,
+   "roofMaxM": 17,
+   "normal": [
+    0.371,
+    -0.929
+   ],
+   "frontMidRD": [
+    120051.37,
+    486279.72
+   ]
+  },
+  {
+   "pandId": "0363100012165365",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    69
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 15.4,
+   "ridgeM": 16.3,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.366,
+    0.931
+   ],
+   "frontMidRD": [
+    120062.38,
+    486267.98
+   ]
+  },
+  {
+   "pandId": "0363100012157681",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.7,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.371,
+    -0.929
+   ],
+   "frontMidRD": [
+    120045.76,
+    486277.48
+   ]
+  },
+  {
+   "pandId": "0363100012165681",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    71
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.367,
+    0.93
+   ],
+   "frontMidRD": [
+    120056.78,
+    486265.77
+   ]
+  },
+  {
+   "pandId": "0363100012159903",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11.2,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.5,
+   "normal": [
+    0.369,
+    -0.929
+   ],
+   "frontMidRD": [
+    120040.22,
+    486275.27
+   ]
+  },
+  {
+   "pandId": "0363100012158136",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.8,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.362,
+    0.932
+   ],
+   "frontMidRD": [
+    120051.33,
+    486263.62
+   ]
+  },
+  {
+   "pandId": "0363100012158531",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11.2,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.377,
+    -0.926
+   ],
+   "frontMidRD": [
+    120034.77,
+    486273.08
+   ]
+  },
+  {
+   "pandId": "0363100012162893",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    75
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 13.1,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.362,
+    0.932
+   ],
+   "frontMidRD": [
+    120045.39,
+    486261.33
+   ]
+  },
+  {
+   "pandId": "0363100012166644",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.8,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.366,
+    -0.931
+   ],
+   "frontMidRD": [
+    120029.24,
+    486270.87
+   ]
+  },
+  {
+   "pandId": "0363100012155498",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    77
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 15.6,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.373,
+    0.928
+   ],
+   "frontMidRD": [
+    120039.47,
+    486258.98
+   ]
+  },
+  {
+   "pandId": "0363100012165881",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.1,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.369,
+    -0.929
+   ],
+   "frontMidRD": [
+    120023.65,
+    486268.66
+   ]
+  },
+  {
+   "pandId": "0363100012160139",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.373,
+    0.928
+   ],
+   "frontMidRD": [
+    120033.88,
+    486256.73
+   ]
+  },
+  {
+   "pandId": "0363100012153467",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    80
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.1,
+   "ridgeM": 17,
+   "roofMaxM": 17,
+   "normal": [
+    0.366,
+    -0.93
+   ],
+   "frontMidRD": [
+    120018.04,
+    486266.44
+   ]
+  },
+  {
+   "pandId": "0363100012160110",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    81
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.369,
+    0.929
+   ],
+   "frontMidRD": [
+    120028.24,
+    486254.51
+   ]
+  },
+  {
+   "pandId": "0363100012165194",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13.9,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.376,
+    -0.927
+   ],
+   "frontMidRD": [
+    120012.31,
+    486264.15
+   ]
+  },
+  {
+   "pandId": "0363100012155391",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.365,
+    0.931
+   ],
+   "frontMidRD": [
+    120022.64,
+    486252.27
+   ]
+  },
+  {
+   "pandId": "0363100012237230",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    83
+   ],
+   "otherStreets": {
+    "Tweede Constantijn Huygensstraat": [
+     55
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.9,
+   "eavesM": 6.6,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.5,
+   "normal": [
+    -0.372,
+    0.928
+   ],
+   "frontMidRD": [
+    120010.71,
+    486247.56
+   ]
+  },
+  {
+   "pandId": "0363100012237097",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.4,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.377,
+    0.926
+   ],
+   "frontMidRD": [
+    119958.76,
+    486225.82
+   ]
+  },
+  {
+   "pandId": "0363100012061244",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 11.4,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.379,
+    -0.925
+   ],
+   "frontMidRD": [
+    119954.13,
+    486240.33
+   ]
+  },
+  {
+   "pandId": "0363100012159506",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.377,
+    0.926
+   ],
+   "frontMidRD": [
+    119953.04,
+    486223.49
+   ]
+  },
+  {
+   "pandId": "0363100012133004",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11.4,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.379,
+    -0.926
+   ],
+   "frontMidRD": [
+    119948.45,
+    486238.01
+   ]
+  },
+  {
+   "pandId": "0363100012161915",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    89
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 11,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.378,
+    0.926
+   ],
+   "frontMidRD": [
+    119947.32,
+    486221.15
+   ]
+  },
+  {
+   "pandId": "0363100012143238",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    90
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.5,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.383,
+    -0.924
+   ],
+   "frontMidRD": [
+    119942.92,
+    486235.5
+   ]
+  },
+  {
+   "pandId": "0363100012154392",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    91
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.377,
+    0.926
+   ],
+   "frontMidRD": [
+    119941.67,
+    486218.85
+   ]
+  },
+  {
+   "pandId": "0363100012104766",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    92
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 11.5,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.383,
+    -0.924
+   ],
+   "frontMidRD": [
+    119937.22,
+    486233.25
+   ]
+  },
+  {
+   "pandId": "0363100012156135",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 11.1,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.38,
+    0.925
+   ],
+   "frontMidRD": [
+    119936.11,
+    486216.5
+   ]
+  },
+  {
+   "pandId": "0363100012104400",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 11.3,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.387,
+    -0.922
+   ],
+   "frontMidRD": [
+    119931.57,
+    486231
+   ]
+  },
+  {
+   "pandId": "0363100012153090",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    95
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 11.1,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.38,
+    0.925
+   ],
+   "frontMidRD": [
+    119930.45,
+    486214.18
+   ]
+  },
+  {
+   "pandId": "0363100012154057",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    96
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 11.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.387,
+    -0.922
+   ],
+   "frontMidRD": [
+    119925.98,
+    486228.65
+   ]
+  },
+  {
+   "pandId": "0363100012164091",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    97
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 12.1,
+   "ridgeM": 15.3,
+   "roofMaxM": 16,
+   "normal": [
+    -0.378,
+    0.926
+   ],
+   "frontMidRD": [
+    119924.8,
+    486211.76
+   ]
+  },
+  {
+   "pandId": "0363100012233569",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    98,
+    100
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 11.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.387,
+    -0.922
+   ],
+   "frontMidRD": [
+    119917.67,
+    486225.17
+   ]
+  },
+  {
+   "pandId": "0363100012153150",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    99
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 14.3,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.381,
+    0.925
+   ],
+   "frontMidRD": [
+    119919.12,
+    486209.52
+   ]
+  },
+  {
+   "pandId": "0363100012161606",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    101
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1886,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.9,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    119913.46,
+    486207.07
+   ]
+  },
+  {
+   "pandId": "0363100012100078",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 13.6,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.387,
+    -0.922
+   ],
+   "frontMidRD": [
+    119909.2,
+    486221.61
+   ]
+  },
+  {
+   "pandId": "0363100012163095",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 14.5,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.381,
+    0.924
+   ],
+   "frontMidRD": [
+    119907.45,
+    486204.59
+   ]
+  },
+  {
+   "pandId": "0363100012072625",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    104,
+    106
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 36,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 45.1,
+   "eavesM": 12.1,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.9,
+   "normal": [
+    0.386,
+    -0.922
+   ],
+   "frontMidRD": [
+    119713.27,
+    486152.75
+   ]
+  },
+  {
+   "pandId": "0363100012162277",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 14.6,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.385,
+    0.923
+   ],
+   "frontMidRD": [
+    119901.2,
+    486201.89
+   ]
+  },
+  {
+   "pandId": "0363100012156777",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 13.3,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.385,
+    0.923
+   ],
+   "frontMidRD": [
+    119894.71,
+    486199.26
+   ]
+  },
+  {
+   "pandId": "0363100012158595",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    109
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 11.8,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.377,
+    0.926
+   ],
+   "frontMidRD": [
+    119888.25,
+    486196.57
+   ]
+  },
+  {
+   "pandId": "0363100012162615",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 13.6,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    -0.369,
+    0.929
+   ],
+   "frontMidRD": [
+    119882.12,
+    486194.1
+   ]
+  },
+  {
+   "pandId": "0363100012164137",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 12,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.378,
+    0.926
+   ],
+   "frontMidRD": [
+    119876,
+    486191.58
+   ]
+  },
+  {
+   "pandId": "0363100012157828",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    115
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 12.6,
+   "ridgeM": 16,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.391,
+    0.92
+   ],
+   "frontMidRD": [
+    119869.55,
+    486189
+   ]
+  },
+  {
+   "pandId": "0363100012164658",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 12.7,
+   "ridgeM": 15.9,
+   "roofMaxM": 16,
+   "normal": [
+    -0.391,
+    0.921
+   ],
+   "frontMidRD": [
+    119863.26,
+    486186.34
+   ]
+  },
+  {
+   "pandId": "0363100012167128",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    119
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 12.6,
+   "ridgeM": 16.1,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.371,
+    0.929
+   ],
+   "frontMidRD": [
+    119857.08,
+    486183.77
+   ]
+  },
+  {
+   "pandId": "0363100012164418",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    121
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 12.1,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.391,
+    0.92
+   ],
+   "frontMidRD": [
+    119850.96,
+    486181.24
+   ]
+  },
+  {
+   "pandId": "0363100012159536",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    123
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 11.5,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.386,
+    0.923
+   ],
+   "frontMidRD": [
+    119844.79,
+    486178.65
+   ]
+  },
+  {
+   "pandId": "0363100012165178",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    125
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 11.9,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.386,
+    0.922
+   ],
+   "frontMidRD": [
+    119838.42,
+    486175.99
+   ]
+  },
+  {
+   "pandId": "0363100012166315",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    127
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 12.3,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.387,
+    0.922
+   ],
+   "frontMidRD": [
+    119832.01,
+    486173.36
+   ]
+  },
+  {
+   "pandId": "0363100012162493",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.7,
+   "eavesM": 11.9,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119825.69,
+    486170.64
+   ]
+  },
+  {
+   "pandId": "0363100012155958",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 11.4,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119819.46,
+    486167.95
+   ]
+  },
+  {
+   "pandId": "0363100012166383",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    133
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 13.8,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.384,
+    0.923
+   ],
+   "frontMidRD": [
+    119813.19,
+    486165.31
+   ]
+  },
+  {
+   "pandId": "0363100012167287",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    135
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 13,
+   "ridgeM": 13.8,
+   "roofMaxM": 13.9,
+   "normal": [
+    -0.386,
+    0.922
+   ],
+   "frontMidRD": [
+    119807.03,
+    486162.62
+   ]
+  },
+  {
+   "pandId": "0363100012159988",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    137
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 13.1,
+   "ridgeM": 16.1,
+   "roofMaxM": 16,
+   "normal": [
+    -0.386,
+    0.922
+   ],
+   "frontMidRD": [
+    119800.74,
+    486159.98
+   ]
+  },
+  {
+   "pandId": "0363100012164312",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    139
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 13.4,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.1,
+   "normal": [
+    -0.386,
+    0.922
+   ],
+   "frontMidRD": [
+    119794.29,
+    486157.38
+   ]
+  },
+  {
+   "pandId": "0363100012166449",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 14.2,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119788.15,
+    486154.8
+   ]
+  },
+  {
+   "pandId": "0363100012155407",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    143
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.5,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119782.68,
+    486152.36
+   ]
+  },
+  {
+   "pandId": "0363100012158910",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.3,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119777.34,
+    486150.1
+   ]
+  },
+  {
+   "pandId": "0363100012152434",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    147
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.388,
+    0.922
+   ],
+   "frontMidRD": [
+    119771.75,
+    486147.85
+   ]
+  },
+  {
+   "pandId": "0363100012162820",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    149
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12.3,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.388,
+    0.922
+   ],
+   "frontMidRD": [
+    119766.21,
+    486145.51
+   ]
+  },
+  {
+   "pandId": "0363100012162817",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    151
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.5,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.378,
+    0.926
+   ],
+   "frontMidRD": [
+    119760.71,
+    486143.12
+   ]
+  },
+  {
+   "pandId": "0363100012154367",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    153
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.7,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.384,
+    0.923
+   ],
+   "frontMidRD": [
+    119755.23,
+    486140.95
+   ]
+  },
+  {
+   "pandId": "0363100012152533",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    155
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 14.3,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.383,
+    0.924
+   ],
+   "frontMidRD": [
+    119749.68,
+    486138.65
+   ]
+  },
+  {
+   "pandId": "0363100012158237",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    157
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.3,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    -0.388,
+    0.922
+   ],
+   "frontMidRD": [
+    119744.17,
+    486136.34
+   ]
+  },
+  {
+   "pandId": "0363100012155402",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    159
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 12.3,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.389,
+    0.921
+   ],
+   "frontMidRD": [
+    119738.64,
+    486134.01
+   ]
+  },
+  {
+   "pandId": "0363100012159132",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    161
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.4,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.396,
+    0.918
+   ],
+   "frontMidRD": [
+    119733.02,
+    486131.52
+   ]
+  },
+  {
+   "pandId": "0363100012153669",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    163
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.9,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.394,
+    0.919
+   ],
+   "frontMidRD": [
+    119727.49,
+    486129.23
+   ]
+  },
+  {
+   "pandId": "0363100012159923",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    165
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.395,
+    0.919
+   ],
+   "frontMidRD": [
+    119721.97,
+    486126.86
+   ]
+  },
+  {
+   "pandId": "0363100012157252",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    167
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.1,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.392,
+    0.92
+   ],
+   "frontMidRD": [
+    119716.5,
+    486124.43
+   ]
+  },
+  {
+   "pandId": "0363100012154343",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    169
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 17.3,
+   "ridgeM": 20.2,
+   "roofMaxM": 20.2,
+   "normal": [
+    -0.389,
+    0.921
+   ],
+   "frontMidRD": [
+    119710.96,
+    486122.17
+   ]
+  },
+  {
+   "pandId": "0363100012155975",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    171
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 17.4,
+   "ridgeM": 20,
+   "roofMaxM": 20,
+   "normal": [
+    -0.389,
+    0.921
+   ],
+   "frontMidRD": [
+    119705.43,
+    486119.84
+   ]
+  },
+  {
+   "pandId": "0363100012165860",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    173
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 14.7,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.385,
+    0.923
+   ],
+   "frontMidRD": [
+    119699.88,
+    486117.5
+   ]
+  },
+  {
+   "pandId": "0363100012161808",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    175
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1938,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119694.29,
+    486115.2
+   ]
+  },
+  {
+   "pandId": "0363100012160995",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    177
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1938,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 12,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.392,
+    0.92
+   ],
+   "frontMidRD": [
+    119688.81,
+    486112.82
+   ]
+  },
+  {
+   "pandId": "0363100012166494",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1938,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 17,
+   "ridgeM": 19.5,
+   "roofMaxM": 19.5,
+   "normal": [
+    -0.392,
+    0.92
+   ],
+   "frontMidRD": [
+    119683.36,
+    486110.49
+   ]
+  },
+  {
+   "pandId": "0363100012156698",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    181
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 17.1,
+   "ridgeM": 19.6,
+   "roofMaxM": 19.6,
+   "normal": [
+    -0.392,
+    0.92
+   ],
+   "frontMidRD": [
+    119677.98,
+    486108.2
+   ]
+  },
+  {
+   "pandId": "0363100012153367",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    183
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13.7,
+   "ridgeM": 19.3,
+   "roofMaxM": 19.3,
+   "normal": [
+    -0.392,
+    0.92
+   ],
+   "frontMidRD": [
+    119672.42,
+    486105.83
+   ]
+  },
+  {
+   "pandId": "0363100012163367",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    185
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.408,
+    0.913
+   ],
+   "frontMidRD": [
+    119666.78,
+    486103.42
+   ]
+  },
+  {
+   "pandId": "0363100012163711",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    187
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.3,
+   "ridgeM": 19.5,
+   "roofMaxM": 19.5,
+   "normal": [
+    -0.396,
+    0.918
+   ],
+   "frontMidRD": [
+    119661.28,
+    486101.05
+   ]
+  },
+  {
+   "pandId": "0363100012160147",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    189
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 17,
+   "ridgeM": 19.5,
+   "roofMaxM": 19.5,
+   "normal": [
+    -0.396,
+    0.918
+   ],
+   "frontMidRD": [
+    119655.74,
+    486098.66
+   ]
+  },
+  {
+   "pandId": "0363100012103620",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    191
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.3,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.392,
+    0.92
+   ],
+   "frontMidRD": [
+    119650.19,
+    486096.28
+   ]
+  },
+  {
+   "pandId": "0363100012157571",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    193
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 15.4,
+   "ridgeM": 18.1,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.394,
+    0.919
+   ],
+   "frontMidRD": [
+    119644.26,
+    486093.84
+   ]
+  },
+  {
+   "pandId": "0363100012158934",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    195
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.8,
+   "ridgeM": 19.2,
+   "roofMaxM": 19.3,
+   "normal": [
+    -0.395,
+    0.919
+   ],
+   "frontMidRD": [
+    119638.41,
+    486091.23
+   ]
+  },
+  {
+   "pandId": "0363100012155308",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    197
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 16.9,
+   "ridgeM": 19.3,
+   "roofMaxM": 19.3,
+   "normal": [
+    -0.387,
+    0.922
+   ],
+   "frontMidRD": [
+    119632.44,
+    486088.78
+   ]
+  },
+  {
+   "pandId": "0363100012164165",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    199
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 10.9,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.4,
+   "normal": [
+    -0.394,
+    0.919
+   ],
+   "frontMidRD": [
+    119626.52,
+    486086.19
+   ]
+  },
+  {
+   "pandId": "0363100012155425",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    201
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 11.2,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119621.02,
+    486083.85
+   ]
+  },
+  {
+   "pandId": "0363100012157970",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    203
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1904,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 10.2,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.7,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    119615.58,
+    486081.55
+   ]
+  },
+  {
+   "pandId": "0363100012157930",
+   "street": "Eerste Helmersstraat",
+   "numbers": [
+    205
+   ],
+   "otherStreets": {
+    "Gerard Brandtstraat": [
+     1
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 10.6,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.6,
+   "normal": [
+    -0.384,
+    0.923
+   ],
+   "frontMidRD": [
+    119610.14,
+    486079.3
+   ]
+  },
+  {
+   "pandId": "0363100012120928",
+   "street": "Gerard Borstkade",
+   "numbers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.9,
+   "eavesM": 14.3,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    119777.77,
+    486393.07
+   ]
+  },
+  {
+   "pandId": "0363100012069322",
+   "street": "Gerard Borstkade",
+   "numbers": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 15.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.924,
+    0.382
+   ],
+   "frontMidRD": [
+    119756.77,
+    486391.62
+   ]
+  },
+  {
+   "pandId": "0363100012087230",
+   "street": "Gerard Borstkade",
+   "numbers": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 15.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.924,
+    0.382
+   ],
+   "frontMidRD": [
+    119740.99,
+    486386.69
+   ]
+  },
+  {
+   "pandId": "0363100012155670",
+   "street": "Gerard Brandtstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 3.6,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.922,
+    -0.387
+   ],
+   "frontMidRD": [
+    119613.51,
+    486060.42
+   ]
+  },
+  {
+   "pandId": "0363100012236927",
+   "street": "Gerard Brandtstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 19,
+   "eavesM": 3.7,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.926,
+    -0.378
+   ],
+   "frontMidRD": [
+    119618.55,
+    486048.23
+   ]
+  },
+  {
+   "pandId": "0363100012077372",
+   "street": "Ite Boeremastraat",
+   "numbers": [
+    1,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1969,
+   "storeys3dbag": 0,
+   "units": 49,
+   "groundUses": [
+    "onderwijsfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.1,
+   "eavesM": 35.2,
+   "ridgeM": 39.1,
+   "roofMaxM": 39.1,
+   "normal": [
+    -0.386,
+    0.923
+   ],
+   "frontMidRD": [
+    119730.8,
+    486202.09
+   ]
+  },
+  {
+   "pandId": "0363100012062460",
+   "street": "Ite Boeremastraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 3.2,
+   "ridgeM": 3.2,
+   "roofMaxM": 3.2,
+   "normal": [
+    0.385,
+    -0.923
+   ],
+   "frontMidRD": [
+    119731.47,
+    486223.32
+   ]
+  },
+  {
+   "pandId": "0363100012061194",
+   "street": "Ite Boeremastraat",
+   "numbers": [
+    125,
+    127,
+    129,
+    131,
+    133,
+    135
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1986,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 15.8,
+   "ridgeM": 20.3,
+   "roofMaxM": 20.3,
+   "normal": [
+    -0.388,
+    0.922
+   ],
+   "frontMidRD": [
+    119691.88,
+    486167.18
+   ]
+  },
+  {
+   "pandId": "0363100012139204",
+   "street": "Ite Boeremastraat",
+   "numbers": [
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159,
+    161,
+    163,
+    165,
+    169,
+    171,
+    173,
+    175,
+    177,
+    179,
+    181,
+    183,
+    185,
+    187,
+    189
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1986,
+   "storeys3dbag": 5,
+   "units": 26,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.9,
+   "eavesM": 8.2,
+   "ridgeM": 18,
+   "roofMaxM": 18,
+   "normal": [
+    -0.381,
+    0.925
+   ],
+   "frontMidRD": [
+    119672.94,
+    486159.83
+   ]
+  },
+  {
+   "pandId": "0363100012066844",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.3,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    -0.922,
+    -0.388
+   ],
+   "frontMidRD": [
+    119650.55,
+    486316.67
+   ]
+  },
+  {
+   "pandId": "0363100012137353",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.2,
+   "eavesM": 12.6,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.926,
+    0.379
+   ],
+   "frontMidRD": [
+    119659.78,
+    486262.78
+   ]
+  },
+  {
+   "pandId": "0363100012114910",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.1,
+   "eavesM": 12.3,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.929,
+    0.371
+   ],
+   "frontMidRD": [
+    119644.12,
+    486255.7
+   ]
+  },
+  {
+   "pandId": "0363100012147811",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.3,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.921,
+    -0.389
+   ],
+   "frontMidRD": [
+    119664.52,
+    486283.38
+   ]
+  },
+  {
+   "pandId": "0363100012115165",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 10,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    0.923,
+    0.385
+   ],
+   "frontMidRD": [
+    119631.03,
+    486251.35
+   ]
+  },
+  {
+   "pandId": "0363100012143262",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.2,
+   "eavesM": 12.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    119673.59,
+    486229.35
+   ]
+  },
+  {
+   "pandId": "0363100012086079",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 4,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 3.5,
+   "ridgeM": 15.3,
+   "roofMaxM": 15,
+   "normal": [
+    -0.922,
+    -0.387
+   ],
+   "frontMidRD": [
+    119678.56,
+    486250.14
+   ]
+  },
+  {
+   "pandId": "0363100012071109",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    116,
+    118
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.2,
+   "eavesM": 12.4,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.925,
+    0.38
+   ],
+   "frontMidRD": [
+    119657.89,
+    486222.32
+   ]
+  },
+  {
+   "pandId": "0363100012113845",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.4,
+   "eavesM": 12,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.924,
+    0.381
+   ],
+   "frontMidRD": [
+    119644.89,
+    486217.97
+   ]
+  },
+  {
+   "pandId": "0363100012136301",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.4,
+   "ridgeM": 16.3,
+   "roofMaxM": 16,
+   "normal": [
+    -0.921,
+    -0.39
+   ],
+   "frontMidRD": [
+    119692.52,
+    486216.85
+   ]
+  },
+  {
+   "pandId": "0363100012112304",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 12.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.923,
+    0.385
+   ],
+   "frontMidRD": [
+    119687.41,
+    486196.01
+   ]
+  },
+  {
+   "pandId": "0363100012137907",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    178,
+    180,
+    182,
+    184,
+    186
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.1,
+   "eavesM": 12.4,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.922,
+    0.386
+   ],
+   "frontMidRD": [
+    119671.72,
+    486188.9
+   ]
+  },
+  {
+   "pandId": "0363100012114410",
+   "street": "Jeltje de Bosch Kemperpad",
+   "numbers": [
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202,
+    204,
+    206,
+    208
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.3,
+   "eavesM": 10,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.925,
+    0.381
+   ],
+   "frontMidRD": [
+    119658.76,
+    486184.54
+   ]
+  },
+  {
+   "pandId": "0363100012072875",
+   "street": "Ketelhuisplein",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 32,
+   "groundUses": [
+    "bijeenkomstfunctie,gezondheidszorgfunctie,kantoorfunctie,overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.7,
+   "eavesM": 8.7,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.382,
+    -0.924
+   ],
+   "frontMidRD": [
+    119777.85,
+    486362.02
+   ]
+  },
+  {
+   "pandId": "0363100012237253",
+   "street": "Marius van Bouwdijk Bastiaansestraat",
+   "numbers": [
+    1,
+    3,
+    5,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    81,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159,
+    161,
+    163,
+    165,
+    167,
+    169,
+    171,
+    173,
+    175,
+    177,
+    179,
+    181,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    195,
+    197,
+    199,
+    201,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213,
+    215
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1925,
+   "storeys3dbag": 5,
+   "units": 100,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 24.5,
+   "eavesM": 3.7,
+   "ridgeM": 19.7,
+   "roofMaxM": 23.2,
+   "normal": [
+    -0.924,
+    -0.383
+   ],
+   "frontMidRD": [
+    119853.57,
+    486248.84
+   ]
+  },
+  {
+   "pandId": "0363100012233702",
+   "street": "Marius van Bouwdijk Bastiaansestraat",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+   ],
+   "otherStreets": {
+    "Helmersplantsoen": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12
+    ]
+   },
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 35.9,
+   "eavesM": 5.5,
+   "ridgeM": 18,
+   "roofMaxM": 18.6,
+   "normal": [
+    0.923,
+    0.386
+   ],
+   "frontMidRD": [
+    119844.2,
+    486230.12
+   ]
+  },
+  {
+   "pandId": "0363100012218491",
+   "street": "Nicolaas Beetsstraat",
+   "numbers": [
+    139
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 3,
+   "ridgeM": 3,
+   "roofMaxM": 3,
+   "normal": [
+    -0.922,
+    -0.387
+   ],
+   "frontMidRD": [
+    119620.49,
+    486178.6
+   ]
+  },
+  {
+   "pandId": "0363100012166362",
+   "street": "Overtoom",
+   "numbers": [
+    112
+   ],
+   "otherStreets": {
+    "Eerste Constantijn Huygensstraat": [
+     98
+    ]
+   },
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.7,
+   "eavesM": 14.4,
+   "ridgeM": 17,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.381,
+    -0.925
+   ],
+   "frontMidRD": [
+    120105.69,
+    486225.33
+   ]
+  },
+  {
+   "pandId": "0363100012164234",
+   "street": "Overtoom",
+   "numbers": [
+    114
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 15.1,
+   "ridgeM": 18,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.379,
+    -0.925
+   ],
+   "frontMidRD": [
+    120099.47,
+    486222.81
+   ]
+  },
+  {
+   "pandId": "0363100012089314",
+   "street": "Overtoom",
+   "numbers": [
+    116,
+    118,
+    120,
+    122,
+    126
+   ],
+   "otherStreets": {
+    "Eerste Helmersstraat": [
+     65
+    ]
+   },
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie",
+    "winkelfunctie",
+    "logiesfunctie"
+   ],
+   "frontWidthM": 35,
+   "eavesM": 15.6,
+   "ridgeM": 20.2,
+   "roofMaxM": 20.2,
+   "normal": [
+    0.36,
+    -0.933
+   ],
+   "frontMidRD": [
+    120080.98,
+    486215.56
+   ]
+  },
+  {
+   "pandId": "0363100012159534",
+   "street": "Overtoom",
+   "numbers": [
+    128
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.5,
+   "ridgeM": 16,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.372,
+    -0.928
+   ],
+   "frontMidRD": [
+    120061.83,
+    486208.1
+   ]
+  },
+  {
+   "pandId": "0363100012152489",
+   "street": "Overtoom",
+   "numbers": [
+    130
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.9,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.354,
+    -0.935
+   ],
+   "frontMidRD": [
+    120056.19,
+    486205.9
+   ]
+  },
+  {
+   "pandId": "0363100012153279",
+   "street": "Overtoom",
+   "numbers": [
+    132
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 14.2,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.354,
+    -0.935
+   ],
+   "frontMidRD": [
+    120050.61,
+    486203.79
+   ]
+  },
+  {
+   "pandId": "0363100012155951",
+   "street": "Overtoom",
+   "numbers": [
+    134
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 15.8,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.362,
+    -0.932
+   ],
+   "frontMidRD": [
+    120044.74,
+    486201.58
+   ]
+  },
+  {
+   "pandId": "0363100012160751",
+   "street": "Overtoom",
+   "numbers": [
+    136
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 15.8,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120038.61,
+    486199.08
+   ]
+  },
+  {
+   "pandId": "0363100012157628",
+   "street": "Overtoom",
+   "numbers": [
+    138
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 15.9,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.361,
+    -0.933
+   ],
+   "frontMidRD": [
+    120032.4,
+    486196.8
+   ]
+  },
+  {
+   "pandId": "0363100012165322",
+   "street": "Overtoom",
+   "numbers": [
+    140
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.3,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.338,
+    -0.941
+   ],
+   "frontMidRD": [
+    120026.79,
+    486194.75
+   ]
+  },
+  {
+   "pandId": "0363100012167081",
+   "street": "Overtoom",
+   "numbers": [
+    148
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1879,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.394,
+    -0.919
+   ],
+   "frontMidRD": [
+    119993.48,
+    486180.35
+   ]
+  },
+  {
+   "pandId": "0363100012142082",
+   "street": "Overtoom",
+   "numbers": [
+    150
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1879,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.9,
+   "normal": [
+    0.394,
+    -0.919
+   ],
+   "frontMidRD": [
+    119988,
+    486178
+   ]
+  },
+  {
+   "pandId": "0363100012160072",
+   "street": "Overtoom",
+   "numbers": [
+    152
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1879,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 11.8,
+   "ridgeM": 14.5,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.394,
+    -0.919
+   ],
+   "frontMidRD": [
+    119982.18,
+    486175.5
+   ]
+  },
+  {
+   "pandId": "0363100012236002",
+   "street": "Overtoom",
+   "numbers": [
+    160,
+    162
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1879,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 11.8,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.397,
+    -0.918
+   ],
+   "frontMidRD": [
+    119973.78,
+    486171.88
+   ]
+  },
+  {
+   "pandId": "0363100012162391",
+   "street": "Overtoom",
+   "numbers": [
+    164
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.4,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.397,
+    -0.918
+   ],
+   "frontMidRD": [
+    119965.73,
+    486168.4
+   ]
+  },
+  {
+   "pandId": "0363100012164589",
+   "street": "Overtoom",
+   "numbers": [
+    166
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 15.9,
+   "ridgeM": 16.1,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.397,
+    -0.918
+   ],
+   "frontMidRD": [
+    119960.51,
+    486166.14
+   ]
+  },
+  {
+   "pandId": "0363100012157771",
+   "street": "Overtoom",
+   "numbers": [
+    168
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.7,
+   "ridgeM": 16,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.397,
+    -0.918
+   ],
+   "frontMidRD": [
+    119955.4,
+    486163.94
+   ]
+  },
+  {
+   "pandId": "0363100012167421",
+   "street": "Overtoom",
+   "numbers": [
+    170
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 15.8,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    0.396,
+    -0.918
+   ],
+   "frontMidRD": [
+    119950.32,
+    486161.74
+   ]
+  },
+  {
+   "pandId": "0363100012116218",
+   "street": "Overtoom",
+   "numbers": [
+    172
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1914,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 18.6,
+   "ridgeM": 20.6,
+   "roofMaxM": 20.6,
+   "normal": [
+    0.4,
+    -0.917
+   ],
+   "frontMidRD": [
+    119945.17,
+    486159.51
+   ]
+  },
+  {
+   "pandId": "0363100012073850",
+   "street": "Overtoom",
+   "numbers": [
+    174
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1914,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 18.1,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.399,
+    -0.917
+   ],
+   "frontMidRD": [
+    119940.02,
+    486157.27
+   ]
+  },
+  {
+   "pandId": "0363100012136240",
+   "street": "Overtoom",
+   "numbers": [
+    176
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1914,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 18.1,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.399,
+    -0.917
+   ],
+   "frontMidRD": [
+    119934.87,
+    486155.02
+   ]
+  },
+  {
+   "pandId": "0363100012164178",
+   "street": "Overtoom",
+   "numbers": [
+    182
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 9.2,
+   "ridgeM": 9.9,
+   "roofMaxM": 9.8,
+   "normal": [
+    0.388,
+    -0.922
+   ],
+   "frontMidRD": [
+    119930.28,
+    486153.09
+   ]
+  },
+  {
+   "pandId": "0363100012237254",
+   "street": "Overtoom",
+   "numbers": [
+    184,
+    186,
+    188,
+    194
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 29.3,
+   "eavesM": 16.1,
+   "ridgeM": 20.9,
+   "roofMaxM": 21.2,
+   "normal": [
+    0.395,
+    -0.919
+   ],
+   "frontMidRD": [
+    119914.85,
+    486146.44
+   ]
+  },
+  {
+   "pandId": "0363100012159386",
+   "street": "Overtoom",
+   "numbers": [
+    198
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 8.7,
+   "ridgeM": 11.2,
+   "roofMaxM": 11.2,
+   "normal": [
+    0.384,
+    -0.923
+   ],
+   "frontMidRD": [
+    119897.25,
+    486138.97
+   ]
+  },
+  {
+   "pandId": "0363100012062324",
+   "street": "Overtoom",
+   "numbers": [
+    200
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.1,
+   "eavesM": 19.4,
+   "ridgeM": 20.2,
+   "roofMaxM": 23.4,
+   "normal": [
+    0.384,
+    -0.923
+   ],
+   "frontMidRD": [
+    119890.68,
+    486136.24
+   ]
+  },
+  {
+   "pandId": "0363100012155869",
+   "street": "Overtoom",
+   "numbers": [
+    202
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 15.7,
+   "ridgeM": 20.4,
+   "roofMaxM": 20.7,
+   "normal": [
+    0.374,
+    -0.927
+   ],
+   "frontMidRD": [
+    119884.28,
+    486133.72
+   ]
+  },
+  {
+   "pandId": "0363100012158016",
+   "street": "Overtoom",
+   "numbers": [
+    204
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 19.3,
+   "ridgeM": 20.5,
+   "roofMaxM": 20.5,
+   "normal": [
+    0.374,
+    -0.927
+   ],
+   "frontMidRD": [
+    119878.12,
+    486131.24
+   ]
+  },
+  {
+   "pandId": "0363100012152352",
+   "street": "Overtoom",
+   "numbers": [
+    206
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 15.8,
+   "ridgeM": 20.5,
+   "roofMaxM": 20.5,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119871.82,
+    486128.59
+   ]
+  },
+  {
+   "pandId": "0363100012113945",
+   "street": "Overtoom",
+   "numbers": [
+    208
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.4,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.375,
+    -0.927
+   ],
+   "frontMidRD": [
+    119865.78,
+    486126.16
+   ]
+  },
+  {
+   "pandId": "0363100012156957",
+   "street": "Overtoom",
+   "numbers": [
+    210
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.4,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.375,
+    -0.927
+   ],
+   "frontMidRD": [
+    119860.23,
+    486123.91
+   ]
+  },
+  {
+   "pandId": "0363100012155518",
+   "street": "Overtoom",
+   "numbers": [
+    212
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.6,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.374,
+    -0.927
+   ],
+   "frontMidRD": [
+    119854.67,
+    486121.66
+   ]
+  },
+  {
+   "pandId": "0363100012152553",
+   "street": "Overtoom",
+   "numbers": [
+    214
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.375,
+    -0.927
+   ],
+   "frontMidRD": [
+    119849.1,
+    486119.41
+   ]
+  },
+  {
+   "pandId": "0363100012156406",
+   "street": "Overtoom",
+   "numbers": [
+    216
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.2,
+   "ridgeM": 19.6,
+   "roofMaxM": 19.6,
+   "normal": [
+    0.354,
+    -0.935
+   ],
+   "frontMidRD": [
+    119844.23,
+    486117.45
+   ]
+  },
+  {
+   "pandId": "0363100012165145",
+   "street": "Overtoom",
+   "numbers": [
+    218
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.2,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119840.08,
+    486115.78
+   ]
+  },
+  {
+   "pandId": "0363100012156618",
+   "street": "Overtoom",
+   "numbers": [
+    220
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.1,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119835.93,
+    486114.11
+   ]
+  },
+  {
+   "pandId": "0363100012161374",
+   "street": "Overtoom",
+   "numbers": [
+    222
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.6,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119831.78,
+    486112.44
+   ]
+  },
+  {
+   "pandId": "0363100012136399",
+   "street": "Overtoom",
+   "numbers": [
+    224
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 4,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 7.4,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.375,
+    -0.927
+   ],
+   "frontMidRD": [
+    119824.72,
+    486106.16
+   ]
+  },
+  {
+   "pandId": "0363100012235886",
+   "street": "Overtoom",
+   "numbers": [
+    226,
+    228
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie",
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 10.3,
+   "eavesM": 11.8,
+   "ridgeM": 15,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.379,
+    -0.925
+   ],
+   "frontMidRD": [
+    119813.81,
+    486100.6
+   ]
+  },
+  {
+   "pandId": "0363100012237036",
+   "street": "Overtoom",
+   "numbers": [
+    230,
+    232,
+    238
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 13,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.4,
+   "eavesM": 14.5,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.37,
+    -0.929
+   ],
+   "frontMidRD": [
+    119800.51,
+    486095.19
+   ]
+  },
+  {
+   "pandId": "0363100012153201",
+   "street": "Overtoom",
+   "numbers": [
+    240
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 16.9,
+   "ridgeM": 19.7,
+   "roofMaxM": 19.8,
+   "normal": [
+    0.376,
+    -0.927
+   ],
+   "frontMidRD": [
+    119789.32,
+    486090.65
+   ]
+  },
+  {
+   "pandId": "0363100012159887",
+   "street": "Overtoom",
+   "numbers": [
+    242
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 17,
+   "ridgeM": 19.6,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.38,
+    -0.925
+   ],
+   "frontMidRD": [
+    119783.93,
+    486088.45
+   ]
+  },
+  {
+   "pandId": "0363100012159155",
+   "street": "Overtoom",
+   "numbers": [
+    244
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 14.7,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119777.84,
+    486085.97
+   ]
+  },
+  {
+   "pandId": "0363100012157266",
+   "street": "Overtoom",
+   "numbers": [
+    246
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 17.8,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.388,
+    -0.922
+   ],
+   "frontMidRD": [
+    119772.32,
+    486083.71
+   ]
+  },
+  {
+   "pandId": "0363100012158630",
+   "street": "Overtoom",
+   "numbers": [
+    248
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 17.9,
+   "ridgeM": 18,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.407,
+    -0.913
+   ],
+   "frontMidRD": [
+    119767.81,
+    486081.75
+   ]
+  },
+  {
+   "pandId": "0363100012163573",
+   "street": "Overtoom",
+   "numbers": [
+    250
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 14.2,
+   "ridgeM": 17.5,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119763.18,
+    486079.79
+   ]
+  },
+  {
+   "pandId": "0363100012163426",
+   "street": "Overtoom",
+   "numbers": [
+    252
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 16.3,
+   "ridgeM": 19.1,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.395,
+    -0.919
+   ],
+   "frontMidRD": [
+    119757.95,
+    486077.6
+   ]
+  },
+  {
+   "pandId": "0363100012156642",
+   "street": "Overtoom",
+   "numbers": [
+    254
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 16.6,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.401,
+    -0.916
+   ],
+   "frontMidRD": [
+    119752.03,
+    486075.03
+   ]
+  },
+  {
+   "pandId": "0363100012155872",
+   "street": "Overtoom",
+   "numbers": [
+    256
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 12.8,
+   "ridgeM": 18,
+   "roofMaxM": 18,
+   "normal": [
+    0.404,
+    -0.915
+   ],
+   "frontMidRD": [
+    119746.15,
+    486072.45
+   ]
+  },
+  {
+   "pandId": "0363100012165348",
+   "street": "Overtoom",
+   "numbers": [
+    260
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.9,
+   "eavesM": 16.4,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.389,
+    -0.921
+   ],
+   "frontMidRD": [
+    119738.67,
+    486069.23
+   ]
+  },
+  {
+   "pandId": "0363100012163364",
+   "street": "Overtoom",
+   "numbers": [
+    262
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1928,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 16.4,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.391,
+    -0.92
+   ],
+   "frontMidRD": [
+    119729.38,
+    486065.4
+   ]
+  },
+  {
+   "pandId": "0363100012164171",
+   "street": "Overtoom",
+   "numbers": [
+    264
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1928,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 12.7,
+   "ridgeM": 15.1,
+   "roofMaxM": 15,
+   "normal": [
+    0.395,
+    -0.919
+   ],
+   "frontMidRD": [
+    119722.35,
+    486062.39
+   ]
+  },
+  {
+   "pandId": "0363100012094328",
+   "street": "Overtoom",
+   "numbers": [
+    266
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1928,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 13,
+   "ridgeM": 17,
+   "roofMaxM": 17,
+   "normal": [
+    0.382,
+    -0.924
+   ],
+   "frontMidRD": [
+    119717.53,
+    486060.36
+   ]
+  },
+  {
+   "pandId": "0363100012143916",
+   "street": "Overtoom",
+   "numbers": [
+    268,
+    270
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie,woonfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 15.1,
+   "ridgeM": 20.1,
+   "roofMaxM": 20,
+   "normal": [
+    0.369,
+    -0.929
+   ],
+   "frontMidRD": [
+    119710.32,
+    486057.51
+   ]
+  },
+  {
+   "pandId": "0363100012159328",
+   "street": "Overtoom",
+   "numbers": [
+    272
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1938,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "onderwijsfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 7,
+   "ridgeM": 9.8,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.393,
+    -0.919
+   ],
+   "frontMidRD": [
+    119703.48,
+    486054.73
+   ]
+  },
+  {
+   "pandId": "0363100012154297",
+   "street": "Overtoom",
+   "numbers": [
+    274
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1938,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 8.9,
+   "ridgeM": 9.3,
+   "roofMaxM": 9.2,
+   "normal": [
+    0.37,
+    -0.929
+   ],
+   "frontMidRD": [
+    119699.26,
+    486052.98
+   ]
+  },
+  {
+   "pandId": "0363100012157800",
+   "street": "Overtoom",
+   "numbers": [
+    276
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1938,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 10.5,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.387,
+    -0.922
+   ],
+   "frontMidRD": [
+    119694.12,
+    486050.8
+   ]
+  },
+  {
+   "pandId": "0363100012165851",
+   "street": "Overtoom",
+   "numbers": [
+    278
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4,
+   "eavesM": 13.3,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.371,
+    -0.929
+   ],
+   "frontMidRD": [
+    119689.18,
+    486048.77
+   ]
+  },
+  {
+   "pandId": "0363100012152330",
+   "street": "Overtoom",
+   "numbers": [
+    280
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 11.1,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.374,
+    -0.927
+   ],
+   "frontMidRD": [
+    119683.52,
+    486046.5
+   ]
+  },
+  {
+   "pandId": "0363100012164259",
+   "street": "Overtoom",
+   "numbers": [
+    282
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.5,
+   "eavesM": 11.6,
+   "ridgeM": 15.2,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.375,
+    -0.927
+   ],
+   "frontMidRD": [
+    119677.45,
+    486044.04
+   ]
+  },
+  {
+   "pandId": "0363100012166522",
+   "street": "Overtoom",
+   "numbers": [
+    284
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.7,
+   "ridgeM": 12.7,
+   "roofMaxM": 12.7,
+   "normal": [
+    0.37,
+    -0.929
+   ],
+   "frontMidRD": [
+    119671.17,
+    486041.5
+   ]
+  },
+  {
+   "pandId": "0363100012164395",
+   "street": "Overtoom",
+   "numbers": [
+    286
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 11.7,
+   "ridgeM": 13,
+   "roofMaxM": 12.9,
+   "normal": [
+    0.361,
+    -0.933
+   ],
+   "frontMidRD": [
+    119665.59,
+    486039.29
+   ]
+  },
+  {
+   "pandId": "0363100012121894",
+   "street": "Overtoom",
+   "numbers": [
+    288
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 12.4,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.365,
+    -0.931
+   ],
+   "frontMidRD": [
+    119659.98,
+    486037.17
+   ]
+  },
+  {
+   "pandId": "0363100012160390",
+   "street": "Overtoom",
+   "numbers": [
+    290
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 9.8,
+   "ridgeM": 10.8,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.379,
+    -0.926
+   ],
+   "frontMidRD": [
+    119654.45,
+    486034.87
+   ]
+  },
+  {
+   "pandId": "0363100012156155",
+   "street": "Overtoom",
+   "numbers": [
+    292
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie,woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 9.8,
+   "ridgeM": 10.8,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.378,
+    -0.926
+   ],
+   "frontMidRD": [
+    119648.87,
+    486032.59
+   ]
+  },
+  {
+   "pandId": "0363100012156585",
+   "street": "Overtoom",
+   "numbers": [
+    294
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1880,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 7.6,
+   "ridgeM": 10.7,
+   "roofMaxM": 11.2,
+   "normal": [
+    0.373,
+    -0.928
+   ],
+   "frontMidRD": [
+    119643.31,
+    486030.24
+   ]
+  },
+  {
+   "pandId": "0363100012163462",
+   "street": "Overtoom",
+   "numbers": [
+    296
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 4,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 11.6,
+   "ridgeM": 12.3,
+   "roofMaxM": 12.2,
+   "normal": [
+    0.372,
+    -0.928
+   ],
+   "frontMidRD": [
+    119637.66,
+    486028.12
+   ]
+  },
+  {
+   "pandId": "0363100012086618",
+   "street": "Overtoom",
+   "numbers": [
+    298
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.377,
+    -0.926
+   ],
+   "frontMidRD": [
+    119632.31,
+    486025.96
+   ]
+  },
+  {
+   "pandId": "0363100012094391",
+   "street": "Pesthuislaan",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    77
+   ],
+   "otherStreets": {
+    "Marius van Bouwdijk Bastiaansestraat": [
+     24,
+     26,
+     28,
+     30,
+     32,
+     34,
+     36,
+     38,
+     40,
+     42,
+     44,
+     46,
+     48,
+     50,
+     52,
+     54,
+     56,
+     58,
+     60,
+     62
+    ],
+    "Ketelhuisplein": [
+     1,
+     3,
+     5,
+     7,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39
+    ],
+    "WG-plein": [
+     84,
+     86
+    ]
+   },
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 73,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "Street \"Pesthuislaan\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012138947",
+   "street": "Pesthuislaan",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98
+   ],
+   "otherStreets": {
+    "Anna Spenglerstraat": [
+     63,
+     65,
+     67,
+     69,
+     71,
+     73,
+     75,
+     77,
+     79,
+     81,
+     83,
+     85,
+     87,
+     89,
+     91
+    ],
+    "Ketelhuisplein": [
+     41,
+     43,
+     45,
+     47
+    ]
+   },
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 68,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie",
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "Street \"Pesthuislaan\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012217800",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "No footprint edge faces Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012164809",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 14.1,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    119960.83,
+    486289.58
+   ]
+  },
+  {
+   "pandId": "0363100012133077",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 17.8,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.386,
+    -0.922
+   ],
+   "frontMidRD": [
+    119948.19,
+    486396.84
+   ]
+  },
+  {
+   "pandId": "0363100012166855",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 16.1,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    119963.29,
+    486283.67
+   ]
+  },
+  {
+   "pandId": "0363100012157315",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 16.4,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.926,
+    0.378
+   ],
+   "frontMidRD": [
+    119965.69,
+    486277.58
+   ]
+  },
+  {
+   "pandId": "0363100012158240",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.7,
+   "eavesM": 14.4,
+   "ridgeM": 16.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.921,
+    0.391
+   ],
+   "frontMidRD": [
+    119968.34,
+    486271.5
+   ]
+  },
+  {
+   "pandId": "0363100012118170",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    37,
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1989,
+   "storeys3dbag": 0,
+   "units": 93,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 23,
+   "eavesM": 16.5,
+   "ridgeM": 19.6,
+   "roofMaxM": 19.6,
+   "normal": [
+    -0.922,
+    -0.387
+   ],
+   "frontMidRD": [
+    119950.72,
+    486367.85
+   ]
+  },
+  {
+   "pandId": "0363100012158353",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 16,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    0.92,
+    0.391
+   ],
+   "frontMidRD": [
+    119970.93,
+    486265.4
+   ]
+  },
+  {
+   "pandId": "0363100012152804",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 16.4,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.924,
+    0.383
+   ],
+   "frontMidRD": [
+    119973.38,
+    486259.25
+   ]
+  },
+  {
+   "pandId": "0363100012163329",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 15.2,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.921,
+    0.389
+   ],
+   "frontMidRD": [
+    119976.07,
+    486253.09
+   ]
+  },
+  {
+   "pandId": "0363100012161303",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.7,
+   "eavesM": 12.4,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119982.87,
+    486288.45
+   ]
+  },
+  {
+   "pandId": "0363100012141334",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1883,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.7,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.923,
+    0.384
+   ],
+   "frontMidRD": [
+    119984.26,
+    486233.29
+   ]
+  },
+  {
+   "pandId": "0363100012160948",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 12.7,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119985.34,
+    486282.55
+   ]
+  },
+  {
+   "pandId": "0363100012237233",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1883,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.933,
+    0.359
+   ],
+   "frontMidRD": [
+    119986.54,
+    486227.71
+   ]
+  },
+  {
+   "pandId": "0363100012156177",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.7,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119987.65,
+    486276.86
+   ]
+  },
+  {
+   "pandId": "0363100012161191",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1883,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 14.8,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.924,
+    0.382
+   ],
+   "frontMidRD": [
+    119988.91,
+    486221.91
+   ]
+  },
+  {
+   "pandId": "0363100012156271",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119989.94,
+    486271.35
+   ]
+  },
+  {
+   "pandId": "0363100012157574",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1883,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 14.1,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    0.924,
+    0.382
+   ],
+   "frontMidRD": [
+    119991.45,
+    486215.88
+   ]
+  },
+  {
+   "pandId": "0363100012160012",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.8,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119992.23,
+    486265.85
+   ]
+  },
+  {
+   "pandId": "0363100012162664",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 19.1,
+   "ridgeM": 22.1,
+   "roofMaxM": 22.1,
+   "normal": [
+    0.924,
+    0.382
+   ],
+   "frontMidRD": [
+    119993.83,
+    486210.12
+   ]
+  },
+  {
+   "pandId": "0363100012152759",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    53
+   ],
+   "otherStreets": {
+    "Eerste Helmersstraat": [
+     84
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 12.7,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    119994.61,
+    486260.29
+   ]
+  },
+  {
+   "pandId": "0363100012236368",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    54,
+    56
+   ],
+   "otherStreets": {
+    "Overtoom": [
+     146
+    ]
+   },
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 23,
+   "eavesM": 12.7,
+   "ridgeM": 21.3,
+   "roofMaxM": 21.3,
+   "normal": [
+    0.923,
+    0.385
+   ],
+   "frontMidRD": [
+    119999.49,
+    486196.8
+   ]
+  },
+  {
+   "pandId": "0363100012154310",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    57
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 15.1,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.5,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    120004.4,
+    486236.87
+   ]
+  },
+  {
+   "pandId": "0363100012237217",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 3.3,
+   "ridgeM": 9.7,
+   "roofMaxM": 10.1,
+   "normal": [
+    0.925,
+    0.381
+   ],
+   "frontMidRD": [
+    119980.11,
+    486199.96
+   ]
+  },
+  {
+   "pandId": "0363100012163208",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 14.9,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    120006.91,
+    486230.82
+   ]
+  },
+  {
+   "pandId": "0363100012236468",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 3.6,
+   "ridgeM": 9.6,
+   "roofMaxM": 9.9,
+   "normal": [
+    0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    119975.16,
+    486197.97
+   ]
+  },
+  {
+   "pandId": "0363100012165865",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    61
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 15,
+   "ridgeM": 18.5,
+   "roofMaxM": 18.5,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    120009.4,
+    486224.83
+   ]
+  },
+  {
+   "pandId": "0363100012236697",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.9,
+   "eavesM": 3.4,
+   "ridgeM": 9.5,
+   "roofMaxM": 9.5,
+   "normal": [
+    0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    119967.24,
+    486194.78
+   ]
+  },
+  {
+   "pandId": "0363100012136248",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    63
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.2,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    -0.923,
+    -0.384
+   ],
+   "frontMidRD": [
+    120011.79,
+    486219.1
+   ]
+  },
+  {
+   "pandId": "0363100012152854",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    65
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.6,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    -0.922,
+    -0.386
+   ],
+   "frontMidRD": [
+    120014.17,
+    486213.62
+   ]
+  },
+  {
+   "pandId": "0363100012166791",
+   "street": "Tweede Constantijn Huygensstraat",
+   "numbers": [
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 13.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.922,
+    -0.388
+   ],
+   "frontMidRD": [
+    120016.35,
+    486208.14
+   ]
+  },
+  {
+   "pandId": "0363100012159023",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    101,
+    103,
+    105,
+    107
+   ],
+   "otherStreets": {
+    "Eerste Constantijn Huygensstraat": [
+     68,
+     70
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 29.5,
+   "eavesM": 13.9,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.429,
+    0.903
+   ],
+   "frontMidRD": [
+    120053.04,
+    486324.71
+   ]
+  },
+  {
+   "pandId": "0363100012156775",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    104,
+    106
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 17.3,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.422,
+    -0.906
+   ],
+   "frontMidRD": [
+    120044.21,
+    486336.98
+   ]
+  },
+  {
+   "pandId": "0363100012167355",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    108
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.2,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.42,
+    -0.908
+   ],
+   "frontMidRD": [
+    120036.03,
+    486333.17
+   ]
+  },
+  {
+   "pandId": "0363100012162206",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    109
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.7,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.424,
+    0.906
+   ],
+   "frontMidRD": [
+    120037.07,
+    486317.18
+   ]
+  },
+  {
+   "pandId": "0363100012160097",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    110
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.9,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    120030.57,
+    486330.64
+   ]
+  },
+  {
+   "pandId": "0363100012153659",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.7,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.423,
+    0.906
+   ],
+   "frontMidRD": [
+    120031.68,
+    486314.66
+   ]
+  },
+  {
+   "pandId": "0363100012156161",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    112
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.8,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    0.423,
+    -0.906
+   ],
+   "frontMidRD": [
+    120025.11,
+    486328.09
+   ]
+  },
+  {
+   "pandId": "0363100012157514",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.1,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.2,
+   "normal": [
+    -0.423,
+    0.906
+   ],
+   "frontMidRD": [
+    120026.32,
+    486312.16
+   ]
+  },
+  {
+   "pandId": "0363100012152950",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    114
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1896,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.4,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    120019.68,
+    486325.57
+   ]
+  },
+  {
+   "pandId": "0363100012155367",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    115
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    -0.423,
+    0.906
+   ],
+   "frontMidRD": [
+    120020.78,
+    486309.57
+   ]
+  },
+  {
+   "pandId": "0363100012158217",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    116
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.4,
+   "ridgeM": 15.3,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.423,
+    -0.906
+   ],
+   "frontMidRD": [
+    120014.18,
+    486323.01
+   ]
+  },
+  {
+   "pandId": "0363100012155436",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1892,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 12.9,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    -0.423,
+    0.906
+   ],
+   "frontMidRD": [
+    120015.21,
+    486306.76
+   ]
+  },
+  {
+   "pandId": "0363100012102084",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    178,
+    180,
+    182,
+    184,
+    186,
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202,
+    204,
+    206
+   ],
+   "otherStreets": {
+    "Tweede Constantijn Huygensstraat": [
+     41
+    ]
+   },
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 46,
+   "groundUses": [
+    "woonfunctie",
+    "sportfunctie"
+   ],
+   "frontWidthM": 39.2,
+   "eavesM": 12.4,
+   "ridgeM": 18,
+   "roofMaxM": 21.2,
+   "normal": [
+    0.423,
+    -0.906
+   ],
+   "frontMidRD": [
+    119993.66,
+    486313.48
+   ]
+  },
+  {
+   "pandId": "0363100012162430",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    119
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.1,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.422,
+    0.906
+   ],
+   "frontMidRD": [
+    120010.55,
+    486304.79
+   ]
+  },
+  {
+   "pandId": "0363100012155403",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    121
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 13.9,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    -0.422,
+    0.906
+   ],
+   "frontMidRD": [
+    120003.97,
+    486301.73
+   ]
+  },
+  {
+   "pandId": "0363100012162981",
+   "street": "Tweede Helmersstraat",
+   "numbers": [
+    123
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.8,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.41,
+    0.912
+   ],
+   "frontMidRD": [
+    119998.23,
+    486299.07
+   ]
+  },
+  {
+   "pandId": "0363100012079015",
+   "street": "WG-plein",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    85,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 0,
+   "units": 98,
+   "groundUses": [
+    "industriefunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 18.6,
+   "ridgeM": 25.5,
+   "roofMaxM": 25.5,
+   "normal": [
+    -0.922,
+    -0.386
+   ],
+   "frontMidRD": [
+    119864.79,
+    486334.6
+   ]
+  },
+  {
+   "pandId": "0363100012233657",
+   "street": "WG-plein",
+   "numbers": [
+    100,
+    101,
+    102,
+    105,
+    108,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    139,
+    150,
+    151,
+    152,
+    153,
+    156,
+    159,
+    163,
+    166,
+    167,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    194,
+    200,
+    201,
+    202,
+    206,
+    209,
+    212,
+    215,
+    216,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    231,
+    232,
+    233,
+    234,
+    235,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    250,
+    251,
+    252,
+    253,
+    256,
+    259,
+    262,
+    265,
+    266,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    300,
+    301,
+    302,
+    303,
+    304,
+    307,
+    310,
+    313,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    350,
+    351,
+    352,
+    353,
+    354,
+    357,
+    360,
+    363,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    389,
+    390,
+    391,
+    392,
+    393,
+    400,
+    401,
+    402,
+    403,
+    406,
+    409,
+    412,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    450,
+    451,
+    452,
+    453,
+    456,
+    459,
+    462,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    480,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    550,
+    551,
+    552,
+    553,
+    555,
+    556,
+    560,
+    561,
+    562,
+    563,
+    564,
+    566,
+    567,
+    568,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    650,
+    700,
+    702,
+    703,
+    750,
+    751,
+    752,
+    753,
+    755,
+    756,
+    800,
+    801,
+    804,
+    807,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    850,
+    851,
+    854,
+    857,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 0,
+   "units": 313,
+   "groundUses": [
+    "kantoorfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 29.3,
+   "eavesM": 20.2,
+   "ridgeM": 36,
+   "roofMaxM": 36,
+   "normal": [
+    0.387,
+    -0.922
+   ],
+   "frontMidRD": [
+    119887.52,
+    486410.4
+   ]
+  },
+  {
+   "pandId": "0363100012150383",
+   "street": "WG-plein",
+   "numbers": [
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    880,
+    881
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 9.3,
+   "eavesM": 3.4,
+   "ridgeM": 12.4,
+   "roofMaxM": 12.5,
+   "normal": [
+    -0.382,
+    0.924
+   ],
+   "frontMidRD": [
+    119875.26,
+    486244.96
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "street": "Adriaan van Bergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114316",
+   "addresses": [
+    "Adriaan van Bergenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 70",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000722461"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4541407196,
+     "lngLat": [
+      4.8638811,
+      52.3725476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "70",
+      "addr:street": "Willem de Zwijgerlaan",
+      "amenity": "brothel",
+      "name": "Asmara Sexclub Amsterdam",
+      "phone": "+31 20 618 4069",
+      "website": "https://www.asmara.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012120892",
+   "addresses": [
+    "Adriaan van Bergenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adriaan van Bergenstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561838"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095019",
+   "addresses": [
+    "Adriaan van Bergenstraat 2",
+    "Adriaan van Bergenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000645757"
+    },
+    {
+     "address": "Adriaan van Bergenstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012067017"
+    },
+    {
+     "address": "Adriaan van Bergenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000561830"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

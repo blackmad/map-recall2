@@ -1,0 +1,216 @@
+{
+ "street": "Geuzenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012129548",
+   "addresses": [
+    "Geuzenkade 54",
+    "Geuzenkade 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 54-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645418"
+    },
+    {
+     "address": "Geuzenkade 55-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645422"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145575",
+   "addresses": [
+    "Geuzenkade 56",
+    "Geuzenkade 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 56-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645426"
+    },
+    {
+     "address": "Geuzenkade 57-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645430"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066378",
+   "addresses": [
+    "Geuzenkade 58",
+    "Geuzenkade 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 58-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645434"
+    },
+    {
+     "address": "Geuzenkade 59-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645438"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070791",
+   "addresses": [
+    "Geuzenkade 60",
+    "Geuzenkade 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 60-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645442"
+    },
+    {
+     "address": "Geuzenkade 61-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645446"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065941",
+   "addresses": [
+    "Geuzenkade 62",
+    "Geuzenkade 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 62-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645450"
+    },
+    {
+     "address": "Geuzenkade 63-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000645454"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121373",
+   "addresses": [
+    "Geuzenkade 64",
+    "Geuzenkade 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 64-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645458"
+    },
+    {
+     "address": "Geuzenkade 65-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645462"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098573",
+   "addresses": [
+    "Geuzenkade 66",
+    "Geuzenkade 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 66-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645466"
+    },
+    {
+     "address": "Geuzenkade 67-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645470"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071698",
+   "addresses": [
+    "Geuzenkade 68",
+    "Geuzenkade 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 68-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000645474"
+    },
+    {
+     "address": "Geuzenkade 69-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645478"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061590",
+   "addresses": [
+    "Geuzenkade 70",
+    "Geuzenkade 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 70-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000645482"
+    },
+    {
+     "address": "Geuzenkade 71-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645486"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

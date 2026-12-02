@@ -1,0 +1,167 @@
+{
+ "street": "Mauritsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012129661",
+   "addresses": [
+    "Mauritsstraat 22",
+    "Mauritsstraat 24",
+    "Mauritsstraat 26",
+    "Mauritsstraat 28",
+    "Mauritsstraat 30",
+    "Mauritsstraat 32",
+    "Mauritsstraat 34",
+    "Mauritsstraat 36",
+    "Mauritsstraat 38",
+    "Mauritsstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauritsstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000928221"
+    },
+    {
+     "address": "Mauritsstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000928223"
+    },
+    {
+     "address": "Mauritsstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000928225"
+    },
+    {
+     "address": "Mauritsstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000928226"
+    },
+    {
+     "address": "Mauritsstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000928227"
+    },
+    {
+     "address": "Mauritsstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000928228"
+    },
+    {
+     "address": "Mauritsstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000928229"
+    },
+    {
+     "address": "Mauritsstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000928224"
+    },
+    {
+     "address": "Mauritsstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000928220"
+    },
+    {
+     "address": "Mauritsstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000928222"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122901",
+   "addresses": [
+    "Mauritsstraat 2",
+    "Mauritsstraat 4",
+    "Mauritsstraat 6",
+    "Mauritsstraat 8",
+    "Mauritsstraat 10",
+    "Mauritsstraat 12",
+    "Mauritsstraat 14",
+    "Mauritsstraat 16",
+    "Mauritsstraat 18",
+    "Mauritsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauritsstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000928209"
+    },
+    {
+     "address": "Mauritsstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000928210"
+    },
+    {
+     "address": "Mauritsstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000928211"
+    },
+    {
+     "address": "Mauritsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000928217"
+    },
+    {
+     "address": "Mauritsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000928219"
+    },
+    {
+     "address": "Mauritsstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000928218"
+    },
+    {
+     "address": "Mauritsstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000928213"
+    },
+    {
+     "address": "Mauritsstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000928216"
+    },
+    {
+     "address": "Mauritsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000928212"
+    },
+    {
+     "address": "Mauritsstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000928215"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

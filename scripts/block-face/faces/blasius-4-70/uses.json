@@ -1,0 +1,334 @@
+{
+ "street": "Blasiusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118749",
+   "addresses": [
+    "Blasiusstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000587770"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162896",
+   "addresses": [
+    "Blasiusstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000587762"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157711",
+   "addresses": [
+    "Blasiusstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000587755"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165918",
+   "addresses": [
+    "Blasiusstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000587749"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163568",
+   "addresses": [
+    "Blasiusstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000587743"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162884",
+   "addresses": [
+    "Blasiusstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001018548"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157385",
+   "addresses": [
+    "Blasiusstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000587736"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157499",
+   "addresses": [
+    "Blasiusstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000587732"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158586",
+   "addresses": [
+    "Blasiusstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 22-H",
+     "use": "kantoorfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000587729"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157317",
+   "addresses": [
+    "Blasiusstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000587724"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107063",
+   "addresses": [
+    "Blasiusstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000997108"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163746",
+   "addresses": [
+    "Blasiusstraat 16"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166455",
+   "addresses": [
+    "Blasiusstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 14-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000587700"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107253",
+   "addresses": [
+    "Blasiusstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000587692"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167044",
+   "addresses": [
+    "Blasiusstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000994475"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158254",
+   "addresses": [
+    "Blasiusstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000587676"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166893",
+   "addresses": [
+    "Blasiusstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012161708"
+    },
+    {
+     "address": "Blasiusstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000587669"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155375",
+   "addresses": [
+    "Blasiusstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000587663"
+    },
+    {
+     "address": "Blasiusstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012124567"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12057677422,
+     "lngLat": [
+      4.9074637,
+      52.3561596
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "node",
+     "id": 12733277766,
+     "lngLat": [
+      4.90752,
+      52.3561144
+     ],
+     "tags": {
+      "artwork_type": "mural",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.2
+    }
+   ]
+  }
+ ]
+}

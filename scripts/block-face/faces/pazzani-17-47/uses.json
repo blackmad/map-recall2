@@ -1,0 +1,363 @@
+{
+ "street": "Pazzanistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237235",
+   "addresses": [
+    "Pazzanistraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 17",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000992789"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449037,
+     "lngLat": [
+      4.8734212,
+      52.3861486
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "name": "Theateralliantie",
+      "office": "foundation",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236651",
+   "addresses": [
+    "Pazzanistraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1253,
+     "bagId": "0363010000992790"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236952",
+   "addresses": [
+    "Pazzanistraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 21",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010001018069"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14020161727,
+     "lngLat": [
+      4.8731555,
+      52.3861311
+     ],
+     "tags": {
+      "check_date": "16-07-2026",
+      "name": "Museum Amsterdam in motion",
+      "tourism": "museum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236486",
+   "addresses": [
+    "Pazzanistraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 23",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000992791"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449092,
+     "lngLat": [
+      4.8730248,
+      52.3861379
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "check_date": "2025-05-31",
+      "shop": "vacant"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236902",
+   "addresses": [
+    "Pazzanistraat 25",
+    "Pazzanistraat 27",
+    "Pazzanistraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 25",
+     "use": "winkelfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000992792"
+    },
+    {
+     "address": "Pazzanistraat 29",
+     "use": "winkelfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000992793"
+    },
+    {
+     "address": "Pazzanistraat 27",
+     "use": "winkelfunctie",
+     "areaM2": 176,
+     "bagId": "0363010001018070"
+    },
+    {
+     "address": "Pazzanistraat 27",
+     "use": "industriefunctie,winkelfunctie",
+     "areaM2": 951,
+     "bagId": "0363010012096392"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449102,
+     "lngLat": [
+      4.8728161,
+      52.3860888
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "amenity": "pub",
+      "branch": "Westergas",
+      "email": "westergas@brouwerijtroost.nl",
+      "microbrewery": "yes",
+      "name": "Brouwerij Troost",
+      "opening_hours": "Tu-Th 11:00-01:00, Su,Mo 11:00-23:00, Fr,Sa 11:00-02:00",
+      "phone": "+31 20 737 1028",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://brouwerijtroost.nl/en/",
+      "wheelchair": "limited",
+      "wikidata": "Q28034318",
+      "wikipedia": "nl:Brouwerij Troost"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    },
+    {
+     "type": "way",
+     "id": 57863294,
+     "lngLat": [
+      4.8728262,
+      52.3859898
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "building": "retail",
+      "height": "10.1",
+      "name": "Zuiveringsgebouw",
+      "ref:bag": "0363100012236902",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1885",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 57863294,
+     "lngLat": [
+      4.8728262,
+      52.3859898
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "building": "retail",
+      "height": "10.1",
+      "name": "Zuiveringsgebouw",
+      "ref:bag": "0363100012236902",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1885",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236613",
+   "addresses": [
+    "Pazzanistraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 31",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010001018071"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236221",
+   "addresses": [
+    "Pazzanistraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 33",
+     "use": "winkelfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000992794"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449117,
+     "lngLat": [
+      4.8724961,
+      52.3861266
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "check_date": "2023-08-10",
+      "name": "Westergas",
+      "office": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://westergas.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236961",
+   "addresses": [
+    "Pazzanistraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 35",
+     "use": "winkelfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000992795"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236031",
+   "addresses": [
+    "Pazzanistraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 37",
+     "use": "industriefunctie",
+     "areaM2": 1655,
+     "bagId": "0363010001018072"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449124,
+     "lngLat": [
+      4.8721438,
+      52.3861071
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "email": "service@fabrique-lumieres.com",
+      "fee": "yes",
+      "name": "Fabrique des Lumières",
+      "opening_hours": "Mo-Th 09:30-17:00; Fr-Sa 09:30-21:00; Su 09:30-18:00",
+      "phone": "+31 20 247 9500",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "attraction",
+      "website": "https://www.fabrique-lumieres.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

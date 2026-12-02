@@ -1,0 +1,89 @@
+{
+ "street": "Geuzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012132684",
+   "addresses": [
+    "Geuzenstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000645758"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144505",
+   "addresses": [
+    "Geuzenstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000645753"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093620",
+   "addresses": [
+    "Geuzenstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000645748"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145270",
+   "addresses": [
+    "Geuzenstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000645740"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122905",
+   "addresses": [
+    "Geuzenstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000645732"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

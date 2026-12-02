@@ -1,0 +1,357 @@
+{
+ "street": "Ruyschstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159381",
+   "addresses": [
+    "Ruyschstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 52-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000800736"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 469636085,
+     "lngLat": [
+      4.9098533,
+      52.3572993
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "52-H",
+      "addr:postcode": "1091CD",
+      "addr:street": "Ruyschstraat",
+      "amenity": "cafe",
+      "branch": "Amsterdam Ruyschstraat",
+      "brand": "Bagels & Beans",
+      "brand:website": "https://www.bagelsbeans.nl",
+      "brand:wikidata": "Q13433690",
+      "check_date": "2024-07-25",
+      "check_date:opening_hours": "2023-04-14",
+      "contact:facebook": "bagelsbeans",
+      "contact:instagram": "bagelsbeans",
+      "cuisine": "coffee_shop",
+      "email": "ruyschstraat@bagelsbeans.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Bagels & Beans",
+      "not:brand:wikidata": "Q5140923",
+      "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 468 4425",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.bagelsbeans.nl/vestigingen/amsterdam-ruyschstraat/",
+      "website:menu": "https://www.bagelsbeans.nl/wp-content/uploads/Menupaginas_2-luik_ENG_LR.pdf",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160422",
+   "addresses": [
+    "Ruyschstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000800728"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166075",
+   "addresses": [
+    "Ruyschstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000800717"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159089",
+   "addresses": [
+    "Ruyschstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000800715"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162457",
+   "addresses": [
+    "Ruyschstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001005426"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162657",
+   "addresses": [
+    "Ruyschstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 42-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000800701"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12733397878,
+     "lngLat": [
+      4.9094282,
+      52.3571709
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "name": "Magna",
+      "opening_hours": "We-Su 17:00-22:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162376",
+   "addresses": [
+    "Ruyschstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000800695"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100361",
+   "addresses": [
+    "Ruyschstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010001000038"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157622",
+   "addresses": [
+    "Ruyschstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000800683"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236019",
+   "addresses": [
+    "Ruyschstraat 32",
+    "Ruyschstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 34-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000800675"
+    },
+    {
+     "address": "Ruyschstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011290732"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155499",
+   "addresses": [
+    "Ruyschstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000800661"
+    },
+    {
+     "address": "Ruyschstraat 30-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000800662"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160770",
+   "addresses": [
+    "Ruyschstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000800654"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161976",
+   "addresses": [
+    "Ruyschstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000800649"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127230",
+   "addresses": [
+    "Ruyschstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000997116"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157769",
+   "addresses": [
+    "Ruyschstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000800638"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158507",
+   "addresses": [
+    "Ruyschstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000991526"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157324",
+   "addresses": [
+    "Ruyschstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000800621"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

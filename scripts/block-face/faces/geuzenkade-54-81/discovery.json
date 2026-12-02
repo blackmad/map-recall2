@@ -1,0 +1,1620 @@
+{
+ "street": "Geuzenkade",
+ "seed": "0363100012129548",
+ "members": [
+  "0363100012129548",
+  "0363100012145575",
+  "0363100012066378",
+  "0363100012070791",
+  "0363100012065941",
+  "0363100012121373",
+  "0363100012098573",
+  "0363100012071698",
+  "0363100012061590"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012129548 (face continues: 151655)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012061590 (face continues: 110652 108933 108334 106542 078117)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061795",
+   "reason": "frontage 41.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012062308",
+   "reason": "frontage 85.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012062742",
+   "reason": "frontage 49.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012062770",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012062930",
+   "reason": "frontage 119.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012063058",
+   "reason": "frontage 54.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012063550",
+   "reason": "frontage 47.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012063633",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012063847",
+   "reason": "frontage 93.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012064748",
+   "reason": "frontage 60.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012065446",
+   "reason": "sightline to Geuzenkade crosses 0363100012091216"
+  },
+  {
+   "pandId": "0363100012065652",
+   "reason": "frontage 158.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012065760",
+   "reason": "frontage 52.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012066599",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012066806",
+   "reason": "frontage 119.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012066893",
+   "reason": "frontage 117.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012067047",
+   "reason": "frontage 79.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012067945",
+   "reason": "frontage 173.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012068579",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012068700",
+   "reason": "frontage 124.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012068938",
+   "reason": "frontage 57.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012069270",
+   "reason": "frontage 182.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012069801",
+   "reason": "frontage 44.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012070368",
+   "reason": "frontage 114.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012071855",
+   "reason": "frontage 64.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012072157",
+   "reason": "frontage 40.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012072399",
+   "reason": "frontage 81.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012073890",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012074179",
+   "reason": "frontage 185.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012074490",
+   "reason": "frontage 186.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012075156",
+   "reason": "sightline to Geuzenkade crosses 0363100012095336"
+  },
+  {
+   "pandId": "0363100012075370",
+   "reason": "frontage 164.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012076041",
+   "reason": "frontage 96.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012076710",
+   "reason": "frontage 153.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012076927",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012078501",
+   "reason": "frontage 46.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012079050",
+   "reason": "frontage 157.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012079398",
+   "reason": "frontage 150.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012080232",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012080968",
+   "reason": "frontage 180.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012081680",
+   "reason": "frontage 121.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012081944",
+   "reason": "frontage 80.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082078",
+   "reason": "frontage 43.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082125",
+   "reason": "frontage 181.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082134",
+   "reason": "frontage 81.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082179",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082572",
+   "reason": "frontage 51.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082688",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012082874",
+   "reason": "frontage 113.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012083747",
+   "reason": "frontage 62.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012084234",
+   "reason": "frontage 81.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012085190",
+   "reason": "frontage 176.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012085374",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012085471",
+   "reason": "frontage 152.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012086716",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012088049",
+   "reason": "sightline to Geuzenkade crosses 0363100012110893"
+  },
+  {
+   "pandId": "0363100012089477",
+   "reason": "frontage 80.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012089628",
+   "reason": "frontage 93.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012089767",
+   "reason": "frontage 146.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012089879",
+   "reason": "frontage 84.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012090271",
+   "reason": "frontage 79.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012091216",
+   "reason": "sightline to Geuzenkade crosses 0363100012148600"
+  },
+  {
+   "pandId": "0363100012091679",
+   "reason": "frontage 110.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012091986",
+   "reason": "frontage 78.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012092045",
+   "reason": "frontage 191.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012092697",
+   "reason": "frontage 123.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012093620",
+   "reason": "frontage 40.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012094528",
+   "reason": "frontage 114.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012094565",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012094710",
+   "reason": "frontage 82.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012095019",
+   "reason": "frontage 84.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012095115",
+   "reason": "frontage 66.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012095363",
+   "reason": "frontage 145.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012095663",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012095717",
+   "reason": "frontage 113.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012096238",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012097114",
+   "reason": "frontage 40.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012097195",
+   "reason": "frontage 123.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012097459",
+   "reason": "frontage 107.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012098702",
+   "reason": "frontage 61.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012099361",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100216",
+   "reason": "frontage 116.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100217",
+   "reason": "frontage 131.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100240",
+   "reason": "frontage 154.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100245",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100300",
+   "reason": "frontage 110.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100638",
+   "reason": "frontage 48.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012100698",
+   "reason": "frontage 155.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012101077",
+   "reason": "frontage 45.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012101178",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012102409",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012102455",
+   "reason": "frontage 110.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012103103",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012103405",
+   "reason": "frontage 179.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012103704",
+   "reason": "frontage 155.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012104370",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012104799",
+   "reason": "frontage 96.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012105162",
+   "reason": "frontage 41.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012106164",
+   "reason": "frontage 46.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012106299",
+   "reason": "frontage 131.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012106345",
+   "reason": "frontage 49.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012106936",
+   "reason": "frontage 54.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012107755",
+   "reason": "frontage 76.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012108144",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012108938",
+   "reason": "frontage 59.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012110653",
+   "reason": "frontage 165.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012110920",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012111006",
+   "reason": "frontage 40.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012111402",
+   "reason": "frontage 136.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012111557",
+   "reason": "frontage 50.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012111609",
+   "reason": "frontage 43.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012112884",
+   "reason": "frontage 89.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012113217",
+   "reason": "frontage 41.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114193",
+   "reason": "frontage 101.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114294",
+   "reason": "frontage 51.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114304",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114316",
+   "reason": "frontage 96.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114531",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114892",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012114982",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012116121",
+   "reason": "frontage 110.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012116352",
+   "reason": "frontage 180.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012116545",
+   "reason": "frontage 48.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012117123",
+   "reason": "frontage 161.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012117277",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012117417",
+   "reason": "frontage 39.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012117561",
+   "reason": "frontage 65.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012117683",
+   "reason": "frontage 53.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012118713",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012118736",
+   "reason": "frontage 127.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012119180",
+   "reason": "frontage 47.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012120024",
+   "reason": "frontage 181.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012120072",
+   "reason": "frontage 80.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012120186",
+   "reason": "frontage 41.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012120567",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012120633",
+   "reason": "frontage 50.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012120892",
+   "reason": "frontage 92.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012121165",
+   "reason": "frontage 150.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012121284",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012121922",
+   "reason": "frontage 46.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012122031",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012122142",
+   "reason": "frontage 120.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012122418",
+   "reason": "frontage 87.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012122905",
+   "reason": "frontage 40.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012123588",
+   "reason": "frontage 104.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012123745",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012123892",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012124221",
+   "reason": "frontage 45.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012124479",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012124603",
+   "reason": "frontage 114.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012124995",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012125008",
+   "reason": "frontage 112.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012125061",
+   "reason": "frontage 56.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012125592",
+   "reason": "frontage 52.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012125974",
+   "reason": "frontage 155.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012126043",
+   "reason": "frontage 170.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012126285",
+   "reason": "frontage 41.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012126519",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012126909",
+   "reason": "frontage 84.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012127191",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012127716",
+   "reason": "frontage 79.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012128385",
+   "reason": "frontage 43.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012129184",
+   "reason": "frontage 151.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012129261",
+   "reason": "frontage 170.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012129606",
+   "reason": "frontage 86.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012130280",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012130387",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012130740",
+   "reason": "frontage 41.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012130852",
+   "reason": "frontage 41.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012132050",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012132492",
+   "reason": "frontage 52.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012132684",
+   "reason": "frontage 40.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012135851",
+   "reason": "frontage 83.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012136098",
+   "reason": "frontage 116.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012136889",
+   "reason": "frontage 51.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012137025",
+   "reason": "frontage 153.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012137445",
+   "reason": "frontage 64.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012138133",
+   "reason": "frontage 44.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012138292",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012138695",
+   "reason": "frontage 48.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012139215",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012139792",
+   "reason": "frontage 182.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012140237",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012140405",
+   "reason": "frontage 166.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012140846",
+   "reason": "frontage 171.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012141028",
+   "reason": "frontage 109.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012141120",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012141151",
+   "reason": "frontage 111.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012141161",
+   "reason": "frontage 114.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012141848",
+   "reason": "frontage 224.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012142344",
+   "reason": "frontage 195.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012142392",
+   "reason": "frontage 158.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012142878",
+   "reason": "frontage 74.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012142975",
+   "reason": "frontage 126.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012143605",
+   "reason": "frontage 99.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012143912",
+   "reason": "frontage 175.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012144149",
+   "reason": "frontage 61.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012144486",
+   "reason": "frontage 162.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012144505",
+   "reason": "frontage 39.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012145270",
+   "reason": "frontage 40.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012146509",
+   "reason": "frontage 112.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012147232",
+   "reason": "frontage 34.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012148946",
+   "reason": "frontage 153.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012149051",
+   "reason": "frontage 92.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012149249",
+   "reason": "frontage 40.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012149293",
+   "reason": "frontage 43.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012149656",
+   "reason": "sightline to Geuzenkade crosses 0363100012110893"
+  },
+  {
+   "pandId": "0363100012149949",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012150258",
+   "reason": "sightline to Geuzenkade crosses 0363100012065446"
+  },
+  {
+   "pandId": "0363100012150936",
+   "reason": "frontage 111.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012151455",
+   "reason": "frontage 64.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012151582",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012151612",
+   "reason": "frontage 188.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012152586",
+   "reason": "frontage 203.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012153284",
+   "reason": "frontage 187.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012153308",
+   "reason": "frontage 212.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012154047",
+   "reason": "frontage 34.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012154082",
+   "reason": "frontage 49.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012154095",
+   "reason": "frontage 195.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012155501",
+   "reason": "frontage 238.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012155569",
+   "reason": "frontage 217.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012156053",
+   "reason": "frontage 212.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012156453",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012160534",
+   "reason": "frontage 207.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012160690",
+   "reason": "frontage 221.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012160729",
+   "reason": "frontage 189.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012161414",
+   "reason": "frontage 230.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012162000",
+   "reason": "frontage 201.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012162130",
+   "reason": "frontage 192.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012162324",
+   "reason": "frontage 223.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012162432",
+   "reason": "frontage 239.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012163200",
+   "reason": "frontage 199.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012163525",
+   "reason": "frontage 215.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012166228",
+   "reason": "frontage 183.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012166733",
+   "reason": "frontage 184.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012166831",
+   "reason": "frontage 233.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012183176",
+   "reason": "sightline to Geuzenkade crosses 0363100012144569"
+  },
+  {
+   "pandId": "0363100012183195",
+   "reason": "frontage 156.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012183196",
+   "reason": "frontage 159.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012183311",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012183312",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012184110",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012184111",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012184239",
+   "reason": "sightline to Geuzenkade crosses 0363100012081794"
+  },
+  {
+   "pandId": "0363100012184607",
+   "reason": "sightline to Geuzenkade crosses 0363100012094559"
+  },
+  {
+   "pandId": "0363100012184706",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012186323",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012187325",
+   "reason": "sightline to Geuzenkade crosses 0363100012144569"
+  },
+  {
+   "pandId": "0363100012187921",
+   "reason": "sightline to Geuzenkade crosses 0363100012144111"
+  },
+  {
+   "pandId": "0363100012189302",
+   "reason": "sightline to Geuzenkade crosses 0363100012144569"
+  },
+  {
+   "pandId": "0363100012190954",
+   "reason": "frontage 71.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012191446",
+   "reason": "frontage 67.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012191971",
+   "reason": "sightline to Geuzenkade crosses 0363100012091097"
+  },
+  {
+   "pandId": "0363100012192298",
+   "reason": "frontage 146.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012192588",
+   "reason": "frontage 64.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012193007",
+   "reason": "frontage 43.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012193008",
+   "reason": "frontage 45.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012194173",
+   "reason": "frontage 51.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012194174",
+   "reason": "frontage 53.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012196540",
+   "reason": "frontage 67.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012196719",
+   "reason": "frontage 34.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012197611",
+   "reason": "frontage 43.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012197784",
+   "reason": "frontage 73.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012199364",
+   "reason": "sightline to Geuzenkade crosses 0363100012145593"
+  },
+  {
+   "pandId": "0363100012199466",
+   "reason": "sightline to Geuzenkade crosses 0363100012150299"
+  },
+  {
+   "pandId": "0363100012200337",
+   "reason": "frontage 30.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012200859",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201490",
+   "reason": "frontage 116.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201491",
+   "reason": "frontage 127.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201492",
+   "reason": "frontage 133.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201493",
+   "reason": "frontage 134.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201494",
+   "reason": "frontage 135.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201495",
+   "reason": "frontage 135.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201496",
+   "reason": "frontage 136.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012201497",
+   "reason": "frontage 121.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012202517",
+   "reason": "frontage 82.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012202869",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012202870",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012203875",
+   "reason": "sightline to Geuzenkade crosses 0363100012091098"
+  },
+  {
+   "pandId": "0363100012203876",
+   "reason": "sightline to Geuzenkade crosses 0363100012134562"
+  },
+  {
+   "pandId": "0363100012203877",
+   "reason": "sightline to Geuzenkade crosses 0363100012134562"
+  },
+  {
+   "pandId": "0363100012203878",
+   "reason": "sightline to Geuzenkade crosses 0363100012085444"
+  },
+  {
+   "pandId": "0363100012205316",
+   "reason": "frontage 137.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012205317",
+   "reason": "frontage 138.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012205722",
+   "reason": "sightline to Geuzenkade crosses 0363100012144111"
+  },
+  {
+   "pandId": "0363100012205959",
+   "reason": "sightline to Geuzenkade crosses 0363100012068752"
+  },
+  {
+   "pandId": "0363100012205970",
+   "reason": "sightline to Geuzenkade crosses 0363100012123983"
+  },
+  {
+   "pandId": "0363100012206189",
+   "reason": "sightline to Geuzenkade crosses 0363100012121113"
+  },
+  {
+   "pandId": "0363100012206422",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012206981",
+   "reason": "frontage 49.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012207005",
+   "reason": "frontage 179.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012207996",
+   "reason": "sightline to Geuzenkade crosses 0363100012121113"
+  },
+  {
+   "pandId": "0363100012208123",
+   "reason": "sightline to Geuzenkade crosses 0363100012144111"
+  },
+  {
+   "pandId": "0363100012208729",
+   "reason": "sightline to Geuzenkade crosses 0363100012123983"
+  },
+  {
+   "pandId": "0363100012209356",
+   "reason": "frontage 66.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012209574",
+   "reason": "frontage 162.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012209575",
+   "reason": "frontage 166.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012212102",
+   "reason": "frontage 76.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012212103",
+   "reason": "frontage 73.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012213758",
+   "reason": "frontage 176.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012215464",
+   "reason": "sightline to Geuzenkade crosses 0363100012095336"
+  },
+  {
+   "pandId": "0363100012215465",
+   "reason": "sightline to Geuzenkade crosses 0363100012100509"
+  },
+  {
+   "pandId": "0363100012215929",
+   "reason": "frontage 137.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012216066",
+   "reason": "frontage 138.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012216955",
+   "reason": "sightline to Geuzenkade crosses 0363100012081794"
+  },
+  {
+   "pandId": "0363100012217881",
+   "reason": "frontage 67.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012219045",
+   "reason": "sightline to Geuzenkade crosses 0363100012091395"
+  },
+  {
+   "pandId": "0363100012219626",
+   "reason": "sightline to Geuzenkade crosses 0363100012098779"
+  },
+  {
+   "pandId": "0363100012220076",
+   "reason": "frontage 64.1 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012220077",
+   "reason": "frontage 63.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012220438",
+   "reason": "frontage 77.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012220443",
+   "reason": "frontage 70.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012221152",
+   "reason": "sightline to Geuzenkade crosses 0363100012093079"
+  },
+  {
+   "pandId": "0363100012221228",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012222219",
+   "reason": "frontage 149.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012223113",
+   "reason": "sightline to Geuzenkade crosses 0363100012101744"
+  },
+  {
+   "pandId": "0363100012223433",
+   "reason": "sightline to Geuzenkade crosses 0363100012145593"
+  },
+  {
+   "pandId": "0363100012223482",
+   "reason": "sightline to Geuzenkade crosses 0363100012094559"
+  },
+  {
+   "pandId": "0363100012223563",
+   "reason": "sightline to Geuzenkade crosses 0363100012102654"
+  },
+  {
+   "pandId": "0363100012223618",
+   "reason": "sightline to Geuzenkade crosses 0363100012115859"
+  },
+  {
+   "pandId": "0363100012224350",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012224530",
+   "reason": "sightline to Geuzenkade crosses 0363100012138556"
+  },
+  {
+   "pandId": "0363100012225487",
+   "reason": "sightline to Geuzenkade crosses 0363100012091097"
+  },
+  {
+   "pandId": "0363100012225797",
+   "reason": "no frontage on Geuzenkade: No footprint edge faces Geuzenkade"
+  },
+  {
+   "pandId": "0363100012226261",
+   "reason": "sightline to Geuzenkade crosses 0363100012114497"
+  },
+  {
+   "pandId": "0363100012226262",
+   "reason": "sightline to Geuzenkade crosses 0363100012114497"
+  },
+  {
+   "pandId": "0363100012226263",
+   "reason": "sightline to Geuzenkade crosses 0363100012146821"
+  },
+  {
+   "pandId": "0363100012226264",
+   "reason": "sightline to Geuzenkade crosses 0363100012145593"
+  },
+  {
+   "pandId": "0363100012227923",
+   "reason": "sightline to Geuzenkade crosses 0363100012123232"
+  },
+  {
+   "pandId": "0363100012228426",
+   "reason": "frontage 111.5 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012228427",
+   "reason": "frontage 109.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229424",
+   "reason": "frontage 138.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229425",
+   "reason": "frontage 141.6 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229426",
+   "reason": "frontage 140.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229427",
+   "reason": "frontage 139.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229560",
+   "reason": "frontage 64.9 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229664",
+   "reason": "frontage 35.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229686",
+   "reason": "frontage 30.8 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012229934",
+   "reason": "frontage 143.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012230356",
+   "reason": "sightline to Geuzenkade crosses 0363100012144111"
+  },
+  {
+   "pandId": "0363100012230857",
+   "reason": "frontage 30.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012230910",
+   "reason": "frontage 69.4 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012231385",
+   "reason": "sightline to Geuzenkade crosses 0363100012106124"
+  },
+  {
+   "pandId": "0363100012231482",
+   "reason": "frontage 68.2 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012232461",
+   "reason": "frontage 33.7 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012232846",
+   "reason": "sightline to Geuzenkade crosses 0363100012143138"
+  },
+  {
+   "pandId": "0363100012234760",
+   "reason": "frontage 50.0 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100012235161",
+   "reason": "frontage 66.3 m from Geuzenkade"
+  },
+  {
+   "pandId": "0363100100092288",
+   "reason": "sightline to Geuzenkade crosses 0363100012125717"
+  },
+  {
+   "pandId": "0363100100092289",
+   "reason": "sightline to Geuzenkade crosses 0363100012085444"
+  },
+  {
+   "pandId": "0363100012061830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067641",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068752",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081794",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085444",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091097",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091098",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095336",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098779",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099815",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106124",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110893",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115859",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125348",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125717",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148600",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012129548",
+   "alongM": 0,
+   "widthM": 11.51,
+   "eavesM": 14.81,
+   "roofMaxM": 14.98,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145575",
+   "alongM": 12.1,
+   "widthM": 12.71,
+   "eavesM": 14.81,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012066378",
+   "alongM": 23.39,
+   "widthM": 10.86,
+   "eavesM": 14.76,
+   "roofMaxM": 14.87,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012070791",
+   "alongM": 34.43,
+   "widthM": 11.51,
+   "eavesM": 14.75,
+   "roofMaxM": 14.91,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012065941",
+   "alongM": 45.79,
+   "widthM": 11.51,
+   "eavesM": 14.82,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012121373",
+   "alongM": 57.15,
+   "widthM": 11.51,
+   "eavesM": 14.82,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012098573",
+   "alongM": 68.51,
+   "widthM": 11.51,
+   "eavesM": 14.82,
+   "roofMaxM": 14.95,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012071698",
+   "alongM": 79.87,
+   "widthM": 11.51,
+   "eavesM": 14.86,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012061590",
+   "alongM": 91.22,
+   "widthM": 11.51,
+   "eavesM": 14.84,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  }
+ ]
+}

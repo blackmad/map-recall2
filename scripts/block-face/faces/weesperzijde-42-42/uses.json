@@ -1,0 +1,82 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156874",
+   "addresses": [
+    "Weesperzijde 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 42-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001018634"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138139,
+     "lngLat": [
+      4.9074488,
+      52.355855
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-07-25",
+      "cuisine": "greek",
+      "name": "Athene",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164694",
+   "addresses": [
+    "Weesperzijde 42A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 42A-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000864422"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138134,
+     "lngLat": [
+      4.9074831,
+      52.3557985
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-04-06",
+      "check_date:opening_hours": "2025-04-06",
+      "cuisine": "pizza",
+      "name": "Loulou Pizzabar",
+      "opening_hours": "Mo-Th 16:00-22:00; Fr-Su 16:00-23:00",
+      "outdoor_seating": "yes",
+      "website": "https://louloupizzabar.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "face": "leeuwenhoek-3-23",
+ "image": "staging/block-face/leeuwenhoek-3-23/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 734,
+ "height": 580,
+ "groundNAP": 0.403,
+ "heightM": 14.5,
+ "frame": {
+  "midRD": [
+   122363.2795,
+   485682.9225
+  ],
+  "uRD": [
+   0.3128954522926831,
+   -0.9497875741104205
+  ],
+  "nRD": [
+   -0.9497875741104205,
+   -0.3128954522926831
+  ]
+ },
+ "x0M": -7.67,
+ "x1M": 10.67,
+ "date": "2023-01-02",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012104938",
+   "x0M": -7.67,
+   "x1M": -1.5,
+   "px": [
+    0,
+    247
+   ],
+   "date": "2023-01-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012137739",
+   "x0M": -1.5,
+   "x1M": 10.67,
+   "px": [
+    247,
+    734
+   ],
+   "date": "2023-01-02",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2021-05-12": 0,
+  "2016-05-26": 0,
+  "2016-05-17": 0,
+  "2024-10-02": 0,
+  "2022-06-13": 0,
+  "2019-12-19": 0,
+  "2025-06-20": 0,
+  "2020-09-04": 0,
+  "2022-04-26": 0,
+  "2020-04-29": 0,
+  "2019-05-15": 0,
+  "2018-05-15": 0,
+  "2018-12-12": 0,
+  "2023-01-02": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012104938",
+   "0363100012137739"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 104938, 137739"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

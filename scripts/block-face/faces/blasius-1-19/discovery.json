@@ -1,0 +1,456 @@
+{
+ "street": "Blasiusstraat",
+ "seed": "0363100012165173",
+ "members": [
+  "0363100012165173",
+  "0363100012153092",
+  "0363100012160848",
+  "0363100012154303",
+  "0363100012165706",
+  "0363100012161753",
+  "0363100012237007"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012165173 (face continues: 152945)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012237007 (face continues: 166931)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064223",
+   "reason": "frontage 46.0 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012067428",
+   "reason": "frontage 73.5 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012067485",
+   "reason": "frontage 75.0 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012076739",
+   "reason": "frontage 43.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012092631",
+   "reason": "frontage 37.5 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012093813",
+   "reason": "frontage 35.6 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012097877",
+   "reason": "frontage 34.8 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012117484",
+   "reason": "frontage 47.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012127230",
+   "reason": "frontage 45.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012140373",
+   "reason": "frontage 43.0 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012143743",
+   "reason": "frontage 45.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012152991",
+   "reason": "frontage 42.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012153091",
+   "reason": "frontage 75.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012153174",
+   "reason": "frontage 32.0 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012153175",
+   "reason": "frontage 37.8 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012153446",
+   "reason": "sightline to Blasiusstraat crosses 0363100012133227"
+  },
+  {
+   "pandId": "0363100012153766",
+   "reason": "sightline to Blasiusstraat crosses 0363100012107063"
+  },
+  {
+   "pandId": "0363100012154149",
+   "reason": "frontage 76.2 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012156084",
+   "reason": "frontage 72.2 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012156190",
+   "reason": "sightline to Blasiusstraat crosses 0363100012156269"
+  },
+  {
+   "pandId": "0363100012156269",
+   "reason": "sightline to Blasiusstraat crosses 0363100012161998"
+  },
+  {
+   "pandId": "0363100012156874",
+   "reason": "frontage 31.9 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012157281",
+   "reason": "frontage 41.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012157324",
+   "reason": "frontage 44.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012157675",
+   "reason": "frontage 76.4 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012157769",
+   "reason": "frontage 45.0 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012158232",
+   "reason": "frontage 42.0 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012158507",
+   "reason": "frontage 44.8 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012158582",
+   "reason": "frontage 72.8 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012159377",
+   "reason": "frontage 74.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012159574",
+   "reason": "frontage 72.5 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012161394",
+   "reason": "frontage 102.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012161871",
+   "reason": "sightline to Blasiusstraat crosses 0363100012166931"
+  },
+  {
+   "pandId": "0363100012161976",
+   "reason": "frontage 45.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012162238",
+   "reason": "frontage 51.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012162242",
+   "reason": "sightline to Blasiusstraat crosses 0363100012166455"
+  },
+  {
+   "pandId": "0363100012162323",
+   "reason": "frontage 75.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012162679",
+   "reason": "sightline to Blasiusstraat crosses 0363100012161871"
+  },
+  {
+   "pandId": "0363100012164320",
+   "reason": "frontage 72.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164447",
+   "reason": "frontage 72.6 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164488",
+   "reason": "frontage 42.9 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164538",
+   "reason": "frontage 73.9 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164544",
+   "reason": "frontage 39.2 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164676",
+   "reason": "frontage 37.5 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164677",
+   "reason": "frontage 32.2 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012164694",
+   "reason": "frontage 36.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165156",
+   "reason": "frontage 72.3 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165361",
+   "reason": "frontage 109.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165459",
+   "reason": "frontage 74.8 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165506",
+   "reason": "frontage 41.2 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165512",
+   "reason": "frontage 46.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165573",
+   "reason": "frontage 95.2 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012165975",
+   "reason": "frontage 44.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012166478",
+   "reason": "frontage 75.9 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012210958",
+   "reason": "sightline to Blasiusstraat crosses 0363100012155375"
+  },
+  {
+   "pandId": "0363100012230428",
+   "reason": "sightline to Blasiusstraat crosses 0363100012157317"
+  },
+  {
+   "pandId": "0363100012233603",
+   "reason": "sightline to Blasiusstraat crosses 0363100012157385"
+  },
+  {
+   "pandId": "0363100012235960",
+   "reason": "frontage 38.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012236041",
+   "reason": "sightline to Blasiusstraat crosses 0363100012152945"
+  },
+  {
+   "pandId": "0363100012236136",
+   "reason": "frontage 38.6 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012236175",
+   "reason": "sightline to Blasiusstraat crosses 0363100012152945"
+  },
+  {
+   "pandId": "0363100012236182",
+   "reason": "frontage 41.4 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012236298",
+   "reason": "frontage 80.9 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012236444",
+   "reason": "frontage 73.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012236657",
+   "reason": "frontage 39.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012236708",
+   "reason": "sightline to Blasiusstraat crosses 0363100012152945"
+  },
+  {
+   "pandId": "0363100012236800",
+   "reason": "frontage 73.1 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012237348",
+   "reason": "frontage 37.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012237349",
+   "reason": "frontage 77.5 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012237393",
+   "reason": "frontage 37.7 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012241549",
+   "reason": "frontage 36.9 m from Blasiusstraat"
+  },
+  {
+   "pandId": "0363100012107063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155375",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157317",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157385",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157499",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158254",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161998",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162884",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162896",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163746",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165918",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166893",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167044",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165173",
+   "alongM": 0,
+   "widthM": 12.03,
+   "eavesM": 14.86,
+   "roofMaxM": 16.72,
+   "storeys3dbag": 4,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153092",
+   "alongM": 9.01,
+   "widthM": 5.98,
+   "eavesM": 13.27,
+   "roofMaxM": 15.32,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160848",
+   "alongM": 15.02,
+   "widthM": 6.04,
+   "eavesM": 15.09,
+   "roofMaxM": 15.12,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154303",
+   "alongM": 20.53,
+   "widthM": 4.99,
+   "eavesM": 14.97,
+   "roofMaxM": 16.72,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165706",
+   "alongM": 25.6,
+   "widthM": 5.16,
+   "eavesM": 13.13,
+   "roofMaxM": 16.77,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161753",
+   "alongM": 30.62,
+   "widthM": 4.86,
+   "eavesM": 12.84,
+   "roofMaxM": 16.88,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237007",
+   "alongM": 43.72,
+   "widthM": 21.36,
+   "eavesM": 16,
+   "roofMaxM": 16.13,
+   "storeys3dbag": 5,
+   "builtYear": 1954,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "street": "Tweede Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236368",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 54",
+    "Tweede Constantijn Huygensstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 54-H",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000550235"
+    },
+    {
+     "address": "Overtoom 146-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000768590"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2411531952,
+     "lngLat": [
+      4.8733405,
+      52.3624583
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Dosa",
+      "outdoor_seating": "no",
+      "website": "https://www.dosaamsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162664",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000550226"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157574",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 50"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161191",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 48",
+    "Tweede Constantijn Huygensstraat 48A",
+    "Tweede Constantijn Huygensstraat 48B",
+    "Tweede Constantijn Huygensstraat 48C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 48",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 264,
+     "bagId": "0363010000550215"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 207,
+     "bagId": "0363010012103389"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012104595"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012104596"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237233",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 266,
+     "bagId": "0363010000550210"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141334",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 44",
+    "Tweede Constantijn Huygensstraat 44B",
+    "Tweede Constantijn Huygensstraat 44A",
+    "Tweede Constantijn Huygensstraat 44C",
+    "Tweede Constantijn Huygensstraat 44D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001014155"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012097432"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012097433"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012097434"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012097435"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

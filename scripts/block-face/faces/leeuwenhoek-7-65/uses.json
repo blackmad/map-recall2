@@ -1,0 +1,125 @@
+{
+ "street": "Leeuwenhoekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012117635",
+   "addresses": [
+    "Leeuwenhoekstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leeuwenhoekstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010001001658"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132605",
+   "addresses": [
+    "Leeuwenhoekstraat 51",
+    "Leeuwenhoekstraat 53",
+    "Leeuwenhoekstraat 55",
+    "Leeuwenhoekstraat 57",
+    "Leeuwenhoekstraat 59",
+    "Leeuwenhoekstraat 61",
+    "Leeuwenhoekstraat 63",
+    "Leeuwenhoekstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leeuwenhoekstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000720618"
+    },
+    {
+     "address": "Leeuwenhoekstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000720619"
+    },
+    {
+     "address": "Leeuwenhoekstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000720621"
+    },
+    {
+     "address": "Leeuwenhoekstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000720625"
+    },
+    {
+     "address": "Leeuwenhoekstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000720620"
+    },
+    {
+     "address": "Leeuwenhoekstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000720622"
+    },
+    {
+     "address": "Leeuwenhoekstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000720623"
+    },
+    {
+     "address": "Leeuwenhoekstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000720624"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1301812792,
+     "lngLat": [
+      4.9082248,
+      52.3576841
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "25",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    },
+    {
+     "type": "way",
+     "id": 1301812792,
+     "lngLat": [
+      4.9082248,
+      52.3576841
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "25",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1853 @@
+{
+ "buurt": "Markthallen",
+ "code": "EG03",
+ "identificatie": "03630980000131",
+ "slug": "markthallen",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   119659.165,
+   488162.799
+  ],
+  [
+   119677.174,
+   488081.473
+  ],
+  [
+   119681.898,
+   488067.167
+  ],
+  [
+   119764.243,
+   487694.68
+  ],
+  [
+   119792.099,
+   487681.416
+  ],
+  [
+   119767.369,
+   487630.388
+  ],
+  [
+   119748.58,
+   487641.376
+  ],
+  [
+   119734.535,
+   487648.316
+  ],
+  [
+   119704.572,
+   487659.917
+  ],
+  [
+   119678.663,
+   487664.632
+  ],
+  [
+   119654.912,
+   487666.41
+  ],
+  [
+   119628.622,
+   487666.41
+  ],
+  [
+   119581.526,
+   487663.642
+  ],
+  [
+   119520.955,
+   487655.453
+  ],
+  [
+   119481.419,
+   487649.264
+  ],
+  [
+   119401.51,
+   487632.706
+  ],
+  [
+   119282.085,
+   488187.775
+  ],
+  [
+   119248.533,
+   488334.986
+  ],
+  [
+   119290.649,
+   488343.899
+  ],
+  [
+   119295.676,
+   488343.345
+  ],
+  [
+   119302.497,
+   488343.957
+  ],
+  [
+   119309.502,
+   488345.791
+  ],
+  [
+   119314.755,
+   488348.099
+  ],
+  [
+   119320.39,
+   488352.456
+  ],
+  [
+   119357.05,
+   488396.342
+  ],
+  [
+   119360.772,
+   488401.675
+  ],
+  [
+   119363.137,
+   488407.087
+  ],
+  [
+   119364.116,
+   488413.039
+  ],
+  [
+   119363.419,
+   488425.036
+  ],
+  [
+   119352.047,
+   488456.935
+  ],
+  [
+   119342.754,
+   488497.67
+  ],
+  [
+   119440.364,
+   488519.084
+  ],
+  [
+   119447.162,
+   488488.347
+  ],
+  [
+   119453.936,
+   488489.814
+  ],
+  [
+   119465.939,
+   488441.267
+  ],
+  [
+   119469.631,
+   488441.978
+  ],
+  [
+   119477.094,
+   488424.291
+  ],
+  [
+   119497.247,
+   488331.876
+  ],
+  [
+   119499.692,
+   488332.423
+  ],
+  [
+   119501.312,
+   488325.321
+  ],
+  [
+   119518.202,
+   488329.067
+  ],
+  [
+   119523.971,
+   488340.173
+  ],
+  [
+   119637.016,
+   488364.926
+  ],
+  [
+   119667.019,
+   488227.112
+  ],
+  [
+   119668.318,
+   488198.408
+  ],
+  [
+   119669.704,
+   488192.327
+  ],
+  [
+   119659.165,
+   488162.799
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "groothandelsmarkt-116-116",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012246515",
+   "members": [
+    "0363100012246515"
+   ],
+   "numbers": [
+    116,
+    116
+   ],
+   "lengthM": 21.5
+  },
+  {
+   "id": "groothandelsmarkt-118-118",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012246513",
+   "members": [
+    "0363100012246513"
+   ],
+   "numbers": [
+    118,
+    118
+   ],
+   "lengthM": 21.8
+  },
+  {
+   "id": "groothandelsmarkt-128-128",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012188909",
+   "members": [
+    "0363100012188909"
+   ],
+   "numbers": [
+    128,
+    128
+   ],
+   "lengthM": 9.5
+  },
+  {
+   "id": "groothandelsmarkt-130-130",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012204909",
+   "members": [
+    "0363100012204909"
+   ],
+   "numbers": [
+    130,
+    130
+   ],
+   "lengthM": 9.5
+  },
+  {
+   "id": "groothandelsmarkt-132-132",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012210505",
+   "members": [
+    "0363100012210505"
+   ],
+   "numbers": [
+    132,
+    132
+   ],
+   "lengthM": 10
+  },
+  {
+   "id": "groothandelsmarkt-136-136",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012197414",
+   "members": [
+    "0363100012197414"
+   ],
+   "numbers": [
+    136,
+    136
+   ],
+   "lengthM": 20.4
+  },
+  {
+   "id": "groothandelsmarkt-138-138",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012201617",
+   "members": [
+    "0363100012201617"
+   ],
+   "numbers": [
+    138,
+    138
+   ],
+   "lengthM": 25.7
+  },
+  {
+   "id": "groothandelsmarkt-146-153",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012202597",
+   "members": [
+    "0363100012202597"
+   ],
+   "numbers": [
+    146,
+    153
+   ],
+   "lengthM": 25.9
+  },
+  {
+   "id": "groothandelsmarkt-154-154",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012202598",
+   "members": [
+    "0363100012202598"
+   ],
+   "numbers": [
+    154,
+    154
+   ],
+   "lengthM": 21.8
+  },
+  {
+   "id": "groothandelsmarkt-166-191",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012202277",
+   "members": [
+    "0363100012202277"
+   ],
+   "numbers": [
+    166,
+    191
+   ],
+   "lengthM": 18.5
+  },
+  {
+   "id": "groothandelsmarkt-168-168",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012201629",
+   "members": [
+    "0363100012201629"
+   ],
+   "numbers": [
+    168,
+    168
+   ],
+   "lengthM": 11.7
+  },
+  {
+   "id": "groothandelsmarkt-182-182",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012210517",
+   "members": [
+    "0363100012210517"
+   ],
+   "numbers": [
+    182,
+    182
+   ],
+   "lengthM": 11
+  },
+  {
+   "id": "groothandelsmarkt-184-184",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012210504",
+   "members": [
+    "0363100012210504"
+   ],
+   "numbers": [
+    184,
+    184
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "groothandelsmarkt-186-186",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012210502",
+   "members": [
+    "0363100012210502"
+   ],
+   "numbers": [
+    186,
+    186
+   ],
+   "lengthM": 7
+  },
+  {
+   "id": "groothandelsmarkt-192-193",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "even",
+   "seed": "0363100012201630",
+   "members": [
+    "0363100012201630"
+   ],
+   "numbers": [
+    192,
+    193
+   ],
+   "lengthM": 15.1
+  },
+  {
+   "id": "groothandelsmarkt-101-108",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012202595",
+   "members": [
+    "0363100012202595"
+   ],
+   "numbers": [
+    101,
+    108
+   ],
+   "lengthM": 38.6
+  },
+  {
+   "id": "groothandelsmarkt-109-124",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012202381",
+   "members": [
+    "0363100012202381"
+   ],
+   "numbers": [
+    109,
+    124
+   ],
+   "lengthM": 72.7
+  },
+  {
+   "id": "groothandelsmarkt-117-117",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012246514",
+   "members": [
+    "0363100012246514"
+   ],
+   "numbers": [
+    117,
+    117
+   ],
+   "lengthM": 5.1
+  },
+  {
+   "id": "groothandelsmarkt-125-131",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012201616",
+   "members": [
+    "0363100012201615",
+    "0363100012201926",
+    "0363100012201616"
+   ],
+   "numbers": [
+    125,
+    131
+   ],
+   "lengthM": 48
+  },
+  {
+   "id": "groothandelsmarkt-133-134",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012201614",
+   "members": [
+    "0363100012201614"
+   ],
+   "numbers": [
+    133,
+    134
+   ],
+   "lengthM": 23.9
+  },
+  {
+   "id": "groothandelsmarkt-135-135",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012192882",
+   "members": [
+    "0363100012192882"
+   ],
+   "numbers": [
+    135,
+    135
+   ],
+   "lengthM": 41.6
+  },
+  {
+   "id": "groothandelsmarkt-137-137",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012205969",
+   "members": [
+    "0363100012205969"
+   ],
+   "numbers": [
+    137,
+    137
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "groothandelsmarkt-139-141",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012201619",
+   "members": [
+    "0363100012201619"
+   ],
+   "numbers": [
+    139,
+    141
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "groothandelsmarkt-143-144",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012201618",
+   "members": [
+    "0363100012201618"
+   ],
+   "numbers": [
+    143,
+    144
+   ],
+   "lengthM": 21.4
+  },
+  {
+   "id": "groothandelsmarkt-145-145",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012196507",
+   "members": [
+    "0363100012196507"
+   ],
+   "numbers": [
+    145,
+    145
+   ],
+   "lengthM": 10.2
+  },
+  {
+   "id": "groothandelsmarkt-145-145-188765",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012188765",
+   "members": [
+    "0363100012188765"
+   ],
+   "numbers": [
+    145,
+    145
+   ],
+   "lengthM": 3.7
+  },
+  {
+   "id": "groothandelsmarkt-147-147",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012201931",
+   "members": [
+    "0363100012201931"
+   ],
+   "numbers": [
+    147,
+    147
+   ],
+   "lengthM": 32.2
+  },
+  {
+   "id": "groothandelsmarkt-183-183",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012202278",
+   "members": [
+    "0363100012202278"
+   ],
+   "numbers": [
+    183,
+    183
+   ],
+   "lengthM": 9.5
+  },
+  {
+   "id": "groothandelsmarkt-185-185",
+   "street": "Centrale Groothandelsmarkt",
+   "side": "odd",
+   "seed": "0363100012210518",
+   "members": [
+    "0363100012210518"
+   ],
+   "numbers": [
+    185,
+    185
+   ],
+   "lengthM": 18.9
+  },
+  {
+   "id": "galen-4-4",
+   "street": "Jan van Galenstraat",
+   "side": "even",
+   "seed": "0363100012210516",
+   "members": [
+    "0363100012210516"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 11.6
+  },
+  {
+   "id": "hogendorp-921-921",
+   "street": "Van Hogendorpstraat",
+   "side": "odd",
+   "seed": "0363100012109922",
+   "members": [
+    "0363100012109922"
+   ],
+   "numbers": [
+    921,
+    921
+   ],
+   "lengthM": 37.3
+  },
+  {
+   "id": "hogendorp-923-923",
+   "street": "Van Hogendorpstraat",
+   "side": "odd",
+   "seed": "0363100012254099",
+   "members": [
+    "0363100012254099"
+   ],
+   "numbers": [
+    923,
+    923
+   ],
+   "lengthM": 27.6
+  },
+  {
+   "id": "hogendorp-925-925",
+   "street": "Van Hogendorpstraat",
+   "side": "odd",
+   "seed": "0363100012083029",
+   "members": [
+    "0363100012083029"
+   ],
+   "numbers": [
+    925,
+    925
+   ],
+   "lengthM": 2.3
+  },
+  {
+   "id": "hogendorp-927-927",
+   "street": "Van Hogendorpstraat",
+   "side": "odd",
+   "seed": "0363100012205256",
+   "members": [
+    "0363100012205256"
+   ],
+   "numbers": [
+    927,
+    927
+   ],
+   "lengthM": 3.4
+  },
+  {
+   "id": "zeebergweg-3-3",
+   "street": "Zeebergweg",
+   "side": "odd",
+   "seed": "0363100012205120",
+   "members": [
+    "0363100012205120"
+   ],
+   "numbers": [
+    3,
+    3
+   ],
+   "lengthM": 4.3
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012202595",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 38.6,
+   "eavesM": 6.1,
+   "ridgeM": 6.2,
+   "roofMaxM": 6.1,
+   "normal": [
+    0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    119659.9,
+    487763.79
+   ]
+  },
+  {
+   "pandId": "0363100012202381",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 13,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 72.7,
+   "eavesM": 6.5,
+   "ridgeM": 7.4,
+   "roofMaxM": 7.8,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119676.79,
+    487909.07
+   ]
+  },
+  {
+   "pandId": "0363100012246515",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    116
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2015,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 21.5,
+   "eavesM": 6.7,
+   "ridgeM": 7,
+   "roofMaxM": 7,
+   "normal": [
+    0.977,
+    0.214
+   ],
+   "frontMidRD": [
+    119622.37,
+    487912.25
+   ]
+  },
+  {
+   "pandId": "0363100012246514",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2015,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 4.5,
+   "ridgeM": 7.1,
+   "roofMaxM": 7,
+   "normal": [
+    0.977,
+    0.214
+   ],
+   "frontMidRD": [
+    119622.75,
+    487929.54
+   ]
+  },
+  {
+   "pandId": "0363100012246513",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    118
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2015,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 21.8,
+   "eavesM": 6.8,
+   "ridgeM": 7.1,
+   "roofMaxM": 7,
+   "normal": [
+    0.977,
+    0.214
+   ],
+   "frontMidRD": [
+    119613.13,
+    487954.35
+   ]
+  },
+  {
+   "pandId": "0363100012201616",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    125,
+    126
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1929,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 28.8,
+   "eavesM": 5.1,
+   "ridgeM": 7.6,
+   "roofMaxM": 7.6,
+   "normal": [
+    -0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    119650.2,
+    487977.98
+   ]
+  },
+  {
+   "pandId": "0363100012201615",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    127,
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 5.1,
+   "ridgeM": 6,
+   "roofMaxM": 5.5,
+   "normal": [
+    -0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    119588.96,
+    488005.86
+   ]
+  },
+  {
+   "pandId": "0363100012188909",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    128
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 5,
+   "ridgeM": 5.1,
+   "roofMaxM": 5,
+   "normal": [
+    -0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    119615.03,
+    487993.97
+   ]
+  },
+  {
+   "pandId": "0363100012201926",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 5,
+   "ridgeM": 8.5,
+   "roofMaxM": 8.5,
+   "normal": [
+    -0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    119606.38,
+    487997.9
+   ]
+  },
+  {
+   "pandId": "0363100012204909",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    130
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 5,
+   "ridgeM": 5.1,
+   "roofMaxM": 5,
+   "normal": [
+    -0.419,
+    -0.908
+   ],
+   "frontMidRD": [
+    119597.73,
+    488001.86
+   ]
+  },
+  {
+   "pandId": "0363100012210505",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    132
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 5.6,
+   "ridgeM": 5.8,
+   "roofMaxM": 5.7,
+   "normal": [
+    0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    119598.91,
+    488051.6
+   ]
+  },
+  {
+   "pandId": "0363100012201614",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    133,
+    134
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 23.9,
+   "eavesM": 5.7,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.4,
+   "normal": [
+    0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    119628.94,
+    488041.58
+   ]
+  },
+  {
+   "pandId": "0363100012192882",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    135
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2010,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 41.6,
+   "eavesM": 5.7,
+   "ridgeM": 5.9,
+   "roofMaxM": 7.4,
+   "normal": [
+    -0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    119635.99,
+    488079.61
+   ]
+  },
+  {
+   "pandId": "0363100012197414",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    136
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 20.4,
+   "eavesM": 6.1,
+   "ridgeM": 7.8,
+   "roofMaxM": 7.7,
+   "normal": [
+    -0.412,
+    -0.911
+   ],
+   "frontMidRD": [
+    119582.6,
+    488104.93
+   ]
+  },
+  {
+   "pandId": "0363100012205969",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    137
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 4.1,
+   "ridgeM": 4.1,
+   "roofMaxM": 4.1,
+   "normal": [
+    -0.977,
+    -0.213
+   ],
+   "frontMidRD": [
+    119556.25,
+    488121.12
+   ]
+  },
+  {
+   "pandId": "0363100012201617",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    138
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 25.7,
+   "eavesM": 7.5,
+   "ridgeM": 10.3,
+   "roofMaxM": 11.2,
+   "normal": [
+    -0.977,
+    -0.213
+   ],
+   "frontMidRD": [
+    119552.38,
+    488136.46
+   ]
+  },
+  {
+   "pandId": "0363100012201619",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    139,
+    140,
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2010,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 6.1,
+   "ridgeM": 6.2,
+   "roofMaxM": 6.1,
+   "normal": [
+    -0.219,
+    0.976
+   ],
+   "frontMidRD": [
+    119640.33,
+    488172.24
+   ]
+  },
+  {
+   "pandId": "0363100012201620",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    142
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012201618",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    143,
+    144
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 21.4,
+   "eavesM": 8.3,
+   "ridgeM": 8.3,
+   "roofMaxM": 8.3,
+   "normal": [
+    -0.976,
+    -0.216
+   ],
+   "frontMidRD": [
+    119538.21,
+    488203.57
+   ]
+  },
+  {
+   "pandId": "0363100012196507",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 3.6,
+   "ridgeM": 3.8,
+   "roofMaxM": 3.7,
+   "normal": [
+    0.202,
+    -0.979
+   ],
+   "frontMidRD": [
+    119597.2,
+    488236.15
+   ]
+  },
+  {
+   "pandId": "0363100012188765",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 3.1,
+   "ridgeM": 3.1,
+   "roofMaxM": 3.1,
+   "normal": [
+    0.218,
+    -0.976
+   ],
+   "frontMidRD": [
+    119566.04,
+    488233.82
+   ]
+  },
+  {
+   "pandId": "0363100012202597",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    146,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 7,
+   "groundUses": [
+    "industriefunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 25.9,
+   "eavesM": 3.4,
+   "ridgeM": 8.7,
+   "roofMaxM": 9,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119582.03,
+    488236.98
+   ]
+  },
+  {
+   "pandId": "0363100012201931",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    147
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 32.2,
+   "eavesM": 6.9,
+   "ridgeM": 8.2,
+   "roofMaxM": 9,
+   "normal": [
+    0.977,
+    0.212
+   ],
+   "frontMidRD": [
+    119537.59,
+    488299.77
+   ]
+  },
+  {
+   "pandId": "0363100012202598",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    154
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 21.8,
+   "eavesM": 5.5,
+   "ridgeM": 9.9,
+   "roofMaxM": 10,
+   "normal": [
+    0.976,
+    0.216
+   ],
+   "frontMidRD": [
+    119530.99,
+    488260.24
+   ]
+  },
+  {
+   "pandId": "0363100012202277",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    166,
+    187,
+    188,
+    189,
+    190,
+    191
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "winkelfunctie",
+    "industriefunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 18.5,
+   "eavesM": 9.2,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.461,
+    0.887
+   ],
+   "frontMidRD": [
+    119476.82,
+    488202.07
+   ]
+  },
+  {
+   "pandId": "0363100012210446",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    167
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012201629",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    168
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 9.7,
+   "ridgeM": 9.8,
+   "roofMaxM": 9.8,
+   "normal": [
+    0.668,
+    0.744
+   ],
+   "frontMidRD": [
+    119413.52,
+    488020.48
+   ]
+  },
+  {
+   "pandId": "0363100012203142",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    169
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012210511",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    170
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012202378",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    171,
+    172
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "winkelfunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012230460",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    173
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012221209",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    174
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "factsError": "No footprint edge faces Centrale Groothandelsmarkt"
+  },
+  {
+   "pandId": "0363100012210517",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    182
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 3.4,
+   "ridgeM": 3.6,
+   "roofMaxM": 3.4,
+   "normal": [
+    -0.979,
+    -0.202
+   ],
+   "frontMidRD": [
+    119600.17,
+    487765.15
+   ]
+  },
+  {
+   "pandId": "0363100012202278",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    183
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 7.4,
+   "ridgeM": 9.2,
+   "roofMaxM": 9.1,
+   "normal": [
+    0.246,
+    -0.969
+   ],
+   "frontMidRD": [
+    119543.15,
+    487800.14
+   ]
+  },
+  {
+   "pandId": "0363100012210504",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    184
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 3,
+   "ridgeM": 3.2,
+   "roofMaxM": 3.1,
+   "normal": [
+    0.972,
+    0.234
+   ],
+   "frontMidRD": [
+    119553.93,
+    487921.17
+   ]
+  },
+  {
+   "pandId": "0363100012210518",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    185
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 18.9,
+   "eavesM": 4.1,
+   "ridgeM": 4.2,
+   "roofMaxM": 4.1,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119532.34,
+    487925.64
+   ]
+  },
+  {
+   "pandId": "0363100012210502",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    186
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 7,
+   "eavesM": 15,
+   "ridgeM": 28.2,
+   "roofMaxM": 28.3,
+   "normal": [
+    0.976,
+    0.216
+   ],
+   "frontMidRD": [
+    119544.19,
+    487954.05
+   ]
+  },
+  {
+   "pandId": "0363100012201630",
+   "street": "Centrale Groothandelsmarkt",
+   "numbers": [
+    192,
+    193
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 5.4,
+   "ridgeM": 32.3,
+   "roofMaxM": 32.3,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119416.53,
+    488195.55
+   ]
+  },
+  {
+   "pandId": "0363100012210516",
+   "street": "Jan van Galenstraat",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1935,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.7,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.6,
+   "normal": [
+    0.2,
+    -0.98
+   ],
+   "frontMidRD": [
+    119643.29,
+    487726.54
+   ]
+  },
+  {
+   "pandId": "0363100012109922",
+   "street": "Van Hogendorpstraat",
+   "numbers": [
+    921
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "sportfunctie"
+   ],
+   "frontWidthM": 37.3,
+   "eavesM": 3.3,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.1,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119618.18,
+    488328.1
+   ]
+  },
+  {
+   "pandId": "0363100012254099",
+   "street": "Van Hogendorpstraat",
+   "numbers": [
+    923
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2020,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 27.6,
+   "eavesM": 3.4,
+   "ridgeM": 4.2,
+   "roofMaxM": 4.2,
+   "normal": [
+    -0.215,
+    0.977
+   ],
+   "frontMidRD": [
+    119605.91,
+    488345.87
+   ]
+  },
+  {
+   "pandId": "0363100012083029",
+   "street": "Van Hogendorpstraat",
+   "numbers": [
+    925
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 2.3,
+   "eavesM": 3.3,
+   "ridgeM": 3.3,
+   "roofMaxM": 3.3,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119561.6,
+    488336.82
+   ]
+  },
+  {
+   "pandId": "0363100012205256",
+   "street": "Van Hogendorpstraat",
+   "numbers": [
+    927
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.4,
+   "eavesM": 2.7,
+   "ridgeM": 2.8,
+   "roofMaxM": 2.8,
+   "normal": [
+    -0.218,
+    0.976
+   ],
+   "frontMidRD": [
+    119570.82,
+    488345.04
+   ]
+  },
+  {
+   "pandId": "0363100012205120",
+   "street": "Zeebergweg",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2003,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 3,
+   "ridgeM": 3.1,
+   "roofMaxM": 3,
+   "normal": [
+    -0.982,
+    0.187
+   ],
+   "frontMidRD": [
+    119438.03,
+    488469.73
+   ]
+  }
+ ]
+}

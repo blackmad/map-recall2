@@ -1,0 +1,190 @@
+{
+ "street": "Weesperzijde",
+ "seed": "0363100012068146",
+ "members": [
+  "0363100012068146",
+  "0363100012166759"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012143946 59.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012166759 (face continues: 163000 161679 161710 156869 074837 157881 165714 158061 166169 236511 161295)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012079509",
+   "reason": "frontage 82.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012081040",
+   "reason": "frontage 50.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012081534",
+   "reason": "frontage 81.0 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012091132",
+   "reason": "frontage 80.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012107373",
+   "reason": "frontage 58.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012119799",
+   "reason": "frontage 81.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012122901",
+   "reason": "sightline to Weesperzijde crosses 0363100012068146"
+  },
+  {
+   "pandId": "0363100012125963",
+   "reason": "frontage 79.2 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012129661",
+   "reason": "frontage 34.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012152308",
+   "reason": "frontage 58.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012152411",
+   "reason": "frontage 64.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012152525",
+   "reason": "frontage 58.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012152538",
+   "reason": "frontage 44.3 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012154252",
+   "reason": "frontage 43.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012155714",
+   "reason": "frontage 43.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012156395",
+   "reason": "frontage 52.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012157473",
+   "reason": "frontage 52.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012157988",
+   "reason": "frontage 52.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012158793",
+   "reason": "frontage 52.0 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012158835",
+   "reason": "frontage 51.6 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012160348",
+   "reason": "frontage 40.0 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012160950",
+   "reason": "frontage 46.2 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012162326",
+   "reason": "frontage 53.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012162977",
+   "reason": "frontage 79.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012164018",
+   "reason": "frontage 79.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012164655",
+   "reason": "frontage 80.3 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012164908",
+   "reason": "frontage 52.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012167184",
+   "reason": "frontage 43.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012193082",
+   "reason": "frontage 31.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012209179",
+   "reason": "frontage 40.6 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012236021",
+   "reason": "frontage 33.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012236818",
+   "reason": "frontage 82.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012237127",
+   "reason": "frontage 78.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012245513",
+   "reason": "frontage 79.2 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012165491",
+   "reason": "frontage 40.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012246127",
+   "reason": "frontage 41.4 m from Weesperzijde"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012068146",
+   "alongM": 0,
+   "widthM": 16.16,
+   "eavesM": 14.36,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166759",
+   "alongM": 11.49,
+   "widthM": 6.81,
+   "eavesM": 14.74,
+   "roofMaxM": 15.63,
+   "storeys3dbag": 4,
+   "builtYear": 1880,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

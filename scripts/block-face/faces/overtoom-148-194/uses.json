@@ -1,0 +1,347 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237254",
+   "addresses": [
+    "Overtoom 184",
+    "Overtoom 186",
+    "Overtoom 188",
+    "Overtoom 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 186-H",
+     "use": "industriefunctie",
+     "areaM2": 575,
+     "bagId": "0363010000701038"
+    },
+    {
+     "address": "Overtoom 194-H",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000768758"
+    },
+    {
+     "address": "Overtoom 188-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012088101"
+    },
+    {
+     "address": "Overtoom 186-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012088102"
+    },
+    {
+     "address": "Overtoom 184-H",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010012088103"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4710853136,
+     "lngLat": [
+      4.8719696,
+      52.3619711
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164178",
+   "addresses": [
+    "Overtoom 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 182",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000768709"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136240",
+   "addresses": [
+    "Overtoom 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 176-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000768695"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2429947225,
+     "lngLat": [
+      4.872408,
+      52.3622131
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "176",
+      "addr:postcode": "1054HR",
+      "addr:street": "Overtoom",
+      "amenity": "restaurant",
+      "cuisine": "greek",
+      "indoor_seating": "yes",
+      "name": "Dionysos Taverna",
+      "opening_hours": "We-Su 17:30-23:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 689 4441",
+      "website": "https://www.dionysostaverna.com/",
+      "website:menu": "https://www.dionysostaverna.com/menu",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012073850",
+   "addresses": [
+    "Overtoom 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 174-H",
+     "use": "winkelfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000768688"
+    },
+    {
+     "address": "Overtoom 174-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 291,
+     "bagId": "0363010012120508"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116218",
+   "addresses": [
+    "Overtoom 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 172-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000768681"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2429947273,
+     "lngLat": [
+      4.8725326,
+      52.3622262
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "174",
+      "addr:postcode": "1054HR",
+      "addr:street": "Overtoom",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Huisartsenpraktijk van Lennep & Meiland",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167421",
+   "addresses": [
+    "Overtoom 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 170-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000768675"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157771",
+   "addresses": [
+    "Overtoom 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 168-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000768668"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164589",
+   "addresses": [
+    "Overtoom 166"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 166-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000768658"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162391",
+   "addresses": [
+    "Overtoom 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 164-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000768649"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236002",
+   "addresses": [
+    "Overtoom 160",
+    "Overtoom 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 162-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000768634"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 587668671,
+     "lngLat": [
+      4.872977,
+      52.3623441
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "160",
+      "addr:postcode": "1054HP",
+      "addr:street": "Overtoom",
+      "amenity": "pub",
+      "full_name": "Gollem's Proeflokaal",
+      "indoor_seating": "yes",
+      "name": "Gollem",
+      "outdoor_seating": "yes",
+      "website": "https://cafegollem.nl/locaties-reserveren",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160072",
+   "addresses": [
+    "Overtoom 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 152-H",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012085318"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142082",
+   "addresses": [
+    "Overtoom 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 150-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000580155"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167081",
+   "addresses": [
+    "Overtoom 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 148-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000768599"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

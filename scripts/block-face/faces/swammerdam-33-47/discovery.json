@@ -1,0 +1,559 @@
+{
+ "street": "Swammerdamstraat",
+ "seed": "0363100012078790",
+ "members": [
+  "0363100012078790",
+  "0363100012110024",
+  "0363100012116374",
+  "0363100012080744",
+  "0363100012159825",
+  "0363100012158326",
+  "0363100012155765",
+  "0363100012159917"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012078790 (face continues: 164889)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012162016 19.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061854",
+   "reason": "frontage 30.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012063049",
+   "reason": "frontage 33.7 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012063370",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012237349"
+  },
+  {
+   "pandId": "0363100012064740",
+   "reason": "frontage 59.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012066791",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012079509"
+  },
+  {
+   "pandId": "0363100012067200",
+   "reason": "frontage 52.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012074837",
+   "reason": "frontage 47.0 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012075650",
+   "reason": "frontage 39.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012079728",
+   "reason": "frontage 59.1 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012084268",
+   "reason": "frontage 39.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012091537",
+   "reason": "frontage 39.0 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012096237",
+   "reason": "frontage 38.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012104938",
+   "reason": "frontage 39.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012110120",
+   "reason": "frontage 47.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012116088",
+   "reason": "frontage 99.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012116519",
+   "reason": "frontage 71.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012117635",
+   "reason": "frontage 38.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012128865",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012066791"
+  },
+  {
+   "pandId": "0363100012130654",
+   "reason": "frontage 82.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012132605",
+   "reason": "frontage 38.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012136324",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012063370"
+  },
+  {
+   "pandId": "0363100012137739",
+   "reason": "frontage 39.2 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012143801",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012236098"
+  },
+  {
+   "pandId": "0363100012145925",
+   "reason": "frontage 53.7 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012146721",
+   "reason": "frontage 54.7 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012151856",
+   "reason": "frontage 38.6 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012152308",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012152411"
+  },
+  {
+   "pandId": "0363100012152835",
+   "reason": "frontage 43.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012153170",
+   "reason": "frontage 56.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012153373",
+   "reason": "frontage 40.2 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012153929",
+   "reason": "frontage 38.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012153964",
+   "reason": "frontage 43.2 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012155314",
+   "reason": "frontage 46.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012155643",
+   "reason": "frontage 54.6 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012155729",
+   "reason": "frontage 46.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012156395",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012152525"
+  },
+  {
+   "pandId": "0363100012156532",
+   "reason": "frontage 65.0 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012156869",
+   "reason": "frontage 50.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012157881",
+   "reason": "frontage 47.2 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012158061",
+   "reason": "frontage 47.7 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012158093",
+   "reason": "frontage 51.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012158330",
+   "reason": "frontage 52.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012158789",
+   "reason": "frontage 53.6 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012159916",
+   "reason": "frontage 48.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012160348",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012152525"
+  },
+  {
+   "pandId": "0363100012160950",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012152525"
+  },
+  {
+   "pandId": "0363100012161139",
+   "reason": "frontage 56.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012161295",
+   "reason": "frontage 46.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012161361",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012126618"
+  },
+  {
+   "pandId": "0363100012161679",
+   "reason": "frontage 45.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012161710",
+   "reason": "frontage 46.1 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012162326",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012152308"
+  },
+  {
+   "pandId": "0363100012162503",
+   "reason": "frontage 33.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012163000",
+   "reason": "frontage 42.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012163592",
+   "reason": "frontage 58.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012164824",
+   "reason": "frontage 56.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012165361",
+   "reason": "frontage 55.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012165668",
+   "reason": "frontage 52.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012165714",
+   "reason": "frontage 47.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012165937",
+   "reason": "frontage 46.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012166169",
+   "reason": "frontage 47.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012166759",
+   "reason": "frontage 49.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012167184",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012152308"
+  },
+  {
+   "pandId": "0363100012193082",
+   "reason": "frontage 41.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012195325",
+   "reason": "frontage 60.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012195326",
+   "reason": "frontage 52.2 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012203310",
+   "reason": "frontage 51.7 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012206245",
+   "reason": "frontage 30.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012207605",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012159917"
+  },
+  {
+   "pandId": "0363100012209179",
+   "reason": "frontage 31.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012209505",
+   "reason": "frontage 31.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012226418",
+   "reason": "frontage 30.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012231464",
+   "reason": "frontage 49.2 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012236021",
+   "reason": "frontage 35.0 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012236129",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012164889"
+  },
+  {
+   "pandId": "0363100012236229",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012164889"
+  },
+  {
+   "pandId": "0363100012236511",
+   "reason": "frontage 48.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012236558",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012164889"
+  },
+  {
+   "pandId": "0363100012236727",
+   "reason": "frontage 65.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012237069",
+   "reason": "frontage 56.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241088",
+   "reason": "sightline to Swammerdamstraat crosses 0363100012164018"
+  },
+  {
+   "pandId": "0363100012241766",
+   "reason": "frontage 40.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241767",
+   "reason": "frontage 39.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241768",
+   "reason": "frontage 39.5 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241769",
+   "reason": "frontage 39.1 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241770",
+   "reason": "frontage 38.8 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241771",
+   "reason": "frontage 38.4 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012241772",
+   "reason": "frontage 39.1 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012247344",
+   "reason": "frontage 36.3 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012252179",
+   "reason": "frontage 30.9 m from Swammerdamstraat"
+  },
+  {
+   "pandId": "0363100012068956",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149402",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152411",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152538",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153226",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155714",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156895",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157849",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158835",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164716",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165805",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236098",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246127",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012078790",
+   "alongM": 0,
+   "widthM": 5.37,
+   "eavesM": 12.68,
+   "roofMaxM": 12.73,
+   "storeys3dbag": 4,
+   "builtYear": 2005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110024",
+   "alongM": 5.37,
+   "widthM": 5.37,
+   "eavesM": 12.74,
+   "roofMaxM": 12.88,
+   "storeys3dbag": 4,
+   "builtYear": 2005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116374",
+   "alongM": 10.74,
+   "widthM": 5.37,
+   "eavesM": 12.83,
+   "roofMaxM": 12.92,
+   "storeys3dbag": 4,
+   "builtYear": 2005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080744",
+   "alongM": 16.38,
+   "widthM": 5.92,
+   "eavesM": 12.83,
+   "roofMaxM": 12.86,
+   "storeys3dbag": 4,
+   "builtYear": 2005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159825",
+   "alongM": 22.29,
+   "widthM": 6.2,
+   "eavesM": 11.26,
+   "roofMaxM": 14.73,
+   "storeys3dbag": 4,
+   "builtYear": 2004,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012158326",
+   "alongM": 28,
+   "widthM": 5.23,
+   "eavesM": 10.87,
+   "roofMaxM": 14.4,
+   "storeys3dbag": 4,
+   "builtYear": 2004,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155765",
+   "alongM": 33.4,
+   "widthM": 5.58,
+   "eavesM": 10.91,
+   "roofMaxM": 14.36,
+   "storeys3dbag": 4,
+   "builtYear": 2004,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159917",
+   "alongM": 39.08,
+   "widthM": 5.78,
+   "eavesM": 11.52,
+   "roofMaxM": 14.54,
+   "storeys3dbag": 4,
+   "builtYear": 2004,
+   "uncertainty": []
+  }
+ ]
+}

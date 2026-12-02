@@ -1,0 +1,239 @@
+{
+ "street": "Blasiusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114742",
+   "addresses": [
+    "Blasiusstraat 51A",
+    "Blasiusstraat 51B",
+    "Blasiusstraat 51C",
+    "Blasiusstraat 51D",
+    "Blasiusstraat 53A",
+    "Blasiusstraat 53B",
+    "Blasiusstraat 53C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000940677"
+    },
+    {
+     "address": "Blasiusstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000940678"
+    },
+    {
+     "address": "Blasiusstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000940679"
+    },
+    {
+     "address": "Blasiusstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000940680"
+    },
+    {
+     "address": "Blasiusstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000940681"
+    },
+    {
+     "address": "Blasiusstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000940682"
+    },
+    {
+     "address": "Blasiusstraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000940683"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125226",
+   "addresses": [
+    "Blasiusstraat 55A",
+    "Blasiusstraat 55H",
+    "Blasiusstraat 55B",
+    "Blasiusstraat 55C",
+    "Blasiusstraat 55D",
+    "Blasiusstraat 55E",
+    "Blasiusstraat 55F",
+    "Blasiusstraat 55G",
+    "Blasiusstraat 57A",
+    "Blasiusstraat 57B",
+    "Blasiusstraat 57C",
+    "Blasiusstraat 57D",
+    "Blasiusstraat 57E",
+    "Blasiusstraat 57F",
+    "Blasiusstraat 57G",
+    "Blasiusstraat 57H",
+    "Blasiusstraat 57K",
+    "Blasiusstraat 57L",
+    "Blasiusstraat 57M",
+    "Blasiusstraat 57N",
+    "Blasiusstraat 57P",
+    "Blasiusstraat 57R",
+    "Blasiusstraat 57S",
+    "Blasiusstraat 57T",
+    "Blasiusstraat 57V",
+    "Blasiusstraat 57W",
+    "Blasiusstraat 57X"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 55H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000891447"
+    },
+    {
+     "address": "Blasiusstraat 57H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891461"
+    },
+    {
+     "address": "Blasiusstraat 57K",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891462"
+    },
+    {
+     "address": "Blasiusstraat 57L",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891463"
+    },
+    {
+     "address": "Blasiusstraat 57M",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891464"
+    },
+    {
+     "address": "Blasiusstraat 57N",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891465"
+    },
+    {
+     "address": "Blasiusstraat 57P",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891466"
+    },
+    {
+     "address": "Blasiusstraat 57R",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891467"
+    },
+    {
+     "address": "Blasiusstraat 57S",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891468"
+    },
+    {
+     "address": "Blasiusstraat 57T",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891469"
+    },
+    {
+     "address": "Blasiusstraat 57V",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891470"
+    },
+    {
+     "address": "Blasiusstraat 57W",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891471"
+    },
+    {
+     "address": "Blasiusstraat 57X",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000891472"
+    }
+   ],
+   "units": 41,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12057677424,
+     "lngLat": [
+      4.9097513,
+      52.3567513
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "waste": "trash;paper;glass"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012106090",
+   "addresses": [
+    "Blasiusstraat 61",
+    "Blasiusstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 42",
+     "use": "winkelfunctie",
+     "areaM2": 442,
+     "bagId": "0363010000867965"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1208524147,
+     "lngLat": [
+      4.9100341,
+      52.3569835
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:street": "Wibautstraat",
+      "brand": "Kwik Fit",
+      "brand:wikidata": "Q958053",
+      "brand:wikipedia": "en:Kwik Fit",
+      "check_date": "2024-07-25",
+      "name": "Kwik Fit",
+      "opening_hours": "Mo-Fr 08:00-17:30; Sa 08:00-17:00",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

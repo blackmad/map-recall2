@@ -1,0 +1,2710 @@
+{
+ "buurt": "Westergasfabriek",
+ "code": "EB09",
+ "identificatie": "03630980000113",
+ "slug": "westergasfabriek",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   120405.27,
+   488981.901
+  ],
+  [
+   120540.544,
+   488903.12
+  ],
+  [
+   120573,
+   488890.115
+  ],
+  [
+   120599.054,
+   488879.675
+  ],
+  [
+   120690.074,
+   488828.74
+  ],
+  [
+   120676.292,
+   488802.023
+  ],
+  [
+   120645.353,
+   488742.046
+  ],
+  [
+   120588.293,
+   488762.369
+  ],
+  [
+   120553.772,
+   488770.104
+  ],
+  [
+   120530.248,
+   488773.462
+  ],
+  [
+   120506.057,
+   488774.517
+  ],
+  [
+   120490.675,
+   488773.939
+  ],
+  [
+   120465.418,
+   488771.59
+  ],
+  [
+   120128.615,
+   488766.03
+  ],
+  [
+   119890.18,
+   488760.737
+  ],
+  [
+   119748.264,
+   488757.55
+  ],
+  [
+   119575.199,
+   488753.663
+  ],
+  [
+   119422.192,
+   488750.513
+  ],
+  [
+   119393.816,
+   488749.94
+  ],
+  [
+   119382.751,
+   488802.246
+  ],
+  [
+   119378.212,
+   488823.551
+  ],
+  [
+   119431.436,
+   488840.183
+  ],
+  [
+   119465.439,
+   488853.205
+  ],
+  [
+   119607.893,
+   488922.95
+  ],
+  [
+   119756.184,
+   488994.178
+  ],
+  [
+   119809.557,
+   489018.126
+  ],
+  [
+   119847.503,
+   489034.133
+  ],
+  [
+   119936.05,
+   489068.313
+  ],
+  [
+   120001.019,
+   489050.068
+  ],
+  [
+   120076.397,
+   489033.668
+  ],
+  [
+   120144.258,
+   489021.832
+  ],
+  [
+   120147.387,
+   489018.971
+  ],
+  [
+   120192.257,
+   489004.238
+  ],
+  [
+   120194.9,
+   489004.63
+  ],
+  [
+   120199.832,
+   489003.117
+  ],
+  [
+   120201.905,
+   489001.552
+  ],
+  [
+   120247.472,
+   488986.368
+  ],
+  [
+   120278.245,
+   488975.006
+  ],
+  [
+   120294.33,
+   488967.121
+  ],
+  [
+   120322.451,
+   488949.549
+  ],
+  [
+   120341.081,
+   488942.641
+  ],
+  [
+   120356.259,
+   488941.378
+  ],
+  [
+   120386.946,
+   488993.61
+  ],
+  [
+   120405.27,
+   488981.901
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "gosschalklaan-6-6",
+   "street": "Gosschalklaan",
+   "side": "even",
+   "seed": "0363100012167418",
+   "members": [
+    "0363100012167418"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 1.6
+  },
+  {
+   "id": "gosschalklaan-8-8",
+   "street": "Gosschalklaan",
+   "side": "even",
+   "seed": "0363100012161595",
+   "members": [
+    "0363100012161595"
+   ],
+   "numbers": [
+    8,
+    8
+   ],
+   "lengthM": 2.2
+  },
+  {
+   "id": "gosschalklaan-12-12",
+   "street": "Gosschalklaan",
+   "side": "even",
+   "seed": "0363100012166024",
+   "members": [
+    "0363100012166024"
+   ],
+   "numbers": [
+    12,
+    12
+   ],
+   "lengthM": 6.9
+  },
+  {
+   "id": "gosschalklaan-14-14",
+   "street": "Gosschalklaan",
+   "side": "even",
+   "seed": "0363100012163465",
+   "members": [
+    "0363100012163465"
+   ],
+   "numbers": [
+    14,
+    14
+   ],
+   "lengthM": 14.5
+  },
+  {
+   "id": "gosschalklaan-7-7",
+   "street": "Gosschalklaan",
+   "side": "odd",
+   "seed": "0363100012236420",
+   "members": [
+    "0363100012236420"
+   ],
+   "numbers": [
+    7,
+    7
+   ],
+   "lengthM": 11
+  },
+  {
+   "id": "haarlemmerweg-2-2",
+   "street": "Haarlemmerweg",
+   "side": "even",
+   "seed": "0363100012252977",
+   "members": [
+    "0363100012252977"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 2
+  },
+  {
+   "id": "haarlemmerweg-4-4",
+   "street": "Haarlemmerweg",
+   "side": "even",
+   "seed": "0363100012160572",
+   "members": [
+    "0363100012160572"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "haarlemmerweg-8-10",
+   "street": "Haarlemmerweg",
+   "side": "even",
+   "seed": "0363100012162677",
+   "members": [
+    "0363100012162677"
+   ],
+   "numbers": [
+    8,
+    10
+   ],
+   "lengthM": 31.1
+  },
+  {
+   "id": "haarlemmerweg-20-20",
+   "street": "Haarlemmerweg",
+   "side": "even",
+   "seed": "0363100012163230",
+   "members": [
+    "0363100012163230"
+   ],
+   "numbers": [
+    20,
+    20
+   ],
+   "lengthM": 7.2
+  },
+  {
+   "id": "houtmankade-332-336",
+   "street": "Houtmankade",
+   "side": "even",
+   "seed": "0363100012078545",
+   "members": [
+    "0363100012078545"
+   ],
+   "numbers": [
+    332,
+    336
+   ],
+   "lengthM": 25.7
+  },
+  {
+   "id": "houtmankade-329-329",
+   "street": "Houtmankade",
+   "side": "odd",
+   "seed": "0363100012225520",
+   "members": [
+    "0363100012225520"
+   ],
+   "numbers": [
+    329,
+    329
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "plein-2-2",
+   "street": "Klönne plein",
+   "side": "even",
+   "seed": "0363100012166956",
+   "members": [
+    "0363100012166956"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 46.3
+  },
+  {
+   "id": "plein-4-8",
+   "street": "Klönne plein",
+   "side": "even",
+   "seed": "0363100012237299",
+   "members": [
+    "0363100012236238",
+    "0363100012237299"
+   ],
+   "numbers": [
+    4,
+    8
+   ],
+   "lengthM": 7.9
+  },
+  {
+   "id": "plein-10-12",
+   "street": "Klönne plein",
+   "side": "even",
+   "seed": "0363100012236561",
+   "members": [
+    "0363100012236561",
+    "0363100012235992"
+   ],
+   "numbers": [
+    10,
+    12
+   ],
+   "lengthM": 11.1,
+   "intakeError": "Seed 0363100012236561 has no frontage on Klönne plein: frontage 42.2 m from Klönne plein"
+  },
+  {
+   "id": "plein-1-3",
+   "street": "Klönne plein",
+   "side": "odd",
+   "seed": "0363100012236081",
+   "members": [
+    "0363100012236081"
+   ],
+   "numbers": [
+    1,
+    3
+   ],
+   "lengthM": 6.8
+  },
+  {
+   "id": "pazzani-4-4",
+   "street": "Pazzanistraat",
+   "side": "even",
+   "seed": "0363100012135793",
+   "members": [
+    "0363100012135793"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 23.1
+  },
+  {
+   "id": "pazzani-6-6",
+   "street": "Pazzanistraat",
+   "side": "even",
+   "seed": "0363100012163454",
+   "members": [
+    "0363100012163454"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 10.9
+  },
+  {
+   "id": "pazzani-8-8",
+   "street": "Pazzanistraat",
+   "side": "even",
+   "seed": "0363100012152471",
+   "members": [
+    "0363100012152471"
+   ],
+   "numbers": [
+    8,
+    8
+   ],
+   "lengthM": 25.7
+  },
+  {
+   "id": "pazzani-10-10",
+   "street": "Pazzanistraat",
+   "side": "even",
+   "seed": "0363100012235911",
+   "members": [
+    "0363100012235911"
+   ],
+   "numbers": [
+    10,
+    10
+   ],
+   "lengthM": 10.8
+  },
+  {
+   "id": "pazzani-1-3",
+   "street": "Pazzanistraat",
+   "side": "odd",
+   "seed": "0363100012236627",
+   "members": [
+    "0363100012236627",
+    "0363100012236566"
+   ],
+   "numbers": [
+    1,
+    3
+   ],
+   "lengthM": 24.2
+  },
+  {
+   "id": "pazzani-7-13",
+   "street": "Pazzanistraat",
+   "side": "odd",
+   "seed": "0363100012236527",
+   "members": [
+    "0363100012236527",
+    "0363100012236702",
+    "0363100012237301",
+    "0363100012236443"
+   ],
+   "numbers": [
+    7,
+    13
+   ],
+   "lengthM": 20
+  },
+  {
+   "id": "pazzani-17-47",
+   "street": "Pazzanistraat",
+   "side": "odd",
+   "seed": "0363100012237235",
+   "members": [
+    "0363100012237235",
+    "0363100012236651",
+    "0363100012236952",
+    "0363100012236486",
+    "0363100012236902",
+    "0363100012236613",
+    "0363100012236221",
+    "0363100012236961",
+    "0363100012236031",
+    "0363100012236658",
+    "0363100012235891",
+    "0363100012236955",
+    "0363100012236164",
+    "0363100012237365"
+   ],
+   "numbers": [
+    17,
+    47
+   ],
+   "lengthM": 149.3,
+   "dropped": [
+    "0363100012236658",
+    "0363100012235891",
+    "0363100012236955",
+    "0363100012236164",
+    "0363100012237365"
+   ]
+  },
+  {
+   "id": "polonceaukade-2-2",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012236265",
+   "members": [
+    "0363100012236265"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 14.9
+  },
+  {
+   "id": "polonceaukade-4-4",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012237231",
+   "members": [
+    "0363100012237231"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 8
+  },
+  {
+   "id": "polonceaukade-10-10",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012236180",
+   "members": [
+    "0363100012236180"
+   ],
+   "numbers": [
+    10,
+    10
+   ],
+   "lengthM": 9.7
+  },
+  {
+   "id": "polonceaukade-12-12",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012235915",
+   "members": [
+    "0363100012235915"
+   ],
+   "numbers": [
+    12,
+    12
+   ],
+   "lengthM": 6.9
+  },
+  {
+   "id": "polonceaukade-14-14",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012236428",
+   "members": [
+    "0363100012236428"
+   ],
+   "numbers": [
+    14,
+    14
+   ],
+   "lengthM": 7.3
+  },
+  {
+   "id": "polonceaukade-16-16",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012236260",
+   "members": [
+    "0363100012236260"
+   ],
+   "numbers": [
+    16,
+    16
+   ],
+   "lengthM": 13.7
+  },
+  {
+   "id": "polonceaukade-18-18",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012236152",
+   "members": [
+    "0363100012236152"
+   ],
+   "numbers": [
+    18,
+    18
+   ],
+   "lengthM": 5.6
+  },
+  {
+   "id": "polonceaukade-20-20",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012235912",
+   "members": [
+    "0363100012235912"
+   ],
+   "numbers": [
+    20,
+    20
+   ],
+   "lengthM": 14.7
+  },
+  {
+   "id": "polonceaukade-22-22",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012236715",
+   "members": [
+    "0363100012236715"
+   ],
+   "numbers": [
+    22,
+    22
+   ],
+   "lengthM": 7.9
+  },
+  {
+   "id": "polonceaukade-24-24",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012164485",
+   "members": [
+    "0363100012164485"
+   ],
+   "numbers": [
+    24,
+    24
+   ],
+   "lengthM": 31.5
+  },
+  {
+   "id": "polonceaukade-26-26",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012112139",
+   "members": [
+    "0363100012112139"
+   ],
+   "numbers": [
+    26,
+    26
+   ],
+   "lengthM": 11.5
+  },
+  {
+   "id": "polonceaukade-28-28",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012121463",
+   "members": [
+    "0363100012121463"
+   ],
+   "numbers": [
+    28,
+    28
+   ],
+   "lengthM": 21.8
+  },
+  {
+   "id": "polonceaukade-40-40",
+   "street": "Polonceau-kade",
+   "side": "even",
+   "seed": "0363100012156214",
+   "members": [
+    "0363100012156214"
+   ],
+   "numbers": [
+    40,
+    40
+   ],
+   "lengthM": 10.8
+  },
+  {
+   "id": "polonceaukade-1-1",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012236401",
+   "members": [
+    "0363100012236401"
+   ],
+   "numbers": [
+    1,
+    1
+   ],
+   "lengthM": 3.7
+  },
+  {
+   "id": "polonceaukade-3-3",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012237288",
+   "members": [
+    "0363100012237288"
+   ],
+   "numbers": [
+    3,
+    3
+   ],
+   "lengthM": 10.6
+  },
+  {
+   "id": "polonceaukade-5-9",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012235989",
+   "members": [
+    "0363100012237241",
+    "0363100012235989"
+   ],
+   "numbers": [
+    5,
+    9
+   ],
+   "lengthM": 53.5
+  },
+  {
+   "id": "polonceaukade-11-11",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012236699",
+   "members": [
+    "0363100012236699"
+   ],
+   "numbers": [
+    11,
+    11
+   ],
+   "lengthM": 4.9
+  },
+  {
+   "id": "polonceaukade-15-15",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012236412",
+   "members": [
+    "0363100012236412"
+   ],
+   "numbers": [
+    15,
+    15
+   ],
+   "lengthM": 5
+  },
+  {
+   "id": "polonceaukade-17-17",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012236665",
+   "members": [
+    "0363100012236665"
+   ],
+   "numbers": [
+    17,
+    17
+   ],
+   "lengthM": 14.2
+  },
+  {
+   "id": "polonceaukade-19-19",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012237038",
+   "members": [
+    "0363100012237038"
+   ],
+   "numbers": [
+    19,
+    19
+   ],
+   "lengthM": 10.1
+  },
+  {
+   "id": "polonceaukade-21-21",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012236642",
+   "members": [
+    "0363100012236642"
+   ],
+   "numbers": [
+    21,
+    21
+   ],
+   "lengthM": 5
+  },
+  {
+   "id": "polonceaukade-23-23",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012237148",
+   "members": [
+    "0363100012237148"
+   ],
+   "numbers": [
+    23,
+    23
+   ],
+   "lengthM": 16.3
+  },
+  {
+   "id": "polonceaukade-27-27",
+   "street": "Polonceau-kade",
+   "side": "odd",
+   "seed": "0363100012163965",
+   "members": [
+    "0363100012163965"
+   ],
+   "numbers": [
+    27,
+    27
+   ],
+   "lengthM": 12.5
+  },
+  {
+   "id": "westerpark-1-2",
+   "street": "Westerpark",
+   "side": "odd",
+   "seed": "0363100012161201",
+   "members": [
+    "0363100012161201"
+   ],
+   "numbers": [
+    1,
+    2
+   ],
+   "lengthM": 12.1
+  },
+  {
+   "id": "westerpark-5-5",
+   "street": "Westerpark",
+   "side": "odd",
+   "seed": "0363100012094088",
+   "members": [
+    "0363100012094088"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 5.5
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012167418",
+   "street": "Gosschalklaan",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 1.6,
+   "eavesM": 4.8,
+   "ridgeM": 9,
+   "roofMaxM": 9,
+   "normal": [
+    0.018,
+    -1
+   ],
+   "frontMidRD": [
+    119837.8,
+    488861.21
+   ]
+  },
+  {
+   "pandId": "0363100012236420",
+   "street": "Gosschalklaan",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 5.8,
+   "ridgeM": 9.3,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.005,
+    1
+   ],
+   "frontMidRD": [
+    119955.29,
+    488854.24
+   ]
+  },
+  {
+   "pandId": "0363100012161595",
+   "street": "Gosschalklaan",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 2.2,
+   "eavesM": 4.8,
+   "ridgeM": 8.9,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.022,
+    -1
+   ],
+   "frontMidRD": [
+    119818.93,
+    488860.76
+   ]
+  },
+  {
+   "pandId": "0363100012166024",
+   "street": "Gosschalklaan",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 5.4,
+   "ridgeM": 8.6,
+   "roofMaxM": 8.6,
+   "normal": [
+    0.026,
+    -1
+   ],
+   "frontMidRD": [
+    119657,
+    488855.76
+   ]
+  },
+  {
+   "pandId": "0363100012163465",
+   "street": "Gosschalklaan",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 14.5,
+   "eavesM": 5.2,
+   "ridgeM": 5.4,
+   "roofMaxM": 5.2,
+   "normal": [
+    0.027,
+    -1
+   ],
+   "frontMidRD": [
+    119631.83,
+    488857.31
+   ]
+  },
+  {
+   "pandId": "0363100012252977",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2020,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 2,
+   "eavesM": 3.3,
+   "ridgeM": 3.3,
+   "roofMaxM": 3.3,
+   "normal": [
+    -1,
+    -0.013
+   ],
+   "frontMidRD": [
+    120122.49,
+    488795.62
+   ]
+  },
+  {
+   "pandId": "0363100012160572",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2004,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 12.2,
+   "ridgeM": 16,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.999,
+    -0.048
+   ],
+   "frontMidRD": [
+    120143.44,
+    488818.19
+   ]
+  },
+  {
+   "pandId": "0363100012162677",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    8,
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2004,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "logiesfunctie"
+   ],
+   "frontWidthM": 31.1,
+   "eavesM": 14.2,
+   "ridgeM": 19.2,
+   "roofMaxM": 19.2,
+   "normal": [
+    -1,
+    -0.031
+   ],
+   "frontMidRD": [
+    120145.57,
+    488908.01
+   ]
+  },
+  {
+   "pandId": "0363100012163230",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2002,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 9.4,
+   "ridgeM": 12.3,
+   "roofMaxM": 12.4,
+   "normal": [
+    0.017,
+    -1
+   ],
+   "frontMidRD": [
+    119413.28,
+    488779.99
+   ]
+  },
+  {
+   "pandId": "0363100012225520",
+   "street": "Houtmankade",
+   "numbers": [
+    329
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 2.8,
+   "ridgeM": 2.9,
+   "roofMaxM": 2.8,
+   "normal": [
+    -0.867,
+    0.498
+   ],
+   "frontMidRD": [
+    120654.23,
+    488789.91
+   ]
+  },
+  {
+   "pandId": "0363100012078545",
+   "street": "Houtmankade",
+   "numbers": [
+    332,
+    334,
+    336
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1919,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "kantoorfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 25.7,
+   "eavesM": 8.5,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.49,
+    -0.872
+   ],
+   "frontMidRD": [
+    120606.39,
+    488794.2
+   ]
+  },
+  {
+   "pandId": "0363100012236081",
+   "street": "Klönne plein",
+   "numbers": [
+    1,
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "kantoorfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 15.3,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.9,
+   "normal": [
+    0.561,
+    0.828
+   ],
+   "frontMidRD": [
+    119733.78,
+    488930.33
+   ]
+  },
+  {
+   "pandId": "0363100012166956",
+   "street": "Klönne plein",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 46.3,
+   "eavesM": 9.3,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.018,
+    -1
+   ],
+   "frontMidRD": [
+    119798.75,
+    488894.11
+   ]
+  },
+  {
+   "pandId": "0363100012237299",
+   "street": "Klönne plein",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 4.1,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.6,
+   "normal": [
+    -1,
+    0.008
+   ],
+   "frontMidRD": [
+    119781.63,
+    488921.13
+   ]
+  },
+  {
+   "pandId": "0363100012236238",
+   "street": "Klönne plein",
+   "numbers": [
+    6,
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 4.1,
+   "ridgeM": 13.7,
+   "roofMaxM": 13.5,
+   "normal": [
+    -1,
+    -0.024
+   ],
+   "frontMidRD": [
+    119781.57,
+    488925.11
+   ]
+  },
+  {
+   "pandId": "0363100012236561",
+   "street": "Klönne plein",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1902,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 3.4,
+   "ridgeM": 9.5,
+   "roofMaxM": 9.5,
+   "normal": [
+    -0.215,
+    -0.977
+   ],
+   "frontMidRD": [
+    119820.86,
+    488934.15
+   ]
+  },
+  {
+   "pandId": "0363100012235992",
+   "street": "Klönne plein",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 4.5,
+   "ridgeM": 4.6,
+   "roofMaxM": 4.5,
+   "normal": [
+    0.014,
+    -1
+   ],
+   "frontMidRD": [
+    119826.84,
+    488944.03
+   ]
+  },
+  {
+   "pandId": "0363100012236627",
+   "street": "Pazzanistraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 16.2,
+   "eavesM": 4.5,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.2,
+   "normal": [
+    -0.02,
+    1
+   ],
+   "frontMidRD": [
+    120077.37,
+    488818.18
+   ]
+  },
+  {
+   "pandId": "0363100012236566",
+   "street": "Pazzanistraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 4.3,
+   "ridgeM": 10,
+   "roofMaxM": 10,
+   "normal": [
+    -0.02,
+    1
+   ],
+   "frontMidRD": [
+    120065.25,
+    488817.93
+   ]
+  },
+  {
+   "pandId": "0363100012135793",
+   "street": "Pazzanistraat",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 23.1,
+   "eavesM": 6.7,
+   "ridgeM": 13.4,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    120029.52,
+    488837.1
+   ]
+  },
+  {
+   "pandId": "0363100012163454",
+   "street": "Pazzanistraat",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10.9,
+   "eavesM": 5.6,
+   "ridgeM": 9.5,
+   "roofMaxM": 9.3,
+   "normal": [
+    0.024,
+    -1
+   ],
+   "frontMidRD": [
+    120005.56,
+    488842.25
+   ]
+  },
+  {
+   "pandId": "0363100012236527",
+   "street": "Pazzanistraat",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 5.7,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    120053.45,
+    488827.71
+   ]
+  },
+  {
+   "pandId": "0363100012152471",
+   "street": "Pazzanistraat",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 25.7,
+   "eavesM": 7,
+   "ridgeM": 12.8,
+   "roofMaxM": 12.8,
+   "normal": [
+    0.022,
+    -1
+   ],
+   "frontMidRD": [
+    119980.67,
+    488836.25
+   ]
+  },
+  {
+   "pandId": "0363100012236702",
+   "street": "Pazzanistraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 5.7,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    120048.38,
+    488827.55
+   ]
+  },
+  {
+   "pandId": "0363100012235911",
+   "street": "Pazzanistraat",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 5.3,
+   "ridgeM": 9.2,
+   "roofMaxM": 9.1,
+   "normal": [
+    0.011,
+    -1
+   ],
+   "frontMidRD": [
+    119955.42,
+    488841.12
+   ]
+  },
+  {
+   "pandId": "0363100012237301",
+   "street": "Pazzanistraat",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 5.6,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    120043.51,
+    488827.44
+   ]
+  },
+  {
+   "pandId": "0363100012236443",
+   "street": "Pazzanistraat",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 5.6,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    120038.63,
+    488827.34
+   ]
+  },
+  {
+   "pandId": "0363100012237235",
+   "street": "Pazzanistraat",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 8.8,
+   "eavesM": 5.7,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    -0.02,
+    1
+   ],
+   "frontMidRD": [
+    120021.44,
+    488827.04
+   ]
+  },
+  {
+   "pandId": "0363100012236651",
+   "street": "Pazzanistraat",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 9.3,
+   "eavesM": 5.7,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    120012.38,
+    488826.8
+   ]
+  },
+  {
+   "pandId": "0363100012236952",
+   "street": "Pazzanistraat",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 9.9,
+   "eavesM": 5.6,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    120002.77,
+    488826.65
+   ]
+  },
+  {
+   "pandId": "0363100012236486",
+   "street": "Pazzanistraat",
+   "numbers": [
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 7.9,
+   "ridgeM": 10.6,
+   "roofMaxM": 11.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119995.36,
+    488826.56
+   ]
+  },
+  {
+   "pandId": "0363100012236902",
+   "street": "Pazzanistraat",
+   "numbers": [
+    27,
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "industriefunctie,winkelfunctie"
+   ],
+   "frontWidthM": 24.1,
+   "eavesM": 4.5,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.1,
+   "normal": [
+    -0.024,
+    1
+   ],
+   "frontMidRD": [
+    119981.13,
+    488816.14
+   ]
+  },
+  {
+   "pandId": "0363100012236613",
+   "street": "Pazzanistraat",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 7.8,
+   "ridgeM": 10.6,
+   "roofMaxM": 13.5,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119966.24,
+    488825.89
+   ]
+  },
+  {
+   "pandId": "0363100012236221",
+   "street": "Pazzanistraat",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.3,
+   "eavesM": 5.7,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119959.01,
+    488825.61
+   ]
+  },
+  {
+   "pandId": "0363100012236961",
+   "street": "Pazzanistraat",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 5.7,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119949.59,
+    488825.42
+   ]
+  },
+  {
+   "pandId": "0363100012236031",
+   "street": "Pazzanistraat",
+   "numbers": [
+    37
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 19.7,
+   "eavesM": 5.7,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.9,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119934.99,
+    488825.11
+   ]
+  },
+  {
+   "pandId": "0363100012236658",
+   "street": "Pazzanistraat",
+   "numbers": [
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.8,
+   "eavesM": 5.7,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119920.27,
+    488824.8
+   ]
+  },
+  {
+   "pandId": "0363100012235891",
+   "street": "Pazzanistraat",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 5.7,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119910.53,
+    488824.6
+   ]
+  },
+  {
+   "pandId": "0363100012236955",
+   "street": "Pazzanistraat",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 7.8,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.021,
+    1
+   ],
+   "frontMidRD": [
+    119903.19,
+    488824.56
+   ]
+  },
+  {
+   "pandId": "0363100012236164",
+   "street": "Pazzanistraat",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 4.4,
+   "ridgeM": 10,
+   "roofMaxM": 10,
+   "normal": [
+    -0.02,
+    1
+   ],
+   "frontMidRD": [
+    119897.01,
+    488814.34
+   ]
+  },
+  {
+   "pandId": "0363100012237365",
+   "street": "Pazzanistraat",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 16.3,
+   "eavesM": 4.4,
+   "ridgeM": 10,
+   "roofMaxM": 10,
+   "normal": [
+    -0.02,
+    1
+   ],
+   "frontMidRD": [
+    119884.87,
+    488814.1
+   ]
+  },
+  {
+   "pandId": "0363100012236401",
+   "street": "Polonceau-kade",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 3.7,
+   "eavesM": 5.3,
+   "ridgeM": 7.6,
+   "roofMaxM": 7.6,
+   "normal": [
+    -1,
+    -0.03
+   ],
+   "frontMidRD": [
+    120101.31,
+    488794.33
+   ]
+  },
+  {
+   "pandId": "0363100012236265",
+   "street": "Polonceau-kade",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 14.9,
+   "eavesM": 6.1,
+   "ridgeM": 10.8,
+   "roofMaxM": 10.9,
+   "normal": [
+    -1,
+    -0.025
+   ],
+   "frontMidRD": [
+    120099.04,
+    488784.95
+   ]
+  },
+  {
+   "pandId": "0363100012237288",
+   "street": "Polonceau-kade",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 10.6,
+   "eavesM": 4.5,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.2,
+   "normal": [
+    1,
+    0.021
+   ],
+   "frontMidRD": [
+    120085.82,
+    488802.46
+   ]
+  },
+  {
+   "pandId": "0363100012237231",
+   "street": "Polonceau-kade",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 4.3,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.1,
+   "normal": [
+    0.02,
+    -1
+   ],
+   "frontMidRD": [
+    120065.68,
+    488796.76
+   ]
+  },
+  {
+   "pandId": "0363100012235989",
+   "street": "Polonceau-kade",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {
+    "Pazzanistraat": [
+     15
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 44.2,
+   "eavesM": 5.6,
+   "ridgeM": 17.9,
+   "roofMaxM": 18,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    120039.82,
+    488786.1
+   ]
+  },
+  {
+   "pandId": "0363100012237241",
+   "street": "Polonceau-kade",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 9.3,
+   "eavesM": 5.5,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    120013.05,
+    488785.6
+   ]
+  },
+  {
+   "pandId": "0363100012236180",
+   "street": "Polonceau-kade",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 5.5,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    120003.58,
+    488785.34
+   ]
+  },
+  {
+   "pandId": "0363100012236699",
+   "street": "Polonceau-kade",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 8,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119996.31,
+    488785.12
+   ]
+  },
+  {
+   "pandId": "0363100012235915",
+   "street": "Polonceau-kade",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 5.7,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.2,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119990.41,
+    488785.06
+   ]
+  },
+  {
+   "pandId": "0363100012236428",
+   "street": "Polonceau-kade",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 5.7,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.2,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119973.46,
+    488784.76
+   ]
+  },
+  {
+   "pandId": "0363100012236412",
+   "street": "Polonceau-kade",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 7.8,
+   "ridgeM": 10.5,
+   "roofMaxM": 11.6,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119967.3,
+    488784.57
+   ]
+  },
+  {
+   "pandId": "0363100012236260",
+   "street": "Polonceau-kade",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 13.7,
+   "eavesM": 5.5,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119957.95,
+    488784.37
+   ]
+  },
+  {
+   "pandId": "0363100012236665",
+   "street": "Polonceau-kade",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 14.2,
+   "eavesM": 5.5,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.5,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119944.05,
+    488784.08
+   ]
+  },
+  {
+   "pandId": "0363100012236152",
+   "street": "Polonceau-kade",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 7.3,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119934.15,
+    488783.81
+   ]
+  },
+  {
+   "pandId": "0363100012237038",
+   "street": "Polonceau-kade",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 5.5,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119926.3,
+    488783.7
+   ]
+  },
+  {
+   "pandId": "0363100012235912",
+   "street": "Polonceau-kade",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 14.7,
+   "eavesM": 5.5,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119913.94,
+    488783.5
+   ]
+  },
+  {
+   "pandId": "0363100012236642",
+   "street": "Polonceau-kade",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 7.7,
+   "ridgeM": 10.6,
+   "roofMaxM": 10.6,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119904.08,
+    488783.17
+   ]
+  },
+  {
+   "pandId": "0363100012236715",
+   "street": "Polonceau-kade",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 4.1,
+   "ridgeM": 10,
+   "roofMaxM": 10,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119897.46,
+    488793.16
+   ]
+  },
+  {
+   "pandId": "0363100012237148",
+   "street": "Polonceau-kade",
+   "numbers": [
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 16.3,
+   "eavesM": 4.1,
+   "ridgeM": 10,
+   "roofMaxM": 10.1,
+   "normal": [
+    0.021,
+    -1
+   ],
+   "frontMidRD": [
+    119885.32,
+    488792.91
+   ]
+  },
+  {
+   "pandId": "0363100012164485",
+   "street": "Polonceau-kade",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2007,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 31.5,
+   "eavesM": 5.6,
+   "ridgeM": 5.6,
+   "roofMaxM": 5.6,
+   "normal": [
+    0.019,
+    -1
+   ],
+   "frontMidRD": [
+    119553.05,
+    488791.85
+   ]
+  },
+  {
+   "pandId": "0363100012112139",
+   "street": "Polonceau-kade",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2009,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 11.5,
+   "eavesM": 6.1,
+   "ridgeM": 9,
+   "roofMaxM": 8.8,
+   "normal": [
+    0.027,
+    -1
+   ],
+   "frontMidRD": [
+    119577.34,
+    488776.65
+   ]
+  },
+  {
+   "pandId": "0363100012163965",
+   "street": "Polonceau-kade",
+   "numbers": [
+    27
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 12.5,
+   "eavesM": 6.3,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.051,
+    -0.999
+   ],
+   "frontMidRD": [
+    119521.87,
+    488803.83
+   ]
+  },
+  {
+   "pandId": "0363100012121463",
+   "street": "Polonceau-kade",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2009,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 21.8,
+   "eavesM": 5.7,
+   "ridgeM": 8.1,
+   "roofMaxM": 8,
+   "normal": [
+    0.022,
+    -1
+   ],
+   "frontMidRD": [
+    119523.65,
+    488775.43
+   ]
+  },
+  {
+   "pandId": "0363100012156214",
+   "street": "Polonceau-kade",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2007,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 6.6,
+   "ridgeM": 12,
+   "roofMaxM": 12,
+   "normal": [
+    0.023,
+    -1
+   ],
+   "frontMidRD": [
+    119490.93,
+    488770.3
+   ]
+  },
+  {
+   "pandId": "0363100012161201",
+   "street": "Westerpark",
+   "numbers": [
+    1,
+    2
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1919,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "gezondheidszorgfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 8.2,
+   "ridgeM": 11.4,
+   "roofMaxM": 11.4,
+   "normal": [
+    0.87,
+    -0.492
+   ],
+   "frontMidRD": [
+    120553.94,
+    488823.42
+   ]
+  },
+  {
+   "pandId": "0363100012094088",
+   "street": "Westerpark",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2004,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 3.7,
+   "ridgeM": 5.9,
+   "roofMaxM": 5.9,
+   "normal": [
+    1,
+    0.028
+   ],
+   "frontMidRD": [
+    120159.53,
+    488989.71
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "street": "Pazzanistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236627",
+   "addresses": [
+    "Pazzanistraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 552,
+     "bagId": "0363010000992778"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236566",
+   "addresses": [
+    "Pazzanistraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pazzanistraat 3",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000992779"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788449110,
+     "lngLat": [
+      4.8740538,
+      52.3860704
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1014DB",
+      "addr:street": "Pazzanistraat",
+      "amenity": "nightclub",
+      "contact:instagram": "https://www.instagram.com/radioradio.fm/",
+      "cuisine": "pizza",
+      "name": "Radio Radio",
+      "opening_hours": "Th 22:00-01:00; Fr 23:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://radioradio.radio"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

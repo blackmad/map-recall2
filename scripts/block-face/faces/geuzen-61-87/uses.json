@@ -1,0 +1,170 @@
+{
+ "street": "Geuzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012142878",
+   "addresses": [
+    "Geuzenstraat 61",
+    "Geuzenstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645762"
+    },
+    {
+     "address": "Geuzenstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645770"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071855",
+   "addresses": [
+    "Geuzenstraat 65",
+    "Geuzenstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645778"
+    },
+    {
+     "address": "Geuzenstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645786"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117683",
+   "addresses": [
+    "Geuzenstraat 69",
+    "Geuzenstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645794"
+    },
+    {
+     "address": "Geuzenstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645802"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149293",
+   "addresses": [
+    "Geuzenstraat 73",
+    "Geuzenstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000645810"
+    },
+    {
+     "address": "Geuzenstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645818"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114982",
+   "addresses": [
+    "Geuzenstraat 77",
+    "Geuzenstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645826"
+    },
+    {
+     "address": "Geuzenstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000645834"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117277",
+   "addresses": [
+    "Geuzenstraat 81",
+    "Geuzenstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000645839"
+    },
+    {
+     "address": "Geuzenstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645846"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151655",
+   "addresses": [
+    "Geuzenstraat 85",
+    "Geuzenstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000645854"
+    },
+    {
+     "address": "Geuzenstraat 87-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000645862"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

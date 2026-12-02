@@ -1,0 +1,175 @@
+{
+ "street": "Blasiusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012125123",
+   "addresses": [
+    "Blasiusstraat 33A",
+    "Blasiusstraat 33B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000997369"
+    },
+    {
+     "address": "Blasiusstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000997370"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077895",
+   "addresses": [
+    "Blasiusstraat 35A",
+    "Blasiusstraat 35B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000997371"
+    },
+    {
+     "address": "Blasiusstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000997372"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111285",
+   "addresses": [
+    "Blasiusstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000587766"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12057677423,
+     "lngLat": [
+      4.9088803,
+      52.3565533
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163732",
+   "addresses": [
+    "Blasiusstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000587774"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236530",
+   "addresses": [
+    "Blasiusstraat 41",
+    "Blasiusstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000587782"
+    },
+    {
+     "address": "Blasiusstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001010207"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160270",
+   "addresses": [
+    "Blasiusstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001010199"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160061",
+   "addresses": [
+    "Blasiusstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000587804"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165910",
+   "addresses": [
+    "Blasiusstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Blasiusstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000952557"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

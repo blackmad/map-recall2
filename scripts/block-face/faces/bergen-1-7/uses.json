@@ -1,0 +1,55 @@
+{
+ "street": "Adriaan van Bergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012116121",
+   "addresses": [
+    "Adriaan van Bergenstraat 1",
+    "Adriaan van Bergenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adriaan van Bergenstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561826"
+    },
+    {
+     "address": "Geuzenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000991398"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068700",
+   "addresses": [
+    "Adriaan van Bergenstraat 5",
+    "Adriaan van Bergenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adriaan van Bergenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561834"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 68",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000871109"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

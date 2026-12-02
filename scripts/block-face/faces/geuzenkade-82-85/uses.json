@@ -1,0 +1,55 @@
+{
+ "street": "Geuzenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077850",
+   "addresses": [
+    "Geuzenkade 82",
+    "Geuzenkade 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 82-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000645530"
+    },
+    {
+     "address": "Geuzenkade 83-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000645534"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110893",
+   "addresses": [
+    "Geuzenkade 84",
+    "Geuzenkade 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenkade 85-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000645543"
+    },
+    {
+     "address": "Geuzenkade 84-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000645539"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "street": "Arie Biemondstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115720",
+   "addresses": [
+    "Arie Biemondstraat 102",
+    "Arie Biemondstraat 104",
+    "Arie Biemondstraat 106",
+    "Arie Biemondstraat 108",
+    "Arie Biemondstraat 110",
+    "Arie Biemondstraat 112",
+    "Arie Biemondstraat 114",
+    "Arie Biemondstraat 116",
+    "Arie Biemondstraat 118",
+    "Arie Biemondstraat 120",
+    "Arie Biemondstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Arie Biemondstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000925483"
+    },
+    {
+     "address": "Arie Biemondstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000925485"
+    },
+    {
+     "address": "Arie Biemondstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925488"
+    },
+    {
+     "address": "Arie Biemondstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925492"
+    },
+    {
+     "address": "Arie Biemondstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000925495"
+    },
+    {
+     "address": "Arie Biemondstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925497"
+    },
+    {
+     "address": "Arie Biemondstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925498"
+    },
+    {
+     "address": "Arie Biemondstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000925499"
+    },
+    {
+     "address": "Arie Biemondstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000925500"
+    },
+    {
+     "address": "Arie Biemondstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000925501"
+    },
+    {
+     "address": "Arie Biemondstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000925502"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142395",
+   "addresses": [
+    "Arie Biemondstraat 124",
+    "Arie Biemondstraat 126",
+    "Arie Biemondstraat 128",
+    "Arie Biemondstraat 130",
+    "Arie Biemondstraat 132",
+    "Arie Biemondstraat 134",
+    "Arie Biemondstraat 136",
+    "Arie Biemondstraat 138",
+    "Arie Biemondstraat 140",
+    "Arie Biemondstraat 142",
+    "Arie Biemondstraat 144",
+    "Arie Biemondstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Arie Biemondstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925503"
+    },
+    {
+     "address": "Arie Biemondstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925504"
+    },
+    {
+     "address": "Arie Biemondstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925506"
+    },
+    {
+     "address": "Arie Biemondstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925507"
+    },
+    {
+     "address": "Arie Biemondstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925508"
+    },
+    {
+     "address": "Arie Biemondstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925509"
+    },
+    {
+     "address": "Arie Biemondstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925510"
+    },
+    {
+     "address": "Arie Biemondstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925511"
+    },
+    {
+     "address": "Arie Biemondstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925512"
+    },
+    {
+     "address": "Arie Biemondstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925513"
+    },
+    {
+     "address": "Arie Biemondstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000925514"
+    },
+    {
+     "address": "Arie Biemondstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925505"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126362",
+   "addresses": [
+    "Arie Biemondstraat 148",
+    "Arie Biemondstraat 150",
+    "Arie Biemondstraat 152",
+    "Arie Biemondstraat 154",
+    "Arie Biemondstraat 156",
+    "Arie Biemondstraat 158",
+    "Arie Biemondstraat 160",
+    "Arie Biemondstraat 162",
+    "Arie Biemondstraat 164",
+    "Arie Biemondstraat 166",
+    "Arie Biemondstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Arie Biemondstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000925515"
+    },
+    {
+     "address": "Arie Biemondstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000925516"
+    },
+    {
+     "address": "Arie Biemondstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000925517"
+    },
+    {
+     "address": "Arie Biemondstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000925518"
+    },
+    {
+     "address": "Arie Biemondstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000925519"
+    },
+    {
+     "address": "Arie Biemondstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925520"
+    },
+    {
+     "address": "Arie Biemondstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925521"
+    },
+    {
+     "address": "Arie Biemondstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000925522"
+    },
+    {
+     "address": "Arie Biemondstraat 164",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925523"
+    },
+    {
+     "address": "Arie Biemondstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000925524"
+    },
+    {
+     "address": "Arie Biemondstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000925525"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

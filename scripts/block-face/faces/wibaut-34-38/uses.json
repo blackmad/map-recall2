@@ -1,0 +1,118 @@
+{
+ "street": "Wibautstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165244",
+   "addresses": [
+    "Wibautstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000867958"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12676332501,
+     "lngLat": [
+      4.9100951,
+      52.3571488
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "node",
+     "id": 12676332502,
+     "lngLat": [
+      4.910123,
+      52.3571035
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 12676332503,
+     "lngLat": [
+      4.9101076,
+      52.3571267
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161357",
+   "addresses": [
+    "Wibautstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000867950"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12676332501,
+     "lngLat": [
+      4.9100951,
+      52.3571488
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164199",
+   "addresses": [
+    "Wibautstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000867941"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

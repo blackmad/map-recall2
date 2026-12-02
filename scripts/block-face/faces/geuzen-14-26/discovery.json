@@ -1,0 +1,434 @@
+{
+ "street": "Geuzenstraat",
+ "seed": "0363100012120053",
+ "members": [
+  "0363100012068938",
+  "0363100012106936",
+  "0363100012120633",
+  "0363100012138133",
+  "0363100012081781",
+  "0363100012155233",
+  "0363100012120053"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012130740 30.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012067297",
+   "reason": "frontage 43.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012068700",
+   "reason": "sightline to Geuzenstraat crosses 0363100012116121"
+  },
+  {
+   "pandId": "0363100012068752",
+   "reason": "frontage 42.8 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012070135",
+   "reason": "frontage 41.9 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012075156",
+   "reason": "sightline to Geuzenstraat crosses 0363100012154082"
+  },
+  {
+   "pandId": "0363100012081794",
+   "reason": "frontage 42.1 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012085816",
+   "reason": "no frontage on Geuzenstraat: No footprint edge faces Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012093711",
+   "reason": "frontage 43.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012095336",
+   "reason": "frontage 45.0 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012098702",
+   "reason": "sightline to Geuzenstraat crosses 0363100012151455"
+  },
+  {
+   "pandId": "0363100012099361",
+   "reason": "frontage 41.5 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012100509",
+   "reason": "frontage 46.9 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012102029",
+   "reason": "no frontage on Geuzenstraat: No footprint edge faces Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012102654",
+   "reason": "frontage 42.2 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012106124",
+   "reason": "frontage 44.0 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012108144",
+   "reason": "frontage 42.7 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012108956",
+   "reason": "frontage 39.7 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012110912",
+   "reason": "frontage 49.2 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012114497",
+   "reason": "frontage 42.2 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012118328",
+   "reason": "frontage 35.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012122031",
+   "reason": "frontage 42.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012123232",
+   "reason": "frontage 42.0 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012125556",
+   "reason": "frontage 49.0 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012130387",
+   "reason": "frontage 41.9 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012138556",
+   "reason": "frontage 43.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012140626",
+   "reason": "frontage 43.9 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012141266",
+   "reason": "frontage 49.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012144569",
+   "reason": "frontage 42.1 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012145373",
+   "reason": "frontage 36.6 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012145593",
+   "reason": "frontage 42.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012148168",
+   "reason": "sightline to Geuzenstraat crosses 0363100012085816"
+  },
+  {
+   "pandId": "0363100012149949",
+   "reason": "frontage 42.0 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012159842",
+   "reason": "frontage 83.8 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012183176",
+   "reason": "frontage 30.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012184239",
+   "reason": "frontage 30.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012187325",
+   "reason": "sightline to Geuzenstraat crosses 0363100012061795"
+  },
+  {
+   "pandId": "0363100012189302",
+   "reason": "sightline to Geuzenstraat crosses 0363100012120186"
+  },
+  {
+   "pandId": "0363100012194173",
+   "reason": "sightline to Geuzenstraat crosses 0363100012125061"
+  },
+  {
+   "pandId": "0363100012194174",
+   "reason": "sightline to Geuzenstraat crosses 0363100012125061"
+  },
+  {
+   "pandId": "0363100012194963",
+   "reason": "sightline to Geuzenstraat crosses 0363100012128449"
+  },
+  {
+   "pandId": "0363100012196719",
+   "reason": "frontage 39.9 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012198504",
+   "reason": "frontage 39.6 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012198505",
+   "reason": "frontage 37.8 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012199364",
+   "reason": "sightline to Geuzenstraat crosses 0363100012145270"
+  },
+  {
+   "pandId": "0363100012200337",
+   "reason": "no frontage on Geuzenstraat: No footprint edge faces Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012203766",
+   "reason": "sightline to Geuzenstraat crosses 0363100012121061"
+  },
+  {
+   "pandId": "0363100012204035",
+   "reason": "sightline to Geuzenstraat crosses 0363100012102029"
+  },
+  {
+   "pandId": "0363100012205203",
+   "reason": "frontage 38.1 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012205959",
+   "reason": "frontage 31.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012212820",
+   "reason": "sightline to Geuzenstraat crosses 0363100012121061"
+  },
+  {
+   "pandId": "0363100012215464",
+   "reason": "frontage 34.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012215465",
+   "reason": "frontage 35.1 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012216955",
+   "reason": "sightline to Geuzenstraat crosses 0363100012130740"
+  },
+  {
+   "pandId": "0363100012217063",
+   "reason": "frontage 36.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012223433",
+   "reason": "sightline to Geuzenstraat crosses 0363100012122905"
+  },
+  {
+   "pandId": "0363100012223563",
+   "reason": "frontage 30.5 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012224530",
+   "reason": "frontage 31.6 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012226261",
+   "reason": "frontage 30.4 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012226262",
+   "reason": "frontage 30.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012226264",
+   "reason": "frontage 30.6 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012227923",
+   "reason": "frontage 30.3 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012229664",
+   "reason": "frontage 37.8 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012231385",
+   "reason": "sightline to Geuzenstraat crosses 0363100012072157"
+  },
+  {
+   "pandId": "0363100012234760",
+   "reason": "sightline to Geuzenstraat crosses 0363100012125061"
+  },
+  {
+   "pandId": "0363100012235709",
+   "reason": "sightline to Geuzenstraat crosses 0363100012128449"
+  },
+  {
+   "pandId": "0363100012237259",
+   "reason": "frontage 91.0 m from Geuzenstraat"
+  },
+  {
+   "pandId": "0363100012072157",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089628",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121061",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125061",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126285",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127433",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128449",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135154",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144149",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149058",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154082",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012068938",
+   "alongM": -36.75,
+   "widthM": 6.1,
+   "eavesM": 14.76,
+   "roofMaxM": 14.78,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012106936",
+   "alongM": -30.65,
+   "widthM": 6.1,
+   "eavesM": 14.72,
+   "roofMaxM": 14.75,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012120633",
+   "alongM": -24.55,
+   "widthM": 6.1,
+   "eavesM": 14.73,
+   "roofMaxM": 14.75,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012138133",
+   "alongM": -18.45,
+   "widthM": 6.1,
+   "eavesM": 14.73,
+   "roofMaxM": 14.76,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012081781",
+   "alongM": -12.35,
+   "widthM": 6.1,
+   "eavesM": 14.72,
+   "roofMaxM": 14.74,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155233",
+   "alongM": -6.25,
+   "widthM": 6.1,
+   "eavesM": 14.67,
+   "roofMaxM": 14.68,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012120053",
+   "alongM": 0,
+   "widthM": 6.4,
+   "eavesM": 14.65,
+   "roofMaxM": 14.69,
+   "storeys3dbag": 5,
+   "builtYear": 1937,
+   "uncertainty": []
+  }
+ ]
+}

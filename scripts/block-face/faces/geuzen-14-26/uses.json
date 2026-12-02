@@ -1,0 +1,121 @@
+{
+ "street": "Geuzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068938",
+   "addresses": [
+    "Geuzenstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000645633"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106936",
+   "addresses": [
+    "Geuzenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000645625"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120633",
+   "addresses": [
+    "Geuzenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000645617"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138133",
+   "addresses": [
+    "Geuzenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000645609"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081781",
+   "addresses": [
+    "Geuzenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000645601"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155233",
+   "addresses": [
+    "Geuzenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000645593"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120053",
+   "addresses": [
+    "Geuzenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geuzenstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000645585"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

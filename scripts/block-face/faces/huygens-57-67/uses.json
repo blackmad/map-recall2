@@ -1,0 +1,129 @@
+{
+ "street": "Tweede Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154310",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 57-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550244"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2411518583,
+     "lngLat": [
+      4.8734723,
+      52.3629065
+     ],
+     "tags": {
+      "name": "Papilio interiors",
+      "opening_hours": "\"Alleen op afspraak\"",
+      "shop": "interior_decoration",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163208",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000550249"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165865",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000550254"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136248",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948643"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152854",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000550265"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001172709"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166791",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 67-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000550271"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

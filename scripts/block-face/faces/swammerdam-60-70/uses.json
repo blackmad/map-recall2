@@ -1,0 +1,166 @@
+{
+ "street": "Swammerdamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166931",
+   "addresses": [
+    "Swammerdamstraat 70A",
+    "Swammerdamstraat 70B",
+    "Swammerdamstraat 70C",
+    "Swammerdamstraat 70D",
+    "Swammerdamstraat 70E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 70A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000824606"
+    },
+    {
+     "address": "Swammerdamstraat 70B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000824607"
+    },
+    {
+     "address": "Swammerdamstraat 70C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000824608"
+    },
+    {
+     "address": "Swammerdamstraat 70D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000824609"
+    },
+    {
+     "address": "Swammerdamstraat 70E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000824610"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9967882261,
+     "lngLat": [
+      4.908332,
+      52.3564691
+     ],
+     "tags": {
+      "artwork_type": "graffiti",
+      "tourism": "artwork",
+      "website": "https://graffitinetwerk.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161871",
+   "addresses": [
+    "Swammerdamstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000824599"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162679",
+   "addresses": [
+    "Swammerdamstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000824594"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164677",
+   "addresses": [
+    "Swammerdamstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000824590"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164676",
+   "addresses": [
+    "Swammerdamstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000824587"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152991",
+   "addresses": [
+    "Swammerdamstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Swammerdamstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000824582"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12733329321,
+     "lngLat": [
+      4.9080542,
+      52.3568207
+     ],
+     "tags": {
+      "craft": "shoemaker",
+      "name": "Charles"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  }
+ ]
+}

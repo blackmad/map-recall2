@@ -1,0 +1,505 @@
+{
+ "street": "Leeuwenhoekstraat",
+ "seed": "0363100012104938",
+ "members": [
+  "0363100012104938",
+  "0363100012137739"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012104938 (face continues: 075650 084268)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012137739 (face continues: 091537 153929 096237 117635 132605)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063370",
+   "reason": "frontage 36.3 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012064740",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012117635"
+  },
+  {
+   "pandId": "0363100012066791",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012067200",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012110120"
+  },
+  {
+   "pandId": "0363100012068956",
+   "reason": "frontage 49.7 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012079509",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012066791"
+  },
+  {
+   "pandId": "0363100012079694",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012079728",
+   "reason": "frontage 91.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012081040",
+   "reason": "frontage 94.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012081534",
+   "reason": "frontage 39.4 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012082560",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012085232",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012123169"
+  },
+  {
+   "pandId": "0363100012091132",
+   "reason": "frontage 44.3 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012107373",
+   "reason": "frontage 44.6 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012110120",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012116088",
+   "reason": "frontage 66.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012116519",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012119799",
+   "reason": "frontage 32.2 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012123169",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012125963",
+   "reason": "frontage 67.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012126618",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012127170",
+   "reason": "frontage 40.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012128865",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012130654",
+   "reason": "frontage 52.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012136324",
+   "reason": "frontage 36.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012143801",
+   "reason": "frontage 60.4 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012145925",
+   "reason": "frontage 86.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012149402",
+   "reason": "frontage 41.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012151856",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012152308",
+   "reason": "frontage 45.6 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012152411",
+   "reason": "frontage 40.7 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012152525",
+   "reason": "frontage 41.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012152538",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012152835",
+   "reason": "frontage 76.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012153226",
+   "reason": "frontage 40.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012153325",
+   "reason": "frontage 42.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012153373",
+   "reason": "frontage 44.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012153964",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012151856"
+  },
+  {
+   "pandId": "0363100012154252",
+   "reason": "frontage 85.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012155314",
+   "reason": "frontage 79.2 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012155650",
+   "reason": "frontage 34.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012155714",
+   "reason": "frontage 89.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012155729",
+   "reason": "frontage 46.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012156395",
+   "reason": "frontage 51.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012156532",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012156895",
+   "reason": "frontage 40.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012157473",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012157849",
+   "reason": "frontage 41.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012157988",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012158093",
+   "reason": "frontage 84.2 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012158330",
+   "reason": "frontage 49.3 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012158358",
+   "reason": "frontage 86.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012158789",
+   "reason": "frontage 86.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012158793",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012158835",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012159554",
+   "reason": "frontage 80.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012159916",
+   "reason": "frontage 81.6 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012159917",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012207605"
+  },
+  {
+   "pandId": "0363100012160348",
+   "reason": "frontage 63.2 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012160950",
+   "reason": "frontage 57.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012162016",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012162326",
+   "reason": "frontage 50.7 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012162902",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012162977",
+   "reason": "frontage 61.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012163592",
+   "reason": "frontage 52.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012164018",
+   "reason": "frontage 55.2 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012164655",
+   "reason": "frontage 48.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012164716",
+   "reason": "frontage 40.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012164889",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012236129"
+  },
+  {
+   "pandId": "0363100012164908",
+   "reason": "frontage 48.6 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012165805",
+   "reason": "frontage 40.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012165937",
+   "reason": "frontage 79.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012167184",
+   "reason": "frontage 55.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012195325",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012137739"
+  },
+  {
+   "pandId": "0363100012195326",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012084268"
+  },
+  {
+   "pandId": "0363100012203310",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012132605"
+  },
+  {
+   "pandId": "0363100012206245",
+   "reason": "frontage 64.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012209179",
+   "reason": "frontage 71.4 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012209505",
+   "reason": "frontage 64.6 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012215469",
+   "reason": "frontage 72.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012226418",
+   "reason": "frontage 58.4 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012231464",
+   "reason": "frontage 82.3 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012236021",
+   "reason": "frontage 69.3 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012236098",
+   "reason": "frontage 40.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012236229",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012236129"
+  },
+  {
+   "pandId": "0363100012236558",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012236129"
+  },
+  {
+   "pandId": "0363100012236727",
+   "reason": "frontage 37.2 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012236818",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012237069",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012067200"
+  },
+  {
+   "pandId": "0363100012237127",
+   "reason": "frontage 67.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012237349",
+   "reason": "frontage 40.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241088",
+   "reason": "frontage 51.8 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241766",
+   "reason": "sightline to Leeuwenhoekstraat crosses 0363100012247344"
+  },
+  {
+   "pandId": "0363100012241767",
+   "reason": "frontage 34.9 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241768",
+   "reason": "frontage 41.4 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241769",
+   "reason": "frontage 48.0 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241770",
+   "reason": "frontage 54.7 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241771",
+   "reason": "frontage 61.5 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012241772",
+   "reason": "frontage 36.4 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012246127",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012247344",
+   "reason": "no frontage on Leeuwenhoekstraat: No footprint edge faces Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012252179",
+   "reason": "frontage 64.6 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012252826",
+   "reason": "frontage 62.1 m from Leeuwenhoekstraat"
+  },
+  {
+   "pandId": "0363100012061854",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110024",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159825",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161361",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162503",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012207605",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236129",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012104938",
+   "alongM": 0,
+   "widthM": 6.17,
+   "eavesM": 12.42,
+   "roofMaxM": 12.5,
+   "storeys3dbag": 4,
+   "builtYear": 2005,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012137739",
+   "alongM": 9.17,
+   "widthM": 12.17,
+   "eavesM": 11.49,
+   "roofMaxM": 11.5,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": []
+  }
+ ]
+}

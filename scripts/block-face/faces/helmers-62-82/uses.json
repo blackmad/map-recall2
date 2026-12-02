@@ -1,0 +1,226 @@
+{
+ "street": "Eerste Helmersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165194",
+   "addresses": [
+    "Eerste Helmersstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000544726"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153467",
+   "addresses": [
+    "Eerste Helmersstraat 80",
+    "Eerste Helmersstraat 80B",
+    "Eerste Helmersstraat 80C",
+    "Eerste Helmersstraat 80D",
+    "Eerste Helmersstraat 80E",
+    "Eerste Helmersstraat 80A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000544722"
+    },
+    {
+     "address": "Eerste Helmersstraat 80B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012160326"
+    },
+    {
+     "address": "Eerste Helmersstraat 80C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012160327"
+    },
+    {
+     "address": "Eerste Helmersstraat 80D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012160328"
+    },
+    {
+     "address": "Eerste Helmersstraat 80E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012160329"
+    },
+    {
+     "address": "Eerste Helmersstraat 80A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012160325"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165881",
+   "addresses": [
+    "Eerste Helmersstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000544714"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166644",
+   "addresses": [
+    "Eerste Helmersstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000544707"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158531",
+   "addresses": [
+    "Eerste Helmersstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000544700"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159903",
+   "addresses": [
+    "Eerste Helmersstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000544695"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157681",
+   "addresses": [
+    "Eerste Helmersstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544688"
+    },
+    {
+     "address": "Eerste Helmersstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012072844"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159374",
+   "addresses": [
+    "Eerste Helmersstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000544681"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161078",
+   "addresses": [
+    "Eerste Helmersstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000544674"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161651",
+   "addresses": [
+    "Eerste Helmersstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000544669"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152376",
+   "addresses": [
+    "Eerste Helmersstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 62-H",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000544663"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

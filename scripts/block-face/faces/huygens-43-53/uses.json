@@ -1,0 +1,178 @@
+{
+ "street": "Tweede Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161303",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000550202"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 27328831,
+     "lngLat": [
+      4.8730854,
+      52.3634121
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "collection_times": "Mo-Fr 17:00",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598",
+      "operator:wikipedia": "nl:PostNL"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    },
+    {
+     "type": "node",
+     "id": 6655895039,
+     "lngLat": [
+      4.873114,
+      52.3634368
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "fee": "no",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "node",
+     "id": 6655895040,
+     "lngLat": [
+      4.8731395,
+      52.3634458
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "colour": "grey",
+      "fee": "no",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160948",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000550207"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156177",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000550211"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156271",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550216"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160012",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000550222"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152759",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Helmersstraat 84",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000544734"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1593841747,
+     "lngLat": [
+      4.8733936,
+      52.3631367
+     ],
+     "tags": {
+      "name": "Arjan bloemen",
+      "shop": "florist",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

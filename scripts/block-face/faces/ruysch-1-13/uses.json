@@ -1,0 +1,135 @@
+{
+ "street": "Ruyschstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159377",
+   "addresses": [
+    "Ruyschstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 33A",
+     "use": "kantoorfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000864397"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165459",
+   "addresses": [
+    "Ruyschstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000800575"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067485",
+   "addresses": [
+    "Ruyschstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000800581"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153091",
+   "addresses": [
+    "Ruyschstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000800587"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162323",
+   "addresses": [
+    "Ruyschstraat 9A",
+    "Ruyschstraat 9B",
+    "Ruyschstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001014850"
+    },
+    {
+     "address": "Ruyschstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001014851"
+    },
+    {
+     "address": "Ruyschstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010001020423"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166478",
+   "addresses": [
+    "Ruyschstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000800595"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154149",
+   "addresses": [
+    "Ruyschstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruyschstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000800602"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

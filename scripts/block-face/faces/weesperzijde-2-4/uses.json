@@ -1,0 +1,104 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068146",
+   "addresses": [
+    "Weesperzijde 2A",
+    "Weesperzijde 2B",
+    "Weesperzijde 2C",
+    "Weesperzijde 2D",
+    "Weesperzijde 2E",
+    "Weesperzijde 3A",
+    "Weesperzijde 3E",
+    "Weesperzijde 3C",
+    "Weesperzijde 3B",
+    "Weesperzijde 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 2A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000864317"
+    },
+    {
+     "address": "Weesperzijde 2B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000864318"
+    },
+    {
+     "address": "Weesperzijde 2C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000864319"
+    },
+    {
+     "address": "Weesperzijde 2D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000864320"
+    },
+    {
+     "address": "Weesperzijde 2E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000864321"
+    },
+    {
+     "address": "Weesperzijde 3A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000864322"
+    },
+    {
+     "address": "Weesperzijde 3E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000864326"
+    },
+    {
+     "address": "Weesperzijde 3C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000864324"
+    },
+    {
+     "address": "Weesperzijde 3B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000864323"
+    },
+    {
+     "address": "Weesperzijde 3D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000864325"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166759",
+   "addresses": [
+    "Weesperzijde 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 4",
+     "use": "woonfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000864327"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158232",
+   "addresses": [
+    "Weesperzijde 33N",
+    "Weesperzijde 33P",
+    "Weesperzijde 33R",
+    "Weesperzijde 33S",
+    "Weesperzijde 33T",
+    "Weesperzijde 33V",
+    "Weesperzijde 33X",
+    "Weesperzijde 33W",
+    "Weesperzijde 33M",
+    "Weesperzijde 33K",
+    "Weesperzijde 33L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 33N",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000545889"
+    },
+    {
+     "address": "Weesperzijde 33P",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000545890"
+    },
+    {
+     "address": "Weesperzijde 33R",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000548710"
+    },
+    {
+     "address": "Weesperzijde 33S",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000548711"
+    },
+    {
+     "address": "Weesperzijde 33T",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000552922"
+    },
+    {
+     "address": "Weesperzijde 33V",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000554875"
+    },
+    {
+     "address": "Weesperzijde 33X",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000555340"
+    },
+    {
+     "address": "Weesperzijde 33W",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000554999"
+    },
+    {
+     "address": "Weesperzijde 33M",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000954560"
+    },
+    {
+     "address": "Weesperzijde 33K",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000954156"
+    },
+    {
+     "address": "Weesperzijde 33L",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000954157"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10689277154,
+     "lngLat": [
+      4.9071416,
+      52.3565737
+     ],
+     "tags": {
+      "amenity": "clock",
+      "barometer": "no",
+      "date": "no",
+      "display": "sundial",
+      "faces": "1",
+      "hygrometer": "no",
+      "panoramax": "e3620f81-a4eb-4fe1-b4da-cacfb77bbc93",
+      "support": "wall_mounted",
+      "thermometer": "no",
+      "visibility": "street"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012097877",
+   "addresses": [
+    "Weesperzijde 33Z",
+    "Weesperzijde 34",
+    "Weesperzijde 34A",
+    "Weesperzijde 34C",
+    "Weesperzijde 34B",
+    "Weesperzijde 34D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 33Z",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000555649"
+    },
+    {
+     "address": "Weesperzijde 34-2",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000998105"
+    },
+    {
+     "address": "Weesperzijde 34-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001006524"
+    },
+    {
+     "address": "Weesperzijde 34B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012074805"
+    },
+    {
+     "address": "Weesperzijde 34D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012156868"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236175",
+   "addresses": [
+    "Weesperzijde 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 35-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000864401"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

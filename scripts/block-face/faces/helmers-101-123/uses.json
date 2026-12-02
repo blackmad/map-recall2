@@ -1,0 +1,219 @@
+{
+ "street": "Tweede Helmersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159023",
+   "addresses": [
+    "Tweede Helmersstraat 101",
+    "Tweede Helmersstraat 103",
+    "Tweede Helmersstraat 105",
+    "Tweede Helmersstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Constantijn Huygensstraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000544332"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 70-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000544337"
+    },
+    {
+     "address": "Eerste Constantijn Huygensstraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010003758265"
+    },
+    {
+     "address": "Tweede Helmersstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000550671"
+    },
+    {
+     "address": "Tweede Helmersstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000550663"
+    },
+    {
+     "address": "Tweede Helmersstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550662"
+    },
+    {
+     "address": "Tweede Helmersstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000579192"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105649004,
+     "lngLat": [
+      4.8744162,
+      52.3637348
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162206",
+   "addresses": [
+    "Tweede Helmersstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000550683"
+    },
+    {
+     "address": "Tweede Helmersstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012578626"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153659",
+   "addresses": [
+    "Tweede Helmersstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000957057"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157514",
+   "addresses": [
+    "Tweede Helmersstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000550696"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155367",
+   "addresses": [
+    "Tweede Helmersstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000550705"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155436",
+   "addresses": [
+    "Tweede Helmersstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000550712"
+    },
+    {
+     "address": "Tweede Helmersstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012148146"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162430",
+   "addresses": [
+    "Tweede Helmersstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000550715"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155403",
+   "addresses": [
+    "Tweede Helmersstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000550718"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162981",
+   "addresses": [
+    "Tweede Helmersstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Helmersstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000550720"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

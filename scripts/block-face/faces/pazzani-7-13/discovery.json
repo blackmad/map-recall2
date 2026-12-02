@@ -1,0 +1,159 @@
+{
+ "street": "Pazzanistraat",
+ "seed": "0363100012236527",
+ "members": [
+  "0363100012236527",
+  "0363100012236702",
+  "0363100012237301",
+  "0363100012236443"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012236527 (face continues: 236627 236566)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236443 (face continues: 235989 237235 236651 236952 236486 236902 236613 236268)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012091729",
+   "reason": "frontage 98.8 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012097106",
+   "reason": "frontage 98.8 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012100677",
+   "reason": "frontage 98.8 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012111773",
+   "reason": "frontage 98.6 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012131644",
+   "reason": "frontage 98.8 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012235915",
+   "reason": "frontage 36.2 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236180",
+   "reason": "frontage 34.2 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236260",
+   "reason": "frontage 34.4 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236265",
+   "reason": "frontage 41.1 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236269",
+   "reason": "sightline to Pazzanistraat crosses 0363100012236651"
+  },
+  {
+   "pandId": "0363100012236401",
+   "reason": "frontage 36.2 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236412",
+   "reason": "frontage 34.3 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236428",
+   "reason": "frontage 36.3 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236567",
+   "reason": "frontage 36.2 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012236699",
+   "reason": "frontage 34.2 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012237231",
+   "reason": "sightline to Pazzanistraat crosses 0363100012236566"
+  },
+  {
+   "pandId": "0363100012237241",
+   "reason": "frontage 34.2 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012237288",
+   "reason": "sightline to Pazzanistraat crosses 0363100012236627"
+  },
+  {
+   "pandId": "0363100012252977",
+   "reason": "frontage 37.8 m from Pazzanistraat"
+  },
+  {
+   "pandId": "0363100012135793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162677",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163454",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236527",
+   "alongM": 0,
+   "widthM": 5.08,
+   "eavesM": 5.65,
+   "roofMaxM": 10.52,
+   "storeys3dbag": 0,
+   "builtYear": 1885,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236702",
+   "alongM": 5.08,
+   "widthM": 5.08,
+   "eavesM": 5.66,
+   "roofMaxM": 10.52,
+   "storeys3dbag": 0,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237301",
+   "alongM": 9.95,
+   "widthM": 4.66,
+   "eavesM": 5.65,
+   "roofMaxM": 10.53,
+   "storeys3dbag": 0,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236443",
+   "alongM": 14.83,
+   "widthM": 5.09,
+   "eavesM": 5.63,
+   "roofMaxM": 10.52,
+   "storeys3dbag": 0,
+   "builtYear": 1885,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "street": "Leeuwenhoekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012104938",
+   "addresses": [
+    "Leeuwenhoekstraat 3A",
+    "Leeuwenhoekstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leeuwenhoekstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001022435"
+    },
+    {
+     "address": "Leeuwenhoekstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001022445"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137739",
+   "addresses": [
+    "Leeuwenhoekstraat 11",
+    "Leeuwenhoekstraat 13",
+    "Leeuwenhoekstraat 15",
+    "Leeuwenhoekstraat 17",
+    "Leeuwenhoekstraat 19",
+    "Leeuwenhoekstraat 21",
+    "Leeuwenhoekstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leeuwenhoekstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000720611"
+    },
+    {
+     "address": "Leeuwenhoekstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000720612"
+    },
+    {
+     "address": "Leeuwenhoekstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000720613"
+    },
+    {
+     "address": "Leeuwenhoekstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000720615"
+    },
+    {
+     "address": "Leeuwenhoekstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000720616"
+    },
+    {
+     "address": "Leeuwenhoekstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000720617"
+    },
+    {
+     "address": "Leeuwenhoekstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000720614"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

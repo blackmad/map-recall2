@@ -1,0 +1,514 @@
+{
+ "street": "Eerste Constantijn Huygensstraat",
+ "seed": "0363100012155910",
+ "members": [
+  "0363100012163872",
+  "0363100012236725",
+  "0363100012155910"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012162951 22.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012155910 (face continues: 159023)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066688",
+   "reason": "frontage 43.0 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012101791",
+   "reason": "frontage 37.1 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012111454",
+   "reason": "frontage 31.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012122183",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012099309"
+  },
+  {
+   "pandId": "0363100012131767",
+   "reason": "frontage 48.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012142705",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012126847"
+  },
+  {
+   "pandId": "0363100012152281",
+   "reason": "frontage 57.0 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153134",
+   "reason": "frontage 62.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153507",
+   "reason": "frontage 37.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153725",
+   "reason": "frontage 65.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156928",
+   "reason": "frontage 32.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012157357",
+   "reason": "frontage 56.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012089314",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012165334"
+  },
+  {
+   "pandId": "0363100012102084",
+   "reason": "frontage 60.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012118170",
+   "reason": "frontage 44.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012136248",
+   "reason": "frontage 86.0 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012141334",
+   "reason": "frontage 119.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012152376",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012163872"
+  },
+  {
+   "pandId": "0363100012152489",
+   "reason": "frontage 60.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012152759",
+   "reason": "frontage 84.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012152950",
+   "reason": "frontage 48.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153467",
+   "reason": "frontage 72.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153659",
+   "reason": "frontage 41.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012154310",
+   "reason": "frontage 86.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155367",
+   "reason": "frontage 53.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155391",
+   "reason": "frontage 74.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155403",
+   "reason": "frontage 71.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155436",
+   "reason": "frontage 59.1 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155498",
+   "reason": "frontage 55.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156161",
+   "reason": "frontage 42.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156177",
+   "reason": "frontage 86.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156271",
+   "reason": "frontage 86.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156775",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012080855"
+  },
+  {
+   "pandId": "0363100012157514",
+   "reason": "frontage 47.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012157681",
+   "reason": "frontage 42.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012158136",
+   "reason": "frontage 43.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012158217",
+   "reason": "frontage 54.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012158531",
+   "reason": "frontage 54.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153642",
+   "reason": "frontage 82.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012158231",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012067068"
+  },
+  {
+   "pandId": "0363100012158584",
+   "reason": "frontage 68.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012158996",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012153719"
+  },
+  {
+   "pandId": "0363100012159518",
+   "reason": "frontage 44.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159566",
+   "reason": "frontage 51.0 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159850",
+   "reason": "frontage 54.3 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162056",
+   "reason": "frontage 59.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162865",
+   "reason": "frontage 38.8 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012163451",
+   "reason": "frontage 32.1 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012164234",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012166362"
+  },
+  {
+   "pandId": "0363100012165303",
+   "reason": "frontage 50.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165418",
+   "reason": "frontage 43.1 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165540",
+   "reason": "frontage 32.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159374",
+   "reason": "frontage 36.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159903",
+   "reason": "frontage 48.8 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160012",
+   "reason": "frontage 87.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160097",
+   "reason": "frontage 36.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160110",
+   "reason": "frontage 67.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160139",
+   "reason": "frontage 62.0 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160948",
+   "reason": "frontage 86.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161078",
+   "reason": "frontage 30.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161191",
+   "reason": "frontage 119.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161303",
+   "reason": "frontage 84.3 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161651",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012152376"
+  },
+  {
+   "pandId": "0363100012162206",
+   "reason": "frontage 35.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162430",
+   "reason": "frontage 65.3 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162893",
+   "reason": "frontage 49.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162981",
+   "reason": "frontage 77.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012163208",
+   "reason": "frontage 86.3 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012163912",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012162951"
+  },
+  {
+   "pandId": "0363100012165194",
+   "reason": "frontage 78.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165365",
+   "reason": "frontage 31.1 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165681",
+   "reason": "frontage 37.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159768",
+   "reason": "frontage 70.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162690",
+   "reason": "frontage 76.8 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162851",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012067068"
+  },
+  {
+   "pandId": "0363100012165785",
+   "reason": "frontage 42.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165816",
+   "reason": "frontage 31.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165956",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012164501"
+  },
+  {
+   "pandId": "0363100012166326",
+   "reason": "frontage 48.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012166425",
+   "reason": "frontage 44.8 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012167041",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012157870"
+  },
+  {
+   "pandId": "0363100012226324",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012236652"
+  },
+  {
+   "pandId": "0363100012229332",
+   "reason": "frontage 38.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012235976",
+   "reason": "frontage 31.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012236008",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012162808"
+  },
+  {
+   "pandId": "0363100012236706",
+   "reason": "frontage 38.5 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012237293",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012157870"
+  },
+  {
+   "pandId": "0363100012165865",
+   "reason": "frontage 86.2 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165881",
+   "reason": "frontage 66.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012166644",
+   "reason": "frontage 60.6 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012167355",
+   "reason": "frontage 30.4 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012214657",
+   "reason": "frontage 67.0 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012236496",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012089314"
+  },
+  {
+   "pandId": "0363100012237230",
+   "reason": "frontage 79.8 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012237233",
+   "reason": "frontage 119.7 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012166026",
+   "reason": "frontage 36.9 m from Eerste Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012239844",
+   "reason": "sightline to Eerste Constantijn Huygensstraat crosses 0363100012095320"
+  },
+  {
+   "pandId": "0363100012099309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126847",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126894",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155592",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161004",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162808",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163936",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164501",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159874",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160274",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166619",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236652",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012163872",
+   "alongM": -20.09,
+   "widthM": 5.16,
+   "eavesM": 15.15,
+   "roofMaxM": 15.28,
+   "storeys3dbag": 5,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236725",
+   "alongM": -11.72,
+   "widthM": 11.57,
+   "eavesM": 15.2,
+   "roofMaxM": 15.34,
+   "storeys3dbag": 5,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012155910",
+   "alongM": 0,
+   "widthM": 11.88,
+   "eavesM": 13.56,
+   "roofMaxM": 13.61,
+   "storeys3dbag": 4,
+   "builtYear": 1897,
+   "uncertainty": []
+  }
+ ]
+}
