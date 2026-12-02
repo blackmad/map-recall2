@@ -462,7 +462,7 @@
   },
   "rooflineLane": {
    "when": "2026-12-02",
-   "code": "4e69ace2e1",
+   "code": "09de401940",
    "mode": "anchored settle (resettle.ts --from=--anchor=<anchor>) on Round A plus face edits read off the strip at full resolution; no author, no model calls",
    "review": "David rejected Round D: the two left houses share one flat parapet (strip x 60-266) but drew a tall narrow tower beside a lower block; the twin gables are stepped crests with pale tips and a pointed finial, plumb and flush, not pentagons on bell feet; the roof between and beside them is a pale steep mansard, not a low dark slate band",
    "from": "artifacts/face-r4/roundA/mieris-24-30 (face-r4-20261202 worktree)",
@@ -513,7 +513,8 @@
       "crownEdge": "none",
       "gableOrnament": {
        "finial": "crab",
-       "stepPinnacles": true
+       "stepPinnacles": "shoulders",
+       "crestFill": "shade"
       },
       "cornice": "simple",
       "crownAt": {
@@ -527,7 +528,7 @@
        "sill": 0
       }
      },
-     "why": "gable over no. 26 at strip x 560-678: a plumb brick block 2.0 m over the cornice, three treads a side with a pale tip on each, crest about 17.1 m, tips to 17.5 m; window 1.1 x 1.6 m from the cornice line"
+     "why": "gable over no. 26 at strip x 560-678: a plumb brick block 2.0 m over the cornice, three treads a side, a dark brick-toned curled claw on each shoulder and a taller central crest (finial), crest about 17.1 m, tips to 17.5 m; window 1.1 x 1.6 m from the cornice line"
     },
     {
      "at": "types[mieris-24-30-d2].crowns.neckLeft",
@@ -541,7 +542,8 @@
       "crownEdge": "none",
       "gableOrnament": {
        "finial": "crab",
-       "stepPinnacles": true
+       "stepPinnacles": "shoulders",
+       "crestFill": "shade"
       },
       "cornice": "simple",
       "crownAt": {
@@ -553,10 +555,9 @@
        "span": 1.1,
        "rise": 1.6,
        "sill": 0
-      },
-      "hoist": true
+      }
      },
-     "why": "twin gable over no. 24 at x 678-772, the one with a dark hoist hood"
+     "why": "twin gable over no. 24 at x 678-772, the same crest; its dark hood over the gable window is read, not drawn"
     },
     {
      "at": "types[mieris-24-30-d2].roof",
@@ -581,7 +582,7 @@
     }
    ],
    "out": "artifacts/face-mieris/new (face-mieris-20261202 worktree)",
-   "intentSha256": "3ff8f8f117d4251ac95894e265f0d33aad121be23e509185e25b99546a4648c0",
+   "intentSha256": "c2969fc80863e2d867b1c77df5f9a65c3f389f2e77b86039bbde6468a2373f55",
    "receipts": [
     "lean tower line (towerLine.ts): the strip's cornice beside the tower at 14.88 m; the plot's 16.4 m eaves read the tower's 17.27 m top: measured eaves 121101 -> strip row 252",
     "lean tower line (towerLine.ts): towers 121101 | 109538 meet on their party wall, strip tops 17.27 | 16.77 m: one raised block at the wall's 16.77 m",
@@ -596,7 +597,7 @@
    "sheet": "artifacts/face-mieris/new/sheet.png",
    "rooflineCrop": "artifacts/face-mieris/new/roofline-pair.png",
    "skylineM": {
-    "note": "photoTopM over strip spans [0-60, 60-183, 183-266, 266-432, 431-555, 560-678, 678-772, 772-930]",
+    "note": "photoTopM over strip spans [0-60, 60-183, 183-266, 266-432, 431-555, 560-678, 678-772, 772-930]; the new gables read lower than the strip because the thin brick finial is under the solid share the strip tips (moss, light) reach",
     "photo": [
      16.38,
      17.27,
@@ -623,19 +624,20 @@
      16.77,
      15.47,
      15.47,
-     16.88,
-     16.77,
+     16.68,
+     16.68,
      15.47
     ]
    },
-   "verdict": "better than Round A, no plot worse: no. 30 and no. 28 rise as one raised block to 16.8 m (Round A 20.7 | 17.0 m), no. 30 eaves 14.9 m with its rows level with no. 28; nos. 26 and 24 draw two plumb stepped gables with pale tips and finials meeting at their party wall with the notch between, and a zinc mansard face 1.2 m over the cornice beside them",
+   "verdict": "better than Round A, no plot worse: no. 30 and no. 28 rise as one raised block to 16.8 m (Round A 20.7 | 17.0 m), no. 30 eaves 14.9 m with its rows level with no. 28; nos. 26 and 24 draw two plumb stepped gables with dark brick shoulder claws and a central crest meeting at their party wall with the notch between, and a zinc mansard face 1.2 m over the cornice beside them",
    "notDrawn": [
     "the cornice runs across under the gables and the raised block; the strip stops it at their sides and the gable/raised windows start about 0.4 m below that line",
     "no. 30 left axis: a pale glazed roof structure over the cornice (strip to 16.4 m)",
     "mansard colour: the strip reads the steep face near sky-white; the kit draws the zinc grey",
-    "no. 24's hoist: drawn as the kit's beam end under the crest, the strip shows a dark hood just over the gable window",
-    "tower and gable lights keep the stock dark glass; the body windows take the strip glass tone"
-   ]
+    "tower and gable lights keep the stock dark glass; the body windows take the strip glass tone",
+    "no. 24's dark hood over its gable window: the kit's hoist is a beam end under the crest, so neither is drawn"
+   ],
+   "integratorReview": "plots 30/28 and gable placement accepted; crest redrawn as dark brick shoulder claws and a central crest instead of pale tips on every tread; hoist square dropped"
   }
  },
  "status": "failed",
