@@ -132,9 +132,9 @@ export const ROOF_MATERIALS = ['slate', 'black-tile', 'red-tile', 'bitumen', 'zi
  * `sill`: a projecting stone sill alone (no lintel), the commonest 18th/19th-c. canal-belt dressing.
  * `eared-keystone` (Nassaukade 145-150): a painted stucco head over each window, the head band running 0.12 m past both
  * jambs, with raised ear blocks at both ends and keystone blocks between them (one per ~0.45 m of window width).
- * `jack-blocks` (Frederik Hendrikbuurt 1885-90 dentil pairs, Van Houweningenstraat 9-11, 19-21): a flat arch of five white
- * blocks standing on each window head, tall and short alternating (0.50 / 0.32 m, 0.17 m wide, tall at both ends and the
- * centre), spread 0.12 m past both jambs, brick between and no lintel slab; with the stone sill. `JACK_BLOCKS` in fit.ts.
+ * `jack-blocks` (Frederik Hendrikbuurt 1885-90, Nassaukade 145-150): three squat white blocks on each window head inside
+ * the lintel height (two ends 0.08 m past the jambs, a key over the centre, about 0.2 m high), brick between and no lintel
+ * slab; with the stone sill. `JACK_BLOCKS` in fit.ts (Round A: the five tall teeth before read as a comb).
  */
 export const WINDOW_SURROUNDS = ['none', 'stone-lintel', 'full-frame', 'keystone', 'sill', 'eared-keystone', 'dentil-lintel', 'jack-blocks'] as const;
 /**

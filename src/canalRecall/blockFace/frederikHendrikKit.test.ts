@@ -67,13 +67,15 @@ test('dentil lintel: teeth stand on every window lintel; the plain stone-lintel 
   assert.equal((without.match(/dentil-/g) ?? []).length, 0);
 });
 
-test('jack blocks: five white blocks per window head, tall/short alternating, 0.12 m past the jambs, a sill and no lintel slab', () => {
+test('jack blocks (Round A): three squat blocks per head inside the lintel height, ends 0.08 m past the jambs, a key, a sill and no lintel slab', () => {
   const ds = (surround: string) => fitRecipe(house(f => { f.windowSurround = surround; })).dressings?.value ?? [];
   const d = ds('jack-blocks'), win = fitRecipe(house(f => { f.windowSurround = 'jack-blocks'; })).openings.value.find(o => o.id === 's1-b1')!;
   const blocks = d.filter((x): x is Extract<typeof x, {kind: 'slab'}> => x.kind === 'slab' && x.id.startsWith('jack-') && x.id.endsWith('-s1-b1'));
-  assert.equal(blocks.length, 5);
-  assert.deepEqual(blocks.map(b => b.heightM), [0.5, 0.32, 0.5, 0.32, 0.5]);
-  assert.ok(Math.abs(blocks[0].leftM - (win.leftM - 0.12)) < 0.011 && Math.abs(blocks[4].leftM + blocks[4].widthM - (win.leftM + win.widthM + 0.12)) < 0.011);
+  assert.equal(blocks.length, 3);
+  assert.deepEqual(blocks.map(b => b.heightM), [0.16, 0.2, 0.16]);
+  assert.ok(blocks.every(b => b.widthM > b.heightM), 'squat');
+  assert.ok(Math.abs(blocks[0].leftM - (win.leftM - 0.08)) < 0.011 && Math.abs(blocks[2].leftM + blocks[2].widthM - (win.leftM + win.widthM + 0.08)) < 0.011);
+  assert.ok(Math.abs(blocks[1].leftM + blocks[1].widthM / 2 - (win.leftM + win.widthM / 2)) < 0.011, 'key over the centre');
   assert.ok(blocks.every(b => Math.abs(b.bottomM - (win.bottomM + win.heightM + 0.02)) < 0.011));
   assert.ok(d.some(x => x.id === 'sill-s1-b1') && !d.some(x => x.id.startsWith('lintel-')));
   assert.equal(JSON.stringify(ds('dentil-lintel')).match(/jack-/g), null, 'absent = none');
