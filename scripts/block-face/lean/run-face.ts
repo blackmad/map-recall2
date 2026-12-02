@@ -32,7 +32,7 @@ import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/ground
 import {keepInFamily, screenedHold, seriesFamily, transientLines, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {settleFrontAnswers} from '../../../src/canalRecall/blockFace/lean/frontAnswers.ts';
 import {storeyRowsFromRound} from './storeyRows.ts';
-import {crownSettlesFromRound} from './skyline.ts';
+import {crownSettlesFromRound, stripCameras} from './skyline.ts';
 import {FRAME_READ} from '../../../src/canalRecall/blockFace/lean/frameRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {kitRepairs} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
@@ -265,7 +265,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const stripCrowns = new Set<string>();
   const roofSeen = (pand: string) => { const r = ff.plots.find(p => p.pandId === pand)?.read?.roof; return r === 'visible' ? true : r ? false : undefined; };
   const settleCrowns = async (runDir: string, when: string) => {
-    const cs = await crownSettlesFromRound(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, roofMaxM: p.roofMaxM})), ppm: ff.pixelsPerMetre, fd, runDir, anchor: o.anchor, roofSeen});
+    const cs = await crownSettlesFromRound(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, roofMaxM: p.roofMaxM})), ppm: ff.pixelsPerMetre, fd, runDir, anchor: o.anchor, roofSeen, cameras: stripCameras(ff.strip)});
     for (const x of cs) console.log(`${face}: ${when}: ${x.receipt}`);
     for (const x of cs.filter(y => y.drawn)) for (const p of x.pands) stripCrowns.add(p);
     if (cs.length) state.stages.crownAnchor = [...(state.stages.crownAnchor ?? []), ...cs.map(x => ({...x, when}))];

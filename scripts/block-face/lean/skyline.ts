@@ -13,6 +13,12 @@ import {restoreAnchorCrowns, settleGableApex, settleStripDormers, type CrownSett
 import {designsFromIntent, type FaceDesigns} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import {settleRidgeCap, type RidgeSkylines} from '../../../src/canalRecall/blockFace/lean/ridgeCap.ts';
 import {settleGableCount} from '../../../src/canalRecall/blockFace/lean/gableCount.ts';
+import {spanCamera, type StripCamera} from '../../../src/canalRecall/blockFace/lean/stripProjection.ts';
+
+/** Round E 1: each strip span's camera (stripProjection.ts), for the settles that compare in the strip's projection. */
+export function stripCameras(strip: {cameraHeightM?: number; spans: {pandId: string; panoramas?: {distanceM: number; obliquityDeg: number}[]}[]}): Map<string, StripCamera> {
+  return new Map(strip.spans.flatMap(sp => { const c = sp.panoramas ? spanCamera({panoramas: sp.panoramas}, strip.cameraHeightM) : null; return c ? [[sp.pandId, c] as [string, StripCamera]] : []; }));
+}
 
 export const SKYLINE = {skyLuma: 212, skySpread: 40, renderSky: [159, 184, 207] as const, renderTol: 8, runM: 0.3, solid: 0.8, bandM: 0.06, stepM: 0.1} as const;
 
@@ -92,8 +98,9 @@ export interface CrownAnchorDir { dir: string }
 /**
  * The three roofline settles (crownAnchor.ts) on a compiled round: skylines of the strip, the round's render and the
  * anchor's render; anchor restore first, then the apex, then dormers. `roofSeen` from the front read (undefined: no read).
+ * `cameras` (stripCameras): the ridge cap compares the drawn roof as the strip's camera sees it (Round E 1); absent: plumb.
  */
-export async function crownSettlesFromRound(strip: Raw, a: {plots: {pandId: string; px: [number, number]; roofMaxM?: number | null}[]; ppm: number; fd: FaceDesigns; runDir: string; anchor?: string; roofSeen: (pandId: string) => boolean | undefined; only?: ('anchor' | 'count' | 'apex' | 'ridge' | 'dormers')[]}): Promise<CrownSettled[]> {
+export async function crownSettlesFromRound(strip: Raw, a: {plots: {pandId: string; px: [number, number]; roofMaxM?: number | null}[]; ppm: number; fd: FaceDesigns; runDir: string; anchor?: string; roofSeen: (pandId: string) => boolean | undefined; only?: ('anchor' | 'count' | 'apex' | 'ridge' | 'dormers')[]; cameras?: ReadonlyMap<string, StripCamera>}): Promise<CrownSettled[]> {
   const report = JSON.parse(fs.readFileSync(path.join(a.runDir, 'report.json'), 'utf8'));
   const model = await readRaw(path.join(a.runDir, 'review', 'model-ortho.png'));
   const anchorPng = a.anchor ? path.join(a.anchor, 'review', 'model-ortho.png') : undefined;
@@ -102,7 +109,7 @@ export async function crownSettlesFromRound(strip: Raw, a: {plots: {pandId: stri
   const sky: RidgeSkylines[] = a.plots.flatMap(p => {
     const pp = (report.perPand ?? []).find((x: any) => x.pand === p.pandId), e = pp?.eavesM, top = (pp?.storeyHeightsM as number[] | undefined)?.at(-1);
     if (typeof e !== 'number' || anchorRaw && anchorRaw.width !== strip.width) return [];
-    return [{pandId: p.pandId, eavesM: e, roofMaxM: p.roofMaxM ?? null, stripTopM: strip.height / a.ppm, strip: {...skyline(strip, p.px, a.ppm, 'strip'), edges: bandEdges(strip, p.px, a.ppm, e), fill: bandFill(strip, p.px, a.ppm, e)}, drawn: skyline(model, p.px, a.ppm, 'render'), ...(anchorRaw ? {anchor: skyline(anchorRaw, p.px, a.ppm, 'render')} : {}), ...(typeof top === 'number' ? {topStoreyM: top} : {})}];
+    return [{pandId: p.pandId, eavesM: e, roofMaxM: p.roofMaxM ?? null, stripTopM: strip.height / a.ppm, strip: {...skyline(strip, p.px, a.ppm, 'strip'), edges: bandEdges(strip, p.px, a.ppm, e), fill: bandFill(strip, p.px, a.ppm, e)}, drawn: skyline(model, p.px, a.ppm, 'render'), ...(anchorRaw ? {anchor: skyline(anchorRaw, p.px, a.ppm, 'render')} : {}), ...(typeof top === 'number' ? {topStoreyM: top} : {}), ...(a.cameras?.get(p.pandId) ? {camera: a.cameras.get(p.pandId)!, ...(typeof (a.fd.continuity as {roof?: {pitchDeg?: number}} | undefined)?.roof?.pitchDeg === 'number' ? {pitchDeg: (a.fd.continuity as {roof: {pitchDeg: number}}).roof.pitchDeg} : {})} : {})}];
   });
   const on = (k: 'anchor' | 'count' | 'apex' | 'ridge' | 'dormers') => !a.only || a.only.includes(k);
   const out: CrownSettled[] = [];
