@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Faces round 17: the install audit becomes a face gate (2026-12-02)
+
+When the round 16 install batch was staged, four of the eight faces failed the install's own GLB audit. The lean self-check only read party-wall holes from that audit. Changes:
+- **New `install-audit` lean gate.** It holds on the same verdict `compile.ts --install` uses (`passWithPartyExemption`).
+- **Four causes, each fixed where it lived:**
+  - **Audit, `openingsWithinWalls`:** a part wholly beside a wall is not that wall's opening. The 0.3 m reach let a partial gable host the dormer beside it, and a corner chamfer host a bay's side light. Such a part is judged against its own wall, or counted hostless.
+  - **Audit, `nonOpeningShape`:** a raking board (≤ 20 cm across, ≥ 2 m long, tilted 15–75°) counts as a post, so a gable's edge trim is no longer judged as a window.
+  - **Kit, `canalhouseGlazedBay`:** the pane sits 3.5 cm under 6 cm frame bars instead of exactly 3 cm. 7 cm frames are byte-identical.
+  - **Compile, `recipeRoof.clearDormerRoof`:** an attic top landing 3 cm over a flat dormer's roof is lifted 12 cm, never past the meeting line.
+- **Result:** all eight (hals-5-19, reij-8-24, mieris-14-22, hasebroek-90-98, maes-113-121, honthorst-42-50, heije-40-56, obrecht-75-81) stage through `stage-install.ts` with receipts and no `--force`.
+- **`grey-buff` added to `WallFamily`** (L* 52–72, C* 2–12). Only the grey-buff rule assigns it. Across 171 front-read plots, only cronj 1–4 move.
+- **`seriesFamily`:** plots of one design keep the design's brick family.
+- **Still held:**
+  - cronj-1-17: slit windows on plot 6 and storey height, so the guard kept round 16.
+  - beets-42-48: dormers above the photo's roof top.
+  - brouwers-6-18 (new): a gable window crossing the roof.
+
 ## Four more landmarks, and the Hemp Gallery's base (2026-12-02)
 
 Brick was measured against an in-frame white on two or three dates each:
