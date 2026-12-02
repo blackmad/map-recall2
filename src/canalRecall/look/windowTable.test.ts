@@ -31,7 +31,10 @@ function paintedCell(entry: (typeof BAY_ENTRIES)[number]): Uint8ClampedArray {
     return ctx.getImageData(0, 0, SIZE, SIZE).data;
   });
 }
-const isGlass = (px: Uint8ClampedArray, x: number, y: number) => { const o = (y * SIZE + x) * 4; return px[o + 3] > 128 && px[o + 2] - px[o] > 12; };
+// Glass is a painted texel bluer than red (the glazing gradient is the only blue-over-red paint in a bay cell). The
+// threshold was 12 for the navy stops (blue margin 22-39); the measured grey glass (look/cityGlass.ts, 2026-12-02) has a
+// margin of 15: 7 keeps the edges within one texel (4-5 take in a texel under the sill, 12 drops the half-covered edge).
+const isGlass = (px: Uint8ClampedArray, x: number, y: number) => { const o = (y * SIZE + x) * 4; return px[o + 3] > 128 && px[o + 2] - px[o] > 7; };
 
 test('every photo bay layer with windows: the table panes are the painted glass, within one texel', () => {
   const rows = lookWindowLayers('photo');

@@ -52,7 +52,7 @@ test('city look chunk material: the window call is compiled in only under its de
   const on = createCityLookMaterial(THREE, { lit: true, kind: 'chunk', windows: true }, uniforms);
   const off = createCityLookMaterial(THREE, { lit: true, kind: 'chunk' }, createCityUniforms(THREE));
   const s = compiled(on);
-  assert.match(s.fragmentShader, /#ifdef CITY_WINDOW_SDF\nwindowSdf\(cityUv, vLayer, 1\.0 - cellFar, cityC, cityM\);/);
+  assert.match(s.fragmentShader, /#ifdef CITY_WINDOW_SDF\nwindowSdf\(cityUv, vLayer, 1\.0 - cellFar, wsGlassGain\(vTint \* \(wallGain \* [0-9.]+\)\), cityC, cityM\);/);
   assert.equal(s.uniforms.windowTable.value, table);
   assert.equal(s.uniforms.windowSdfMix.value, 1);
   assert.ok('CITY_WINDOW_SDF' in on.defines && !('CITY_WINDOW_SDF' in off.defines));
@@ -68,7 +68,7 @@ test('lit facade material (cityLook=0): same window injection under the same def
   assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2');
   assert.ok(!('CITY_WINDOW_SDF' in off.defines) && 'CITY_WINDOW_SDF' in on.defines);
   const s = compiled(on);
-  assert.match(s.fragmentShader, /windowSdf\(vFacUv, vLayer, 1\.0 - cellFar, fc, fm\);/);
+  assert.match(s.fragmentShader, /windowSdf\(vFacUv, vLayer, 1\.0 - cellFar, wsGlassGain\(vTint \* \(wallGain \* [0-9.]+\)\), fc, fm\);/);
   assert.equal(s.uniforms.windowTable.value, table);
   assert.equal(compiled(off).uniforms.windowTable, undefined);
 });

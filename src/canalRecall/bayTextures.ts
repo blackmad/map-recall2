@@ -10,6 +10,8 @@ import { shopPassOn } from './shopProps/flags.js';
 import { hashSeed } from './wallBays.js';
 import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
+// The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
+import { GLASS_STOPS } from './look/windowSdf.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -194,7 +196,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   const m = restrained ? 5 : v.paleAccents ? 13 : 9;
   p.shade(() => {
     const g = ctx.createLinearGradient(0, y, 0, y + h);
-    g.addColorStop(0, '#6f8796'); g.addColorStop(0.55, '#2f4350'); g.addColorStop(1, '#1d2a33');
+    g.addColorStop(0, GLASS_STOPS[0]); g.addColorStop(0.55, GLASS_STOPS[1]); g.addColorStop(1, GLASS_STOPS[2]);
     ctx.fillStyle = g;
     if (shape === 'segmental') { segmentalPath(ctx,x+m,y+m,w-2*m,h-2*m,headRise); ctx.fill(); }
     else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x + m, y + h - m); ctx.lineTo(x + m, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2 - m, Math.PI, 0); ctx.lineTo(x + w - m, y + h - m); ctx.closePath(); ctx.fill(); }
