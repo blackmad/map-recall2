@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Faces Round C: storeys, gables, crown and dormers settle from the strip (2026-12-02)
+
+- Code (85412081db): `storeyRows.ts` counts storeys from the strip's window rows; `crownAnchor.ts` and `scripts/block-face/lean/skyline.ts` keep the measured gable apex and crown kind; dormers settle when the roof is visible and the strip shows dormer tops; `resettle.ts --anchor=` re-applies settles to an existing run; the author prompt nudges toward `axisSizes`/`mullionWidth`. Tests green, fit golden byte-identical.
+- Pilot (8 faces, re-authored): the settles fire where they should (hooch's extra storey, heije's gables came back), but only honthorst and bellamy were even marginally better than Round A, and honthorst lost balconies and gained a shopfront plinth. Heije, mieris and ruysdael were worse. The pilot run records were not merged.
+- Why: re-authoring under the 130k token cap drops settled properties as fast as new settles add them. From here, settles go onto the Round A intents without a re-author.
+
 ## Faces Round B: the description says what the photo shows (2026-12-02)
 
 - **Hidden fields surfaced:** the kit digest only listed fields some design already used, so doorPairs, pairTransom, doorSurround, plinth, wideGround and doorLeaf never reached authors. `SURFACED_FIELDS` now shows 48 drawn fields, and a test fails on any field hidden without a reason in `NOT_FOR_AUTHORS`.
