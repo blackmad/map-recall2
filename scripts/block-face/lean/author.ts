@@ -163,7 +163,7 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
   }
   // Round 5 (reconcile.ts): the design must carry what the front read states and the kit can say. One targeted repair
   // call for every design that disagrees, then code applies what still disagrees, field by field, with receipts.
-  const readPlots = (d: PartitionDesign): ReadPlot[] => plotsOf(d).map(p => ({n: number(p.pandId), read: p.read, use: p.ground.use, gableOverFullWidth: p.gableOverFullWidth, year: p.builtYear ?? undefined, storeys: p.storeys, eavesM: p.eaves.useM, roofMaxM: p.roofMaxM ?? undefined}));
+  const readPlots = (d: PartitionDesign): ReadPlot[] => plotsOf(d).map(p => ({n: number(p.pandId), read: p.read, use: p.ground.use, gableOverFullWidth: p.gableOverFullWidth, year: p.builtYear ?? undefined, storeys: p.storeys, eavesM: p.eaves.useM, roofMaxM: p.roofMaxM ?? undefined, groundStripe: p.groundStripe}));
   const receipts: ReadReceipt[] = [];
   const valid = (d: PartitionDesign) => { const st = state.get(d.id)!; return !!st.answer && !st.errors.length; };
   const off = designs.filter(valid).map(d => ({d, mismatches: readMismatches(d.id, state.get(d.id)!.answer!, readPlots(d))})).filter(x => x.mismatches.length);

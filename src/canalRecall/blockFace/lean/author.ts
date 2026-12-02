@@ -243,6 +243,15 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
     if (plot) plot.ground = name; else a.plots.push({n, ground: name});
     limits.push({component: 'shopfront', what: `plot ${n}: residential ground (BAG and photo) given its design's shop ground; plain house ground (door at axis ${door})`});
   }
+  // Round 13 (reij-8-24 d4, 2026-12-02): a door counted past the front's axes (`doorBay: expected integer 0..2`) held the
+  // face even after the repair call. An exact fix: the door at the nearest axis, on the front, its variants and the plots.
+  for (const e of errors) {
+    const t = /^front front0\.doorBay: expected integer 0\.\.(\d+)/.exec(e);
+    if (!t) continue;
+    const hi = +t[1], fix = (h: any) => { if (h && typeof h.doorBay === 'number' && (h.doorBay > hi || h.doorBay < 0 || !Number.isInteger(h.doorBay))) { const was = h.doorBay; h.doorBay = Math.max(0, Math.min(hi, Math.round(was))); return was; } return undefined; };
+    const was = [a.design.fronts[0], ...Object.values(a.crowns ?? {}), ...Object.values(a.grounds ?? {}), ...a.plots].map(fix).filter(v => v !== undefined);
+    if (was.length) limits.push({component: 'doorBay', what: `door at axis ${was.join(', ')} past the front's ${hi + 1} axes: drawn at the nearest axis (${hi})`});
+  }
   const del = (o: any, path: string[]) => { for (const k of path.slice(0, -1)) { if (!o || typeof o !== 'object') return false; o = o[k]; } if (o && typeof o === 'object' && path.at(-1)! in o) { delete o[path.at(-1)!]; return true; } return false; };
   for (const e of errors) {
     let m = /^front front0\.([A-Za-z0-9_.[\]]+): (.*)$/.exec(e);

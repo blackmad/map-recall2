@@ -18,6 +18,8 @@ export interface PlotFacts {
   crown: {widthM: number; riseM: number} | null;
   /** 3DBAG roof max (m above the pand ground, `facts.heights.roofMaxM`): the dormer rule's survey rise (reconcile.ts). */
   roofMaxM?: number | null;
+  /** Round 13 (groundStripes.ts measureStripePitch, run-face stage 1c): the ground storey's stripe pitch, when one reads. */
+  groundStripe?: {pitchM: number; stripeM: number; corr: number} | null;
   storeys: {bag: number | null; strip: number};
   /** Window columns and storey lines read off the strip (measureFace); null when unread. */
   windowCols: number | null;

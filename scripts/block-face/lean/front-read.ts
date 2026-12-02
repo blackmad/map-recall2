@@ -8,10 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import {eavesWithRead, readFields, FRONT_READ_SCHEMA, FRONT_READ_SYSTEM, frontReadPrompt, type FrontReadAnswer, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {balancedFamilies, balancedFamily, eavesWithRead, readFields, FRONT_READ_SCHEMA, FRONT_READ_SYSTEM, frontReadPrompt, type FrontReadAnswer, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {measureStripWallFit} from '../../../src/canalRecall/blockFace/stripPalette.ts';
 import {measureWhiteBalance} from '../../../src/canalRecall/blockFace/stripWhiteBalance.ts';
+import {balance, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {rgbToLab} from '../../../src/canalRecall/look/brickTone.ts';
 import {modelCall, type Backend, type Usage} from '../../lib/modelCall.ts';
 import {LEAN_OUT, STAGING} from './facts.ts';
 
@@ -73,20 +75,28 @@ export async function applyFrontRead(ff: FaceFacts, answer: FrontReadAnswer): Pr
   const {data, info} = await sharp(ff.strip.image).removeAlpha().raw().toBuffer({resolveWithObject: true});
   const rgb = new Uint8Array(data.buffer, data.byteOffset, data.length), W = info.width, H = info.height;
   const faceWb = measureWhiteBalance(rgb, W, H, ff.plots.map(p => p.px));
+  // Round 13 (frontRead.ts balancedFamily): the eye's family checked against the wall balanced on the strip's white paint.
+  const paintGains = whiteGains({rgb, width: W, height: H}, ff.pixelsPerMetre);
+  const reads = ff.plots.map((_, i) => answer.plots.find(x => x.n === i + 1)?.family ?? 'painted');
+  const families = balancedFamilies(ff.plots.map((p, i) => {
+    const raw = measureStripWallFit({rgb, width: W, height: H, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM}, {});
+    return raw ? balancedFamily(rgbToLab(balance([1, 3, 5].map(k => parseInt(raw.hex.slice(k, k + 2), 16)), paintGains)), reads[i]) : null;
+  }), reads);
   const changes = [];
   for (const [i, p] of ff.plots.entries()) {
     const read = answer.plots.find(x => x.n === i + 1);
     if (!read) continue;
     const before = p.eaves.useM, wallBefore = p.wall?.hex ?? null;
     p.eaves = {...p.eaves, ...eavesWithRead(p.eaves, read.corniceM)};
-    p.family = read.family;
+    const {family, why: familyWhy} = families[i];
+    p.family = family;
     p.gableOverFullWidth = read.gableOverFullWidth;
     const fields = readFields(read);
     if (fields) p.read = fields;
     const wf = measureStripWallFit({rgb, width: W, height: H, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM},
-      {family: read.family, ...(faceWb.applied ? {gains: faceWb.gains} : {})});
+      {family, ...(faceWb.applied ? {gains: faceWb.gains} : {})});
     if (wf) p.wall = {hex: wf.hex, pick: wf.pick, brickSplit: wf.brickSplit, neutralised: wf.neutralised, pixels: wf.pixels, family: wf.family};
-    changes.push({n: i + 1, eaves: [before, p.eaves.useM] as [number, number], wall: [wallBefore, p.wall?.hex ?? null] as [string | null, string | null], family: read.family, how: wf?.family?.how});
+    changes.push({n: i + 1, eaves: [before, p.eaves.useM] as [number, number], wall: [wallBefore, p.wall?.hex ?? null] as [string | null, string | null], family, how: familyWhy ?? wf?.family?.how});
   }
   return changes;
 }
