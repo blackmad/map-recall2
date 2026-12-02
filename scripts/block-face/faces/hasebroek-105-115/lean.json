@@ -1082,7 +1082,532 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "rooflineE3": {
+   "when": "2026-12-02",
+   "code": "4da7d44c23",
+   "status": "lane result, not staged",
+   "mode": "Round A intent, one-call roofline read (claude -p sonnet, medium effort: inventory with crest close-ups), strip gable shape (measureGableShape) mapped by rooflineRead.ts, roofline claim, compiled, then anchored settle (resettle.ts --from=--anchor=: tower line, series window cell, strip settles); no author, no hand edits",
+   "from": "artifacts/face-r4/roundA/hasebroek-105-115 (face-r4-20261202 worktree)",
+   "read": {
+    "roof": {
+     "kind": "flat",
+     "cover": "unseen"
+    },
+    "note": "Plot 1 is hidden by a tree; the dormer at 5.2-7.6 is partly seen. Plot 4 from about 24 m on is hidden by a tree, so I left out anything there. A small gable-like rise at about 35.5-36.6 m is too hidden to read, so I left it out.",
+    "elements": [
+     {
+      "kind": "dormer",
+      "x0M": 5.2,
+      "x1M": 7.6,
+      "topM": 14.9,
+      "shoulderM": 14.9,
+      "body": "zinc",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 1.6,
+      "windowHM": 0.7,
+      "windowSillM": 14.2,
+      "evidence": "white box behind cornice",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 8,
+      "x1M": 10.8,
+      "topM": 16.2,
+      "shoulderM": 14.3,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.9,
+      "windowHM": 1.1,
+      "windowSillM": 13.5,
+      "evidence": "brick triangle, window, spike",
+      "finial": false,
+      "spike": true,
+      "apex": "spike"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 11.6,
+      "x1M": 13.5,
+      "topM": 14.7,
+      "shoulderM": 14.7,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 1.2,
+      "windowHM": 0.7,
+      "windowSillM": 14,
+      "evidence": "white dormer box right of gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 15.1,
+      "x1M": 17.4,
+      "topM": 16,
+      "shoulderM": 14.3,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 13.5,
+      "evidence": "brick triangle, window, spike",
+      "finial": false,
+      "spike": true,
+      "apex": "spike"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 18.8,
+      "x1M": 20.4,
+      "topM": 14.7,
+      "shoulderM": 14.7,
+      "body": "zinc",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 1.2,
+      "windowHM": 0.7,
+      "windowSillM": 14,
+      "evidence": "pale box roof structure",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 20.7,
+      "x1M": 24,
+      "topM": 16.2,
+      "shoulderM": 14.3,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 13.6,
+      "evidence": "brick triangle left of tree",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     }
+    ]
+   },
+   "measured": [
+    {
+     "kind": "dormer",
+     "x0M": 5.2,
+     "x1M": 7.6,
+     "topM": 14.9,
+     "shoulderM": 14.9,
+     "body": "zinc",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 1.6,
+     "windowHM": 0.7,
+     "windowSillM": 14.2,
+     "evidence": "white box behind cornice",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 8,
+     "x1M": 10.75,
+     "topM": 16.2,
+     "shoulderM": 14.3,
+     "body": "brick",
+     "outline": "point",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.9,
+     "windowHM": 1.1,
+     "windowSillM": 13.5,
+     "evidence": "brick triangle, window, spike",
+     "finial": false,
+     "spike": true,
+     "apex": "spike",
+     "shape": {
+      "apexXM": 9.34,
+      "apexM": 16.26,
+      "slope": 1,
+      "foot": [
+       7.7,
+       10.9
+      ],
+      "base": [
+       7.45,
+       11.35
+      ],
+      "footM": 14.67,
+      "fit": 0.94,
+      "receipt": "gable x 8-10.75: the strip's apex 2.16 m over the eaves at 9.34, rakes 1 m/m to feet 7.7 / 10.9 (0.57 m over the eaves), base 7.45-11.35 m, fit 0.94"
+     }
+    },
+    {
+     "kind": "dormer",
+     "x0M": 11.6,
+     "x1M": 13.5,
+     "topM": 14.7,
+     "shoulderM": 14.7,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 1.2,
+     "windowHM": 0.7,
+     "windowSillM": 14,
+     "evidence": "white dormer box right of gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 15.1,
+     "x1M": 17.45,
+     "topM": 16,
+     "shoulderM": 14.3,
+     "body": "brick",
+     "outline": "point",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 13.5,
+     "evidence": "brick triangle, window, spike",
+     "finial": false,
+     "spike": true,
+     "apex": "spike",
+     "shape": {
+      "apexXM": 16.23,
+      "apexM": 16.06,
+      "slope": 0.96,
+      "foot": [
+       14.56,
+       17.9
+      ],
+      "base": [
+       14.51,
+       17.95
+      ],
+      "footM": 14.46,
+      "fit": 1,
+      "receipt": "gable x 15.1-17.45: the strip's apex 1.95 m over the eaves at 16.23, rakes 0.96 m/m to feet 14.56 / 17.9 (0.35 m over the eaves), base 14.51-17.95 m, fit 1"
+     }
+    },
+    {
+     "kind": "dormer",
+     "x0M": 18.8,
+     "x1M": 20.4,
+     "topM": 14.7,
+     "shoulderM": 14.7,
+     "body": "zinc",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 1.2,
+     "windowHM": 0.7,
+     "windowSillM": 14,
+     "evidence": "pale box roof structure",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 20.63,
+     "x1M": 24,
+     "topM": 16.52,
+     "shoulderM": 14.95,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 13.6,
+     "evidence": "brick triangle left of tree",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    }
+   ],
+   "crest": [],
+   "crestMerged": [],
+   "outlines": [
+    "gable x 8-10.75: the strip's apex 2.16 m over the eaves at 9.34, rakes 1 m/m to feet 7.7 / 10.9 (0.57 m over the eaves), base 7.45-11.35 m, fit 0.94",
+    "gable x 15.1-17.45: the strip's apex 1.95 m over the eaves at 16.23, rakes 0.96 m/m to feet 14.56 / 17.9 (0.35 m over the eaves), base 14.51-17.95 m, fit 1",
+    "gable x 20.7-24: read point; the strip's edges stand 0.85 m over the eaves and its middle 2.42 m: plumb sides, sides out over the plateau to 20.63-24"
+   ],
+   "edits": [
+    {
+     "pand": "0363100012154793",
+     "at": "houses[154793].design.fronts[0] dormers",
+     "value": {
+      "dormers": 1,
+      "dormerAt": [
+       {
+        "from": 0.72,
+        "to": 1
+       }
+      ],
+      "dormerStyle": "flat",
+      "dormerBody": "zinc"
+     },
+     "why": "dormer x 5.2-7.6 m, top 14.9 m: white box behind cornice"
+    },
+    {
+     "pand": "0363100012133637",
+     "at": "houses[133637].design",
+     "value": "own design from type hasebroek-105-115-d2",
+     "why": "a gable at gable x 8.0-10.8 m, top 16.2 m"
+    },
+    {
+     "pand": "0363100012133637",
+     "at": "houses[133637].design.fronts[0] crown",
+     "value": {
+      "gable": "point",
+      "crownRise": 0.7,
+      "crownAt": {
+       "from": 0.03,
+       "to": 0.59
+      },
+      "gableOrnament": {
+       "apexPiece": "spike",
+       "crestFill": "shade"
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.9,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 8.0-10.8 m, top 16.2 m: the strip's base 7.45-11.35 m, point gable, a thin spike on the apex, the spike dark, 1 window(s) 0.9 x 1.1 m (brick triangle, window, spike)"
+    },
+    {
+     "pand": "0363100012133637",
+     "at": "houses[133637].design.fronts[0] dormers",
+     "value": {
+      "dormers": 1,
+      "dormerAt": [
+       {
+        "from": 0.62,
+        "to": 0.89
+       }
+      ],
+      "dormerStyle": "flat",
+      "dormerBody": "timber"
+     },
+     "why": "dormer x 11.6-13.5 m, top 14.7 m: white dormer box right of gable"
+    },
+    {
+     "pand": "0363100012082619",
+     "at": "houses[082619].design",
+     "value": "own design from type hasebroek-105-115-d2",
+     "why": "a gable at gable x 15.1-17.4 m, top 16.0 m"
+    },
+    {
+     "pand": "0363100012082619",
+     "at": "houses[082619].design.fronts[0] crown",
+     "value": {
+      "gable": "point",
+      "crownRise": 0.63,
+      "crownAt": {
+       "from": 0.04,
+       "to": 0.58
+      },
+      "gableOrnament": {
+       "apexPiece": "spike",
+       "crestFill": "shade"
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 15.1-17.4 m, top 16.0 m: the strip's base 14.51-17.95 m, point gable, a thin spike on the apex, the spike dark, 1 window(s) 0.8 x 1.1 m (brick triangle, window, spike)"
+    },
+    {
+     "pand": "0363100012082619",
+     "at": "houses[082619].design.fronts[0] dormers",
+     "value": {
+      "dormers": 1,
+      "dormerAt": [
+       {
+        "from": 0.71,
+        "to": 0.96
+       }
+      ],
+      "dormerStyle": "flat",
+      "dormerBody": "zinc"
+     },
+     "why": "dormer x 18.8-20.4 m, top 14.7 m: pale box roof structure"
+    }
+   ],
+   "claims": [
+    {
+     "element": 0,
+     "plots": [
+      "0363100012154793"
+     ],
+     "how": "written",
+     "receipt": "dormer on 154793"
+    },
+    {
+     "element": 1,
+     "plots": [
+      "0363100012133637"
+     ],
+     "how": "written",
+     "receipt": "gable: 133637 point"
+    },
+    {
+     "element": 2,
+     "plots": [
+      "0363100012133637"
+     ],
+     "how": "written",
+     "receipt": "dormer on 133637"
+    },
+    {
+     "element": 3,
+     "plots": [
+      "0363100012082619"
+     ],
+     "how": "written",
+     "receipt": "gable: 082619 point"
+    },
+    {
+     "element": 4,
+     "plots": [
+      "0363100012082619"
+     ],
+     "how": "written",
+     "receipt": "dormer on 082619"
+    },
+    {
+     "element": 5,
+     "plots": [
+      "0363100012233665"
+     ],
+     "how": "stated",
+     "receipt": "gable: 233665 stated (crownGroups 2)"
+    }
+   ],
+   "schemaLimits": [],
+   "unclaimedBumps": [],
+   "held": [],
+   "settles": [
+    "lean glass read (glassRead.ts): own-233665 glassTone #7d818c (strip: median of 1170 samples in 4 window cells, luminance 129 against the wall's 88)"
+   ],
+   "calls": [
+    {
+     "stage": "roofline-read1",
+     "usage": {
+      "input": 2,
+      "cacheCreation": 9301,
+      "cacheRead": 0,
+      "output": 1275,
+      "total": 10578
+     },
+     "cached": true
+    }
+   ],
+   "tokens": 10578,
+   "sheet": "artifacts/face-e3/final/hasebroek-105-115/hasebroek-105-115-e3.png (face-e2-20261202 worktree; pano-view.ts --sheet, before = Round A)",
+   "verdict": "better than Round A: plots 2-3 gables wider and taller (pitch still a little shallow, ~65 vs ~95 px rise at the sheet scale), spike on plot 3 (plot 2's spike not read), plot 1-2 dormers as photo; plot 4 unchanged"
+  }
  },
  "designs": [
   {
@@ -1149,7 +1674,8 @@
   "author": 28803,
   "author-repair": 19147,
   "author-reconcile": 20611,
-  "revise-p2": 23872
+  "revise-p2": 23872,
+  "roofline-read1": 10578
  },
  "status": "held:self-check",
  "why": "compile-gates: 154793/triangle-budget",

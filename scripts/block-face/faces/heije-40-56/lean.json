@@ -1901,7 +1901,1088 @@
     "design": "d1",
     "detail": "unread (1/2 plots flagged by exposure: 571479 luma 65 clip 0 %): upper window storeys: strip 3 (100 % of 2 plots) vs model 4"
    }
-  ]
+  ],
+  "rooflineE3": {
+   "when": "2026-12-02",
+   "code": "4da7d44c23",
+   "status": "lane result, not staged",
+   "mode": "Round A intent, one-call roofline read (claude -p sonnet, medium effort: inventory with crest close-ups), strip gable shape (measureGableShape) mapped by rooflineRead.ts, roofline claim, compiled, then anchored settle (resettle.ts --from=--anchor=: tower line, series window cell, strip settles); no author, no hand edits",
+   "from": "artifacts/face-r4/roundA/heije-40-56 (face-r4-20261202 worktree)",
+   "read": {
+    "roof": {
+     "kind": "hidden",
+     "cover": "unseen"
+    },
+    "note": "Plots 1-2 tops are partly obscured by tree branches; dormer extents approximate. Dormers beside the gables in plots 3-8 are pale and faint. Plot 9 shows only a faint low structure under 0.8 m, left out. Gables are plain triangles, no steps or finials.",
+    "elements": [
+     {
+      "kind": "dormer",
+      "x0M": 2.9,
+      "x1M": 4.9,
+      "topM": 14.95,
+      "shoulderM": 14.95,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1,
+      "windowSillM": 13.5,
+      "evidence": "white dormer box behind cornice",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 7,
+      "x1M": 8.9,
+      "topM": 14.9,
+      "shoulderM": 14.9,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1,
+      "windowSillM": 13.5,
+      "evidence": "white dormer box, window",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 9.8,
+      "x1M": 11.2,
+      "topM": 14.4,
+      "shoulderM": 14.4,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 0.9,
+      "windowSillM": 13.6,
+      "evidence": "white dormer left of gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 11.6,
+      "x1M": 14.9,
+      "topM": 15.6,
+      "shoulderM": 13.9,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "stone",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 12.9,
+      "evidence": "triangular brick gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 15.6,
+      "x1M": 16.2,
+      "topM": 14.4,
+      "shoulderM": 14.4,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 0.9,
+      "windowSillM": 13.6,
+      "evidence": "white dormer edge",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 15.8,
+      "x1M": 17.3,
+      "topM": 14.4,
+      "shoulderM": 14.4,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.9,
+      "windowHM": 1,
+      "windowSillM": 13.6,
+      "evidence": "white dormer left of gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 17.5,
+      "x1M": 20.9,
+      "topM": 15.6,
+      "shoulderM": 13.9,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "stone",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 12.9,
+      "evidence": "triangular brick gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 21.9,
+      "x1M": 22.9,
+      "topM": 14.4,
+      "shoulderM": 14.4,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 0.9,
+      "windowSillM": 13.6,
+      "evidence": "white dormer beside gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 23.6,
+      "x1M": 27.9,
+      "topM": 15.6,
+      "shoulderM": 13.9,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "stone",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 12.9,
+      "evidence": "triangular brick gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 27.1,
+      "x1M": 28.9,
+      "topM": 14.4,
+      "shoulderM": 14.4,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "none",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 0.9,
+      "windowSillM": 13.6,
+      "evidence": "white dormer left of gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 29.4,
+      "x1M": 32.6,
+      "topM": 15.6,
+      "shoulderM": 13.9,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "stone",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 12.9,
+      "evidence": "triangular brick gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 35.4,
+      "x1M": 38.5,
+      "topM": 15.6,
+      "shoulderM": 13.9,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "stone",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 12.9,
+      "evidence": "triangular brick gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     },
+     {
+      "kind": "gable",
+      "x0M": 41.2,
+      "x1M": 44.5,
+      "topM": 15.6,
+      "shoulderM": 13.9,
+      "body": "brick",
+      "outline": "point",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "point",
+      "pinnacles": false,
+      "tipsEqual": false,
+      "crestColour": "stone",
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.8,
+      "windowHM": 1.1,
+      "windowSillM": 12.9,
+      "evidence": "triangular brick gable",
+      "finial": false,
+      "spike": false,
+      "apex": "none"
+     }
+    ]
+   },
+   "measured": [
+    {
+     "kind": "dormer",
+     "x0M": 2.9,
+     "x1M": 4.9,
+     "topM": 14.95,
+     "shoulderM": 14.95,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1,
+     "windowSillM": 13.5,
+     "evidence": "white dormer box behind cornice",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "dormer",
+     "x0M": 7,
+     "x1M": 8.9,
+     "topM": 14.9,
+     "shoulderM": 14.9,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1,
+     "windowSillM": 13.5,
+     "evidence": "white dormer box, window",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "dormer",
+     "x0M": 9.8,
+     "x1M": 11.2,
+     "topM": 14.4,
+     "shoulderM": 14.4,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 0.9,
+     "windowSillM": 13.6,
+     "evidence": "white dormer left of gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 11.6,
+     "x1M": 15.1,
+     "topM": 15.7,
+     "shoulderM": 14.12,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "stone",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 12.9,
+     "evidence": "triangular brick gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none",
+     "shape": {
+      "apexXM": 13.33,
+      "apexM": 15.75,
+      "slope": 1.02,
+      "foot": [
+       11.55,
+       15.05
+      ],
+      "base": [
+       11.3,
+       15.3
+      ],
+      "footM": 13.95,
+      "fit": 0.94,
+      "receipt": "gable x 11.6-15.1: the strip's apex 2.47 m over the eaves at 13.33, rakes 1.02 m/m to feet 11.55 / 15.05 (0.68 m over the eaves), base 11.3-15.3 m, fit 0.94"
+     }
+    },
+    {
+     "kind": "dormer",
+     "x0M": 15.6,
+     "x1M": 16.2,
+     "topM": 14.4,
+     "shoulderM": 14.4,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 0.9,
+     "windowSillM": 13.6,
+     "evidence": "white dormer edge",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "dormer",
+     "x0M": 15.8,
+     "x1M": 17.3,
+     "topM": 14.4,
+     "shoulderM": 14.4,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.9,
+     "windowHM": 1,
+     "windowSillM": 13.6,
+     "evidence": "white dormer left of gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 17.42,
+     "x1M": 21.03,
+     "topM": 15.67,
+     "shoulderM": 14.12,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "stone",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 12.9,
+     "evidence": "triangular brick gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none",
+     "shape": {
+      "apexXM": 19.15,
+      "apexM": 15.75,
+      "slope": 1,
+      "foot": [
+       17.38,
+       20.98
+      ],
+      "base": [
+       17.22,
+       21.23
+      ],
+      "footM": 13.95,
+      "fit": 1,
+      "receipt": "gable x 17.42-21.03: the strip's apex 2.48 m over the eaves at 19.15, rakes 1 m/m to feet 17.38 / 20.98 (0.68 m over the eaves), base 17.22-21.23 m, fit 1"
+     }
+    },
+    {
+     "kind": "dormer",
+     "x0M": 21.9,
+     "x1M": 22.9,
+     "topM": 14.4,
+     "shoulderM": 14.4,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 0.9,
+     "windowSillM": 13.6,
+     "evidence": "white dormer beside gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 23.55,
+     "x1M": 28.45,
+     "topM": 15.67,
+     "shoulderM": 14.27,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "stone",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 12.9,
+     "evidence": "triangular brick gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none",
+     "shape": {
+      "apexXM": 25.14,
+      "apexM": 15.69,
+      "slope": 0.98,
+      "foot": [
+       23.3,
+       26.7
+      ],
+      "base": [
+       23.25,
+       27.15
+      ],
+      "footM": 13.88,
+      "fit": 0.94,
+      "receipt": "gable x 23.55-28.45: the strip's apex 2.42 m over the eaves at 25.14, rakes 0.98 m/m to feet 23.3 / 26.7 (0.61 m over the eaves), base 23.25-27.15 m, fit 0.94"
+     }
+    },
+    {
+     "kind": "dormer",
+     "x0M": 27.1,
+     "x1M": 28.9,
+     "topM": 14.4,
+     "shoulderM": 14.4,
+     "body": "timber",
+     "outline": "box",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "flat",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "none",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 0.9,
+     "windowSillM": 13.6,
+     "evidence": "white dormer left of gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none"
+    },
+    {
+     "kind": "gable",
+     "x0M": 29.35,
+     "x1M": 32.75,
+     "topM": 15.62,
+     "shoulderM": 14.15,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "stone",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 12.9,
+     "evidence": "triangular brick gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none",
+     "shape": {
+      "apexXM": 30.99,
+      "apexM": 15.69,
+      "slope": 1,
+      "foot": [
+       29.3,
+       32.8
+      ],
+      "base": [
+       29.05,
+       33.05
+      ],
+      "footM": 13.92,
+      "fit": 0.95,
+      "receipt": "gable x 29.35-32.75: the strip's apex 2.41 m over the eaves at 30.99, rakes 1 m/m to feet 29.3 / 32.8 (0.65 m over the eaves), base 29.05-33.05 m, fit 0.95"
+     }
+    },
+    {
+     "kind": "gable",
+     "x0M": 35.4,
+     "x1M": 38.5,
+     "topM": 15.65,
+     "shoulderM": 14.25,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "stone",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 12.9,
+     "evidence": "triangular brick gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none",
+     "shape": {
+      "apexXM": 36.91,
+      "apexM": 15.71,
+      "slope": 1,
+      "foot": [
+       35.2,
+       38.95
+      ],
+      "base": [
+       34.95,
+       39
+      ],
+      "footM": 13.67,
+      "fit": 0.86,
+      "receipt": "gable x 35.4-38.5: the strip's apex 2.44 m over the eaves at 36.91, rakes 1 m/m to feet 35.2 / 38.95 (0.4 m over the eaves), base 34.95-39 m, fit 0.86"
+     }
+    },
+    {
+     "kind": "gable",
+     "x0M": 40.9,
+     "x1M": 44.8,
+     "topM": 15.57,
+     "shoulderM": 14.07,
+     "body": "brick",
+     "outline": "plumb",
+     "shoulders": "none",
+     "steps": 0,
+     "crest": "point",
+     "pinnacles": false,
+     "tipsEqual": false,
+     "crestColour": "stone",
+     "belowCornice": false,
+     "windows": 1,
+     "windowWM": 0.8,
+     "windowHM": 1.1,
+     "windowSillM": 12.9,
+     "evidence": "triangular brick gable",
+     "finial": false,
+     "spike": false,
+     "apex": "none",
+     "shape": {
+      "apexXM": 42.83,
+      "apexM": 15.67,
+      "slope": 1,
+      "foot": [
+       41.15,
+       44.55
+      ],
+      "base": [
+       40.9,
+       44.8
+      ],
+      "footM": 13.97,
+      "fit": 0.88,
+      "receipt": "gable x 40.9-44.8: the strip's apex 2.4 m over the eaves at 42.83, rakes 1 m/m to feet 41.15 / 44.55 (0.71 m over the eaves), base 40.9-44.8 m, fit 0.88"
+     }
+    }
+   ],
+   "crest": [],
+   "crestMerged": [],
+   "outlines": [
+    "gable x 11.6-14.9: read point; the strip's edges stand 0.85 m over the eaves and its middle 2.43 m: plumb sides, sides out over the plateau to 11.6-15.1",
+    "gable x 11.6-15.1: the strip's apex 2.47 m over the eaves at 13.33, rakes 1.02 m/m to feet 11.55 / 15.05 (0.68 m over the eaves), base 11.3-15.3 m, fit 0.94",
+    "gable x 17.5-20.9: read point; the strip's edges stand 0.85 m over the eaves and its middle 2.4 m: plumb sides, sides out over the plateau to 17.42-21.03",
+    "gable x 17.42-21.03: the strip's apex 2.48 m over the eaves at 19.15, rakes 1 m/m to feet 17.38 / 20.98 (0.68 m over the eaves), base 17.22-21.23 m, fit 1",
+    "gable x 23.55-27.95: read point; the strip's edges stand 0.99 m over the eaves and its middle 2.39 m: plumb sides, sides out over the plateau to 23.55-28.45",
+    "gable x 23.55-28.45: the strip's apex 2.42 m over the eaves at 25.14, rakes 0.98 m/m to feet 23.3 / 26.7 (0.61 m over the eaves), base 23.25-27.15 m, fit 0.94",
+    "gable x 29.45-32.6: read point; the strip's edges stand 0.88 m over the eaves and its middle 2.35 m: plumb sides, sides out over the plateau to 29.35-32.75",
+    "gable x 29.35-32.75: the strip's apex 2.41 m over the eaves at 30.99, rakes 1 m/m to feet 29.3 / 32.8 (0.65 m over the eaves), base 29.05-33.05 m, fit 0.95",
+    "gable x 35.4-38.5: read point; the strip's edges stand 0.98 m over the eaves and its middle 2.38 m: plumb sides",
+    "gable x 35.4-38.5: the strip's apex 2.44 m over the eaves at 36.91, rakes 1 m/m to feet 35.2 / 38.95 (0.4 m over the eaves), base 34.95-39 m, fit 0.86",
+    "gable x 41.2-44.5: read point; the strip's edges stand 0.8 m over the eaves and its middle 2.3 m: plumb sides, sides out over the plateau to 40.9-44.8",
+    "gable x 40.9-44.8: the strip's apex 2.4 m over the eaves at 42.83, rakes 1 m/m to feet 41.15 / 44.55 (0.71 m over the eaves), base 40.9-44.8 m, fit 0.88"
+   ],
+   "edits": [
+    {
+     "pand": "0363100012127322",
+     "at": "houses[127322].design",
+     "value": "own design from type heije-40-56-d3",
+     "why": "a gable at gable x 11.6-15.1 m, top 15.7 m"
+    },
+    {
+     "pand": "0363100012127322",
+     "at": "houses[127322].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.68,
+       "rise": 1.8,
+       "kneeler": 0.32
+      },
+      "crownEdge": "none",
+      "crownAt": {
+       "from": 0.34,
+       "to": 0.95
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 11.6-15.1 m, top 15.7 m: stated crownAt 0.34-0.95 kept (the read's span sits inside it), kneeler 0.32 m (the strip's rake 1.02 over a 4.16 m span), shouldered: plumb 0.68 m, crest 1.8 m, a plain brick gable (no coping edge), 1 window(s) 0.8 x 1.1 m (triangular brick gable)"
+    },
+    {
+     "pand": "0363100012147904",
+     "at": "houses[147904].design",
+     "value": "own design from type heije-40-56-d3",
+     "why": "a gable at gable x 17.4-21.0 m, top 15.7 m"
+    },
+    {
+     "pand": "0363100012147904",
+     "at": "houses[147904].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.68,
+       "rise": 1.8,
+       "kneeler": 0.22
+      },
+      "crownEdge": "none",
+      "crownAt": {
+       "from": 0.23,
+       "to": 0.9
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 17.4-21.0 m, top 15.7 m: the strip's base 17.22-21.23 m, kneeler 0.22 m (the strip's rake 1 over a 4.04 m span), shouldered: plumb 0.68 m, crest 1.8 m, a plain brick gable (no coping edge), 1 window(s) 0.8 x 1.1 m (triangular brick gable)"
+    },
+    {
+     "pand": "0363100012109054",
+     "at": "houses[109054].design",
+     "value": "own design from type heije-40-56-d3",
+     "why": "a gable at gable x 23.6-28.4 m, top 15.7 m"
+    },
+    {
+     "pand": "0363100012109054",
+     "at": "houses[109054].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.61,
+       "rise": 1.81,
+       "kneeler": 0.11
+      },
+      "crownEdge": "none",
+      "crownAt": {
+       "from": 0.23,
+       "to": 0.87
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 23.6-28.4 m, top 15.7 m: the strip's base 23.25-27.15 m, kneeler 0.11 m (the strip's rake 0.98 over a 3.9 m span), shouldered: plumb 0.61 m, crest 1.81 m, a plain brick gable (no coping edge), 1 window(s) 0.8 x 1.1 m (triangular brick gable)"
+    },
+    {
+     "pand": "0363100012147847",
+     "at": "houses[147847].design",
+     "value": "own design from type heije-40-56-d3",
+     "why": "a gable at gable x 29.4-32.8 m, top 15.6 m"
+    },
+    {
+     "pand": "0363100012147847",
+     "at": "houses[147847].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.65,
+       "rise": 1.77,
+       "kneeler": 0.22
+      },
+      "crownEdge": "none",
+      "crownAt": {
+       "from": 0.2,
+       "to": 0.91
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 29.4-32.8 m, top 15.6 m: the strip's base 29.05-33.05 m, kneeler 0.22 m (the strip's rake 1 over a 3.98 m span), shouldered: plumb 0.65 m, crest 1.77 m, a plain brick gable (no coping edge), 1 window(s) 0.8 x 1.1 m (triangular brick gable)"
+    },
+    {
+     "pand": "0363100012065334",
+     "at": "houses[065334].design",
+     "value": "own design from type heije-40-56-d3",
+     "why": "a gable at gable x 35.4-38.5 m, top 15.7 m"
+    },
+    {
+     "pand": "0363100012065334",
+     "at": "houses[065334].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.4,
+       "rise": 2.04
+      },
+      "crownEdge": "none",
+      "crownAt": {
+       "from": 0.34,
+       "to": 0.95
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 35.4-38.5 m, top 15.7 m: stated crownAt 0.34-0.95 kept (the read's span sits inside it), shouldered: plumb 0.4 m, crest 2.04 m, a plain brick gable (no coping edge), 1 window(s) 0.8 x 1.1 m (triangular brick gable)"
+    },
+    {
+     "pand": "0363100012073446",
+     "at": "houses[073446].design",
+     "value": "own design from type heije-40-56-d3",
+     "why": "a gable at gable x 40.9-44.8 m, top 15.6 m"
+    },
+    {
+     "pand": "0363100012073446",
+     "at": "houses[073446].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.71,
+       "rise": 1.7,
+       "kneeler": 0.27
+      },
+      "crownEdge": "none",
+      "crownAt": {
+       "from": 0.31,
+       "to": 0.93
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 0.8,
+       "rise": 1.1,
+       "sill": 0
+      }
+     },
+     "why": "gable x 40.9-44.8 m, top 15.6 m: the strip's base 40.9-44.8 m, kneeler 0.27 m (the strip's rake 1 over a 3.94 m span), shouldered: plumb 0.71 m, crest 1.7 m, a plain brick gable (no coping edge), 1 window(s) 0.8 x 1.1 m (triangular brick gable)"
+    }
+   ],
+   "claims": [
+    {
+     "element": 0,
+     "plots": [
+      "0363100012571479"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 571479"
+    },
+    {
+     "element": 1,
+     "plots": [
+      "0363100012162489"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 162489"
+    },
+    {
+     "element": 2,
+     "plots": [
+      "0363100012127322"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 127322"
+    },
+    {
+     "element": 3,
+     "plots": [
+      "0363100012127322"
+     ],
+     "how": "written",
+     "receipt": "gable: 127322 shouldered"
+    },
+    {
+     "element": 4,
+     "plots": [
+      "0363100012147904"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 147904"
+    },
+    {
+     "element": 5,
+     "plots": [
+      "0363100012147904"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 147904"
+    },
+    {
+     "element": 6,
+     "plots": [
+      "0363100012147904"
+     ],
+     "how": "written",
+     "receipt": "gable: 147904 shouldered"
+    },
+    {
+     "element": 7,
+     "plots": [
+      "0363100012109054"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 109054"
+    },
+    {
+     "element": 8,
+     "plots": [
+      "0363100012109054",
+      "0363100012147847"
+     ],
+     "how": "written",
+     "receipt": "gable: 109054 shouldered"
+    },
+    {
+     "element": 9,
+     "plots": [
+      "0363100012109054",
+      "0363100012147847"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 109054, 147847"
+    },
+    {
+     "element": 10,
+     "plots": [
+      "0363100012147847"
+     ],
+     "how": "written",
+     "receipt": "gable: 147847 shouldered"
+    },
+    {
+     "element": 11,
+     "plots": [
+      "0363100012065334"
+     ],
+     "how": "written",
+     "receipt": "gable: 065334 shouldered"
+    },
+    {
+     "element": 12,
+     "plots": [
+      "0363100012073446"
+     ],
+     "how": "written",
+     "receipt": "gable: 073446 shouldered"
+    }
+   ],
+   "schemaLimits": [],
+   "unclaimedBumps": [
+    {
+     "pandId": "0363100012571479",
+     "x0M": 0,
+     "x1M": 5,
+     "topM": 15.35,
+     "riseM": 2.35
+    },
+    {
+     "pandId": "0363100012162489",
+     "x0M": 4.97,
+     "x1M": 8.98,
+     "topM": 19.05,
+     "riseM": 6.06
+    }
+   ],
+   "held": [
+    "roofline claim: plot 571479 bump x 0-5 m, 2.35 m over the eaves, claimed by no element",
+    "roofline claim: plot 162489 bump x 4.97-8.98 m, 6.06 m over the eaves, claimed by no element"
+   ],
+   "settles": [],
+   "calls": [
+    {
+     "stage": "roofline-read1",
+     "usage": {
+      "input": 2,
+      "cacheCreation": 9735,
+      "cacheRead": 0,
+      "output": 2499,
+      "total": 12236
+     },
+     "cached": true
+    }
+   ],
+   "tokens": 12236,
+   "sheet": "artifacts/face-e3/final/heije-40-56/heije-40-56-e3.png (face-e2-20261202 worktree; pano-view.ts --sheet, before = Round A)",
+   "verdict": "better than Round A on every plot: gables widened to the strip's base with kneelers, no white rake trim; apex within ~0.1 m of the strip; pitch close to the photo"
+  }
  },
  "designs": [
   {
@@ -2035,7 +3116,8 @@
   "author-reconcile": 22386,
   "door-read": 8186,
   "judge": 12844,
-  "judge-sample-2": 12541
+  "judge-sample-2": 12541,
+  "roofline-read1": 12236
  },
  "status": "held:self-check",
  "why": "storey-height (rule kit): plot 2 (162489): compile gate storey-height; install-audit (rule kit): the install's GLB audit refuses this compile: FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: coplanar overlap 0.8 m2 (under 2 cm 0 + 2-3 cm 0.8) > 0.5 m2 allowed for a new export; window-size (rule 3): d2: width strip/drawn 0.94 (3 plot(s)), height share strip-drawn -0.19 (16 storey reading(s)); drawn windows taller than the photo's",
