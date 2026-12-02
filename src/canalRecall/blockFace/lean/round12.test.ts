@@ -101,3 +101,22 @@ test('screenedHold: a plot read under scaffold or a construction screen holds th
   assert.match(h!, /2 200136 scaffold, 3 167149 screen/);
   assert.ok((FRONT_READ_SCHEMA.properties.plots.items.required as readonly string[]).includes('screen'), 'the read must answer it');
 });
+
+test('keepHueInFamily: a near-neutral drawn wall takes the photo hue, not its noise hue (wenslauer-1-35 dark brick drew teal)', async () => {
+  const {keepHueInFamily, designHue} = await import('./colourPatch.ts');
+  const {labOfHex} = await import('./frontRead.ts');
+  const hueOf = (hex: string) => { const l = labOfHex(hex); return (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360; };
+  const chromaOf = (hex: string) => { const l = labOfHex(hex); return Math.hypot(l[1], l[2]); };
+  // #505151 (hue ~195, C ~0.5) raised to C 9 along its own hue: the old teal
+  const photo = [0x53, 0x48, 0x38], plots = [{pandId: 'a', design: 'd3'}, {pandId: 'b', design: 'd3'}];
+  const h = designHue([{photo}, {photo}], plots, () => true, [1, 1, 1]).get('d3')!;
+  assert.ok(h > 60 && h < 90, `photo hue warm: ${h}`);
+  const fixed = keepHueInFamily('#505151', 'dark', 9, undefined, h);
+  assert.ok(Math.abs(hueOf(fixed) - h) < 3, `takes the photo hue: ${hueOf(fixed)} vs ${h}`);
+  assert.ok(Math.abs(chromaOf(fixed) - 9) < 0.8);
+  const noHue = keepHueInFamily('#505151', 'dark', 9);
+  assert.ok(chromaOf(noHue) < 2, 'no photo hue: the chroma is not raised along noise');
+  // a coloured drawn wall keeps its own hue as before
+  assert.equal(keepHueInFamily('#765343', 'red-brown', 16, undefined, 200), keepHueInFamily('#765343', 'red-brown', 16));
+  assert.equal(designHue([{photo: [80, 80, 80]}], [{pandId: 'a', design: 'd'}], () => true, [1, 1, 1]).has('d'), false, 'a grey photo wall gives no hue');
+});

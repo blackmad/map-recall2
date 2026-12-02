@@ -26,7 +26,7 @@ import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/b
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {keepInFamily, screenedHold, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
-import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {capDesignCrowns} from '../../../src/canalRecall/blockFace/lean/author.ts';
@@ -183,8 +183,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // After a measured colour patch the family keeps hue and chroma only; the lightness is the strip's (colourPatch.ts).
   // Only the designs a patch moved (round 11: a design whose ratio was beyond the clamp stays as authored).
   const patchedDesigns = new Set<string>();
-  let patchChroma = new Map<string, number>();
-  const keep = (hex: string, fam: WallFamily | undefined, design: string) => patchedDesigns.has(design) ? keepHueInFamily(hex, fam, patchChroma.get(design)) : keepInFamily(hex, fam);
+  let patchChroma = new Map<string, number>(), patchHue = new Map<string, number>();
+  const keep = (hex: string, fam: WallFamily | undefined, design: string) => patchedDesigns.has(design) ? keepHueInFamily(hex, fam, patchChroma.get(design), undefined, patchHue.get(design)) : keepInFamily(hex, fam);
   const keepFamilies = () => {
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
@@ -353,6 +353,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     for (const [d, v] of ratios) if (v !== 1) patchedDesigns.add(d);
     gains ??= whiteGains(await readRaw(ff.strip.image), ff.pixelsPerMetre);
     patchChroma = designChroma(run.walls, ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, gains);
+    patchHue = designHue(run.walls, ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, gains);
     keepFamilies();
     intent = expandToIntent(fd);
     console.log(`${face}: colour patch ${[...ratios].map(([d, r]) => `${d} x${r.toFixed(3)}`).join(', ')} (bar ${lo}-${hi})`);
