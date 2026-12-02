@@ -749,10 +749,12 @@ export function groundFrontLayout(g: NonNullable<FrontIntent['groundFront']>, wi
   return blocks;
 }
 
+/** The relieving arch over a square head (Round A): 3 cm past each jamb, rise 0.12 x span, six chords. */
+export const RELIEVING_ARCH = {outM: 0.03, rise: 0.12, segments: 6} as const;
 /** A voussoir ring over a segmental/round head: outer arc left to right, inner arc back. `from`/`to` (0..1, left to right) cut one span of it (a block). */
-function archRing(left: number, top: number, w: number, rise: number, ringM: number, from = 0, to = 1): CanalhousePoint[] {
+function archRing(left: number, top: number, w: number, rise: number, ringM: number, from = 0, to = 1, segments?: number): CanalhousePoint[] {
   const radius = w * w / (8 * rise) + rise / 2, cx = left + w / 2, cy = top - radius;
-  const start = Math.asin(clamp((top - rise - cy) / radius, -1, 1)), n = from > 0 || to < 1 ? 1 : rise < w * 0.3 ? 3 : 4;
+  const start = Math.asin(clamp((top - rise - cy) / radius, -1, 1)), n = from > 0 || to < 1 ? 1 : segments ?? (rise < w * 0.3 ? 3 : 4);
   const arc = (r: number) => Array.from({length: n + 1}, (_, i) => { const a = Math.PI - start - (Math.PI - 2 * start) * (from + (to - from) * i / n); return [round(cx + r * Math.cos(a), 4), round(cy + r * Math.sin(a), 4)] as CanalhousePoint; });
   return [...arc(radius + ringM), ...arc(radius + 0.005).reverse()];
 }
@@ -951,10 +953,14 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       : front.archRings === 'none' ? null : front.archRings === 'stone' ? 'stone' as const : front.archRings === 'band' || (front.palette?.band ?? intent.palette.band) ? 'accent' as const : 'stone' as const;
     const ringM = front.windowHead ? round((headRing?.widthCourses ?? 3) * COURSE_M + 0.005) : 0.13;
     const onHeadStorey = (id: string) => { const m = /(?:^|-)s(\d+)-b\d+(?:-m\d+)?$/.exec(id), s = m ? Number(m[1]) : -1; return !!m && (front.windowHead?.storeys ? front.windowHead.storeys.includes(s) : s > 0); };
-    // Relieving arch over a square head: springs 4 cm above the frame (`archRing.springGap`), 6 cm out past each jamb, rise
-    // 0.25 x its span (`archRing.shape: round`: a semicircle, rise half the span).
-    const relievingRise = (span: number) => headRing?.shape === 'round' ? Math.floor(span / 2 * 1000) / 1000 : round(span * 0.25);
-    const relieving = (o: CanalhouseOpening) => { const span = o.widthM + 0.12, rise = relievingRise(span); return {left: o.leftM - 0.06, top: o.bottomM + o.heightM + (headRing?.springGap ?? 0.04) + rise, w: span, rise}; };
+    // Relieving arch over a square head: springs 4 cm above the frame (`archRing.springGap`). Round A (2026-12-02, Fable
+    // critique 5; Van Mierisstraat 24-30, Lennepkade 19-43): a shallow segmental ring as wide as the opening, 3 cm past
+    // each jamb, rise RELIEVING_ARCH.rise x its span, drawn smooth (the 0.25-rise ring 6 cm out read as a stepped hat).
+    // `archRing.shape: round`: a semicircle, rise half the span, 6 cm out as before.
+    const roundRing = headRing?.shape === 'round', outM = roundRing ? 0.06 : RELIEVING_ARCH.outM;
+    const relievingRise = (span: number) => roundRing ? Math.floor(span / 2 * 1000) / 1000 : round(span * RELIEVING_ARCH.rise);
+    const relieving = (o: CanalhouseOpening) => { const span = o.widthM + 2 * outM, rise = relievingRise(span); return {left: o.leftM - outM, top: o.bottomM + o.heightM + (headRing?.springGap ?? 0.04) + rise, w: span, rise}; };
+    const ringSegments = front.windowHead?.kind === 'relieving' && !roundRing ? RELIEVING_ARCH.segments : undefined;
     const archOf = (o: CanalhouseOpening) => front.windowHead?.kind === 'relieving' ? relieving(o) : {left: o.leftM, top: o.bottomM + o.heightM, w: o.widthM, rise: o.headRiseM!};
     const ringedOpenings = () => elevation.openings.value.filter(o => !o.id.includes('shop') && (front.windowHead?.kind === 'relieving' ? o.kind === 'window' && onHeadStorey(o.id) : o.head === 'segmental' && !!o.headRiseM && !(front.doorArch && o.id === 'door')));
     // `style: springers` draws no ring (the springer blocks are dressings, below). A `doorArch` portiek is laid in the wall brick: no ring.
@@ -964,7 +970,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         const a = archOf(o);
         // Blocks: nine equal voussoir spans, the even ones in stone (five blocks, the middle one at the crown).
         if (headRing?.style === 'blocks') return [0, 2, 4, 6, 8].map(k => ({id: `arch-${o.id}-${k}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM, k / 9, (k + 1) / 9), depthM: 0.03, fill: ringSurface}));
-        return [{id: `arch-${o.id}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM), depthM: 0.03, fill: ringSurface}];
+        return [{id: `arch-${o.id}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM, 0, 1, ringSegments), depthM: 0.03, fill: ringSurface}];
       });
       if (rings.length) elevation.ornaments = seen(rings);
     }

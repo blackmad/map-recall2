@@ -29,3 +29,21 @@ test('1b frame read: a white frame beside the reveal shadow reads light; a dark 
   assert.equal(fd.designs[1].design.palette.frame, '#202020', 'a stated dark frame stays');
   assert.equal(settleFrameColours(fd, [{design: 'b', front: 0, windows: [dark, null, null, null, {frame: [230, 230, 230], cls: 'light'}]}]).length, 0, 'too few agreeing');
 });
+
+test('3 arch rings: a relieving ring is shallow (rise 0.12 x span), 3 cm past the jambs; a band ring with no stated band is read; a ring blocked by lintel courses is read, not drawn', async () => {
+  const {RELIEVING_ARCH} = await import('../../buildingRecipe/fit.ts');
+  assert.deepEqual({...RELIEVING_ARCH}, {outM: 0.03, rise: 0.12, segments: 6});
+  const {settleArchTones} = await import('./archTone.ts');
+  type R = [number, number, number];
+  const w = {ring: [200, 150, 110] as R, wall: [120, 80, 60] as R};
+  const mk = (bands?: string) => ({designs: [{id: 'd', design: {fronts: [{bands, windowHead: {kind: 'relieving', tympanum: 'dark', archRing: {colour: 'band'}}}], palette: {}}}], plots: []}) as any;
+  const a = mk();
+  assert.equal(settleArchTones(a, [{design: 'd', front: 0, windows: [w, w, w, w]}])[0].mode, 'band');
+  assert.equal(a.designs[0].design.palette.band, '#c8966e');
+  const b = mk('lintel');
+  assert.equal(settleArchTones(b, [{design: 'd', front: 0, windows: [w, w, w, w]}])[0].mode, 'read-not-drawn');
+  assert.equal(b.designs[0].design.palette.band, undefined, 'the lintel courses keep their stone');
+  const t = mk(); const tw = {...w, tymp: [121, 81, 61] as R};
+  settleArchTones(t, [{design: 'd', front: 0, windows: [tw, tw, tw, tw]}]);
+  assert.equal(t.designs[0].design.fronts[0].windowHead.tympanum, undefined, 'a tympanum that reads as the wall is dropped');
+});

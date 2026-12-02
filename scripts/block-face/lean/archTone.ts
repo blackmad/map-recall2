@@ -20,7 +20,7 @@ export function archToneReads(raw: Raw, a: {plots: {pandId: string; px: [number,
     const i = a.plots.findIndex(p => p.pandId === w.pandId), plot = a.fd.plots[i];
     if (i < 0 || !w.strip || !plot) return;
     const f = a.resolved[i]?.fronts?.[w.front] as any, wh = f?.windowHead;
-    if (wh?.kind !== 'relieving' || wh.archRing?.colour !== 'wall') return;
+    if (wh?.kind !== 'relieving' || (wh.archRing?.colour !== 'wall' && wh.archRing?.colour !== 'band')) return;
     const t0 = Math.max(0, (a.fc[i]?.fronts?.[w.front]?.t0 ?? 0) + 0.05), px0 = a.plots[i].px[0];
     const at = (xM: number, yM: number): Rgb | null => {
       const x = Math.round(px0 + (t0 + xM) * a.ppm), y = Math.round((H - yM) * a.ppm);
