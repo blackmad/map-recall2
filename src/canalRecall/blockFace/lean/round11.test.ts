@@ -6,6 +6,9 @@
  *   node --import tsx --test src/canalRecall/blockFace/lean/round11.test.ts
  */
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import type {AuthorAnswer} from './author.ts';
 import {FRONT_READ_SYSTEM, type FrontReadFields} from './frontRead.ts';
@@ -39,4 +42,13 @@ test('the kit accepts the plumb block the glossary names (neck 0.8, shoulders 0.
     palette: {brick: '#7b5645', frame: 'white', door: '#9a5a2a'}, roof: {material: 'slate'},
     fronts: [{id: 'front0', street: 'Frans van Mierisstraat', storeys: 5, bays: 3, cornice: 'bracketed', doorBay: 0, basement: 'none', windows: 'sash', hoist: false, ...BLOCK}]};
   assert.doesNotThrow(() => validateIntent(intent as never));
+});
+
+test('a stoop under a door against the party wall stays on the front: ruysdael-41-57 compiles (570892 refused "Invalid measured entrance")', async () => {
+  // A computed specifier: the lint program covers src/ only (scripts/ carry their own type debts).
+  const compileModule = '../../../../scripts/block-face/compile.ts';
+  const {compileFace} = await import(compileModule) as {compileFace: (face: string, o: {intent: unknown; outDir: string}) => Promise<unknown>};
+  const intent = JSON.parse(fs.readFileSync('src/canalRecall/blockFace/lean/fixtures/ruysdael-41-57-r11.json', 'utf8'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'r11-stoop-'));
+  try { await assert.doesNotReject(compileFace('ruysdael-41-57', {intent, outDir: out})); } finally { fs.rmSync(out, {recursive: true, force: true}); }
 });
