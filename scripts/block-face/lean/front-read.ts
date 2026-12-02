@@ -98,5 +98,7 @@ if (process.argv[1]?.endsWith('lean/front-read.ts')) {
   const r = await frontRead(ff, {model: arg('model'), ledgerFace: arg('ledger-face')});
   if (!r.answer) throw Error(r.error);
   for (const c of await applyFrontRead(ff, r.answer)) console.log(JSON.stringify(c));
+  const {screenedHold} = await import('../../../src/canalRecall/blockFace/lean/frontRead.ts');
+  console.log(`screen ${r.answer.plots.map(p => `${p.n}:${p.screen ?? '-'}`).join(' ')}; hold: ${screenedHold(r.answer.plots, ff.plots.map(p => p.pandId)) ?? 'none'}`);
   console.log(`tokens ${r.usage.total}${r.cached ? ' (cached)' : ''}`);
 }

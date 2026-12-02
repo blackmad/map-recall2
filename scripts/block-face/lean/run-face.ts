@@ -25,7 +25,7 @@ import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.
 import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
-import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {keepInFamily, screenedHold, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
@@ -125,6 +125,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const changes = await applyFrontRead(ff, fr.answer);
       state.stages.frontRead = {plots: changes, notes: fr.answer.plots.map(p => `${p.n}: ${p.note}`)};
       console.log(`${face}: front read ${changes.map(c => `${c.n} ${c.family} eaves ${c.eaves[0]}->${c.eaves[1]} wall ${c.wall[0]}->${c.wall[1]}`).join('; ')}`);
+      // Round 12: a plot under scaffold or a construction screen holds the face before the author (frontRead.ts screenedHold).
+      const screened = screenedHold(fr.answer.plots, ff.plots.map(p => p.pandId));
+      if (screened) return stop('held:strip', screened);
     } else state.stages.frontRead = {error: fr.error};
   }
   // 1c. Round 4 (white.ts): the cornice band on each plot under the cornice line now in use (after the front read).

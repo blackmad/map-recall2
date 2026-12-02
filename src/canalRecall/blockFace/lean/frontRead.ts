@@ -83,6 +83,9 @@ export const READ_STEP_CAPS = ['point', 'flat', 'none'] as const;
 export const READ_HEADS = ['flat', 'relieving', 'segmental', 'round', 'unsure'] as const;
 export const READ_GROUNDS = ['house', 'shop-window', 'unsure'] as const;
 export const READ_ERKERS = ['none', 'white', 'brick', 'unsure'] as const;
+/** Round 12: what covers the front in the photo. scaffold (a scaffold, with or without sheeting) or screen (a construction
+ * screen, hoarding or printed wrap over the front): the author would draw the wrap (ruysdael-59-99's sheeted plot). */
+export const READ_SCREENS = ['none', 'scaffold', 'screen'] as const;
 export interface FrontReadFields {
   gable: typeof READ_GABLES[number]; stepCap: typeof READ_STEP_CAPS[number]; windowHead: typeof READ_HEADS[number];
   ground: typeof READ_GROUNDS[number]; erker: typeof READ_ERKERS[number]; cols: number; wideCols: number; colsSure: boolean;
@@ -93,15 +96,26 @@ export function readFields(r: FrontReadPlot): FrontReadFields | undefined {
   // 'mixed' was an option of the first round-5 read (every ruysch plot answered it); it is no head kind.
   return {gable: r.gable, stepCap: r.stepCap ?? 'none', windowHead: (r.windowHead as string) === 'mixed' ? 'unsure' : r.windowHead, ground: r.ground, erker: r.erker ?? 'unsure', cols: r.cols ?? 0, wideCols: r.wideCols ?? 0, colsSure: !!r.colsSure && (r.cols ?? 0) > 0};
 }
-export interface FrontReadPlot extends Partial<FrontReadFields> { n: number; family: WallFamily; corniceM: number; gableOverFullWidth: boolean; note: string }
+export interface FrontReadPlot extends Partial<FrontReadFields> { n: number; family: WallFamily; corniceM: number; gableOverFullWidth: boolean; note: string; screen?: typeof READ_SCREENS[number] }
+
+/**
+ * Round 12 candidate screening: a face with a plot read under scaffold or a construction screen is held after the front
+ * read (~12k tokens), before the author (~200k): the photo shows the wrap, not the front. Answers cached before round 12
+ * carry no `screen` and never hold.
+ */
+export function screenedHold(plots: readonly FrontReadPlot[], pandIds: readonly string[]): string | null {
+  const hit = plots.filter(p => p.screen === 'scaffold' || p.screen === 'screen');
+  if (!hit.length) return null;
+  return `${hit.length} of ${pandIds.length} plot(s) under scaffold or a construction screen in the photo: ${hit.map(p => `${p.n} ${(pandIds[p.n - 1] ?? '?').slice(-6)} ${p.screen}`).join(', ')}`;
+}
 export interface FrontReadAnswer { plots: FrontReadPlot[] }
 
 export const FRONT_READ_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['plots'],
-  properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note', 'gable', 'stepCap', 'windowHead', 'ground', 'erker', 'cols', 'wideCols', 'colsSure'],
+  properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note', 'gable', 'stepCap', 'windowHead', 'ground', 'erker', 'cols', 'wideCols', 'colsSure', 'screen'],
     properties: {n: {type: 'integer'}, family: {type: 'string', enum: [...WALL_FAMILIES]}, corniceM: {type: 'number'}, gableOverFullWidth: {type: 'boolean'}, note: {type: 'string'},
       gable: {type: 'string', enum: [...READ_GABLES]}, stepCap: {type: 'string', enum: [...READ_STEP_CAPS]}, windowHead: {type: 'string', enum: [...READ_HEADS]},
-      ground: {type: 'string', enum: [...READ_GROUNDS]}, erker: {type: 'string', enum: [...READ_ERKERS]}, cols: {type: 'integer'}, wideCols: {type: 'integer'}, colsSure: {type: 'boolean'}}}}},
+      ground: {type: 'string', enum: [...READ_GROUNDS]}, erker: {type: 'string', enum: [...READ_ERKERS]}, cols: {type: 'integer'}, wideCols: {type: 'integer'}, colsSure: {type: 'boolean'}, screen: {type: 'string', enum: [...READ_SCREENS]}}}}},
 } as const;
 
 export const FRONT_READ_SYSTEM = `You read a few facts per house front off a rectified Amsterdam street photo with a height ruler drawn on it. You never guess colours as numbers and never describe anything else.
@@ -114,12 +128,13 @@ export const FRONT_READ_SYSTEM = `You read a few facts per house front off a rec
    ground: house (a front door and ordinary windows) or shop-window (large display glazing, a shop pui, whatever is behind it now); unsure.
    erker: a projecting bay window on the upper storeys: none, white (painted or stucco), brick; unsure.
    cols: the separate window openings on a typical upper storey (a wide window of two lights side by side counts once); wideCols: how many of those are wide; colsSure: false when trees, balconies or the crop make the count doubtful.
+   screen: what covers the front: none (the front itself is seen, trees and parked vans included), scaffold (a scaffold stands in front of it, sheeted or not), screen (a construction screen, hoarding or printed wrap hides the front).
 Answer only with JSON matching the schema.`;
 
 export function frontReadPrompt(a: {street: string; plots: number; images: string[]}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right on the labels over the photo.
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-The cyan ruler lines are every 0.5 m, labelled in metres above the street at both edges of each image. For every plot give family, corniceM, gableOverFullWidth, gable, stepCap, windowHead, ground, erker, cols, wideCols, colsSure and a short note (what the cornice is: a stucco cornice, a gutter, a parapet; or why the read is uncertain).`;
+The cyan ruler lines are every 0.5 m, labelled in metres above the street at both edges of each image. For every plot give family, corniceM, gableOverFullWidth, gable, stepCap, windowHead, ground, erker, cols, wideCols, colsSure, screen and a short note (what the cornice is: a stucco cornice, a gutter, a parapet; or why the read is uncertain).`;
 }
 
 /** How far a cornice read may sit from the skyline / 3DBAG before it is refused (a misread line, not a front). */

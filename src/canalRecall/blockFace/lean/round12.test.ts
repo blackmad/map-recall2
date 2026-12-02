@@ -89,3 +89,15 @@ test('colour gate: a reading the patch distrusted (outside the trust band) does 
   assert.equal(all.checks.filter(c => c.id === 'colour').length, 0);
   assert.match(all.unread[0].detail!, /beyond the colour patch's trust band/);
 });
+
+test('screenedHold: a plot read under scaffold or a construction screen holds the face before the author (ruysdael-59-99)', async () => {
+  const {screenedHold, FRONT_READ_SCHEMA} = await import('./frontRead.ts');
+  const ids = ['a00146977', 'a00200136', 'a00167149', 'a00167274'];
+  const read = (n: number, screen?: 'none' | 'scaffold' | 'screen'): any => ({n, family: 'red-brown', corniceM: 14, gableOverFullWidth: false, note: '', screen});
+  assert.equal(screenedHold([read(1, 'none'), read(2, 'none')], ids), null);
+  assert.equal(screenedHold([read(1), read(2)], ids), null, 'an answer cached before round 12 has no screen: never held');
+  const h = screenedHold([read(1, 'none'), read(2, 'scaffold'), read(3, 'screen'), read(4, 'none')], ids);
+  assert.match(h!, /^2 of 4 plot\(s\) under scaffold or a construction screen/);
+  assert.match(h!, /2 200136 scaffold, 3 167149 screen/);
+  assert.ok((FRONT_READ_SCHEMA.properties.plots.items.required as readonly string[]).includes('screen'), 'the read must answer it');
+});
