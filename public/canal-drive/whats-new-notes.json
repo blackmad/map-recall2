@@ -3,6 +3,32 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "Lighter window glass on ordinary rows",
+      "text": "Windows on the city's ordinary houses were a dark navy that read darker than the brick around them, while the street photos show panes lighter than their wall on four fronts in five (1,921 fronts measured across the canal belt, Jordaan, De Pijp, Oud-West and West). The glass is now a cool grey set by its wall: lighter than dark brick, a little under a pale front. Block faces with measured glass are unchanged.",
+      "where": [
+        4.89371,
+        52.35392
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-lighter-window-glass.jpg",
+          "alt": "A Ceintuurbaan row, before and after",
+          "caption": "Before | after: navy panes become the grey of the photos.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.05,
+              0.05,
+              0.9,
+              0.6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "The Homo sapiens colonnade on Max Euweplein",
       "text": "The columned gateway from Leidseplein into Max Euweplein now stands on Kleine-Gartmanplantsoen: seven columns and a frieze reading HOMO SAPIENS NON URINAT IN VENTUM, mock Latin for 'a wise man does not piss into the wind'. Behind the right-hand columns, De Balie's side is no longer blank brick: its white plastered wall and the brick wing with two rows of arched windows show through, as in the street photos.",
       "where": [

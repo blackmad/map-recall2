@@ -4,6 +4,7 @@
 //
 // User shots (map-recall2-screenshots engine/2026-11-06-user-shots/): S2 Da Costakade "windows and trim look fuzzy",
 // S3 the 1962 Weesperstraat slab "moving stripes over its window grid while the camera moves".
+import { cityGlassGlsl, glassStops } from './cityGlass.ts';
 
 /**
  * `?cellDebug=rho`: paint the facade tier's texels-per-pixel (and its far blend) as flat classes, for the histogram.
@@ -261,13 +262,16 @@ export function barFade(width: number, fw: number, from: number, to: number): nu
   return t * t * (3 - 2 * t);
 }
 
-/** The painter's glazing gradient (bayTextures.ts windowAt, photo look): stops at 0, 0.55, 1 down the opening. */
-export const GLASS_STOPS = ['#6f8796', '#2f4350', '#1d2a33'] as const;
+/**
+ * The painter's glazing gradient (bayTextures.ts windowAt, photo look): stops at 0, 0.55, 1 down the opening. The
+ * measured city glass since 2026-12-02 (look/cityGlass.ts); `?cityGlass=0` the old navy.
+ */
+export const GLASS_STOPS = glassStops();
 
 const hexV3 = (hex: string) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
 
 /**
- * GLSL (CITY_WINDOW_SDF): `windowSdf(uv, layer, c, m)` redraws the frame, glass and muntins of the layer's windows
+ * GLSL (CITY_WINDOW_SDF): `windowSdf(uv, layer, weight, glassGain, c, m)` redraws the frame, glass and muntins of the layer's windows
  * (look/windowTable.ts) over the painted sample `c`/`m`, box-filtered by the pixel's footprint per axis, so an edge is
  * exactly as wide on screen as the pixels it covers at any distance: no bilinear softening when magnified, no mip
  * blur when minified, and thin bars average to their area instead of aliasing. Everything outside the openings (wall,
@@ -310,7 +314,9 @@ float wsBarV(vec2 p, vec2 fw, float y0, float y1, float xc, float hw) { return w
 // Band mode: a bar's weight as its width on screen (2 hw / fw across it) falls through the bar fade, and its area share
 // of the span it crosses (what the glass takes over as it fades).
 float wsBarFade(float hw, float fwAcross) { return windowSdfShape.z <= 0.0 ? 1.0 : smoothstep(windowSdfShape.y, windowSdfShape.z, 2.0 * hw / max(fwAcross, 1e-4)); }
-void windowSdf(vec2 uv, float layer, float weight, inout vec3 c, inout vec2 m) {
+${cityGlassGlsl()}
+// glassGain: the glass gradient's scale for this wall (the measured city-glass rule, wsGlassGain of the drawn wall albedo).
+void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c, inout vec2 m) {
   weight *= windowSdfMix;
   if (weight <= 0.0) return;
   int row = int(layer + 0.5);
@@ -391,6 +397,7 @@ void windowSdf(vec2 uv, float layer, float weight, inout vec3 c, inout vec2 m) {
     vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
     float lum = (gc.r + gc.g + gc.b) / 3.0;
     if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
+    gc = min(gc * glassGain, vec3(1.0));
     if (band) {
       // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
       vec3 gm = mix(gc, frame.rgb, clamp(barMean, 0.0, 1.0));

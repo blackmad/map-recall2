@@ -657,7 +657,7 @@ if (vGrid > 0.5) cityWindowGrid(vFacUv / vSlot.x, cityC, cityM);
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
 #ifdef CITY_WINDOW_SDF
-windowSdf(cityUv, vLayer, 1.0 - cellFar, cityC, cityM);
+windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslFloat(CITY_LIT_LEVEL * PHOTO_WALL_CELL_MEAN / 255)})), cityC, cityM);
 #endif
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
