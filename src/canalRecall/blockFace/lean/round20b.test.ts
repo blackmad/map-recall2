@@ -160,3 +160,15 @@ test('crown halves (mieris-32-50 plots 5-6): two gables standing on one party wa
   m.designs[1].design.fronts[0] = {gable: 'point', crownAt: {from: 0, to: 0.38}, crownRise: 0.8};
   assert.equal(settleCrownHalves(m)[0].drawn, false, 'a mirrored type plot is read, not drawn');
 });
+
+test('Round A glass read: a front without glassTone takes the strip glass with evidence; a stated one stays', async () => {
+  const {settleGlassTones} = await import('./glassRead.ts');
+  const fd = {designs: [{id: 'a', design: {fronts: [{}]}}, {id: 'b', design: {fronts: [{glassTone: {colour: '#c8d2d8', evidence: 'net curtains'}}]}}, {id: 't', type: {body: {}}}], plots: []} as any;
+  const g = (design: string, samples = 500, windows = 6) => ({design, front: 0, glass: [0x81, 0x87, 0x7b] as [number, number, number], wall: [0x5e, 0x53, 0x44] as [number, number, number], samples, windows});
+  const out = settleGlassTones(fd, [g('a'), g('b'), g('t'), g('t', 50)]);
+  assert.deepEqual(out.map(x => x.design), ['a', 't']);
+  assert.equal(fd.designs[0].design.fronts[0].glassTone.colour, '#81877b');
+  assert.match(fd.designs[0].design.fronts[0].glassTone.evidence, /luminance 133 against the wall's 84/);
+  assert.equal(fd.designs[1].design.fronts[0].glassTone.colour, '#c8d2d8');
+  assert.equal(fd.designs[2].type.body.glassTone.colour, '#81877b');
+});

@@ -56,6 +56,8 @@ import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRai
 import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
+import {glassReads} from './glassRead.ts';
+import {settleGlassTones} from '../../../src/canalRecall/blockFace/lean/glassRead.ts';
 import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {doorRead} from './door-read.ts';
@@ -317,6 +319,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const archTones = settleArchTones(fd, archToneReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
         fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd, resolved: houseIntents(intent)}));
       if (archTones.length) state.stages.archTone = archTones;
+      // Round A (glassRead.ts): a design front without a glassTone takes the strip's glass (lighter than the wall in 37 of 44).
+      const glasses = settleGlassTones(fd, glassReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd}));
+      if (glasses.length) state.stages.glassRead = glasses;
       for (const x of archTones.filter(y => y.mode === 'read-not-drawn')) schemaLimits.push({component: 'windowHead', what: `${x.design}: ${x.receipt}`});
       // Round 20 (doorRead.ts, David on mieris-14-22): the house door read off the strip (span, leaves, panels, glazing,
       // fanlight, arch) and settled per design as `doorLeaf`.
@@ -345,7 +351,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || glasses.length > 0 || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
