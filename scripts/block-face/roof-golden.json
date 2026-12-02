@@ -6942,31 +6942,31 @@
   },
   "schuyt-18-34": {
    "157345": {
-    "hash": "156dc1d19e4e88e1",
+    "hash": "6ff4678c503952f0",
     "class": "front"
    },
    "158893": {
-    "hash": "ecc6ad9c73214aaf",
+    "hash": "5d172741ac735e8e",
     "class": "front"
    },
    "160258": {
-    "hash": "4b5661944a84954b",
+    "hash": "85ce34a3b77235bf",
     "class": "front"
    },
    "166878": {
-    "hash": "b5238ed9cd3e0b8f",
+    "hash": "40d406483c1851ce",
     "class": "front"
    },
    "235947": {
-    "hash": "fde77d321f0732b1",
+    "hash": "99b86b8c7f5de9c3",
     "class": "front"
    },
    "236596": {
-    "hash": "6ce88639ac28ceaf",
+    "hash": "c0bd7284bb7add22",
     "class": "front"
    },
    "237370": {
-    "hash": "a1fe7065f354f441",
+    "hash": "e8f82af912f0c2cb",
     "class": "front"
    }
   },
@@ -7149,6 +7149,142 @@
    },
    "162312": {
     "hash": "5cad5c0dd1131791",
+    "class": "front"
+   }
+  },
+  "hals-69-79": {
+   "152922": {
+    "hash": "0408dd8e8da92167",
+    "class": "front"
+   },
+   "159685": {
+    "hash": "4bdab846d611f7b4",
+    "class": "front"
+   },
+   "160676": {
+    "hash": "69d5540a40d1f799",
+    "class": "front"
+   },
+   "161600": {
+    "hash": "6f940ba4dcabb8f4",
+    "class": "front"
+   },
+   "164121": {
+    "hash": "b320ffad706cf458",
+    "class": "front"
+   },
+   "164316": {
+    "hash": "c9e46ab922e5f6b8",
+    "class": "front"
+   },
+   "166205": {
+    "hash": "04659be16c48959f",
+    "class": "front"
+   }
+  },
+  "ruysch-307-393": {
+   "155605": {
+    "hash": "cd7fa80aecc81334",
+    "class": "front"
+   },
+   "155674": {
+    "hash": "45cb5cfe3c7ece61",
+    "class": "front"
+   },
+   "156748": {
+    "hash": "e990c9fea976bb05",
+    "class": "front"
+   },
+   "157939": {
+    "hash": "00cc992487b8347e",
+    "class": "front"
+   },
+   "159606": {
+    "hash": "91f43593ee4c7322",
+    "class": "front"
+   },
+   "159831": {
+    "hash": "538c94fe0aa2d679",
+    "class": "front"
+   },
+   "161684": {
+    "hash": "1954896fff15c616",
+    "class": "front"
+   },
+   "162696": {
+    "hash": "8be7906202f9fd8b",
+    "class": "front"
+   },
+   "162898": {
+    "hash": "e74cd4ee3b1c4d01",
+    "class": "front"
+   },
+   "163888": {
+    "hash": "05d263fc5b33ff55",
+    "class": "front"
+   },
+   "236020": {
+    "hash": "733e3ec1b6c3bab8",
+    "class": "front"
+   }
+  },
+  "helmers-2-10": {
+   "153762": {
+    "hash": "89a017f030c61cde",
+    "class": "front"
+   },
+   "157419": {
+    "hash": "125dcf7507af407f",
+    "class": "front"
+   },
+   "158498": {
+    "hash": "bd2905c7fb56aeda",
+    "class": "front"
+   },
+   "164710": {
+    "hash": "a2fab4d7d9487351",
+    "class": "front"
+   },
+   "236011": {
+    "hash": "db4d51167c189027",
+    "class": "front"
+   }
+  },
+  "lennepkade-1-17": {
+   "152833": {
+    "hash": "fec5a76d418d74d1",
+    "class": "front"
+   },
+   "156086": {
+    "hash": "a6092aff12ac93a4",
+    "class": "front"
+   },
+   "157474": {
+    "hash": "bead9e891514a6ab",
+    "class": "front"
+   },
+   "158679": {
+    "hash": "14b594475376f7e7",
+    "class": "front"
+   },
+   "161673": {
+    "hash": "05d88e0e3d041417",
+    "class": "front"
+   },
+   "163172": {
+    "hash": "fcce47a0ba2619fc",
+    "class": "front"
+   },
+   "165613": {
+    "hash": "6f11f033a897fe50",
+    "class": "front"
+   },
+   "236045": {
+    "hash": "db4763a3344ab418",
+    "class": "front"
+   },
+   "236701": {
+    "hash": "df861d538e9168b4",
     "class": "front"
    }
   }
@@ -7481,6 +7617,10 @@
   "schuyt-8-16": "4a62c67205ea1d71",
   "helmers-79-97": "64a9c037a2e34861",
   "blasius-74-110": "93658b81af8756fe",
-  "ruysdaelkade-3-13": "8aa8f9a3608501ee"
+  "ruysdaelkade-3-13": "8aa8f9a3608501ee",
+  "hals-69-79": "f0d6aba03ca8db49",
+  "ruysch-307-393": "d0fff5b754c55e41",
+  "helmers-2-10": "c2a02376d7770b25",
+  "lennepkade-1-17": "ab425ca3a7898cd4"
  }
 }

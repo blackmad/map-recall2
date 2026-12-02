@@ -1,0 +1,894 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "hals-69-79",
+ "chunks": [
+  {
+   "seq": 216,
+   "entry": {
+    "id": "chunk-face-hals-69-79",
+    "category": "street-survey",
+    "name": "face-hals-69-79",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hals-69-79.glb?asset=495c45578fc1f40e",
+    "sha256": "495c45578fc1f40e340cf6e092030a52d305f7be609fd503a83f624f64ccabd8",
+    "bytes": 262168,
+    "triangles": 10506,
+    "primitives": 22,
+    "instance": {
+     "anchor": [
+      4.888652285915846,
+      52.355457249004225
+     ],
+     "northOffsetDegrees": 95.8815,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -14.633,
+      0,
+      -13.659
+     ],
+     "max": [
+      15.362,
+      17.862,
+      0.637
+     ]
+    },
+    "height": 17.862,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012152922",
+     "NL.IMBAG.Pand.0363100012161600",
+     "NL.IMBAG.Pand.0363100012159685",
+     "NL.IMBAG.Pand.0363100012164316",
+     "NL.IMBAG.Pand.0363100012160676",
+     "NL.IMBAG.Pand.0363100012164121",
+     "NL.IMBAG.Pand.0363100012166205"
+    ],
+    "replaces": [
+     "ordinary-0363100012152922",
+     "ordinary-0363100012161600",
+     "ordinary-0363100012159685",
+     "ordinary-0363100012164316",
+     "ordinary-0363100012160676",
+     "ordinary-0363100012164121",
+     "ordinary-0363100012166205"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8887911,
+         52.3555806
+        ],
+        [
+         4.8886742,
+         52.3555881
+        ],
+        [
+         4.888667,
+         52.3555461
+        ],
+        [
+         4.8888232,
+         52.3555361
+        ],
+        [
+         4.8888286,
+         52.3555645
+        ],
+        [
+         4.8887881,
+         52.3555672
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8888566,
+         52.355534
+        ],
+        [
+         4.888667,
+         52.3555461
+        ],
+        [
+         4.8886616,
+         52.3555135
+        ],
+        [
+         4.8888515,
+         52.3555012
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8888973,
+         52.3554985
+        ],
+        [
+         4.8888515,
+         52.3555012
+        ],
+        [
+         4.8886616,
+         52.3555135
+        ],
+        [
+         4.8886554,
+         52.3554755
+        ],
+        [
+         4.8886643,
+         52.3554749
+        ],
+        [
+         4.8888458,
+         52.355464
+        ],
+        [
+         4.8888486,
+         52.3554808
+        ],
+        [
+         4.8888941,
+         52.3554779
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8888458,
+         52.355464
+        ],
+        [
+         4.8886643,
+         52.3554749
+        ],
+        [
+         4.8886554,
+         52.3554755
+        ],
+        [
+         4.8886499,
+         52.3554422
+        ],
+        [
+         4.8888404,
+         52.3554306
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8888404,
+         52.3554306
+        ],
+        [
+         4.8886499,
+         52.3554422
+        ],
+        [
+         4.8886438,
+         52.355405
+        ],
+        [
+         4.888653,
+         52.3554046
+        ],
+        [
+         4.8888342,
+         52.3553928
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8888342,
+         52.3553928
+        ],
+        [
+         4.888653,
+         52.3554046
+        ],
+        [
+         4.8886438,
+         52.355405
+        ],
+        [
+         4.8886437,
+         52.3554044
+        ],
+        [
+         4.8886428,
+         52.3554044
+        ],
+        [
+         4.8886422,
+         52.3554023
+        ],
+        [
+         4.8886431,
+         52.3554023
+        ],
+        [
+         4.8886418,
+         52.3553946
+        ],
+        [
+         4.8886412,
+         52.3553947
+        ],
+        [
+         4.8886409,
+         52.3553922
+        ],
+        [
+         4.8886414,
+         52.355392
+        ],
+        [
+         4.8886393,
+         52.3553758
+        ],
+        [
+         4.8886385,
+         52.3553758
+        ],
+        [
+         4.888638,
+         52.3553736
+        ],
+        [
+         4.8886386,
+         52.3553736
+        ],
+        [
+         4.8886377,
+         52.3553656
+        ],
+        [
+         4.8886369,
+         52.3553655
+        ],
+        [
+         4.8886367,
+         52.3553644
+        ],
+        [
+         4.8887663,
+         52.3553567
+        ],
+        [
+         4.8887667,
+         52.3553592
+        ],
+        [
+         4.8887842,
+         52.355358
+        ],
+        [
+         4.8887883,
+         52.3553767
+        ],
+        [
+         4.8888311,
+         52.355374
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8887663,
+         52.3553567
+        ],
+        [
+         4.8886367,
+         52.3553644
+        ],
+        [
+         4.8886361,
+         52.3553612
+        ],
+        [
+         4.8886373,
+         52.3553612
+        ],
+        [
+         4.888631,
+         52.3553215
+        ],
+        [
+         4.8886295,
+         52.3553216
+        ],
+        [
+         4.888629,
+         52.3553199
+        ],
+        [
+         4.8887218,
+         52.3553141
+        ],
+        [
+         4.8887234,
+         52.3553239
+        ],
+        [
+         4.8887608,
+         52.3553211
+        ],
+        [
+         4.8887617,
+         52.3553302
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "hals-152922",
+      "pandId": "0363100012152922",
+      "buildingId": "NL.IMBAG.Pand.0363100012152922",
+      "address": "Frans Halsstraat 69",
+      "frontage": {
+       "x0": -14.633,
+       "x1": -9.936,
+       "widthM": 4.697
+      },
+      "bounds": {
+       "min": [
+        -14.633,
+        0,
+        -10.757
+       ],
+       "max": [
+        -9.923,
+        17.862,
+        0.62
+       ]
+      },
+      "triangles": 1537,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 111
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 304
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 880
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "hals-161600",
+      "pandId": "0363100012161600",
+      "buildingId": "NL.IMBAG.Pand.0363100012161600",
+      "address": "Frans Halsstraat 71",
+      "frontage": {
+       "x0": -9.936,
+       "x1": -6.292,
+       "widthM": 3.644
+      },
+      "bounds": {
+       "min": [
+        -9.936,
+        0,
+        -13.023
+       ],
+       "max": [
+        -6.256,
+        17.112,
+        0.62
+       ]
+      },
+      "triangles": 1314,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 77
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 304,
+        "triangleCount": 268
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 880,
+        "triangleCount": 756
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 136,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 11,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 13,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "hals-159685",
+      "pandId": "0363100012159685",
+      "buildingId": "NL.IMBAG.Pand.0363100012159685",
+      "address": "Frans Halsstraat 73",
+      "frontage": {
+       "x0": -6.292,
+       "x1": -2.043,
+       "widthM": 4.248
+      },
+      "bounds": {
+       "min": [
+        -6.292,
+        0,
+        -13.659
+       ],
+       "max": [
+        -2.034,
+        17.112,
+        0.61
+       ]
+      },
+      "triangles": 1287,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 77,
+        "triangleCount": 85
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 572,
+        "triangleCount": 268
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 1636,
+        "triangleCount": 724
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 252,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 25,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 4,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 18,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "hals-164316",
+      "pandId": "0363100012164316",
+      "buildingId": "NL.IMBAG.Pand.0363100012164316",
+      "address": "Frans Halsstraat 75",
+      "frontage": {
+       "x0": -2.043,
+       "x1": 1.679,
+       "widthM": 3.722
+      },
+      "bounds": {
+       "min": [
+        -2.103,
+        0,
+        -13.085
+       ],
+       "max": [
+        1.681,
+        17.112,
+        0.599
+       ]
+      },
+      "triangles": 1316,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 162,
+        "triangleCount": 77
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 840,
+        "triangleCount": 268
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 2360,
+        "triangleCount": 756
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 360,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 41,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 7,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 23,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "hals-160676",
+      "pandId": "0363100012160676",
+      "buildingId": "NL.IMBAG.Pand.0363100012160676",
+      "address": "Frans Halsstraat 77",
+      "frontage": {
+       "x0": 1.679,
+       "x1": 5.838,
+       "widthM": 4.159
+      },
+      "bounds": {
+       "min": [
+        1.631,
+        0,
+        -13.101
+       ],
+       "max": [
+        5.862,
+        17.122,
+        0.637
+       ]
+      },
+      "triangles": 1387,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 90,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 239,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 1108,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 3116,
+        "triangleCount": 756
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 476,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 54,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 9,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 29,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "hals-164121",
+      "pandId": "0363100012164121",
+      "buildingId": "NL.IMBAG.Pand.0363100012164121",
+      "address": "Frans Halsstraat 77A",
+      "frontage": {
+       "x0": 5.838,
+       "x1": 10.389,
+       "widthM": 4.551
+      },
+      "bounds": {
+       "min": [
+        5.823,
+        0,
+        -13.069
+       ],
+       "max": [
+        10.389,
+        15.422,
+        0.475
+       ]
+      },
+      "triangles": 1896,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 1352,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 3872,
+        "triangleCount": 832
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 304
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 592,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 68,
+        "triangleCount": 50
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 15,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 42,
+        "triangleCount": 26
+       }
+      ]
+     },
+     {
+      "recipeId": "hals-166205",
+      "pandId": "0363100012166205",
+      "buildingId": "NL.IMBAG.Pand.0363100012166205",
+      "address": "Frans Halsstraat 79",
+      "frontage": {
+       "x0": 10.388,
+       "x1": 15.362,
+       "widthM": 4.973
+      },
+      "bounds": {
+       "min": [
+        10.329,
+        0,
+        -8.913
+       ],
+       "max": [
+        15.362,
+        15.412,
+        0.455
+       ]
+      },
+      "triangles": 1769,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 1536,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 4704,
+        "triangleCount": 864
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 304,
+        "triangleCount": 304
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 832,
+        "triangleCount": 248
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 118,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 68,
+        "triangleCount": 11
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "495c45578fc1f40e",
+     "buildVersion": 4,
+     "bytes": 42852,
+     "triangles": 1477
+    }
+   }
+  }
+ ]
+}

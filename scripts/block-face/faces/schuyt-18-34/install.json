@@ -3,16 +3,16 @@
  "face": "schuyt-18-34",
  "chunks": [
   {
-   "seq": 211,
+   "seq": 218,
    "entry": {
     "id": "chunk-face-schuyt-18-34",
     "category": "street-survey",
     "name": "face-schuyt-18-34",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.glb?asset=945f2d5ce74b2302",
-    "sha256": "945f2d5ce74b2302be95e6cd6b4035ccfd999cd16fbd89c7cf61c1aec6a38e00",
-    "bytes": 353552,
-    "triangles": 14315,
-    "primitives": 36,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.glb?asset=f382ae309b3017ed",
+    "sha256": "f382ae309b3017eda819c23e2fa209582a9425c6693b6a2c4ecc8079ef2c373c",
+    "bytes": 394128,
+    "triangles": 16249,
+    "primitives": 38,
     "instance": {
      "anchor": [
       4.871127086451575,
@@ -28,12 +28,12 @@
       -18.125
      ],
      "max": [
-      21.84,
-      14.066,
-      1.01
+      20.252,
+      14.679,
+      1.201
      ]
     },
-    "height": 14.066,
+    "height": 14.679,
     "suppress": [
      "NL.IMBAG.Pand.0363100012237370",
      "NL.IMBAG.Pand.0363100012157345",
@@ -259,10 +259,10 @@
     },
     "pands": [
      {
-      "recipeId": "hface-237370",
+      "recipeId": "schuyt-237370",
       "pandId": "0363100012237370",
       "buildingId": "NL.IMBAG.Pand.0363100012237370",
-      "address": "Cornelis Schuytstraat 30-34",
+      "address": "Cornelis Schuytstraat 30",
       "frontage": {
        "x0": -29.863,
        "x1": -13.032,
@@ -276,81 +276,81 @@
        ],
        "max": [
         -13.032,
-        13.491,
+        13.169,
         1.01
        ]
       },
-      "triangles": 3605,
+      "triangles": 5373,
       "ranges": [
        {
-        "primitive": 0,
-        "firstTriangle": 0,
-        "triangleCount": 416
-       },
-       {
-        "primitive": 7,
-        "firstTriangle": 0,
-        "triangleCount": 72
-       },
-       {
-        "primitive": 9,
-        "firstTriangle": 0,
-        "triangleCount": 48
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 0,
-        "triangleCount": 1740
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 0,
-        "triangleCount": 480
-       },
-       {
-        "primitive": 15,
-        "firstTriangle": 0,
-        "triangleCount": 48
-       },
-       {
-        "primitive": 16,
-        "firstTriangle": 0,
-        "triangleCount": 316
-       },
-       {
-        "primitive": 18,
-        "firstTriangle": 0,
-        "triangleCount": 40
-       },
-       {
-        "primitive": 24,
-        "firstTriangle": 0,
-        "triangleCount": 362
-       },
-       {
-        "primitive": 27,
+        "primitive": 2,
         "firstTriangle": 0,
         "triangleCount": 24
        },
        {
-        "primitive": 28,
+        "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 946
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 1816
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 816
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 600
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 80
        },
        {
         "primitive": 33,
         "firstTriangle": 0,
+        "triangleCount": 350
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
         "triangleCount": 15
        },
        {
-        "primitive": 34,
+        "primitive": 37,
         "firstTriangle": 0,
-        "triangleCount": 32
+        "triangleCount": 30
        }
       ]
      },
      {
-      "recipeId": "hface-157345",
+      "recipeId": "schuyt-157345",
       "pandId": "0363100012157345",
       "buildingId": "NL.IMBAG.Pand.0363100012157345",
       "address": "Cornelis Schuytstraat 28",
@@ -367,66 +367,71 @@
        ],
        "max": [
         -7.595,
-        13.899,
+        14.348,
         1.002
        ]
       },
-      "triangles": 1847,
+      "triangles": 1962,
       "ranges": [
        {
-        "primitive": 2,
-        "firstTriangle": 0,
-        "triangleCount": 149
-       },
-       {
-        "primitive": 8,
-        "firstTriangle": 0,
-        "triangleCount": 564
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 1740,
-        "triangleCount": 588
-       },
-       {
-        "primitive": 12,
-        "firstTriangle": 0,
-        "triangleCount": 160
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 480,
-        "triangleCount": 240
-       },
-       {
-        "primitive": 17,
-        "firstTriangle": 0,
-        "triangleCount": 20
-       },
-       {
-        "primitive": 24,
-        "firstTriangle": 362,
-        "triangleCount": 96
-       },
-       {
-        "primitive": 26,
+        "primitive": 3,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 32,
+        "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 10
+        "triangleCount": 316
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 192,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 300
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1816,
+        "triangleCount": 644
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 816,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 80,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 350,
+        "triangleCount": 132
        },
        {
         "primitive": 35,
-        "firstTriangle": 0,
-        "triangleCount": 8
+        "firstTriangle": 12,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 30,
+        "triangleCount": 9
        }
       ]
      },
      {
-      "recipeId": "hface-160258",
+      "recipeId": "schuyt-160258",
       "pandId": "0363100012160258",
       "buildingId": "NL.IMBAG.Pand.0363100012160258",
       "address": "Cornelis Schuytstraat 26",
@@ -443,76 +448,76 @@
        ],
        "max": [
         -1.758,
-        14.04,
+        14.139,
         1.002
        ]
       },
-      "triangles": 2013,
+      "triangles": 1987,
       "ranges": [
        {
-        "primitive": 4,
+        "primitive": 1,
         "firstTriangle": 0,
-        "triangleCount": 59
+        "triangleCount": 472
        },
        {
-        "primitive": 8,
-        "firstTriangle": 564,
-        "triangleCount": 616
-       },
-       {
-        "primitive": 10,
+        "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 184
+        "triangleCount": 12
        },
        {
-        "primitive": 11,
-        "firstTriangle": 2328,
-        "triangleCount": 456
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 224
        },
        {
-        "primitive": 12,
-        "firstTriangle": 160,
-        "triangleCount": 204
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 720,
-        "triangleCount": 240
-       },
-       {
-        "primitive": 17,
-        "firstTriangle": 20,
-        "triangleCount": 20
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 96
        },
        {
         "primitive": 23,
-        "firstTriangle": 0,
-        "triangleCount": 76
+        "firstTriangle": 300,
+        "triangleCount": 316
        },
        {
-        "primitive": 24,
-        "firstTriangle": 458,
-        "triangleCount": 108
+        "primitive": 25,
+        "firstTriangle": 2460,
+        "triangleCount": 516
        },
        {
         "primitive": 26,
-        "firstTriangle": 12,
-        "triangleCount": 24
+        "firstTriangle": 996,
+        "triangleCount": 180
        },
        {
-        "primitive": 32,
-        "firstTriangle": 10,
-        "triangleCount": 19
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 482,
+        "triangleCount": 132
        },
        {
         "primitive": 35,
-        "firstTriangle": 8,
-        "triangleCount": 7
+        "firstTriangle": 25,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 15,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 39,
+        "triangleCount": 9
        }
       ]
      },
      {
-      "recipeId": "hface-235947",
+      "recipeId": "schuyt-235947",
       "pandId": "0363100012235947",
       "buildingId": "NL.IMBAG.Pand.0363100012235947",
       "address": "Cornelis Schuytstraat 24",
@@ -530,65 +535,85 @@
        "max": [
         3.577,
         13.802,
-        0.401
+        0.6
        ]
       },
-      "triangles": 1825,
+      "triangles": 1784,
       "ranges": [
        {
-        "primitive": 3,
+        "primitive": 0,
         "firstTriangle": 0,
-        "triangleCount": 74
+        "triangleCount": 264
        },
        {
-        "primitive": 8,
-        "firstTriangle": 1180,
-        "triangleCount": 616
+        "primitive": 1,
+        "firstTriangle": 472,
+        "triangleCount": 88
        },
        {
-        "primitive": 10,
-        "firstTriangle": 184,
-        "triangleCount": 184
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 2784,
-        "triangleCount": 424
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 960,
-        "triangleCount": 240
-       },
-       {
-        "primitive": 21,
-        "firstTriangle": 0,
-        "triangleCount": 136
-       },
-       {
-        "primitive": 24,
-        "firstTriangle": 566,
-        "triangleCount": 100
-       },
-       {
-        "primitive": 30,
+        "primitive": 7,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 233
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 616,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 2976,
+        "triangleCount": 548
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 600,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 240,
+        "triangleCount": 92
+       },
+       {
         "primitive": 32,
-        "firstTriangle": 29,
-        "triangleCount": 15
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 614,
+        "triangleCount": 112
        },
        {
         "primitive": 35,
-        "firstTriangle": 15,
-        "triangleCount": 24
+        "firstTriangle": 34,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 16,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 48,
+        "triangleCount": 26
        }
       ]
      },
      {
-      "recipeId": "hface-166878",
+      "recipeId": "schuyt-166878",
       "pandId": "0363100012166878",
       "buildingId": "NL.IMBAG.Pand.0363100012166878",
       "address": "Cornelis Schuytstraat 22",
@@ -605,61 +630,76 @@
        ],
        "max": [
         9.132,
-        14.066,
-        0.146
+        14.679,
+        0.646
        ]
       },
-      "triangles": 1822,
+      "triangles": 2006,
       "ranges": [
        {
-        "primitive": 5,
-        "firstTriangle": 0,
-        "triangleCount": 178
-       },
-       {
-        "primitive": 8,
-        "firstTriangle": 1796,
-        "triangleCount": 564
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 3208,
-        "triangleCount": 564
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 1200,
-        "triangleCount": 240
-       },
-       {
-        "primitive": 22,
-        "firstTriangle": 0,
-        "triangleCount": 136
-       },
-       {
-        "primitive": 24,
-        "firstTriangle": 666,
-        "triangleCount": 90
-       },
-       {
-        "primitive": 31,
+        "primitive": 4,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 333
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 872,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 3524,
+        "triangleCount": 696
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 332,
+        "triangleCount": 400
+       },
+       {
         "primitive": 32,
-        "firstTriangle": 44,
-        "triangleCount": 8
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 726,
+        "triangleCount": 114
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 12
        },
        {
         "primitive": 35,
-        "firstTriangle": 39,
+        "firstTriangle": 40,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 74,
         "triangleCount": 30
        }
       ]
      },
      {
-      "recipeId": "hface-158893",
+      "recipeId": "schuyt-158893",
       "pandId": "0363100012158893",
       "buildingId": "NL.IMBAG.Pand.0363100012158893",
       "address": "Cornelis Schuytstraat 20",
@@ -676,71 +716,76 @@
        ],
        "max": [
         14.905,
-        13.665,
-        0.401
+        13.812,
+        1.201
        ]
       },
-      "triangles": 1973,
+      "triangles": 1932,
       "ranges": [
        {
         "primitive": 1,
+        "firstTriangle": 560,
+        "triangleCount": 472
+       },
+       {
+        "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 67
+        "triangleCount": 12
        },
        {
-        "primitive": 8,
-        "firstTriangle": 2360,
-        "triangleCount": 616
-       },
-       {
-        "primitive": 10,
-        "firstTriangle": 368,
-        "triangleCount": 184
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 3772,
-        "triangleCount": 424
-       },
-       {
-        "primitive": 13,
+        "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 204
+        "triangleCount": 232
        },
        {
-        "primitive": 14,
-        "firstTriangle": 1440,
-        "triangleCount": 240
-       },
-       {
-        "primitive": 20,
+        "primitive": 18,
         "firstTriangle": 0,
-        "triangleCount": 80
+        "triangleCount": 96
        },
        {
-        "primitive": 24,
-        "firstTriangle": 756,
-        "triangleCount": 100
+        "primitive": 23,
+        "firstTriangle": 1136,
+        "triangleCount": 256
        },
        {
         "primitive": 25,
-        "firstTriangle": 0,
-        "triangleCount": 24
+        "firstTriangle": 4220,
+        "triangleCount": 560
        },
        {
-        "primitive": 32,
-        "firstTriangle": 52,
-        "triangleCount": 19
+        "primitive": 26,
+        "firstTriangle": 1176,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 612,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 840,
+        "triangleCount": 112
        },
        {
         "primitive": 35,
-        "firstTriangle": 69,
-        "triangleCount": 15
+        "firstTriangle": 51,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 19,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 104,
+        "triangleCount": 17
        }
       ]
      },
      {
-      "recipeId": "hface-236596",
+      "recipeId": "schuyt-236596",
       "pandId": "0363100012236596",
       "buildingId": "NL.IMBAG.Pand.0363100012236596",
       "address": "Cornelis Schuytstraat 18",
@@ -756,67 +801,76 @@
         -18.125
        ],
        "max": [
-        21.84,
-        13.624,
-        0.4
+        20.252,
+        13.812,
+        0.175
        ]
       },
-      "triangles": 1230,
+      "triangles": 1205,
       "ranges": [
        {
-        "primitive": 6,
-        "firstTriangle": 0,
-        "triangleCount": 68
-       },
-       {
         "primitive": 8,
-        "firstTriangle": 2976,
-        "triangleCount": 448
-       },
-       {
-        "primitive": 10,
-        "firstTriangle": 552,
-        "triangleCount": 148
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 4196,
-        "triangleCount": 312
-       },
-       {
-        "primitive": 19,
-        "firstTriangle": 0,
-        "triangleCount": 136
-       },
-       {
-        "primitive": 24,
-        "firstTriangle": 856,
-        "triangleCount": 76
-       },
-       {
-        "primitive": 29,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1392,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 4780,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 624,
+        "triangleCount": 168
+       },
+       {
         "primitive": 32,
-        "firstTriangle": 71,
-        "triangleCount": 21
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 952,
+        "triangleCount": 100
        },
        {
         "primitive": 35,
-        "firstTriangle": 84,
-        "triangleCount": 9
+        "firstTriangle": 61,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 20,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 121,
+        "triangleCount": 12
        }
       ]
      }
     ],
-    "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=78e29864abfb079d",
-     "sha256": "78e29864abfb079d949fc93170b31354fc44dd088830576fecdcb51116355455",
-     "bytes": 358132,
-     "triangles": 14461,
-     "asOf": "2026-11-14"
+    "lod2": {
+     "sourceHash": "f382ae309b3017ed",
+     "buildVersion": 4,
+     "bytes": 44028,
+     "triangles": 1500
     }
    }
   }

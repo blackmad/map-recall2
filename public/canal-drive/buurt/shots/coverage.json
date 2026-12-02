@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 45,
+  "buildings": 46,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -205,7 +205,7 @@
  },
  {
   "slug": "helmersbuurt",
-  "buildings": 14,
+  "buildings": 16,
   "kits": 0,
   "facts": 12,
   "origins": 26,
@@ -547,7 +547,7 @@
  },
  {
   "slug": "oude-pijp",
-  "buildings": 34,
+  "buildings": 35,
   "kits": 0,
   "facts": 26,
   "origins": 33,

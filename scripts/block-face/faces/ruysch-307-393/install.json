@@ -1,0 +1,1388 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "ruysch-307-393",
+ "chunks": [
+  {
+   "seq": 217,
+   "entry": {
+    "id": "chunk-face-ruysch-307-393",
+    "category": "street-survey",
+    "name": "face-ruysch-307-393",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-ruysch-307-393.glb?asset=1933186fcb71a115",
+    "sha256": "1933186fcb71a1156fb75ef428ba49d884efa58bf4c29eceaa3c0674065087a6",
+    "bytes": 706956,
+    "triangles": 30500,
+    "primitives": 47,
+    "instance": {
+     "anchor": [
+      4.9142075225677235,
+      52.358609839468826
+     ],
+     "northOffsetDegrees": 337.1373,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -30.229,
+      0,
+      -17.528
+     ],
+     "max": [
+      30.589,
+      19.671,
+      0.644
+     ]
+    },
+    "height": 19.671,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012155605",
+     "NL.IMBAG.Pand.0363100012162696",
+     "NL.IMBAG.Pand.0363100012159606",
+     "NL.IMBAG.Pand.0363100012161684",
+     "NL.IMBAG.Pand.0363100012155674",
+     "NL.IMBAG.Pand.0363100012156748",
+     "NL.IMBAG.Pand.0363100012162898",
+     "NL.IMBAG.Pand.0363100012157939",
+     "NL.IMBAG.Pand.0363100012163888",
+     "NL.IMBAG.Pand.0363100012159831",
+     "NL.IMBAG.Pand.0363100012236020"
+    ],
+    "replaces": [
+     "ordinary-0363100012155605",
+     "ordinary-0363100012162696",
+     "ordinary-0363100012159606",
+     "ordinary-0363100012161684",
+     "ordinary-0363100012155674",
+     "ordinary-0363100012156748",
+     "ordinary-0363100012162898",
+     "ordinary-0363100012157939",
+     "ordinary-0363100012163888",
+     "ordinary-0363100012159831",
+     "ordinary-0363100012236020"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9137933,
+         52.3586419
+        ],
+        [
+         4.9137183,
+         52.3586229
+        ],
+        [
+         4.9137984,
+         52.3585047
+        ],
+        [
+         4.9138732,
+         52.358524
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9138683,
+         52.358661
+        ],
+        [
+         4.9137933,
+         52.3586419
+        ],
+        [
+         4.9138732,
+         52.358524
+        ],
+        [
+         4.913948,
+         52.3585433
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9139425,
+         52.3586798
+        ],
+        [
+         4.9138683,
+         52.358661
+        ],
+        [
+         4.9139486,
+         52.3585425
+        ],
+        [
+         4.9140224,
+         52.3585617
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9140165,
+         52.3586986
+        ],
+        [
+         4.9139425,
+         52.3586798
+        ],
+        [
+         4.9140218,
+         52.3585626
+        ],
+        [
+         4.9140959,
+         52.3585815
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9140906,
+         52.3587174
+        ],
+        [
+         4.9140165,
+         52.3586986
+        ],
+        [
+         4.9140959,
+         52.3585815
+        ],
+        [
+         4.9141698,
+         52.3586006
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9141651,
+         52.3587364
+        ],
+        [
+         4.9140906,
+         52.3587174
+        ],
+        [
+         4.9141704,
+         52.3585997
+        ],
+        [
+         4.9142448,
+         52.3586189
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9142391,
+         52.3587552
+        ],
+        [
+         4.9141651,
+         52.3587364
+        ],
+        [
+         4.9142443,
+         52.3586196
+        ],
+        [
+         4.9143182,
+         52.3586384
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9143182,
+         52.3586384
+        ],
+        [
+         4.9143925,
+         52.3586576
+        ],
+        [
+         4.9142996,
+         52.3587949
+        ],
+        [
+         4.9142252,
+         52.358776
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9143878,
+         52.3587929
+        ],
+        [
+         4.9143136,
+         52.3587741
+        ],
+        [
+         4.9143931,
+         52.3586568
+        ],
+        [
+         4.9144671,
+         52.3586758
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9144625,
+         52.3588119
+        ],
+        [
+         4.9143878,
+         52.3587929
+        ],
+        [
+         4.9144667,
+         52.3586765
+        ],
+        [
+         4.914541,
+         52.358696
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9145542,
+         52.3588143
+        ],
+        [
+         4.914549,
+         52.358813
+        ],
+        [
+         4.9145173,
+         52.3588599
+        ],
+        [
+         4.9144429,
+         52.358841
+        ],
+        [
+         4.914541,
+         52.358696
+        ],
+        [
+         4.9146208,
+         52.3587164
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "ruysch-155605",
+      "pandId": "0363100012155605",
+      "buildingId": "NL.IMBAG.Pand.0363100012155605",
+      "address": "Ruyschstraat 307",
+      "frontage": {
+       "x0": -30.229,
+       "x1": -24.696,
+       "widthM": 5.533
+      },
+      "bounds": {
+       "min": [
+        -30.229,
+        0,
+        -14.296
+       ],
+       "max": [
+        -24.626,
+        16.612,
+        0.579
+       ]
+      },
+      "triangles": 2756,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 333
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-162696",
+      "pandId": "0363100012162696",
+      "buildingId": "NL.IMBAG.Pand.0363100012162696",
+      "address": "Ruyschstraat 315",
+      "frontage": {
+       "x0": -24.696,
+       "x1": -19.165,
+       "widthM": 5.53
+      },
+      "bounds": {
+       "min": [
+        -24.698,
+        0,
+        -14.27
+       ],
+       "max": [
+        -19.095,
+        16.612,
+        0.604
+       ]
+      },
+      "triangles": 2742,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 396,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 132,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 318
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 412,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 244,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 828,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 172,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 8,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 3,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 6,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-159606",
+      "pandId": "0363100012159606",
+      "buildingId": "NL.IMBAG.Pand.0363100012159606",
+      "address": "Ruyschstraat 323",
+      "frontage": {
+       "x0": -19.165,
+       "x1": -13.7,
+       "widthM": 5.465
+      },
+      "bounds": {
+       "min": [
+        -19.165,
+        0,
+        -14.205
+       ],
+       "max": [
+        -13.626,
+        16.477,
+        0.421
+       ]
+      },
+      "triangles": 2999,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 318,
+        "triangleCount": 558
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 824,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 488,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 1656,
+        "triangleCount": 1132
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 24,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 344,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 17,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 5,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 13,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-161684",
+      "pandId": "0363100012161684",
+      "buildingId": "NL.IMBAG.Pand.0363100012161684",
+      "address": "Ruyschstraat 331",
+      "frontage": {
+       "x0": -13.7,
+       "x1": -8.234,
+       "widthM": 5.466
+      },
+      "bounds": {
+       "min": [
+        -13.7,
+        0,
+        -14.216
+       ],
+       "max": [
+        -8.163,
+        16.612,
+        0.58
+       ]
+      },
+      "triangles": 2747,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 792,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 264,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 876,
+        "triangleCount": 321
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 288,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 1100,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 732,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 2788,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 396,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 500,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 25,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 8,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 17,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-155674",
+      "pandId": "0363100012155674",
+      "buildingId": "NL.IMBAG.Pand.0363100012155674",
+      "address": "Ruyschstraat 339",
+      "frontage": {
+       "x0": -8.234,
+       "x1": -2.767,
+       "widthM": 5.466
+      },
+      "bounds": {
+       "min": [
+        -8.236,
+        0,
+        -14.189
+       ],
+       "max": [
+        -2.7,
+        16.612,
+        0.587
+       ]
+      },
+      "triangles": 2751,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 1188,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 396,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 1512,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 976,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 3616,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 672,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 32,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 11,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 27,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-156748",
+      "pandId": "0363100012156748",
+      "buildingId": "NL.IMBAG.Pand.0363100012156748",
+      "address": "Ruyschstraat 347",
+      "frontage": {
+       "x0": -2.767,
+       "x1": 2.729,
+       "widthM": 5.496
+      },
+      "bounds": {
+       "min": [
+        -2.768,
+        0,
+        -14.162
+       ],
+       "max": [
+        2.797,
+        19.671,
+        0.611
+       ]
+      },
+      "triangles": 2579,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 1584,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 528,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 1924,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 1220,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 4444,
+        "triangleCount": 888
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 408,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 308
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 844,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 12,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 34,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-162898",
+      "pandId": "0363100012162898",
+      "buildingId": "NL.IMBAG.Pand.0363100012162898",
+      "address": "Ruyschstraat 355",
+      "frontage": {
+       "x0": 2.729,
+       "x1": 8.184,
+       "widthM": 5.455
+      },
+      "bounds": {
+       "min": [
+        2.729,
+        0,
+        -14.128
+       ],
+       "max": [
+        8.254,
+        16.612,
+        0.607
+       ]
+      },
+      "triangles": 2773,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 1980,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 660,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 346
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 2176,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 1464,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 5332,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 420,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 1016,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 41,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 17,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 36,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-157939",
+      "pandId": "0363100012157939",
+      "buildingId": "NL.IMBAG.Pand.0363100012157939",
+      "address": "Ruyschstraat 363G",
+      "frontage": {
+       "x0": 8.184,
+       "x1": 13.676,
+       "widthM": 5.493
+      },
+      "bounds": {
+       "min": [
+        8.182,
+        0,
+        -15.04
+       ],
+       "max": [
+        13.754,
+        16.612,
+        0.622
+       ]
+      },
+      "triangles": 2700,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 2376,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 792,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 90,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1197,
+        "triangleCount": 331
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 432,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 2588,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 1708,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 6160,
+        "triangleCount": 780
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 1188,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 49,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 20,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 46,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-163888",
+      "pandId": "0363100012163888",
+      "buildingId": "NL.IMBAG.Pand.0363100012163888",
+      "address": "Ruyschstraat 371",
+      "frontage": {
+       "x0": 13.676,
+       "x1": 19.15,
+       "widthM": 5.474
+      },
+      "bounds": {
+       "min": [
+        13.676,
+        0,
+        -14.084
+       ],
+       "max": [
+        19.218,
+        16.43,
+        0.644
+       ]
+      },
+      "triangles": 2980,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 2772,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 924,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 441
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 3000,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 1952,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 6940,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 308,
+        "triangleCount": 308
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 1348,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 63,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 21,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 54,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-159831",
+      "pandId": "0363100012159831",
+      "buildingId": "NL.IMBAG.Pand.0363100012159831",
+      "address": "Ruyschstraat 379",
+      "frontage": {
+       "x0": 19.15,
+       "x1": 24.66,
+       "widthM": 5.51
+      },
+      "bounds": {
+       "min": [
+        19.15,
+        0,
+        -14.057
+       ],
+       "max": [
+        24.731,
+        16.612,
+        0.619
+       ]
+      },
+      "triangles": 2744,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 3168,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1056,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 321
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 3252,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 2196,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 7768,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 1508,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 70,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 25,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 58,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysch-236020",
+      "pandId": "0363100012236020",
+      "buildingId": "NL.IMBAG.Pand.0363100012236020",
+      "address": "Ruyschstraat 389",
+      "frontage": {
+       "x0": 24.66,
+       "x1": 30.553,
+       "widthM": 5.893
+      },
+      "bounds": {
+       "min": [
+        24.659,
+        0,
+        -17.528
+       ],
+       "max": [
+        30.589,
+        16.612,
+        0.579
+       ]
+      },
+      "triangles": 2729,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 3564,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1188,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 359
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 3664,
+        "triangleCount": 412
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 2440,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 8596,
+        "triangleCount": 780
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 1680,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 81,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 26,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 63,
+        "triangleCount": 10
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "1933186fcb71a115",
+     "buildVersion": 4,
+     "bytes": 25744,
+     "triangles": 679
+    }
+   }
+  }
+ ]
+}

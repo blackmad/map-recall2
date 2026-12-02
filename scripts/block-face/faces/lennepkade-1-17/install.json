@@ -1,0 +1,1159 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "lennepkade-1-17",
+ "chunks": [
+  {
+   "seq": 220,
+   "entry": {
+    "id": "chunk-face-lennepkade-1-17",
+    "category": "street-survey",
+    "name": "face-lennepkade-1-17",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-lennepkade-1-17.glb?asset=b36efee58d055001",
+    "sha256": "b36efee58d05500151e53930dbd224c5fe9a413e99b1357f6757629a79b01960",
+    "bytes": 510576,
+    "triangles": 22052,
+    "primitives": 34,
+    "instance": {
+     "anchor": [
+      4.876598586640798,
+      52.3662583426539
+     ],
+     "northOffsetDegrees": 154.2039,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -26.377,
+      0,
+      -20.687
+     ],
+     "max": [
+      30.143,
+      17.312,
+      1.298
+     ]
+    },
+    "height": 17.312,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012236045",
+     "NL.IMBAG.Pand.0363100012158679",
+     "NL.IMBAG.Pand.0363100012163172",
+     "NL.IMBAG.Pand.0363100012152833",
+     "NL.IMBAG.Pand.0363100012156086",
+     "NL.IMBAG.Pand.0363100012165613",
+     "NL.IMBAG.Pand.0363100012157474",
+     "NL.IMBAG.Pand.0363100012161673",
+     "NL.IMBAG.Pand.0363100012236701"
+    ],
+    "replaces": [
+     "ordinary-0363100012236045",
+     "ordinary-0363100012158679",
+     "ordinary-0363100012163172",
+     "ordinary-0363100012152833",
+     "ordinary-0363100012156086",
+     "ordinary-0363100012165613",
+     "ordinary-0363100012157474",
+     "ordinary-0363100012161673",
+     "ordinary-0363100012236701"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8769909,
+         52.3663061
+        ],
+        [
+         4.8769833,
+         52.3663033
+        ],
+        [
+         4.8769414,
+         52.3663597
+        ],
+        [
+         4.8768899,
+         52.3663446
+        ],
+        [
+         4.8769817,
+         52.3662327
+        ],
+        [
+         4.8770313,
+         52.3662468
+        ],
+        [
+         4.877009,
+         52.3662752
+        ],
+        [
+         4.8770137,
+         52.3662765
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8768899,
+         52.3663446
+        ],
+        [
+         4.8768591,
+         52.3663354
+        ],
+        [
+         4.8768585,
+         52.3663362
+        ],
+        [
+         4.8768306,
+         52.366328
+        ],
+        [
+         4.8768313,
+         52.3663272
+        ],
+        [
+         4.8768004,
+         52.3663181
+        ],
+        [
+         4.8768945,
+         52.3662044
+        ],
+        [
+         4.8769837,
+         52.3662309
+        ],
+        [
+         4.8769817,
+         52.3662327
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8767209,
+         52.3662944
+        ],
+        [
+         4.8768289,
+         52.3661588
+        ],
+        [
+         4.876911,
+         52.3661832
+        ],
+        [
+         4.8768004,
+         52.3663181
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8767209,
+         52.3662944
+        ],
+        [
+         4.8766414,
+         52.366271
+        ],
+        [
+         4.8767254,
+         52.3661665
+        ],
+        [
+         4.8767331,
+         52.3661566
+        ],
+        [
+         4.8768109,
+         52.3661796
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8766414,
+         52.366271
+        ],
+        [
+         4.8766104,
+         52.3662618
+        ],
+        [
+         4.8766098,
+         52.3662626
+        ],
+        [
+         4.8765814,
+         52.3662541
+        ],
+        [
+         4.876582,
+         52.3662533
+        ],
+        [
+         4.8765509,
+         52.3662442
+        ],
+        [
+         4.8766803,
+         52.3660787
+        ],
+        [
+         4.8767215,
+         52.3660882
+        ],
+        [
+         4.8766875,
+         52.3661328
+        ],
+        [
+         4.8766719,
+         52.3661353
+        ],
+        [
+         4.876662,
+         52.3661474
+        ],
+        [
+         4.8767254,
+         52.3661665
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8765509,
+         52.3662442
+        ],
+        [
+         4.8764824,
+         52.3662237
+        ],
+        [
+         4.8765688,
+         52.3661191
+        ],
+        [
+         4.8765963,
+         52.3661278
+        ],
+        [
+         4.8766428,
+         52.3660701
+        ],
+        [
+         4.8766803,
+         52.3660787
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8764824,
+         52.3662237
+        ],
+        [
+         4.876403,
+         52.3662004
+        ],
+        [
+         4.8764927,
+         52.3660848
+        ],
+        [
+         4.8765331,
+         52.3660964
+        ],
+        [
+         4.8765434,
+         52.3660843
+        ],
+        [
+         4.8765855,
+         52.3660963
+        ],
+        [
+         4.8765688,
+         52.3661191
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.876403,
+         52.3662004
+        ],
+        [
+         4.8763238,
+         52.3661772
+        ],
+        [
+         4.8764479,
+         52.3660174
+        ],
+        [
+         4.8765005,
+         52.366033
+        ],
+        [
+         4.8765263,
+         52.3660411
+        ],
+        [
+         4.8764927,
+         52.3660848
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8763837,
+         52.3661
+        ],
+        [
+         4.8763238,
+         52.3661772
+        ],
+        [
+         4.8762075,
+         52.3661433
+        ],
+        [
+         4.8762105,
+         52.366139
+        ],
+        [
+         4.876212,
+         52.3661395
+        ],
+        [
+         4.8762317,
+         52.3661106
+        ],
+        [
+         4.8762304,
+         52.3661103
+        ],
+        [
+         4.8762768,
+         52.366045
+        ],
+        [
+         4.8762782,
+         52.3660454
+        ],
+        [
+         4.8763029,
+         52.36601
+        ],
+        [
+         4.8763683,
+         52.366029
+        ],
+        [
+         4.8763145,
+         52.3660998
+        ],
+        [
+         4.8763311,
+         52.3661046
+        ],
+        [
+         4.8763435,
+         52.3660883
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "lennepkade-236045",
+      "pandId": "0363100012236045",
+      "buildingId": "NL.IMBAG.Pand.0363100012236045",
+      "address": "Jacob van Lennepkade 1",
+      "frontage": {
+       "x0": -25.929,
+       "x1": -22.038,
+       "widthM": 3.891
+      },
+      "bounds": {
+       "min": [
+        -26.377,
+        0,
+        -11.594
+       ],
+       "max": [
+        -22.038,
+        16.212,
+        0.427
+       ]
+      },
+      "triangles": 1407,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 504
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 176
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-158679",
+      "pandId": "0363100012158679",
+      "buildingId": "NL.IMBAG.Pand.0363100012158679",
+      "address": "Jacob van Lennepkade 1A",
+      "frontage": {
+       "x0": -22.038,
+       "x1": -15.27,
+       "widthM": 6.768
+      },
+      "bounds": {
+       "min": [
+        -22.298,
+        0,
+        -14.193
+       ],
+       "max": [
+        -15.269,
+        17.312,
+        1.298
+       ]
+      },
+      "triangles": 2628,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 272
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 172,
+        "triangleCount": 496
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 112,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 504,
+        "triangleCount": 916
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 296
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 176,
+        "triangleCount": 218
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 12,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 13,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-163172",
+      "pandId": "0363100012163172",
+      "buildingId": "NL.IMBAG.Pand.0363100012163172",
+      "address": "Jacob van Lennepkade 3",
+      "frontage": {
+       "x0": -15.27,
+       "x1": -9.25,
+       "widthM": 6.02
+      },
+      "bounds": {
+       "min": [
+        -15.526,
+        0,
+        -16.15
+       ],
+       "max": [
+        -9.248,
+        16.199,
+        1.149
+       ]
+      },
+      "triangles": 2665,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 123
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 68,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 668,
+        "triangleCount": 1200
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 344,
+        "triangleCount": 280
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1420,
+        "triangleCount": 684
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 12,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 394,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 21,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 4,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 24,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-152833",
+      "pandId": "0363100012152833",
+      "buildingId": "NL.IMBAG.Pand.0363100012152833",
+      "address": "Jacob van Lennepkade 5",
+      "frontage": {
+       "x0": -9.25,
+       "x1": -3.238,
+       "widthM": 6.011
+      },
+      "bounds": {
+       "min": [
+        -9.25,
+        0,
+        -14.22
+       ],
+       "max": [
+        -3.238,
+        16.202,
+        1.132
+       ]
+      },
+      "triangles": 2646,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 71
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 192,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 136,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 1868,
+        "triangleCount": 1152
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 624,
+        "triangleCount": 280
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 2104,
+        "triangleCount": 756
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 68,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 514,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 31,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 11,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 33,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-156086",
+      "pandId": "0363100012156086",
+      "buildingId": "NL.IMBAG.Pand.0363100012156086",
+      "address": "Jacob van Lennepkade 7",
+      "frontage": {
+       "x0": -3.238,
+       "x1": 3.606,
+       "widthM": 6.845
+      },
+      "bounds": {
+       "min": [
+        -3.343,
+        0,
+        -20.687
+       ],
+       "max": [
+        3.664,
+        17.202,
+        0.738
+       ]
+      },
+      "triangles": 2163,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 3020,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 904,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 2860,
+        "triangleCount": 800
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 124,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 652,
+        "triangleCount": 208
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 39,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 14,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 39,
+        "triangleCount": 19
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-165613",
+      "pandId": "0363100012165613",
+      "buildingId": "NL.IMBAG.Pand.0363100012165613",
+      "address": "Jacob van Lennepkade 9",
+      "frontage": {
+       "x0": 3.606,
+       "x1": 8.802,
+       "widthM": 5.195
+      },
+      "bounds": {
+       "min": [
+        3.606,
+        0,
+        -20.421
+       ],
+       "max": [
+        8.805,
+        17.202,
+        0.628
+       ]
+      },
+      "triangles": 2059,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 195
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 168,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 3312,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1040,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 3660,
+        "triangleCount": 776
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 376,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 860,
+        "triangleCount": 202
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 47,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 18,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 58,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-157474",
+      "pandId": "0363100012157474",
+      "buildingId": "NL.IMBAG.Pand.0363100012157474",
+      "address": "Jacob van Lennepkade 11",
+      "frontage": {
+       "x0": 8.802,
+       "x1": 14.8,
+       "widthM": 5.999
+      },
+      "bounds": {
+       "min": [
+        8.555,
+        0,
+        -15.887
+       ],
+       "max": [
+        14.88,
+        17.245,
+        0.594
+       ]
+      },
+      "triangles": 2693,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 135
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 3604,
+        "triangleCount": 752
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1176,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 4436,
+        "triangleCount": 1288
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 628,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1062,
+        "triangleCount": 242
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 57,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 73,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-161673",
+      "pandId": "0363100012161673",
+      "buildingId": "NL.IMBAG.Pand.0363100012161673",
+      "address": "Jacob van Lennepkade 13",
+      "frontage": {
+       "x0": 14.8,
+       "x1": 20.777,
+       "widthM": 5.977
+      },
+      "bounds": {
+       "min": [
+        14.799,
+        0,
+        -19.693
+       ],
+       "max": [
+        20.889,
+        17.041,
+        0.612
+       ]
+      },
+      "triangles": 2788,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 135,
+        "triangleCount": 133
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 120,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 4356,
+        "triangleCount": 896
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1236,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 5724,
+        "triangleCount": 1224
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 640,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1304,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 65,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 83,
+        "triangleCount": 32
+       }
+      ]
+     },
+     {
+      "recipeId": "lennepkade-236701",
+      "pandId": "0363100012236701",
+      "buildingId": "NL.IMBAG.Pand.0363100012236701",
+      "address": "Jacob van Lennepkade 15A",
+      "frontage": {
+       "x0": 20.777,
+       "x1": 29.551,
+       "widthM": 8.773
+      },
+      "bounds": {
+       "min": [
+        20.776,
+        0,
+        -16.175
+       ],
+       "max": [
+        30.143,
+        16.7,
+        0.637
+       ]
+      },
+      "triangles": 3003,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 475
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 336,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 5252,
+        "triangleCount": 700
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1296,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 6948,
+        "triangleCount": 1168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 652,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1536,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 74,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 19,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 115,
+        "triangleCount": 14
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "b36efee58d055001",
+     "buildVersion": 4,
+     "bytes": 44400,
+     "triangles": 1406
+    }
+   }
+  }
+ ]
+}
