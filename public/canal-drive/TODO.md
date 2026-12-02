@@ -50,10 +50,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - **Kit gaps:** masonry mullions; coloured band courses (drawn grey-white); a raised flat tower or attic on one plot; neck/curved gables drawn as spikes; arched door surrounds; raised parapets.
     - **Still open:** Haparandaweg glass tags go in the block-kit palette, not `apply-material-slot-tags`. The bilder 236474 storey-3 window read puts the sill below the floor. lennepkade 152612 reads 1 storey where it has 3.
     - **Kit gaps seen (no fields added):** a 4 m segmental carriage arch (`doorArch` is semicircular and ≤ 2.6 m); paired arched doors; stone balustrade balconies; tripartite stone-framed windows; stair-tower piers rising above a parapet; a perforated brick parapet.
-  - **Faces staged, not installed (2026-12-02):** 17 lean faces from rounds 6–9, with sheets in `artifacts/face-r4/<face>/sheet-r9.png` (or `-r8`/`-r7`) of the face-r4 lane.
-    - Good: heije-40-56, bellamy-127-141, maes-113-121.
-    - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192.
-    - The rest are fair or poor. Installing any of them is David's call.
+  - **Faces staged, not installed (2026-12-02):** about 23 lean faces from rounds 6–10. Sheets are in the face-r4 lane at `artifacts/face-r4/<face>/sheet-r10.png` (or the latest `-r9`/`-r8`).
+    - Good: heije-40-56, bellamy-127-141, maes-113-121, obrecht-12-20.
+    - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192, hasebroek-90-98, miereveld-1-13.
+    - Installing any of them is David's call. The proposed first batch is the good four plus honthorst and hasebroek.
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.
   - **Landmark tone picks left:** Krasnapolsky (165293) has trusted colours, brick `#8e7368` and stone `#c8c0b0`, but the model is held, and the brick bays between its stone piers need modelling before they can be tagged. The Nieuwe Kerk chapels are one averaged tone because the kit can't draw banded brick and stone, and its stone transept front needs its own palette name (it reads about 1.2× lighter). The Muntgebouw's cream dressings (still drawn `#cfc5ae`) read 0.50–0.63 of white and could be tagged next. The Westerkerk nave tag is chained to the tower's; a close, white-referenced crop from the Westermarkt would confirm it.

@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Faces round 10: a revise that can't make things worse (2026-12-02)
+
+**Revise guard.** `reviseGuard.ts` is pure code with no model call. For each plot it compares the pre- and post-revise designs on three measures:
+- failing self-checks;
+- skyline error against the photo (median, in metres);
+- roof-zone Lab colour distance in the 5 m above the eaves.
+
+A plot counts as worse when it fails more checks, when the skyline error grows by more than 0.3 m, or when the roof distance grows by more than 4. A skyline or roof loss drops only that plot's roof and crown patches; a check loss drops all of its patches. On bree-151-195 the d6 red roof band (roof distance 30.2 → 36.7) is now refused, while the gable fixes on d2 and d3 are kept.
+
+**Colour patch.** The patch now scales lightness only. It takes chroma from the design's white-balanced photo wall and keeps hue inside the family's box. On honthorst the drawn chroma had stayed at the family's C 27 against a balanced photo wall of C 19–20, which read as salmon.
+
+**Squeezed bars.** `fit.ts`: when a low plot squeezes an opening, the bars that don't fit are left out instead of the face being refused. All 448 recipes are fit-golden identical.
+
+**New faces.**
+- obrecht-12-20: good.
+- hasebroek-90-98 and miereveld-1-13: fair-good.
+- evertsen-145-155, obrecht-53-73 and vermeer-16-28: fair.
+
+Washed-out strips push the colour patch to its clamps (vermeer reads pink); a rule that distrusts a clamped ratio is a possible next step.
+
 ## Faces rounds 8–9: white sashes, inline images, colour patch (2026-12-02)
 
 **White sashes (round 8).** The kit has drawn `windowFrames.frame` (0.04–0.18 m) since the belt fronts, but the lean digest listed only fields already seen on installed faces, so no lean author was ever offered it. The digest now proposes a 0.11–0.14 m white frame for painted timber sashes. bellamy-127-141 went to good (slim white sashes at photo size) and heije-40-56 reads whiter at eye level.
