@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Faces round 20b: doors, glass tone, arch tones, one ground run (2026-12-02)
+
+- **`glassTone` per front** (David approved): the author reads it and must give evidence. The material is tagged glass. Fronts without it compile byte-identical.
+- **`doorLeaf` per front: span, leaves, panels, glazed upper share, fanlight panes, arch over the door.** This is the third field under David's standing rule.
+  - The door audit finds misses on 36 faces: panels missing on 179 plots, glazed uppers on 87, fanlight panes on 83, the arch over the door on 51.
+  - The kit draws it (`fit.ts` `doorLeafOpenings`). Fronts without it compile byte-identical (fit-golden 448).
+  - A sonnet door read on the strip settles it by majority, at 5–8k tokens per face.
+- **`archTone.ts`:** a relieving ring that the strip shows darker or lighter than the wall is drawn in the band brick or the stone, not the wall colour. That covers 46 of the 92 arch misses; the other 46 are not drawn at all and are only prompted for.
+- **`groundRun.ts`:** neighbouring ground fronts that read one finish on the strip share one ground top and one colour.
+- **`crownHalves.ts`:** two neighbouring gables of one kind on their shared party wall become one gable.
+- **Window settle:** taller windows when the strip's median is clearly taller. The two fronts of one plot pool their readings.
+- **Other changes:** dormers on near-flat roofs; an oblique erker panel on the sheets.
+- **Restage:** 11 faces. Only maes-113-121 stages and passes the judge.
+  - mieris-14-22's doors are much closer to the photo: wide double leaves, glazed above, four-pane fanlights.
+  - The rest hold, mostly on opening-row counts, with judge holds on roofline and balconies.
+- **Problems found:**
+  - `crownHalves` runs before the revise, so the revise redrew mieris-32-50's two spikes.
+  - A 1.2 m² coplanar overlap now fails on hals and reij, probably from the door-leaf geometry.
+  - The ground run breaks when the author writes its own ground front.
+
 ## Landmarks: the Homo sapiens colonnade, De Balie's side, Singelkerk's steps (2026-12-02)
 
 - **New landmark `homo-sapiens-colonnade`** on Kleine-Gartmanplantsoen, in the 19.7 m gap between De Balie and BAG 0363100012174384. Nothing drew it before.

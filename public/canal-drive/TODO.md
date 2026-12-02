@@ -62,6 +62,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     11. stucco surrounds and pilasters;
     12. transient states.
     Proposed order: Round A render+settle (1, 8, 5, 7, 6, 2-leaf, 9), then re-render all 46 under one code version; Round B description; Round C kit parts. Waiting on David's go for the order. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
+  - **Round 20b leftovers (lane face-r4):**
+    - run `crownHalves` after the revise;
+    - find the 1.2 m² coplanar overlap on hals/reij (door-leaf geometry?);
+    - make the ground run robust to author-written ground fronts;
+    - door leaves still draw flat (panels in door colour on door colour), and authors don't set `doorLeaf.arch`;
+    - maes-113-121 is the only face ready to install.
   - **Colonnade follow-ups:** a POI/card entry with trivia ("mock Latin for 'a wise man does not piss into the wind'"). The pale neighbour, Kleine-Gartmanplantsoen 14–28 (BAG 0363100012174384), is staged generic but the generic route ignores `windowHead: round`.
   - **Face pipeline follow-ups (2026-12-02):** rounds 7–9 fixed big glass, budget, sash frames, casement lights, colour patch. Open:
     - **Glass tint** (no field; waits on David): the main reason rows read darker than photos.
